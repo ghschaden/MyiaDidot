@@ -37,7 +37,11 @@ Moved from CLAUDE.md (its ground rules apply).
   only under `tests/data/` runs just the tests that failed there and the
   modules naming a changed data file (`tools/git-hooks/rerun_plan.py`,
   T11, 2026-11-22; tests/test_rerun_plan.py); a data file no module
-  names, or `MYIA_RECHECK=1`, runs everything.
+  names, or `MYIA_RECHECK=1`, runs everything. The same for changed test
+  modules (`tests/test_*.py`, T11b, 2026-11-29): the earlier failures and
+  the changed modules run; a module another one imports
+  (`from test_composites import read_list`), `conftest.py`, `shaping.py`
+  or anything outside `tests/` runs everything.
 - The proof that lets the hook skip `make reproduce` (`stale.py
   unproven`) reads a style's source as `ufo_digest` does, without the
   acceptances `accepted.py` writes after a run: accepting the Italic's

@@ -37,7 +37,7 @@ def test_plan(tmp_path, monkeypatch):
     state.mkdir()
     git(repo, "init", "-q")
     base = tree(repo, {
-        "tests/test_quality.py": 'style_data("quality.txt", p)\n',
+        "tests/test_fake_quality.py": 'style_data("quality.txt", p)\n',
         "tests/test_other.py": "nothing\n",
         "tests/data/quality-Italic.txt": "a\n",
         "tests/data/unread.txt": "a\n",
@@ -52,7 +52,7 @@ def test_plan(tmp_path, monkeypatch):
 
     only_data = tree(repo, {"tests/data/quality-Italic.txt": "b\n"})
     out = rerun_plan.plan(str(state), only_data, head, "T", "1")
-    assert out.read_text().split() == ["tests/test_other.py::test_b[x]", "tests/test_quality.py"]
+    assert out.read_text().split() == ["tests/test_fake_quality.py", "tests/test_other.py::test_b[x]"]
     # another HEAD or toolchain: everything
     assert rerun_plan.plan(str(state), only_data, "0" * 40, "T", "1") is None
     assert rerun_plan.plan(str(state), only_data, head, "U", "1") is None
@@ -69,3 +69,52 @@ def test_record_skips_failures_not_of_tests(tmp_path):
     (tmp_path / "k.log").write_text("pre-commit: a generator run would change the generated styles\n")
     rerun_plan.record(str(tmp_path), "k", "t", "h", "T", "1", "fail")
     assert not (tmp_path / "k.meta").exists()
+
+
+def test_plan_test_modules(tmp_path, monkeypatch):
+    """T11b: a commit that changes only test modules runs them and the
+    earlier failures; a module another imports, a helper or a script runs
+    everything."""
+    repo, state = tmp_path / "repo", tmp_path / "state"
+    repo.mkdir()
+    state.mkdir()
+    git(repo, "init", "-q")
+    files = {
+        "tests/conftest.py": "a\n",
+        "tests/test_helper.py": "def read_list(): pass\n",
+        "tests/test_user.py": "from test_helper import read_list\n",
+        "tests/test_gate.py": "a\n",
+        "tests/test_other.py": "a\n",
+        "tests/test_gone.py": "a\n",
+        "tests/data/quality-Italic.txt": "a\n",
+        "tests/test_fake_quality.py": 'style_data("quality.txt", p)\n',
+    }
+    base = tree(repo, files)
+    git(repo, "commit", "-q", "-m", "base")
+    head = git(repo, "rev-parse", "HEAD")
+    monkeypatch.chdir(repo)
+    (state / "k.log").write_text("FAILED tests/test_gate.py::test_a[x] - no\n"
+                                 "FAILED tests/test_other.py::test_b - no\n"
+                                 "FAILED tests/test_gone.py::test_c - no\n")
+    rerun_plan.record(str(state), "k", base, head, "T", "0", "fail")
+
+    def plan_for(changes, removed=()):
+        git(repo, "checkout", "-q", "--", ".")
+        git(repo, "clean", "-qfd")
+        for path in removed:
+            (repo / path).unlink()
+        return rerun_plan.plan(str(state), tree(repo, changes), head, "T", "0")
+
+    # the gate's one-line fix: that module, the other failure
+    out = plan_for({"tests/test_gate.py": "b\n"})
+    assert out.read_text().split() == ["tests/test_gate.py", "tests/test_gone.py::test_c",
+                                       "tests/test_other.py::test_b"]
+    # a module and a baseline together; a new module; a deleted module
+    out = plan_for({"tests/test_gate.py": "b\n", "tests/data/quality-Italic.txt": "b\n",
+                    "tests/test_new.py": "a\n"}, removed=["tests/test_gone.py"])
+    assert out.read_text().split() == ["tests/test_fake_quality.py", "tests/test_gate.py", "tests/test_new.py",
+                                       "tests/test_other.py::test_b"]
+    # a module another imports, conftest, a script: everything
+    assert plan_for({"tests/test_helper.py": "def read_list(): return 1\n"}) is None
+    assert plan_for({"tests/conftest.py": "b\n"}) is None
+    assert plan_for({"tests/test_gate.py": "b\n", "scripts/x.py": "b\n"}) is None

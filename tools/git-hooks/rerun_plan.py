@@ -15,6 +15,12 @@ names a changed data file (its name without the style, as style_data()
 builds it). A data file no test module names gives no plan: the full
 suite runs. A run whose failure was not a test (reproduce, a crash) or
 that was stopped records nothing.
+
+A changed test module (tests/test_*.py, T11b) joins the selection itself:
+it changes neither the fonts nor another module's outcome. One that
+another module imports (test_composites's read_list), conftest.py, any
+other helper under tests/ and anything outside tests/ give no plan. A
+deleted module drops its earlier failures.
 """
 
 import json
@@ -24,6 +30,7 @@ import sys
 from pathlib import Path
 
 STYLES = ("BoldItalic", "Regular", "Italic", "Bold")
+MODULE = re.compile(r"tests/test_[^/]*\.py$")
 
 
 def git(*args):
@@ -77,21 +84,36 @@ def plan(state, tree, head, toolchain, repro):
         if m["tree"] == tree:
             continue
         changed = git("diff-tree", "-r", "--name-only", m["tree"], tree).split()
-        if not changed or not all(p.startswith("tests/data/") for p in changed):
+        data = [p for p in changed if p.startswith("tests/data/")]
+        changed_modules = [p for p in changed if p not in data]
+        if not changed or not all(MODULE.match(p) for p in changed_modules):
             continue
         modules = git("ls-tree", "--name-only", tree, "tests/").split()
-        modules = [p for p in modules if re.match(r"tests/test_.*\.py$", p)]
+        modules = [p for p in modules if MODULE.match(p)]
         texts = {p: git("show", f"{tree}:{p}") for p in modules}
         selection = set()
-        for path in changed:
+        for path in changed_modules:
+            name = Path(path).stem
+            # an import line, or its path in quotes (a spec_from_file_location);
+            # a docstring naming it is no import
+            imported = re.compile(rf"^\s*(?:from|import)\s+{name}\b|['\"/]{name}(?:\.py)?['\"]", re.M)
+            if any(imported.search(text) for p, text in texts.items() if p != path):
+                # (a deleted one too: its importers still name it)
+                return None  # a module others import: everything
+            if path in texts:
+                selection.add(path)
+        for path in data:
             names = {stem(path), Path(path).name}
             users = {p for p, text in texts.items() if any(n in text for n in names)}
             if not users:
                 return None  # a data file no module names: everything
             selection |= users
         for node in m["failed"]:
-            if node.split("::")[0] not in selection:
+            module = node.split("::")[0]
+            if module not in selection and module in texts:
                 selection.add(node)
+        if not selection:
+            continue
         out = state / f"{tree}.select"
         out.write_text("\n".join(sorted(selection)) + "\n")
         return out

@@ -20,7 +20,7 @@ if [ "${4:-}" != --inside ]; then
     else
         touch "$state/$key.fail"; outcome=fail
     fi
-    # what the next commit of a tree differing only in tests/data/ reuses
+    # what the next commit of a tree differing only in tests/data/ or test modules reuses
     .venv/bin/python -I tools/git-hooks/rerun_plan.py record "$state" "$key" "$4" "$5" \
         "${CHECKS_TOOLCHAIN:-}" "$repro" "$outcome" 2>/dev/null || true
     rm -f "$state/$key.pid"
@@ -38,7 +38,7 @@ checks() {
     # not -x: every failure at once, so one round of baselines takes them all
     # and the next commit can run just those (rerun_plan.py)
     if [ -n "${CHECKS_SELECT:-}" ] && [ -f "$CHECKS_SELECT" ]; then
-        echo "pre-commit: running the tests the changed baselines touch ($CHECKS_SELECT)..."
+        echo "pre-commit: running the tests the changed baselines and modules touch ($CHECKS_SELECT)..."
         # shellcheck disable=SC2046
         set -f; set -- $(cat "$CHECKS_SELECT"); set +f
     else

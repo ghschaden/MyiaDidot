@@ -90,10 +90,11 @@ else
     done
     : > "$state/$key.log"
     # a tree that differs from one already checked only in tests/data/
-    # (baselines accepted): only what that can change (rerun_plan.py, T11)
+    # (baselines accepted) or test modules: only what that can change
+    # (rerun_plan.py, T11, T11b)
     select=$(.venv/bin/python -I tools/git-hooks/rerun_plan.py plan "$state" "$staged" "$head" "$toolchain" "$repro" 2>/dev/null) || select=
     if [ -n "$select" ]; then
-        echo "pre-commit: only baselines changed since a checked tree: running $(wc -l < "$select") test selections, not the whole suite" >&2
+        echo "pre-commit: only baselines or test modules changed since a checked tree: running $(wc -l < "$select") test selections, not the whole suite" >&2
     fi
     CHECKS_SELECT="$select" CHECKS_TOOLCHAIN="$toolchain" \
         setsid sh tools/git-hooks/run-checks "$state" "$key" "$repro" "$staged" "$head" </dev/null >/dev/null 2>&1 &

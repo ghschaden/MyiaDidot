@@ -1192,6 +1192,16 @@ alongside, each when the phase that needs it comes up.
       (2026-11-22: accepting baselines after `make test` made the hook
       run everything a second time, some 15 minutes a cycle). Before T8,
       and much smaller.
+- [x] T11b. (asked by the designer 2026-11-29; built 2026-11-29) The same shortcut for a
+      commit that differs from a checked tree only in test modules
+      (`tests/*.py`): rerun the earlier failures and the changed modules,
+      not the whole suite. A test module changes neither the fonts nor
+      another module's outcome; `tests/conftest.py` and any helper other
+      modules import, or anything outside `tests/`, still run everything.
+      Found 2026-11-29: the T12 italics commit failed one case
+      (test_stroke_gate, the Bold Italic ʎ), the fix was one line in that
+      module, and the hook ran the full suite again. In
+      tools/git-hooks/rerun_plan.py, with tests/test_rerun_plan.py.
 - [ ] T10. The records in order (DEVELOPMENT.md's publication items,
       phase 10): FONT-DESIGN.md back to open tasks only (done 2026-11-15: 529 -> 96
       lines, the history in FONTLOG's appendix); the dated proofs (185) now in `proofs/2026-10/` and `proofs/2026-11/`
