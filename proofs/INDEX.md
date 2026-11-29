@@ -211,6 +211,10 @@ matching `docs/2026-MM/*-review-*.md` (docs/INDEX.md) or in FONTLOG.txt's append
 - t12-J-fifth-round-2026-11-29.pdf
 - t12-generated-styles-2026-11-29.pdf
 - t12-regular-forms-2026-11-29.pdf
+- t12-Bold-sorted-2026-11-29.pdf
+- t12-BoldItalic-sorted-2026-11-29.pdf
+- t12-Italic-sorted-2026-11-29.pdf
+- t12-italics-mends-2026-11-29.pdf
 - w-italics-2026-11-14.pdf
 - w-lowercase-2026-11-14.pdf
 - y-arm-candidates-2026-11-13.pdf

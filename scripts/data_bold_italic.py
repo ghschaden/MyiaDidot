@@ -53,7 +53,14 @@ ITALIC_BOLD_UNJOINED = {"uni2C72": "Ⱳ: the curl's join tangled (53 nodes)"}
 # ɽ.sc's band up through 120, where the shorter tail met r.sc's stem 1.1
 # degrees off its slant (the edge from stem to curl one curve)
 ITALIC_BOLD_JOINS = {"ɰ": (290, 305), "Ƈ": (1440, 1520), "Ɠ": (1470, 1520), "ү": (-130, -30, 25, 16, 1, True),
-                     "ɽ.sc": (-130, 130, 25, 16, 1, True), "ʈ.sc": (-130, -70, 25, 16, 1, True)}
+                     "ɽ.sc": (-130, 130, 25, 16, 1, True), "ʈ.sc": (-130, -70, 25, 16, 1, True),
+                     # T12 (2026-11-29): the Italic's new ʂ (s's stroke turning
+                     # down into the stem, 4-5 degree corners at 29 and -70) and
+                     # Ʝ (a smooth node at 380 2.8 degrees off where the stem
+                     # runs on: through it, min_turn 0; down to 150 with tiny 24
+                     # the 16-unit stub in the loop's closed counter went but
+                     # the loop's foot ran 14 units past its extreme)
+                     "ʂ": (-110, 60, 25, 16, 1, True), "Ʝ": (340, 520, 25, 16, 0, True)}
 # Bold Italic letters still emboldened by weight: a repair after matches
 # that outline's points (to redo on the stroked outline)
 ITALIC_BOLD_BY_POINTS = {
@@ -223,8 +230,10 @@ ITALIC_BOLD_RECIPES = {
     # width further out each side) and 60 lower, flatter, so it crosses the
     # white under the arm and beside the stem, a quarter heavier than the
     # Regular's (chosen 2026-11-09 from heavier x1.5, x2); its top at the
-    # top line as before (40 higher, its square end stood a peak on it)
-    "Ⱦ": ("slash", "T", ("c", "box", 0.10, -140, 0.90, 1434, 96)),
+    # top line as before (40 higher, its square end stood a peak on it).
+    # T12 (2026-11-29, the designer): out above the top as the Regular's
+    # and the Italic's (1560), as Charis and Libertinus; it ended on it
+    "Ⱦ": ("slash", "T", ("c", "box", 0.10, -140, 0.90, 1560, 96)),
     # ⱦ.sc's right end 0.90 -> 0.95, ȼ.sc's (the Italic's recipe) 0.78 ->
     # 0.82 (2026-11-23): on the small caps fitted from their drafts the
     # ends crossed t.sc's bracket and c.sc's terminal where they bend, a
@@ -267,7 +276,10 @@ ITALIC_BOLD_RECIPES = {
     # 171 out: over the foot serif's centre, as the Italic's recipe sets
     # it); joined to p, the emboldened bowl crossed p's and the union split
     # its curve at 419,40 with a 2.5-degree kink (2026-11-26)
-    "ᵽ": ("bar", "p", ("x", -286, "all", (125, 171), 64)),
+    # T12 (2026-11-29, the designer): across the bowl at the bar height,
+    # as the Regular's and the Italic's (their overhang), as Charis and
+    # Noto; it crossed the stem under the baseline
+    "ᵽ": ("bar", "p", ("x", None, "all", (120, 100), 64)),
     # ǥ: the Italic's bar on the Bold Italic's g, its right end 40 further
     # out (110, the Italic's 70: "extend a bit to the right", the designer
     # 2026-11-26); 56 thick, as the Italic's recipe scaled gave it

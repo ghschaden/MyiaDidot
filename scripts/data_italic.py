@@ -187,7 +187,11 @@ ITALIC_JOINS_THROUGH = {"ɳ", "ɱ"}
 # the band above ɡ's bowl; ƴ: where the curl leaves the diagonal (at 760);
 # ʃ: f's top on the stem, as ɓ (its left edge keeps 1.5 degrees)
 # (2026-11-22, sheets approved by the designer)
-ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "ƴ": (710, 810), "ʃ": ((860, 960), (-110, -80)), "ƙ": (880, 1020), "ɦ": (880, 1020), "ƃ": (1250, 1350), "Ƈ": (1280, 1380), "Ɠ": (1280, 1380), "Ⱳ": (940, 1040), "ү": (-130, -30), "ʔ": (540, 720)}
+ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "ƴ": (710, 810), "ʃ": ((860, 960), (-110, -80)), "ƙ": (880, 1020), "ɦ": (880, 1020), "ƃ": (1250, 1350), "Ƈ": (1280, 1380), "Ɠ": (1280, 1380), "Ⱳ": (940, 1040), "ү": (-130, -30), "ʔ": (540, 720),
+                      # T12 (2026-11-29): the new recipes' joins (Ʝ's second
+                      # band in the counter, where the loop's inner edge leaves
+                      # the stem's a few units out: crumbs the Bold Italic grew)
+                      "Ɲ": ((200, 350), (20, 100)), "ʂ": (-110, 0), "Ʝ": ((380, 520), (120, 220))}
 # corners rounded off where a descender's straight edge meets the curve of
 # the letter it hangs from (round_corner: at that height, a curve tangent to
 # both reaching that far either way): җ's descender leans 14 degrees, the
@@ -220,7 +224,7 @@ ZH_DX = 163  # 150 from the old stem edge 304; l's is 317 since step C (2026-11-
 # around it (Old Standard's ʀ stood lower and lighter)
 # ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned
 OWN_RECIPE = {"ʀ", "ɑ"}
-KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa"}
+KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ"}
 # ₮: the Regular's bars (500 long, the same slope and heights), centred on
 # the Italic's stem (560-740 upright, middle 650) as on the Regular's: with
 # the Regular's x (560) they ran off to the right only and their square
@@ -279,7 +283,6 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # stem, 167 | 168, the bar sat 17 units left of the
                   # serif's centre, "longer to the left", the designer
                   # 2026-11-26); the Bold Italic follows
-                  "ᵽ": ("bar", "p", ("x", -290, "all", (150, 185))),
                   # ₸'s line across the T's top bar, ₫'s under the bowl and
                   # stem (the Regular's numbers run past the narrower italics)
                   "₸": ("lines", "T", ("c", 64, [(118, 1498, 1205, 1562)])),
@@ -354,11 +357,21 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                                          ("curl", {"at": ("pt", 690, -330, 110), "dir": 270, "turn": "ccw",
                                                    "r": (135, 95), "sweep": 150, "ball": 60, "t": (110, 40)},
                                           (0, 0), (1, 1, 0, 0))])),
-                  # s's bottom stroke runs on to the left and hooks down and round
-                  "ʂ": ("attach", "s", ("x", [(-BIG, -BIG, 405, 360)],
-                                        [("curl", {"at": ("pt", 405, 1.5, 36), "dir": 172, "turn": "ccw",
-                                                   "r": (120, 150), "sweep": 188, "ball": 40, "t": (80, 36),
-                                                   "lead": 10, "cuts": [(405, -80, BIG, BIG)]}, (0, 0), (1, 1, 0, 0))])),
+                  # ʂ (T12, 2026-11-29, as the Regular's and Charis's): s's bottom
+                  # stroke, where it runs level, turns down at the left into an
+                  # upright stem below the baseline that hooks to the right, as
+                  # ʐ's (its stem and hook); it ran on to the left and hooked
+                  # down and round, out past s on the left. Its start on s's
+                  # stroke at the cut (-15..23): 30, the hairline scale making it 38
+                  # (36 stood 46, a step on both edges, the designer)
+                  "ʂ": ("attach", "s", ("x", [(-BIG, -BIG, 435, 360)],
+                                        [("curl", {"at": ("pt", 435, 4, 30), "dir": 180, "turn": "ccw",
+                                                   "r": (145, 80), "sweep": 90, "ball": 30, "t": (110, 30)},
+                                          (0, 0), (1, 1, 0, 0)),
+                                         ("line", ((290, -70), (290, -330), 110), (0, 0), (1, 1, 0, 0)),
+                                         ("curl", {"at": ("pt", 290, -330, 110), "dir": 270, "turn": "ccw",
+                                                   "r": (135, 95), "sweep": 150, "ball": 60, "t": (110, 40)},
+                                          (0, 0), (1, 1, 0, 0))])),
                   # the stroke across the tail higher, where the tail is
                   "ʝ": ("attach", "j", ("x", [], [("line", ((-20, -400), (580, -110), 50), (0, 0), (1, 1, 0, 0))])),
                   # l on a straight stem to the baseline, Old Standard's ʒ beside
@@ -452,11 +465,14 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                                          ("curl", {"at": ("pt", 1279, 1500, 36), "dir": 90, "turn": "cw",
                                                    "r": (105, 95), "sweep": 210, "ball": None, "t": (36, 30),
                                                    "lead": 10}, (0, 0), (1, 1, 0, 0))])),
-                  # the stem (its foot serif cut away) running down into the hook
-                  "Ɲ":("attach", "N", ("c", [(-BIG, -BIG, 700, 250)],
-                                        [("line", ((363, 300), (363, -200), 63), (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 363, -200, 63), "dir": 270, "turn": "cw",
-                                                   "r": (100, 90), "sweep": 160, "ball": 45, "t": (63, 40)},
+                  # Ɲ (T12, 2026-11-29, as the Regular's): the thin left stem
+                  # (its foot serif cut away) running down into a curl at its
+                  # own weight, the Regular's (170, 330) at the Italic's
+                  # scale, no ball; it ran 200 below the line into a small hook
+                  "Ɲ": ("attach", "N", ("c", [(-BIG, -BIG, 700, 250)],
+                                        [("line", ((347, 300), (347, 60), 64), (0, 0), (1, 1, 0, 0)),
+                                         ("curl", {"at": ("pt", 347, 60, 64), "dir": 270, "turn": "cw",
+                                                   "r": (147, 285), "sweep": 160, "ball": None, "t": (64, 64)},
                                           (0, 0), (1, 1, 0, 0))])),
                   # (the ball half the stem, flush with the curl's end, as Ɽ's)
                   "Ʈ": ("attach", "T", ("c", [(-BIG, -BIG, BIG, 150)],
@@ -541,13 +557,18 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   "Ꞵ": ("attach", "B", ("c", [(-BIG, -BIG, 309, 110)],
                                         [("poly", [(290, 110), (476, 110), (476, -480), (311, -480)], (0, 0), (1, 1, 0, 0)),
                                          ("rect", (170, -480, 616, -428), (0, 0), (1, 1, 0, 0))])),
-                  # J's stem straight down into a tail curling left, crossed
-                  "Ʝ": ("attach", "J", ("c", [(-BIG, -BIG, BIG, 400), (-BIG, -BIG, 500, 600)],
-                                        [("line", ((713, 450), (713, -250), 164), (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 713, -250, 164), "dir": 270, "turn": "cw",
-                                                   "r": (150, 130), "sweep": 170, "ball": 78, "t": (164, 50)},
+                  # Ʝ (T12, 2026-11-29, the Regular's one stroke): J's stem at its
+                  # full width into a loop on its left about the size of J's
+                  # hook, on over and down across the stem as a straight
+                  # stroke tapering to the baseline; the Regular's numbers at
+                  # the Italic's stem (607-787 upright, 0.865 of the Regular's),
+                  # the baseline kept. It was J run down into a curl, crossed
+                  "Ʝ": ("attach", "J", ("c", [(-BIG, -BIG, BIG, 420)],
+                                        [("rect", (607, 140, 787, 450), (0, 0), (1, 1, 0, 0)),  # from the loop's start up (lower, its corner a crumb in the counter)
+                                         ("curl", {"at": ("pt", 697, 139, 180), "dir": 270, "turn": "cw",
+                                                   "r": (163, 144), "sweep": 320, "ball": "end", "t": (164, 36)},
                                           (0, 0), (1, 1, 0, 0)),
-                                         ("line", ((380, -330), (980, -80), 50), (0, 0), (1, 1, 0, 0))])),
+                                         ("poly", [(618, 193), (700, 271), (875, 44), (835, 6)], (0, 0), (1, 1, 0, 0))])),
                   # ɟ's stem (its entry stroke cut away) rising and curling over like f's
                   # (its bar centred on the stem)
                   "ʄ": ("attach", "uni025F", ("x", [(-BIG, 600, BIG, BIG), (-BIG, 475, 330, BIG),
@@ -676,6 +697,11 @@ ITALIC_LOCL = {"uni0433.loclSRB", "uni0434.loclSRB", "uni0453.loclSRB",
 # leg drawn as an upright stroke slanted, the left one flatter still, a
 # right-angled triangle where the references' lean as their A (2026-11-08)
 LEAN_AS = {"Lambda": "A", "Deltagreek": "A"}
+# Old Standard's Ʒ stands on the baseline, the Regular's, Charis's and
+# Libertinus's bowl hangs below it (T12, the designer 2026-11-29): the part
+# under the diagonal moved down along it (make_italic.lower_along: cut
+# height, depth, upright frame): Ƹ and ǯ's Ǯ follow
+LOWER_ALONG = {"uni01B7": (850, 240)}
 
 # the Italic's own kerning, over the Latin pairs computed from the Regular's
 # (italic_kerning.py) and the Regular's others; the reviewed exceptions

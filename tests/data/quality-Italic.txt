@@ -116,9 +116,13 @@ uni019D stroke 1                 # stroke weights against the kind's (scripts/qu
 uni01A5 kink 2                   # Italic weighted as its letters are taken, derived letters built from weighted bases: drafts redrawn, nodes rounded anew: 342,700 7.6 degrees; 837,1076 7.3 degrees
 uni01AC zone 1                   # derived hooks/curls rebuilt at Old Standard's stroke weights; Bold Italic ɳ ɱ ɧ from their recipes: top +2 from 1434
 uni01B4 slant 1                  # 2026-10-16 known at the start (quality checks added): 17.8 degrees, not 15.2
+uni01B7 stroke 1                 # T12 (2026-11-29): Ʒ's bowl lowered 240 along the diagonal; the measure's rows (20-60 % of the zone) now cross the diagonal, not the bowl, the strokes unchanged: uc 161 against 185 (0.87, lighter)
+uni01B8 stroke 1                 # T12 (2026-11-29): Ƹ as Ʒ, its bowl lowered 240 along the diagonal; the measure's rows cross the diagonal, not the bowl, the strokes unchanged: uc 161 against 185 (0.87, lighter)
 uni01B9 slant 1                  # 2026-10-21 Italic reweighted and tightened: 13.1 degrees, not 15.2
 uni01B9 smooth 1                 # 2026-10-16 known at the start (quality checks added): 551,706 2.2 degrees (listed at 570,714 before; left 2026-11-22: put in line, the CFF hints took its top off the zone)
 uni01B9 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 107 against 183 (0.59, lighter)
+uni01B9.sc extreme 1             # T12 (2026-11-29): ƹ.sc's FontForge draft from the lowered Ƹ: 795,227 5 units past
+uni01B9.sc stroke 1              # T12 (2026-11-29): ƹ.sc drafted from the lowered Ƹ; the measure's rows cross the diagonal, not the bowl: sc 163 against 194 (0.84, lighter)
 uni01C0 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 122 against 183 (0.67, lighter)
 uni01C1 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 122 against 183 (0.67, lighter)
 uni01C2 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 100 against 183 (0.55, lighter)
@@ -185,19 +189,19 @@ uni028B slant 1                  # 2026-10-16 known at the start (quality checks
 uni028B.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +4 from 1040
 uni028C zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +18 from 884
 uni028C.sc zone 1                # italic small caps derived after the italic small caps, not from the Regular's (make_italic.py); derived checks: stem guard 25, no style test for twin: bottom -4 from 0
-uni028D slant 1                  # 2026-10-16 known at the start (quality checks added): 19.7 degrees, not 15.2
 uni028D zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +23 from 884
-uni028E slant 1                  # 2026-10-16 known at the start (quality checks added): 18.0 degrees, not 15.2
 uni0290 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 63 against 183 (0.35, lighter)
 uni0291 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 63 against 183 (0.35, lighter)
 uni0292 slant 1                  # 2026-10-21 Italic reweighted and tightened: 17.2 degrees, not 15.2
 uni0292 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 109 against 183 (0.60, lighter)
+uni0292.sc stroke 1              # T12 (2026-11-29): ʒ.sc drafted from the lowered Ʒ; the measure's rows cross the diagonal, not the bowl: sc 164 against 194 (0.85, lighter)
 uni0298 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni029B slant 1                  # 2026-11-08 ʛ at the x-height, made from ɠ.sc as ɢ from g.sc: ɢ's own findings (G's spur, curl slant): 10.3 degrees, not 15.2
 uni029B smooth 1                 # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 737,63 3.7 degrees
 uni029D step 1                   # reviewed 2026-11-04: ʝ's crossbar end, designed: -271,-371 65 units aside
 uni029D stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 155 against 183 (0.85, lighter)
-uni029D.sc kink 2                # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 580,290 1.4 degrees; 451,-183 4.9 degrees
+uni029D.sc smooth 1              # T12 (2026-11-29): ʝ.sc's FontForge draft from Ʝ's one stroke, where the stem meets the loop: 428,279 2.1 degrees
+uni029D.sc step 1                # T12 (2026-11-29): ʝ.sc drafted from Ʝ's one stroke, the tail's square end on the baseline (as the Regular's): 571,7 66 units aside
 uni029D.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +4 from 1040
 uni0359 kink 2                   # 2026-10-16 known at the start (quality checks added): -589,-247 4.8 degrees; -471,-417 1.3 degrees
 uni03D7 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 131 against 183 (0.72, lighter)
@@ -278,7 +282,6 @@ uni1D71 stroke 1                 # 2026-11-19, phase 6 step C: the Italic's over
 uni1D72 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 209 against 185 (1.13, darker)
 uni1D73 step 1                   # 2026-11-22 phase 6 step D, third batch: the curl ball on the outer edge's normal (derive.curl), ɾ's straight stem, ɬ's belt, ү ʔ splits, ɱ's leg, Bold Italic Ƈ Ɠ hooks at the terminal's edge: 340,50 5
 uni1D76 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 79 against 183 (0.43, lighter)
-uni1D7D stroke 1                 # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni1E9E stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 299 against 222 (1.35, darker)
 uni1FC0.iota extreme 1           # 2026-10-16 known at the start (quality checks added): 1049,1354 5 units past
 uni20B9 step 1                   # 2026-10-27 step check added (checks.py step): a candidate to review: 1326,980 70 units aside
@@ -305,6 +308,8 @@ uni2C73.sc zone 1                # 2026-10-16 known at the start (quality checks
 uniA78C stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 112 against 183 (0.61, lighter)
 uniA78C.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 136 against 178 (0.77, lighter)
 uniA7AA smooth 1                 # 2026-11-22 phase 6 step D, third batch: the curl ball on the outer edge's normal (derive.curl), ɾ's straight stem, ɬ's belt, ү ʔ splits, ɱ's leg, Bold Italic Ƈ Ɠ hooks at the terminal's edge: 122,1244
+uniA7B2 base 1                   # T12 (2026-11-29): Ʝ on the Regular's one stroke, the loop and tail in place of J's hook: 50% of J kept (attach)
+uniA7B2 style 1                  # T12 (2026-11-29): Ʝ on the Regular's one stroke by design (the Regular's form, as Charis): closer to the Regular's uniA7B2 (0.77) than to J (0.63)
 uniA7B6 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 245 against 222 (1.10, darker)
 uniA7B7.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 261 against 184 (1.41, darker)
 uogonek slant 1                  # 2026-10-16 known at the start (quality checks added): 19.7 degrees, not 15.2

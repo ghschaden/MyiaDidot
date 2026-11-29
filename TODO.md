@@ -1273,9 +1273,34 @@ alongside, each when the phase that needs it comes up.
             recipes, untouched: for their own sorting (below). Ʝ's baseline:
             Charis and Aporetic keep it on the line with their J, Noto and
             Fira hang it below with theirs; Myia's J is on the line.
-      - [ ] The Italic's 35, the Bold's 26, the Bold Italic's 24 (many
-            of them the Regular's families carried through the generators:
-            run reference_sides.py again after the generate first).
+      - [x] The generated styles, the designer 2026-11-29 (run again after
+            the Regular's generate: Italic 34, Bold 23, Bold Italic 24;
+            sorted by the Regular's verdicts, build/pending/t12_sort.py,
+            sheets proofs/2026-11/t12-STYLE-sorted-2026-11-29.pdf: A the
+            Regular's "kept", same letter; B the Regular mended it; C the
+            family of a "kept"; D the raster noise; E new). A, C, D kept
+            as drawn; the Bold's B (ƴ Ɲ ɬ Ɬ) follows the Regular; the
+            Italic's ɖ ɭ ɳ kept (the tails' verdict of 2026-11-26); the
+            Bold's ƹ ф and the Italic's ɸ Ƴ ʘ no difference on the sheet;
+            the Bold Italic's ɸ ғ ƭ Ɓ Ƴ Ƥ ʄ go with the Italic's. Mended
+            (sheet proofs/2026-11/t12-italics-mends-2026-11-29.pdf),
+            in data_italic.py unless named: ᵽ the Regular's bar across the
+            bowl (the Bold Italic's recipe the same); Ⱦ the Bold Italic's
+            slash out above the top (1560); ʍ ʎ the Regular's turned
+            letters sloped (KEPT_SLOPED; the drawn Bold Italic ʍ released);
+            Ʒ (Ƹ Ǯ ʒ.sc follow) the part under the diagonal 240 down along
+            it (make_italic.lower_along, LOWER_ALONG); ʂ s's stroke turning
+            down into a stem hooking right, ʐ's stem and hook (its start
+            30, the hairline scale making it s's 38: at 36 a step on both
+            edges, the designer); Ɲ the Regular's bigger curl at the thin
+            stem; Ʝ the Regular's one stroke at the Italic's stem (0.865).
+            Joins faired: ITALIC_JOINS_SPLIT Ɲ ʂ Ʝ, ITALIC_BOLD_JOINS ʂ Ʝ.
+            Refused: Δ ∆ mirrored (Old Standard's heavy left side to the
+            right): "deltas do not look good", kept as committed. ʝ not
+            touched (the Regular's lowercase keeps the crossed tail).
+            Left: the Bold Italic Ʝ's 16-unit stub in its closed counter
+            (522,194; down to 150 with tiny 24 it went, but the loop's
+            foot ran 14 past its extreme).
 
 ### Tools the phases need (made in their phase, listed here to see them together)
 

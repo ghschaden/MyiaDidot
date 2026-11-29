@@ -87,6 +87,7 @@ from data_italic import (
     LEAN_AS,
     LETTER_JOIN,
     LETTERS,
+    LOWER_ALONG,
     MADE_WITH,
     MATH_SIGNS,
     NO_TRANSPLANT,
@@ -1138,6 +1139,63 @@ def lean_as(font, lean=LEAN_AS):
         shear(font[name], s, y0=0, extremes=True)
         font[name].lib[SOURCE_KEY] = "derived"
         font[name].lib[DRAFT_KEY] = True
+
+
+def lower_along(font, lower=LOWER_ALONG):
+    """Each letter's part below a cut through its one diagonal moved down by
+    depth along that diagonal, the diagonal run on between (a straight
+    stroke made longer): Old Standard's Ʒ on the baseline brought below it
+    as the Regular's (T12). In the upright frame; the letter moved right
+    and its advance grown by as much as the part moved left."""
+    for name, (yc, depth) in lower.items():
+        if name not in font:
+            continue
+        g = font[name]
+        shear(g, -SLANT)
+        runs = [derive.stems_at(font, name, y) for y in (yc - 50, yc, yc + 50)]
+        if any(len(r) != 1 for r in runs):
+            raise ValueError(f"{name}: not one stroke about {yc}: {runs}")
+        (a0, a1), (c0, c1) = runs[0][0], runs[2][0]
+        slope = ((c0 + c1) - (a0 + a1)) / 2 / 100  # x per unit of y
+        dx = -depth * slope
+        x0, x1 = runs[1][0]
+        whole = derive.to_path(font, g)
+        top = derive.path_op(whole, derive.rect_path(-BIG, yc, BIG, BIG), "INTERSECTION")
+        bottom = derive.path_op(whole, derive.rect_path(-BIG, -BIG, BIG, yc), "INTERSECTION")
+        rec = RecordingPen()
+        pen = rec
+        pen.moveTo((x0 - 1, yc + 1))
+        pen.lineTo((x1 + 1, yc + 1))
+        pen.lineTo((x1 + dx + 1, yc - depth - 1))
+        pen.lineTo((x0 + dx - 1, yc - depth - 1))
+        pen.closePath()
+        out = derive.path_op(derive.path_op(top, derive.to_path(None, rec=rec), "UNION"),
+                             derive.shifted(bottom, dx, -depth), "UNION")
+        shift = max(0, -dx)
+        out = derive.shifted(out, shift)
+        new = ufoLib2.objects.Glyph()
+        draw_path(font, g, new, out)
+        g.clearContours()
+        for c in new.contours:
+            g.contours.append(c)
+        # the diagonal tapers: its edges meet the run-on, drawn on its
+        # middle's slope, at a degree or two at both ends: those nodes
+        # between two lines dropped, each edge one straight line
+        for c in g.contours:
+            pts = c.points
+            for i in reversed(range(len(pts))):
+                p, nxt = pts[i], pts[(i + 1) % len(pts)]
+                if (p.type == "line" and nxt.type == "line" and len(pts) > 3
+                        and min(abs(p.y - yc), abs(p.y - (yc - depth))) < 3):
+                    del pts[i]
+        for a in g.anchors:
+            a.x += shift
+            if a.name in ("Bottom", "DotBelow", "Cedilla"):
+                a.x, a.y = a.x + dx, a.y - depth
+        g.width = round(g.width + shift)
+        shear(g, SLANT, extremes=True)
+        g.lib[SOURCE_KEY] = "derived"
+        g.lib[DRAFT_KEY] = True
 
 
 def mirror_zhe(font, name="uni0436"):
@@ -2252,6 +2310,7 @@ def main():
     step("lighten_a", lighten_a, font)
     step("mirror_zhe", mirror_zhe, font)
     step("lean_as", lean_as, font)
+    step("lower_along", lower_along, font)
     # what was drawn in the Italic stays (drawn.py), whatever the settings
     # (and the Italic's own: ʀ.sc, drafted from its Ʀ, is not in the Regular)
     kept = kept_names(previous, font)
