@@ -1688,6 +1688,24 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
          400; found by the new test).
          The Italic's tails, audited on HEAD: Ʈ Ɽ ʈ ɭ straight within 2
          units, ɽ.sc ʈ.sc 3-4: their Tail refactor nearly pure.
+         2026-11-29, the Italic's nine of eleven in the working copy (not
+         generated, not committed): data_italic's Tail entries (CAP_TAIL,
+         LOWER_TAIL, SC_TAIL: radii by size, the curl starting at -150,
+         Tail's new `start`), make_italic.derive_stage calls a callable
+         band; measured in derive_stage's own frame (MYIA_DUMP_ITALIC_FRAME,
+         after each pass: ɹ and the small caps are made there). ɖ ɳ keep
+         retroflex(): a taper's foot, placed. Found stale: ʈ.sc's tail 16
+         wider than t.sc's stem, ɽ.sc's 11 and 2.5 left (both stood 4-8
+         wider when built; a kink and a lint stub each, gone); ɭ ʈ's ball 58,
+         half step C's old 116 stem, now 70; Ʈ Ɽ the copied width 3 over; ɻ's
+         arm cut 6 into ɹ's stem (its right edge 2-4 in all the way up), now
+         10 clear, as the Bold Italic's. Scratch runs HEAD and new: only
+         these seven differ (ɻ advance -1), depths unchanged (the Bold
+         Italic reads them); tests/test_recipe_bands.py: the Italic's tails
+         straight and as wide as their bases (HEAD fails ʈ.sc ɽ.sc ɻ).
+         Sheet: proofs/2026-11/italic-tails-measured-2026-11-29.pdf;
+         approved by the designer 2026-11-29 (ɭ ʈ's ball 70 with it), generated
+         and committed. Family 1 done in both italics; next, family 2.
 - [ ] The Bold Italic's T: the bracket under the left arm is not round (the
       designer, 2026-11-27, seen on Ʈ). stroke_bold makes it four curves
       from the Italic's two (redrawn 2026-11-11): 732,1352 a corner with a

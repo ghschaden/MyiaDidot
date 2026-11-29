@@ -12,6 +12,7 @@ import math
 
 from data_regular import BIG
 from italic_geometry import SLANT
+from recipe_bands import Tail
 
 KX = 1.98  # across: between the x-height (1.939) and cap-height (2.014) scales
 
@@ -132,6 +133,19 @@ def retroflex(x0, x1, y, w, r, ball, th, turn=0):
     return [("line", ((x0, y), (x1, -150), w), (0, 0), (1, 1, 0, 0)),
             ("curl", {"at": ("pt", x1, -150, w), "dir": 270 + turn, "turn": "ccw", "r": r,
                       "sweep": 170, "ball": ball, "t": (w, th)}, (0, 0), (1, 1, 0, 0))]
+
+# the retroflex tails read their stems (recipe_bands.Tail, 2026-11-29; TODO.md,
+# "Recipes that read their bases"): the stem measured in derive_stage's
+# upright frame, its centre and width, the cut boxes from its centre; the ball
+# half the tail's stroke (the family's rule). The Italic's curls all start at
+# -150; their radii and hairline by size, not scaled from one reference (the
+# capitals', the lowercase's, the small caps'; ɻ its own). ɖ ɳ keep
+# retroflex(): their tail is a taper's foot, placed, not read off a stem
+TAIL_START = -150
+CAP_TAIL = {"r": (150, 125), "th": 50, "start": TAIL_START}
+LOWER_TAIL = {"r": (110, 100), "th": 40, "start": TAIL_START}
+SC_TAIL = {"r": (125, 105), "th": 45, "start": TAIL_START}
+
 
 def descender(x0, y0, x1, y1, w, d, r, th, on=None):
     """attach pieces: a stroke w thick from (x0, y0) to (x1, y1) (running on
@@ -475,8 +489,7 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                                                    "r": (147, 285), "sweep": 160, "ball": None, "t": (64, 64)},
                                           (0, 0), (1, 1, 0, 0))])),
                   # (the ball half the stem, flush with the curl's end, as Ɽ's)
-                  "Ʈ": ("attach", "T", ("c", [(-BIG, -BIG, BIG, 150)],
-                                        retroflex(667.5, 667.5, 200, 165, (150, 125), 82, 50))),
+                  "Ʈ": ("attach", "T", Tail("T", 300, 200, ((-BIG, -BIG, BIG, 150),), frame="c", **CAP_TAIL)),
                   # the stem (below its swell, without the exit stroke) going on
                   # below the baseline and curling right, as ɭ ɽ ʈ (the bowl kept
                   # joined)
@@ -488,25 +501,21 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   "ɖ": ("attach", "d", ("x", [(700, -BIG, BIG, 200), (760, -BIG, BIG, 650)],
                                         [("taper", (650, 740, (733, 114, 0), "right"), (0, 0), (1, 1, 0, 0))]
                                         + retroflex(733, 733, 210, 114, (110, 100), 57, 40))),
-                  # (ɭ ʈ: the stem 140, l's and t's 166 at this style's stroke
-                  # scale, the cut on their right edges 317 and 313: step C's
-                  # weights, 2026-11-26; at 116 the stem stood 25 thinner below 350)
-                  "ɭ": ("attach", "l", ("x", [(-BIG, -BIG, BIG, 300), (317, -BIG, BIG, 600)],
-                                        retroflex(234, 234, 350, 140, (110, 100), 58, 40))),
+                  # (ɭ ʈ: the stem l's and t's, the cut on its right edge; step
+                  # C's copied 140 at 116's ball, 58, 2026-11-26; at 116 the stem
+                  # had stood 25 thinner below 350. Read since 2026-11-29)
+                  "ɭ": ("attach", "l", Tail("l", 400, 350, ((-BIG, -BIG, BIG, 300), (83, -BIG, BIG, 600)), **LOWER_TAIL)),
                   # the tail on the stem (its foot serif cut away), as ɽ's
-                  "Ɽ": ("attach", "R", ("c", [(-BIG, -BIG, 800, 120)],
-                                        retroflex(393, 393, 160, 166, (150, 125), 82, 50))),
+                  "Ɽ": ("attach", "R", Tail("R", 300, 160, ((-BIG, -BIG, 407, 120),), frame="c", **CAP_TAIL)),
                   "ɳ": ("attach", "n", ("x", [(700, -BIG, BIG, 200), (900, -BIG, BIG, 450)],
                                         [("taper", (600, 840, (795, 112, -50), "right"), (0, 0), (1, 1, 0, 0))]
                                         + retroflex(795, 795, 210, 112, (110, 100), 56, 40))),
-                  "ɽ": ("attach", "r", ("x", [], retroflex(354.5, 354.5, 100, 119, (110, 100), 55, 40))),
+                  "ɽ": ("attach", "r", Tail("r", 100, 100, (), **LOWER_TAIL)),
                   # ɽ.sc ʈ.sc: the tail on the stem (its foot serif cut away),
                   # as Ɽ's and Ʈ's at the small caps' size: the hook recipe
                   # took the Italic's ȷ, a swash, and ran it out along the baseline
-                  "ɽ.sc": ("attach", "r.sc", ("s", [(-BIG, -BIG, 690, 110)],
-                                              retroflex(309.5, 309.5, 150, 174, (125, 105), 87, 45))),
-                  "ʈ.sc": ("attach", "t.sc", ("s", [(-BIG, -BIG, BIG, 110)],
-                                              retroflex(521.5, 521.5, 150, 174, (125, 105), 87, 45))),
+                  "ɽ.sc": ("attach", "r.sc", Tail("r.sc", 150, 150, ((-BIG, -BIG, 380.5, 110),), frame="s", **SC_TAIL)),
+                  "ʈ.sc": ("attach", "t.sc", Tail("t.sc", 150, 150, ((-BIG, -BIG, BIG, 110),), frame="s", **SC_TAIL)),
                   # ɻ: ɹ's stem run on below the baseline at its own width and
                   # curled right, both edges straight on from the stem's at the
                   # cut (273-415 upright; this frame is that plus 136.5, a line
@@ -514,8 +523,8 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # Was 110 with the left edge tapered into it (2026-11-25, a step
                   # on the downstroke); the designer, 2026-11-26: the left edge
                   # straight, the hook rounder, as the Bold Italic's
-                  "ɻ": ("attach", "uni0279", ("x", [(425, -BIG, BIG, 200), (545, 200, BIG, 400)],
-                                              retroflex(480.5, 480.5, 250, 121, (132, 116), 60, 40))),
+                  "ɻ": ("attach", "uni0279", Tail("uni0279", 250, 250, ((-55.5, -BIG, BIG, 200), (81, 200, BIG, 400)),
+                                                   pick=1, r=(132, 116), th=40, start=TAIL_START)),
                   # the last stem or leg running on below the baseline (the
                   # exit stroke cut away) and curling to the left
                   "ң": ("attach", "uni043D", ("x", [(700, -BIG, BIG, 250), (950, -BIG, BIG, 450)],
@@ -582,8 +591,7 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   "ʋ": ("curl", "u", ("x", [(700, 700, BIG, BIG)],
                                       {"at": ("y", 700, "last"), "dir": 90, "turn": "ccw", "r": (120, 110),
                                        "sweep": 200, "ball": None, "t": (120, 42), "edges": True})),
-                  "ʈ": ("attach", "t", ("x", [(-BIG, -BIG, BIG, 300), (313, -BIG, BIG, 600)],
-                                        retroflex(230, 230, 350, 140, (110, 100), 58, 40))),
+                  "ʈ": ("attach", "t", Tail("t", 400, 350, ((-BIG, -BIG, BIG, 300), (83, -BIG, BIG, 600)), **LOWER_TAIL)),
                   # the left stem curling over to the left, as on Ɓ; W's right arm to the right
                   "Ɦ": ("curl", "H", ("c", [(-BIG, 1300, 700, BIG)],
                                       {"at": ("y", 1300, "first"), "dir": 90, "turn": "ccw", "r": (200, 150),

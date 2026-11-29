@@ -291,6 +291,12 @@ changed, when it no longer holds; after a build `generate` runs
 corners, specks, pinholes, fix, smooth_curves, side bearings): before
 that it lacked smooth_curves and a trial disagreed with the run.
 A band may be a callable, `band(up, source, name)` (`scripts/recipe_bands.py`).
+The Italic's own recipes take one too (`make_italic.derive_stage` calls it
+in its upright frame, 2026-11-29); to measure what such a band reads,
+`MYIA_DUMP_ITALIC_FRAME=build/only_glyph/frame-Italic-recipes.ufo` with a
+`make only STYLE=Italic` run saves that frame after each pass (`-late` for
+the small caps' pass), with the order the recipes were made in (lib
+`org.myiadidot.frameMade`): a base made in the same pass is final there.
 Not every letter of the recipes runs through rederive (ƈ is stroked
 elsewhere and differs): test a family before using it.
 

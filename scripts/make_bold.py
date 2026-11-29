@@ -1191,7 +1191,8 @@ def attached_small(source, font, italic):
 
     changed = []
     for ch, op, base, band in recipes(italic):
-        if op != "attach" or band[1]:
+        # (a measured band, recipe_bands: a line and a curl, no glyph scaled)
+        if op != "attach" or callable(band) or band[1]:
             continue
         scales = [min(abs(sx), abs(sy)) for piece, _, _, (sx, sy, *_) in band[2]
                   if piece not in ("rect", "line", "poly", "counter", "curl")]

@@ -6,7 +6,9 @@ edges, in the upright frame, stay within TOL of where they stand at the
 line's top, down to -40 (above every curl's start). When a band copied
 numbers that had gone stale, the build pulled the stem onto the stale
 line: the Bold Italic's Ʈ Ɽ ʈ.sc leaned 8-10 units, ɽ.sc's left edge 40-60
-(2026-11-27); measured, all are within 2.
+(2026-11-27); measured, all are within 2. The Italic's (2026-11-29): its
+small caps' tails stood 4-8 units wider than t.sc's and r.sc's stems; read,
+within 1.
 """
 
 import math
@@ -29,15 +31,23 @@ NOT_STRAIGHT = {"ɳ": "n's leg tapers in the italics, and the faired tail goes o
                      "edge from 300 to -30, the same before and after the band read it, 2026-11-27)"}
 
 
-def tails():
-    from data_bold_italic import ITALIC_BOLD_RECIPES
+def tails(style="BoldItalic"):
+    if style == "Italic":  # (made in make_italic.derive_stage, 2026-11-29)
+        from data_italic import ITALIC_RECIPES as recipes
+    else:
+        from data_bold_italic import ITALIC_BOLD_RECIPES as recipes
 
-    return {ch: band for ch, (_, _, band) in ITALIC_BOLD_RECIPES.items() if isinstance(band, Tail)}
+    return {ch: band for ch, (_, _, band) in recipes.items() if isinstance(band, Tail)}
 
 
 @pytest.fixture(scope="module")
 def bold_italic():
     return ufoLib2.Font.open(ROOT / "sources/MyiaDidot-BoldItalic.ufo")
+
+
+@pytest.fixture(scope="module")
+def italic():
+    return ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Italic.ufo")
 
 
 def lean(font, ch, band, bottom=-40):
@@ -68,3 +78,29 @@ def test_tail_stem_runs_straight(bold_italic, ch):
     y, left, right = lean(bold_italic, ch, tails()[ch])
     assert max(abs(left), abs(right)) <= TOL, (
         f"{ch}: at y {y} the stem's edges {left:+.0f} / {right:+.0f} off where they stand at the line's top")
+
+
+@pytest.mark.parametrize("ch", sorted(tails("Italic")))
+def test_italic_tail_stem_runs_straight(italic, ch):
+    y, left, right = lean(italic, ch, tails("Italic")[ch])
+    assert max(abs(left), abs(right)) <= TOL, (
+        f"{ch}: at y {y} the stem's edges {left:+.0f} / {right:+.0f} off where they stand at the line's top")
+
+
+@pytest.mark.parametrize("ch", sorted(tails("Italic")))
+def test_italic_tail_as_its_base(italic, ch):
+    """the tail's stem as wide as its base's where the base runs straight
+    (the copied widths had gone stale: ʈ.sc 16 over t.sc's, 2026-11-29)"""
+    band = tails("Italic")[ch]
+    cmap = {u: g.name for g in italic for u in g.unicodes}
+    name = derive.resolve(cmap, ch)
+    slant = math.tan(math.radians(-italic.info.italicAngle))
+    up = ufoLib2.Font()
+    for n in (name, band.base):
+        up[n] = italic[n].copy()
+        shear(up[n], -slant)
+    y = max(band.top, band.stem_y) if ch != "ɽ" else band.top
+    mine = min(derive.stems_at(up, name, y), key=lambda r: abs(r[0] - derive.stems_at(up, band.base, y)[band.pick][0]))
+    base = derive.stems_at(up, band.base, y)[band.pick]
+    assert abs((mine[1] - mine[0]) - (base[1] - base[0])) <= TOL, (
+        f"{ch}: at y {y} the stem {mine[1] - mine[0]:.0f} wide, {band.base}'s {base[1] - base[0]:.0f}")

@@ -131,7 +131,9 @@ Moved from CLAUDE.md (its ground rules apply).
 - Recipe bands (2026-11-27): tests/test_recipe_bands.py holds each family
   of `scripts/recipe_bands.py` to its rule; the tails' stems run straight
   from the line's top to -40 within 3 units (ɳ exempt: n's leg tapers;
-  ɖ read on its right edge only, d's bowl meets the left).
+  ɖ read on its right edge only, d's bowl meets the left). The Italic's
+  (2026-11-29): the same, and each tail's stem as wide as its base's
+  within 3 (its small caps' had stood 4-8 wider).
 - Contour direction (2026-11-24): tests/test_winding.py holds every style
   to the Regular's (outsides clockwise, counters counter-clockwise, each
   contour by its depth; `scripts/winding.py UFO ...` lists what winds

@@ -16,7 +16,10 @@ depth, the style's curl) is one constant.
 
 Tail: a base's stem or leg run on below a cut and curled through 170 degrees
 into a ball, right (ccw) for the retroflex tails (ɖ ɭ ɳ ʈ ɻ Ɽ Ʈ ɽ.sc ʈ.sc),
-left (cw) for the Cyrillic descenders. Family rule: the ball as heavy as the
+left (cw) for the Cyrillic descenders. Used by the Bold Italic
+(data_bold_italic) and the Italic (data_italic, made in
+make_italic.derive_stage; its radii its own per size, not scaled from a
+reference). Family rule: the ball as heavy as the
 tail's stroke (half of it as a radius), the depth the source glyph's (the
 Bold Italic keeps the Italic's, as the Bold the Regular's: the designer,
 2026-11-26, option A).
@@ -52,7 +55,9 @@ class Tail:
 
     The ring's lowest point lies b + t_h / 2 below the curl's start (b its
     vertical radius, t_h the hairline across), for either turn: the curl
-    starts at -(depth - b - t_h / 2), rounded away from zero."""
+    starts at -(depth - b - t_h / 2), rounded away from zero; or at `start`
+    (the Italic's tails all start at -150, their depths following from their
+    radii)."""
 
     base: str
     stem_y: float
@@ -65,6 +70,7 @@ class Tail:
     th: float | None = None  # a hairline of its own
     ball: float | None = None  # a ball of its own (a radius)
     depth: float | None = None  # the family's depth; None: the source glyph's
+    start: float | None = None  # where the curl starts, in place of a depth (the Italic: -150)
     turn: str = "ccw"  # ccw: curling right (retroflex); cw: left (descenders)
 
     def stem(self, up):
@@ -107,7 +113,10 @@ class Tail:
         x, w = round(x * 2) / 2, round(w * 2) / 2  # (the recipes' half units)
         r, th, ball = self.curl(w)
         drawn_th = th * (stems if th >= 100 else hairs)  # (as derive.attach scales it)
-        y = -math.ceil(round(self.depth_of(source, name)) - r[1] - drawn_th / 2)
+        if self.start is not None:
+            y = self.start
+        else:
+            y = -math.ceil(round(self.depth_of(source, name)) - r[1] - drawn_th / 2)
         boxes = [(rel(x0, x), y0, rel(x1, x), y1) for x0, y0, x1, y1 in self.cuts]
         curl = {"at": ("pt", x, y, w), "dir": 270, "turn": self.turn, "r": r,
                 "sweep": 170, "ball": ball, "t": (w, th)}

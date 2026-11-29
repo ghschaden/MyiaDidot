@@ -233,6 +233,8 @@ def attachment_reference(font, source, band, slant):
     """
     import derive
 
+    if callable(band):  # measures its base (recipe_bands.Tail): drawn pieces only, no glyph to add
+        return None
     _, cuts, pieces, *_ = band
     inputs = {piece[0] for piece in pieces if piece[0] in font}
     if not inputs:

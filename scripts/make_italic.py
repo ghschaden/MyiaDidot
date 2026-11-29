@@ -35,6 +35,7 @@ cuts (MADE_WITH) changed, the kept glyphs are listed to be looked at again.
 import argparse
 import copy
 import math
+import os
 import re
 import subprocess
 import sys
@@ -58,6 +59,7 @@ from data_italic import (
     ANCHOR_SOURCES,
     AX,
     AY,
+    CAP_TAIL,  # noqa: F401  (the tails' Tail bands, read through ITALIC_RECIPES)
     CAP_WEIGHT,
     GREEK_CAP_SAMPLES,
     HORN_NUDGE,
@@ -88,6 +90,7 @@ from data_italic import (
     LETTER_JOIN,
     LETTERS,
     LOWER_ALONG,
+    LOWER_TAIL,  # noqa: F401  (the tails' Tail bands, read through ITALIC_RECIPES)
     MADE_WITH,
     MATH_SIGNS,
     NO_TRANSPLANT,
@@ -102,6 +105,8 @@ from data_italic import (
     SC_DRAFT_SIDES,
     SC_DRAFTED,
     SC_LEVEL_GAIN,
+    SC_TAIL,  # noqa: F401  (the tails' Tail bands, read through ITALIC_RECIPES)
+    TAIL_START,  # noqa: F401  (the tails' Tail bands, read through ITALIC_RECIPES)
     TRANSPLANT,
     TUNED_AX,
     TUNED_AY,
@@ -1444,9 +1449,11 @@ def derive_stage(font, regular, late=False, kept=()):
         if source not in up:
             failed.append(f"{ch}: no {source}")
             continue
-        capital = band == "c" or (isinstance(band, tuple) and band[:1] == ("c",))
         old = up[name]
         try:
+            if callable(band):  # measured on the Italic's own glyphs (recipe_bands)
+                band = band(up, font, name)
+            capital = band == "c" or (isinstance(band, tuple) and band[:1] == ("c",))
             if build_own(up, ch, op, source, band, name, resolve):
                 pass
             elif op == "stem":
@@ -1519,6 +1526,13 @@ def derive_stage(font, regular, late=False, kept=()):
         up[name].lib[DRAFT_KEY] = True
         put(font, up, name, "derived")
         made.append(ch)
+    if os.environ.get("MYIA_DUMP_ITALIC_FRAME"):
+        # the Italic upright as its recipes met it, each pass, for measuring a
+        # recipe's base (recipe_bands; the saved font is respaced and weighted
+        # later), with the order they were made in
+        up.lib["org.myiadidot.frameMade"] = made
+        up.save(os.environ["MYIA_DUMP_ITALIC_FRAME"].replace(".ufo", "-late.ufo" if late else ".ufo"),
+                overwrite=True)
     return made, failed, later
 
 
