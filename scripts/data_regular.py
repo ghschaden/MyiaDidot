@@ -104,13 +104,15 @@ RECIPES = [
     ("Ƚ", "bar", "L", ("c",)),
     ("ƚ", "bar", "l", ("x",)),
     ("Ɉ", "bar", "J", ("c",)),
-    ("ɉ", "bar", "j", ("x",)),
+    ("ɉ", "bar", "j", ("x", None, "all", (190, 190))),
     # (the bar op stops at the ink, which for ȷ ends at the stem: drawn across)
     ("ɟ", "lines", "uni0237", ("x", 56, [(70, 414, 570, 470)])),
     ("Ɍ", "bar", "R", ("c", 360, "first")),
     ("ɍ", "bar", "r", ("x", None, "first")),
     ("Ᵽ", "bar", "P", ("c", 360)),
-    ("ᵽ", "bar", "p", ("x", -290)),
+    # ᵽ: across the bowl at the bar height, as Charis and Noto (2026-11-27,
+    # T12; it crossed the descender at -290)
+    ("ᵽ", "bar", "p", ("x", None, "all", (120, 100))),
     ("Ǥ", "bar", "G", ("c", 260, "last")),
     # ǥ: the bar across the whole lower loop at its middle, standing out on
     # both sides, as in Charis, EB Garamond, Noto and Libertinus (across
@@ -132,7 +134,7 @@ RECIPES = [
     ("ⱥ", "slash", "a", ("x", "box", 0.1, -80, 0.9, 980)),
     ("Ȼ", "slash", "C", ("c", "box", 0.25, -120, 0.8, 1580)),
     ("ȼ", "slash", "c", ("x", "box", 0.2, -100, 0.8, 1000)),
-    ("Ⱦ", "slash", "T", ("c", "box", 0.25, -80, 0.75, 1434)),
+    ("Ⱦ", "slash", "T", ("c", "box", 0.25, -80, 0.791, 1560)),
     ("ⱦ", "slash", "t", ("x", "box", 0.05, -80, 0.95, 960)),
     ("ƛ", "slash", "lambda", ("x", "short", 1150, 560, 30, "first")),
     # with a middle tilde
@@ -317,15 +319,16 @@ RECIPES = [
     ("Ʋ", "curl", "U", ("c", [(1000, 1000, BIG, BIG)],
                         {"at": ("y", 1000, "last"), "dir": 90, "turn": "ccw", "r": (240, 400),
                          "sweep": 160, "ball": None, "t": (64, 64)})),
-    ("ƴ", "curl", "y", ("x", [(660, 700, 1000, BIG)],
-                        {"at": ("y", 700, "last"), "dir": 70.7, "turn": "cw", "r": 200,
+    ("ƴ", "curl", "y", ("x", [(660, 723, 1000, BIG)],
+                        {"at": ("y", 723, "last"), "dir": 70.7, "turn": "cw", "r": 200,
                          "sweep": 140, "ball": None}, 1080)),
     ("Ƴ", "curl", "Y", ("c", [(960, 1150, 1460, BIG)],
                         {"at": ("y", 1150, "last"), "dir": 63.4, "turn": "cw", "r": 200,
                          "sweep": 140, "ball": None})),
     # ȷ's tail at the width of N's thin left stem (64 of ȷ's 164), centred on it
-    ("Ɲ", "attach", "N", ("c", [(90, -BIG, 590, 60)],
-                          [("uni0237", J_TAIL, (320, 100), (64 / 164, 0.6, 326, 80))])),
+    ("Ɲ", "curl", "N", ("c", [(90, -BIG, 590, 60)],
+                        {"at": ("y", 60, "first"), "dir": 270, "turn": "cw", "r": (170, 330),
+                         "sweep": 160, "ball": None, "t": (64, 64)})),
     ("Ƈ", "curl", "C", ("c", [(1100, 900, BIG, BIG)],
                         {"at": ("x", 1080), "dir": 70, "turn": "cw", "r": 170,
                          "sweep": 145, "ball": None})),
@@ -400,11 +403,23 @@ RECIPES = [
                           [("uni0237", (-BIG, -BIG, BIG, 300), (320, -150),
                             (216 / 164, 216 / 164, 1159.5, 200, 35.6))], 1598)),
     ("ʝ", "attach", "j", ("x", [], [("line", ((-40, -520), (560, -170), 50), (0, 0), (1, 1, 0, 0))])),
-    # Ʝ: the stem of J run down into the tail of ȷ (widened to the stem), crossed the same way
-    ("Ʝ", "attach", "J", ("c", [(-BIG, -BIG, BIG, 250), (-BIG, -BIG, 440, 460)],
-                          [("rect", (458, -110, 666, 260), (0, 0), (1, 1, 0, 0)),
-                           ("uni0237", (-BIG, -BIG, BIG, -100), (238, -100), (1.27, 1, 458, -100)),
-                           ("line", ((60, -540), (900, -170), 60), (0, 0), (1, 1, 0, 0))])),
+    # Ʝ (2026-11-27, T12, the designer, as Charis and Noto): one stroke, J's
+    # stem running down into a loop on its left (curling down, up the left,
+    # over the top) and on down to the right as a straight stroke crossing
+    # the stem, ending on the baseline. It was J run into ȷ's descender,
+    # crossed by a line.
+    ("Ʝ", "attach", "J", ("c", [(-BIG, -BIG, BIG, 420)],
+                          [("rect", (458, 150, 666, 440), (0, 0), (1, 1, 0, 0)),
+                           # the loop about the size of J's own hook (the designer: as a
+                           # J, the stroke run on over the stem), the stem running into
+                           # it at its full width (its edges the loop's: 2026-11-29, a
+                           # thinner loop set under the stem looked narrower than it),
+                           # its left side where J's ball is
+                           ("curl", {"at": ("pt", 562, 161, 208), "dir": 270, "turn": "cw", "r": (189, 167),
+                                     "sweep": 320, "ball": "end", "t": (208, 44)}, (0, 0), (1, 1, 0, 0)),
+                           # on along the curl's tangent where it ends (40 degrees on the
+                           # ring), tapering from 130 to 64 (the designer: its end finer)
+                           ("poly", [(471, 223), (565, 313), (768, 51), (722, 7)], (0, 0), (1, 1, 0, 0))])),
     # the rhotic hook, and ɚ ɝ with it
     # ˞ rises from the letter and curls over to the right, like the ear of r
     ("˞", "curl", "space", ("x", [], {"at": ("pt", 60, 560, 56), "dir": 75, "turn": "cw",
@@ -415,8 +430,10 @@ RECIPES = [
     ("ɝ", "attach", "ɜ", ("x", [], [("uni02DE", (-BIG, -BIG, BIG, BIG), (60, 560),
                                       (1, 1, 660, 640))], 812 + 300)),
     # ɬ: l with a belt, a small ring (the degree sign) and its tail across
+    # (the ring at 0.43, its centre on the stem's left edge: at 0.45 it stood
+    # 5 past the right edge, a bump; moved left, a ledge where it meets the stem)
     ("ɬ", "attach", "l", ("x", [], [("degree", (-BIG, -BIG, BIG, BIG), (576, 1118),
-                                      (0.45, 0.45, 220, 760)),
+                                      (0.43, 0.43, 220, 760)),
                                      ("rect", (220, 590, 564, 646), (0, 0), (1, 1, 0, 0))], 640)),
     # Ɬ: L with ɬ's belt, its ring at half the cap height on the stem's
     # left edge, a little larger for the capital's stem
@@ -645,7 +662,16 @@ RECIPES = [
     ("ƭ.sc", "enlarge", "Ƭ", ("O", "o.sc")),
     ("ƙ.sc", "enlarge", "Ƙ", ("O", "o.sc")),
     ("ɲ.sc", "enlarge", "Ɲ", ("O", "o.sc")),
-    ("ʝ.sc", "enlarge", "Ʝ", ("O", "o.sc")),
+    # ʝ.sc (2026-11-29, T12): Ʝ's one stroke drawn on j.sc (stem 354-530 in
+    # the build frame, its ball's left at 70), the stem running into the
+    # loop at its full width; enlarged from Ʝ the strokes stayed heavy as
+    # the shape shrank and the counter closed to a slit
+    ("ʝ.sc", "attach", "j.sc", ("s", [(-BIG, -BIG, BIG, 300)],
+                                [("rect", (354, 100, 530, 320), (0, 0), (1, 1, 0, 0)),
+                                 ("curl", {"at": ("pt", 442, 115, 176), "dir": 270, "turn": "cw",
+                                           "r": (153, 115), "sweep": 320, "ball": "end", "t": (176, 40)},
+                                  (0, 0), (1, 1, 0, 0)),
+                                 ("poly", [(371, 150), (441, 228), (609, 41), (575, 3)], (0, 0), (1, 1, 0, 0))])),
     ("ϗ.sc", "enlarge", "Ϗ", ("O", "o.sc")),
     # saltillo: the straight quote with its top at the small-cap height, as
     # ꞌ has it at the x-height and Ꞌ at the cap height
@@ -693,6 +719,10 @@ SPACING = {
     "ɚ": (0, -110), "ʂ": (-55, 0), "ʃ": (-145, -140), "ʒ": (145, 0), "ƴ": (0, 160),
     "Ɓ": (340, 0), "Ɗ": (340, 0), "Ƥ": (340, 0), "Ɦ": (340, 0), "Ƭ": (-235, 0), "Ƈ": (0, -125), "ƈ.sc": (0, -85), "Ƙ": (0, -105),
     "Ʀ": (0, -85), "Ʋ": (0, -80),
+    # ɉ's bar out right as in Charis and Libertinus, ᵽ's across the bowl
+    # standing out right as in Charis and Noto, Ɲ's hook grown left
+    # (the designer, 2026-11-27, T12): room for both
+    "ɉ": (0, 60), "ᵽ": (0, 60), "Ɲ": (90, 0),
     "Қ": (0, -125), "қ": (0, -95), "Җ": (0, -125), "җ": (0, -100), "Ҳ": (0, -130), "ҳ": (0, -115),
 }
 

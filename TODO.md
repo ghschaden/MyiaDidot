@@ -1245,6 +1245,37 @@ alongside, each when the phase that needs it comes up.
       sheets: design (dated verdict, kept), or mended in the recipe; then,
       if the verdicts make it worth it, the accepted ones as a list that
       only shrinks, as the curvature runs.
+      - [x] The Regular's 26, the designer 2026-11-27/29 (sheets
+            build/pending/t12-regular-forms.pdf, t12-regular-J-crossed-tail.pdf,
+            t12-generated-styles.pdf, t12-J-fifth-round.pdf, Myia before
+            and after beside Charis, Libertinus, Noto): 19 kept
+            as drawn (the middle tildes ɫ ᵭ ᵮ ᵱ ᵲ ᵵ ᵳ, ƚ, ⱦ, ɜ ɞ ₦ ₿ Ɠ ƈ ү ǂ,
+            ƛ λ); 7 mended in data_regular.py and remade by
+            scripts/t12_regular_forms.py: ɉ's bar longer, centred; ᵽ's
+            bar across the bowl at bar height; Ⱦ's slash out above the top
+            (its step gone); ƴ's hook top level with the serif (884); Ɲ a
+            curl at N's hairline, bigger; ɬ's ring 0.43 (a bump in the
+            stem's right edge); Ʝ one stroke as Charis, the stem running
+            at full width into a loop about the size of J's hook, on over
+            and down across the stem, the tail tapering to the baseline
+            (five rounds: J with a stroke, I with a foot and a low o, a
+            loop narrower than the stem were refused). ɲ.sc follows; ʝ.sc
+            drawn the same way on j.sc (enlarged, its counter closed). The drawn Bold ƴ Ɲ
+            ɲ.sc and Bold Italic ʝ.sc released to follow. The Bold
+            (data_bold.py, 2026-11-29): Ʝ and ʝ.sc their own recipes on
+            the Bold J and j.sc, the stem at full width into the loop
+            (emboldened or enlarged, the loop's counter closed to a slit), ɲ.sc its own on n.sc (Ɲ's hairline
+            curl; enlarged from the emboldened Ɲ its hook pinched), ᵽ
+            rebuilt on the Bold p (joined from the Regular's, the bar
+            stood 58 past the bowl, a step; kinks in the split counter).
+            Their numbers in rederive's frame, 19 right of the saved
+            font. The Italic's and Bold Italic's ɉ ᵽ ƴ Ɲ Ʝ are their own
+            recipes, untouched: for their own sorting (below). Ʝ's baseline:
+            Charis and Aporetic keep it on the line with their J, Noto and
+            Fira hang it below with theirs; Myia's J is on the line.
+      - [ ] The Italic's 35, the Bold's 26, the Bold Italic's 24 (many
+            of them the Regular's families carried through the generators:
+            run reference_sides.py again after the generate first).
 
 ### Tools the phases need (made in their phase, listed here to see them together)
 

@@ -208,6 +208,9 @@ matching `docs/2026-MM/*-review-*.md` (docs/INDEX.md) or in FONTLOG.txt's append
 - sign-clearance-open-close-2026-11-13.pdf
 - sign-clearance-text-2026-11-13.pdf
 - superior-clearance-text-2026-11-13.pdf
+- t12-J-fifth-round-2026-11-29.pdf
+- t12-generated-styles-2026-11-29.pdf
+- t12-regular-forms-2026-11-29.pdf
 - w-italics-2026-11-14.pdf
 - w-lowercase-2026-11-14.pdf
 - y-arm-candidates-2026-11-13.pdf

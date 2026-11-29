@@ -79,8 +79,10 @@ def test_bold_belts_keep_spacing_and_follow_final_base(name, base):
     respaced(before)  # (recorded at the Bold's cut)
     # ɬ a unit narrower: l's stem weighted to n's (phase 6 step C, 2026-11-19);
     # ɬ Ɬ a unit narrower again: the Italic's ring has its extremes split at
-    # the shear (out of POINT_REPAIRS, 2026-11-22; the shaping report reviewed)
-    assert glyph.width == before.width + {'uni026C': -2, 'uniA7AD': -1}.get(name, 0)
+    # the shear (out of POINT_REPAIRS, 2026-11-22; the shaping report reviewed);
+    # ɬ a unit wider again: the Regular's ring at 0.43, no longer past l's
+    # right edge (T12, 2026-11-29)
+    assert glyph.width == before.width + {'uni026C': -1, 'uniA7AD': -1}.get(name, 0)
     # (ɬ's anchors up to 20 across from the fixture's: l's stem weighted, step C;
     # Ɬ's one unit, with its width, 2026-11-22)
     slack = 20 if name == 'uni026C' else 1

@@ -36,7 +36,7 @@ BOLD_KEEP_WHOLE = {
     "uni019D": "Ɲ: the hook thin, a speck of the foot serif left",
     "uni01B3": "Ƴ: a stub of the arm's serif left apart from the hook",
     "uni027B": "ɻ: a notch beside the stem at the cut",
-    "uniA7B2": "Ʝ: a step at the foot of the stem",
+    # (Ʝ: its own recipe since 2026-11-29, BOLD_RECIPES)
     "uni01C2": "ǂ: the bars at the Regular's length, 0.85 of its advance",
     "uni01B4": "ƴ: y's arms thinner than the Bold y's under the curl's cut",
     "uni027A": "ɺ: l's stem at the Regular's width, a step where it meets ɹ's",
@@ -57,10 +57,17 @@ BOLD_REBUILD = {
     # back (ɦ.sc 360,1004 13 past) and the stem leaned from 638
     "uni01A5.sc": "ƥ.sc: enlarged from the Bold's Ƥ",
     "uni0266.sc": "ɦ.sc: enlarged from the Bold's Ɦ",
+    # (T12, 2026-11-29) emboldened from the Regular's, the loop's counter
+    # closed to a slit (ʝ.sc) and the hook's nearly (ɲ.sc)
+    # (enlarged from the Bold's Ʝ Ɲ the strokes stay heavy as the shape
+    # shrinks: the same slit; drawn on the Bold's small caps instead)
+    "uni029D.sc": "ʝ.sc: its own recipe (BOLD_RECIPES), on the Bold's j.sc",
+    "uni0272.sc": "ɲ.sc: its own recipe (BOLD_RECIPES), on the Bold's n.sc",
     # ʔ is the ?'s head on ı's stem and serif (derive.glottal_stem,
     # 2026-11-24): a combined shape, made of the Bold's ? and ı, not
     # emboldened whole
     "uni0294": "ʔ: the Bold's ? on the Bold's ı",
+    "uni1D7D": "ᵽ: its own recipe (BOLD_RECIPES), the bar across the Bold p's bowl; joined from the Regular's, it stood 58 past the bowl, a step",
     # and what is made of it, from the Bold's ʔ (emboldened from the
     # Regular's they kept 51-55 % of it: checks.base)
     "uni0295": "ʕ: the Bold's ʔ mirrored",
@@ -128,6 +135,38 @@ BOLD_RECIPES = {
     # (by the Regular's numbers the ʒ's spur stood inside the heavier stem,
     # its leaning edge the stem's right edge, 2026-11-09)
     "ɮ": ("attach", "l", "lezh_band"),
+    # ʝ.sc (2026-11-29, T12): Ʝ's one stroke on the Bold j.sc (in
+    # rederive's frame, 19 right of the saved font: stem 347-619), the stem
+    # running into the loop at its full width (a thinner loop set under it
+    # looked narrower than the stem: the designer), the loop wide enough
+    # for its counter, the stroke leaving it at 48 degrees on the ring (33
+    # from level: steeper, it stayed inside the heavy stem; at 40 the tail
+    # came out stubby, a dip beside the loop), tapering from 170 to 84
+    "ʝ.sc": ("attach", "j.sc", ("s", [(-10000, -10000, 10000, 300)],
+                                [("rect", (347, 140, 619, 320), (0, 0), (1, 1, 0, 0)),
+                                 ("curl", {"at": ("pt", 483, 140, 272), "dir": 270, "turn": "cw", "r": (186, 135),
+                                           "sweep": 312, "ball": "end", "t": (272, 50), "lead": 0}, (0, 0), (1, 1, 0, 0)),
+                                 ("poly", [(375, 169), (467, 311), (773, 60), (727, -10)], (0, 0), (1, 1, 0, 0))])),
+    # ɲ.sc (2026-11-29, T12): Ɲ's hairline curl under the Bold n.sc's thin
+    # left stem (253-309 in the frame), the foot serif (64-498) cut away
+    "ɲ.sc": ("curl", "n.sc", ("s", [(40, -10000, 520, 55)],
+                                {"at": ("y", 70, "first"), "dir": 270, "turn": "cw", "r": (135, 250),
+                                 "sweep": 160, "ball": 60, "t": (56, 56)})),
+    # ᵽ (2026-11-29, T12): the Regular's bar across the bowl, at the Bold's
+    # bar weight (64); from the Regular's recipe its right end stood 58 past
+    # the bowl, a step
+    "ᵽ": ("bar", "p", ("x", None, "all", (120, 110), 64)),
+    # Ʝ (2026-11-29, T12): the Regular's one stroke on the Bold J (in
+    # rederive's frame, 19 right of the saved font: stem 455-761):
+    # emboldened whole, the loop's counter closed to a slit. The stem running
+    # into the loop at its full width (306), the loop wide enough for its
+    # counter, the stroke leaving it at 48 degrees (clear of the heavier
+    # stem), tapering from 190 to 96 to the baseline
+    "Ʝ": ("attach", "J", ("c", [(-10000, -10000, 10000, 420)],
+                          [("rect", (455, 171, 761, 440), (0, 0), (1, 1, 0, 0)),
+                           ("curl", {"at": ("pt", 608, 171, 306), "dir": 270, "turn": "cw", "r": (208, 169),
+                                     "sweep": 312, "ball": "end", "t": (306, 60), "lead": 0}, (0, 0), (1, 1, 0, 0)),
+                           ("poly", [(483, 220), (595, 374), (933, 68), (877, -10)], (0, 0), (1, 1, 0, 0))])),
 }
 
 # Capitals with f's hook mirrored on their stem (up-left): the stem's outer
@@ -191,6 +230,15 @@ BOLD_SIDEBEARINGS = {"t": (0, -40), "uni0433": (0, 34), "uni0454": (0, 30), "uni
                      "uni018A": (-80, 0), "uni027D": (-65, 0),
                      "uni2C72": (0, -85), "uni01A4": (-80, 0), "uni028B": (0, -45), "uni0272": (-50, 0),
                      "uni04AF": (-45, 0), "uni01B4": (0, 50),
+                     # ᵽ's bar across the bowl (T12, 2026-11-29): room past its end
+                     "uni1D7D": (0, 30),
+                     # ɲ.sc on n.sc (T12): rederive set it within its ink (-66, -38);
+                     # the hook clear on the left, n.sc's right side
+                     "uni0272.sc": (136, 40),
+                     # Ʝ ʝ.sc (T12): the loop wider than J's hook, the stem running into it;
+                     # ʝ.sc's tail 4 from its advance (with 30 the letter stood 1.22 of
+                     # the Regular's, over the width check's 1.19)
+                     "uniA7B2": (40, 0), "uni029D.sc": (44, -50),
                      # N and n.sc: their hairline uprights, emboldened by AY, not
                      # AX, left them tight against H (H N 0.86 of H H, N H 0.83;
                      # h.sc n.sc 0.81, n.sc h.sc 0.79): brought back to the

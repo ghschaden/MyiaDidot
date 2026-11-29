@@ -151,8 +151,6 @@ uni01AE kink 1                   # 2026-11-08 approved local drawing; fewer exis
 uni01B2 extreme 1                # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 556,325 8 units past
 uni01B2 kink 1                   # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 249,436 4.5 degrees
 uni01B3 wobble 1                 # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1 against 0: 1623,1114 3 degrees
-uni01B4 smooth 1                 # joins the rounding to whole units broke kept smooth (make_bold.round_smoothly); bracket ends run on along their strokes: 791,699 2.3 degrees
-uni01B4 wobble 1                 # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1 against 0: 1279,713 4 degrees
 uni01B4.sc extreme 1             # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1054,863 10 units past
 uni01B4.sc wobble 1              # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1 against 0: 1282,800 3 degrees
 uni01B7 extreme 1                # 2026-10-16 known at the start (quality checks added): 515,671 22 units past
@@ -179,10 +177,7 @@ uni023C.sc kink 1                # Bold derived letters made of their Bold base 
 uni023C.sc smooth 1              # 2026-10-28: whole arcs faired in the Bold Italic (fair_arcs); round_smoothly moves both handles: 365,409 2.9 degrees
 uni023C.sc wobble 1              # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 1 against 0: 713,1058 5 degrees
 uni023E kink 1                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 993,1264 2.6 degrees
-uni023E wobble 1                 # 2026-10-27 Bold: a fitted curve keeps its source's bends (derive.embolden keep_bends): 1 against 0: 1108,1373 4 degrees
-uni023E zone 1                   # 2026-10-16 known at the start (quality checks added): top +8 from 1434
 uni0248 zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
-uni0249 step 2                   # 2026-10-27 step check added (checks.py step): a candidate to review: 465,474 11 units aside; 476,412 11 units aside
 uni0249.sc smooth 1              # 2026-10-27 Bold: the rounder way keeps smooth nodes smooth (φ), short edges run on into their curve's weight (ƒ), ψ the rounder way: 286,110 2.7 degrees
 uni0249.sc wobble 1              # contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 1 against 0: 264,61 17 degrees
 uni0249.sc zone 1                # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: top +4 from 1039
@@ -253,7 +248,7 @@ uni0292.sc smooth 1              # joins the rounding to whole units broke kept 
 uni0292.sc wobble 1              # 2026-10-28: whole arcs faired in the Bold Italic (fair_arcs); round_smoothly moves both handles: 2 against 0: 377,48 16 degrees; 370,44 16 degrees
 uni0298 zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -28 from 0
 uni029B step 1                   # 2026-11-08 ʛ at the x-height, made from ɠ.sc as ɢ from g.sc: ɢ's own findings (G's spur, curl slant): 708,301 62 units aside
-uni029D.sc kink 1                # 2026-11-24 the Regular's attach family mended (scripts/regular_attach.py): 113,-377 3.8 degrees
+uni029D.sc zone 1                # T12 (2026-11-29): ʝ.sc drawn on j.sc, the top j.sc's own (listed for j.sc and ɉ.sc): top +4 from 1039
 uni02B0 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 347,1033 4 degrees
 uni02B2 extreme 1                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 111,387 7 units past
 uni02B2 width 1                  # 2026-10-16 known at the start (quality checks added): 1.30 of the Regular's, usually 1.09
@@ -404,7 +399,6 @@ uni2C73 smooth 1                 # 2026-10-27 hook balls sized from the case's s
 uni2E0E wobble 1                 # 2026-11-24 wobble check read the same either way (each contour clockwise, lobes round the contour): a candidate to review: 1 against 0: 422,1206 53 degrees
 uniA78C stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 201 against 261 (0.77, lighter)
 uniA78C.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 194 against 273 (0.71, lighter)
-uniA7B2 kink 1                   # 2026-10-16 known at the start (quality checks added): 737,262 3.7 degrees
 uniA7B6 kink 4                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 509,1457 5.3 degrees; 927,1071 6.3 degrees; 1286,1465 4.6 degrees; 1292,-28 1.1 degrees
 uniA7B7.sc kink 1                # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 411,1059 3.6 degrees
 uniA7B7.sc smooth 1              # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 764,781 2.4 degrees
