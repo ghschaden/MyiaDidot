@@ -2189,13 +2189,33 @@ def curl(font, source, cuts, at, dir, turn, r, sweep, ball, t=None, lead=3, norm
         cut = path_op(to_path(None, rec=rec), path_op(to_path(None, rec=near), rect_path(-BIG, -BIG, BIG, BIG),
                                                        "INTERSECTION"), "INTERSECTION")
         hook = path_op(hook, cut, "DIFFERENCE")
-    elif not normal:
-        # on the parametric angle, as before 2026-11-22: kept where the ball
-        # on the normal ran into the stroke it curls back to and left a notch
-        # there (the Cyrillic descenders, data_italic.descender; the Bold
-        # Italic's ʋ)
+    elif normal == "parametric":
+        # on the parametric angle itself (the Bold Italic's ʋ: its ball hangs
+        # from the outer edge, and smooth_joins aligns on its nodes)
         bx = ocx + (a + tv / 2 - ball) * math.cos(end)
         by = ocy + (b + th / 2 - ball) * math.sin(end)
+    elif not normal:
+        # near the parametric angle, as before 2026-11-22: kept where the ball
+        # on the normal at the end ran into the stroke it curls back to and
+        # left a notch there (the Cyrillic descenders, data_italic.descender;
+        # the Bold Italic's ʋ, now "parametric"). Since 2026-11-29 tangent to the outer edge:
+        # on the parametric angle itself, with unequal radii, the circle
+        # crossed the edge (a kink of 3-4 degrees, and a stub where the
+        # crossing fell by the ring's cut end: every descender in both
+        # italics). The ball touches the outer edge at the point, 3 to 45
+        # degrees before the end, that puts its centre nearest the parametric one
+        A, B = a + tv / 2, b + th / 2
+        qx = ocx + (A - ball) * math.cos(end)
+        qy = ocy + (B - ball) * math.sin(end)
+
+        def centre(u):
+            nx, ny = math.cos(u) / A, math.sin(u) / B
+            nl = math.hypot(nx, ny)
+            return ocx + A * math.cos(u) - ball * nx / nl, ocy + B * math.sin(u) - ball * ny / nl
+        # (3 degrees before the end at least: touching at the end itself, the
+        # ring's cut corner fell on the ball's edge, a sliver of a unit: Җ)
+        us = [end - sign * math.radians(i / 10) for i in range(30, 451)]
+        bx, by = min((centre(u) for u in us), key=lambda q: math.hypot(q[0] - qx, q[1] - qy))
     else:
         # inside the end, tangent to the outer edge there: along that edge's
         # normal (on the parametric angle, with unequal radii, the circle

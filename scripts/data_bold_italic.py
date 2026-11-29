@@ -52,7 +52,9 @@ ITALIC_BOLD_UNJOINED = {"uni2C72": "Ⱳ: the curl's join tangled (53 nodes)"}
 # depth, 2026-11-26) 2.1-2.8 degrees off the tail's straight edges, split-faired;
 # ɽ.sc's band up through 120, where the shorter tail met r.sc's stem 1.1
 # degrees off its slant (the edge from stem to curl one curve)
-ITALIC_BOLD_JOINS = {"ɰ": (290, 305), "Ƈ": (1440, 1520), "Ɠ": (1470, 1520), "ү": (-130, -30, 25, 16, 1, True),
+# Җ (2026-11-29): its descender begun at the cut on Ж's leg, which narrows
+# on the left above it: a 6-degree corner there, faired
+ITALIC_BOLD_JOINS = {"Җ": (170, 240), "ɰ": (290, 305), "Ƈ": (1440, 1520), "Ɠ": (1470, 1520), "ү": (-130, -30, 25, 16, 1, True),
                      "ɽ.sc": (-130, 130, 25, 16, 1, True), "ʈ.sc": (-130, -70, 25, 16, 1, True),
                      # T12 (2026-11-29): the Italic's new ʂ (s's stroke turning
                      # down into the stem, 4-5 degree corners at 29 and -70) and
@@ -216,6 +218,10 @@ ITALIC_BOLD_REBUILD = {
 CURL_CAP = {"r": (205, 185), "sweep": 190, "ball": 105}
 CURL_ARM = {"r": (215, 195), "sweep": 190, "ball": 122}
 CURL_LOW = {"r": (185, 165), "sweep": 190, "ball": 90}
+# the Cyrillic descenders' Tail (Қ Җ җ ң, below): turning left from -150,
+# the ball half the stroke, on the curl's parametric angle
+BI_DESC = {"turn": "cw", "start": -150, "ball_of": 0.5, "normal": False}
+
 ITALIC_BOLD_RECIPES = {
     # ʉ: the bar on the Bold Italic's u (ITALIC_BOLD_REBUILD) as heavy and
     # long as emboldened, as ɨ's: the Italic's 56 and AY, its overhang
@@ -488,7 +494,7 @@ ITALIC_BOLD_RECIPES = {
     # eye closed to a slit; the stem tapered into it, a dead end)
     "ʋ": ("curl", "u", ("x", [(705, 700, 10000, 10000)],
                         {"at": ("y", 700, "last"), "dir": 90, "turn": "ccw", **CURL_LOW, "sweep": 105,
-                         "ball": 95, "t": (251, 62), "normal": False})),
+                         "ball": 95, "t": (251, 62), "normal": "parametric"})),
     # ⱳ: the Italic's, on the Bold Italic's arm, cut below where it flares
     # (1312-1404 at 600) and narrowing to the curl's stroke (a straight
     # stroke at the curl's width stepped 36 units aside of the arm at 645);
@@ -498,34 +504,36 @@ ITALIC_BOLD_RECIPES = {
                           [("poly", [(1314, 595), (1405, 595), (1378, 770), (1298, 770)], (0, 0), (1, 1, 0, 0)),
                            ("curl", {"at": ("pt", 1338, 770, 80), "dir": 92, "turn": "cw", "r": (165, 150),
                                      "sweep": 200, "ball": 95, "t": (80, 53), "lead": 6}, (0, 0), (1, 1, 0, 0))])),
-    # Қ Җ җ қ: the Italic's (data_italic.descender), on the Bold Italic's
-    # leg (its centre and weight at 200, where it is cut), the exit stroke
-    # cut away, the ball half the stroke (as there, so the curl's end has no
-    # step): emboldened whole, the curls closed on their strokes; the ball
-    # on the parametric angle (normal False, as in data_italic.descender)
-    "Қ": ("attach", "uni041A", ("c", [(900, -10000, 10000, 200), (1270, -10000, 10000, 450)],
-                                [("line", ((1057, 210), (1062, -150), 300), (0, 0), (1, 1, 0, 0)),
-                                 ("curl", {"at": ("pt", 1062, -150, 300), "dir": 270, "turn": "cw", "r": (195, 170),
-                                           "sweep": 170, "ball": 144, "t": (300, 60), "normal": False}, (0, 0), (1, 1, 0, 0))])),
-    "Җ": ("attach", "uni0416", ("c", [(1495, -10000, 10000, 200), (1900, -10000, 10000, 450)],
-                                [("line", ((1664, 210), (1669, -150), 318), (0, 0), (1, 1, 0, 0)),
-                                 ("curl", {"at": ("pt", 1669, -150, 318), "dir": 270, "turn": "cw", "r": (205, 175),
-                                           "sweep": 155, "ball": 134, "t": (318, 60), "normal": False}, (0, 0), (1, 1, 0, 0))])),
-    "җ": ("attach", "uni0436", ("x", [(975, -10000, 10000, 200), (1390, -10000, 10000, 450)],
-                                [("line", ((1090, 210), (1102, -150), 215), (0, 0), (1, 1, 0, 0)),
-                                 ("curl", {"at": ("pt", 1102, -150, 215), "dir": 272, "turn": "cw", "r": (150, 130),
-                                           "sweep": 170, "ball": 103, "t": (215, 55), "normal": False}, (0, 0), (1, 1, 0, 0))])),
+    # Қ Җ җ ң: the Italic's descenders (data_italic, Tail turning left) on
+    # the Bold Italic's legs, read where they run straight (recipe_bands,
+    # family 2, 2026-11-29; the copied centres stood 4-24 units off them in
+    # the frame rederive meets), the exit stroke cut away, the ball half the
+    # stroke (the family's rule: it touches both the ring's edges), on the
+    # parametric angle (normal False, derive.curl: tangent to the outer
+    # edge); emboldened whole, the curls closed on their strokes.
+    # Җ: its ball smaller and its sweep shorter (the ball ran into the
+    # descender, 2026-11-19; half the stroke closed the eye), so the ball
+    # on the parametric angle as before (tangent, a ball under half the
+    # stroke touches the outer edge alone: a sliver, wobbles of 58-70
+    # degrees once merged), its joins put in line by smooth_joins; read and
+    # begun at the cut (Ж's leg narrows on the left above it). ң: н's leg
+    # turns into its exit stroke below 250, so cut and read there, as the
+    # Italic's, upright (the copied lean 3 on an upright leg); its ring
+    # starts where the line ends (lead 0: their edges touched, a sliver)
+    "Қ": ("attach", "uni041A", Tail("uni041A", 250, 250, ((-157, -BIG, BIG, 200), (213, -BIG, BIG, 450)),
+                                    pick=1, frame="c", lean=5, r=(195, 170), th=60, **BI_DESC)),
+    "Җ": ("attach", "uni0416", Tail("uni0416", 200, 200, ((-169, -BIG, BIG, 200), (236, -BIG, BIG, 450)),
+                                    pick=3, frame="c", lean=5, r=(205, 175), th=60, sweep=155,
+                                    **{**BI_DESC, "ball": 134, "normal": "parametric"})),
+    "җ": ("attach", "uni0436", Tail("uni0436", 320, 320, ((-115, -BIG, BIG, 320), (300, -BIG, BIG, 450)),
+                                    pick=2, lean="leg", dir="line", r=(150, 130), th=55, **BI_DESC)),
+    # (қ is drawn, kept: its recipe as it was)
     "қ": ("attach", "uni043A", ("x", [(630, -10000, 10000, 200), (960, -10000, 10000, 450)],
                                 [("line", ((765, 210), (771, -150), 255), (0, 0), (1, 1, 0, 0)),
                                  ("curl", {"at": ("pt", 771, -150, 255), "dir": 270, "turn": "cw", "r": (170, 145),
                                            "sweep": 170, "ball": 122, "t": (255, 55), "normal": False}, (0, 0), (1, 1, 0, 0))])),
-    # ң: the Italic's, on the Bold Italic's н (the stem's centre 855 in the
-    # upright frame, 241 thick at the cut, its ball between қ's and җ's): by the Italic's numbers the
-    # stroke stood 40 units beside the stem, a step on either side
-    "ң": ("attach", "uni043D", ("x", [(675, -10000, 10000, 200), (1015, -10000, 10000, 450)],
-                                [("line", ((855, 210), (858, -150), 245), (0, 0), (1, 1, 0, 0)),
-                                 ("curl", {"at": ("pt", 858, -150, 245), "dir": 270, "turn": "cw", "r": (162, 139),
-                                           "sweep": 170, "ball": 114, "t": (245, 55), "normal": False}, (0, 0), (1, 1, 0, 0))])),
+    "ң": ("attach", "uni043D", Tail("uni043D", 260, 250, ((-180, -BIG, BIG, 250), (160, -BIG, BIG, 450)),
+                                    pick=1, r=(162, 139), th=55, lead=0, **BI_DESC)),
     # ɰ: the Bold Italic's ɯ, its last stem running down into ɥ's descender,
     # narrowed to that stem (216 at the cut, ɥ's 236): emboldened from the
     # Italic's ɰ, it was notched at the knees where ɯ is whole

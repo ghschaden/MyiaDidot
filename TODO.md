@@ -1706,6 +1706,71 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
          Sheet: proofs/2026-11/italic-tails-measured-2026-11-29.pdf;
          approved by the designer 2026-11-29 (ɭ ʈ's ball 70 with it), generated
          and committed. Family 1 done in both italics; next, family 2.
+      2. Cyrillic descenders (2026-11-29, approved by the designer,
+         generated and committed): Tail turning left (lean, dir, sweep, run_on, ball_of,
+         ball_min, normal, lead). Italic ң ҷ қ җ Қ Җ (ҳ keeps its numbers:
+         x's thin diagonal, no stem), Bold Italic Қ Җ җ ң (қ drawn, kept).
+         Each leg read where it runs straight, the line from the cut (н's
+         leg turns into its exit below 250: read at 260, cut at 250 in
+         both italics). Stale found: the Italic's Қ Җ stood 9 and 6 units
+         narrower than their legs below the cut (a step in), ҷ ң 4 and 3,
+         җ 6; the Bold Italic's copied centres 4-24 units off its legs
+         (hidden by derive.build drawing onto the base's nodes), ң's
+         copied lean 3 on an upright leg.
+         With it, first (the designer: A), the ball join (derive.curl,
+         normal False): the ball on the parametric angle crossed the
+         ring's outer edge (kinks of 3-4 degrees, a stub by the cut end on
+         every descender); now tangent to it 3-45 degrees before the end,
+         nearest the parametric centre; the family's ball half the stroke
+         (0.48 in the Italic: the ball grazed the inner edge, kinks). The
+         Bold Italic's ʋ keeps the old placement ("parametric").
+         Exceptions: the Bold Italic's Җ keeps its ball 134, sweep 155
+         and the parametric placement (half the stroke closed the eye; a
+         ball under half the stroke, tangent, touched the outer edge alone:
+         a sliver, and wobbles of 58-70 degrees once merged), its two
+         smooth_joins ball entries 17 right with its leg, its line begun at
+         the cut and the corner there faired (ITALIC_BOLD_JOINS 170..240,
+         a 6-degree wobble); ң's ring starts
+         where the line ends (lead 0: the edges touched, a sliver).
+         Scratch runs HEAD and new: Italic 7 glyphs differ, advances kept;
+         lint 51 -> 45 (six ball stubs), checks no new line; Bold Italic 4
+         differ (ң advance 1047 -> 1035: its right side now 10 under the
+         Italic's as н's, was 2 over; җ +1), lint 130 -> 127, wobbles Қ 4 ->
+         1, ң 6 -> 1, no new line. Approved by the designer 2026-11-29 but
+         for җ ("the kink on the cut needs to get better"): ж's right leg is
+         a diagonal bending towards its foot, a straight descender met it
+         at 200 with a corner of 11-17 degrees, ITALIC_CORNERS rounded it
+         into a pinch of 6-8. Now (both italics) cut at 320, where the leg
+         still runs straight, the line at the leg's own slope (Tail lean
+         "leg": its centre 80 higher) and the curl heading as the line
+         (dir "line"): width even (Italic 136, Bold Italic 221), edges
+         turning under 1 degree, the Italic's three stubs gone;
+         ITALIC_CORNERS and ITALIC_RUNS for җ gone. The line's square top,
+         tilted with its lean, left a wedge of white under the level cut
+         (5-10 units deep): Tail adds a piece on the line's own edges with
+         a level top (begun higher instead, the curl's start took a
+         sliver). In the Italic the line runs on up into the bar (430):
+         ж's leg between the cut and the bar, 3 units off the line, read to
+         stem_joins as a stem retreating under a serif, which made the
+         bar's underside an 85-unit fillet ("the horizontal bar should not
+         thicken towards the right end"). It leans 4.3 degrees
+         (Bold Italic 5.4), not 2; an S-bend into an upright descender
+         (the designer's suggestion) was the other way; this one was
+         accepted. Baselines: the Bold Italic's ң advance (3124 strings)
+         and 43 marks on Қ 5 right (its anchors 3 off К's, HEAD's 2 the
+         other way). Family 2 done; next, family 3 (the grafts: ɧ ɱ ɰ).
+         Sheet:
+         proofs/2026-11/descenders-measured-2026-11-29.pdf.
+- [ ] The Bold Italic's tone letters are not bold (the designer,
+      2026-11-29, build/proofs/samples.pdf p. 6, the IPA line's last four
+      signs: ˥˦˧˨˩, U+02E5-02E9): their bars stand as thin as the
+      Italic's. To be reinforced to the Bold Italic's weight (see how the
+      Bold makes them, and whether make_bold takes them as signs or leaves
+      them unweighted).
+- [ ] The Bold Italic's c_t and s_t: the ligatures' connecting hairline
+      too fine, it reads as interrupted (the designer, 2026-11-29). To be
+      made as heavy as the style's hairlines (see how the stroker takes the
+      arch from c and s to the t, and the Italic's c_t s_t against it).
 - [ ] The Bold Italic's T: the bracket under the left arm is not round (the
       designer, 2026-11-27, seen on Ʈ). stroke_bold makes it four curves
       from the Italic's two (redrawn 2026-11-11): 732,1352 a corner with a

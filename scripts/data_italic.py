@@ -145,6 +145,12 @@ TAIL_START = -150
 CAP_TAIL = {"r": (150, 125), "th": 50, "start": TAIL_START}
 LOWER_TAIL = {"r": (110, 100), "th": 40, "start": TAIL_START}
 SC_TAIL = {"r": (125, 105), "th": 45, "start": TAIL_START}
+# the Cyrillic descenders (ң ҷ қ җ Қ Җ: Tail turning left, 2026-11-29): as
+# descender() draws them, the ball 0.48 of the stroke (at least 36), on the
+# curl's parametric angle, the line run on into the curl (descender's `on`)
+DESC = {"turn": "cw", "start": TAIL_START, "run_on": "auto", "ball_of": 0.5, "ball_min": 36, "normal": False}
+LOWER_DESC = {**DESC, "r": (105, 95), "th": 40}
+CAP_DESC = {**DESC, "r": (130, 115), "th": 45}
 
 
 def descender(x0, y0, x1, y1, w, d, r, th, on=None):
@@ -206,24 +212,20 @@ ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "�
                       # band in the counter, where the loop's inner edge leaves
                       # the stem's a few units out: crumbs the Bold Italic grew)
                       "Ɲ": ((200, 350), (20, 100)), "ʂ": (-110, 0), "Ʝ": ((380, 520), (120, 220))}
-# corners rounded off where a descender's straight edge meets the curve of
-# the letter it hangs from (round_corner: at that height, a curve tangent to
-# both reaching that far either way): җ's descender leans 14 degrees, the
-# back of ж's right c it meets rises at 2, a kink with a swelling above it
-# (2026-11-08). Not fair_joins: one curve from the descender's
-# foot to the c would bend the whole edge (as it thinned ⱳ's arm).
-# ƴ: y's arm into the curl's thinner lead, a 3.5-degree corner at y's node
+# corners rounded off where a recipe's straight edge meets a curve of the
+# letter (round_corner: at that height, a curve tangent to both reaching
+# that far either way; җ's, 2026-11-08, gone 2026-11-29: its descender now
+# carries on ж's leg). ƴ: y's arm into the curl's thinner lead, a 3.5-degree corner at y's node
 # at 628 below the split band (reach 40: the taper is 82 long; a fatter
 # lead closed the curl, 2026-11-22)
-ITALIC_CORNERS = {"җ": (200, 120), "ƴ": (628, 40)}
+ITALIC_CORNERS = {"ƴ": (628, 40)}
 
 # an edge run straight between two heights: from the rightmost on-curve
 # point at the first (within 6 units) going down, to the second on the
-# line below, one curve tangent at both ends (straighten_run). җ's inner
-# edge left the crossbar leaning as the descender does, dropped upright down
-# the c's lower inside, then leaned again: a kink at the cut in the Italic,
-# a swelling above it in the Bold Italic (2026-11-08)
-ITALIC_RUNS = {"җ": (417, 50)}
+# line below, one curve tangent at both ends (straighten_run). Was җ's
+# (2026-11-08, its inner edge dropping upright down the c's lower inside);
+# none since its descender carries on ж's leg (2026-11-29)
+ITALIC_RUNS = {}
 
 # the curls over the top end in a ball as the case draws them ("ball":
 # None, derive.ball_for, 2026-10-27; the Bold Italic draws its own at its
@@ -526,22 +528,41 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   "ɻ": ("attach", "uni0279", Tail("uni0279", 250, 250, ((-55.5, -BIG, BIG, 200), (81, 200, BIG, 400)),
                                                    pick=1, r=(132, 116), th=40, start=TAIL_START)),
                   # the last stem or leg running on below the baseline (the
-                  # exit stroke cut away) and curling to the left
-                  "ң": ("attach", "uni043D", ("x", [(700, -BIG, BIG, 250), (950, -BIG, BIG, 450)],
-                                              descender(802.5, 300, 802.5, -150, 119, 270, (105, 95), 40))),
-                  "ҷ": ("attach", "uni0447", ("x", [(680, -BIG, BIG, 250), (950, -BIG, BIG, 450)],
-                                              descender(761.5, 300, 761.5, -150, 117, 270, (105, 95), 40))),
-                  "қ": ("attach", "uni043A", ("x", [(640, -BIG, BIG, 200), (900, -BIG, BIG, 450)],
-                                              descender(730, 250, 735, -150, 125, 270, (105, 95), 40))),
+                  # exit stroke cut away) and curling to the left: Tail bands
+                  # (recipe_bands, family 2, 2026-11-29), the leg's centre and
+                  # width read where the line starts, above the cut (at the
+                  # cut н's leg already turns into its exit stroke); the cut
+                  # boxes from that centre; the line leaning on as the leg
+                  # does (lean, per letter); the curls by size
+                  "ң": ("attach", "uni043D", Tail("uni043D", 260, 250, ((-102.5, -BIG, BIG, 250), (147.5, -BIG, BIG, 450)),
+                                                   pick=1, **LOWER_DESC)),
+                  "ҷ": ("attach", "uni0447", Tail("uni0447", 260, 250, ((-81.5, -BIG, BIG, 250), (188.5, -BIG, BIG, 450)),
+                                                   pick=1, **LOWER_DESC)),
+                  "қ": ("attach", "uni043A", Tail("uni043A", 250, 250, ((-90, -BIG, BIG, 200), (170, -BIG, BIG, 450)),
+                                                   pick=1, lean=5, **LOWER_DESC)),
                   # (ж 41 left of Old Standard's: mirror_zhe)
-                  "җ": ("attach", "uni0436", ("x", [(959, -BIG, BIG, 200), (1309, -BIG, BIG, 450)],
-                                              descender(1047, 210, 1059, -150, 112, 272, (100, 90), 40))),
+                  # җ: ж's right leg is a diagonal that bends towards its foot;
+                  # cut where it still runs straight (320) and carried on at its
+                  # own slope (read 80 higher), the curl heading as the line.
+                  # Cut at 200 on a straight line leaning 12, the bend met it
+                  # with a corner of 11-17 degrees on the inner edge, rounded
+                  # into a pinch of 6-8 units (ITALIC_CORNERS, ITALIC_RUNS,
+                  # gone with it; the designer, 2026-11-29: "the kink on the
+                  # cut needs to get better"). The line runs on up into the
+                  # bar (430): begun at the cut, ж's leg above it, curving
+                  # 3 units off the line, read to stem_joins as a stem
+                  # retreating under a serif, and the bar's underside was
+                  # redrawn as an 85-unit fillet (the designer: "the
+                  # horizontal bar should not thicken towards the right end")
+                  "җ": ("attach", "uni0436", Tail("uni0436", 320, 430, ((-88, -BIG, BIG, 320), (262, -BIG, BIG, 450)),
+                                                   pick=2, lean="leg", **{**LOWER_DESC, "r": (100, 90), "dir": "line"})),
                   # the capitals as the lowercase: the leg's exit stroke cut
                   # away, a descender in its place (not Ц's tail under it)
-                  "Қ": ("attach", "uni041A", ("c", [(895, -BIG, BIG, 200), (1215, -BIG, BIG, 450)],
-                                              descender(1001, 250, 1008, -150, 165, 270, (130, 115), 45))),
-                  "Җ": ("attach", "uni0416", ("c", [(1480, -BIG, BIG, 200), (1820, -BIG, BIG, 450)],
-                                              descender(1596, 250, 1603, -150, 182, 270, (130, 115), 45))),
+                  "Қ": ("attach", "uni041A", Tail("uni041A", 250, 250, ((-107, -BIG, BIG, 200), (213, -BIG, BIG, 450)),
+                                                   pick=1, frame="c", lean=7, **CAP_DESC)),
+                  "Җ": ("attach", "uni0416", Tail("uni0416", 250, 250, ((-117, -BIG, BIG, 200), (223, -BIG, BIG, 450)),
+                                                   pick=3, frame="c", lean=7, **CAP_DESC)),
+                  # ҳ: x's thin diagonal run on, no stem to read (its numbers)
                   "ҳ": ("attach", "uni0445", ("x", [(560, -BIG, BIG, 150), (900, -BIG, BIG, 350)],
                                               descender(612, 155, 810, -150, 58, 303, (90, 80), 34, on=4))),
                   # ȷ's descender on the last stem, as ɲ has it on the first: it

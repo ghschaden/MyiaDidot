@@ -59,8 +59,10 @@ from data_italic import (
     ANCHOR_SOURCES,
     AX,
     AY,
+    CAP_DESC,  # noqa: F401  (the descenders' Tail bands, read through ITALIC_RECIPES)
     CAP_TAIL,  # noqa: F401  (the tails' Tail bands, read through ITALIC_RECIPES)
     CAP_WEIGHT,
+    DESC,  # noqa: F401  (the descenders' Tail bands, read through ITALIC_RECIPES)
     GREEK_CAP_SAMPLES,
     HORN_NUDGE,
     ITALIC_ALIASES,
@@ -90,6 +92,7 @@ from data_italic import (
     LETTER_JOIN,
     LETTERS,
     LOWER_ALONG,
+    LOWER_DESC,  # noqa: F401  (the descenders' Tail bands, read through ITALIC_RECIPES)
     LOWER_TAIL,  # noqa: F401  (the tails' Tail bands, read through ITALIC_RECIPES)
     MADE_WITH,
     MATH_SIGNS,

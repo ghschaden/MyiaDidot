@@ -134,6 +134,10 @@ Moved from CLAUDE.md (its ground rules apply).
   ɖ read on its right edge only, d's bowl meets the left). The Italic's
   (2026-11-29): the same, and each tail's stem as wide as its base's
   within 3 (its small caps' had stood 4-8 wider).
+  Family 2, the Cyrillic descenders (2026-11-29): followed along the
+  line's lean (җ's read off ж's leg, lean "leg"), and the stroke just
+  below the cut as wide as the leg at the cut (HEAD's Қ Җ stood 7-10
+  narrower, җ pinched 6-8).
 - Contour direction (2026-11-24): tests/test_winding.py holds every style
   to the Regular's (outsides clockwise, counters counter-clockwise, each
   contour by its depth; `scripts/winding.py UFO ...` lists what winds

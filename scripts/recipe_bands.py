@@ -37,6 +37,8 @@ BOLD_ITALIC_CURL = {"stroke": 290, "r": (195, 170), "th": 60, "ball": 0.5}
 # a measured stem's width against o's stem: outside it, the band picked the
 # wrong run (a hairline, a serif, two stems merged)
 STEM_RANGE = (0.6, 1.4)
+# where a leaning leg's slope is read (Tail's lean "leg"): this far above stem_y
+LEG_RISE = 80
 
 
 def rel(v, x):
@@ -72,6 +74,21 @@ class Tail:
     depth: float | None = None  # the family's depth; None: the source glyph's
     start: float | None = None  # where the curl starts, in place of a depth (the Italic: -150)
     turn: str = "ccw"  # ccw: curling right (retroflex); cw: left (descenders)
+    # the descenders' (2026-11-29, family 2): a leg that leans runs on
+    # leaning, `lean` units right from `top` to the curl's start, through
+    # the stem's centre at stem_y; the curl heading `dir` through `sweep`;
+    # the line run `run_on` past the curl's start along itself ("auto":
+    # 12, none when it heads as the curl does; data_italic.descender's
+    # rule); the ball `ball_of` of the stroke, at least `ball_min`; the
+    # ball on the curl's parametric angle when `normal` is False
+    lean: float | str = 0  # "leg": the leg's own slope, read LEG_RISE above stem_y, carried on
+    dir: float | str = 270  # "line": the line's own heading (the curl starts as the line runs)
+    sweep: float = 170
+    run_on: float | str = 0
+    ball_of: float | None = None
+    ball_min: float = 0
+    normal: bool | None = None
+    lead: float | None = None  # derive.curl's lead (degrees the ring starts back inside the line)
 
     def stem(self, up):
         """the stem's centre and width; refused when the run picked is no
@@ -89,10 +106,9 @@ class Tail:
 
     def curl(self, w):
         ref = self.ref or BOLD_ITALIC_CURL
-        k = w / ref["stroke"]
-        r = self.r or tuple(round(v * k) for v in ref["r"])
-        th = self.th or round(ref["th"] * k)
-        ball = self.ball or round(w * ref["ball"])
+        r = self.r or tuple(round(v * w / ref["stroke"]) for v in ref["r"])
+        th = self.th or round(ref["th"] * w / ref["stroke"])
+        ball = self.ball or max(self.ball_min, round(w * (self.ball_of or ref["ball"])))
         return r, th, ball
 
     def depth_of(self, source, name):
@@ -118,8 +134,37 @@ class Tail:
         else:
             y = -math.ceil(round(self.depth_of(source, name)) - r[1] - drawn_th / 2)
         boxes = [(rel(x0, x), y0, rel(x1, x), y1) for x0, y0, x1, y1 in self.cuts]
-        curl = {"at": ("pt", x, y, w), "dir": 270, "turn": self.turn, "r": r,
-                "sweep": 170, "ball": ball, "t": (w, th)}
-        return (self.frame, boxes,
-                [("line", ((x, self.top), (x, y), w), (0, 0), (1, 1, 0, 0)),
-                 ("curl", curl, (0, 0), (1, 1, 0, 0))])
+        lean = self.lean
+        if lean == "leg":  # the leg's centre LEG_RISE higher: its slope, on to the curl
+            x_hi = sum(min(derive.stems_at(up, self.base, self.stem_y + LEG_RISE),
+                           key=lambda r: abs(r[0] + r[1] - 2 * x))) / 2
+            lean = round((x - x_hi) / LEG_RISE * (self.top - y) * 2) / 2
+        # the line through (x, stem_y), lean units right from top to y
+        x_top = round((x - lean * (self.top - self.stem_y) / (self.top - y)) * 2) / 2
+        x_end = x_top + lean
+        dx, dy = x_end - x_top, y - self.top
+        heading = math.degrees(math.atan2(dy, dx)) % 360
+        d = round(heading, 1) if self.dir == "line" else self.dir
+        on = self.run_on
+        if on == "auto":
+            on = 0 if abs(heading - d) < 0.5 else 12
+        n = math.hypot(dx, dy)
+        foot = (x_end + dx / n * on, y + dy / n * on) if on else (x_end, y)
+        curl = {"at": ("pt", x_end, y, w), "dir": d, "turn": self.turn, "r": r,
+                "sweep": self.sweep, "ball": ball, "t": (w, th)}
+        if self.normal is not None:
+            curl["normal"] = self.normal
+        if self.lead is not None:
+            curl["lead"] = self.lead
+        pieces = [("line", ((x_top, self.top), foot, w), (0, 0), (1, 1, 0, 0)),
+                  ("curl", curl, (0, 0), (1, 1, 0, 0))]
+        if lean:
+            # a leaning line's top is square to it, tilted: under a level cut
+            # it left a wedge of white at its low corner (җ, 2026-11-29). A
+            # piece on the line's own edges with a level top fills it
+            hw = w * (stems if w >= 100 else hairs) / 2 * n / abs(dy)  # (half the line's width across, as attach draws it)
+            h = 2 * hw * abs(dx) / abs(dy) + 2
+            cx = x_top + dx * h / abs(dy)  # (the centre h lower)
+            pieces.append(("poly", [(x_top - hw, self.top), (x_top + hw, self.top),
+                                    (cx + hw, self.top - h), (cx - hw, self.top - h)], (0, 0), (1, 1, 0, 0)))
+        return (self.frame, boxes, pieces)

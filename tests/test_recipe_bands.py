@@ -9,6 +9,12 @@ line: the Bold Italic's Ʈ Ɽ ʈ.sc leaned 8-10 units, ɽ.sc's left edge 40-60
 (2026-11-27); measured, all are within 2. The Italic's (2026-11-29): its
 small caps' tails stood 4-8 units wider than t.sc's and r.sc's stems; read,
 within 1.
+
+The Cyrillic descenders (family 2, Tail turning left, 2026-11-29) lean on as
+their legs do: their edges are followed along the line's lean (җ's, "leg",
+read off ж's leg as the band reads it). Their stroke below the cut is as
+wide as the leg at the cut: copied, the Italic's Қ Җ stood 7-9 units
+narrower, җ's 4 and 3 units off its leg, and pinched 6-8 at its cut.
 """
 
 import math
@@ -18,15 +24,18 @@ import derive
 import pytest
 import ufoLib2
 from italic_geometry import shear
-from recipe_bands import Tail
+from recipe_bands import LEG_RISE, Tail
 
 ROOT = Path(__file__).resolve().parent.parent
 TOL = 3
 STEP = 20
+DESC_BELOW = 30  # where a descender's stroke is measured, below its cut
 MERGED = 0.15  # a row this much wider than at the top: the stem met a bowl or serif there
 # stems with one edge free, the other meeting a bowl through its crotch
 ONE_EDGE = {"ɖ": "right"}  # (d's bowl runs into the stem's left edge from 300 down to 0)
 # stems that are not straight in their base either, with why
+# the Italic's, with why (both its tests)
+ITALIC_NOT_STRAIGHT = {}
 NOT_STRAIGHT = {"ɳ": "n's leg tapers in the italics, and the faired tail goes on with it (1006 -> 981 at the right "
                      "edge from 300 to -30, the same before and after the band read it, 2026-11-27)"}
 
@@ -58,17 +67,32 @@ def lean(font, ch, band, bottom=-40):
     up = ufoLib2.Font()
     up[name] = font[name].copy()
     shear(up[name], -math.tan(math.radians(-font.info.italicAngle)))
+    lean = band.lean
+    if lean == "leg":  # (read as the band reads it: the base's leg, its slope carried on)
+        base = ufoLib2.Font()
+        base[band.base] = font[band.base].copy()
+        shear(base[band.base], -math.tan(math.radians(-font.info.italicAngle)))
+        lo = derive.stems_at(base, band.base, band.stem_y)[band.pick]
+        hi = min(derive.stems_at(base, band.base, band.stem_y + LEG_RISE), key=lambda r: abs(r[0] + r[1] - lo[0] - lo[1]))
+        lean = (lo[0] + lo[1] - hi[0] - hi[1]) / 2 / LEG_RISE * (band.top - band.start)
     worst, prev = (0, 0, 0), None
-    for y in range(int(band.top), bottom - 1, -STEP):
+    # a descender followed from where the band reads its leg (җ's line runs on
+    # up into ж's bar, 430, where the run is the whole bar)
+    first = min(band.top, band.stem_y) if band.turn == "cw" else band.top
+    for y in range(int(first), bottom - 1, -STEP):
+        # (a leaning descender's line, followed along its lean)
+        drift = lean * (first - y) / (band.top - band.start) if lean else 0
         runs = derive.stems_at(up, name, y)
-        if prev is None:  # the line's top: the run picked as the band picks it
-            prev = runs[band.pick]
+        if prev is None:  # the line's top: the run nearest the one the band picks where it reads
+            # (ҷ: at 260 ч's arm is a run of its own, at the line's top 250 not)
+            at = derive.stems_at(up, name, band.stem_y)[band.pick] if band.turn == "cw" else runs[band.pick]
+            prev = min(runs, key=lambda r: abs(r[0] + r[1] - at[0] - at[1]))
             x0, x1 = prev
         # followed down: the run that overlaps the one above
         prev = min(runs, key=lambda r: abs(r[0] + r[1] - prev[0] - prev[1]))
         if prev[1] - prev[0] > (1 + MERGED) * (x1 - x0):
             continue
-        row = (y, 0 if ONE_EDGE.get(ch) == "right" else prev[0] - x0, prev[1] - x1)
+        row = (y, 0 if ONE_EDGE.get(ch) == "right" else prev[0] - x0 - drift, prev[1] - x1 - drift)
         worst = max(worst, row, key=lambda r: max(abs(r[1]), abs(r[2])))
     return worst
 
@@ -80,14 +104,14 @@ def test_tail_stem_runs_straight(bold_italic, ch):
         f"{ch}: at y {y} the stem's edges {left:+.0f} / {right:+.0f} off where they stand at the line's top")
 
 
-@pytest.mark.parametrize("ch", sorted(tails("Italic")))
+@pytest.mark.parametrize("ch", sorted(set(tails("Italic")) - set(ITALIC_NOT_STRAIGHT)))
 def test_italic_tail_stem_runs_straight(italic, ch):
     y, left, right = lean(italic, ch, tails("Italic")[ch])
     assert max(abs(left), abs(right)) <= TOL, (
         f"{ch}: at y {y} the stem's edges {left:+.0f} / {right:+.0f} off where they stand at the line's top")
 
 
-@pytest.mark.parametrize("ch", sorted(tails("Italic")))
+@pytest.mark.parametrize("ch", sorted(set(tails("Italic")) - set(ITALIC_NOT_STRAIGHT)))
 def test_italic_tail_as_its_base(italic, ch):
     """the tail's stem as wide as its base's where the base runs straight
     (the copied widths had gone stale: ʈ.sc 16 over t.sc's, 2026-11-29)"""
@@ -100,7 +124,10 @@ def test_italic_tail_as_its_base(italic, ch):
         up[n] = italic[n].copy()
         shear(up[n], -slant)
     y = max(band.top, band.stem_y) if ch != "ɽ" else band.top
-    mine = min(derive.stems_at(up, name, y), key=lambda r: abs(r[0] - derive.stems_at(up, band.base, y)[band.pick][0]))
-    base = derive.stems_at(up, band.base, y)[band.pick]
+    at = y
+    if band.turn == "cw":  # a descender: its stroke just below the cut, the leg at the cut
+        y, at = band.stem_y - DESC_BELOW, band.stem_y
+    base = derive.stems_at(up, band.base, at)[band.pick]
+    mine = min(derive.stems_at(up, name, y), key=lambda r: abs(r[0] - base[0]))
     assert abs((mine[1] - mine[0]) - (base[1] - base[0])) <= TOL, (
         f"{ch}: at y {y} the stem {mine[1] - mine[0]:.0f} wide, {band.base}'s {base[1] - base[0]:.0f}")
