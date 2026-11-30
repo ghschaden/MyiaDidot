@@ -15,6 +15,12 @@ their legs do: their edges are followed along the line's lean (җ's, "leg",
 read off ж's leg as the band reads it). Their stroke below the cut is as
 wide as the leg at the cut: copied, the Italic's Қ Җ stood 7-9 units
 narrower, җ's 4 and 3 units off its leg, and pinched 6-8 at its cut.
+
+Graft (family 3, 2026-11-30): the stem set on below the cut stands on the
+base's stem there, its centre and width each within TOL, read GRAFT_BELOW
+under the cut (below the faired join; ȷ's own taper is under 4 units
+there). Copied, the Italic's ɧ stood 34 left of ɦ's leg, ɰ's descender 11
+units wider than ɯ's stem in the Italic and 24 in the Bold Italic.
 """
 
 import math
@@ -24,12 +30,13 @@ import derive
 import pytest
 import ufoLib2
 from italic_geometry import shear
-from recipe_bands import LEG_RISE, Tail
+from recipe_bands import LEG_RISE, Graft, Tail
 
 ROOT = Path(__file__).resolve().parent.parent
 TOL = 3
 STEP = 20
 DESC_BELOW = 30  # where a descender's stroke is measured, below its cut
+GRAFT_BELOW = 250  # where a graft's stem is measured, below its cut
 MERGED = 0.15  # a row this much wider than at the top: the stem met a bowl or serif there
 # stems with one edge free, the other meeting a bowl through its crotch
 ONE_EDGE = {"ɖ": "right"}  # (d's bowl runs into the stem's left edge from 300 down to 0)
@@ -47,6 +54,15 @@ def tails(style="BoldItalic"):
         from data_bold_italic import ITALIC_BOLD_RECIPES as recipes
 
     return {ch: band for ch, (_, _, band) in recipes.items() if isinstance(band, Tail)}
+
+
+def grafts(style="BoldItalic"):
+    if style == "Italic":
+        from data_italic import ITALIC_RECIPES as recipes
+    else:
+        from data_bold_italic import ITALIC_BOLD_RECIPES as recipes
+
+    return {ch: band for ch, (_, _, band) in recipes.items() if isinstance(band, Graft)}
 
 
 @pytest.fixture(scope="module")
@@ -131,3 +147,21 @@ def test_italic_tail_as_its_base(italic, ch):
     mine = min(derive.stems_at(up, name, y), key=lambda r: abs(r[0] - base[0]))
     assert abs((mine[1] - mine[0]) - (base[1] - base[0])) <= TOL, (
         f"{ch}: at y {y} the stem {mine[1] - mine[0]:.0f} wide, {band.base}'s {base[1] - base[0]:.0f}")
+
+
+@pytest.mark.parametrize("style,ch", [(s, ch) for s in ("Italic", "BoldItalic") for ch in sorted(grafts(s))])
+def test_graft_on_its_stem(italic, bold_italic, style, ch):
+    font = italic if style == "Italic" else bold_italic
+    band = grafts(style)[ch]
+    name = derive.resolve({u: g.name for g in font for u in g.unicodes}, ch)
+    slant = math.tan(math.radians(-font.info.italicAngle))
+    up = ufoLib2.Font()
+    for n in (name, band.base):
+        up[n] = font[n].copy()
+        shear(up[n], -slant)
+    x0, x1 = derive.stems_at(up, band.base, band.y)[band.pick]
+    y = band.y - GRAFT_BELOW
+    a, b = min(derive.stems_at(up, name, y), key=lambda r: abs(r[0] + r[1] - x0 - x1))
+    off, wider = (a + b - x0 - x1) / 2, (b - a) - (x1 - x0)
+    assert max(abs(off), abs(wider)) <= TOL, (
+        f"{ch}: at y {y} the stem {b - a:.0f} wide, centred {off:+.0f} off {band.base}'s at {band.y} ({x1 - x0:.0f})")

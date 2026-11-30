@@ -6,7 +6,7 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 """
 
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS
-from recipe_bands import BIG, Tail
+from recipe_bands import BIG, Graft, Tail
 
 # the Bold Italic's, from the Italic's lighter stems (data_italic.WEIGHT 10):
 # its stems 0.96 of the Bold's, as the Italic's of the Regular's (reference
@@ -535,12 +535,13 @@ ITALIC_BOLD_RECIPES = {
     "ң": ("attach", "uni043D", Tail("uni043D", 260, 250, ((-180, -BIG, BIG, 250), (160, -BIG, BIG, 450)),
                                     pick=1, r=(162, 139), th=55, lead=0, **BI_DESC)),
     # ɰ: the Bold Italic's ɯ, its last stem running down into ɥ's descender,
-    # narrowed to that stem (216 at the cut, ɥ's 236): emboldened from the
-    # Italic's ɰ, it was notched at the knees where ɯ is whole
-    "ɰ": ("attach", "uni026F", ("x", [(1205, -10000, 10000, 300), (1445, -10000, 10000, 600)],
-                                # (ɥ 35 to the right, 32 once scaled, since phase 6's step B, its h
-                                # wider, 2026-11-17; m is drawn here and stayed)
-                                [("uni0265", (752, -10000, 10000, 300), (0, 0), (0.92, 1, 522, 0))], 1620)),
+    # narrowed to that stem: emboldened from the Italic's ɰ, it was notched
+    # at the knees where ɯ is whole (recipe_bands.Graft, 2026-11-30: both
+    # stems read, 213.5 and 268; the copied 0.92 had gone stale with step
+    # B, the descender widening 214 -> 242 below the cut; the second cut 10
+    # clear of the stem's right edge: at 1445, copied, it trimmed 2-5 units)
+    "ɰ": ("attach", "uni026F", Graft("uni026F", "uni0265", 300, -100, clip=300, pick=-2, edge=True,
+                                     cuts=((-135.5, -BIG, BIG, 300), (120, -BIG, BIG, 600)), advance=279.5)),
     # The retroflex tails' depth is the Italic's (2026-11-26, the designer:
     # option A on proofs/2026-11/bolditalic-tail-depths-2026-11-26.pdf), as the Bold
     # keeps the Regular's: lowercase 275, ɻ 291, Ɽ Ʈ 307, ɽ.sc ʈ.sc 284 (ɽ

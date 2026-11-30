@@ -168,3 +168,64 @@ class Tail:
             pieces.append(("poly", [(x_top - hw, self.top), (x_top + hw, self.top),
                                     (cx + hw, self.top - h), (cx - hw, self.top - h)], (0, 0), (1, 1, 0, 0)))
         return (self.frame, boxes, pieces)
+
+
+@dataclass(frozen=True)
+class Graft:
+    """Family 3 (2026-11-30): a stem of another glyph set onto a base's
+    stem below a cut, its centre on the base's, scaled across to the base
+    stem's width (`scale` "stem") or by a given factor: ȷ's descender on
+    ɦ's leg (ɧ), ɥ's on ɯ's last stem (ɰ). The recipes copied both stems'
+    centres and widths; ɦ and ɥ moved with h in phase 6's step B
+    (2026-11-17) and the copies went stale (ɧ's descender 34 left of the
+    leg, ɰ's 11-28 wider than its stem).
+
+    The base's stem is its `pick`th ink run at `y` (where the piece joins:
+    the cut), the piece's its `piece_pick`th at `piece_y` (where its stem
+    runs straight). The piece is kept below `clip`, and right of its
+    stem's left edge when `edge` (ɥ's bowl cut away). `cuts` are
+    derive.attach's boxes, each x within +-BIG counted from the base
+    stem's centre, as Tail's; `advance`, if given, counted from it too.
+    `taper`, (y0, near, y_ink, side): derive's taper piece run from the
+    leg into the descender, its stroke read at y_ink on the base stem's
+    centre (ɧ)."""
+
+    base: str
+    piece: str
+    y: float
+    piece_y: float
+    clip: float
+    cuts: tuple
+    pick: int = 0
+    piece_pick: int = 0
+    edge: bool = False
+    scale: float | str = "stem"
+    taper: tuple | None = None
+    advance: float | None = None
+    frame: str = "x"
+
+    def stem(self, up, name, y, pick):
+        """centre and width of the run picked, in the recipes' half units;
+        refused when it is no stem (as Tail's)"""
+        import derive
+
+        runs = derive.stems_at(up, name, y)
+        x0, x1 = runs[pick]
+        o = derive.strokes(up, "o")[1]
+        if not STEM_RANGE[0] * o <= x1 - x0 <= STEM_RANGE[1] * o:
+            raise ValueError(f"Graft {self.piece} on {self.base}: the run picked in {name} at y {y} ({pick} of "
+                             f"{[(round(a), round(b)) for a, b in runs]}) is {x1 - x0:.0f} wide, o's stem {o:.0f}")
+        return round(x0 + x1) / 2, round((x1 - x0) * 2) / 2
+
+    def __call__(self, up, source, name):
+        cb, wb = self.stem(up, self.base, self.y, self.pick)
+        cp, wp = self.stem(up, self.piece, self.piece_y, self.piece_pick)
+        sx = wb / wp if self.scale == "stem" else self.scale
+        boxes = [(rel(x0, cb), y0, rel(x1, cb), y1) for x0, y0, x1, y1 in self.cuts]
+        clip = (cp - wp / 2 if self.edge else -BIG, -BIG, BIG, self.clip)
+        pieces = [(self.piece, clip, (cp, self.y), (sx, 1, cb, self.y))]
+        if self.taper:
+            y0, near, y_ink, side = self.taper
+            pieces.append(("taper", (y0, near, ("ink", y_ink, cb), side), (0, 0), (1, 1, 0, 0)))
+        band = (self.frame, boxes, pieces)
+        return (*band, round(cb + self.advance)) if self.advance is not None else band

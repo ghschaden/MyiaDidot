@@ -12,7 +12,7 @@ import math
 
 from data_regular import BIG
 from italic_geometry import SLANT
-from recipe_bands import Tail
+from recipe_bands import Graft, Tail
 
 KX = 1.98  # across: between the x-height (1.939) and cap-height (2.014) scales
 
@@ -211,7 +211,13 @@ ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "�
                       # T12 (2026-11-29): the new recipes' joins (Ʝ's second
                       # band in the counter, where the loop's inner edge leaves
                       # the stem's a few units out: crumbs the Bold Italic grew)
-                      "Ɲ": ((200, 350), (20, 100)), "ʂ": (-110, 0), "Ʝ": ((380, 520), (120, 220))}
+                      "Ɲ": ((200, 350), (20, 100)), "ʂ": (-110, 0), "Ʝ": ((380, 520), (120, 220)),
+                      # ɧ (2026-11-30): ȷ's hook, its curve split by the union at
+                      # its inflection (-331, handles 15-23 long), the halves
+                      # rounded apart by 1-4.3 degrees as the piece's placement
+                      # falls between units (Graft's measured centre: 4.3);
+                      # faired back into one curve
+                      "ɧ": (-350, -310)}
 # corners rounded off where a recipe's straight edge meets a curve of the
 # letter (round_corner: at that height, a curve tangent to both reaching
 # that far either way; җ's, 2026-11-08, gone 2026-11-29: its descender now
@@ -312,11 +318,13 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   "ɸ": ("stem", "o", None),  # o with a stem as heavy as l's through it
                   "ɯ": ("turn", "m", "x"),  # the turned m it is named after
                   # ɯ with its last stem running down into ɥ's descender
-                  # (since phase 6's step B, 2026-11-17, m 68 wider and h 34:
-                  # the cuts and the advance with ɯ's last stem, ɥ's
-                  # descender taken 34 further right and moved 34 less)
-                  "ɰ": ("attach", "uni026F", ("x", [(1218, -BIG, BIG, 300), (1368, -BIG, BIG, 600)],
-                                              [("uni0265", (734, -BIG, BIG, 300), (0, 0), (1, 1, 480, 0))], 1568)),
+                  # (recipe_bands.Graft, 2026-11-30: both stems read, ɥ's
+                  # scaled to ɯ's, 149 at the cut; copied, unscaled, it
+                  # widened 145 -> 156 downwards, its left edge 15 out; the
+                  # second cut 10 clear of the stem's right edge: at 1368,
+                  # copied, it trimmed the stem 11 units from 300 to 600)
+                  "ɰ": ("attach", "uni026F", Graft("uni026F", "uni0265", 300, -100, clip=300, pick=-2, edge=True,
+                                                   cuts=((-86, -BIG, BIG, 300), (88, -BIG, BIG, 600)), advance=264)),
                   # the italic r turned (as Charis's), not the roman's drawn ɹ:
                   # its stem as light as the other italic stems
                   "ɹ": ("turn", "r", "x"),
@@ -568,14 +576,17 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # ȷ's descender on the last stem, as ɲ has it on the first: it
                   # thins as the italic stems do (cut in where the stem is as
                   # wide as ɲ's, below its swell; the exit stroke cleared)
-                  # ɧ: ȷ's descender (its stem 144, centred at 405) on ɦ's leg
-                  # where it is still whole (152 at 250, centred at 661), the
-                  # exit stroke cut away: cut lower, where the leg thins into
-                  # its exit, the hook was scaled to that and the leg pinched
-                  "ɧ": ("attach", "uni0266", ("x", [(450, -BIG, BIG, 250), (800, -BIG, BIG, 450)],
-                                              [("uni0237", (-BIG, -BIG, BIG, 260), (405, 250),
-                                                (152 / 144, 1, 661, 250)),
-                                               ("taper", (550, 720, ("ink", 60, 660), "right"), (0, 0), (1, 1, 0, 0))])),
+                  # ɧ: ȷ's descender on ɦ's leg where it is still whole (at
+                  # 250), scaled to it, the exit stroke cut away: cut lower,
+                  # where the leg thins into its exit, the hook was scaled to
+                  # that and the leg pinched (recipe_bands.Graft, 2026-11-30:
+                  # both stems read; copied, ȷ's 405 and ɦ's 661 had gone
+                  # stale with step B, the descender 34 left of the leg; the
+                  # taper kept, the leg 10-14 fuller than ɦ's at 300-400: the
+                  # designer, 2026-11-30, B over a leg thinning as ɦ's)
+                  "ɧ": ("attach", "uni0266", Graft("uni0266", "uni0237", 250, 250, clip=260, pick=1,
+                                                   cuts=((-261, -BIG, BIG, 250), (89, -BIG, BIG, 450)),
+                                                   taper=(550, 720, 60, "right"))),
                   "ɱ": ("hook", "m", ("x", "down-left", "last", 200, 160, 400, [(1460, -BIG, BIG, 450)])),
                   # F's stem (its foot serif cut away) tapering into the hook
                   "Ƒ": ("attach", "F", ("c", [(-BIG, -BIG, BIG, 150)],

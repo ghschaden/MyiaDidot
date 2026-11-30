@@ -1761,6 +1761,65 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
          other way). Family 2 done; next, family 3 (the grafts: ɧ ɱ ɰ).
          Sheet:
          proofs/2026-11/descenders-measured-2026-11-29.pdf.
+      The rest, sorted 2026-11-29 from the recipe tables alone (what each
+      copies from its base; each family checked in the frame before its
+      work starts: some numbers may be design constants, not copies).
+      Order by what goes stale when a base moves: 3, 4, 5, then 7, 6, 8.
+      3. Grafts, one letter's part placed on another: ɧ ɱ ɰ (drafted
+         2026-11-26, build/pending/tails/), likely also ɺ (l at +253 on
+         ɹ), ɮ (ʒ at +163, ZH_DX), ɞ (o at -20 / -100), ǁ (_clickbar at
+         +230) and the Bulgarian ь ю ж в (.loclBGR: b, l, beta at fixed
+         offsets): x-offsets between two stems, cut boxes.
+         2026-11-30, ɧ ɰ (the designer: B for ɧ, generated and
+         committed): recipe_bands.Graft (the base's stem read at the cut,
+         the piece's where it runs straight, the piece scaled across to the
+         base's, cuts and advance counted from the base stem's centre);
+         data_italic ɧ ɰ, data_bold_italic ɰ; test_graft_on_its_stem (HEAD
+         fails all three). Stale found: the Italic's ɧ stood 34 left of ɦ's
+         leg (ȷ 405 / ɦ 661 copied before step B), the leg bending into it;
+         ɰ's descender unscaled in the Italic (156 under a 149 stem, its
+         left edge 15 out, the "slant 17.7" line), 0.92 in the Bold Italic
+         (242 under 214; now 0.80); both ɰ's second cut inside ɯ's stem
+         (Italic 11 units, Bold Italic 2-5 and a 1.9-degree kink at 600):
+         now 10 clear. ɧ's taper (made for the old position) kept: the leg
+         10-14 wider than ɦ's at 300-400 (the designer, 2026-11-30: "B is
+         clearly better", over A, the leg thinning as ɦ's). ɧ's hook: the union splits ȷ's curve at its inflection
+         (-331), the halves rounded 1-4.3 degrees apart by where the piece
+         lands between units: ITALIC_JOINS_SPLIT ɧ (-350, -310) faired.
+         Scratch runs (Italic, then Bold Italic from it): only ɧ ɰ and the
+         Bold Italic's ɰ differ, advances and anchors kept; lint unchanged;
+         checks lose ɰ's slant and kink lines, gain none. Sheet:
+         build/pending/grafts/grafts-measured-2026-11-30.pdf, for the
+         designer: B approved 2026-11-30. Not touched: the Bold Italic's ɧ ɱ
+         (drawn and kept, 2026-11-08 / 11-14: their recipes unused), the
+         Italic's ɱ (the hook recipe reads m's last stem itself; only a cut
+         in the gap copied). ɺ measured, left for the designer: ɹ's stem
+         is a wedge (142 at its top in the Italic, 244 in the Bold
+         Italic), l's ascender 167 / 275; at +253 the Bold Italic's l
+         stands 40 out on the left and 10 in on the right, the Italic's 11
+         and 14 out. Read on the right edge, or scaled to ɹ's stem? ɧ ɰ
+         generated and committed 2026-11-30 (proofs/2026-11/grafts-measured-2026-11-30.pdf); next ɺ, ɮ ɞ ǁ
+         and the Bulgarian forms.
+      4. Stems run on with a rect or polygon: Ꞵ (B's stem 290-476 down to
+         -480), ƥ (p's stem 296-397 up to 1150), ʄ, Ʝ (J's stem 607-787),
+         Ƒ (F's stem tapering into its tail: perhaps a Tail), ƃ (b's stem
+         and ascender: found stale 2026-11-26); Ꞵ ʄ in the Bold Italic too.
+      5. Hooks on a terminal or arm, a line and a curl: Ƈ Ɠ (the line at
+         1230 / 1279, 36 wide, on C's and G's terminal), ƈ ƈ.sc, Ƭ (T's
+         arm), ⱳ Ⱳ (w's and W's arm), Ɲ (N's first stem); both italics.
+      6. Top hooks on capitals' stems: Ɓ Ɗ Ƥ (the Italic copies B's stem
+         as a point, 365, 166 wide; the Bold Italic finds it by height,
+         only its cut boxes copied, 291), Ɦ.
+      7. Curls at the baseline of c z s: ɕ ʑ ʐ ʂ, both italics (the
+         terminal's position and the stroke under it).
+      8. Currency strokes: ₮ ₸ ₵ ₲ ₡ ₿ ₩ ₫ ₴ (stem centres and letter
+         extents; ₮ "centred on the Italic's stem, 650").
+      Probably nothing to read: the curl recipes that find their stroke
+      by height already (Ƙ Ʋ Ƴ ƴ ʋ ⱳ.sc ɦ.sc ɠ.sc; only their cut boxes'
+      x copied), the bars and slashes (ǥ ɉ ʉ ұ ᵽ, Ⱦ ⱦ ȼ.sc: they measure
+      their stems; ratios and heights are design), the turned and
+      enlarged forms (ɥ ɯ ɹ, ɴ ɦ.sc). Singles: ʝ ƛ (a diagonal across j,
+      λ), ǂ (the click's bars).
 - [ ] The Bold Italic's tone letters are not bold (the designer,
       2026-11-29, build/proofs/samples.pdf p. 6, the IPA line's last four
       signs: ˥˦˧˨˩, U+02E5-02E9): their bars stand as thin as the
