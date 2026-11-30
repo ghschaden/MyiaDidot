@@ -232,3 +232,50 @@ def test_run_on_its_stem(italic, bold_italic, style, ch):
     assert abs(a - x0 - taper) <= TOL and abs(b - x1) <= TOL, (
         f"{ch}: at y {run_y} {a:.0f}-{b:.0f}, its stem at {stem_y} {x0:.0f}-{x1:.0f}"
         + (f" (the left edge {taper:.1f} in by its taper)" if taper else ""))
+
+
+# Stroke (family 5, 2026-11-30): the hook's stroke runs on from its base's
+# stroke, read in the glyph itself (upright) where it is still the base's
+# and again in the run-on, each edge within TOL. "stem": a stem at y0, again
+# at y1 below the cut (Ɲ ɲ.sc); "arm": a leaning arm read at y0 and y0 + 50
+# (below where the run-on begins, 900),
+# carried on along its slant to y1 (Ⱳ); "bar": the bar read upward at x0
+# and x1, each counted from the stem's left edge at mid height (Ƭ ƭ.sc).
+# Copied: the Italic's Ɲ stood 10-16 left of N's stem below the cut, Ⱳ's
+# stroke 16 left of W's arm and 20 wider, Ƭ's run-on 5 below the bar's
+# underside (a step); FontForge's ƭ.sc and enlarge's ɲ.sc are replaced.
+# Ƈ Ɠ (and ƈ in the Italic) read their bases with identical outlines.
+HOOKS = {("Italic", "Ɲ"): ("stem", 400, 150), ("BoldItalic", "Ɲ"): ("stem", 400, 150),
+         ("Italic", "ɲ.sc"): ("stem", 290, 110), ("BoldItalic", "ɲ.sc"): ("stem", 290, 110),
+         ("Italic", "Ⱳ"): ("arm", 800, 1100), ("BoldItalic", "Ⱳ"): ("arm", 800, 1100),
+         ("Italic", "Ƭ"): ("bar", -115, -275), ("BoldItalic", "Ƭ"): ("bar", -64, -214),
+         ("Italic", "ƭ.sc"): ("bar", -74, -204), ("BoldItalic", "ƭ.sc"): ("bar", 314, -156)}
+
+
+def hook_rows(font, style, ch):
+    """the two rows of HOOKS' rule for ch in font (style's): (expected,
+    found), each an edge pair"""
+    name = derive.resolve({u: g.name for g in font for u in g.unicodes}, ch)
+    up = ufoLib2.Font()
+    up[name] = font[name].copy()
+    shear(up[name], -math.tan(math.radians(-font.info.italicAngle)))
+    kind, a, b = HOOKS[style, ch]
+    if kind == "stem":
+        want = derive.stems_at(up, name, a)[0]
+        return want, min(derive.stems_at(up, name, b), key=lambda r: abs(r[0] + r[1] - sum(want)))
+    if kind == "arm":
+        r0, r1 = (derive.stems_at(up, name, y)[-1] for y in (a, a + 50))
+        k = (b - a) / 50
+        want = (r0[0] + (r1[0] - r0[0]) * k, r0[1] + (r1[1] - r0[1]) * k)
+        return want, min(derive.stems_at(up, name, b), key=lambda r: abs(r[0] + r[1] - sum(want)))
+    bounds = derive.ink_bounds(up, name)
+    left = derive.stems_at(up, name, (bounds[1] + bounds[3]) / 2)[0][0]
+    return derive.vertical_runs(up, name, left + a)[-1], derive.vertical_runs(up, name, left + b)[-1]
+
+
+@pytest.mark.parametrize("style,ch", sorted(HOOKS))
+def test_hook_on_its_stroke(italic, bold_italic, style, ch):
+    font = italic if style == "Italic" else bold_italic
+    (x0, x1), (a, b) = hook_rows(font, style, ch)
+    assert abs(a - x0) <= TOL and abs(b - x1) <= TOL, (
+        f"{ch}: the run-on {a:.0f}-{b:.0f}, its base's stroke {x0:.0f}-{x1:.0f} ({HOOKS[style, ch][0]})")

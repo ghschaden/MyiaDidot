@@ -396,6 +396,7 @@ uni2C6D step 1                   # 2026-10-27 step check added (checks.py step):
 uni2C72 smooth 1                 # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1943,1120 2.8 degrees
 uni2C73 kink 1                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1318,700 3.2 degrees
 uni2C73 smooth 1                 # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1671,715 2.1 degrees
+uni2C73.sc smooth 1              # 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 1894,937 2.2 degrees
 uni2E0E wobble 1                 # 2026-11-24 wobble check read the same either way (each contour clockwise, lobes round the contour): a candidate to review: 1 against 0: 422,1206 53 degrees
 uniA78C stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 201 against 261 (0.77, lighter)
 uniA78C.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 194 against 273 (0.71, lighter)

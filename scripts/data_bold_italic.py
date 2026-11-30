@@ -6,7 +6,7 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 """
 
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS
-from recipe_bands import BIG, Graft, Run, RunOn, Tail
+from recipe_bands import BIG, Graft, Run, RunOn, Stroke, Tail
 
 # the Bold Italic's, from the Italic's lighter stems (data_italic.WEIGHT 10):
 # its stems 0.96 of the Bold's, as the Italic's of the Regular's (reference
@@ -232,6 +232,48 @@ def run_b_serif(l, r, t):
             [("rect", (l, -413, r, 130), (0, 0), (1, 1, 0, 0)),
              ("rect", (l - 167, -480, r + 167, -413), (0, 0), (1, 1, 0, 0))])
 
+
+def spur_terminal(l, r, t):
+    """Ƈ Ɠ (recipe_bands.Stroke, family 5, 2026-11-30): the stroke rising
+    from the terminal (read at 1320), 5 right of its centre, from 1290,
+    within the terminal's ink, the cut 10 left of it (copied: 1305 and 1347
+    on terminals of 1244-1356 and 1278-1406)"""
+    x = round((l + r) / 2 + 5)
+    return ([(x - 10, 1320, 10000, 10000)],
+            [("line", ((x, 1290), (x, 1500), 53), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", x, 1500, 53), "dir": 90, "turn": "cw", "r": (165, 150),
+                       "sweep": 200, "ball": 85, "t": (53, 45), "lead": 10}, (0, 0), (1, 1, 0, 0))])
+
+
+def bar_t_left(l, r, t):
+    """Ƭ (family 5): T's bar (read upward at x 500) run on left at its own
+    weight from its centre, the stub of its top-left serif cut away up to
+    the bar's underside (copied: 1393 and 82 on a bar of 1352-1434)"""
+    y = round(l + r) / 2
+    return ([(-10000, 800, 420, 10000), (420, 1150, 495, round(l))],
+            [("line", ((680, y), (200, y), t), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", 200, y, t), "dir": 180, "turn": "ccw", "r": (135, 125), "sweep": 190,
+                       "ball": 90, "t": (133, t), "lead": 10, "cuts": [(200, 1300, 10000, 10000)]},
+              (0, 0), (1, 1, 0, 0))])
+
+
+def bar_t_left_sc(l, r, t):
+    """ƭ.sc (the designer, 2026-11-30: built on t.sc; rebuilt from the
+    Italic's recipe, placed on the Italic's lighter t.sc, it notched above
+    the bar and stepped under it): Ƭ's recipe above at the small caps'
+    height (1040 / 1434 = 0.725), counted from t.sc's stem (406 at 900):
+    t.sc's bar (read upward at x 720, right of the stem where it runs
+    level: at 400, in the bracket, it read 93 for 81) run on left at its own weight, its
+    left serif (hanging to about 610) cut from 550, the stub of it under
+    the bar cut up to the stem (400; to 356, a knob of its bracket stood
+    under the thinner run-on)"""
+    y = round(l + r) / 2
+    return ([(-10000, 550, 302, 10000), (302, round(l) - 146, 400, round(l))],
+            [("line", ((490, y), (142, y), t), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", 142, y, t), "dir": 180, "turn": "ccw", "r": (98, 91), "sweep": 190,
+                       "ball": 65, "t": (96, t), "lead": 10, "cuts": [(142, y - 68, 10000, 10000)]},
+              (0, 0), (1, 1, 0, 0))])
+
 ITALIC_BOLD_RECIPES = {
     # ʉ: the bar on the Bold Italic's u (ITALIC_BOLD_REBUILD) as heavy and
     # long as emboldened, as ɨ's: the Italic's 56 and AY, its overhang
@@ -348,10 +390,6 @@ ITALIC_BOLD_RECIPES = {
     # Ƈ Ɠ: the Italic's, the stroke and hook at this weight; the stroke from
     # y0, within the terminal's ink (Ɠ's from 1320 left a notch on the faired
     # G, fair_arcs, 2026-10-28)
-    **{ch: ("attach", base, ("c", [(x - 10, 1320, 10000, 10000)],
-                             [("line", ((x, y0), (x, 1500), 53), (0, 0), (1, 1, 0, 0)),
-                              ("curl", {"at": ("pt", x, 1500, 53), "dir": 90, "turn": "cw", "r": (165, 150),
-                                        "sweep": 200, "ball": 85, "t": (53, 45), "lead": 10}, (0, 0), (1, 1, 0, 0))]))
        # (C and G moved 145 and 148 in phase 6's step B, 2026-11-17; the
        # stroke's x with them, step D; the cut and the stroke's foot found
        # again on the wider terminals, a notch and a step at the old ones:
@@ -360,7 +398,8 @@ ITALIC_BOLD_RECIPES = {
        # as in the Italic: before, the terminal's top stood out beside the
        # stroke as a shelf (Ƈ at 60 still 31 units of it), Ɠ's left edge
        # stepped at 75 and more, 2026-11-22)
-       for ch, base, x, y0 in (("Ƈ", "C", 1090 + 145 + 70, 1290), ("Ɠ", "G", 1139 + 148 + 60, 1290))},
+    "Ƈ": ("attach", "C", Stroke("C", 1320, spur_terminal)),
+    "Ɠ": ("attach", "G", Stroke("G", 1320, spur_terminal)),
     # Ƭ: the Italic's, its strokes at this weight (as rederive scales them)
     # and its ball as large as the curl takes with no notch (80-90 at 180-200
     # degrees; the case's, 96, notched it): the Italic's smaller one (65)
@@ -373,11 +412,8 @@ ITALIC_BOLD_RECIPES = {
     # frame, the T as rederive meets it, 172 units left of the saved T's):
     # left there, the edge sank along the bar and climbed the stub again, a
     # wobble. Cut to 662 it took the stem's left side, a step
-    "Ƭ": ("attach", "T", ("c", [(-10000, 800, 420, 10000), (420, 1150, 495, 1352)],
-                          [("line", ((680, 1393), (200, 1393), 82), (0, 0), (1, 1, 0, 0)),
-                           ("curl", {"at": ("pt", 200, 1393, 82), "dir": 180, "turn": "ccw",
-                                     "r": (135, 125), "sweep": 190, "ball": 90, "t": (133, 82),
-                                     "lead": 10, "cuts": [(200, 1300, 10000, 10000)]}, (0, 0), (1, 1, 0, 0))])),
+    "Ƭ": ("attach", "T", Stroke("T", 500, bar_t_left, across=True)),
+    "ƭ.sc": ("attach", "t.sc", Stroke("t.sc", 720, bar_t_left_sc, across=True, frame="s")),
     # ƈ.sc ɠ.sc: derive's curl on c.sc g.sc, its ring at this weight as Ƈ's
     # (thin, 45 across its top) with a smaller ball (75): at the scaled
     # stroke and the case's ball the hook's inside closed to a straight

@@ -114,7 +114,7 @@ uni0197 stem 1                   # 2026-10-25 lighter I approved in text; retain
 uni0199 kink 1                   # 2026-11-27: shown once the zero segment that hid it was mended (degenerate.py); for the glyph's own pass: 611,207 1.5 degrees
 uni019D stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 163 against 209 (0.78, lighter)
 uni01A5 kink 2                   # Italic weighted as its letters are taken, derived letters built from weighted bases: drafts redrawn, nodes rounded anew: 342,700 7.6 degrees; 837,1076 7.3 degrees
-uni01AC zone 1                   # derived hooks/curls rebuilt at Old Standard's stroke weights; Bold Italic ɳ ɱ ɧ from their recipes: top +2 from 1434
+uni01AC smooth 1                 # 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 445,1126 2.2 degrees
 uni01B4 slant 1                  # 2026-10-16 known at the start (quality checks added): 17.8 degrees, not 15.2
 uni01B7 stroke 1                 # T12 (2026-11-29): Ʒ's bowl lowered 240 along the diagonal; the measure's rows (20-60 % of the zone) now cross the diagonal, not the bowl, the strokes unchanged: uc 161 against 185 (0.87, lighter)
 uni01B8 stroke 1                 # T12 (2026-11-29): Ƹ as Ʒ, its bowl lowered 240 along the diagonal; the measure's rows cross the diagonal, not the bowl, the strokes unchanged: uc 161 against 185 (0.87, lighter)
@@ -165,8 +165,8 @@ uni0270 zone 1                   # 2026-10-16 known at the start (quality checks
 uni0271 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0272 slant 1                  # 2026-10-16 known at the start (quality checks added): 19.6 degrees, not 15.2
 uni0272 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
+uni0272.sc smooth 1              # 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 1060,905 2.6 degrees
 uni0272.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 121 against 178 (0.68, lighter)
-uni0272.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +4 from 1040
 uni0274 stroke 1                 # 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: lc 96 against 167 (0.57, lighter)
 uni0276 smooth 1                 # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 1303,643 2.0 degrees
 uni0276 zone 1                   # 2026-11-09 ɶ ᴅ at the x-height from oe.sc d.sc (derive enlarge), accepted with the letters: docs/2026-11/ipa-oe-d-smallcaps-review-2026-11-09.md: top +20 from 884

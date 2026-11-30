@@ -386,9 +386,14 @@ RECIPES = [
     ("ⱳ", "curl", "w", ("x", [(1150, 700, BIG, BIG)],
                         {"at": ("y", 700, "last"), "dir": 71, "turn": "cw", "r": 160,
                          "sweep": 140, "ball": None})),
-    ("Ⱳ", "curl", "W", ("c", [(1800, 1120, BIG, BIG), (1600, 1300, BIG, BIG)],
-                        {"at": ("y", 1120, "last"), "dir": 73.8, "turn": "cw", "r": 200,
-                         "sweep": 140, "ball": None})),
+    # Ⱳ: the curl leaving the arm at 1260, its top level with the serifs'
+    # (1432, 2 under 1434: the Bold's, emboldened, stood 3 over; from 1120
+    # it stood at 1292: the designer, 2026-11-30), begun 10
+    # degrees back in the arm (lead: without, a stub of the level cut stood
+    # on its right edge)
+    ("Ⱳ", "curl", "W", ("c", [(1800, 1260, BIG, BIG), (1600, 1300, BIG, BIG)],
+                        {"at": ("y", 1260, "last"), "dir": 73.8, "turn": "cw", "r": 200,
+                         "sweep": 140, "ball": None, "lead": 10})),
     ("ɧ", "hook", "ɦ", ("x", "down-left", "last", 48, 160, 160)),
     # Ƙ: the hook on the thin arm, as on Ƴ; Ϗ: the leg run on below the
     # baseline and turned back; ʝ Ʝ: the stem's tail looped back across it
@@ -736,7 +741,7 @@ NARROW = {"ɑ": (0.93, "q")}
 
 # the derived letters whose curves are made smooth between these heights
 # after they are built (smooth_curves)
-SMOOTH_CURVES = {"Ƭ": (1300, 1400)}
+SMOOTH_CURVES = {"Ƭ": (1300, 1400), "ⱳ.sc": (900, 960)}
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):
 # scaled into the fit band as the plain letter would be, not by its own ink
 ENLARGE_LIKE = {"ʛ": "g.sc"}

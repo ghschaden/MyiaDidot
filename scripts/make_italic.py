@@ -81,6 +81,7 @@ from data_italic import (
     ITALIC_LOCL,
     ITALIC_MARK_SCALE,
     ITALIC_RECIPES,
+    ITALIC_REHOOK,
     ITALIC_RUNS,
     ITALIC_SC_RECIPES,
     ITALIC_SIDEBEARINGS,
@@ -117,12 +118,20 @@ from data_italic import (
     TUNED_AY,
     WEIGHT,
     ZH_BACK,  # noqa: F401  (ɮ's, read through ITALIC_RECIPES)
+    bar_t_left,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
+    bar_t_left_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     descender,  # noqa: F401  (read as make_italic.descender elsewhere)
+    hook_c_top,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
+    hook_n_stem,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
+    hook_w_arm,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
+    rehook_n_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     retroflex,  # noqa: F401  (read as make_italic.retroflex elsewhere)
     run_b_bar,  # noqa: F401  (family 4's Run recipes, read through ITALIC_RECIPES)
     run_b_serif,  # noqa: F401  (family 4's Run recipes, read through ITALIC_RECIPES)
     run_dotless_j_hook,  # noqa: F401  (family 4's Run recipes, read through ITALIC_RECIPES)
     run_j_loop,  # noqa: F401  (family 4's Run recipes, read through ITALIC_RECIPES)
+    spur_terminal,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
+    spur_terminal_g,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
 )
 from derive import BIG, draw_path, embolden, rezone
 from drawn import is_drawn
@@ -1512,6 +1521,12 @@ def derive_stage(font, regular, late=False, kept=()):
             up.layers.defaultLayer.insertGlyph(old, name, overwrite=True)
             failed.append(f"{ch} ({op}): {e!r}")
             continue
+        if ch in ITALIC_REHOOK:  # the hook cut away and drawn again on the letter as built
+            band = ITALIC_REHOOK[ch](up, font, name)
+            out = derive.attach(up, name, band[1], band[2])
+            g, was = up[name], copy.deepcopy(up[name])
+            g.clearContours()
+            derive.draw_path(up, was, g, out)
         if name in SC_DRAFT_SIDES:
             # enlarge's emboldening pushes n.sc's crotch under the diagonal
             # past the stem into a loop (the contour crossed itself, the

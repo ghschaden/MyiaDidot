@@ -374,3 +374,49 @@ class RunOn:
         far_a = (round(a[0] + ua[0] * self.length, 1), round(a[1] + ua[1] * self.length, 1))
         far_b = (round(b[0] + ub[0] * self.length, 1), round(b[1] + ub[1] * self.length, 1))
         return (self.frame, [], [("poly", [a, b, far_b, far_a], (0, 0), (1, 1, 0, 0))])
+
+
+@dataclass(frozen=True)
+class Stroke:
+    """Family 5 (2026-11-30): a hook on a terminal, an arm or a bar: a line
+    run on from the base's stroke into a curl. The stroke is the base's
+    `pick`th ink run at `at` (a height; with `across`, an x, the run read
+    upward: a bar, c's top hairline); with `at2`, a second height, the
+    stroke read there too (an arm that leans). `make(l, r, t)` (or
+    `make(l, r, l2, r2, t)`, the edges to 0.1) returns derive.attach's (cuts, pieces) with
+    every number of the base's counted from its edges l, r, t the stroke's
+    width as derive.attach takes a line's (a hairline under 100: drawn at
+    the style's hairlines times it). The recipes copied the terminals' and
+    arms' positions; Ɲ's and Ⱳ's went stale when N and W moved in phase
+    6's step B (2026-11-17), Ⱳ's width too when the Italic's recipes were
+    scaled (make_italic.recipe_scale)."""
+
+    base: str
+    at: float
+    make: object
+    pick: int = -1
+    across: bool = False
+    at2: float | None = None
+    frame: str = "c"
+
+    def run(self, up, at):
+        import derive
+
+        runs = (derive.vertical_runs if self.across else derive.stems_at)(up, self.base, at)
+        x0, x1 = runs[self.pick]
+        o = derive.strokes(up, "o")
+        if not 0.5 * o[2] <= x1 - x0 <= 1.4 * o[1]:
+            raise ValueError(f"Stroke on {self.base}: the run picked at {at} ({self.pick} of "
+                             f"{[(round(a), round(b)) for a, b in runs]}) is {x1 - x0:.0f} wide")
+        return round(x0, 1), round(x1, 1)  # (the recipe rounds what it places: a centre of edges rounded first went half a unit off)
+
+    def __call__(self, up, source, name):
+        import derive
+
+        stems, hairs = up.lib.get(derive.STROKE_KEY, (1, 1))
+        l, r = self.run(up, self.at)
+        w = round(r) - round(l)
+        t = round(w / (stems if w / stems >= 100 else hairs) * 2) / 2
+        if self.at2 is None:
+            return (self.frame, *self.make(l, r, t))
+        return (self.frame, *self.make(l, r, *self.run(up, self.at2), t))

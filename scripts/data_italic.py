@@ -12,7 +12,7 @@ import math
 
 from data_regular import BIG
 from italic_geometry import SLANT
-from recipe_bands import Graft, Lezh, Run, Tail, Twice
+from recipe_bands import Graft, Lezh, Run, Stroke, Tail, Twice
 
 KX = 1.98  # across: between the x-height (1.939) and cap-height (2.014) scales
 
@@ -82,15 +82,18 @@ LETTER_JOIN = {"₨": 240}
 NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ", "ɺ", "ɰ",
                  "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɖ", "ɗ", "ɭ", "Ɽ",
                  "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
-                 "ɽ.sc", "ʈ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR"}  # its own recipe fits the Italic better
+                 "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR"}  # its own recipe fits the Italic better
 TRANSPLANT = set()  # other recipes better transplanted
 
 # small caps left to FontForge's drafts of the Italic's capitals (as the
 # others), not derive.py's recipes: a capital scaled down (ʛ from Ɠ) is
 # heavier than the small caps beside it (ⱳ.sc not: drafted from the
 # uncrossed Ⱳ, its narrow diagonals came out light, as w.sc's)
-SC_DRAFTED = {"ɑ.sc", "ɂ.sc", "ʒ.sc", "ʊ.sc", "ʋ.sc", "ꞵ.sc", "ƭ.sc", "ƙ.sc",
-              "ɲ.sc", "ʝ.sc", "ϗ.sc", "ƴ.sc", "ƈ.sc", "ɠ.sc", "ƥ.sc",
+# (not ƭ.sc ɲ.sc since 2026-11-30, the designer: FontForge closed ɲ.sc's
+# hook, and ran ƭ.sc's arm 38 longer when Ƭ's changed; ƭ.sc is built on
+# t.sc, ɲ.sc is Ɲ enlarged as the Regular's)
+SC_DRAFTED = {"ɑ.sc", "ɂ.sc", "ʒ.sc", "ʊ.sc", "ʋ.sc", "ꞵ.sc", "ƙ.sc",
+              "ʝ.sc", "ϗ.sc", "ƴ.sc", "ƈ.sc", "ɠ.sc", "ƥ.sc",
               # ƒ.sc: the Regular's hook recipe takes ȷ's tail, a swash here,
               # scaled to f.sc's stem a crescent under the letter before
               "ƒ.sc"}
@@ -213,6 +216,100 @@ def run_dotless_j_hook(l, r, t):
                        "r": (150, 130), "sweep": 210, "ball": None, "t": (t, 45)}, (0, 0), (1, 1, 0, 0))],
             760)
 
+
+# family 5 (recipe_bands.Stroke, 2026-11-30): hooks on a terminal, an arm
+# or a bar, every number of the base's counted from the stroke's edges l, r
+# as read (t: its width as a line's). Each says what it copied before.
+def spur_terminal(l, r, t, back=30):
+    """Ƈ Ɠ: the spur rising from the terminal (read at 1330) into a hook to
+    the right, its stroke `back` left of the terminal's right edge (copied:
+    Ƈ's 1230, Ɠ's 1279 on edges of 1260 and 1308: 30 and 29, at every
+    height read; one offset moved Ɠ's spur 1 unit, FontForge redrafted ɠ.sc
+    from it and ʛ, built from ɠ.sc, kinked), the cut 50 left of it"""
+    x = round(r - back)
+    return ([(x - 50, 1330, 10000, 10000)],
+            [("line", ((x, 1320), (x, 1500), 36), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", x, 1500, 36), "dir": 90, "turn": "cw", "r": (105, 95), "sweep": 210,
+                       "ball": None, "t": (36, 30), "lead": 10}, (0, 0), (1, 1, 0, 0))])
+
+
+def spur_terminal_g(l, r, t):
+    """Ɠ: spur_terminal's, 29 in (its spur as drawn, 1 right of Ƈ's)"""
+    x = round(r - 29)
+    return ([(x - 50, 1330, 10000, 10000)],
+            [("line", ((x, 1320), (x, 1500), 36), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", x, 1500, 36), "dir": 90, "turn": "cw", "r": (105, 95), "sweep": 210,
+                       "ball": None, "t": (36, 30), "lead": 10}, (0, 0), (1, 1, 0, 0))])
+
+
+def hook_c_top(l, r, t):
+    """ƈ: c's top hairline (read upward at x 515) rising from 6 above its
+    centre into the hook (copied 858 on a hairline of 827-877)"""
+    y = round((l + r) / 2 + 6)
+    return ([(540, 450, 10000, 10000), (470, 450, 545, 800)],
+            [("line", ((515, y), (560, y + 242), 44), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", 560, y + 242, 44), "dir": 75, "turn": "cw", "r": (110, 100), "sweep": 200,
+                       "ball": None, "t": (44, 34), "lead": 10}, (0, 0), (1, 1, 0, 0))])
+
+
+def bar_t_left(l, r, t):
+    """Ƭ: T's bar (read upward at x 460) run on left from its centre at its
+    own thickness, as the Bold Italic's (copied 1398 on a bar of 1365-1434,
+    at the curl's hairline, 62: drawn 79 on the bar's 69, a step under it,
+    the designer 2026-11-30)"""
+    y = round(l + r) / 2
+    return ([(-10000, 800, 420, 10000)],
+            [("line", ((440, y), (200, y), t), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", 200, y, t), "dir": 180, "turn": "ccw", "r": (135, 125), "sweep": 200,
+                       "ball": 65, "t": (90, t), "lead": 10, "cuts": [(200, 1300, 10000, 10000)]},
+              (0, 0), (1, 1, 0, 0))])
+
+
+def bar_t_left_sc(l, r, t):
+    """ƭ.sc (the designer, 2026-11-30: built on t.sc, not drafted from Ƭ:
+    FontForge's draft ran the arm 38 units longer when Ƭ's run-on was
+    thinned): t.sc's bar (read upward at x 350) run on left at its own
+    thickness, Ƭ's recipe at the small caps' height (1040 / 1434): cut 112
+    left of the stem (424), the curl at 150, its radii, ball and stroke
+    0.725 of Ƭ's; t.sc's left serif, hanging to about 600, cut from 500"""
+    y = round(l + r) / 2
+    return ([(-10000, 500, 312, 10000)],
+            [("line", ((327, y), (150, y), t), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", 150, y, t), "dir": 180, "turn": "ccw", "r": (98, 91), "sweep": 200,
+                       "ball": 47, "t": (65, t), "lead": 10, "cuts": [(150, y - 72, 10000, 10000)]},
+              (0, 0), (1, 1, 0, 0))])
+
+
+def hook_n_stem(l, r, t):
+    """Ɲ: N's thin left stem (read at 300; its foot serif cut away) run
+    down at its own width into the curl, as large as the Regular's (170,
+    330; the designer 2026-11-30: the Italic's 147, 285 too small) (copied
+    347 and 64 on a stem of 325-402: 16 left of it and 4 wider as drawn)"""
+    x = round(l + r) / 2
+    return ([(-10000, -10000, 700, 250)],
+            [("line", ((x, 300), (x, 60), t), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", x, 60, t), "dir": 270, "turn": "cw", "r": (170, 330), "sweep": 160,
+                       "ball": None, "t": (t, t)}, (0, 0), (1, 1, 0, 0))])
+
+
+def hook_w_arm(l, r, l2, r2, t):
+    """Ⱳ: W's last arm (read at 900 and 1000, cut below its flare into the
+    serif) run on along its own slant to 1342, where the curl leaves it at
+    that slant, its top level with the serifs' (1434: the designer,
+    2026-11-30; from 1150 it stood 180 lower) (copied: centre 1386.5 at 900, 1414.5 at 1000, 77 across,
+    drawn at 98 on an arm of 1363-1441: 16 left of it and 20 wider)"""
+    c, k = round(l + r) / 2, ((l2 + r2) - (l + r)) / 2 / 100
+    # where the curl leaves the arm: its top on the serifs' 1434 (the curl
+    # fuller, as the Regular's, the designer 2026-11-30: 160/150 with a ball
+    # of 75 for 120/110 and 50, so it starts lower than the 1330 it had then)
+    at = 1294
+    d = round(math.degrees(math.atan2(1, k)), 1)
+    w = round(t * math.sin(math.radians(d)) * 2) / 2  # (the arm's width across it, not level)
+    return ([(1255, 990, 10000, 10000)],
+            [("line", ((c, 900), (round(c + (at + 12 - 900) * k, 1), at + 12), w), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", round(c + (at - 900) * k, 1), at, w), "dir": d, "turn": "cw",
+                       "r": (160, 150), "sweep": 210, "ball": 75, "t": (w, 52), "lead": 10}, (0, 0), (1, 1, 0, 0))])
+
 # where a recipe's straight piece meets an italic stroke that leans or
 # curves (ɰ ɱ ɳ: a leg running on into a descender; ⱳ: the arm into its
 # curl), the join faired between these heights (derive.fair_joins): the
@@ -249,7 +346,7 @@ ITALIC_JOINS_THROUGH = {"ɳ", "ɱ"}
 # the band above ɡ's bowl; ƴ: where the curl leaves the diagonal (at 760);
 # ʃ: f's top on the stem, as ɓ (its left edge keeps 1.5 degrees)
 # (2026-11-22, sheets approved by the designer)
-ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "ƴ": (710, 810), "ʃ": ((860, 960), (-110, -80)), "ƙ": (880, 1020), "ɦ": (880, 1020), "ƃ": (1250, 1350), "Ƈ": (1280, 1380), "Ɠ": (1280, 1380), "Ⱳ": (940, 1040), "ү": (-130, -30), "ʔ": (540, 720),
+ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "ƴ": (710, 810), "ʃ": ((860, 960), (-110, -80)), "ƙ": (880, 1020), "ɦ": (880, 1020), "ƃ": (1250, 1350), "Ƈ": (1280, 1380), "Ɠ": (1280, 1380), "Ⱳ": ((940, 1040), (1270, 1360)), "ɲ.sc": (20, 90), "ү": (-130, -30), "ʔ": (540, 720),
                       # T12 (2026-11-29): the new recipes' joins (Ʝ's two
                       # gone 2026-11-30 with its stem read from J, recipe_bands.Run:
                       # they faired the copied stem, 17 left of J's, into a lean;
@@ -277,7 +374,29 @@ ITALIC_CORNERS = {"ƴ": (628, 40), "ɺ": (850, 40, (1.5, 30))}
 # ITALIC_BOLD_SMOOTH_CURVES). Ʝ (2026-11-30): on J's stem read
 # (recipe_bands.Run), the loop's inner edge leaves the stem in a 13-unit
 # curve between two corners (161-174, a lint stub)
-ITALIC_SMOOTH_CURVES = {"Ʝ": (150, 190)}
+ITALIC_SMOOTH_CURVES = {"Ʝ": (150, 190), "ɲ.sc": (80, 130)}  # (ɲ.sc: the redrawn ball's join, 3.4 degrees; not up to the right stem's top, 2.6 there: smoothed, the Bold Italic's wobbled 7)
+
+
+def rehook_n_sc(l, r, t):
+    """ɲ.sc's hook drawn again (the designer, 2026-11-30): Ɲ enlarged
+    (derive.enlarge) brings every stroke to the small caps' weight by one
+    amount, the curl and its end too, and its hook swelled into a
+    misshapen ball (shut in the Bold Italic). Cut below 181 left of the
+    diagonal and drawn again from the thin stem as read (its own width,
+    111: thickened from Ɲ's 77 x 0.725), from 218 to 44 (Ɲ's 300 and 60 x
+    0.725), a round curl tapering to a hairline with a ball, so the inside
+    stays open: the designer's choice (D) of four on
+    proofs/2026-11/hooks-measured-2026-11-30.pdf"""
+    x = round(l + r) / 2
+    return ([(-10000, -10000, 600, 181)],
+            [("line", ((x, 218), (x, 30), t), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", x, 44, t), "dir": 270, "turn": "cw", "r": (150, 160), "sweep": 200,
+                       "ball": 60, "t": (t, 45), "lead": 10}, (0, 0), (1, 1, 0, 0))])
+
+
+# a letter's hook cut away after its recipe and drawn again (make_italic
+# derive_stage: derive.attach on the glyph as built)
+ITALIC_REHOOK = {"ɲ.sc": Stroke("uni0272.sc", 300, rehook_n_sc, pick=0, frame="s")}
 
 # an edge run straight between two heights: from the rightmost on-curve
 # point at the first (within 6 units) going down, to the second on the
@@ -373,6 +492,12 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # ɦ.sc: Ɦ made small, H's stems brought to h.sc's (by o.sc's
                   # round alone they came out 152 against h.sc's 194)
                   "ɦ.sc": ("enlarge", "uniA7AA", ("O", "o.sc", "H", "h.sc")),
+                  # ɲ.sc: Ɲ made small likewise (2026-11-30, no longer
+                  # FontForge's draft, which closed its hook); by o.sc alone
+                  # its right stem came out 106 against n.sc's 146. H, not N:
+                  # derive.enlarge reads the first stem, N's thin one (77)
+                  # against n.sc's heavy one (160)
+                  "ɲ.sc": ("enlarge", "uni019D", ("O", "o.sc", "H", "h.sc")),
                   "ɸ": ("stem", "o", None),  # o with a stem as heavy as l's through it
                   "ɯ": ("turn", "m", "x"),  # the turned m it is named after
                   # ɯ with its last stem running down into ɥ's descender
@@ -504,18 +629,11 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # stood 197 against the right arm's 648 (the T's own 377;
                   # 2026-11-06: short against the other styles'; at 0.8
                   # of it, as the Regular's 0.85, too long), now about 0.65
-                  "Ƭ": ("attach", "T", ("c", [(-BIG, 800, 420, BIG)],
-                                        [("line", ((440, 1398), (200, 1398), 62), (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 200, 1398, 62), "dir": 180, "turn": "ccw",
-                                                   "r": (135, 125), "sweep": 200, "ball": 65, "t": (90, 62),
-                                                   "lead": 10, "cuts": [(200, 1300, BIG, BIG)]}, (0, 0), (1, 1, 0, 0))])),
+                  "Ƭ": ("attach", "T", Stroke("T", 460, bar_t_left, across=True)),
+                  "ƭ.sc": ("attach", "t.sc", Stroke("t.sc", 350, bar_t_left_sc, across=True, frame="s")),
                   # the top hairline rising from where its ball was into a hook
                   # to the right (as Charis and Libertinus)
-                  "ƈ": ("attach", "c", ("x", [(540, 450, BIG, BIG), (470, 450, 545, 800)],
-                                        [("line", ((515, 858), (560, 1100), 44), (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 560, 1100, 44), "dir": 75, "turn": "cw",
-                                                   "r": (110, 100), "sweep": 200, "ball": None, "t": (44, 34),
-                                                   "lead": 10}, (0, 0), (1, 1, 0, 0))])),
+                  "ƈ": ("attach", "c", Stroke("c", 515, hook_c_top, across=True, frame="x")),
                   # b's stem without its flag serif, the bar its top run on to
                   # the right
                   # (150: b's stem's left edge since step C, 2026-11-26; at 173
@@ -529,27 +647,15 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # step B (2026-11-17); where they stood, the spur rose off
                   # the arc and left the wider terminal a stub beside it.
                   # ƈ.sc ɠ.sc are drafted from these (SC_DRAFTED)
-                  "Ƈ": ("attach", "C", ("c", [(1180, 1330, BIG, BIG)],
-                                        [("line", ((1230, 1320), (1230, 1500), 36), (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 1230, 1500, 36), "dir": 90, "turn": "cw",
-                                                   "r": (105, 95), "sweep": 210, "ball": None, "t": (36, 30),
-                                                   "lead": 10}, (0, 0), (1, 1, 0, 0))])),
+                  "Ƈ": ("attach", "C", Stroke("C", 1330, spur_terminal)),
                   # G's spur rising above the cap height into a hook to the right
                   # (as Charis and Libertinus), not curling back over the bowl
-                  "Ɠ": ("attach", "G", ("c", [(1220, 1330, BIG, BIG)],
-                                        [("line", ((1279, 1320), (1279, 1500), 36), (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 1279, 1500, 36), "dir": 90, "turn": "cw",
-                                                   "r": (105, 95), "sweep": 210, "ball": None, "t": (36, 30),
-                                                   "lead": 10}, (0, 0), (1, 1, 0, 0))])),
+                  "Ɠ": ("attach", "G", Stroke("G", 1330, spur_terminal_g)),
                   # Ɲ (T12, 2026-11-29, as the Regular's): the thin left stem
                   # (its foot serif cut away) running down into a curl at its
                   # own weight, the Regular's (170, 330) at the Italic's
                   # scale, no ball; it ran 200 below the line into a small hook
-                  "Ɲ": ("attach", "N", ("c", [(-BIG, -BIG, 700, 250)],
-                                        [("line", ((347, 300), (347, 60), 64), (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 347, 60, 64), "dir": 270, "turn": "cw",
-                                                   "r": (147, 285), "sweep": 160, "ball": None, "t": (64, 64)},
-                                          (0, 0), (1, 1, 0, 0))])),
+                  "Ɲ": ("attach", "N", Stroke("N", 300, hook_n_stem, pick=0)),
                   # (the ball half the stem, flush with the curl's end, as Ɽ's)
                   "Ʈ": ("attach", "T", Tail("T", 300, 200, ((-BIG, -BIG, BIG, 150),), frame="c", **CAP_TAIL)),
                   # the stem (below its swell, without the exit stroke) going on
@@ -681,11 +787,7 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # curl leaves it at its own slant: cut at 1150, the
                   # flare's upright bend stayed under the curl, a bump on
                   # its outer edge (2026-11-03)
-                  "Ⱳ": ("attach", "W", ("c", [(1255, 990, BIG, BIG)],
-                                        [("line", ((1386.5, 900), (1459.9, 1162), 77), (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 1456.5, 1150, 77), "dir": 74.4, "turn": "cw",
-                                                   "r": (120, 110), "sweep": 210, "ball": 50, "t": (77, 40)},
-                                          (0, 0), (1, 1, 0, 0))])),
+                  "Ⱳ": ("attach", "W", Stroke("W", 900, hook_w_arm, at2=1000)),
                   # v on a stem under its round bottom
                   "ү": ("descend", "v", ("x", "p")),
                   # Serbian and Macedonian italic (locl SRB, MKD; the

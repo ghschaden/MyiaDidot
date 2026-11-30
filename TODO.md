@@ -1878,6 +1878,39 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       5. Hooks on a terminal or arm, a line and a curl: Ƈ Ɠ (the line at
          1230 / 1279, 36 wide, on C's and G's terminal), ƈ ƈ.sc, Ƭ (T's
          arm), ⱳ Ⱳ (w's and W's arm), Ɲ (N's first stem); both italics.
+         2026-11-30 (sheets approved by the designer, generated and
+         committed: proofs/2026-11/hooks-measured-2026-11-30.pdf):
+         recipe_bands.Stroke (the base's stroke read at a height, or
+         upward across a bar; the recipe a function of its edges:
+         data_italic spur_terminal hook_c_top bar_t_left bar_t_left_sc
+         hook_n_stem hook_w_arm, data_bold_italic spur_terminal bar_t_left
+         bar_t_left_sc). Pure: Ƈ ƈ (Italic), Ƈ Ɠ Ƭ (Bold Italic); Ɠ 1 unit,
+         Ƭ 1.5 (Italic). Stale found: the Italic's Ɲ 16 left of N's stem and
+         4 wider; Ⱳ 16 left of W's arm and 20 wider (77 copied, drawn at 98
+         under recipe_scale); both carried into the Bold Italic. ⱳ drawn in
+         both italics, ƈ in the Bold Italic: not read. The designer, on the
+         sheets: Ⱳ's hook level with the serifs (1434) and fuller, as the
+         Regular's (Italic 160/150, ball 75; the Regular's Ⱳ raised too,
+         its curl from 1260, its top 1432: at 1434 the Bold's stood 3 over;
+         begun 10 degrees back, lead: a stub of the level cut); Ɲ's hook the Regular's size (170/330); Ƭ's
+         run-on at the bar's own thickness (79 on 69 stepped under it);
+         ƭ.sc built on t.sc (Italic and its own Bold Italic recipe; not
+         FontForge's draft: its arm ran 38 longer; NO_TRANSPLANT, or the
+         Regular's was grafted on t.sc); ɲ.sc Ɲ enlarged (H -> h.sc), its
+         hook cut and drawn again (ITALIC_REHOOK, the designer's variant D
+         of four: enlarge swelled it into a lump, shut in the Bold Italic).
+         test_hook_on_its_stroke (HEAD fails the Italic's Ɲ Ⱳ Ƭ ƭ.sc ɲ.sc,
+         the Bold Italic's Ɲ Ⱳ ɲ.sc). Mended after the first generate:
+         Ɠ's spur 29 in from G's terminal edge, Ƈ's 30 (one offset moved
+         Ɠ 1 unit, FontForge redrafted ɠ.sc and ʛ kinked 6.4); the Italic's
+         Ⱳ and ɲ.sc curls begun back (lead), Ⱳ's curl join faired
+         (ITALIC_JOINS_SPLIT 1270-1360), ɲ.sc's line run on into its curl
+         (a crumb), its ball's join smoothed (80-130; up to the right
+         stem's top the Bold Italic's wobbled 7). Baselines: quality
+         Regular +1 (Ⱳ smooth 2.1), Italic +2 -2 (Ƭ smooth 2.2, ɲ.sc smooth
+         2.6; their zones gone), Bold +1 (ⱳ.sc smooth 2.2), Bold Italic -1;
+         lint Bold -1, Bold Italic -1; shaping: Ⱳ's advance (Regular 2280
+         -> 2321), Ɲ Ƭ in the Bold Italic. Family 5 done; next, family 6.
       6. Top hooks on capitals' stems: Ɓ Ɗ Ƥ (the Italic copies B's stem
          as a point, 365, 166 wide; the Bold Italic finds it by height,
          only its cut boxes copied, 291), Ɦ.
