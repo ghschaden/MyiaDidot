@@ -223,7 +223,7 @@ def recipes(italic):
     return out
 
 
-def attachment_reference(font, source, band, slant):
+def attachment_reference(font, source, band, slant, name=None):
     """An attachment's same-style inputs, rather than its primary base alone.
 
     A letter such as ɮ contains l and ʒ. Comparing its whole silhouette
@@ -233,20 +233,30 @@ def attachment_reference(font, source, band, slant):
     """
     import derive
 
-    if callable(band):  # measures its base (recipe_bands.Tail): drawn pieces only, no glyph to add
-        return None
+    transform = (1, 0, -slant, 1, slant * (font.info.xHeight or 884) / 2, 0)
+
+    def upright_font(names):
+        upright = ufoLib2.Font()
+        for n in names:
+            glyph = upright.newGlyph(n)
+            rec = DecomposingRecordingPen(font)
+            font[n].draw(rec)
+            rec.replay(TransformPen(glyph.getPen(), transform))
+            glyph.width = font[n].width
+        return upright
+
+    if callable(band):
+        # a band that reads its base (recipe_bands, data_italic.lezh_band),
+        # called on the whole style upright as the generator calls it
+        try:
+            band = band(upright_font(font.keys()), None, name)
+        except Exception:  # (a Tail reads its source style: not at hand here)
+            return None
     _, cuts, pieces, *_ = band
     inputs = {piece[0] for piece in pieces if piece[0] in font}
     if not inputs:
         return None
-    upright = ufoLib2.Font()
-    transform = (1, 0, -slant, 1, slant * (font.info.xHeight or 884) / 2, 0)
-    for name in inputs | {source, "space"}:
-        glyph = upright.newGlyph(name)
-        rec = DecomposingRecordingPen(font)
-        font[name].draw(rec)
-        rec.replay(TransformPen(glyph.getPen(), transform))
-        glyph.width = font[name].width
+    upright = upright_font(inputs | {source, "space"})
     return Outline(None, None, path=derive.attach(upright, source, cuts, pieces))
 
 
@@ -333,7 +343,7 @@ def derived(font, path=None, only=None, regular=None):
             m["iou_base"], m["iou_roman"] = mine, roman
             reference = source
             if op == "attach" and roman > mine + STYLE_MARGIN:
-                attached = attachment_reference(font, source, band, slant)
+                attached = attachment_reference(font, source, band, slant, name)
                 if attached is not None:
                     m["iou_recipe"] = _best_iou(glyph, attached)
                     if m["iou_recipe"] > mine:

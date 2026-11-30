@@ -434,10 +434,11 @@ ITALIC_BOLD_RECIPES = {
     # run up into l's (144-380: centred on it, 570 right) by a piece
     # widening from the one to the other, l's top above it (the Italic's
     # cut and place left a notch at the stem's right edge;
-    # 2026-11-08)
-    "ж.loclBGR": ("attach", "uni0436", ("x", [],
-                                         [("poly", [(715, 790), (949, 790), (950, 1110), (714, 1110)], (0, 0), (1, 1, 0, 0)),
-                                          ("l", (-10000, 1100, 10000, 10000), (0, 0), (1, 1, 570, 0))])),
+    # 2026-11-08). Since 2026-11-30 as the Italic's (recipe_bands.Graft, as
+    # ɺ): l at its own size on the stem's left edge, trimmed to its width at
+    # the cut, the stem straight up (the piece made it a wedge, 227 to 267)
+    "ж.loclBGR": ("attach", "uni0436", Graft("uni0436", "l", 800, 1000, clip=790, pick=2, above=True, scale="trim",
+                                             cuts=((-230, 800, 230, BIG),))),
     # ₮: the bars centred on the Bold Italic T's stem (541-828 here) and
     # standing out 150 a side at their middles, rising as the Regular's
     # (0.48), as heavy as emboldened (104 across)

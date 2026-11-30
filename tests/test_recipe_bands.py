@@ -24,7 +24,11 @@ units wider than ɯ's stem in the Italic and 24 in the Bold Italic.
 ɺ's (2026-11-30) is set on above the cut, l's stem trimmed to ɹ's: read
 GRAFT_BELOW over it. Copied, its ascender widened from 153 at 800 to 167
 (the Italic), 40 out on the left in the Bold Italic, which emboldens the
-Italic's ɺ (EMBOLDENED_GRAFTS) and is held to the same rule.
+Italic's ɺ (EMBOLDENED_GRAFTS) and is held to the same rule. The
+Bulgarian ю and ж (2026-11-30) likewise, l's ascender on the first and the
+middle stem: copied, it widened from 139-141 at the cut to 165 (the
+Italic), 227 to 267 (the Bold Italic's ж, its own recipe; its ю is
+emboldened from the Italic's).
 """
 
 import math
@@ -63,7 +67,11 @@ def tails(style="BoldItalic"):
 # the Bold Italic's letters emboldened from the Italic's graft, with no
 # recipe of their own: held to the Italic's band, against their own stem at
 # the cut (the Bold Italic's ɺ stands 10 left of its ɹ, as before the band)
-EMBOLDENED_GRAFTS = {"ɺ"}
+EMBOLDENED_GRAFTS = {"ɺ", "ю.loclBGR"}
+# spaced apart from their base, read on their own stem at the cut too: the
+# Bold Italic's ж.loclBGR stands 5 right of ж (its side bearings, 1650 wide
+# against 1645)
+OWN_STEM = {("BoldItalic", "ж.loclBGR")}
 
 
 def grafts(style="BoldItalic"):
@@ -172,8 +180,10 @@ def test_graft_on_its_stem(italic, bold_italic, style, ch):
     for n in (name, band.base):
         up[n] = font[n].copy()
         shear(up[n], -slant)
-    own = style == "BoldItalic" and ch in EMBOLDENED_GRAFTS
-    x0, x1 = derive.stems_at(up, name if own else band.base, band.y)[band.pick]
+    own = (style == "BoldItalic" and ch in EMBOLDENED_GRAFTS) or (style, ch) in OWN_STEM
+    x0, x1 = derive.stems_at(up, band.base, band.y)[band.pick]
+    if own:  # its own stem, the run nearest the base's (ю's entry curl is cut away)
+        x0, x1 = min(derive.stems_at(up, name, band.y), key=lambda r: abs(r[0] + r[1] - x0 - x1))
     y = band.y + GRAFT_BELOW if band.above else band.y - GRAFT_BELOW
     a, b = min(derive.stems_at(up, name, y), key=lambda r: abs(r[0] + r[1] - x0 - x1))
     off, wider = (a + b - x0 - x1) / 2, (b - a) - (x1 - x0)

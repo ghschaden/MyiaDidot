@@ -1814,7 +1814,27 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
          tested on its own stem at the cut (EMBOLDENED_GRAFTS): it stands
          10 left of its ɹ in the same advance, as before (its spacing; not
          touched). Sheet: proofs/2026-11/turned-r-long-leg-measured-2026-11-30.pdf.
-         Next ɮ ɞ ǁ and the Bulgarian forms.
+         The rest (2026-11-30, measured in derive_stage's frame; sheet
+         approved by the designer, generated and committed):
+         ɮ and ǁ read their bases, a pure refactor (both identical):
+         data_italic.lezh_band (l's stem edges at 400, ʒ ZH_BACK 154 left
+         of the right edge; ZH_DX gone), clicks_band (the bar's width read,
+         CLICK_GAP 120 between). ɞ: nothing copied (the join at 400/440
+         and o's shift are design). ь.loclBGR ъ.loclBGR: their recipes are
+         only their frame's, cyrillic_signs.py redraws both after them.
+         в.loclBGR: b is its own base. ю.loclBGR ж.loclBGR: Graft as ɺ
+         (l at its own size on the stem's left edge, trimmed to its width
+         at the cut). Stale found: the copied +122 and +553 set l's 167 on
+         stems of 139 and 141, the ascenders widening from the cut to 165;
+         now 140 and 141 straight. The Bold Italic's ж (its own recipe, a
+         piece widening ж's 227 into l's, 267 at 1300) made the same way,
+         228 straight; its ю (emboldened from the Italic's) 233 straight,
+         was 243 to 273, its two wobbles at the cut (4, 9 degrees) gone,
+         advance 1458 -> 1454. test_graft_on_its_stem holds the four
+         (EMBOLDENED_GRAFTS gains ю.loclBGR; OWN_STEM: the Bold Italic's ж
+         stands 5 right of ж). Sheet:
+         proofs/2026-11/bgr-ascenders-measured-2026-11-30.pdf.
+         Family 3 done; next, family 4.
       4. Stems run on with a rect or polygon: Ꞵ (B's stem 290-476 down to
          -480), ƥ (p's stem 296-397 up to 1150), ʄ, Ʝ (J's stem 607-787),
          Ƒ (F's stem tapering into its tail: perhaps a Tail), ƃ (b's stem

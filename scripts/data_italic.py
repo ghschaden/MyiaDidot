@@ -12,7 +12,7 @@ import math
 
 from data_regular import BIG
 from italic_geometry import SLANT
-from recipe_bands import Graft, Tail
+from recipe_bands import Graft, Lezh, Tail, Twice
 
 KX = 1.98  # across: between the x-height (1.939) and cap-height (2.014) scales
 
@@ -242,8 +242,13 @@ ITALIC_RUNS = {}
 # weight, data_bold_italic.ITALIC_BOLD_RECIPES); tails off a stem (retroflex,
 # descender) keep a ball half their stroke, flush with the curl's end;
 # Ⱳ keeps its number (its ball 50, the curl run on straight from W's arm)
-# ɮ: how far right of l's stem its ʒ stands (ITALIC_RECIPES)
-ZH_DX = 163  # 150 from the old stem edge 304; l's is 317 since step C (2026-11-26)
+# ɮ: ʒ set this much left of l's stem's right edge (its spur cut, its top
+# bar run on to the stem: ITALIC_RECIPES, recipe_bands.Lezh); 163 on l's 317 since
+# step C (2026-11-26), the copy read from l since 2026-11-30
+ZH_BACK = 154
+# ǁ: the white between its two bars (the bar's width read: recipe_bands.Twice)
+CLICK_GAP = 120
+
 # the roman's own, sloped, not remade on the italic letter: ʌ turned from the
 # italic v rounds its apex and reads as a (2026-11-01)
 # Old Standard has it, but derive.py's recipe matches the IPA small capitals
@@ -344,8 +349,7 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                                                    cuts=((-BIG, 850, BIG, BIG),))),
                   # the clicks are letters: a sloped bar (the Italic's | is upright)
                   "ǀ": ("attach", "_clickbar", ("x", [(-BIG, -BIG, BIG, 0)], [])),
-                  "ǁ": ("attach", "_clickbar", ("x", [(-BIG, -BIG, BIG, 0)],
-                                                [("_clickbar", (-BIG, 0, BIG, BIG), (0, 0), (1, 1, 230, 0))])),
+                  "ǁ": ("attach", "_clickbar", Twice(CLICK_GAP)),
                   "ǂ": ("attach", "_clickbar", ("x", [(-BIG, -BIG, BIG, 0)],
                                                 [("rect", (56, 560, 456, 612), (0, 0), (1, 1, 0, 0)),
                                                  ("rect", (56, 820, 456, 872), (0, 0), (1, 1, 0, 0))], 512)),
@@ -409,18 +413,10 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # l on a straight stem to the baseline, Old Standard's ʒ beside
                   # it (as the Regular's): its entry stroke cut, its top bar
                   # run on to the stem, its diagonal and bowl clear of it
-                  # (the stem's box and the cut are l's stem edges, 151 and 317 in
-                  # the upright frame since step C reweighted it, 2026-11-26: at
-                  # the old 163-304 the stem stood 13 in below 600, a kink)
-                  "ɮ": ("attach", "l", ("x", [(-BIG, -BIG, BIG, 250), (317, -BIG, BIG, 600)],  # l's exit stroke too
-                                        [("rect", (151, 0, 317, 260), (0, 0), (1, 1, 0, 0)),
-                                         ("uni0292", (250, 0, BIG, BIG), (0, 0), (1, 1, ZH_DX, 0)),
-                                         ("uni0292", (-BIG, -BIG, BIG, 0), (0, 0), (1, 1, ZH_DX, 0)),
-                                         ("rect", (280, 720, 250 + ZH_DX + 20, 880), (0, 0), (1, 1, 0, 0)),
-                                         # filling the notch where ʒ's diagonal meets its bowl
-                                         ("line", ((393 + ZH_DX, 307), (452 + ZH_DX, 300), 14), (0, 0), (1, 1, 0, 0)),
-                                         ("line", ((390 + ZH_DX, 300), (430 + ZH_DX, 300), 10), (0, 0), (1, 1, 0, 0))],
-                                        950 + ZH_DX)),
+                  # (the stem's box and the cut are l's stem edges, read by
+                  # recipe_bands.Lezh since 2026-11-30: the copied 163-304 went stale
+                  # when step C reweighted l, the stem 13 in below 600, a kink)
+                  "ɮ": ("attach", "l", Lezh(ZH_BACK)),
                   # the stem rising through the top serif and curling over to the left
                   **{ch: ("curl", base, ("c", [(-BIG, 1300, 300, BIG)],
                                          {"at": ("pt", 365, 1300, 166), "dir": 90, "turn": "ccw", "r": (200, 150),
@@ -677,17 +673,22 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   "г.loclBGR": ("alias", "uni0433", None),  # the cursive г is ƨ already
                   # ascenders: ь's entry curl and stem top cut where its stem
                   # is as wide as b's (600), b's stem and flag on it (b's
-                  # bowl clipped); ю's first and ж's middle stem take l's,
-                  # as light as theirs
+                  # bowl clipped; ь and ъ are redrawn whole after the recipes
+                  # by cyrillic_signs.py, this one only their frame's); ю's
+                  # first and ж's middle stem take l's ascender, as light as
+                  # theirs (recipe_bands.Graft, 2026-11-30, as ɺ: l at its own
+                  # size on the stem's left edge, trimmed to its width at the
+                  # cut; the copied +122 and +553 set l's 167 on stems of 139
+                  # and 141, the ascenders widening up from the cut)
                   "ь.loclBGR": ("attach", "uni044C", ("x", [(-BIG, 600, BIG, BIG), (-BIG, 520, 200, BIG)],
                                                        [("b", (-BIG, 595, 320, BIG), (0, 0), (1, 1, 107, 0))])),
-                  "ю.loclBGR": ("attach", "uni044E", ("x", [(-BIG, 650, 470, BIG), (-BIG, 540, 230, BIG)],
-                                                       [("l", (-BIG, 645, BIG, BIG), (0, 0), (1, 1, 122, 0))])),
+                  "ю.loclBGR": ("attach", "uni044E", Graft("uni044E", "l", 650, 1000, clip=645, pick=1, above=True, scale="trim",
+                                                             cuts=((-BIG, 650, 116, BIG), (-BIG, 540, -124, BIG)))),
                   # ж: l's ascender on the stem (ж's own left half is the
                   # right c mirrored, 41 left of Old Standard's: mirror_zhe;
                   # 2026-11-08)
-                  "ж.loclBGR": ("attach", "uni0436", ("x", [(639, 800, 939, BIG)],
-                                                       [("l", (-BIG, 790, BIG, BIG), (0, 0), (1, 1, 553, 0))])),
+                  "ж.loclBGR": ("attach", "uni0436", Graft("uni0436", "l", 800, 1000, clip=790, pick=2, above=True, scale="trim",
+                                                             cuts=((-147, 800, 153, BIG),))),
                   # в: b with β's loop above, as in the Regular: the loop (its
                   # left side lighter than b's stem) over the stem's top, the
                   # stem cut where the loop's curve rounds it off; the ball on

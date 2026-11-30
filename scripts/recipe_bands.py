@@ -240,3 +240,50 @@ class Graft:
             pieces.append(("taper", (y0, near, ("ink", y_ink, cb), side), (0, 0), (1, 1, 0, 0)))
         band = (self.frame, boxes, pieces)
         return (*band, round(cb + self.advance)) if self.advance is not None else band
+
+
+@dataclass(frozen=True)
+class Lezh:
+    """ɮ (family 3, 2026-11-30): l's stem read where it runs straight (`y`),
+    its edges the stem below the foot's cut and the box clearing l's exit
+    stroke; ʒ, its entry stroke cut, `back` left of the stem's right edge,
+    its top bar run on to the stem; two lines fill the notch where ʒ's
+    diagonal meets its bowl (ʒ's own coordinates, moved with it). The
+    copied stem edges went stale when step C reweighted l (2026-11-26)."""
+
+    back: float
+    base: str = "l"
+    piece: str = "uni0292"
+    y: float = 400
+
+    def __call__(self, up, source, name):
+        import derive
+
+        x0, x1 = (round(v) for v in derive.stems_at(up, self.base, self.y)[0])
+        dx = x1 - self.back
+        line = lambda p0, p1, t: ("line", (p0, p1, t), (0, 0), (1, 1, 0, 0))  # noqa: E731
+        return ("x", [(-BIG, -BIG, BIG, 250), (x1, -BIG, BIG, 600)],  # l's exit stroke too
+                [("rect", (x0, 0, x1, 260), (0, 0), (1, 1, 0, 0)),
+                 (self.piece, (250, 0, BIG, BIG), (0, 0), (1, 1, dx, 0)),
+                 (self.piece, (-BIG, -BIG, BIG, 0), (0, 0), (1, 1, dx, 0)),
+                 ("rect", (280, 720, 250 + dx + 20, 880), (0, 0), (1, 1, 0, 0)),
+                 line((393 + dx, 307), (452 + dx, 300), 14),
+                 line((390 + dx, 300), (430 + dx, 300), 10)],
+                950 + dx)
+
+
+@dataclass(frozen=True)
+class Twice:
+    """ǁ (family 3, 2026-11-30): `piece` set again `gap` right of itself,
+    its width read (the click bar is weighed against l in make_italic)."""
+
+    gap: float
+    piece: str = "_clickbar"
+    y: float = 500
+
+    def __call__(self, up, source, name):
+        import derive
+
+        x0, x1 = derive.stems_at(up, self.piece, self.y)[0]
+        return ("x", [(-BIG, -BIG, BIG, 0)],
+                [(self.piece, (-BIG, 0, BIG, BIG), (0, 0), (1, 1, round(x1 - x0) + self.gap, 0))])

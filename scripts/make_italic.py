@@ -62,6 +62,7 @@ from data_italic import (
     CAP_DESC,  # noqa: F401  (the descenders' Tail bands, read through ITALIC_RECIPES)
     CAP_TAIL,  # noqa: F401  (the tails' Tail bands, read through ITALIC_RECIPES)
     CAP_WEIGHT,
+    CLICK_GAP,  # noqa: F401  (ǁ's, read through ITALIC_RECIPES)
     DESC,  # noqa: F401  (the descenders' Tail bands, read through ITALIC_RECIPES)
     GREEK_CAP_SAMPLES,
     HORN_NUDGE,
@@ -114,7 +115,7 @@ from data_italic import (
     TUNED_AX,
     TUNED_AY,
     WEIGHT,
-    ZH_DX,  # noqa: F401  (read as make_italic.ZH_DX elsewhere)
+    ZH_BACK,  # noqa: F401  (ɮ's, read through ITALIC_RECIPES)
     descender,  # noqa: F401  (read as make_italic.descender elsewhere)
     retroflex,  # noqa: F401  (read as make_italic.retroflex elsewhere)
 )
