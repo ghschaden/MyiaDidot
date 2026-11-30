@@ -29,6 +29,15 @@ Bulgarian ю and ж (2026-11-30) likewise, l's ascender on the first and the
 middle stem: copied, it widened from 139-141 at the cut to 165 (the
 Italic), 227 to 267 (the Bold Italic's ж, its own recipe; its ю is
 emboldened from the Italic's).
+
+Run (family 4, 2026-11-30): the stem run on past the cut with a box or a
+polygon stands on the glyph's own stem, read in the same glyph where it is
+still the base's (so the spacing does not count), each edge within TOL
+(Ꞵ's Italic left edge tapering in as its recipe draws it). Copied, the
+Italic's Ꞵ stood 7-8 units off B's stem below the cut, Ʝ's stem leaned 5 over
+its loop (17 left of J's, faired), and the Bold Italic's ƃ, rebuilt from
+the Italic's recipe, narrowed 6 to its bar (the copied cut 16 into its
+stem).
 """
 
 import math
@@ -38,7 +47,7 @@ import derive
 import pytest
 import ufoLib2
 from italic_geometry import shear
-from recipe_bands import LEG_RISE, Graft, Tail
+from recipe_bands import LEG_RISE, Graft, Run, Tail
 
 ROOT = Path(__file__).resolve().parent.parent
 TOL = 3
@@ -190,3 +199,36 @@ def test_graft_on_its_stem(italic, bold_italic, style, ch):
     assert max(abs(off), abs(wider)) <= TOL, (
         f"{ch}: at y {y} the stem {b - a:.0f} wide, centred {off:+.0f} off {name if own else band.base}'s at {band.y} "
         f"({x1 - x0:.0f})")
+
+
+# (style, glyph): the height where the stem is the base's, the height in
+# the run-on, the left edge's expected move in (its recipe's taper there)
+RUNS = {("Italic", "Ꞵ"): (400, -100, 21 * 210 / 590), ("Italic", "Ʝ"): (800, 380, 0),
+        ("Italic", "ƃ"): (1100, 1430, 0), ("Italic", "ʄ"): (300, 900, 0),
+        ("BoldItalic", "Ꞵ"): (400, -100, 0), ("BoldItalic", "Ʝ"): (800, 380, 0),  # (Ʝ emboldened whole)
+        ("BoldItalic", "ƃ"): (1200, 1430, 0)}  # (ƃ from the Italic's recipe; its ʄ is drawn)
+
+
+def test_runs_listed():
+    """every Run recipe has its heights here"""
+    from data_bold_italic import ITALIC_BOLD_RECIPES
+    from data_italic import ITALIC_RECIPES
+
+    found = {("Italic", ch) for ch, (_, _, b) in ITALIC_RECIPES.items() if isinstance(b, Run)}
+    found |= {("BoldItalic", ch) for ch, (_, _, b) in ITALIC_BOLD_RECIPES.items() if isinstance(b, Run)}
+    assert found <= set(RUNS), sorted(found - set(RUNS))
+
+
+@pytest.mark.parametrize("style,ch", sorted(RUNS))
+def test_run_on_its_stem(italic, bold_italic, style, ch):
+    font = italic if style == "Italic" else bold_italic
+    name = derive.resolve({u: g.name for g in font for u in g.unicodes}, ch)
+    up = ufoLib2.Font()
+    up[name] = font[name].copy()
+    shear(up[name], -math.tan(math.radians(-font.info.italicAngle)))
+    stem_y, run_y, taper = RUNS[style, ch]
+    x0, x1 = next(r for r in derive.stems_at(up, name, stem_y) if r[1] - r[0] > 100)  # (the leftmost stroke)
+    a, b = min(derive.stems_at(up, name, run_y), key=lambda r: abs(r[0] + r[1] - x0 - x1))
+    assert abs(a - x0 - taper) <= TOL and abs(b - x1) <= TOL, (
+        f"{ch}: at y {run_y} {a:.0f}-{b:.0f}, its stem at {stem_y} {x0:.0f}-{x1:.0f}"
+        + (f" (the left edge {taper:.1f} in by its taper)" if taper else ""))

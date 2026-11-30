@@ -117,6 +117,7 @@ from data_bold_italic import (
     ITALIC_SIDEBEARINGS,
     ITALIC_THICK,
     ITALIC_THIN,
+    run_b_serif,  # noqa: F401  (Ꞵ's Run recipe, read through ITALIC_BOLD_RECIPES)
 )
 from data_italic import ITALIC_CORNERS, ITALIC_JOINS, ITALIC_RUNS, POINT_REPAIRS, SC_DRAFT_SIDES, SC_LEVEL_GAIN
 from data_italic import ITALIC_SIDEBEARINGS as SOURCE_SPACING
@@ -1552,13 +1553,15 @@ def rederive(source, font, italic, whole):
             op, base, band = (ITALIC_BOLD_RECIPES if italic else BOLD_RECIPES)[ch]
             if isinstance(band, str):  # placed on the Bold's own glyphs
                 band = {"fishhook_band": fishhook_band, "lezh_band": lezh_band}[band](up)
-            elif callable(band):  # measured on the style's own glyphs (recipe_bands)
-                up.lib[derive.STROKE_KEY] = (1, 1)  # (as own recipes are drawn, below)
-                band = band(up, source, name)
         up.lib[derive.STROKE_KEY] = (1, 1) if own else scale
         if name in keep:
             whole[name] = f"{op}: emboldened whole, made again from the Bold it misses ({keep[name]})"
             continue
+        if callable(band):  # measured on the style's own glyphs (recipe_bands), an own
+            # recipe's or the source's (the Italic's ƃ, family 4: before, a
+            # source's measured band failed in derive.build and the glyph
+            # was left emboldened whole), at the strokes it is drawn at
+            band = band(up, source, name)
         if len(base) == 1 or (derive.variant(base) and not base[0].isascii()):
             base = resolve(base)
         if base not in up:

@@ -1839,6 +1839,42 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
          -480), ƥ (p's stem 296-397 up to 1150), ʄ, Ʝ (J's stem 607-787),
          Ƒ (F's stem tapering into its tail: perhaps a Tail), ƃ (b's stem
          and ascender: found stale 2026-11-26); Ꞵ ʄ in the Bold Italic too.
+         2026-11-30 (sheet approved by the designer, generated and committed:
+         proofs/2026-11/runon-stems-measured-2026-11-30.pdf):
+         recipe_bands.Run (the base's stem edges read where it runs straight,
+         the recipe a function of them: data_italic run_b_bar run_b_serif
+         run_j_loop run_dotless_j_hook, data_bold_italic run_b_serif);
+         make_bold.rederive and only_glyph call a source's measured band
+         too (at the strokes scale; before, it failed in derive.build and
+         the glyph went emboldened whole). Measured in derive_stage's frame:
+         ƃ ʄ pure (Italic identical); the Bold Italic's Ꞵ pure (identical).
+         Stale found: the Italic's Ꞵ run-on 290-476 on B's 303-483 (6 out at
+         the cut in print, 7 in below); Ʝ's stem, loop and stroke 17 left
+         of J's (faired by ITALIC_JOINS_SPLIT into a lean; on the straight
+         stem its lower band pinched the counter to a slit: both bands gone;
+         the loop's inner edge left a 13-unit stub, ITALIC_SMOOTH_CURVES
+         Ʝ (150, 190), a new table, applied in derive_stage; the rect from
+         139, the curl's start, not 140: a 1-unit crumb); the Bold Italic's
+         ƃ, rederived from the Italic's recipe, cut 16 into its stem by the
+         copied 150 (narrowing 266 -> 255 at the top), now 269 straight, its
+         bar 570 from the stem's left edge. Ʝ.sc ꞵ.sc follow (advances ʝ.sc
+         -3/+5, ꞵ.sc +3/+3, the Bold Italic's Ʝ +6). Lint: the Bold Italic's
+         Ʝ ꞵ.sc stubs gone, none new. Checks (scratch): ƃ's kink, ʝ.sc's
+         smooth, Ʝ's base line gone; new in the Bold Italic: Ʝ smooth 2.3
+         at 447,72, ʝ.sc kink 1.7 at 729,302, ꞵ.sc kink 2.8 at 82,87.
+         ƥ Ƒ are drawn in the Italic (kept, their recipes unused): left as
+         they were. The Italic's drawn ƥ has its ascender 110 wide on p's
+         stem of 166 (the Regular's and Bold's at p's full stem; the Bold
+         Italic's drawn one 218 of 270): for the designer.
+         The designer, on the sheet: ʝ.sc's tail after the hook too short in
+         the Bold Italic (10 units past the widened stem, Ʝ's 58): its own
+         recipe there, recipe_bands.RunOn (its square end found, each edge
+         run on 50 along its own tangent: square to the end, the edges broke
+         by 6 degrees), below the baseline (-26; chosen over a flatter
+         stroke ending on it); 51 past the stem, advance 926 -> 923, a 1.2
+         degree kink listed. Baselines: quality-BoldItalic +3 -3, Italic -2,
+         lint BoldItalic -2; 5 Bold Italic pairs before ƃ loosened 4-10 by
+         kern_clear (its bar 16 further left). Family 4 done; next, family 5.
       5. Hooks on a terminal or arm, a line and a curl: Ƈ Ɠ (the line at
          1230 / 1279, 36 wide, on C's and G's terminal), ƈ ƈ.sc, Ƭ (T's
          arm), ⱳ Ⱳ (w's and W's arm), Ɲ (N's first stem); both italics.

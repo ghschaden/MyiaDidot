@@ -138,6 +138,11 @@ Moved from CLAUDE.md (its ground rules apply).
   line's lean (җ's read off ж's leg, lean "leg"), and the stroke just
   below the cut as wide as the leg at the cut (HEAD's Қ Җ stood 7-10
   narrower, җ pinched 6-8).
+  Family 4, the run-on stems (recipe_bands.Run, 2026-11-30): the run-on
+  stands on the glyph's own stem read above or below it in the same glyph
+  (RUNS: the two heights, Ꞵ's Italic taper), each edge within 3 (HEAD's
+  Italic Ꞵ 7-8 off, Ʝ leaning 5, the Bold Italic's ƃ narrowing 6);
+  test_runs_listed keeps every Run recipe in RUNS.
 - Contour direction (2026-11-24): tests/test_winding.py holds every style
   to the Regular's (outsides clockwise, counters counter-clockwise, each
   contour by its depth; `scripts/winding.py UFO ...` lists what winds

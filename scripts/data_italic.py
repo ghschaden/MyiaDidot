@@ -12,7 +12,7 @@ import math
 
 from data_regular import BIG
 from italic_geometry import SLANT
-from recipe_bands import Graft, Lezh, Tail, Twice
+from recipe_bands import Graft, Lezh, Run, Tail, Twice
 
 KX = 1.98  # across: between the x-height (1.939) and cap-height (2.014) scales
 
@@ -171,6 +171,48 @@ def descender(x0, y0, x1, y1, w, d, r, th, on=None):
             ("curl", {"at": ("pt", x1, y1, w), "dir": d, "turn": "cw", "r": r, "sweep": 170,
                       "ball": max(36, round(w * 0.48)), "t": (w, th), "normal": False}, (0, 0), (1, 1, 0, 0))]
 
+
+# family 4 of the recipes that read their bases (recipe_bands.Run,
+# 2026-11-30): a stem run on past a cut, every x counted from the base
+# stem's edges l, r as read (t: the stem as a curl's stroke). Each says
+# what it copied before, measured in derive_stage's frame.
+def run_b_bar(l, r, t):
+    """ƃ: b's stem without its flag serif, the bar its top run on 570 to
+    the right (150 copied, b's left edge since step C)"""
+    return ([(-10000, 1300, l, 10000)], [("rect", (l, 1439, l + 570, 1495), (0, 0), (1, 1, 0, 0))])
+
+
+def run_b_serif(l, r, t):
+    """Ꞵ: B's stem running on down (its foot serif cut away), its left
+    edge 21 in at the foot, to a serif of its own standing 133 out on
+    either side (copied 290-476 on a stem of 303-483: 13 out at the cut,
+    7 in below)"""
+    return ([(-10000, -10000, l + 6, 110)],
+            [("poly", [(l, 110), (r, 110), (r, -480), (l + 21, -480)], (0, 0), (1, 1, 0, 0)),
+             ("rect", (l - 133, -480, r + 133, -428), (0, 0), (1, 1, 0, 0))])
+
+
+def run_j_loop(l, r, t):
+    """Ʝ: J's stem at its full width into the loop, the stroke across it
+    placed from the stem (copied 607-787 on a stem of 624-804)"""
+    return ([(-10000, -10000, 10000, 420)],
+            [("rect", (l, 139, r, 450), (0, 0), (1, 1, 0, 0)),  # from the curl's start up (lower, its corner a crumb in the counter; from 140, a 1-unit one)
+             ("curl", {"at": ("pt", (l + r) / 2, 139, t), "dir": 270, "turn": "cw",
+                       "r": (163, 144), "sweep": 320, "ball": "end", "t": (t, 36)}, (0, 0), (1, 1, 0, 0)),
+             ("poly", [(l + 11, 193), (l + 93, 271), (l + 268, 44), (l + 228, 6)], (0, 0), (1, 1, 0, 0))])
+
+
+def run_dotless_j_hook(l, r, t):
+    """ʄ: ɟ's stem (its entry stroke cut away) rising and curling over
+    like f's, its bar centred on the stem (the stem's edges as copied)"""
+    c = (l + r) / 2
+    return ([(-10000, 600, 10000, 10000), (-10000, 475, l - 21, 10000), (-10000, 410, l - 6, 474), (r + 5, 410, 10000, 474)],
+            [("rect", (l, 550, r, 1150), (0, 0), (1, 1, 0, 0)),
+             ("rect", (c - 250, 414, c + 250, 470), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", c, 1150, t), "dir": 90, "turn": "cw",
+                       "r": (150, 130), "sweep": 210, "ball": None, "t": (t, 45)}, (0, 0), (1, 1, 0, 0))],
+            760)
+
 # where a recipe's straight piece meets an italic stroke that leans or
 # curves (ɰ ɱ ɳ: a leg running on into a descender; ⱳ: the arm into its
 # curl), the join faired between these heights (derive.fair_joins): the
@@ -208,10 +250,11 @@ ITALIC_JOINS_THROUGH = {"ɳ", "ɱ"}
 # ʃ: f's top on the stem, as ɓ (its left edge keeps 1.5 degrees)
 # (2026-11-22, sheets approved by the designer)
 ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "ƴ": (710, 810), "ʃ": ((860, 960), (-110, -80)), "ƙ": (880, 1020), "ɦ": (880, 1020), "ƃ": (1250, 1350), "Ƈ": (1280, 1380), "Ɠ": (1280, 1380), "Ⱳ": (940, 1040), "ү": (-130, -30), "ʔ": (540, 720),
-                      # T12 (2026-11-29): the new recipes' joins (Ʝ's second
-                      # band in the counter, where the loop's inner edge leaves
-                      # the stem's a few units out: crumbs the Bold Italic grew)
-                      "Ɲ": ((200, 350), (20, 100)), "ʂ": (-110, 0), "Ʝ": ((380, 520), (120, 220)),
+                      # T12 (2026-11-29): the new recipes' joins (Ʝ's two
+                      # gone 2026-11-30 with its stem read from J, recipe_bands.Run:
+                      # they faired the copied stem, 17 left of J's, into a lean;
+                      # on the straight stem the lower one pinched the loop's counter)
+                      "Ɲ": ((200, 350), (20, 100)), "ʂ": (-110, 0),
                       # ɧ (2026-11-30): ȷ's hook, its curve split by the union at
                       # its inflection (-331, handles 15-23 long), the halves
                       # rounded apart by 1-4.3 degrees as the piece's placement
@@ -229,6 +272,12 @@ ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "�
 # far below, the stem 25 fuller at 500; under round_corner's 3 degrees:
 # its turns given)
 ITALIC_CORNERS = {"ƴ": (628, 40), "ɺ": (850, 40, (1.5, 30))}
+# short curves merged into the next, kinks under 10 degrees smoothed
+# between two heights (derive.smooth_curves, as the Bold Italic's
+# ITALIC_BOLD_SMOOTH_CURVES). Ʝ (2026-11-30): on J's stem read
+# (recipe_bands.Run), the loop's inner edge leaves the stem in a 13-unit
+# curve between two corners (161-174, a lint stub)
+ITALIC_SMOOTH_CURVES = {"Ʝ": (150, 190)}
 
 # an edge run straight between two heights: from the rightmost on-curve
 # point at the first (within 6 units) going down, to the second on the
@@ -471,8 +520,7 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # the right
                   # (150: b's stem's left edge since step C, 2026-11-26; at 173
                   # the cut shaved 23 off the stem, faired down to 750)
-                  "ƃ": ("attach", "b", ("x", [(-BIG, 1300, 150, BIG)],
-                                        [("rect", (150, 1439, 720, 1495), (0, 0), (1, 1, 0, 0))])),
+                  "ƃ": ("attach", "b", Run("b", 1300, run_b_bar)),
                   # λ whole, a bar drawn across its upper stroke (the Regular's,
                   # transplanted, cut the arch off the long stroke)
                   "ƛ": ("attach", "lambda", ("x", [], [("line", ((130, 1010), (610, 1285), 46), (0, 0), (1, 1, 0, 0))])),
@@ -599,30 +647,17 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                                                    "r": (130, 110), "sweep": 170, "ball": 58, "t": (120, 45)},
                                           (0, 0), (1, 1, 0, 0))])),
                   # B's stem running on down (its foot serif cut away) to a serif of its own
-                  "Ꞵ": ("attach", "B", ("c", [(-BIG, -BIG, 309, 110)],
-                                        [("poly", [(290, 110), (476, 110), (476, -480), (311, -480)], (0, 0), (1, 1, 0, 0)),
-                                         ("rect", (170, -480, 616, -428), (0, 0), (1, 1, 0, 0))])),
+                  "Ꞵ": ("attach", "B", Run("B", 200, run_b_serif, frame="c")),
                   # Ʝ (T12, 2026-11-29, the Regular's one stroke): J's stem at its
                   # full width into a loop on its left about the size of J's
                   # hook, on over and down across the stem as a straight
                   # stroke tapering to the baseline; the Regular's numbers at
                   # the Italic's stem (607-787 upright, 0.865 of the Regular's),
                   # the baseline kept. It was J run down into a curl, crossed
-                  "Ʝ": ("attach", "J", ("c", [(-BIG, -BIG, BIG, 420)],
-                                        [("rect", (607, 140, 787, 450), (0, 0), (1, 1, 0, 0)),  # from the loop's start up (lower, its corner a crumb in the counter)
-                                         ("curl", {"at": ("pt", 697, 139, 180), "dir": 270, "turn": "cw",
-                                                   "r": (163, 144), "sweep": 320, "ball": "end", "t": (164, 36)},
-                                          (0, 0), (1, 1, 0, 0)),
-                                         ("poly", [(618, 193), (700, 271), (875, 44), (835, 6)], (0, 0), (1, 1, 0, 0))])),
+                  "Ʝ": ("attach", "J", Run("J", 450, run_j_loop, frame="c")),
                   # ɟ's stem (its entry stroke cut away) rising and curling over like f's
                   # (its bar centred on the stem)
-                  "ʄ": ("attach", "uni025F", ("x", [(-BIG, 600, BIG, BIG), (-BIG, 475, 330, BIG),
-                                                    (-BIG, 410, 345, 474), (500, 410, BIG, 474)],
-                                              [("rect", (351, 550, 495, 1150), (0, 0), (1, 1, 0, 0)),
-                                               ("rect", (173, 414, 673, 470), (0, 0), (1, 1, 0, 0)),
-                                               ("curl", {"at": ("pt", 423, 1150, 122), "dir": 90, "turn": "cw",
-                                                         "r": (150, 130), "sweep": 210, "ball": None, "t": (122, 45)},
-                                                (0, 0), (1, 1, 0, 0))], 760)),
+                  "ʄ": ("attach", "uni025F", Run("uni025F", 400, run_dotless_j_hook)),
                   # u's last stem curling over to the left at the top
                   "ʋ": ("curl", "u", ("x", [(700, 700, BIG, BIG)],
                                       {"at": ("y", 700, "last"), "dir": 90, "turn": "ccw", "r": (120, 110),

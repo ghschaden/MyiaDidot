@@ -287,3 +287,90 @@ class Twice:
         x0, x1 = derive.stems_at(up, self.piece, self.y)[0]
         return ("x", [(-BIG, -BIG, BIG, 0)],
                 [(self.piece, (-BIG, 0, BIG, BIG), (0, 0), (1, 1, round(x1 - x0) + self.gap, 0))])
+
+
+@dataclass(frozen=True)
+class Run:
+    """Family 4 (2026-11-30): a base's stem run on past a cut with a box or
+    a polygon, and what hangs on it (a curl, a serif, a bar): p's up into
+    ƥ's hook, b's ascender into ƃ's bar, B's and F's down into Ꞵ's serif
+    and Ƒ's hook, J's into Ʝ's loop, ɟ's up into ʄ's. The recipes copied
+    the stem's edges; when the base moved they went stale (Ꞵ's run-on 13
+    out of B's stem at the cut, Ʝ's 17 left of J's).
+
+    The stem is the base's `pick`th ink run at `y` (where it runs straight,
+    at or near the cut), its edges l, r rounded to units; `make(l, r, t)`
+    returns derive.attach's (cuts, pieces) or (cuts, pieces, advance) with
+    every x the stem's own counted from l, r or their middle, t the stem's
+    width as a curl's stroke (derive.attach draws a stroke of 100 and up
+    at the style's stems times it; boxes and polygons as written)."""
+
+    base: str
+    y: float
+    make: object
+    pick: int = 0
+    frame: str = "x"
+
+    def edges(self, up):
+        """the stem's edges; refused when the run picked is no stem"""
+        import derive
+
+        runs = derive.stems_at(up, self.base, self.y)
+        x0, x1 = runs[self.pick]
+        o = derive.strokes(up, "o")[1]
+        if not STEM_RANGE[0] * o <= x1 - x0 <= STEM_RANGE[1] * o:
+            raise ValueError(f"Run on {self.base}: the run picked at y {self.y} ({self.pick} of "
+                             f"{[(round(a), round(b)) for a, b in runs]}) is {x1 - x0:.0f} wide, o's stem {o:.0f}")
+        return round(x0), round(x1)
+
+    def __call__(self, up, source, name):
+        import derive
+
+        stems = up.lib.get(derive.STROKE_KEY, (1, 1))[0]
+        l, r = self.edges(up)
+        return (self.frame, *self.make(l, r, round((r - l) / stems * 2) / 2))
+
+
+@dataclass(frozen=True)
+class RunOn:
+    """A stroke's square end run on `length` units along the stroke (the
+    designer, 2026-11-30: the Bold Italic's ʝ.sc, its tail emboldened from
+    the Italic's draft, stood 10 units past the widened stem). The end is
+    `base`'s rightmost straight segment wholly below `below` (the tail's
+    square end, read in the recipes' frame); each of the stroke's two
+    edges is continued along its own tangent where it meets the end (run
+    on square to the end, the edges broke by 6 degrees: the end is not
+    quite square to the stroke)."""
+
+    base: str
+    below: float
+    length: float
+    frame: str = "x"
+
+    def end(self, up):
+        """the end's two points and the directions their edges arrive in"""
+        import math
+
+        ends = []
+        for c in up[self.base].contours:
+            pts = list(c.points)
+            n = len(pts)
+            for i, p in enumerate(pts):
+                q = pts[(i + 1) % n]
+                if p.type is not None and q.type == "line" and max(p.y, q.y) < self.below:
+                    ends.append(((p.x + q.x) / 2, pts[i - 1], p, q, pts[(i + 2) % n]))
+        if not ends:
+            raise ValueError(f"RunOn on {self.base}: no straight segment below {self.below}")
+        _, before, a, b, after = max(ends, key=lambda e: e[0])
+
+        def unit(frm, to):
+            d = math.hypot(to.x - frm.x, to.y - frm.y)
+            return (to.x - frm.x) / d, (to.y - frm.y) / d
+
+        return (a.x, a.y), (b.x, b.y), unit(before, a), unit(after, b)
+
+    def __call__(self, up, source, name):
+        a, b, ua, ub = self.end(up)
+        far_a = (round(a[0] + ua[0] * self.length, 1), round(a[1] + ua[1] * self.length, 1))
+        far_b = (round(b[0] + ub[0] * self.length, 1), round(b[1] + ub[1] * self.length, 1))
+        return (self.frame, [], [("poly", [a, b, far_b, far_a], (0, 0), (1, 1, 0, 0))])

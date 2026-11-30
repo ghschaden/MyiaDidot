@@ -84,6 +84,7 @@ from data_italic import (
     ITALIC_RUNS,
     ITALIC_SC_RECIPES,
     ITALIC_SIDEBEARINGS,
+    ITALIC_SMOOTH_CURVES,
     ITALIC_STANDS_AS,
     ITALIC_UNKERNED,
     ITALIC_VERTICAL_CARON,
@@ -118,6 +119,10 @@ from data_italic import (
     ZH_BACK,  # noqa: F401  (ɮ's, read through ITALIC_RECIPES)
     descender,  # noqa: F401  (read as make_italic.descender elsewhere)
     retroflex,  # noqa: F401  (read as make_italic.retroflex elsewhere)
+    run_b_bar,  # noqa: F401  (family 4's Run recipes, read through ITALIC_RECIPES)
+    run_b_serif,  # noqa: F401  (family 4's Run recipes, read through ITALIC_RECIPES)
+    run_dotless_j_hook,  # noqa: F401  (family 4's Run recipes, read through ITALIC_RECIPES)
+    run_j_loop,  # noqa: F401  (family 4's Run recipes, read through ITALIC_RECIPES)
 )
 from derive import BIG, draw_path, embolden, rezone
 from drawn import is_drawn
@@ -1527,6 +1532,8 @@ def derive_stage(font, regular, late=False, kept=()):
             straighten_run(up[name], *ITALIC_RUNS[ch])
         if ch in ITALIC_CORNERS:
             round_corner(up[name], *ITALIC_CORNERS[ch])
+        if ch in ITALIC_SMOOTH_CURVES:
+            derive.smooth_curves(up[name], *ITALIC_SMOOTH_CURVES[ch])
         up[name].lib[DRAFT_KEY] = True
         put(font, up, name, "derived")
         made.append(ch)

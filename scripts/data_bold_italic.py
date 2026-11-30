@@ -6,7 +6,7 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 """
 
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS
-from recipe_bands import BIG, Graft, Tail
+from recipe_bands import BIG, Graft, Run, RunOn, Tail
 
 # the Bold Italic's, from the Italic's lighter stems (data_italic.WEIGHT 10):
 # its stems 0.96 of the Bold's, as the Italic's of the Regular's (reference
@@ -85,6 +85,7 @@ ITALIC_BOLD_HAIR_KEPT = {"x.sc"}
 # notch at that size, kept as stroked)
 ITALIC_BOLD_REBUILD_OPS = {"superior": "a modifier letter: the Bold Italic's letter made small"}
 ITALIC_BOLD_REBUILD = {
+    "uni029D.sc": "ʝ.sc: its tail run on past the emboldened stem (ITALIC_BOLD_RECIPES, 2026-11-30)",
     # the slashed letters: the slash drawn on the stroked base at the Bold
     # Italic's weight (emboldened whole, it left a slit by the diagonal it
     # crosses and redrew the brackets beside it: Ⱥ; 2026-10-28)
@@ -222,6 +223,15 @@ CURL_LOW = {"r": (185, 165), "sweep": 190, "ball": 90}
 # the ball half the stroke, on the curl's parametric angle
 BI_DESC = {"turn": "cw", "start": -150, "ball_of": 0.5, "normal": False}
 
+
+def run_b_serif(l, r, t):
+    """Ꞵ (recipe_bands.Run, family 4, 2026-11-30): B's stem run on down
+    straight (its foot serif cut away) to a serif standing 167 out on
+    either side (the edges as copied, 294-582)"""
+    return ([(-10000, -10000, l + 1, 120)],
+            [("rect", (l, -413, r, 130), (0, 0), (1, 1, 0, 0)),
+             ("rect", (l - 167, -480, r + 167, -413), (0, 0), (1, 1, 0, 0))])
+
 ITALIC_BOLD_RECIPES = {
     # ʉ: the bar on the Bold Italic's u (ITALIC_BOLD_REBUILD) as heavy and
     # long as emboldened, as ɨ's: the Italic's 56 and AY, its overhang
@@ -267,6 +277,12 @@ ITALIC_BOLD_RECIPES = {
     # few units past the stem ("it kind of sticks out, but not very
     # saliently", 2026-11-26); as heavy as emboldened
     "ʝ": ("attach", "j", ("x", [], [("line", ((-20, -400), (660, -71), 50 + AY), (0, 0), (1, 1, 0, 0))])),
+    # ʝ.sc: likewise (the designer, 2026-11-30: "the final stroke after
+    # the hook should be longer"): emboldened from the Italic's draft, the
+    # widened stem left its tail 10 units out (Ʝ's 58); its square end run
+    # on 50 along the stroke, below the baseline (chosen over a flatter
+    # stroke ending on it)
+    "ʝ.sc": ("attach", "uni029D.sc", RunOn("uni029D.sc", 60, 50)),
     # ұ: the bar on the Bold Italic's ү (ITALIC_BOLD_REBUILD) where and as
     # heavy and long as emboldened (centre -196, 66, 143 | 144 out): stroked
     # whole its stem below the bar came out 4 units thinner than ү's, a step
@@ -465,9 +481,7 @@ ITALIC_BOLD_RECIPES = {
     "₴": ("attach", "space", ("c", [], [("S", (-10000, -10000, 10000, 10000), (0, 0), (-1, 1, 1329, 0)),
                                         ("rect", (77, 520, 1317, 595), (0, 0), (1, 1, 0, 0)),
                                         ("rect", (117, 851, 1282, 926), (0, 0), (1, 1, 0, 0))], 1467)),
-    "Ꞵ": ("attach", "B", ("c", [(-10000, -10000, 295, 120)],
-                          [("rect", (294, -413, 582, 130), (0, 0), (1, 1, 0, 0)),
-                           ("rect", (127, -480, 749, -413), (0, 0), (1, 1, 0, 0))])),
+    "Ꞵ": ("attach", "B", Run("B", 200, run_b_serif, frame="c")),
     "Ɦ": ("curl", "H", ("c", [(-10000, 1290, 291, 10000), (576, 1290, 880, 10000)],
                         {"at": ("y", 1300, "first"), "dir": 90, "turn": "ccw", "r": (200, 150),
                          "sweep": 200, "ball": None, "t": (166, 60)})),

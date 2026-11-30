@@ -108,6 +108,9 @@ def _recipe(ch, italic, up, source):
 
         tuned = recipe_scale(stem0, hair0, weight=0)
         scale = (scale[0] * tuned[0], scale[1] * tuned[1])
+    if callable(band):  # the source's measured band (the Italic's ƃ), at the strokes it is drawn at
+        up.lib[derive.STROKE_KEY] = scale
+        band = band(up, source, derive.resolve({u: g.name for g in up for u in g.unicodes}, ch))
     return op, base, band, scale
 
 
