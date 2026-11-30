@@ -21,6 +21,10 @@ base's stem there, its centre and width each within TOL, read GRAFT_BELOW
 under the cut (below the faired join; ȷ's own taper is under 4 units
 there). Copied, the Italic's ɧ stood 34 left of ɦ's leg, ɰ's descender 11
 units wider than ɯ's stem in the Italic and 24 in the Bold Italic.
+ɺ's (2026-11-30) is set on above the cut, l's stem trimmed to ɹ's: read
+GRAFT_BELOW over it. Copied, its ascender widened from 153 at 800 to 167
+(the Italic), 40 out on the left in the Bold Italic, which emboldens the
+Italic's ɺ (EMBOLDENED_GRAFTS) and is held to the same rule.
 """
 
 import math
@@ -56,12 +60,21 @@ def tails(style="BoldItalic"):
     return {ch: band for ch, (_, _, band) in recipes.items() if isinstance(band, Tail)}
 
 
+# the Bold Italic's letters emboldened from the Italic's graft, with no
+# recipe of their own: held to the Italic's band, against their own stem at
+# the cut (the Bold Italic's ɺ stands 10 left of its ɹ, as before the band)
+EMBOLDENED_GRAFTS = {"ɺ"}
+
+
 def grafts(style="BoldItalic"):
+    from data_italic import ITALIC_RECIPES
+
     if style == "Italic":
-        from data_italic import ITALIC_RECIPES as recipes
+        recipes = ITALIC_RECIPES
     else:
         from data_bold_italic import ITALIC_BOLD_RECIPES as recipes
 
+        recipes = {**{ch: ITALIC_RECIPES[ch] for ch in EMBOLDENED_GRAFTS}, **recipes}
     return {ch: band for ch, (_, _, band) in recipes.items() if isinstance(band, Graft)}
 
 
@@ -159,9 +172,11 @@ def test_graft_on_its_stem(italic, bold_italic, style, ch):
     for n in (name, band.base):
         up[n] = font[n].copy()
         shear(up[n], -slant)
-    x0, x1 = derive.stems_at(up, band.base, band.y)[band.pick]
-    y = band.y - GRAFT_BELOW
+    own = style == "BoldItalic" and ch in EMBOLDENED_GRAFTS
+    x0, x1 = derive.stems_at(up, name if own else band.base, band.y)[band.pick]
+    y = band.y + GRAFT_BELOW if band.above else band.y - GRAFT_BELOW
     a, b = min(derive.stems_at(up, name, y), key=lambda r: abs(r[0] + r[1] - x0 - x1))
     off, wider = (a + b - x0 - x1) / 2, (b - a) - (x1 - x0)
     assert max(abs(off), abs(wider)) <= TOL, (
-        f"{ch}: at y {y} the stem {b - a:.0f} wide, centred {off:+.0f} off {band.base}'s at {band.y} ({x1 - x0:.0f})")
+        f"{ch}: at y {y} the stem {b - a:.0f} wide, centred {off:+.0f} off {name if own else band.base}'s at {band.y} "
+        f"({x1 - x0:.0f})")

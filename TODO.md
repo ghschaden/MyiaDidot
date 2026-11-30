@@ -1798,8 +1798,23 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
          Italic), l's ascender 167 / 275; at +253 the Bold Italic's l
          stands 40 out on the left and 10 in on the right, the Italic's 11
          and 14 out. Read on the right edge, or scaled to ɹ's stem? ɧ ɰ
-         generated and committed 2026-11-30 (proofs/2026-11/grafts-measured-2026-11-30.pdf); next ɺ, ɮ ɞ ǁ
-         and the Bulgarian forms.
+         generated and committed 2026-11-30 (proofs/2026-11/grafts-measured-2026-11-30.pdf).
+         ɺ (2026-11-30, the designer: l's stem as wide as ɹ's at the cut,
+         over l's own width; sheet approved, generated and committed):
+         Graft `above` and `scale` "trim" (l at its own size on ɹ's left
+         edge, its plain right edge cut to ɹ's width: scaled, l's serif
+         came 55 shorter and r_hook.finish_turned_r_top no longer met its
+         bracket). Ascender 143 from the cut up (was a waist, 153 at 800
+         to 167), the Bold Italic's 242 (258 -> 273, 40 out); the 3.4-degree
+         kink at 764 gone; the 2.4-degree corner at the cut (ɹ's left
+         edge leans past the slant) rounded, ITALIC_CORNERS ɺ (850, 40,
+         turns from 1.5; ITALIC_JOINS faired it from far below, the stem 25
+         fuller). r_hook's bracket corner within 8 (lands 6 off on the
+         thinner stem). The Bold Italic's ɺ, emboldened from the Italic's,
+         tested on its own stem at the cut (EMBOLDENED_GRAFTS): it stands
+         10 left of its ɹ in the same advance, as before (its spacing; not
+         touched). Sheet: proofs/2026-11/turned-r-long-leg-measured-2026-11-30.pdf.
+         Next ɮ ɞ ǁ and the Bulgarian forms.
       4. Stems run on with a rect or polygon: Ꞵ (B's stem 290-476 down to
          -480), ƥ (p's stem 296-397 up to 1150), ʄ, Ʝ (J's stem 607-787),
          Ƒ (F's stem tapering into its tail: perhaps a Tail), ƃ (b's stem

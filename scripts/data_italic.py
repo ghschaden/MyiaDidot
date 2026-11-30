@@ -224,7 +224,11 @@ ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "�
 # carries on ж's leg). ƴ: y's arm into the curl's thinner lead, a 3.5-degree corner at y's node
 # at 628 below the split band (reach 40: the taper is 82 long; a fatter
 # lead closed the curl, 2026-11-22)
-ITALIC_CORNERS = {"ƴ": (628, 40)}
+# ɺ (2026-11-30): l's ascender on ɹ's stem at the cut, 850, ɹ's left
+# edge leaning 2.4 degrees more than the slant (ITALIC_JOINS faired it from
+# far below, the stem 25 fuller at 500; under round_corner's 3 degrees:
+# its turns given)
+ITALIC_CORNERS = {"ƴ": (628, 40), "ɺ": (850, 40, (1.5, 30))}
 
 # an edge run straight between two heights: from the rightmost on-curve
 # point at the first (within 6 units) going down, to the second on the
@@ -328,12 +332,16 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # the italic r turned (as Charis's), not the roman's drawn ɹ:
                   # its stem as light as the other italic stems
                   "ɹ": ("turn", "r", "x"),
-                  # ɹ's stem to ascender height, l's top on it (253: 15 left
-                  # with ɹ's stem, phase 6 step A, 2026-11-26; at 268 a 3.4-degree
-                  # kink at the cut in both italics; at 253 the Bold Italic's is gone and
-                  # the Italic's at 764, where ɹ's redrawn stem leans 17.7 degrees)
-                  "ɺ": ("attach", "uni0279", ("x", [(-BIG, 850, BIG, BIG)],
-                                              [("l", (-BIG, 850, BIG, BIG), (0, 0), (1, 1, 253, 0))])),
+                  # ɹ's stem to ascender height, l's on it above the cut
+                  # (recipe_bands.Graft, 2026-11-30: the designer chose l's
+                  # stem as wide as ɹ's at the cut over l's own width; ɹ's
+                  # stem is a wedge, 142 at the cut against l's 167; at the
+                  # copied +253 the ascender stood 11 and 14 out, the Bold
+                  # Italic's, emboldened from it, 40 out and 10 in). Trimmed
+                  # on the right, not scaled: scaled, l's serif came 55
+                  # shorter and r_hook's bracket no longer met its edge
+                  "ɺ": ("attach", "uni0279", Graft("uni0279", "l", 850, 900, clip=850, above=True, scale="trim",
+                                                   cuts=((-BIG, 850, BIG, BIG),))),
                   # the clicks are letters: a sloped bar (the Italic's | is upright)
                   "ǀ": ("attach", "_clickbar", ("x", [(-BIG, -BIG, BIG, 0)], [])),
                   "ǁ": ("attach", "_clickbar", ("x", [(-BIG, -BIG, BIG, 0)],

@@ -182,8 +182,12 @@ class Graft:
 
     The base's stem is its `pick`th ink run at `y` (where the piece joins:
     the cut), the piece's its `piece_pick`th at `piece_y` (where its stem
-    runs straight). The piece is kept below `clip`, and right of its
-    stem's left edge when `edge` (ɥ's bowl cut away). `cuts` are
+    runs straight). The piece is kept below `clip` (above it when
+    `above`: l's ascender on ɹ's stem, ɺ), and right of its stem's left
+    edge when `edge` (ɥ's bowl cut away). `scale` "trim": the piece at its
+    own size, its stem's left edge on the base's at the cut and its right
+    edge cut to the base stem's width (ɺ: l's serif and bracket on the
+    left kept whole, its stem thinned to ɹ's). `cuts` are
     derive.attach's boxes, each x within +-BIG counted from the base
     stem's centre, as Tail's; `advance`, if given, counted from it too.
     `taper`, (y0, near, y_ink, side): derive's taper piece run from the
@@ -202,6 +206,7 @@ class Graft:
     scale: float | str = "stem"
     taper: tuple | None = None
     advance: float | None = None
+    above: bool = False
     frame: str = "x"
 
     def stem(self, up, name, y, pick):
@@ -220,9 +225,15 @@ class Graft:
     def __call__(self, up, source, name):
         cb, wb = self.stem(up, self.base, self.y, self.pick)
         cp, wp = self.stem(up, self.piece, self.piece_y, self.piece_pick)
-        sx = wb / wp if self.scale == "stem" else self.scale
         boxes = [(rel(x0, cb), y0, rel(x1, cb), y1) for x0, y0, x1, y1 in self.cuts]
-        clip = (cp - wp / 2 if self.edge else -BIG, -BIG, BIG, self.clip)
+        x0 = cp - wp / 2 if self.edge else -BIG
+        x1 = BIG
+        if self.scale == "trim":
+            sx, x1 = 1, cp - wp / 2 + wb
+            cp, cb = cp - wp / 2, cb - wb / 2  # (placed by the left edges)
+        else:
+            sx = wb / wp if self.scale == "stem" else self.scale
+        clip = (x0, self.clip, x1, BIG) if self.above else (x0, -BIG, x1, self.clip)
         pieces = [(self.piece, clip, (cp, self.y), (sx, 1, cb, self.y))]
         if self.taper:
             y0, near, y_ink, side = self.taper

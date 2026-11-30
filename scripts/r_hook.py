@@ -77,11 +77,15 @@ def finish_turned_r_top(font):
     dx = round(derive.stems_at(font, "uni027A", 1300)[-1][0] - derive.stems_at(font, "l", 1300)[0][0])
     _run_as(font["uni027A"], font["l"].contours[0])
     points = font["uni027A"].contours[0].points
-    # (within a few units: the two are fitted and rounded apart)
+    # (within a few units: the two are fitted and rounded apart; the
+    # serif's corner within 8: ɺ's stem thinner than l's since 2026-11-30,
+    # trimmed to ɹ's, the stroker sets its serif's underside 6 left)
     a = [i for i, p in enumerate(points) if p.type == "line" and abs(p.x - lp[s].x - dx) <= 4 and p.y == lp[s].y]
-    b = [i for i, p in enumerate(points) if p.type == "line" and abs(p.x - corner.x - dx) <= 4 and p.y == corner.y]
+    b = [i for i, p in enumerate(points) if p.type == "line" and abs(p.x - corner.x - dx) <= 8 and p.y == corner.y]
     if len(a) != 1 or len(b) != 1 or not a[0] < b[0]:
-        raise ValueError("ɺ's top no longer meets l's stem edge; review ɺ's top")
+        near = [(round(p.x), p.y, p.type) for p in points if p.type and p.y >= lp[s].y - 60]
+        raise ValueError(f"ɺ's top no longer meets l's stem edge (l's at {lp[s].x + dx:.0f},{lp[s].y}, "
+                         f"corner {corner.x + dx:.0f},{corner.y}; ɺ's nodes there {near}); review ɺ's top")
     new = []
     for p in bracket:
         q = deepcopy(p)
