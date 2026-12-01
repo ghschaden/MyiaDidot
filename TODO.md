@@ -16,31 +16,6 @@ change through their generators, `make reproduce` before every commit,
 exception lists only shrink, every visible change goes on a PDF sheet for
 review before its baseline is accepted.
 
-## Open decisions for the designer
-
-- [ ] Open, a decision for the designer with its own run and review:
-      derive.relevel over the whole Italic (Sonnet's experiment,
-      build/pending/singles/relevel_all_italic.py): smooth 67 -> 1, but
-      464 nodes in 241 glyphs move 1-2 units and every Bold Italic glyph
-      stroked from them; taken 2026-11-22 for six letters only.
-      Run again 2026-12-01 on HEAD 2ef043f3 (worktree, make_italic with
-      relevel at put for every glyph, the Bold Italic stroked from that
-      Italic, both --out; checks, lint and the hinting tests' measure on
-      both): the premise is gone. The Italic's list has 26 smooth lines
-      now, not 67, and relevel at put reaches 8 of them (the small caps'
-      and others' are made after put). 124 Italic glyphs change (handles
-      1-3 units; ʛ ɠ.sc ð.sc restructured), 38 Bold Italic glyphs. Clean
-      gains, nothing new in either style: Ƭ ɯ.sc ɲ.sc ϟ.sc u.sc.horn
-      (5 smooth lines), and ɸ Ʝ's two `style` lines go. Not clean: ƹ
-      (CFF top884 again, as on 2026-11-22), ʛ (smooth turns kink; Bold
-      Italic extreme), ʉ.sc (Bold Italic restructured 65 -> 95 points, a
-      3.7 kink), ξ.sc (Bold Italic kink 6.0 at 517,649), ʉ ʋ (lint notch 31
-      at 721,367); Bold Italic new wobbles on ɮ (17 degrees at 1003,29) and
-      a worse ᶶ kink. The other ~110 changed glyphs move no finding.
-      Proposed: the five clean letters (and ɸ Ʝ if their sheet agrees)
-      added to data_italic.RELEVEL, the whole-Italic pass dropped.
-      Sheet of the Bold Italic's changes: proofs/2026-12/relevel-trial-bolditalic-2026-12-01.pdf.
-
 ## While Fable is available
 
 Access to Fable ends soon (noted 2026-11-10); after that the work is done

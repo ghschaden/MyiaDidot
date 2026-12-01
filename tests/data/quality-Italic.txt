@@ -90,7 +90,6 @@ two stroke 1                     # stroke weights against the kind's (scripts/qu
 twooldstyle stroke 1             # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 119 against 183 (0.65, lighter)
 u slant 1                        # 2026-10-16 known at the start (quality checks added): 19.7 degrees, not 15.2
 u.sc zone 1                      # 2026-10-16 known at the start (quality checks added): top +4 from 1040
-u.sc.horn smooth 1               # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 133,243 2.2 degrees
 u1D459 slant 1                   # 2026-10-16 known at the start (quality checks added): 24.3 degrees, not 15.2
 u1D459 step 1                    # 2026-10-27 step check added (checks.py step): a candidate to review: 481,132 35 units aside
 u1D459 zone 1                    # 2026-10-16 known at the start (quality checks added): bottom +19 from -23
@@ -110,7 +109,6 @@ uni0197 stem 1                   # 2026-10-25 lighter I approved in text; retain
 uni0199 kink 1                   # 2026-11-27: shown once the zero segment that hid it was mended (degenerate.py); for the glyph's own pass: 611,207 1.5 degrees
 uni019D stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 163 against 209 (0.78, lighter)
 uni01A5 kink 2                   # Italic weighted as its letters are taken, derived letters built from weighted bases: drafts redrawn, nodes rounded anew: 342,700 7.6 degrees; 837,1076 7.3 degrees
-uni01AC smooth 1                 # 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 445,1126 2.2 degrees
 uni01B4 slant 1                  # 2026-10-16 known at the start (quality checks added): 17.8 degrees, not 15.2
 uni01B7 stroke 1                 # T12 (2026-11-29): Ʒ's bowl lowered 240 along the diagonal; the measure's rows (20-60 % of the zone) now cross the diagonal, not the bowl, the strokes unchanged: uc 161 against 185 (0.87, lighter)
 uni01B8 stroke 1                 # T12 (2026-11-29): Ƹ as Ʒ, its bowl lowered 240 along the diagonal; the measure's rows cross the diagonal, not the bowl, the strokes unchanged: uc 161 against 185 (0.87, lighter)
@@ -155,7 +153,6 @@ uni0269.sc zone 1                # small caps' overshoot 20 over the zone (2026-
 uni026E smooth 2                 # 2026-10-21 Italic reweighted and tightened: 172,-145 2.4 degrees; 12,-318 3.2 degrees
 uni026F slant 1                  # 2026-10-16 known at the start (quality checks added): 18.4 degrees, not 15.2
 uni026F zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +23 from 884
-uni026F.sc smooth 1              # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 133,243 2.2 degrees
 uni026F.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 uni0270 zone 1                   # 2026-10-16 known at the start (quality checks added): top +23 from 884
 uni0271 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
@@ -204,7 +201,6 @@ uni03DE slant 1                  # 2026-10-21 Italic reweighted and tightened: 2
 uni03DE stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 246 against 222 (1.11, darker)
 uni03DF stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 138 against 183 (0.76, lighter)
 uni03DF.sc slant 1               # 2026-11-05 s.sc n.sc є.sc ϟ.sc made from their capitals (Bold Italic n.sc ɴ from its N): reviewed: 23.6 degrees, not 15.2
-uni03DF.sc smooth 1              # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni03DF.sc stroke 1              # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Italic); a few units of extreme moved, neighbours kept: sc 237 against 204 (1.16, darker)
 uni03E1 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 74 against 183 (0.41, lighter)
 uni03F3.sc zone 1                # sources made reproducible: Ꞁ Ʀ Ϳ Ꭓ ɬ.sc as derive.py recipes, small caps for them, ⸏⸐⸑ and tt/tf in the generators, attached rings from Bold parts; full reruns: top +4 from 1040

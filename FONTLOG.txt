@@ -26,6 +26,14 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-01 Four Italic smooth nodes put in line (Ƭ ɯ.sc ϟ.sc u.sc.horn)
+  Whole-unit rounding of short handles had left their smooth nodes 2.2
+  degrees off line; derive.relevel puts them in line again (handles 1-5
+  units, no node moves), the Bold Italic's ϟ.sc following. Relevelling the
+  whole Italic was tried again and dropped: it made other letters worse
+  (ʛ ʉ.sc ξ.sc ʉ ʋ, and in the Bold Italic ɮ ᶶ and ɲ.sc). Sheet:
+  proofs/2026-12/relevel-trial-bolditalic-2026-12-01.pdf.
+
 2026-12-01 TODO.md back to open work only
   The plan's finished steps (74 of them, about 1270 lines) moved here
   whole, as "Appendix: the plan's finished steps"; the changes among them
@@ -5184,6 +5192,33 @@ Model: Sonnet; the CI step with F5.
 
 From "Phase 4: figures (all done)":
 Model: Opus for the default's change in space_figures.py, Sonnet for the rest.
+
+From "Next session (set 2026-11-22, first on the list)":
+- [x] (done 2026-12-01: the Bold Italic's sheet approved by the designer;
+      RELEVEL += Ƭ ɯ.sc ϟ.sc u.sc.horn, four smooth lines gone; not ɲ.sc, whose
+      Bold Italic bulged under the right stem's top serif, a 6-degree wobble;
+      not ɸ Ʝ, their style lines stayed) Open, a decision for the designer with its own run and review:
+      derive.relevel over the whole Italic (Sonnet's experiment,
+      build/pending/singles/relevel_all_italic.py): smooth 67 -> 1, but
+      464 nodes in 241 glyphs move 1-2 units and every Bold Italic glyph
+      stroked from them; taken 2026-11-22 for six letters only.
+      Run again 2026-12-01 on HEAD 2ef043f3 (worktree, make_italic with
+      relevel at put for every glyph, the Bold Italic stroked from that
+      Italic, both --out; checks, lint and the hinting tests' measure on
+      both): the premise is gone. The Italic's list has 26 smooth lines
+      now, not 67, and relevel at put reaches 8 of them (the small caps'
+      and others' are made after put). 124 Italic glyphs change (handles
+      1-3 units; ʛ ɠ.sc ð.sc restructured), 38 Bold Italic glyphs. Clean
+      gains, nothing new in either style: Ƭ ɯ.sc ɲ.sc ϟ.sc u.sc.horn
+      (5 smooth lines), and ɸ Ʝ's two `style` lines go. Not clean: ƹ
+      (CFF top884 again, as on 2026-11-22), ʛ (smooth turns kink; Bold
+      Italic extreme), ʉ.sc (Bold Italic restructured 65 -> 95 points, a
+      3.7 kink), ξ.sc (Bold Italic kink 6.0 at 517,649), ʉ ʋ (lint notch 31
+      at 721,367); Bold Italic new wobbles on ɮ (17 degrees at 1003,29) and
+      a worse ᶶ kink. The other ~110 changed glyphs move no finding.
+      Proposed: the five clean letters (and ɸ Ʝ if their sheet agrees)
+      added to data_italic.RELEVEL, the whole-Italic pass dropped.
+      Sheet of the Bold Italic's changes: proofs/2026-12/relevel-trial-bolditalic-2026-12-01.pdf.
 
 
 Acknowledgements

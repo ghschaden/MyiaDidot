@@ -1166,8 +1166,18 @@ GREEK_CAP_SAMPLES = {"Alpha": "uni1F08", "Epsilon": "uni1F18", "Eta": "uni1F28",
 # phase 6 step D; the pass over the whole Italic, smooth 67 -> 1 but 241
 # glyphs and the Bold Italic moved, not taken). Not ƹ: its mirrored node
 # put in line, the CFF hints took its top off the x-height zone at four
-# sizes (tests/test_hinting.py), a screen fault for an invisible 2.2 degrees
-RELEVEL = {"uni0267", "uni019C", "uni028A", "uni02C1", "uni026C"}
+# sizes (tests/test_hinting.py), a screen fault for an invisible 2.2 degrees.
+# Ƭ ɯ.sc ϟ.sc u.sc.horn added 2026-12-01: the whole-Italic pass run
+# again, the letters it mended with no new finding in either italic (four
+# smooth lines); handles 1-5 units, no node moved; the Bold Italic's changes
+# approved by the designer on
+# proofs/2026-12/relevel-trial-bolditalic-2026-12-01.pdf. Not ɲ.sc: the Bold
+# Italic, stroked from it, bulged under the right stem's top serif (a 6-degree
+# wobble at 1086,887); nor ɸ Ʝ, whose style lines it did not take away
+# after all (ɸ's handles moved for nothing). The whole pass stays dropped (ʛ ʉ.sc ξ.sc ʉ ʋ ɮ ᶶ came
+# out worse).
+RELEVEL = {"uni0267", "uni019C", "uni028A", "uni02C1", "uni026C",
+           "uni01AC", "uni026F.sc", "uni03DF.sc", "u.sc.horn"}
 
 # their repairs match their exact points (aleph.py): slanted without
 # splitting their curves at the extremes the slant moves (ɬ Ɬ taken out
