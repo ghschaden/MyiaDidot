@@ -5,7 +5,8 @@ from contextlib import contextmanager
 from copy import deepcopy
 
 from derive import BIG, draw_path, path_op, rect_path, stems_at, to_path
-from draft_ligatures import QU_TAIL_LOOP, arch, qu_ligature, t_t_ligature, th_ligature
+from draft_ligatures import QU_TAIL_LOOP, ellipse, qu_ligature, t_t_ligature, th_ligature
+from draft_symbols import KAPPA
 from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.pointPen import PointToSegmentPen
 from fontTools.pens.recordingPen import RecordingPen
@@ -54,6 +55,34 @@ HOOK_MARGIN = 40  # ſ ligatures: the f's hook below is cleared this much furthe
 HOOK_TOP = -120  # and under this height (the hook leaves the stem's edge by more than the crossbar's 220 below -180)
 J_BELOW = 1100  # fj ffj: a contour ending under this is the j's (x-height 884, the f's top 1451)
 TH_PEAK = 1600  # th: the arch's top, above the ascender (1434) and below the accents
+
+
+def arch(left, right, base, peak, t_left, t_right, t_top, clip):
+    """The italics' arch (ct st sp th): the upper half of an elliptical ring
+    from x=left to x=right (outer), springing at y=base and reaching peak,
+    cut off below clip. Its inside is two quarter ellipses on the outer's
+    own centre: the left one t_left in from the left leg and t_top under
+    the top, an even hairline over the whole left half; the right one
+    swelling from t_top at the top to the t_right stem. (The upright
+    styles' draft_ligatures.arch shifts one inner ellipse towards the thin
+    leg: with the italics' wide arch and a stem six times the hairline its
+    inside closed on the outer just left of the top, 11-19 units in the
+    Italic, 1-12 in the Bold Italic, where c_t broke; the designer
+    2026-11-29 and 2026-12-01: "hairline too weak".)"""
+    cx, rx, ry = (left + right) / 2, (right - left) / 2, peak - base
+    iy = ry - t_top
+    ra, la = rx - t_right, rx - t_left
+    inner = RecordingPen()
+    inner.moveTo((cx + ra, base))
+    inner.curveTo((cx + ra, base + KAPPA * iy), (cx + KAPPA * ra, base + iy), (cx, base + iy))
+    inner.curveTo((cx - KAPPA * la, base + iy), (cx - la, base + KAPPA * iy), (cx - la, base))
+    # on down through the outer's lower half (th clips a unit under its base:
+    # a bar across the foot otherwise)
+    inner.lineTo((cx - la, base - ry))
+    inner.lineTo((cx + ra, base - ry))
+    inner.closePath()
+    ring = path_op(ellipse(cx, base, rx, ry), to_path(None, rec=inner), "DIFFERENCE")
+    return path_op(ring, rect_path(-BIG, clip, BIG, BIG), "INTERSECTION")
 
 
 def italic_th(up, closer=ITALIC_TH_CLOSER, peak=TH_PEAK):
