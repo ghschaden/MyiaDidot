@@ -119,6 +119,10 @@ from data_bold_italic import (
     ITALIC_THIN,
     bar_t_left,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     bar_t_left_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
+    bitcoin_stubs,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
+    cent_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
+    colon_slashes,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
+    dong_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
     hook_h_stem_top,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     hook_h_stem_top_sc,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     hook_stem_top,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
@@ -128,6 +132,8 @@ from data_bold_italic import (
     loop_z,  # noqa: F401  (family 7's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     run_b_serif,  # noqa: F401  (Ꞵ's Run recipe, read through ITALIC_BOLD_RECIPES)
     spur_terminal,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
+    tenge_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
+    tugrik_bars,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
 )
 from data_italic import ITALIC_CORNERS, ITALIC_JOINS, ITALIC_RUNS, POINT_REPAIRS, SC_DRAFT_SIDES, SC_LEVEL_GAIN
 from data_italic import ITALIC_SIDEBEARINGS as SOURCE_SPACING

@@ -423,3 +423,34 @@ class Stroke:
         if self.at2 is None:
             return (self.frame, *self.make(l, r, t))
         return (self.frame, *self.make(l, r, *self.run(up, self.at2), t))
+
+
+@dataclass(frozen=True)
+class Lines:
+    """Family 8 (2026-12-01): the currency signs' straight strokes (derive's
+    "lines": ₮ ₸ ₵ ₲ ₡ ₩ ₫ ₿) placed on what they cross. `reads` are the
+    base's x edges, each (y, pick, edge): the `pick`th ink run at height y,
+    its left (0) or right (1) edge; y None: the base's ink bounds. `make(*xs)`
+    returns derive's lines band (t, items) with every number of the base's
+    counted from those edges. The recipes copied a stem's centre or a
+    letter's extent: the italics' ₮ bars stood 16 and 25 left of T's stem
+    when it moved, ₵ and ₲ drifted 24 apart in the Bold Italic."""
+
+    base: str
+    reads: tuple
+    make: object
+    frame: str = "c"
+
+    def edge(self, up, y, pick, edge):
+        import derive
+
+        if y is None:
+            b = up[self.base].getBounds(up)
+            return round((b.xMin, b.xMax)[edge], 1)
+        runs = derive.stems_at(up, self.base, y)
+        if not runs:
+            raise ValueError(f"Lines on {self.base}: no ink at {y}")
+        return round(runs[pick][edge], 1)
+
+    def __call__(self, up, source, name):
+        return (self.frame, *self.make(*(self.edge(up, *r) for r in self.reads)))

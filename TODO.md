@@ -1961,6 +1961,34 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
          the Italic's ʐ, the Bold Italic's ɕ). Family 7 done; next, family 8.
       8. Currency strokes: ₮ ₸ ₵ ₲ ₡ ₿ ₩ ₫ ₴ (stem centres and letter
          extents; ₮ "centred on the Italic's stem, 650").
+         2026-12-01 (measured: proofs/2026-12/currency-measured-2026-12-01.pdf;
+         the designer's rules on it; before/after:
+         currency-measured-after-2026-12-01.pdf): recipe_bands.Lines (the
+         base's edges read at heights, or its ink bounds; data_italic
+         tugrik_bars tenge_line cent_line colon_slashes won_bars dong_line
+         bitcoin_stubs, data_bold_italic the same but won_bars). Stale
+         found: ₮'s bars 16 left of T's stem (Italic), 25 (Bold Italic: marked
+         drawn 2026-11-08 and kept, its recipe reads T for when it is not);
+         the Regular's ₵ 20 left of C's middle (its comment's 126-1314 was
+         the spaced frame, the numbers respace's undo frame; ₲ was right):
+         now 708-772, the Bold's follows. Rules (the designer): ₸'s line 14
+         past each end of T's arm as the Regular's (Italic was flush, Bold
+         Italic 9 and 7 short); ₵ and ₲ one offset right of the letter's
+         middle (back at 700 to top terminal), Italic 91 (were 94, 89), Bold
+         Italic 112, as its ₲ comes out of the Italic's emboldened (were
+         133, 110); ₩'s bars on W's ink, 24 past each side (were 4 and 54;
+         the Bold Italic, emboldened, 23 and 19); ₫'s line from the bowl's
+         back (were 8 inside, the Bold Italic 34) to 7 past the foot. The
+         Bold Italic's ₸ ₫ their own recipes now (emboldened whole their
+         lines grew less than the letter), at their old thicknesses (72,
+         76), advances and letters' places kept (ITALIC_SIDEBEARINGS 17/17,
+         24/22). ₡ ₿ pure (read, no outline changed). ₴ left: an attach on
+         space, the S mirrored, consistent. The Regular's ₩ ₫ ₸ unchanged.
+         test_currency_strokes_on_their_base, test_cent_lines_share_their_offset
+         (HEAD fails all six). Baselines: quality Bold Italic +1 -2 (₲'s
+         smooth node moved, 2.3 at 1233,1352; ₸'s step gone); lint and the
+         other styles' lists unchanged; no advance changed. Sheet approved
+         by the designer. Family 8 done.
       Probably nothing to read: the curl recipes that find their stroke
       by height already (Ƙ Ʋ Ƴ ƴ ʋ ⱳ.sc ɦ.sc ɠ.sc; only their cut boxes'
       x copied), the bars and slashes (ǥ ɉ ʉ ұ ᵽ, Ⱦ ⱦ ȼ.sc: they measure

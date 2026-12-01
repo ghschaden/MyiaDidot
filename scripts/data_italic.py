@@ -12,7 +12,7 @@ import math
 
 from data_regular import BIG
 from italic_geometry import SLANT
-from recipe_bands import Graft, Lezh, Run, Stroke, Tail, Twice
+from recipe_bands import Graft, Lezh, Lines, Run, Stroke, Tail, Twice
 
 KX = 1.98  # across: between the x-height (1.939) and cap-height (2.014) scales
 
@@ -531,11 +531,73 @@ CLICK_GAP = 120
 # ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned
 OWN_RECIPE = {"ʀ", "ɑ"}
 KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ"}
-# ₮: the Regular's bars (500 long, the same slope and heights), centred on
-# the Italic's stem (560-740 upright, middle 650) as on the Regular's: with
-# the Regular's x (560) they ran off to the right only and their square
-# starts stood 14-30 units out of the stem's left edge (2026-11-22)
-ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((400, 700), (900, 940))])),
+# The currency signs' strokes (recipe_bands.Lines, family 8, 2026-12-01:
+# proofs/2026-12/currency-measured-2026-12-01.pdf), each placed on the edges
+# it reads. ₵ and ₲ share one offset (cent_line) right of the letter's middle
+# (the back at 700 to the top terminal's end): they had drifted to 94 and 89
+
+
+def tugrik_bars(l, r):
+    """₮: the Regular's bars (500 long, the same slope and heights) centred
+    on T's stem as the Regular's (copied: 650, the stem's middle on
+    2026-11-22; T's stem now 576-756, the bars stood 16 left)"""
+    c = round((l + r) / 2)
+    return 64, [((c - 250, 380), (c + 250, 620)), ((c - 250, 700), (c + 250, 940))]
+
+
+def tenge_line(l, r):
+    """₸: the line over T's arm (read at 1425), 14 past each end as the
+    Regular's (the designer, 2026-12-01; copied: flush, 118-1205)"""
+    return 64, [(round(l) - 14, 1498, round(r) + 14, 1562)]
+
+
+def cent_line(l, r):
+    """₵ ₲: the line 91 right of the middle of the back
+    (at 700) and the top terminal's end (at 1380) (copied: ₵ 758-822, 94
+    right of C's; ₲ 778-842, 89 right of G's)"""
+    m = round((l + r) / 2) + 91
+    return 64, [(m - 32, -180, m + 32, 1640)]
+
+
+def colon_slashes(l, r):
+    """₡: the Regular's slashes, their feet 86 left and 214 right of the C's
+    middle (as cent_line's; copied: 610 and 910 on a middle of 696)"""
+    m = round((l + r) / 2)
+    return 64, [((m - 86, -150), (m + 254, 1610)), ((m + 214, -150), (m + 554, 1610))]
+
+
+def won_bars(l, r):
+    """₩: the bars on W's ink, 24 past each side (the Regular's 48 past in
+    all; the designer, 2026-12-01: "follow the ink"; copied: 20-1807, its
+    advance's length set 4 past the ink on the left and 54 on the right)"""
+    return 64, [(round(l) - 24, 528, round(r) + 24, 592), (round(l) - 24, 842, round(r) + 24, 906)]
+
+
+def dong_line(l, r):
+    """₫: the line from the bowl's back (đ's ink) to 7 past the foot's end
+    at the baseline (copied: 120-940, 8 inside the bowl; the designer,
+    2026-12-01: from the bowl's edge)"""
+    return 64, [(round(l), -330, round(r) + 7, -266)]
+
+
+def bitcoin_stubs(r):
+    """₿: the Regular's stubs (64 across, 176 apart), 60 clear of B's stem
+    (read at 1300) (the Regular's numbers, sloped: 538 on a stem ending at
+    478; an own recipe of 2026-11-12, the stubs outside the B, was
+    withdrawn on the review of 2026-11-14)"""
+    s = round(r) + 60
+    return 64, [(s, 1300, s + 64, 1634), (s + 240, 1300, s + 304, 1634),
+                (s, -200, s + 64, 120), (s + 240, -200, s + 304, 120)]
+
+
+ITALIC_RECIPES = {"₮": ("lines", "T", Lines("T", ((600, 0, 0), (600, 0, 1)), tugrik_bars)),
+                  "₸": ("lines", "T", Lines("T", ((1425, 0, 0), (1425, -1, 1)), tenge_line)),
+                  "₵": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), cent_line)),
+                  "₲": ("lines", "G", Lines("G", ((700, 0, 0), (1380, -1, 1)), cent_line)),
+                  "₡": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), colon_slashes)),
+                  "₩": ("lines", "W", Lines("W", ((None, 0, 0), (None, 0, 1)), won_bars)),
+                  "₫": ("lines", "dcroat", Lines("dcroat", ((None, 0, 0), (20, -1, 1)), dong_line, frame="x")),
+                  "₿": ("lines", "B", Lines("B", ((1300, 0, 1),), bitcoin_stubs)),
                   "л.loclBGR": ("turn", "v", "x"),  # the rounded form ʌ had
                   # ɴ: n.sc's ink fitted from its vertex, 25 below the line
                   # (21 at ɴ's size), so its feet stand on it (from 0 they
@@ -553,21 +615,6 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   "ᵶ": ("midtilde", "z", ("x", None, None, 60, 60)),
                   "ɡ": ("alias", "g", None), "ɥ": ("turn", "h", "x"),
                   "ɑ": ("alias", "a", None),
-                  # ₩: the bars from 20 to 20 past the uncrossed W's
-                  # advance (redraw_w), as the Regular's across its W
-                  "₩": ("lines", "W", ("c", 64, [(20, 528, 1807, 592), (20, 842, 1807, 906)])),
-                  # ₡: the Regular's slashes, 70 to the right: the middle of
-                  # the Italic's C, 140 wider since phase 6's step B
-                  # (2026-11-17); where they stood the right one ran into the
-                  # upper terminal and left a notch in the Bold Italic
-                  "₡": ("lines", "C", ("c", 64, [((610, -150), (950, 1610)), ((910, -150), (1250, 1610))])),
-                  # ₵ ₲: the Regular's lines, 70 to the right as ₡'s: where
-                  # they stood before step B against the C and G's bowl,
-                  # both 140 wider since (₵ 64 right of C's middle)
-                  "₵": ("lines", "C", ("c", 64, [(758, -180, 822, 1640)])),
-                  "₲": ("lines", "G", ("c", 64, [(778, -180, 842, 1640)])),
-                  # ₿: the Regular's, sloped (its own recipe of 2026-11-12, the
-                  # stubs outside the B, withdrawn on the review of 2026-11-14)
                   # ⱳ.sc: w.sc (made of v.sc as W of V) with Ⱳ's curl at
                   # the small caps' 0.725, the cut between the middle serif
                   # and the right one (all of it); enlarged from that Ⱳ, its
@@ -587,10 +634,6 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # stem, 167 | 168, the bar sat 17 units left of the
                   # serif's centre, "longer to the left", the designer
                   # 2026-11-26); the Bold Italic follows
-                  # ₸'s line across the T's top bar, ₫'s under the bowl and
-                  # stem (the Regular's numbers run past the narrower italics)
-                  "₸": ("lines", "T", ("c", 64, [(118, 1498, 1205, 1562)])),
-                  "₫": ("lines", "dcroat", ("x", 64, [(120, -330, 940, -266)])),
                   # f's hook brought down onto the x-height, on a foot serif
                   # (fishhook; as the Regular's, 2026-11-04)
                   "ɾ": ("fishhook", "f", ("r", (213, 0, 493, 50))),

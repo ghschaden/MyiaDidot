@@ -120,7 +120,11 @@ from data_italic import (
     ZH_BACK,  # noqa: F401  (ɮ's, read through ITALIC_RECIPES)
     bar_t_left,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     bar_t_left_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
+    bitcoin_stubs,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_RECIPES)
+    cent_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_RECIPES)
+    colon_slashes,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_RECIPES)
     descender,  # noqa: F401  (read as make_italic.descender elsewhere)
+    dong_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_RECIPES)
     hook_c_top,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     hook_n_stem,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     hook_s,  # noqa: F401  (family 7's Stroke recipes, read through ITALIC_RECIPES)
@@ -139,6 +143,9 @@ from data_italic import (
     run_j_loop,  # noqa: F401  (family 4's Run recipes, read through ITALIC_RECIPES)
     spur_terminal,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     spur_terminal_g,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
+    tenge_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_RECIPES)
+    tugrik_bars,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_RECIPES)
+    won_bars,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_RECIPES)
 )
 from derive import BIG, draw_path, embolden, rezone
 from drawn import is_drawn

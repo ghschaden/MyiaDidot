@@ -338,3 +338,81 @@ def test_curl_on_its_bottom_stroke(italic, bold_italic, style, ch):
         rows.append(next(r for r in derive.vertical_runs(up, name, x) if r[1] > -60 and r[0] < 60))
     (g0, _), (b0, _) = rows
     assert abs(g0 - b0) <= TOL, f"{ch}: its bottom edge {g0:.0f} at the curl's start, {base}'s {b0:.0f}"
+
+
+# Lines (family 8, 2026-12-01): the currency signs' strokes on what they
+# cross, measured upright, the sign aligned on its base's ink at a height its
+# strokes do not reach. Copied, the italics' ₮ bars stood 16 and 25 left of
+# T's stem, ₵ and ₲ 94 and 89 right of their letters' middles (the Bold
+# Italic 133 and 109), ₩'s bars 4 and 54 past W's ink, ₫'s line 8 inside
+# đ's bowl, ₸'s flush with T's arm (the Regular's 14 past it).
+def sign_and_base(font, ch, base, y):
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    from fontTools.pens.transformPen import TransformPen
+
+    slant = math.tan(math.radians(-(font.info.italicAngle or 0)))
+    cmap = {u: g.name for g in font for u in g.unicodes}
+    up = ufoLib2.Font()
+    names = []
+    for c in (ch, base):
+        name = derive.resolve(cmap, c)
+        g = up.newGlyph(name)
+        rec = DecomposingRecordingPen(font)
+        font[name].draw(rec)
+        rec.replay(TransformPen(g.getPen(), (1, 0, -slant, 1, 0, 0)))
+        names.append(name)
+    n, b = names
+    dx = derive.stems_at(up, b, y)[0][0] - derive.stems_at(up, n, y)[0][0]
+    return up, n, b, dx
+
+
+def ink_x(up, name, lo, hi, dx=0):
+    xs = [x + dx for y in range(lo, hi, 4) for run in derive.stems_at(up, name, y) for x in run]
+    return min(xs), max(xs)
+
+
+def letter_middle(up, b):
+    return (derive.stems_at(up, b, 700)[0][0] + derive.stems_at(up, b, 1380)[-1][1]) / 2
+
+
+def cent_offset(font, ch, base):
+    up, n, b, dx = sign_and_base(font, ch, base, 700)
+    l, r = derive.stems_at(up, n, -120)[0]
+    return (l + r) / 2 + dx - letter_middle(up, b)
+
+
+CURRENCY = {("Italic", "₮"), ("Italic", "₸"), ("Italic", "₩"), ("Italic", "₫")}
+
+
+@pytest.mark.parametrize("style,ch", sorted(CURRENCY))
+def test_currency_strokes_on_their_base(italic, bold_italic, style, ch):
+    font = italic if style == "Italic" else bold_italic
+    if ch == "₮":  # the bars centred on T's stem
+        up, n, b, dx = sign_and_base(font, ch, "T", 200)
+        l, r = derive.stems_at(up, b, 600)[0]
+        bl, br = ink_x(up, n, 340, 660, dx)
+        assert abs((bl + br) / 2 - (l + r) / 2) <= TOL, f"₮: bars {bl:.0f}..{br:.0f} on T's stem {l:.0f}-{r:.0f}"
+    elif ch == "₸":  # the line 14 past each end of T's arm
+        up, n, b, dx = sign_and_base(font, ch, "T", 700)
+        al, ar = derive.stems_at(up, b, 1425)[0][0], derive.stems_at(up, b, 1425)[-1][1]
+        ll, lr = derive.stems_at(up, n, 1530)[0]
+        assert abs(al - (ll + dx) - 14) <= TOL and abs((lr + dx) - ar - 14) <= TOL, \
+            f"₸: line {ll + dx:.0f}..{lr + dx:.0f} over T's arm {al:.0f}..{ar:.0f}"
+    elif ch == "₩":  # the bars 24 past W's ink on each side
+        up, n, b, dx = sign_and_base(font, ch, "W", 300)
+        box = up[b].getBounds(up)
+        ll, lr = ink_x(up, n, 540, 580, dx)
+        assert abs(box.xMin - ll - 24) <= TOL and abs(lr - box.xMax - 24) <= TOL, \
+            f"₩: bars {ll:.0f}..{lr:.0f} on W's ink {box.xMin:.0f}..{box.xMax:.0f}"
+    elif ch == "₫":  # the line from đ's bowl's back
+        up, n, b, dx = sign_and_base(font, ch, "đ", 700)
+        ll = derive.stems_at(up, n, -298)[0][0] + dx
+        back = up[b].getBounds(up).xMin
+        assert abs(ll - back) <= TOL, f"₫: line from {ll:.0f}, đ's back at {back:.0f}"
+
+
+@pytest.mark.parametrize("style", ["Italic", "BoldItalic"])
+def test_cent_lines_share_their_offset(italic, bold_italic, style):
+    font = italic if style == "Italic" else bold_italic
+    c, g = cent_offset(font, "₵", "C"), cent_offset(font, "₲", "G")
+    assert abs(c - g) <= TOL, f"₵'s line {c:+.0f} from C's middle, ₲'s {g:+.0f} from G's"

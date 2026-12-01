@@ -8,7 +8,7 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 import math
 
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS
-from recipe_bands import BIG, Graft, Run, RunOn, Stroke, Tail
+from recipe_bands import BIG, Graft, Lines, Run, RunOn, Stroke, Tail
 
 # the Bold Italic's, from the Italic's lighter stems (data_italic.WEIGHT 10):
 # its stems 0.96 of the Bold's, as the Italic's of the Regular's (reference
@@ -209,6 +209,11 @@ ITALIC_BOLD_REBUILD = {
     # bump; ₿'s stubs grew into the stem's bracket and the bars
     "uni20B5": "₵: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the line bent and C's back bumped",
     "uni20BF": "₿: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the stubs ran into the stem and the bars",
+    # ₸ ₫ (family 8, 2026-12-01): emboldened whole the Italic's line grew less
+    # than the letter: ₸'s 6-7 past T's arm (the rule 14), ₫'s 34 inside
+    # đ's bowl (the rule: from its back)
+    "uni20B8": "₸: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the line short of the arm's 14",
+    "uni20AB": "₫: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the line inside the bowl",
     # ɭ ʈ (2026-11-26): the stem on l's and t's since step C, the curl ɽ's at
     # that weight; it strays from the Italic's small curl emboldened, so the
     # closeness test took ʈ whole again
@@ -233,6 +238,59 @@ def run_b_serif(l, r, t):
     return ([(-10000, -10000, l + 1, 120)],
             [("rect", (l, -413, r, 130), (0, 0), (1, 1, 0, 0)),
              ("rect", (l - 167, -480, r + 167, -413), (0, 0), (1, 1, 0, 0))])
+
+
+# ₵ (cent_line): its line as far right of the C's middle (the back at 700
+# to the top terminal's end) as ₲'s comes out, the Italic's emboldened;
+# they stood 133 and 110 (2026-12-01)
+
+
+def tugrik_bars(l, r):
+    """₮: the bars centred on T's stem, standing out 150 a side at their
+    middles, rising as the Regular's (0.48), as heavy as emboldened (104
+    across) (copied: 685, the stem's middle as it stood, 541-828; now
+    566-853, the bars 24 left)"""
+    c = round((l + r) / 2)
+    return 104, [((c - 305, 354), (c + 305, 646)), ((c - 305, 674), (c + 305, 966))]
+
+
+def cent_line(l, r):
+    """₵: the line 98 across as ₲'s comes out, straight, 112
+    right of the C's middle (copied: 817-915, 133 right of C's middle)"""
+    m = round((l + r) / 2) + 112
+    return 98, [(m - 49, -180, m + 49, 1640)]
+
+
+def colon_slashes(l, r):
+    """₡: the Italic's slashes as they stand to its C, 98 across as ₵'s,
+    their feet 47 left and 253 right of the C's middle (copied: 686 and 986
+    on a middle of 733; made of the Italic's numbers on this wider C they
+    strayed from the ₡ emboldened whole, step B, 2026-11-18)"""
+    m = round((l + r) / 2)
+    return 98, [((m - 47, -150), (m + 293, 1610)), ((m + 253, -150), (m + 593, 1610))]
+
+
+def tenge_line(l, r):
+    """₸: the line over T's arm (read at 1425), 14 past each end as the
+    Regular's and the Italic's, 72 thick as it came out emboldened"""
+    return 72, [(round(l) - 14, 1490, round(r) + 14, 1562)]
+
+
+def dong_line(l, r):
+    """₫: the line from the bowl's back (đ's ink) to 7 past the foot's end
+    at the baseline, as the Italic's, 76 thick as it came out emboldened
+    (emboldened whole it stood 34 inside the bowl and 19 past the foot)"""
+    return 76, [(round(l), -332, round(r) + 7, -256)]
+
+
+def bitcoin_stubs(r):
+    """₿: the stubs 96 across as emboldened, 104 apart (were 154: "closer")
+    and 59 clear of the stem (read at 1300), clear of its bracket; only
+    outside the B, 34 into its bars ("not impact the thickness of the
+    outline of the B", 2026-11-12) (copied: 636 on a stem ending at 577)"""
+    s = round(r) + 59
+    return 96, [(s, 1400, s + 96, 1634), (s + 200, 1400, s + 296, 1634),
+                (s, -200, s + 96, 34), (s + 200, -200, s + 296, 34)]
 
 
 def hook_stem_top(l, r, t):
@@ -586,24 +644,17 @@ ITALIC_BOLD_RECIPES = {
     # the cut, the stem straight up (the piece made it a wedge, 227 to 267)
     "ж.loclBGR": ("attach", "uni0436", Graft("uni0436", "l", 800, 1000, clip=790, pick=2, above=True, scale="trim",
                                              cuts=((-230, 800, 230, BIG),))),
-    # ₮: the bars centred on the Bold Italic T's stem (541-828 here) and
-    # standing out 150 a side at their middles, rising as the Regular's
-    # (0.48), as heavy as emboldened (104 across)
-    "₮": ("lines", "T", ("c", 104, [((380, 354), (990, 646)), ((380, 674), (990, 966))])),
-    # ₵: the line 98 across as ₲'s comes out, straight, its middle 64 right
-    # of the Bold Italic C's (138-1466 here since phase 6's step B; was
-    # 138-1320 and 744-842), as the Italic's stands to its C
-    "₵": ("lines", "C", ("c", 98, [(817, -180, 915, 1640)])),
-    # ₡: the Italic's slashes as they stand to its C (their middles 54 and
-    # 354 right of the C's at half its height), 98 across as ₵'s; made of
-    # the Italic's numbers on this wider C they strayed from the ₡
-    # emboldened whole (step B, 2026-11-18)
-    "₡": ("lines", "C", ("c", 98, [((686, -150), (1026, 1610)), ((986, -150), (1326, 1610))])),
-    # ₿: the stubs 96 across as emboldened, 104 apart (were 154: "closer")
-    # and clear of the stem's bracket; only outside the B, 34 into its bars
-    # ("not impact the thickness of the outline of the B", 2026-11-12)
-    "₿": ("lines", "B", ("c", 96, [(636, 1400, 732, 1634), (836, 1400, 932, 1634),
-                                    (636, -200, 732, 34), (836, -200, 932, 34)])),
+    # ₮ ₵ ₡ ₿ ₸ ₫ read their letters (recipe_bands.Lines, family 8, 2026-12-01:
+    # proofs/2026-12/currency-measured-2026-12-01.pdf); ₲ ₩ are the
+    # Italic's emboldened whole, ₸ ₫ (their lines then grew less than the
+    # letter) their own. ₮ is marked drawn (2026-11-08) and kept: its
+    # bars stand 25 left of the stem; its recipe reads T for when it is not
+    "₮": ("lines", "T", Lines("T", ((600, 0, 0), (600, 0, 1)), tugrik_bars)),
+    "₵": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), cent_line)),
+    "₡": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), colon_slashes)),
+    "₿": ("lines", "B", Lines("B", ((1300, 0, 1),), bitcoin_stubs)),
+    "₸": ("lines", "T", Lines("T", ((1425, 0, 0), (1425, -1, 1)), tenge_line)),
+    "₫": ("lines", "dcroat", Lines("dcroat", ((None, 0, 0), (20, -1, 1)), dong_line, frame="x")),
     # ₴: Ƨ (the Bold Italic's S mirrored) with its bars standing out on
     # both sides: the S's outer edges at the bars are 158 and 210 on the
     # left here, the bars stand out about 140-150 on both sides, 75 thick as
@@ -883,6 +934,9 @@ ITALIC_SIDEBEARINGS = {"uni025E": (100, 0),  # ɞ: its bowl widened leftward (IT
                        # ₵ ₿ on the Bold Italic's C and B (ITALIC_BOLD_RECIPES, 2026-11-12):
                        # the side bearings they had emboldened whole (10 and 261, 9 and 200)
                        "uni20B5": (16, 3), "uni20BF": (16, 14),
+                       # ₸ ₫ on their own recipes (family 8, 2026-12-01): the
+                       # advances and the letters' places they had emboldened whole
+                       "uni20B8": (17, 17), "uni20AB": (24, 22),
                        # derived letters still set otherwise against their base than the
                        # references (derived_spacing.py BoldItalic, to the median; Ƴ Ƈ again for their own curls, 2026-10-27): ɖ Ƴ ƈ ɚ ҳ Қ Ƙ Җ ƥ җ Ҷ
                        "uni0256": (0, -140), "uni01B3": (0, 56), "uni0188": (0, -85), "uni0187": (0, 85), "uni025A": (0, -100),

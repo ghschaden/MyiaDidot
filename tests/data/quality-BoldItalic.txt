@@ -448,8 +448,7 @@ uni20A9 wobble 1                 # W's serifs kept 0.75 of V's gap apart (ITALIC
 uni20B1 kink 2                   # 2026-11-10: Italic n a e o s g redrawn onto clean nodes and what follows them; stems run straight into their serifs (stem_joins); bowls redone as two curves (bowl_counters); approved on the sheets of
 uni20B1 smooth 2                 # 2026-11-12: the Italic's capitals A-Z redrawn onto clean nodes and what follows them: 1086,779 2.4 degrees; 1199,1004 2.5 degrees
 uni20B2 kink 1                   # 2026-11-12: the Italic's capitals A-Z redrawn onto clean nodes and what follows them: 1009,84 2.9 degrees
-uni20B2 smooth 1                 # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
-uni20B8 step 1                   # 2026-10-28: whole arcs faired in the Bold Italic (fair_arcs); round_smoothly moves both handles: 772,1352 5 units aside
+uni20B2 smooth 2                 # family 8 (recipe_bands.Lines): ₲'s line 2 right with the Italic's (shared offset with ₵), its smooth node moved; ₸ its own recipe, its step gone: 1233,1352 2.3 degrees; 1154,97 2.0 degrees
 uni20B9 step 2                   # 2026-11-03: crotches meet where the strokes cross (stroke_bold Strokes.crossing; & root 0.7; ξ split fit); reviewed in proofs (γ & ξ ү q.sc), new findings proofed: 1404,1044 52 units asi
 uni2113 slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 24.7 degrees, not 15.2
 uni2113 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
