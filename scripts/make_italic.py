@@ -124,6 +124,7 @@ from data_italic import (
     hook_c_top,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     hook_n_stem,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     hook_w_arm,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
+    hook_w_arm_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     rehook_n_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     retroflex,  # noqa: F401  (read as make_italic.retroflex elsewhere)
     run_b_bar,  # noqa: F401  (family 4's Run recipes, read through ITALIC_RECIPES)

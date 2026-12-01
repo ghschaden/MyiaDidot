@@ -1911,6 +1911,12 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
          2.6; their zones gone), Bold +1 (ⱳ.sc smooth 2.2), Bold Italic -1;
          lint Bold -1, Bold Italic -1; shaping: Ⱳ's advance (Regular 2280
          -> 2321), Ɲ Ƭ in the Bold Italic. Family 5 done; next, family 6.
+         Follow-up 2026-12-01: ⱳ.sc's hook up to its serifs as Ⱳ's in both
+         italics (Italic: Ⱳ's construction at 0.725, hook_w_arm_sc; Bold
+         Italic its own on its w.sc, the Italic's shut its hook; its join
+         band kept right of w.sc's stem bracket: fair_joins x0). Advances
+         Italic 1379 -> 1441, Bold Italic 1484 -> 1561; kink 1.0 at the
+         arm's cut accepted. Sheet: proofs/2026-12/wsc-hook-serifs-2026-12-01.pdf.
       6. Top hooks on capitals' stems: Ɓ Ɗ Ƥ (the Italic copies B's stem
          as a point, 365, 166 wide; the Bold Italic finds it by height,
          only its cut boxes copied, 291), Ɦ.

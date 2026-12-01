@@ -280,6 +280,24 @@ def bar_t_left_sc(l, r, t):
               (0, 0), (1, 1, 0, 0))])
 
 
+def hook_w_arm_sc(l, r, l2, r2, t):
+    """ⱳ.sc as Ⱳ (the designer, 2026-11-30: "I want it to match"): w.sc's
+    last arm (read at 600 and 650, cut from 720 below its flare into the
+    serif) run on along its own slant to where the curl leaves it, the
+    curl's top on its serifs (1047), Ⱳ's radii at the small
+    caps' 0.725, its ball and hairline in Ⱳ's proportion to the stroke (a
+    curl from 834 on radii 87/80 stood 144 below the serifs)"""
+    at = 951  # (its top on the serifs' 1047, as w.sc draws them: 7 over the small caps' 1040)
+    c, k = round(l + r) / 2, ((l2 + r2) - (l + r)) / 2 / 50
+    d = round(math.degrees(math.atan2(1, k)), 1)
+    w = round(t * math.sin(math.radians(d)) * 2) / 2  # (the arm's width across it, not level)
+    return ([(950, 720, 10000, 10000)],
+            [("line", ((c, 600), (round(c + (at + 9 - 600) * k, 1), at + 9), w), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", round(c + (at - 600) * k, 1), at, w), "dir": d, "turn": "cw",
+                       "r": (116, 109), "sweep": 210, "ball": round(w * 75 / 59), "t": (w, round(w * 52 / 59)),
+                       "lead": 10}, (0, 0), (1, 1, 0, 0))])
+
+
 def hook_n_stem(l, r, t):
     """Ɲ: N's thin left stem (read at 300; its foot serif cut away) run
     down at its own width into the curl, as large as the Regular's (170,
@@ -346,7 +364,7 @@ ITALIC_JOINS_THROUGH = {"ɳ", "ɱ"}
 # the band above ɡ's bowl; ƴ: where the curl leaves the diagonal (at 760);
 # ʃ: f's top on the stem, as ɓ (its left edge keeps 1.5 degrees)
 # (2026-11-22, sheets approved by the designer)
-ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "ƴ": (710, 810), "ʃ": ((860, 960), (-110, -80)), "ƙ": (880, 1020), "ɦ": (880, 1020), "ƃ": (1250, 1350), "Ƈ": (1280, 1380), "Ɠ": (1280, 1380), "Ⱳ": ((940, 1040), (1270, 1360)), "ɲ.sc": (20, 90), "ү": (-130, -30), "ʔ": (540, 720),
+ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "ƴ": (710, 810), "ʃ": ((860, 960), (-110, -80)), "ƙ": (880, 1020), "ɦ": (880, 1020), "ƃ": (1250, 1350), "Ƈ": (1280, 1380), "Ɠ": (1280, 1380), "Ⱳ": ((940, 1040), (1270, 1360)), "ɲ.sc": (20, 90), "ⱳ.sc": ((700, 760), (880, 990)), "ү": (-130, -30), "ʔ": (540, 720),
                       # T12 (2026-11-29): the new recipes' joins (Ʝ's two
                       # gone 2026-11-30 with its stem read from J, recipe_bands.Run:
                       # they faired the copied stem, 17 left of J's, into a lean;
@@ -466,9 +484,7 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # and the right one (all of it); enlarged from that Ⱳ, its
                   # narrow diagonals thinned by the stem's amount (0.84 of
                   # its kind)
-                  "ⱳ.sc": ("curl", "w.sc", ("c", [(940, 834, BIG, BIG)],
-                                         {"at": ("y", 834, "last"), "dir": 79, "turn": "cw", "r": (87, 80),
-                                          "sweep": 210, "ball": None, "t": (59, 30)})),
+                  "ⱳ.sc": ("attach", "w.sc", Stroke("w.sc", 600, hook_w_arm_sc, at2=650, frame="s")),
                   # ǥ: the single-storey g's bar across its stem below the
                   # baseline, above the hook, as in DejaVu (the roman's
                   # height crossed the tail, easy to miss)

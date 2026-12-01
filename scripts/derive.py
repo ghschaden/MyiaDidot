@@ -1441,7 +1441,7 @@ def smooth_curves(glyph, y0, y1, max_turn=10, tiny=16):
 
 
 
-def fair_joins(glyph, y0, y1, max_turn=25, tiny=16, min_turn=1, split=False):
+def fair_joins(glyph, y0, y1, max_turn=25, tiny=16, min_turn=1, split=False, x0=None):
     """glyph (in place) with the shallow corners between y0 and y1 faired:
     where an added piece meets a stroke that runs on at another angle (an
     italic leg leaning into a straight descender, a cut's stub left in
@@ -1455,6 +1455,8 @@ def fair_joins(glyph, y0, y1, max_turn=25, tiny=16, min_turn=1, split=False):
     With split, a straight line crossing y0 or y1 gets a node there first,
     so the curve runs between the band's edges and a long stem beyond them
     stays straight (Ƈ Ɠ ƃ: the node before the corner was the stem's foot).
+    With x0, only right of x0 (ⱳ.sc: a band at its hook's join took in
+    w.sc's first stem's bracket at that height and faired it away, a step).
     Returns how many runs were faired."""
 
     def turn(a, p, b):
@@ -1462,7 +1464,7 @@ def fair_joins(glyph, y0, y1, max_turn=25, tiny=16, min_turn=1, split=False):
         return (t + 180) % 360 - 180
 
     def inside(pt):
-        return y0 <= pt[1] <= y1
+        return y0 <= pt[1] <= y1 and (x0 is None or pt[0] >= x0)
 
     def unit(a, b):
         d = math.dist(a, b) or 1

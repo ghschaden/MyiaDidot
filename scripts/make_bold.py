@@ -119,6 +119,7 @@ from data_bold_italic import (
     ITALIC_THIN,
     bar_t_left,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     bar_t_left_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
+    hook_w_arm_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     run_b_serif,  # noqa: F401  (Ꞵ's Run recipe, read through ITALIC_BOLD_RECIPES)
     spur_terminal,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
 )
@@ -1430,8 +1431,9 @@ def finish_recipe(up, new, ch, name, op, tmp, italic):
     if italic:
 
         joins = {**ITALIC_JOINS, **ITALIC_BOLD_JOINS}
-        if ch in joins:  # as the Italic's, before it is judged
-            derive.fair_joins(new, *joins[ch])
+        if ch in joins:  # as the Italic's, before it is judged (one band, or several)
+            for one in (joins[ch] if isinstance(joins[ch][0], tuple) else (joins[ch],)):
+                derive.fair_joins(new, *one)
         if ch in ITALIC_RUNS:  # as the Italic's (җ's descender into its c)
             straighten_run(new, *ITALIC_RUNS[ch])
         if ch in ITALIC_CORNERS:
@@ -2033,7 +2035,9 @@ def main():
             name = cmap.get(ord(ch[0]))
             name = name and name + ch[1:]
             if name in font and name not in kept:
-                fair_joins(font[name], *band)
+                # one band, or several (ⱳ.sc: the arm's cut and the curl's start)
+                for one in (band if isinstance(band[0], tuple) else (band,)):
+                    fair_joins(font[name], *one)
     font.lib[WHOLE_KEY] = {n: why for n, why in sorted(whole.items()) if n not in followed}
 
     font.kerning = {pair: round(v * KX) for pair, v in font.kerning.items()}

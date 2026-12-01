@@ -467,6 +467,7 @@ uni2C6D stroke 1                 # stroke weights against the kind's (scripts/qu
 uni2C6F stroke 1                 # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 255 against 292 (0.87, lighter)
 uni2C72 stroke 1                 # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 263 against 292 (0.90, lighter)
 uni2C73 slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 19.9 degrees, not 15.2
+uni2C73.sc kink 1                # ⱳ.sc's hook at the serifs like Ⱳ (designer approved): 1215,720 1.0 degrees
 uni2C73.sc slant 1               # line edges by one weight (stroke_bold.edges): the thin diagonal 5.1 -> 5.5 degrees, now inside the check's 10-degree window, read as a stem (no stem leans): 5.6 degrees, not 15.2
 uni2C73.sc stroke 1              # 2026-11-05 italic small caps at their capitals' weight (make_italic.as_capitals; Bold Italic rounds' side white, x.sc fillets): reviewed on the sheet: sc 267 against 300 (0.89, lighter)
 uni2C73.sc wobble 1              # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 3 against 0: 1032,928 32 degrees; 1263,820 20 degrees; 1270,831 8 degrees

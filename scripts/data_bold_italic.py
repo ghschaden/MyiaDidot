@@ -5,6 +5,8 @@ where a table extends the Bold's. Imports only other data modules,
 italic_geometry and the standard library (tests/test_data_modules.py).
 """
 
+import math
+
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS
 from recipe_bands import BIG, Graft, Run, RunOn, Stroke, Tail
 
@@ -54,7 +56,7 @@ ITALIC_BOLD_UNJOINED = {"uni2C72": "Ⱳ: the curl's join tangled (53 nodes)"}
 # degrees off its slant (the edge from stem to curl one curve)
 # Җ (2026-11-29): its descender begun at the cut on Ж's leg, which narrows
 # on the left above it: a 6-degree corner there, faired
-ITALIC_BOLD_JOINS = {"Җ": (170, 240), "ɰ": (290, 305), "Ƈ": (1440, 1520), "Ɠ": (1470, 1520), "ү": (-130, -30, 25, 16, 1, True),
+ITALIC_BOLD_JOINS = {"ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 240), "ɰ": (290, 305), "Ƈ": (1440, 1520), "Ɠ": (1470, 1520), "ү": (-130, -30, 25, 16, 1, True),
                      "ɽ.sc": (-130, 130, 25, 16, 1, True), "ʈ.sc": (-130, -70, 25, 16, 1, True),
                      # T12 (2026-11-29): the Italic's new ʂ (s's stroke turning
                      # down into the stem, 4-5 degree corners at 29 and -70) and
@@ -274,6 +276,24 @@ def bar_t_left_sc(l, r, t):
                        "ball": 65, "t": (96, t), "lead": 10, "cuts": [(142, y - 68, 10000, 10000)]},
               (0, 0), (1, 1, 0, 0))])
 
+
+def hook_w_arm_sc(l, r, l2, r2, t):
+    """ⱳ.sc (the designer, 2026-11-30: as Ⱳ, its hook up to the serifs):
+    the Italic's recipe at this weight, on the Bold Italic's w.sc. Its last
+    arm (read at 600 and 650, cut from 720 below its flare, between the
+    middle serif and the arm) run on along its slant to where the curl
+    leaves it, the curl's top on the serifs (1040). Rebuilt from the
+    Italic's recipe its ring and ball, sized for the Italic's thinner arm,
+    shut into a blob on this one"""
+    at = 930
+    c, k = round(l + r) / 2, ((l2 + r2) - (l + r)) / 2 / 50
+    d = round(math.degrees(math.atan2(1, k)), 1)
+    w = round(t * math.sin(math.radians(d)) * 2) / 2  # (the arm's width across it, not level)
+    return ([(1060, 720, 10000, 10000)],
+            [("line", ((c, 600), (round(c + (at + 9 - 600) * k, 1), at + 9), w), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", round(c + (at - 600) * k, 1), at, w), "dir": d, "turn": "cw",
+                       "r": (135, 125), "sweep": 210, "ball": 58, "t": (w, 42), "lead": 10}, (0, 0), (1, 1, 0, 0))])
+
 ITALIC_BOLD_RECIPES = {
     # ʉ: the bar on the Bold Italic's u (ITALIC_BOLD_REBUILD) as heavy and
     # long as emboldened, as ɨ's: the Italic's 56 and AY, its overhang
@@ -414,6 +434,7 @@ ITALIC_BOLD_RECIPES = {
     # wobble. Cut to 662 it took the stem's left side, a step
     "Ƭ": ("attach", "T", Stroke("T", 500, bar_t_left, across=True)),
     "ƭ.sc": ("attach", "t.sc", Stroke("t.sc", 720, bar_t_left_sc, across=True, frame="s")),
+    "ⱳ.sc": ("attach", "w.sc", Stroke("w.sc", 600, hook_w_arm_sc, at2=650, frame="s")),
     # ƈ.sc ɠ.sc: derive's curl on c.sc g.sc, its ring at this weight as Ƈ's
     # (thin, 45 across its top) with a smaller ball (75): at the scaled
     # stroke and the case's ball the hook's inside closed to a straight
