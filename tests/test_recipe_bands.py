@@ -279,3 +279,34 @@ def test_hook_on_its_stroke(italic, bold_italic, style, ch):
     (x0, x1), (a, b) = hook_rows(font, style, ch)
     assert abs(a - x0) <= TOL and abs(b - x1) <= TOL, (
         f"{ch}: the run-on {a:.0f}-{b:.0f}, its base's stroke {x0:.0f}-{x1:.0f} ({HOOKS[style, ch][0]})")
+
+
+# Stroke on a capital's stem (family 6, 2026-12-01): the stem under the top
+# hook runs as its base's does, each edge's change from y0 up to y1 (under
+# where the curl leaves it, 1300) the same as in the base within TOL; the
+# leftmost stroke at y0, the run nearest it at y1, read upright. Copied, the Italic's Ɓ Ɗ Ƥ
+# set their ring 23 left of B's stem and 14 narrower (B's before phase 6's
+# step C), the stem leaning out 5 into it; Ɦ's 164 on H's 180, the stem
+# narrowing 4 a side into it. The Bold Italic's read only their cuts (pure).
+TOP_HOOKS = {("Italic", ch): (base, 400, 1280) for ch, base in (("Ɓ", "B"), ("Ɗ", "D"), ("Ƥ", "P"), ("Ɦ", "H"))}
+TOP_HOOKS |= {("BoldItalic", ch): (base, 400, 1280) for ch, base in (("Ɓ", "B"), ("Ɗ", "D"), ("Ƥ", "P"), ("Ɦ", "H"))}
+TOP_HOOKS[("BoldItalic", "ɦ.sc")] = ("h.sc", 290, 880)
+
+
+@pytest.mark.parametrize("style,ch", sorted(TOP_HOOKS))
+def test_top_hook_on_its_stem(italic, bold_italic, style, ch):
+    font = italic if style == "Italic" else bold_italic
+    base, y0, y1 = TOP_HOOKS[style, ch]
+    cmap = {u: g.name for g in font for u in g.unicodes}
+    rows = []
+    for c in (ch, base):
+        name = derive.resolve(cmap, c)
+        up = ufoLib2.Font()
+        up[name] = font[name].copy()
+        shear(up[name], -math.tan(math.radians(-font.info.italicAngle)))
+        a0, b0 = next(r for r in derive.stems_at(up, name, y0) if r[1] - r[0] > 100)
+        a1, b1 = min(derive.stems_at(up, name, y1), key=lambda r: abs(r[0] + r[1] - a0 - b0))  # (not the hook's end)
+        rows.append((a1 - a0, b1 - b0))
+    (ga, gb), (ba, bb) = rows
+    assert abs(ga - ba) <= TOL and abs(gb - bb) <= TOL, (
+        f"{ch}: its stem's edges move {ga:.1f}, {gb:.1f} from {y0} to {y1}, {base}'s {ba:.1f}, {bb:.1f}")

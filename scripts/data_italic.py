@@ -310,6 +310,30 @@ def hook_n_stem(l, r, t):
                        "ball": None, "t": (t, t)}, (0, 0), (1, 1, 0, 0))])
 
 
+def hook_stem_top(l, r, t):
+    """Ɓ Ɗ Ƥ (recipe_bands.Stroke, family 6, 2026-12-01): the base's left
+    stem (read at 1280, under its top serif's bracket) rising to 1300 and
+    curling over to the left at its own width, the ring on the stem; the
+    stem kept through the top serif, its left side cut from a unit inside
+    the stem's left edge (copied: the point 365 and 166 across, B's stem as
+    it stood before phase 6's step C, now 298-478: the ring 16 out on the
+    left, the stem leaning out into it from 400 up)"""
+    w = round(r - l, 1)
+    return ([(-10000, 1300, round(l) + 1, 10000)],
+            {"at": ("pt", round((l + r) / 2, 1), 1300, w), "dir": 90, "turn": "ccw", "r": (200, 150),
+             "sweep": 200, "ball": None, "t": (w, 60)})
+
+
+def hook_stem_top_whole(l, r, t):
+    """Ɦ: hook_stem_top's, the whole stem curled over, its top cut to the
+    gap between the stems (700) (copied: 164 across on H's stem of 180, the
+    stem narrowing into it)"""
+    w = round(r - l, 1)
+    return ([(-10000, 1300, 700, 10000)],
+            {"at": ("pt", round((l + r) / 2, 1), 1300, w), "dir": 90, "turn": "ccw", "r": (200, 150),
+             "sweep": 200, "ball": None, "t": (w, 60)})
+
+
 def hook_w_arm(l, r, l2, r2, t):
     """Ⱳ: W's last arm (read at 900 and 1000, cut below its flare into the
     serif) run on along its own slant to 1342, where the curl leaves it at
@@ -608,9 +632,8 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # when step C reweighted l, the stem 13 in below 600, a kink)
                   "ɮ": ("attach", "l", Lezh(ZH_BACK)),
                   # the stem rising through the top serif and curling over to the left
-                  **{ch: ("curl", base, ("c", [(-BIG, 1300, 300, BIG)],
-                                         {"at": ("pt", 365, 1300, 166), "dir": 90, "turn": "ccw", "r": (200, 150),
-                                          "sweep": 200, "ball": None, "t": (166, 60)}))
+                  # (the stem read: recipe_bands.Stroke, family 6)
+                  **{ch: ("curl", base, Stroke(base, 1280, hook_stem_top, pick=0))
                      for ch, base in (("Ɓ", "B"), ("Ɗ", "D"), ("Ƥ", "P"))},
                   # the arm or stem itself curling over at the top (its serif
                   # cut away), at its own weight
@@ -786,9 +809,7 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                                        "sweep": 200, "ball": None, "t": (120, 42), "edges": True})),
                   "ʈ": ("attach", "t", Tail("t", 400, 350, ((-BIG, -BIG, BIG, 300), (83, -BIG, BIG, 600)), **LOWER_TAIL)),
                   # the left stem curling over to the left, as on Ɓ; W's right arm to the right
-                  "Ɦ": ("curl", "H", ("c", [(-BIG, 1300, 700, BIG)],
-                                      {"at": ("y", 1300, "first"), "dir": 90, "turn": "ccw", "r": (200, 150),
-                                       "sweep": 200, "ball": None, "t": (164, 60)})),
+                  "Ɦ": ("curl", "H", Stroke("H", 1280, hook_stem_top_whole, pick=0)),
                   # w's hairline arm (its ball cut away) rising straight to the
                   # x-height and curling over (the Regular's curl, carried
                   # across, left slivers beside the diagonal)

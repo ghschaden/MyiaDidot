@@ -389,7 +389,10 @@ class Stroke:
     the style's hairlines times it). The recipes copied the terminals' and
     arms' positions; Ɲ's and Ⱳ's went stale when N and W moved in phase
     6's step B (2026-11-17), Ⱳ's width too when the Italic's recipes were
-    scaled (make_italic.recipe_scale)."""
+    scaled (make_italic.recipe_scale). Family 6 (2026-12-01): a capital's
+    stem curling over at its top (Ɓ Ɗ Ƥ Ɦ, the Bold Italic's ɦ.sc), `make`
+    returning derive.curl's (cuts, arguments); the Italic's ring had stood
+    23 units left of B's stem and 14 narrower (copied before step C)."""
 
     base: str
     at: float

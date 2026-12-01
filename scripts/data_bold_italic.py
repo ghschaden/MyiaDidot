@@ -235,6 +235,36 @@ def run_b_serif(l, r, t):
              ("rect", (l - 167, -480, r + 167, -413), (0, 0), (1, 1, 0, 0))])
 
 
+def hook_stem_top(l, r, t):
+    """Ɓ Ɗ Ƥ (recipe_bands.Stroke, family 6, 2026-12-01): the stem rising
+    to its top at its own weight, the curl (found on the stem at 1300,
+    lighter than the stem: at the stem's 287 it closed its eye) leaving it
+    on the left; only the top serif cut, from 1290 (under the bracket) and
+    from a unit inside the stem's left edge (copied: 291 on stems of
+    290-577)"""
+    return ([(-10000, 1290, round(l) + 1, 10000)],
+            {"at": ("y", 1300, "first"), "dir": 90, "turn": "ccw", "r": (200, 150),
+             "sweep": 200, "ball": None, "t": (166, 60)})
+
+
+def hook_h_stem_top(l, r, t):
+    """Ɦ: hook_stem_top's, the serif cut right of the stem too, from a
+    unit inside its right edge (whole units) to 880 (copied: 576)"""
+    return ([(-10000, 1290, round(l) + 1, 10000), (math.floor(r) - 1, 1290, 880, 10000)],
+            {"at": ("y", 1300, "first"), "dir": 90, "turn": "ccw", "r": (200, 150),
+             "sweep": 200, "ball": None, "t": (166, 60)})
+
+
+def hook_h_stem_top_sc(l, r, t):
+    """ɦ.sc: Ɦ's on h.sc at the small caps' size, cut from 915 (the curl's
+    radii a little larger than Ɦ's scaled, 0.725: Ɦ enlarged, its eye
+    closed to a pinhole, as ƥ.sc's) (copied: 200 and 493 on h.sc's stem of
+    199-494; whole units inside its right edge, 494.7)"""
+    return ([(-10000, 915, round(l) + 1, 10000), (math.floor(r) - 1, 915, 684, 10000)],
+            {"at": ("y", 940, "first"), "dir": 90, "turn": "ccw", "r": (165, 125),
+             "sweep": 200, "ball": None, "t": (120, 48)})
+
+
 def spur_terminal(l, r, t):
     """Ƈ Ɠ (recipe_bands.Stroke, family 5, 2026-11-30): the stroke rising
     from the terminal (read at 1320), 5 right of its centre, from 1290,
@@ -482,10 +512,8 @@ ITALIC_BOLD_RECIPES = {
     # curling over to the left), the serif cut from 1290 a unit inside the
     # stem's left edge, 290 here (266 once spaced): the Italic's cut at 300
     # took 11 units off the stem, a step where the curl begins (
-    # 2026-11-05, on ɦ)
-    **{ch: ("curl", base, ("c", [(-10000, 1290, 291, 10000)],
-                           {"at": ("y", 1300, "first"), "dir": 90, "turn": "ccw", "r": (200, 150),
-                            "sweep": 200, "ball": None, "t": (166, 60)}))
+    # 2026-11-05, on ɦ). The stem's edges read (recipe_bands.Stroke, family 6)
+    **{ch: ("curl", base, Stroke(base, 1280, hook_stem_top, pick=0))
        for ch, base in (("Ɓ", "B"), ("Ɗ", "D"), ("Ƥ", "P"))},
     # Ɦ: as the Bold Italic's Ɓ (the Italic's recipe for Ɓ Ɗ Ƥ): the stem
     # rising to its top at its own weight, the curl leaving it on the left;
@@ -539,15 +567,10 @@ ITALIC_BOLD_RECIPES = {
                                         ("rect", (77, 520, 1317, 595), (0, 0), (1, 1, 0, 0)),
                                         ("rect", (117, 851, 1282, 926), (0, 0), (1, 1, 0, 0))], 1467)),
     "Ꞵ": ("attach", "B", Run("B", 200, run_b_serif, frame="c")),
-    "Ɦ": ("curl", "H", ("c", [(-10000, 1290, 291, 10000), (576, 1290, 880, 10000)],
-                        {"at": ("y", 1300, "first"), "dir": 90, "turn": "ccw", "r": (200, 150),
-                         "sweep": 200, "ball": None, "t": (166, 60)})),
+    "Ɦ": ("curl", "H", Stroke("H", 1280, hook_h_stem_top, pick=0)),
     # ɦ.sc: as Ɦ, drawn on h.sc at the small caps' size (its stem's edges
-    # 199 and 494 here, 175 and 470 once spaced; the curl's radii a little larger than
-    # Ɦ's scaled, 0.725: Ɦ enlarged, its eye closed to a pinhole, as ƥ.sc's)
-    "ɦ.sc": ("curl", "h.sc", ("c", [(-10000, 915, 200, 10000), (493, 915, 684, 10000)],
-                              {"at": ("y", 940, "first"), "dir": 90, "turn": "ccw", "r": (165, 125),
-                               "sweep": 200, "ball": None, "t": (120, 48)})),
+    # read under the bracket, 880; 199 and 494 here, 175 and 470 once spaced)
+    "ɦ.sc": ("curl", "h.sc", Stroke("h.sc", 880, hook_h_stem_top_sc, pick=0)),
     "Ʋ": ("curl", "U", ("c", [(950, 1200, 10000, 10000)],
                         {"at": ("y", 1200, "last"), "dir": 90, "turn": "ccw", **CURL_ARM, "t": (100, 80)})),
     "Ƴ": ("curl", "Y", ("c", [(800, 1100, 10000, 10000)],

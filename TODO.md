@@ -1920,6 +1920,24 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       6. Top hooks on capitals' stems: Ɓ Ɗ Ƥ (the Italic copies B's stem
          as a point, 365, 166 wide; the Bold Italic finds it by height,
          only its cut boxes copied, 291), Ɦ.
+         2026-12-01 (sheet approved by the designer, generated and
+         committed: proofs/2026-12/top-hooks-measured-2026-12-01.pdf):
+         recipe_bands.Stroke on the base's stem at 1280 (data_italic
+         hook_stem_top, hook_stem_top_whole; data_bold_italic
+         hook_stem_top, hook_h_stem_top, hook_h_stem_top_sc). Measured in
+         derive_stage's frame: B's stem 298-478 (centre 388, 180 wide),
+         the copied ring 365 / 166 (B before step C): 16 out on the left,
+         the stem leaning 5 out into it from 400 up; Ɦ's 164 on H's 180,
+         the stem narrowing 4 a side into it. Now the ring on the stem at
+         its width (the hook's upright side 14 fuller), the cut a unit
+         inside the left edge (Ɦ: 700, the whole stem curled). The Bold
+         Italic's (their 166 curl kept: design, at 287 the eye closed)
+         read only their cuts: pure (no outline changed; ɦ.sc's right cut
+         in whole units, h.sc's edge 494.7). Scratch runs: the Italic's Ɓ
+         Ɗ Ƥ Ɦ ƥ.sc ɦ.sc differ (ƥ.sc +1, ɦ.sc +6), the Bold Italic's ɦ.sc
+         anchors only (6-9 right, with the Italic's); lint unchanged,
+         checks lose Ɦ's smooth 2.3. test_top_hook_on_its_stem (HEAD
+         fails the Italic's four by 4-6). Family 6 done; next, family 7.
       7. Curls at the baseline of c z s: ɕ ʑ ʐ ʂ, both italics (the
          terminal's position and the stroke under it).
       8. Currency strokes: ₮ ₸ ₵ ₲ ₡ ₿ ₩ ₫ ₴ (stem centres and letter

@@ -119,6 +119,9 @@ from data_bold_italic import (
     ITALIC_THIN,
     bar_t_left,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     bar_t_left_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
+    hook_h_stem_top,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
+    hook_h_stem_top_sc,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
+    hook_stem_top,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     hook_w_arm_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     run_b_serif,  # noqa: F401  (Ꞵ's Run recipe, read through ITALIC_BOLD_RECIPES)
     spur_terminal,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)

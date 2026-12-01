@@ -123,6 +123,8 @@ from data_italic import (
     descender,  # noqa: F401  (read as make_italic.descender elsewhere)
     hook_c_top,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     hook_n_stem,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
+    hook_stem_top,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_RECIPES)
+    hook_stem_top_whole,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_RECIPES)
     hook_w_arm,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     hook_w_arm_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     rehook_n_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
