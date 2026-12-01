@@ -26,6 +26,150 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-01 TODO.md back to open work only
+  The plan's finished steps (74 of them, about 1270 lines) moved here
+  whole, as "Appendix: the plan's finished steps"; the changes among them
+  not yet logged are the entries below, 2026-11-13 to 2026-12-01. TODO.md
+  keeps the open steps, with what was tried on them.
+
+2026-12-01 The italics' ct st sp th: an even hairline over the arch
+  The arch of these ligatures was a ring whose inside, an ellipse shifted
+  towards the thin leg, closed on the outside just left of the top: 11 to
+  19 units there in the Italic, 1 to 12 in the Bold Italic, where c_t
+  broke in two and the arch read as interrupted. Its inside is now two
+  quarter ellipses on the outside's centre: the left half an even
+  hairline as heavy as the o's top (38, Bold Italic 43), the right half
+  swelling from it into the stem. The upright styles' arches, narrower,
+  are unchanged. Sheet: proofs/2026-12/italic-arch-hairline-2026-12-01.pdf.
+
+2026-12-01 Tone letters ˥˦˧˨˩ at Charis's weight in all four styles
+  Their stem and tick were 0.58 of the bar `|` in the Regular, and the
+  bolds' ticks thinner than their stems. Stem and tick are now of one
+  weight, Regular 98 (0.91 of `|`), Bold 140, the italics their uprights
+  slanted, the ticks evenly spaced. Sheets:
+  proofs/2026-12/tone-letters-weight-2026-12-01.pdf,
+  tone-letters-charis-ratio-2026-12-01.pdf.
+
+2026-12-01 Weights to the references' range
+  Letters whose thick strokes were lighter or heavier than every reference
+  font that has them, moved to the nearest reference, hairlines and side
+  bearings kept (scripts/reweight.py). Heavier: Regular α ρ φ ψ Σ Ɩ ϟ Ϟ,
+  Italic s and a's bowl; lighter: Regular G Ɠ ω ϖ ϡ, Italic 6 q β ω 2 З
+  Э. The Bold's φ keeps its gap open by the rounder way. Chosen on text
+  sheets at 10-18 pt (proofs/2026-12/weight-trial-text-2026-12-01.pdf,
+  weight-trial-text-batch2-2026-12-01.pdf).
+
+2026-11-26 to 2026-12-01 The italics' recipes read their bases
+  The italic letters built from another (a hook, tail, curl, bar or graft
+  on a base) copied their bases' numbers, which phase 6 had since moved:
+  stems stood off their tails by 3 to 25 units, leaning or stepping into
+  them. Each recipe now measures its base where it joins it: the
+  retroflex tails (ɭ ʈ ɽ ɻ Ʈ Ɽ ɖ ɳ, in the Bold Italic at the Italic's
+  depth), the Cyrillic descenders (ң ҷ қ җ Қ Җ), the grafts (ɧ ɰ ɺ, the
+  Bulgarian ю ж), the run-on stems (ƃ ʄ Ꞵ Ʝ), the hooks (Ƈ Ɠ ƈ Ɲ Ⱳ ⱳ.sc Ɓ
+  Ɗ Ƥ Ɦ), the curls of ɕ ʑ ʐ ʂ, and the currency signs on their letters
+  (₮ ₸ ₵ ₲ ₡ ₩ ₫ ₿). Ⱳ's and ⱳ.sc's hooks rise to the serifs.
+
+2026-11-29 Forms against the references
+  Every letter, figure and sign compared with Charis and Libertinus for
+  forms that face or grow the other way (scripts/quality/reference_sides.py).
+  Of the Regular's 26 candidates 19 kept as drawn and 7 mended (ɉ's bar
+  longer, centred; ᵽ's bar across the bowl; Ⱦ's slash out above the top;
+  ƴ's hook level with the serif ...); the italics sorted by the same
+  verdicts and mended alike.
+
+2026-11-27 Zero-length segments and unsmooth corners mended
+  A segment of no length is deleted and a corner whose sides leave it along
+  one line marked smooth, wherever a style is written and once in the
+  drawn glyphs (35 Regular, 53 Italic, 23 Bold, 74 Bold Italic). No
+  outline moves.
+
+2026-11-26 The Italic's r c balls and v w thin strokes
+  Phase 6's step A: r's ball 0.81 of what it was, c's 0.885, v's and w's
+  rising thin strokes 10 thinner, their relations to the stem inside the
+  three Didones' range; ɻ ɺ follow r. The Bold Italic's barred letters
+  (ɍ Ǥ ǥ ғ ө ꟈ) are now its own letters with their bar, not stroked whole
+  from the Italic's; ǥ's bar longer. The Italic's ҳ had a white crack
+  across its descender, closed.
+
+2026-11-24 to 2026-11-25 ! ? ¡ ¿ from Old Standard; the glottal stops; one winding
+  ! read fatter and darker than ?: the Regular's ? (a round head on a
+  hairline stem) is replaced by Old Standard's ! ? ¡ ¿, scaled to the cap
+  height and redrawn onto clean nodes. ʔ is made on the new ?: its head at
+  O's top, a straight stem with ı's foot serif (the italics a plain stem,
+  no serif); Ɂ ʕ ʡ ʢ ɂ ˀ ˁ follow, ɂ with its own band in the Italic.
+  Every glyph in every style now winds as the Regular does (clockwise);
+  where pieces wound against each other, as in ʢ, a hole had opened. The
+  Bold Italic's stroker takes lines meeting nearly straight as one edge
+  (ж's middle stem even, W's thin diagonal no wedge), and the cleaning
+  after it merges a run only within 2 units of its pieces (π's left leg
+  had been 91 units off).
+
+2026-11-24 The Regular's attach, hook and curl families mended
+  The long tail's corners in the Regular's built letters, letter by letter:
+  the asterisk's seams and ⁂, Ʈ's ball and stem, Ɲ's tail; the hooks of
+  ɓ ɗ ƙ ɦ ɧ ɖ in line with their stems; the curls of Ƙ Ƴ ƴ Ⱳ ⱳ in line
+  with their strokes; ɢ ʛ's node under the spur smooth. The Bold's f ſ ʃ
+  neck under the ball redrawn by hand, Ɓ Ɗ Ƥ Ɦ's stems straight.
+
+2026-11-23 The Italic's small caps from their fitted drafts
+  139 of the 146 small-cap drafts redrawn onto clean nodes at drafting
+  (the rest handed over as drawn); the Bold Italic's ƈ.sc hook rises as
+  ɠ.sc's.
+
+2026-11-20 to 2026-11-22 Phase 6, step D: the Italic's joins
+  The joins where a hook, curl or tail meets its letter, faired one family
+  at a time: ɓ ƙ ɦ ɗ ɠ ƴ ʃ Ƙ ɰ ɭ ʈ Ⱳ Ꞵ ƃ Ƈ Ɠ ɳ ɧ ɖ ң ҷ ү ʔ and the
+  superiors; the curl's ball set on the outer edge's normal; Ɓ Ɗ Ƥ's
+  curl flush with the stem; ɾ's stem straight; ɬ's belt; ɱ's leg whole.
+  The Italic's ſ and f-ligatures raised and weighted as f was in step C.
+  The Bold Italic's Ƈ Ɠ rebuilt on the wider C G, its drawn k m u x ƈ т ⱳ
+  bottoms at -15 as the Italic's, its ff ffi ffl f_f_j second ball round.
+
+2026-11-20 t's crossbar centred; ƒ kerned; small caps' overshoot
+  t's bar stood 27 to 46 units right of the stem's centre: now +6 in all
+  four styles, ƭ ʈ ᵵ ⱦ and the ligatures with t alike. ƒ before round
+  lowercase (ƒe stood 0.7-0.9 n-gaps loose) kerned as f is. The small
+  caps' overshoot set to 20 over their zone (the capitals' 28, scaled).
+
+2026-11-17 to 2026-11-19 Phase 6, steps B and C: the Italic's bowls and long stems
+  The Italic set against the Regular (scripts/italic_sheet.py). Step B:
+  the counters of n o d p q and O (and b a g h m u, C G Q D) widened,
+  Ø ø with them, ą ǫ ų Ǫ with their bases. Step C: the long stems weighted
+  to n's, the ascenders 1434 -> 1495, the round overshoots -23 -> -15.
+  The Bold Italic follows.
+
+2026-11-14 Figures: proportional by default, their sides and kerning
+  The default figures are now proportional lining, as in the Didot kin;
+  tnum gives the tabular ones, centred in the 0's width. Each figure's
+  sides set by measure against seven references (the Regular's rhythm 0.90
+  -> 1.09, the references' median 1.10), the italics by a table of their
+  own over the H's; the 1's and 4's feet no longer outside the advance.
+  Figure pairs kerned (5 1, 5 7, 7 1, 7 . and others).
+
+2026-11-13 to 2026-11-14 Kerning: capitals before ascenders and accents, W, the italics
+  A capital's top serif before an ascender (Üb, Ub, Vb ...) met it in the
+  italics: kept 60 units apart (ASCENDER_CLEAR). Capitals before accented
+  lowercase (N ǐ, H ȉ, Γ ῖ) kept 40 apart. f before î ï ì ǐ takes a short
+  f (calt). W before o e c a u tighter (W c -140, W a -80). The italics'
+  kerning is computed from the white their shapes leave; the Bold
+  Italic's hand kerns re-proofed (G r 90, a y dropped, f t -30, u t 60).
+  Pinyin ǖ ǚ ǜ Ǖ Ǚ Ǜ and 86 further composed Latin letters with the 12
+  digraphs Ǆ-ǌ Ǳ-ǳ added.
+
+2026-11-10 to 2026-11-29 Development: tools and documents
+  The redraw tool and its method (scripts/redraw.py, docs/claude/redraw.md);
+  the stroker's map (docs/claude/stroking.md) and its switches settled
+  (T4); the Bold's measures (docs/claude/bold.md); the generators' tables
+  in data modules per style (T5, T5b); one mark for drawn glyphs (T6);
+  `make only` and only_glyph.py for a glyph made again in seconds (T2);
+  progress reports for make generate; the commit hook's rerun shortcuts
+  (T11, T11b); the working copy out of the file sync (T1); the review
+  documents by month (T10); the reproduce proof blind to comments (T8);
+  checks for winding, wobbles either way, curvature runs and zero
+  segments. CI's reproduce step only warns on AMD runners with AVX-512,
+  where a library's own arithmetic differs (F5, closed).
+
 2026-11-26 ᵽ's bar over its foot serif; Bold Italic ұ without a step
   Italic and Bold Italic ᵽ: the bar, centred on the stem, sat to the left
   of the foot serif below it, which stands out further right; it is now
@@ -3630,6 +3774,1416 @@ FONT-DESIGN.md.
   Four Bold Italic pairs (`of`, `Wh`, `it`, `ba`) were reviewed on 2026-10-20
   and retained despite tight measurements against references. They are not
   unresolved repair tasks; reopen only on visual evidence.
+
+
+Appendix: the plan's finished steps (moved from TODO.md, 2026-12-01)
+--------------------------------------------------------------------
+
+The finished steps of TODO.md as they stood on 2026-12-01, kept whole as
+the history, each under the heading it stood in; the open steps stay in
+TODO.md.
+
+From "Done 2026-11-20: t's bar centred in all four styles (designer: "do 2"), step D's ƭ ⱦ":
+
+- Measured: the bar's centre stood right of the stem's by 27 (Regular), 44
+  (Italic), 34 (Bold), 46 (Bold Italic) units; f's bar in the italics +7;
+  references -3 .. +50 per mille em. Target +6 units. Method:
+  `scripts/tbar_center.py`, only the bar's ends move (stem, tail, advance
+  stay: a first attempt that kept the bar-end side bearings narrowed the
+  Italic's t by 33 and spoiled the pairs tf tt). Regular t and Italic t by
+  point, the stored ƭ ʈ ᵵ ⱦ by band (`--skip-t --glyphs`), the Regular's
+  ligatures with t by coordinates (`--ligatures`); the Bold, Italic and
+  Bold Italic follow in `make generate`; Bold ƭ (drawn) by centre_band, drawn
+  again. Regular shaping unchanged over the full corpus (`make regress`).
+- Bold Italic ƭ ⱦ: rebuilt from their recipes (data_bold_italic.py: ƭ hook cut
+  1100; ⱦ slash right end 0.80, top 960, 0.88-0.95 left a 55-unit step), the
+  join node smoothed (smooth_joins ⱦ and ƭ at 294,164), ƭ's 5.9 degree kink
+  mended by hand (handle turned onto the line: drawn). Advances: ƭ 740 -> 791,
+  ⱦ 640 -> 663 (their recipes' own spacing).
+- Sheets approved by the designer: `proofs/2026-11/t-bar-centred-2026-11-20.pdf`,
+  `proofs/2026-11/bolditalic-tbar-hook-2026-11-20.pdf`; baselines accepted
+  with the reviewed shaping reports (Bold 3188 strings, Italic 15, Bold
+  Italic 40466, all 1-2 units but ⱦ ƭ).
+- Not done: `make diffenator` and the pairs sweeps on the three generated
+  styles; the Regular's `make regress` is clean.
+
+
+From "Next session (set 2026-11-22, first on the list)":
+- [x] (committed 2026-11-22, proofs/2026-11/curl-normal-batch3-2026-11-22.pdf) **Start here (handover 2026-11-22, after 875945c8).** The third
+      batch, all approved by the designer on sheets in build/pending/:
+      the curl ball on the outer edge's normal (curl-normal.patch, to
+      scripts/derive.py), ɾ's straight stem (straight_stem.patch, to
+      make_italic.py), ɬ's belt edge (l_belt_flatten.patch, to l_belt.py),
+      and two lines in data_italic.py: ITALIC_JOINS_SPLIT gains "ү":
+      (-130, -30) and "ʔ": (540, 720); ɱ's cuts box (1360, -BIG, BIG, 450)
+      becomes (1460, -BIG, BIG, 450). All five apply cleanly to 875945c8
+      (tried). NOT the other ɱ patches (hook_cuts, hook_narrow: rejected).
+      Still to do before `make generate`: the curl patch reaches the
+      generated Bold (Ƭ and others) and Bold Italic (Ƙ Ʋ Ƴ ƴ ʋ Ɦ ɦ.sc and
+      its curled IPA descenders), which the designer has not seen. Make a
+      scratch run of all three styles from a worktree with the five
+      changes (make_italic --out, make_bold Regular -> Bold --out,
+      make_bold scratch Italic -> Bold Italic --out; Italic 2 min, Bold 1,
+      Bold Italic 10-15), list the glyphs whose outlines differ from the
+      committed sources, and put those on sheets for the designer first.
+      The Regular is not reached (derive.py keeps reviewed glyphs). Then
+      generate, `make regress` and `make diffenator` (every curl), the
+      lists, baselines, commit. Also open: ʃ's left edge and tail join;
+      the rest of the Italic's recipe singles (families.py --family
+      recipe).
+      Scratch runs done 2026-11-22 (worktree, all three styles, `--out`):
+      the Italic and Bold sheets approved by the designer (Bold: Ƭ ʂ ʐ,
+      the ball of ʂ ʐ smaller). The curl patch also reached the Cyrillic
+      descenders (data_italic.descender draws them with derive.curl): a
+      notch where the ball runs back into its stroke (Italic Җ Қ, Bold
+      Italic Җ җ Қ ң, a spike in Җ) and a sharp tip on the Bold Italic's
+      ʋ. The designer: keep the old ball there. derive.curl takes
+      `normal=False` (the ball on the parametric angle, as before), set
+      by descender() and by the Bold Italic's ʋ Қ Җ җ қ ң recipes. Checks
+      on the scratch Italic: kinks 289 -> 274, smooth 72 -> 67, steps
+      25 -> 22; new: ɽ.sc ʈ.sc 2.9 degrees at y -225 (expected), ʝ.sc
+      1.4, ˁ Ɦ smooth 2.3-2.5, ү slant 19.5 -> 21.1, ɾ ᵳ one step of 55
+      left at the foot (were two of 67-69 and kinks). ң's 4.3-degree
+      kink in the first run was from the new ball: gone with normal=False
+      (ң and every Italic descender as committed; ү ұ change by ү's band).
+      The Bold Italic's sheet approved but Ɠ and Ƈ (the designer: the
+      hook's stroke at the very edge of the terminal, as in the Italic):
+      their stroke 60 and 70 further right (data_bold_italic.py; tried
+      at 55-90 and 134: less left a shelf of the terminal beside the
+      stroke, more a step on its left edge), which left a 6.5-degree kink
+      where the stroke meets the curl (1500): ITALIC_BOLD_JOINS Ƈ
+      1440-1520, Ɠ 1470-1520 (Ɠ at 1440 cut the curl off its stroke, and
+      neither checks nor lint saw it: look at every faired join).
+      Still open from this batch: ɽ.sc ʈ.sc's 2.9-degree corner at -225
+      (3.9 in the Bold Italic), ɾ ᵳ's step of 52-55 at the foot, ү's
+      slant 21.1, ʝ.sc ˁ Ɦ ƴ.sc small corners.
+
+From "Next session (set 2026-11-22, first on the list)":
+- [x] (committed 2026-11-22: ɓ ƙ ɦ ɰ ɗ ɠ ƴ ʃ Ƙ; Italic 12 quality lines off,
+      Bold Italic 1, ɰ's slant listed; shaping: ɗ 11 narrower (its hook's
+      right end, approved), Ƙ Ƴƙ pairs -6; Bold Italic shaping unchanged.
+      Generated once, ɗ grew a kink from ɓ's new top, so ɗ ɠ ƴ ʃ Ƙ were
+      added and generated again, the curl patch kept for its own batch)
+      Uncommitted in the working copy, for the next batch (one `make
+      generate`, then commit; CLAUDE.md "The cycle"):
+      ɰ in data_italic.py (ɥ's piece at 480, not 493; ITALIC_JOINS
+      250-650; tried with `make only`: the kink gone, lint clean; its
+      "slant 17.7" is checks.slant reading the crotch diagonals, as m n u
+      ɯ already listed: list it with that reason), and scripts/stale.py +
+      docs/claude/tests.md (the proof reads the source without
+      acceptances; nfd-exceptions.txt in PROOF_FILES). Sonnet's ɰ report:
+      build/pending/turnedm-report.md.
+
+From "Next session (set 2026-11-22, first on the list)":
+- [x] (in 57ce3b2a) Approved by the designer 2026-11-22 on the full-letter sheet
+      (build/pending/curl-normal-full.pdf): into the next batch with ɗ ɠ.
+      derive.curl's ball on the outer edge's normal
+      (build/pending/curl-normal.patch, sheet build/pending/c.png): Ʈ 7.4
+      and Ɽ 4.3 degree corners gone, ɖ's hidden 4.1 too, but ɽ.sc ʈ.sc
+      get a 2.9 degree corner; every curl in all styles: `make regress`,
+      `make diffenator` first. Or left.
+      Joined in the batch (2026-11-22): ɓ ƙ ɦ, f's top on the stem, a
+      2.4-2.9 degree corner at about 950: ITALIC_JOINS_SPLIT 880-1020
+      (the plain fair_joins thinned the stems from the foot); tried with
+      `make only`, checks and lint clean, sheet build/only/Italic-ɓ.pdf.
+
+From "Next session (set 2026-11-22, first on the list)":
+- [x] Next family for Sonnet (read-only, as build/pending/attach-*.md):
+      the Italic's remaining `recipe` singles (families.py --style Italic
+      --family recipe; ɓ ƙ ɦ ɰ done in the batch above).
+      Diagnosed 2026-11-22 (build/pending/recipe-singles-report.md,
+      pictures in build/pending/singles/); the batch, approved by the
+      designer on build/only/Italic-uni0267.pdf: derive.fair_joins takes
+      the arriving tangent at the band's entry (ɧ's kink, ɳ's smooth;
+      only these two of its 20 users change); ʃ a second split band at
+      the tail (-110, -80; ITALIC_JOINS_SPLIT takes several); ƴ
+      ITALIC_CORNERS (628, 40); в.loclBGR a handle 3 units; ₮'s bars
+      centred on the Italic's stem (400-900; the designer: "not
+      centered" at the Regular's 560); ɬ Ɬ out of POINT_REPAIRS (their
+      extremes split); derive.relevel for data_italic.RELEVEL (ɧ Ɯ ƹ ʊ
+      ˁ ɬ: rounding of short handles). Left: Ⱦ's shelf under the slash,
+      ɾ's foot slab (a symmetric slab added a step to the Bold Italic's
+      ɾ ᵳ), ʃ's two 1.5-degree seam nodes, ʝ (designed).
+
+From "Next session (set 2026-11-22, first on the list)":
+- [x] (in the 2026-11-22 commit) Next batch, the same hook family: ɗ (line node 817,980 at the cut,
+      5.0 degrees) and ɠ (784,800 at the cut, 1.7) into
+      ITALIC_JOINS_SPLIT, bands kept above the bowl's join to the stem
+      (837-884): about 940-1020 and 770-840. Try with `make only` first.
+      Tried 2026-11-22 (build/pending/d-g-hook-trial.pdf): ɠ 770-840
+      clean, the letter unchanged but the join. ɗ is built from ɓ
+      (make_italic.build_own, DHOOK_CUT 1000): with ɓ's split alone its
+      corner grew (6.0, and 3.6 at 989,1000); ɗ 940-1040 with it clean
+      (900-1060 and 950-1010 too). --only must name ɓ with ɗ, or the run
+      builds ɗ from the wrong top. ɗ's hook a few units fuller.
+      Approved by the designer 2026-11-22: into the next batch.
+
+From "Next session (set 2026-11-22, first on the list)":
+- [x] (in the 2026-11-22 commit: ƴ ʃ, Ƙ at dir 48) With them, read from the checks (2026-11-22):
+      Ƙ (1243,1251, 7.8 degrees) and ƴ (948,760, 7.5) break where the
+      curl starts (`at` y 1250 / 760), not at the ball, so the curl
+      patch leaves them: the arm's direction in the upright frame
+      against the recipe's `dir` (51, 90), or a split band about
+      1200-1300 / 710-810. ʃ: four corners of 1.1-3.3 degrees on both
+      edges at 900-920, f's top on the stem as in ɓ (split band about
+      860-960), and 158,-100 (4.3) where ȷ's tail is put on (cut -80).
+      Tried 2026-11-22 (build/pending/curl-starts-esh-trial.pdf,
+      approved by the designer): ƴ split 710-810 clean; ʃ split
+      860-960 mends the right edge (left 280,900 / 286,920 and the tail's
+      158,-100 stay). Into the next batch. Ƙ: split 1200-1300 mends the
+      arm but straightens the stem's right edge and drops its serif
+      bracket (same height): not taken; mend it by the recipe's `dir`
+      (51) set to the arm's angle in the upright frame instead.
+      Tried: dir 42/45/48 leave no finding (54: 5.4, 57: 3.4 degrees);
+      48 on build/pending/K-hook-dir48.pdf: stem untouched, the curl
+      turned a little down; the shoulder where arm meets curl (top
+      edge) still visible on the sheet; approved by the designer
+      2026-11-22 at 48: into the next batch.
+
+From "Next session (set 2026-11-22, first on the list)":
+- [x] (in 57ce3b2a) Approved by the designer 2026-11-22 (build/pending/ue-glottal-trial.pdf),
+      for the batch with the curl patch: ITALIC_JOINS_SPLIT ү (-130, -30)
+      (kink 423,-80 gone; slant reads 21.1 not 19.5, invisible) and
+      ʔ (540, 720) (kink 610,687 and smooth 521,577 gone, 19 nodes to 16).
+
+From "Next session (set 2026-11-22, first on the list)":
+- [x] (in 57ce3b2a) Tried 2026-11-22, to the designer (build/pending/fishhook-r-trial.pdf):
+      ɾ ITALIC_JOINS_SPLIT (100, 300): kinks 272,157 (3.0) and 140,254
+      (7.9) gone, 20 nodes to 19; its two steps are the foot slab's ends
+      (design, to be listed so). The designer: the stem still jogs (the
+      crossbar's band redrawn), make it straighter. So instead, no band:
+      make_italic.straight_stem at the end of fishhook (build/pending/straight_stem.patch;
+      re-made from this note if lost): each edge from
+      the foot (y 50) straight up on the tangent of the first smooth node
+      or curve above, the redraw's line nodes dropped; foot 68 -> 83 and
+      237 -> 251, 20 nodes to 15, kinks gone, one slab-end step left.
+      Sheet build/pending/fishhook-r-straight.pdf, approved by the
+      designer 2026-11-22: into the batch with the curl patch.
+      ɬ: a split band 720-800 changes nothing. The cause: l_belt.finish's
+      union leaves the ring's arc 3 units past the l's right edge between
+      bar and ring (smooth 390,760, 4.4 degrees). Tried: l_belt.flatten_stem
+      (build/pending/l_belt_flatten.patch), nodes between two on the l's
+      edge dropped, within attachment_band only (without it, it also
+      flattened the l's own curve at its top, 1407-1431): 6 nodes on the
+      right edge 724-796 become a line, Ɬ unchanged, checks and lint
+      clean. Sheet build/pending/l-belt-trial.pdf, approved by the
+      designer 2026-11-22: into the batch with the curl patch.
+
+From "Next session (set 2026-11-19)":
+- [x] (mended 2026-11-20: smooth_joins.hook_ball; the second ball's leftmost node was missing, a corner and lobe; ff ffi ffl f_f_j, followers refit) The Bold Italic's `f_f_i` ligature (glyph `ffi`) has a
+      strange lower hook in its second f. Look at it on a sheet beside `ffl`, `ffj` and the
+      single `fi` in the Bold Italic and the Italic; where `ffi` is made in this style is not
+      yet looked up (draft_ligatures' f ligatures, or the Italic's carried through
+      make_bold). `make only STYLE=BoldItalic GLYPHS="ffi" PARTIAL=1` makes a trial in
+      seconds. Part of the Bold Italic's review (build/bi-review/).
+
+From "Next session (set 2026-11-19)":
+- [x] (approved by the designer 2026-11-20) The Bold Italic's review sheet, `build/bi-review/bi-sheet.pdf` (`scripts/quality/bi_sheet.py`; the colour table beside it, `bi_colour.py`): no more candidates. Bold Italic review done.
+
+From "Next session (set 2026-11-19)":
+- [x] (built 2026-11-20 as scripts/only_glyph.py, docs/claude/only.md; Ƈ Ɠ checked, other families not) `generate(glyph)`: make the throwaway `scripts/only_glyph_draft.py` (2026-11-19) a
+      tool, `scripts/only_glyph.py`: `generate(name, style,
+      recipe_overrides=None)` builds one recipe glyph (attach, bar, curl,
+      hook) on the finished base of its style in seconds, with its sheet,
+      to a scratch UFO. It is stage B of `docs/claude/only.md`, the
+      common case only: no stroker, no whole-font passes. What it must
+      do as make_bold's `rederive` does: set `make_bold.SLANT` from the
+      Italic's angle (a global that main() sets, else the base is not
+      deslanted), deslant a copy of the style, `derive.build`,
+      `drop_specks`, `fix`, `slant_back`. A test that it gives the
+      full run's outline for known glyphs (Ƈ Ɠ ƈ and others) decides
+      whether a family may use it. A dependency table says which
+      glyphs a recipe needs (its base, the strokes' reference o).
+      Why: the full Bold Italic run takes 10-15 minutes, a trial of
+      Ƈ Ɠ's cut took 1.5 seconds this way.
+
+From "Next session (set 2026-11-19)":
+- [x] (done 2026-11-20, 932e1c4f) Ƈ Ɠ in the Bold Italic (step D): recipe moved to the wider C G
+      (x +145/+148, cut from x - 10 above 1320, stroke from 1290,
+      data_bold_italic.py), drawn marks dropped; regenerating and the
+      tests were the open step at the end of 2026-11-19 (uncommitted):
+      test_quality (Ɠ smooth 2.2 degrees at 1242,111, Ƈ's step),
+      test_accepted, golden and digest baselines to accept with a
+      review. Then step D's rest: u m, the BI's drawn letters. (ɖ ɳ ɠ ɧ looked at 2026-11-20 against their bases, saved and regenerated by only_glyph.py: the saved drawn ones match the wider d n ɡ ɦ and are cleaner; the regenerated recipes notch at the stem/leg joins. Left as they stand, nothing installed; the designer's eye to confirm.)
+
+From "While Fable is available":
+- [x] F1. Phase 5's method and tool (the pilot). The fitter that redraws
+      an outline onto a given node structure; n a e o s g on the sheet
+      (Old Standard | today | redrawn, node views, 144 and 12 pt); the
+      review. Left behind: the tool with its tests, and
+      `docs/claude/redraw.md`: the method step by step, how the node
+      structure is chosen for a letter with no Regular counterpart
+      (italic a e f g k v w y z, Greek, Cyrillic), the gate as numbers,
+      the faults seen in the pilot and their fixes, what to hand back to
+      the designer rather than fit. Written so that a batch of 20 is a
+      Sonnet session.
+      Done 2026-11-10: tool (`scripts/redraw.py`, `redraw_sheet.py`,
+      `redraw_sweep.py`, tests/test_redraw.py), method
+      (`docs/claude/redraw.md`, with "What may move after an install"
+      and the pilot's faults). n a e o s g installed in the Italic,
+      marked drawn; the Bold Italic's six and what followed approved by
+      the designer on the sheets (the Bold Italic n's shallower crotch
+      with them), accepted anew, the quality lists and shaping
+      baselines taken with their reports' digests. Left open: the
+      Bold Italic's hint zones for G and Ɠ at 35 ppem moved by 4/64 px
+      though neither outline did; taken into the baseline, the cause
+      not traced. The node counts quoted under phases 5-8 include
+      handles, see redraw.md.
+
+From "While Fable is available":
+- [x] F2. Phase 3's mechanism: italic kerning from the white the italic
+      shapes leave. The measure (which heights, how overhangs and
+      entries count), the prototype, the sheet of 30-40 pairs against
+      today's and the references, the decision. Left behind: the script,
+      its test, the rule in docs/claude/spacing.md, and the list of
+      what stays a hand exception and why.
+      Done 2026-11-11: measure, rule, prototype and test
+      (`scripts/italic_kerning.py`, tests/test_italic_kerning.py); the
+      rule, the count against the references and the hand exceptions
+      in docs/claude/spacing.md ("The italics' Latin kerning"). The
+      computed values approved by the designer on
+      `proofs/2026-11/italic-kerning-2026-11-11.pdf`
+      (`scripts/italic_kerning_sheet.py`), nothing tightened past the
+      upright; one wish: K y slightly tighter in the italics, a hand
+      exception (spacing.md says why the rule cannot give it). Left for
+      phase 3 (Opus): the rule into the generators as spacing.md
+      describes, K y on its sheet, the Latin pairs test.
+
+From "While Fable is available":
+- [x] F3. A map of the stroking for those who change it later:
+      `docs/claude/stroking.md` on `stroke_bold.py` and `fair_arcs.py`:
+      the stages in order, what each constant does and what moved when
+      it was changed (from FONT-DESIGN.md's record), the invariants a
+      change must keep, how to test one (which sheets, which counts),
+      the known dead ends not to try again. With it T4 decided switch
+      by switch (settled or experiment), so that carrying it out is
+      Opus work.
+      Done 2026-11-11, reading and writing only (nothing run, no
+      source changed): `docs/claude/stroking.md`. T4 decided there:
+      ten switches settled (deleted, their values constants; with them
+      make_bold's `MYIA_STROKE_OUT`, which T4's list left out), two
+      kept as diagnostic arguments (the fairing, one way), the logs as
+      environment; the order of carrying out and its proofs. Open
+      points left there for T4's session: why `CORNER_OWN` ships at 2
+      though its comment argues for 1 (γ's loop to be looked at), the
+      first stroking pass that only finds knees, the stroking's work
+      of 2026-10-29 missing from FONT-DESIGN.md and FONTLOG.txt.
+
+From "While Fable is available":
+- [x] F4. Phase 7's analysis, ahead of its drawing: the core set
+      measured Regular | Bold | Old Standard Bold (counter area,
+      aperture, join thickness, ball size, width gain), and from it
+      what the Bold should change, per family, as numbers and as a
+      trial on a e s g n o for review. Left behind: the measuring
+      script, the table, the family rules proposed for make_bold, and
+      in the same document how those measures carry to the Bold Italic
+      (phase 8's fourth step), which cannot be tried until then.
+      Written 2026-11-11, the trial open: `docs/claude/bold.md`
+      (`scripts/quality/bold_targets.py`). The Bold lies inside the
+      references' range in most measures and on the open side where
+      it leaves it: proposed are B1 (serif gaps keep their share of
+      the counter: n m h v w X Y K M), B2 (KX 1.04 | 1.02 | 1.00 to be
+      seen), B3 (capital rounds inward), B4 (r's ball); joins not
+      thinned. The Bold Italic's arches are the reverse: counters 24 %
+      narrow. The trial sheet is made (B1 at KX 1.04, B1 with KX
+      1.00, beside today's and Old Standard Bold):
+      `proofs/2026-11/bold-trial-2026-11-11.pdf`. Reviewed 2026-11-11: B1
+      taken and carried out (make_bold.keep_gaps); B2, B3, B4 not.
+
+From "While Fable is available":
+- [x] F5. T3's cause: why the runner splits ae.sc ǽ.sc ǣ.sc fl ſl
+      otherwise and lands K's point on the other side of .5; the fix
+      made, or specified to the line if it needs a run on the runner to
+      confirm.
+      Narrowed 2026-11-13, then stopped by the designer (not worth more
+      time): it is not rounding at .5 nor our code. The rerun differs on
+      every AMD runner with AVX-512 visible (EPYC 9V74, 9V45: 20 of 20)
+      and on no other (EPYC 7763, Intel Xeons with AVX-512: 22 of 22), so
+      a library picks its code by vendor and AVX-512 past arithmetic.py's
+      pins; OpenBLAS (or its libgfortran) the likeliest, the stroking's
+      numbers pass through it. A tolerance would not cover it (w 3 units,
+      segment counts). `scripts/arith_probe.py` and the by-hand workflow
+      probe.yml compare 15 stroking jobs under five pin settings. Its run
+      of 2026-11-13 (43431515933): on the Intel runners and the 7763 all
+      four pinned settings match this machine 15/15; on the 9V74 and 9V45
+      every setting 1/15, OpenBLAS's generic kernels, numpy at its
+      baseline and glibc without AVX-512 included. So no environment pin
+      can fix it; what is left (libgfortran, OpenBLAS's LAPACK, the
+      hardware itself) is not worth the chase. CI's reproduce step now
+      only warns on AMD runners with AVX-512 and fails as before on the
+      others (test.yml). Closed.
+
+From "While Fable is available":
+- [x] F6. Specifications for the engineering Opus will do, one page
+      each in DEVELOPMENT.md or beside the code: T2 (`--only`: how the
+      dependency closure is taken from builtFrom, what state a partial
+      run may not touch, the equivalence test), T5 (which tables move
+      where, in which order, the proof that nothing changed), T6 (the
+      one key, the migration of the three present marks, what the
+      generators read), phase 1's sweep (the pair sets, the measure of
+      white, the list's format).
+      T2's page written 2026-11-11: `docs/claude/only.md` (the
+      closure from six sources, builtFrom being one and only in the
+      Regular; measures such as o refused; the state; the check each
+      run makes; the tests in tiers). Read from the code, nothing run:
+      the timing it asks for first was not taken. T5, T6 and phase
+      1's sweep are still to write (Opus, as below).
+      Phase 1's sweep written 2026-11-11: `docs/claude/collisions.md`
+      (the pair sets taken from the font, white measured as kern_clear
+      measures it, the list's format and its test, the order). Read
+      from the code, nothing run.
+      T6's page written 2026-11-13: `docs/claude/drawn.md` (the key
+      `org.myiadidot.drawn` in all three styles, italicSource kept as
+      provenance only, draft flags review status only, make_bold
+      stripping the source's marks, the four commits and the
+      equivalence check). Read from the code and the UFOs, nothing
+      changed.
+      T5's page written 2026-11-13: `docs/claude/tables.md` (four data
+      modules by style, what moves by kind and what stays, the
+      generators re-exporting for the pilots and shape-grammar, the
+      four commits, each proven by every line moved, every value equal
+      and `make reproduce`). Read from the code, nothing changed.
+      With it F6 is complete.
+
+From "While Fable is available":
+- [x] (in the 2026-11-22 commit: data_italic's ɱ box at x0 1460; the
+      trial sheets in build/pending/ since cleared) Tried 2026-11-22, to the designer (build/pending/m-hook-trial.pdf):
+      ɱ's step 1278,200 (35 units): derive.hook_path measured the leg at
+      the cut before the recipe's `cuts` box took m's exit flare off, so
+      ȷ's descender was set 35 wider than the leg (44 at cut 250, 52 at
+      300). build/pending/hook_cuts.patch measures after the boxes (only
+      ɱ passes boxes: no other letter can change). Step gone, edge runs
+      on smoothly; but the whole tail is scaled across with it, so the
+      descender and its curl come out narrower than before.
+      Second option (build/pending/m-hook-keepwidth.pdf,
+      build/pending/hook_narrow.patch): the piece placed as before, then
+      drawn in to the leg's width at the cut and widening back to its
+      own over 300 units below (smoothstep); the step gone, the curl and
+      tail exactly as committed. NARROW_RUN 150 also clean, 220 left a
+      4.4 kink at 1265,89. The designer: both very bad, steps in the
+      stroke. The real fault: the `cuts` box (1360, -BIG, BIG, 450) sliced
+      the leg flat at 450 (a 37-77 unit shoulder) and left it about 100
+      wide below (m's stem ~165), the 35 at 200 only its consequence.
+      Mend: the box moved clear of the leg, x0 1460 (the exit stroke's tip
+      lies 1493-1600, the leg at most 1423 at 450 in the box's frame); the
+      hook code unchanged, no patch. One contour, checks and lint clean,
+      advance 1532 kept. build/pending/m-hook-fullleg.pdf, approved by the
+      designer 2026-11-22: into the batch with the curl patch.
+
+From "While Fable is available":
+- [x] F8. Outside the plan, 2026-11-15, after the brief's three items
+      (redraw's gaps, phase 6's measure, the kerning measure: all in
+      their documents):
+      the rest of the Italic's core set fitted dry (107 glyphs: 104
+      candidates as they are, the old-style 7 and ъ with one spec entry
+      each, the Euro handed back for a step of its own, which the gate
+      now names: `docs/claude/redraw.md`, "The rest of the core set
+      fitted dry"); so phase 5's remaining batches are Sonnet's.
+      The quality lists sorted by where each line is mended
+      (`scripts/quality/families.py`, `docs/claude/longtail.md`): the
+      families for phases 6-8 with their mends and the order. Mended on
+      the way: the zone check measured the italics' lowercase from x's
+      exit hook (23 lines gone from each italic list). Left by it, in
+      longtail.md's order: the marks' extremes in make_italic (Opus, 65
+      lines), the Italic's lighter ascender stems onto phase 6's sheet,
+      the small caps' fit at drafting as a trial, the Bold's extremes
+      after the designer's word.
+      2026-11-16: the first two done. The marks pass through
+      `with_extremes` in make_italic (quality-Italic.txt 624 -> 592
+      lines, quality-BoldItalic.txt 613 -> 584; the Bold Italic's marks
+      moved by up to 2 units, its Hook lost a stray node: longtail.md,
+      family 1). The long stems are measured (`italic_measures.py`,
+      `long stem` rows; italic.md, "The long stems"): Old Standard's
+      drawing, inside the range, a question for the sheet.
+      2026-11-23: the small caps' fit done (longtail.md, family 3):
+      redraw holds a handle's share at smooth nodes, the Italic's
+      small caps come from their fitted drafts (139 of 146), approved
+      on the movers' sheets; the Bold Italic's new wobbles (19 small
+      caps) wait for phase 8.
+
+From "Phase 0: close the present state":
+- [x] Commit the staged Bold Italic m-family work (m т ɯ ᵯ ɰ ɱ ſh, proof
+      `proofs/2026-11/bold-italic-m-family-2026-11-10.pdf`); let the hook finish.
+      (In 120800ac.)
+
+From "Phase 0: close the present state":
+- [x] `scripts/sync_check.py`: no "(conflicted)" copies, no lost glyphs.
+      (Clean 2026-11-13, before and after the rebuild.)
+
+From "Phase 0: close the present state":
+- [x] CI green (T3 in the tooling track): `make reproduce` fails on GitHub's runner since cb9b7dac
+      (12 Bold Italic glyphs: K Κ Ķ Ǩ Ḱ Ḳ Ḵ at (1193, 1170), ae.sc ǽ.sc
+      ǣ.sc, fl, ſl). First choice: make the rounding deterministic where a
+      point lands on .5 and where the segment splits; second: a one-unit
+      tolerance in `scripts/check_reproducible.py`. (DEVELOPMENT.md)
+      Closed with F5 (a078bce4): neither, the cause is AMD runners with
+      AVX-512; CI's reproduce step only warns there.
+
+From "Phase 0: close the present state":
+- [x] Rebuild all formats (`make fonts`): `fonts/ttf` and `fonts/webfonts`
+      are of 2026-10-26, the OTFs of 2026-11-09. Rebuilt 2026-11-13.
+
+From "Phase 0: close the present state":
+- [x] `make test` and `make qa` on the rebuilt fonts; note the state here
+      as the starting line for the phases below.
+      Starting line, 2026-11-13 (at 1ad1969e): `make test` 466 passed,
+      9 skipped. `make qa` failed first on fontbakery's
+      transformed-components in the italic TTFs: т.loclSRB's bar is the
+      macron stretched x1.84 (make_italic.serbian_bars), the TTFs of
+      10-26 predated it. Mended in the build, not the UFO: the unhinted
+      TTF decomposes transformed components (fontmake's
+      DecomposeTransformedComponentsFilter; only that glyph changes, the
+      same outline). Then fontbakery 0 FAIL; WARN, OTF and TTF alike:
+      ligature carets (2), unreachable glyphs (4), spacing marks in the
+      mark class (4), post.italicAngle (1), math sign widths (2), no soft
+      hyphen (4); TTF only: contour counts (4). Reports
+      `build/qa/fontbakery-{otf,ttf}.md`.
+
+From "Phase 2: missing kerning":
+- [x] Inventory (2026-11-13): 336 requested pairs measured against Charis
+      and Libertinus (gap over n n, a scratch script after pairs.py:
+      build/quality/pairs-requested-Regular.txt) and again with
+      italic_kerning's share (white over the case's own rhythm, the
+      measure of the italic rule and test_latin_pairs). The two disagree
+      in direction for R v w y, R O Q, A“ A", 7. 1. 1, and W v w: no pair
+      was set on one measure alone.
+
+From "Phase 2: missing kerning":
+- [x] Sheet of words per family, four styles:
+      `proofs/2026-11/kerning-phase2-2026-11-13.pdf`; `make diffenator` and
+      `make regress` read, shaping baselines accepted with the report's
+      digest (2026-11-13).
+
+From "Phase 2: missing kerning":
+- [x] `Üb` (the designer, 2026-11-13, on the pangram page of samples.pdf,
+      "Falsches Üben von Xylophonmusik"): looks bad in almost any style;
+      the diaeresis touches the b's ascender in the italics, and it is not
+      good in the Regular and Bold either. Look at Ü and the other
+      capitals with diaeresis, acute and the like before an ascender
+      (Üb Üd Üf Üh Ük Ül Ó… and the Greek and Cyrillic kin), by
+      `make collisions`' measure and by eye, in all four styles; mend
+      through the guard/kern_clear route, not by hand in a generated style.
+      Done 2026-11-13: not the accent but U's top serif before b's (Ub as
+      Üb), and every capital with a top serif before an ascender: the
+      italics' serifs met (U J N V W Y b: 1-3 units), the Bold's U b had
+      28 (H b 96). kern_clear.ascender_entries + ASCENDER_CLEAR 60, measured
+      every way above the x-height (spacing.md); Italic U b +72, V +82,
+      Y +98, Bold U b +34, N +40, the Regular only V W Y +2 (its U b keeps
+      87). Before | after and candidates 30/40/60:
+      `proofs/2026-11/ascender-clearance-2026-11-13.pdf`. Open:
+  - [x] the Regular's U b keeps 87 units (H b 120): the designer found it
+        "not good" too; a looser ASCENDER_CLEAR (80-120) would reach it,
+        and V W Y with it (see the sheet's candidates).
+        Decided 2026-11-14: 87 stays, ASCENDER_CLEAR stays 60 (sheet of
+        60/80/100/120: `proofs/2026-11/ascender-clearance-regular-2026-11-14.pdf`).
+  - [x] the italics' Į (Iogonek) stands about 160 units right of I at
+        the same advance (bounds 131..1097 against -29..923): a glyph
+        fault; the rule now gives it about +200 before every ascender.
+        Done 2026-11-13: Old Standard's own Į stood 84 right of its I
+        (the only precomposed letter so); make_italic sets it on I
+        (data_italic.OS_SHIFT, I's anchors: TopCap 709 -> 680). Į b +36
+        (I b +28), Bold Italic +18; į.sc with it. Sheet
+        `proofs/2026-11/iogonek-italics-2026-11-13.pdf`.
+  - [x] the same family below: capitals before accented lowercase (U ȉ,
+        T ï, Ví): the lowercase accent over the capital's serif, which
+        neither this rule nor the sweep measures.
+        Done 2026-11-13: about 550 pairs a style came within 20 units,
+        nearly all a narrow i/ι under a wide mark (ȉ ǐ ĭ ῖ ἶ ϊ ΐ);
+        against Charis and Libertinus Myia is in range but for the
+        Bold's N ǐ 8, U ǐ 0 (both 90-130). kern_clear.accent_entries,
+        ACCENT_CLEAR 40 (GUARD's white), measured every way above the
+        x-height: Regular N ǐ +32, H ȉ +104, Γ ῖ +22; Bold U ǐ +72.
+        Sheet with candidates 20/40/60:
+        `proofs/2026-11/accent-clearance-2026-11-13.pdf`; the designer chose 40
+        (2026-11-14). Left open, found on the way:
+    - [x] f before accented i (fî in French "fît", fï fì fǐ): the hook
+          meets the mark in the upright styles (0 units); Charis touches
+          too, Libertinus substitutes f.short. A contextual f, not kerning.
+          Done 2026-11-14 (the designer chose the contextual f): f.short
+          ff.short, the hook x0.6 (0.7/0.5 looked the same at reading
+          sizes: `proofs/2026-11/f-short-candidates-2026-11-14.pdf`), calt
+          caltShortF before every Latin lowercase letter f comes within
+          40 of (î 184, ï 82, ľ 83 now); ǐ ĭ ȉ kerned apart (ȉ +146).
+          Left: f.short takes f's glyph kerning only through kern_clear
+          (t f -45 is not t f.short).
+    - [x] pinyin ǖ ǚ ǜ Ǖ Ǚ Ǜ are missing (Ǘ ǘ are there): composites
+          (not in scripts/coverage.py's TARGET, as it turned out). Done
+          2026-11-14 with the batch of phase 11's composed letters.
+
+From "Phase 2: missing kerning":
+- [x] `Wo` (the designer, 2026-11-13): the gap looks too big. W's own
+      group (3017a0aa, W apart from V) set W o/e/c at -60 (Bold -62) from
+      V's -192 (Wa -160 -> -20). Nearest ink, units at Myia's cap height:
+      Regular W o 395 (V o 392; Libertinus 342, Charis 389, Old Standard
+      396), Italic 439 (Libertinus 291, Charis 364: both tighter), Bold
+      407 (353, 384), Bold Italic 437 (331, 363). The italics are loose by
+      the reference rule; the upright's look is W's open area, which
+      nearest ink does not see: a sheet of W o e a at -60/-100/-140 to
+      choose on.
+      Chosen 2026-11-14 on `proofs/2026-11/w-lowercase-2026-11-14.pdf`: W c -140,
+      W a -80, W u -80 (the Bold x1.04, the italics by the rule).
+      The italics keep the rule's values though W u (and the Bold Italic's
+      W c) come out tighter than the five reference italics
+      (proofs/2026-11/w-italics-2026-11-14.pdf; latin-pairs lists).
+
+From "Phase 2: missing kerning":
+- [x] Qu (dlig Q_u), the tail below the O: a redesign asked of Fable
+      (2026-11-14: steeper neck, the swash leaving level at the crotch,
+      thinning to a hairline needle; with and without an upturned end),
+      set beside the present one on `proofs/2026-11/qu-tail-2026-11-14.pdf`. The
+      designer kept the present tail (QU_TAIL unchanged).
+
+From "Phase 3: the italics' own kerning":
+- [x] Measure: `scripts/quality/pairs.py Italic` and `BoldItalic`
+      calibrated by each style's own n n / H H, as `greek_pairs.py` does;
+      list the Latin pairs outside the references' range.
+      Done 2026-11-14 (`make pairs` on fonts rebuilt from a694d018's
+      sources; every pair outside the range, with its distance:
+      build/quality/pairs-rows-STYLE.txt). 294 frequent lowercase pairs.
+      What it shows is spacing, not missing kerns:
+      - Italic: nothing past 0.15 n-gaps. About 100 pairs (o e p r w v
+        against stems and rounds) sit 0.00-0.05 under the references'
+        lowest, all in one direction: n n is a little loose for the
+        rest of the lowercase, a matter of sidebearings, not pairs.
+      - Bold Italic: the same uniform tightness, deeper (to -0.11), and
+        three letters of their own: t sits right in its advance (left
+        tight: it dt -0.16, nt mt lt -0.12; right loose: tn +0.15, tr
+        +0.10, tu ti +0.08); f's left is tight (df -0.29, nf -0.23, of
+        -0.18); r's right is tight (rh -0.17, ra -0.10). Th (-0.85) is
+        the measure's blind spot (T's stem, not its bar), as in phase 2.
+      - Bold, and the Regular it comes from: t's right loose (Bold tn
+        +0.15, tu ty +0.13, tt +0.14; Regular among the loosest: kt tM
+        at ty tw tz tr tn).
+      Proposed, for a sheet before any change: t's sidebearings in the
+      Regular (the Bold follows), and t f r in the Bold Italic's
+      generator data; the italics' n against the rest of the lowercase
+      left for phase 6 (the Italic's harmonisation).
+
+From "Phase 3: the italics' own kerning":
+- [x] Decide the mechanism before the values (one source of truth;
+      decided 2026-11-11, F2: docs/claude/spacing.md; to carry out:
+      the rule into make_italic.py and make_bold.py, K y by hand; done
+      2026-11-12, K y -30, approved on
+      proofs/2026-11/italic-kerning-in-generators-2026-11-12.pdf): the
+      Regular's kerning scaled per pair by the white the italic shapes
+      actually leave (computed), with `ITALIC_KERNING` and
+      `ITALIC_BOLD_KERNING` holding only reviewed exceptions. A design
+      decision to settle on a sheet of 30-40 pairs first.
+
+From "Phase 3: the italics' own kerning":
+- [x] Re-proof the Bold Italic's hand-set positive kerns in
+      `ITALIC_BOLD_KERNING` (`scripts/make_bold.py`, about line 940): they
+      predate or straddle the stroked outlines. `G r` +121 leaves a clear
+      gap in "Größe"; look also at `g a` +89, `u f` +92, `i f` +75,
+      `a y` +67, `a f` +66, `w a` +57, `v a` +50. Delete those the stroked
+      letters no longer need.
+      Done 2026-11-14: each measured with and without its value (share
+      against five reference italics, pairs.py's gap against three); the
+      designer chose on `proofs/2026-11/bold-italic-hand-kerns-2026-11-14.pdf`:
+      G r 90, a y dropped, f t -30, u t 60. Kept: w a g a i f a f v a u f
+      R e (still needed on both measures), g h +43 (still a little tight),
+      f r -95 (the measures disagree).
+
+From "Phase 3: the italics' own kerning":
+- [x] Add a Latin pairs test like tests/test_greek_pairs.py: a listed
+      pair may not get further off. Done 2026-11-12:
+      tests/test_latin_pairs.py, the italics against five reference
+      italics (italic_kerning.outside), lists latin-pairs-Italic.txt and
+      -BoldItalic.txt (all too tight; `update_test_data.py --latin`).
+
+From "Phase 4: figures":
+- [x] Decide the default: today lining and tabular, so dates and numbers
+      in running text set loose, most of all in the italics. Recommended:
+      proportional lining by default, `tnum` for tables (a change in
+      `scripts/space_figures.py`'s generated block and in README's feature
+      table; old documents reflow, so before 0.900 or never).
+      Decided 2026-11-14 by the designer: proportional, as the Didot kin
+      (GFS Didot, Bodoni Moda, Libre Bodoni; Charis, Libertinus, EB
+      Garamond and Old Standard default to tabular). The default glyphs
+      are the proportional ones (the .pf gone), zero.tf ... the tabular
+      ones, centred in the 0's width (the Regular's tabular 1 7 5 moved
+      15-27 units from where they were drawn in the cell). The optical fit
+      left the 1's and 4's foot serifs outside the advance (11 41 fused,
+      H1 touched; so under pnum since it was made): a floor across the
+      foot band, I's mean side, chosen on
+      `proofs/2026-11/figures-feet-2026-11-14.pdf` (Regular 1 629 -> 876, 4 852 ->
+      936, 2 +32). Sheet of the change: `proofs/2026-11/figures-proportional-2026-11-14.pdf`.
+
+From "Phase 4: figures":
+- [x] Italic lining figures against the italic capitals: `1` stem 188
+      against `n` about 175 across; they read darker than the words
+      around them in lowercase text. Measured 2026-11-14 (deslanted, at
+      mid-height): the italic n is 191 now, the 1 188, H 183 (1/H 1.03,
+      references 0.94-1.00; 1/n 0.99, references 0.96-1.25); the Bold
+      Italic's 1/H 1.00 as every reference. The 1 stands with the
+      capitals at their weight; nothing to change. What read as dark was
+      where it stood: right of the letters (next item).
+
+From "Phase 4: figures":
+- [x] The lining figures' sides (2026-11-14): measured as pairs against
+      seven references (`scripts/quality/figure_pairs.py STYLE`), what
+      looked like missing kerning was spacing: equal optical sides set
+      the figures 0.2 H-gaps tighter than every reference and the open
+      sides (4's left, 7) too close. Each side now the 0's base plus
+      `data_regular.FIGURE_SIDES`, chosen on
+      `proofs/2026-11/figures-sides-2026-11-14.pdf` (Regular: rhythm 0.90 ->
+      1.09, references' median 1.10; every side within 20 units). The
+      Bold's drawn 4 refitted by hand to the same rule.
+
+From "Phase 4: figures":
+- [x] Per-style figure sides (2026-11-14): the Regular's table, over
+      the 0's, left the italics' figures about 95 units right of their
+      letters (judged upright the italic letters stand left in their
+      advance; Italic 0 o 0.46 H-gaps, references' median 0.75, 1 H 0.78
+      against 1.21, H 1 1.36 against 1.19), which figure-figure pairs
+      cannot see. `figure_pairs.py` has an absolute fit now (pair gaps
+      over the cap height, figures beside H O n o too); the italics take
+      a table each over the H's (`data_italic.ITALIC_FIGURE_SIDES`,
+      `data_bold_italic.BOLD_ITALIC_FIGURE_SIDES`), every side within 2
+      units of the fit. "Bold Italic tighter than every reference" was
+      its loose capitals (H H 0.32 of the cap height, references
+      0.22-0.25): over the cap height its figures were in range. The foot
+      floor dropped for these tables (the designer, on
+      `proofs/2026-11/figures-italics-2026-11-14.pdf`): it held the 1 and 4
+      23-58 units wider than the fit; the feet stay 125 units or more
+      apart. Left: the Bold Italic's capitals' own spacing (H H 0.32)
+      for phase 3's or a later look; the Regular and Bold could take the
+      same over-the-H rule (it would move the Bold's 2, whose foot the
+      per-side floor would push 22).
+
+From "Phase 4: figures":
+- [x] Figure kerning after the sides (2026-11-14), in the Regular (the
+      Bold x KX, the italics by their rule): 5 1 -65, 5 7 -60, 5 2 -45,
+      7 1 -50, 7 3 -40, 7 before . , -70, 2 before . , -35 (`figure_pairs.py`'s
+      rest, the period's against the other figures': Myia's period
+      stands looser after every figure, -38 to -57 of the references'
+      median, a matter of its own). The Italic's 7 1 (-47 by the rule)
+      and 2 , (-35) fell just outside the reference italics: hand values
+      -5 and -38 in ITALIC_KERNING; the Bold Italic's 7 1, unkerned, is
+      listed in latin-pairs-BoldItalic.txt (tight only over its loose
+      H H). The en dash before 3 and 5 measures
+      near but looks as GFS Didot's: left. Old-style figures (`--osf`):
+      no case, the references' own forms disagree; the Regular's are
+      reviewed drawings (2026-11-09).
+
+From "Tooling track":
+      - [x] everything pushed; no git worktree left; the validation
+            lock unaffected (the working copy did not move). Done
+            2026-11-22.
+
+From "Tooling track":
+      - [x] the folder excluded from the sync, in place (2026-11-22).
+            The leftover "(conflicted)" copies outside the UFOs (one in
+            `.git`, four in `.ruff_cache`) deleted; `sync_check.py`
+            clean, `git fsck` sound.
+
+From "Tooling track":
+- [x] T2. A fast loop for single glyphs: `make_bold.py` and
+      `make_italic.py` take whole UFOs only (the Bold Italic about 5 min
+      40 s).
+      Specified 2026-11-11 (F6): `docs/claude/only.md`, to carry out
+      in its order. Its step 0 comes first: the runs timed with the
+      stroke cache warm, which this figure predates; under a minute
+      each, `--out` (the whole run into scratch) and the sheet are all
+      of T2, and the closure below is not built.
+      Step 0 and stage A done 2026-11-13. Timed on copies, cache warm,
+      with the validation lock held (seconds; "changed": one node of n
+      moved in the Regular and the Italic):
+
+      | run | warm | changed |
+      |---|---|---|
+      | make_italic (with its smallcaps.py) | 58 | 59 |
+      | make_bold Regular → Bold, smallcaps.py | 40 + 5 | 40 + 5 |
+      | make_bold Italic → Bold Italic, smallcaps.py | 65 + 22 | 71 + 22 |
+
+      The Bold Italic over a minute, so profiled (cProfile, 95 s
+      under it): `kern_clear.clear` 30 s (16 of them redrawing each
+      glyph's path for every pair), make_bold's slit check
+      (`glyph_lint.notch_findings`) 19 s, `write` 12 s, `optical_fit`
+      7 s, `space_figures` 6.5 s, `rederive` 6 s; no stroking (cached).
+      kern_clear now draws each glyph once and only moves it:
+      20 → 12 s in each italic generator, the kerning and its record
+      identical in all four styles to HEAD's. Stage A built: `--out`,
+      `make only`, `scripts/only_sheet.py`, tests/test_only.py; `make
+      only STYLE=Bold` 45 s and the Bold Italic's run, both 0
+      differences from sources/. Stage B (the closure) not begun: the
+      Bold Italic's ~80 s are a whole-font pass each (the slit check,
+      smallcaps.py's 22 s, write), not one glyph's work, so caching
+      those passes is likely the smaller step; for the designer to
+      decide whether 80 s is fast enough.
+      Decided 2026-11-13 by the designer: fast enough for now; T2 ends
+      at stage A, the closure (stage B, `--only`) and the passes'
+      caches not built unless the loop becomes the bottleneck.
+      - [ ] `--only GLYPH ...`: those glyphs and what is built from them
+            (lib `org.myiadidot.builtFrom` names the dependencies),
+            written to a scratch UFO under `build/`, never to
+            `sources/`;
+      - [ ] a sheet straight from it (source style | committed | new,
+            with node views, 144 pt and words at 12 pt), one command;
+      - [ ] a test that `--only` gives the same outlines as the whole
+            run for a sample of glyphs, so the preview cannot drift from
+            the build.
+      - [x] (built 2026-11-21: fontforge_inputs.redirect_drafts,
+            scratch_out.drafts_for; `--only Ƥ` redrafts ƥ.sc into the
+            scratch store, sources/drafts untouched) (found 2026-11-21, phase 6 step D) `make_italic.py --only
+            --out` stops when a glyph asked for has small caps drafted
+            from it (fontforge_inputs.READ_ONLY: "small-cap drafts to
+            make again ... a scratch run does not write
+            sources/drafts/Italic-smallcaps.ufo"). Ɓ Ɗ Ƥ (ɓ.sc ɗ.sc
+            ƥ.sc) and Ƈ Ɠ (ƈ.sc ɠ.sc) each took a full `make generate`
+            for what `--only` does in seconds. Let a scratch run draft
+            into a scratch copy of the drafts store (under `--out`),
+            sources/drafts untouched, so these letters can be tried
+            with `--only` as well.
+      - [x] (built 2026-11-21 per style, not per glyph: the hook makes
+            again only the styles without a proof, stale.py unproven,
+            check_reproducible.py STYLE ...; per glyph not begun)
+            (2026-11-21) The commit's `make reproduce` for a small
+            change: check only the glyphs whose dependencies changed
+            (`org.myiadidot.builtFrom`, built_from.py), once a test
+            shows such a partial check finds what the full run finds;
+            the full run stays for generator-wide changes and before a
+            release. Until then the full run is the safe one. (The hook
+            already skips docs-only commits and runs `make reproduce`
+            only for sources/ and scripts/.) On a machine with more
+            cores, MYIA_JOBS set per machine above 4.
+      - [ ] (not built, 2026-11-21: make_bold reads data_italic's tables
+            itself, so every data_italic change reaches the Bold Italic
+            anyway; it would help only for a Regular change the Italic
+            does not pass on) (2026-11-21) `make generate` skips the Bold Italic when
+            nothing it reads changed: after the Italic's stage,
+            `stale.py` compares the Italic's fingerprints and the bold
+            generator's files with the last stamp. The stamp covers
+            neither kerning nor features, which make_bold also reads:
+            put them in it first, or a changed kerning always runs the
+            stage. (Phase 6 step D, Ɓ Ɗ Ƥ: the Bold Italic came out
+            unchanged after its whole stage.)
+      - [x] (built 2026-11-21: `make generate STYLES=auto`, stale.py's
+            per-style stamp and REACHES, tests/test_stale.py;
+            docs/claude/commands.md) `make generate STYLES=...`, chosen from what
+            changed: data_italic.py or make_italic.py → Italic and Bold
+            Italic; data_bold.py → Bold; data_bold_italic.py → Bold
+            Italic; derive.py, shared modules or a Regular glyph → all.
+            Every step D run rebuilt the upright Bold, which none of its
+            changes could reach, sharing the cores with the Italic.
+      - [x] (built 2026-11-21: stale.py's proof and `proven`, the hook's
+            run-checks; docs/claude/tests.md; the designer took the
+            trade) (2026-11-21) The commit's `make reproduce` right after a
+            `make generate` on the same inputs: `generate` records a
+            hash of the UFOs it wrote beside its stamp; when sources,
+            generator files and the generated UFOs all still match, the
+            hook takes that run as the proof instead of making the
+            styles again. Lost: the check that two runs agree (nearly
+            always so on one machine); kept by a full reproduce before
+            a push or on another machine (T3).
+
+From "Tooling track":
+- [x] T3. (closed with F5, 2026-11-13: the cause is AMD runners with AVX-512, no pin or tolerance covers it; CI's reproduce warns there) Reproduction across machines (phase 0's CI step, here in
+      full). Recommended: a one-unit tolerance on point coordinates in
+      `scripts/check_reproducible.py` (a unit is 1/2048 em), node
+      counts and structure still exact; the segment split of ae.sc
+      ǽ.sc ǣ.sc fl ſl made deterministic, since a tolerance cannot
+      cover a differing node count. The alternative, the generators in
+      a pinned container locally and in CI, only if the tolerance
+      hides a real difference.
+
+From "Tooling track":
+- [x] T4. The experiment switches out of `scripts/stroke_bold.py` (14
+      environment reads: `MYIA_G2`, `MYIA_G2_LINES`, `MYIA_FAIR`,
+      `MYIA_ONE_WAY`, `MYIA_BLEND`, `MYIA_SPLIT`, `MYIA_CORNER_*` ...):
+      a variable left set in a shell changes the generated font
+      silently. Decided switch by switch 2026-11-11 (F3):
+      `docs/claude/stroking.md`, "T4: the switches, decided", with
+      the code change for each and the order; to carry out as written.
+      - [x] each one: settled (delete the switch and the dead branch)
+            or still an experiment (an explicit argument of the
+            function, set by a pilot script);
+      - [x] kept as environment: only what does not change outlines
+            (`MYIA_JOBS`, `MYIA_STROKE_CACHE`, the logs);
+      - [x] `check_reproducible.py` refuses to run with an unknown
+            `MYIA_*` variable set.
+      Done 2026-11-12: ten switches and make_bold's `MYIA_STROKE_OUT`
+      deleted, `fair` and `one_way` keyword-only arguments of
+      `embolden_by_strokes`, `stroke_cache.KNOWN` the one list, `make
+      reproduce` unchanged; `tests/test_stroke_switches.py`.
+
+From "Tooling track":
+- [x] The guard's result held by a test (specified 2026-11-16:
+      `docs/claude/collisions.md`, its last section). Opus or Sonnet:
+      the kept-keys and held-white assertions in
+      `tests/test_collisions.py` (no font change), then `guard`
+      measuring positive pairs too (kerning changes: its own commit).
+      The unkerned pairs under GUARD are counted there by kind; the
+      families among them wait for the designer to name them.
+      The two assertions done 2026-11-16 (`test_guard_keys_kept`,
+      `test_guard_white_held`; strict, no list: the pairs short of
+      GUARD were kern_clear's Ink entries, collisions.md). The positive
+      pairs done 2026-11-16 (collisions.md: ogonek before j's kind, ζ
+      before the breathing capitals, loosened only). The families of
+      point 2 wait for the designer.
+
+From "Tooling track":
+- [x] T5. Data apart from machinery in `derive.py`, `make_italic.py`,
+      `make_bold.py` (about 2,900 lines each; make_bold 62 module-level
+      tables beside 40 functions, a dozen imports inside functions
+      around circular dependencies). Recipes, kerning tables,
+      sidebearings, keep-whole and rebuild lists into data modules per
+      style (Python, the aligned tables kept by hand as now), the
+      machinery importing them. One generator at a time, each move a
+      commit that `make reproduce` shows changes nothing. Before
+      phase 3 for the kerning tables, before phase 7 for make_bold's
+      recipes.
+      Specified 2026-11-13 (F6): `docs/claude/tables.md`, to carry out
+      in its order (after T6, whose page cites these files by line).
+      Left by it for later: the cycle of functions between make_italic
+      and make_bold (a module of what both use, its own proof).
+      Done 2026-11-13 in four commits (make_bold, derive, make_italic,
+      the imports and pointers): `scripts/data_regular.py`,
+      `data_italic.py`, `data_bold.py`, `data_bold_italic.py`, each move
+      proven by every line moved, every value equal and `make reproduce`;
+      `tests/test_data_modules.py`. derive went before make_italic (its
+      BIG); what else differed is at the end of tables.md.
+
+From "Tooling track":
+- [x] T5b. The cycle of functions between the generators: make_italic's
+      top-level import of make_bold's `mark_like`, `redraw`, `write`,
+      `WHOLE_KEY`, make_bold's function-local imports of make_italic's
+      functions (`round_corner`, `straighten_run`, `build_own`,
+      `level_gain`, `capital_width`, `uncrossed`, `recipe_scale`,
+      `serbian_bars`, `serbian_gje`). A module of what both use, a
+      machinery move with its own proof (docs/claude/tables.md).
+      Done 2026-11-27: make_bold's write path (`WHOLE_KEY`, `mark_like`,
+      `redraw`, `refit_horns`, `round_smoothly`,
+      `separate_breve_grave_stacks`, `finalize`, `write`) moved verbatim
+      into `scripts/style_write.py`; make_italic imports it and no longer
+      make_bold, make_bold imports make_italic's nine functions and
+      `SOURCE_KEY` at the top. One way now, no cycle. Proven as T5 was
+      (docs/claude/tables.md, "T5b").
+
+From "Tooling track":
+- [x] T6. One mark for "drawn and kept": today the Italic's
+      `org.myiadidot.italicSource` = "drawn", the bolds'
+      `org.myiadidot.drawn`, and a cleared draft flag freezes an Italic
+      glyph too. With about 250 drawn core glyphs a style: one key, one
+      tool (`scripts/drawn.py` for all three styles, date and reason),
+      the generators reading only that; docs/claude/quality.md and
+      CLAUDE.md follow. Before phase 5's first batch is marked.
+      Specified 2026-11-13: `docs/claude/drawn.md`. Done 2026-11-13:
+      the Italic's 114 kept glyphs carry `org.myiadidot.drawn`,
+      make_bold strips the source's marks, every reader goes through
+      `drawn.is_drawn`; what differed from the page is at its end.
+
+From "Tooling track":
+      - [x] Scripts run once whose result is kept in the UFOs, called by
+            nothing (no generator, Makefile target, tool or test):
+            kept as records, decided by the designer 2026-11-27, each
+            marked "RECORD, not part of the build" at the head of its
+            docstring: p_hook_join, italic_smallcap_repairs,
+            italic_yu_smallcap_repair, italic_gamma_glottal_smallcaps,
+            italic_greek_smallcap_repairs, bold_italic_b_q_smallcaps,
+            hook_reference_candidates, regular_hook, regular_curl,
+            f_hook, w_hook, bold_neck, italic_slashed, italic_long,
+            italic_round_sc, tbar_center, draw_oq. (test_p_hook_join and
+            test_italic_smallcap_repairs read the glyphs in the UFO, not
+            the scripts: they stay.) A new one-off script gets the same
+            mark when its result is accepted.
+
+From "Tooling track":
+- [x] T11. (built 2026-11-22: tools/git-hooks/rerun_plan.py, docs/claude/tests.md; pytest without -x) The hook re-checks baselines only: a commit whose tree
+      differs from one that passed only in `tests/data/*` runs the
+      baseline tests (quality, lint, accepted, golden shaping, digest,
+      hint zones), not the whole suite and `make reproduce` again
+      (2026-11-22: accepting baselines after `make test` made the hook
+      run everything a second time, some 15 minutes a cycle). Before T8,
+      and much smaller.
+
+From "Tooling track":
+- [x] T11b. (asked by the designer 2026-11-29; built 2026-11-29) The same shortcut for a
+      commit that differs from a checked tree only in test modules
+      (`tests/*.py`): rerun the earlier failures and the changed modules,
+      not the whole suite. A test module changes neither the fonts nor
+      another module's outcome; `tests/conftest.py` and any helper other
+      modules import, or anything outside `tests/`, still run everything.
+      Found 2026-11-29: the T12 italics commit failed one case
+      (test_stroke_gate, the Bold Italic ʎ), the fix was one line in that
+      module, and the hook ran the full suite again. In
+      tools/git-hooks/rerun_plan.py, with tests/test_rerun_plan.py.
+
+From "Tooling track":
+      - [x] The Regular's 26, the designer 2026-11-27/29 (sheets
+            build/pending/t12-regular-forms.pdf, t12-regular-J-crossed-tail.pdf,
+            t12-generated-styles.pdf, t12-J-fifth-round.pdf, Myia before
+            and after beside Charis, Libertinus, Noto): 19 kept
+            as drawn (the middle tildes ɫ ᵭ ᵮ ᵱ ᵲ ᵵ ᵳ, ƚ, ⱦ, ɜ ɞ ₦ ₿ Ɠ ƈ ү ǂ,
+            ƛ λ); 7 mended in data_regular.py and remade by
+            scripts/t12_regular_forms.py: ɉ's bar longer, centred; ᵽ's
+            bar across the bowl at bar height; Ⱦ's slash out above the top
+            (its step gone); ƴ's hook top level with the serif (884); Ɲ a
+            curl at N's hairline, bigger; ɬ's ring 0.43 (a bump in the
+            stem's right edge); Ʝ one stroke as Charis, the stem running
+            at full width into a loop about the size of J's hook, on over
+            and down across the stem, the tail tapering to the baseline
+            (five rounds: J with a stroke, I with a foot and a low o, a
+            loop narrower than the stem were refused). ɲ.sc follows; ʝ.sc
+            drawn the same way on j.sc (enlarged, its counter closed). The drawn Bold ƴ Ɲ
+            ɲ.sc and Bold Italic ʝ.sc released to follow. The Bold
+            (data_bold.py, 2026-11-29): Ʝ and ʝ.sc their own recipes on
+            the Bold J and j.sc, the stem at full width into the loop
+            (emboldened or enlarged, the loop's counter closed to a slit), ɲ.sc its own on n.sc (Ɲ's hairline
+            curl; enlarged from the emboldened Ɲ its hook pinched), ᵽ
+            rebuilt on the Bold p (joined from the Regular's, the bar
+            stood 58 past the bowl, a step; kinks in the split counter).
+            Their numbers in rederive's frame, 19 right of the saved
+            font. The Italic's and Bold Italic's ɉ ᵽ ƴ Ɲ Ʝ are their own
+            recipes, untouched: for their own sorting (below). Ʝ's baseline:
+            Charis and Aporetic keep it on the line with their J, Noto and
+            Fira hang it below with theirs; Myia's J is on the line.
+
+From "Tooling track":
+      - [x] The generated styles, the designer 2026-11-29 (run again after
+            the Regular's generate: Italic 34, Bold 23, Bold Italic 24;
+            sorted by the Regular's verdicts, build/pending/t12_sort.py,
+            sheets proofs/2026-11/t12-STYLE-sorted-2026-11-29.pdf: A the
+            Regular's "kept", same letter; B the Regular mended it; C the
+            family of a "kept"; D the raster noise; E new). A, C, D kept
+            as drawn; the Bold's B (ƴ Ɲ ɬ Ɬ) follows the Regular; the
+            Italic's ɖ ɭ ɳ kept (the tails' verdict of 2026-11-26); the
+            Bold's ƹ ф and the Italic's ɸ Ƴ ʘ no difference on the sheet;
+            the Bold Italic's ɸ ғ ƭ Ɓ Ƴ Ƥ ʄ go with the Italic's. Mended
+            (sheet proofs/2026-11/t12-italics-mends-2026-11-29.pdf),
+            in data_italic.py unless named: ᵽ the Regular's bar across the
+            bowl (the Bold Italic's recipe the same); Ⱦ the Bold Italic's
+            slash out above the top (1560); ʍ ʎ the Regular's turned
+            letters sloped (KEPT_SLOPED; the drawn Bold Italic ʍ released);
+            Ʒ (Ƹ Ǯ ʒ.sc follow) the part under the diagonal 240 down along
+            it (make_italic.lower_along, LOWER_ALONG); ʂ s's stroke turning
+            down into a stem hooking right, ʐ's stem and hook (its start
+            30, the hairline scale making it s's 38: at 36 a step on both
+            edges, the designer); Ɲ the Regular's bigger curl at the thin
+            stem; Ʝ the Regular's one stroke at the Italic's stem (0.865).
+            Joins faired: ITALIC_JOINS_SPLIT Ɲ ʂ Ʝ, ITALIC_BOLD_JOINS ʂ Ʝ.
+            Refused: Δ ∆ mirrored (Old Standard's heavy left side to the
+            right): "deltas do not look good", kept as committed. ʝ not
+            touched (the Regular's lowercase keeps the crossed tail).
+            Left: the Bold Italic Ʝ's 16-unit stub in its closed counter
+            (522,194; down to 150 with tiny 24 it went, but the loop's
+            foot ran 14 past its extreme).
+
+From "Tooling track":
+- [x] Collision sweep over unkerned pairs, with its test: phase 1
+      (2026-11-13).
+
+From "Tooling track":
+- [x] Latin pairs test per style, as Greek and Cyrillic have: phase 3
+      (the italics; 2026-11-12).
+
+From "Tooling track":
+- [x] Italic kerning computed from the white the italic shapes leave:
+      phase 3 (2026-11-12).
+
+From "Stems and bowls (the designer's two rules of 2026-11-10)":
+- [x] Stems. `scripts/stem_joins.py`: a join (curves between a serif's
+      flat and a stem's edge) retreats when the outline goes more than 2
+      units into the ink past the edge run on; `mend` redraws it as one
+      fillet (sc_feet.fillets). Found 2026-11-10: Regular 0, Bold 0,
+      Italic 12 glyphs (13 joins, to 10 units), Bold Italic 39 (57
+      joins, to 27: ы.sc all eight, ᴅ, ɶ, oe.sc, the old-style 1 and
+      4, A, d). Now the last-but-one finishing pass of the three
+      generated styles; the two drawn Bold Italic glyphs (ʏ, Ҳ) mended
+      where they are. All four styles at none
+      (tests/test_stem_joins.py, no list).
+
+From "Stems and bowls (the designer's two rules of 2026-11-10)":
+- [x] Bowls. `scripts/bowl_counters.py`: a counter's run of curves
+      between two level flats redone as two curves through its widest
+      point, the handle lengths fitted to the run as it was, no handle
+      further than 0.9 of the way to the corner. The last finishing
+      pass of the Italic (43 glyphs, 1-6 units) and the Bold Italic (37,
+      to 11); the drawn ones by name (Italic ɓ.sc ɗ.sc ʀ.sc; Bold
+      Italic b.sc d.sc ƥ.sc ɓ.sc ɗ.sc ʀ.sc ʙ ꟈ.sc, to 10 units).
+      A bowl's outside is redone the same way only where it is broken
+      (a corner between two of its curves, a curve bending back): ы.sc's
+      came to a point of 15 degrees at its widest, and the Italic's
+      small-cap bowls (d.sc ᴅ ь.sc ъ.sc б.sc ѣ.sc p.sc þ.sc ф.sc, 17
+      glyphs, 1.5-5 units) had corners where FontForge drafted them.
+      Outsides that run smoothly into Old Standard's diagonal are left.
+
+From "Stems and bowls (the designer's two rules of 2026-11-10)":
+- [x] The designer's eye on both (approved 2026-11-10):
+      `proofs/2026-11/bold-italic-stems-counters-2026-11-10.pdf`,
+      `proofs/2026-11/italic-stems-counters-2026-11-10.pdf` (before | now,
+      node views, overlay, 144 pt). To say there: whether the bowls
+      are round enough (the shoulder's squareness is the 0.9), and
+      whether the outsides that still run into a diagonal at the lower
+      right as Old Standard's do (D, the Bold Italic's drawn d.sc) are
+      to be made round as well. ы.sc's bowl overlaps the second stem
+      by a few units at its widest, as before: a spacing matter.
+
+From "Stems and bowls (the designer's two rules of 2026-11-10)":
+- [x] The acceptances and baselines, with F1's (2026-11-10).
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] The Bold Italic's tone letters are not bold (the designer,
+      2026-11-29, build/proofs/samples.pdf p. 6, the IPA line's last four
+      signs: ˥˦˧˨˩, U+02E5-02E9): their bars stand as thin as the
+      Italic's. Done 2026-12-01. Measured (proofs/2026-12/tone-letters-weight-2026-12-01.pdf):
+      the Regular's already light, stem and tick 64 = 0.58 of its bar `|`
+      (Charis 0.92, Noto Serif 1.10; Libertinus has none), and make_bold,
+      which weights stems by their weight but gives every horizontal the
+      hairline's +8, made the bolds' ticks thinner than their stems (94 /
+      72). The designer chose Charis's ratio: stem and tick of one weight,
+      Regular 98 (0.91 of `|`), Bold 140 (0.87), the italics their
+      uprights slanted (Italic 0.99 of its lighter `|`, Bold Italic 0.94),
+      the ticks evenly spaced (proofs/2026-12/tone-letters-charis-ratio-2026-12-01.pdf,
+      approved). scripts/tone_bars.py draws them from one table
+      (draft_ipa_marks.py reads it); the Regular's redrawn, the Italic
+      generated, the Bold's and Bold Italic's drawn and marked drawn.
+      Not done: Charis joins adjacent tone letters into one contour glyph
+      (a ligature per sequence); Myia sets them side by side.
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] (2026-12-01, approved on proofs/2026-12/italic-arch-hairline-2026-12-01.pdf:
+      italic_ligatures.arch, the inside two quarter ellipses on the outer's
+      centre, the left half an even hairline (o's top: 38 / 43), the right
+      swelling into the stem; was one shifted ellipse that closed to 11-19
+      units (Italic) and 1-12 (Bold Italic, c_t broken in two) left of the
+      top. ct st sp th in both italics; t_h's lint stub gone.)
+      The Bold Italic's c_t and s_t: the ligatures' connecting hairline
+      too fine, it reads as interrupted (the designer, 2026-11-29). To be
+      made as heavy as the style's hairlines (see how the stroker takes the
+      arch from c and s to the t, and the Italic's c_t s_t against it).
+      Seen again on s_t by the designer 2026-12-01 (proofs/2026-12/reweight-followers-2026-12-01.pdf),
+      beside the heavier s of the reweight: "hairline too weak".
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] (2026-11-26) The Italic's ҳ had a white crack right across its
+      descender where the curl starts (607,-165: the outline ran 65 units
+      in along the stroke's square end and back; no check or lint saw
+      it): heading at 303, its curl's dir, descender() gave it no run-on
+      and the line's end and the ring's start met a fraction of a unit
+      apart. descender's `on` = 4 for ҳ alone (12 gave ң ҷ a kink).
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] (2026-11-24, scripts/regular_signs.py) ! looked much fatter and
+      darker than ?, ¡ than ¿ (the designer). ink(!)/ink(?) is 0.72-0.88 in
+      every reference and 0.78/0.77 in our italics (their signs from Old
+      Standard, 2026-11-16); the Regular had 1.04, the Bold 1.08: Theano's
+      ? a round head on a hairline stem (239k against the Didots'
+      281-332k). Option B of build/pending/exclam-question-options-2026-11-24.pdf
+      chosen (proofs/2026-11/exclam-question-B-2026-11-24.pdf): ! ? ¡ ¿
+      from Old Standard Regular's OTF, scaled to the cap height (2.014),
+      its side bearings and own ¡ ¿, turned to the Regular's clockwise
+      contours, redrawn onto clean nodes (redraw.py, dev 2.5-3.0); ratio
+      0.75. Their kerning is kern_clear's own (undone and measured again).
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] (2026-11-24, same batch) ʔ made on the new ?: by `nodot` it ended
+      in Old Standard's teardrop. Now derive.glottal_stem: the ?'s head
+      lifted to O's top (every reference's ʔ reaches its H or above; ɂ
+      ɂ.sc then on their zones), cut where the stroke heads down, a neck
+      of two curves continuing its edges into a straight stem; in the
+      Regular ı's stem and foot serif (Charis, Libertinus, Noto Serif,
+      DejaVu, Cambria have one), in the Italic a plain stem at the same
+      weight (164, was 112; the designer: no serif in the italic), the
+      Bold from its own ? and ı (BOLD_REBUILD). Followers made again: Ɂ ʕ
+      ʡ ʢ ɂ ɂ.sc ˀ ˁ; ˀ now from ʔ as ˁ from ʕ (from ɂ it stood at 1149
+      against ˁ's 1469). The foot serifs (the designer asked whether they
+      are of one kind): the Regular's are flat hairline slabs, one size per
+      kind (capitals 592 wide, 192 over, 53 thick; lowercase 448, 142, 49;
+      small caps 398, 117, 48; superiors 273, 79, 37); ʔ ʕ ʡ ʢ have the
+      lowercase's and ˀ the superiors' to the unit; ɂ ɂ.sc, scaled from
+      ʔ, had 85 and 103 over and lighter stems: now ʔ's head scaled and
+      seated on ı's and ɪ's own stem and serif (glottal with enlarge). Sheets: proofs/2026-11/glottal-serif-trial-2026-11-24.pdf,
+      proofs/2026-11/glottal-batch-2026-11-24.pdf (approved but ʢ, whose
+      stem the bar interrupted: the contour direction, below).
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] Contour direction: nothing checks it. The Regular winds every glyph
+      clockwise; Old Standard's CFF outlines wind the other way, and the
+      new ? took that direction until ʡ ʢ's bar, merged across ʔ's stem
+      (derive.merged: one path, nonzero winding), cancelled against it and
+      left a hole (2026-11-24, mended in regular_signs.py). The generated
+      styles already hold glyphs winding counter-clockwise (2026-11-24,
+      before this batch): Italic 20 (the old-style figures, n.sc s.sc ɴ
+      ...), Bold 73 (ƃ Ɔ Ǝ ƛ Ɯ Ɲ Ʈ Ʊ Ƹ ƹ ǝ ...), Bold Italic 90. One cause
+      found: make_bold's TRANSFORMS (a mirrored letter moved from its
+      Bold base: ʕ Ɔ Ǝ ...) mirror the base without turning its contours
+      (the Bold's and Bold Italic's ʕ wind counter-clockwise; the Bold
+      Italic's ʢ, its bar merged across that ʕ, had a hole). For the
+      batch, derive.merged turns a piece that winds against its letter
+      (no change where they agree).
+      Done 2026-11-24: `scripts/winding.py` (the check, each contour by
+      its depth; tests/test_winding.py, every style) and its orient(),
+      called last before saving in make_bold.write (the Italic's writer
+      too) and smallcaps. The second cause, the larger: pathops' simplify
+      and op return counter-clockwise outers by default, so every
+      pathops result saved without draw_path's turn wound the other way
+      (Ⱥ Ȼ ∅ ⊗ ฿ ...; Bold ʝ and Bold Italic ɨ ᶤ wound both ways, the
+      body made, the dot kept). One place for all, not each site turned.
+      Side effect: the Bold Italic, stroked from Italic glyphs now wound
+      clockwise, came out a few units otherwise (the old-style figures,
+      s.sc, ϟ.sc, є.sc); ж ж.loclBGR җ worse (the middle stem narrowing
+      into its foot): kept as at 522505e2, turned, and marked drawn.
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] (2026-11-25: lines meeting straight one edge, a6395703; ж ж.loclBGR
+      җ released, stroked with an even middle stem, approved on
+      proofs/2026-11/zhe-released-2026-11-25.pdf; the rest below.)
+      The Bold Italic's stroker depends on contour direction: the same
+      Italic letter wound the other way strokes a few units otherwise
+      (its passes walk the contour in order: crotches, rigid, one_way,
+      blend). Now that every input winds clockwise this no longer varies
+      between runs, but ж's middle stem (wound clockwise) narrows into its
+      foot. Find the pass that does it; then release ж ж.loclBGR җ
+      (drawn.py --release) in the Bold Italic.
+      **In progress (2026-11-24 night, uncommitted in the working copy:
+      scripts/stroke_bold.py; `make generate` run, log build/gen_edges.log).**
+      Found: stage i, the node positions. A node between two lines turning
+      under CORNER (28) was moved by the leaving line's weight, so the
+      arriving line became a wedge, which one by the contour's direction.
+      ж: its middle stem's left edge is two lines 0.4 degrees apart at
+      595,36 (a 36-unit line at the foot): as wound now a flare 221 -> 230
+      at the foot, reversed (the saved ж) a taper 232 -> 220. Fairing,
+      one_way, blend play no part. Change: `edges()` and EDGE_TURN 3:
+      lines under 3 degrees are one edge, one weight (samples' mean);
+      turning more, each line parallel by its own weight, the node where
+      they cross (mitre), unless the crossing takes more than EDGE_KEEP
+      0.5 of either line (it would fold: λ), then the two weights' mean.
+      Scratch trial (scratchpad edge_trial.py, against the old module):
+      ж even 222 -> 220; W's thin diagonal no longer a wedge thickening into
+      its serif (today up to ~25 units at its top); λ's thick diagonal less
+      thinned at its top (mean at the guarded node); Z ʈ small; Y ф ү n h o
+      unchanged. Sheet for the designer:
+      build/pending/bolditalic-line-edges-trial-2026-11-24.pdf (Italic |
+      today | new; W and λ were approved as they are on 2026-11-20: the
+      designer decides). Next: what moved in the generate (git diff
+      --stat sources/, `make diffenator`, the Bold Italic counts before |
+      after as docs/claude/stroking.md "How to test a change"), a sheet of
+      every letter that moved, then the designer; ж ж.loclBGR җ released
+      only after (still marked drawn, so the generate keeps them). Also
+      add a test (tests/test_stroke_steps.py): ж's stem stroked both
+      ways the same, edges() on a toy contour.
+      Generated 2026-11-25 (exit 0; only ɂ's known recipe failure): the
+      Bold Italic alone moved, 35 glyphs and kerning.plist: W Z ʒ ƛ Ɲ ǆ.sc
+      ǳ.sc ɭ ɮ ɲ.sc ɺ ɻ ʃ я җ.sc қ.sc ү ұ ᵘ ᶶ ẑ.sc ẓ.sc ẕ.sc ₡ ₩ ₹ Ɀ ⱳ.sc
+      Ʞ w.sc z.sc ź.sc ž.sc ż.sc ζ (uni1D52D, uni1D58, uni1DB6: see
+      the names). λ and ʈ not among them (drawn or rebuilt in this style).
+      Left after it: n h o ф still differ by direction by 785-3260 units²
+      of area (another stage, likely the sampling along each segment from
+      its start node, as the wobble check had).
+      Checked 2026-11-25: `make reproduce` clean; stroke tests pass, with
+      two new ones in tests/test_stroke_steps.py (edges() on a toy
+      contour; ж W Z stroked from the Italic either way differ at most
+      1000/1650/250 units², was 3194/13185/1236: a ratchet, only shrinks).
+      Counts before | after (Bold Italic): kink 79|80 (gone ɻ 2, Ʝ;
+      new ү ұ ᵘ ᶶ, 1.0-2.5 degrees), wobble 138|139 (new я 623,265 5 deg;
+      ұ's two became one at 178,-375 49 deg), smooth 58|56 (ұ's two gone),
+      extreme, step, corners, lint, strokes unchanged; g2 jumps 1092|1090
+      (ɻ's 32 gone). Largest moves: W Ⱳ 52 (the thin diagonal's top now
+      turns at 1047,1190 into its bracket), ɮ 75 (handles), ₡ 43,
+      z.sc and its composites 25 (the diagonal's foot node). Sheet of all
+      35: build/pending/bolditalic-line-edges-moved-2026-11-25.pdf
+      (Italic | HEAD | new, zoom on the nodes moved). Waiting for the
+      designer; ұ's 49-degree wobble and я's new one to look at first.
+      Not run: make diffenator (git diff of sources/ already lists all
+      that moved: the Bold Italic's 35 glyphs and 2 kerning pairs).
+      Designer 2026-11-25: all approved but ɻ, "a big step in the downward
+      stroke": the Italic's too (ɹ's stem flares into its bowl, 50 wider
+      than the tail at the cut). Mended in data_italic's ɻ recipe: a left
+      "taper" piece. Generated with it (only ɻ moved in the Italic; the
+      Bold Italic the same 35 and „ɻ's kern dropped); ɻ Bold Italic: kinks
+      3.7+2.1 -> 1.2 deg, a new smooth 2.5 deg at 485,-136 (tail into
+      curl). Sheet build/pending/rhook-taper-2026-11-25.pdf; then
+      baselines, commit, release ж ж.loclBGR җ.
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] (2026-11-25) rejoined merged the cleaning's pieces into one cubic
+      unchecked: π's left leg 91 units off what was stroked (a straight
+      wedge for the Italic's curved foot), д.sc 39, į 34, and a node's
+      anchor 0.02 units further flipped it. REJOIN_ERR 2: a run is merged
+      only within 2 units of its pieces, else cut at its middle and each
+      half tried. Bold Italic: 439 glyphs moved (40 by 10+ units), sheet
+      build/pending/bolditalic-rejoin-guard-2026-11-25.pdf; the designer
+      chose this (option 1) over a 12-unit guard for the gross ones only.
+      Quality: 20 lines gone (t.sc kink and smooth, ʈ.sc ⱦ.sc ꟈ kinks, π
+      extreme, 12 wobbles), 37 new: the merge had smoothed over small
+      bends in the stroked pieces. The joins blend asks for (its short
+      curves, `asked`) are merged as before (else м's step came back).
+      ө.sc's bar union needed wider nudges (make_bold, ±0.4 x, ±0.6 y).
+      test_stroked_the_same_either_way now measures the largest distance
+      in units (XOR read ж 9866 units² for 0.97 units).
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] Bold Italic ᵽ's descender (designer, 2026-11-25, on
+      proofs/2026-11/bolditalic-p-bar-bowl-2026-11-25.pdf): the foot serif
+      does not look good (its left bracket gone, a flat corner where p has
+      a round one), a knee on the stem's left edge just above the serif,
+      and the bar not centred on the stem (longer to the left). All three
+      in HEAD's too; the Bold Italic's p is clean, so it is ᵽ's making:
+      the bar low (Regular recipe ("ᵽ", "bar", "p", ("x", -290)), as
+      sloped in the Italic) comes so near the foot serif at this weight
+      that the union with p loses the bracket. Look at the Italic's ᵽ as
+      well (its bar also longer left); then the bar's height and centre
+      in the recipe or the italic's band, ᵽ.sc alike; sheet.
+      (2026-11-26: the bracket and the knee mended, not by the bar: the
+      bracket is drawn by stem_joins at finalize, which took a stem's
+      edge only as one line STEM 200 long, and ᵽ's below the bar is 45;
+      a stem cut by a bar now counts (stem_joins._through_bar), ᵽ's
+      foot is p's, Ң mended alike; sheet
+      proofs/2026-11/bolditalic-barred-stem-feet-2026-11-26.pdf.
+      Left for the designer: the centre. Along the bar, from the stem's
+      edges at the same height, the Bold Italic's is 143 left, 154
+      right; the Italic's 168 | 168 (the Regular's 142 | 168, cut at p's
+      ink on the left). Against the foot serif, which stands out further
+      right than left, the bar's centre is 19 units left of the serif's
+      (Italic 17): the likely "longer to the left". Move the bar right
+      to the serif's centre, or keep it on the stem? ᵽ.sc not measured
+      (its bar on the bowl, at 260). ұ (uni04B1) loses ү's left foot
+      bracket the same way but is not mended by this: its stem's edge
+      above the bar stands 5 units out of line with the edge below (a
+      step at the bar itself); see ұ apart.)
+      (Done 2026-11-26, the designer: move the bar. The Italic's recipe
+      centres it over the serif, (150, 185) out; the Bold Italic's ᵽ and
+      ұ are their bar on the finished p and ү (ITALIC_BOLD_REBUILD), as
+      ʉ ɉ: ᵽ joined to p had its bowl's curve split by the union (a
+      2.5-degree kink), ұ stroked whole its step at the bar. stem_joins
+      reads a barred edge's pieces against their chord (ұ's 90 and 136
+      units, a degree apart by rounding): ұ.sc and the superior 4 mended
+      with it. Sheet
+      proofs/2026-11/bolditalic-p-bar-centred-u-bar-feet-2026-11-26.pdf.
+      The upright ᵽ left as it is, its bar 142 | 168.)
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] (2026-11-26: not in the pieces: the guard itself. apart's fixed
+      sample counts left gaps of 8-13 units on a long curve and read
+      sound merges as strays (α's, 0.7 units off, as 6.7), so the
+      cleaning's cuts at inflections and extremes were kept and fair_arcs
+      bent the curve there. rejoined now measures with strays, about one
+      unit between samples, point to polyline; REJOIN_ERR 2 still refuses
+      π's 91 and д.sc's 38. 35 of the guard's 36 quality lines gone, 178
+      glyphs moved, n.sc ɴ's left foot on the Italic's diagonal again, ɶ
+      ƭ.sc cleaner; new lines in ꟈ ʞ.sc ө.sc җ.sc ſh ﬀb n.sc ʽ я ᵳ; ж
+      stroked 2.93 units apart by direction, as with no guard. ʝ's tail
+      bar run on 90 to the right in the same batch. Sheets
+      proofs/2026-11/bolditalic-rejoin-dense-2026-11-26.pdf,
+      bolditalic-jcrossedtail-2026-11-26.pdf. Left: ʲ's and ч's wobbles,
+      in the stroked pieces.)
+      The 25 wobbles (4-6 degrees) and 9 smooth lines the rejoin guard
+      showed in the Bold Italic (α ψ ɐ ʈ.sc Ʊ м ф ч щ ʔ ʕ ɶ џ ɦ @ ...,
+      quality-BoldItalic.txt dated 2026-11-25): bends in the stroked
+      pieces themselves, one family; find the stage that makes them (the
+      pieces before the cleaning, then fair_arcs) and mend it there.
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] (2026-11-24: each contour read clockwise, by its area, and its
+      lobes grouped round from a break or a change of sign;
+      tests/test_quality.py test_wobbles_read_either_way. All four styles:
+      the same findings with every contour reversed or begun elsewhere.
+      Bold +ɮ ѳ.sc ∅ ⸎, -a ą ɐ ʉ; Bold Italic +‛ u.sc.horn ә.sc Ө ө, -ß ᵃ;
+      ѳ.sc ∅ u.sc.horn Ө were missed either way, their lobe split at the
+      start; the gone ones were 3.1-4.9 degrees, one way only)
+      The wobble check depends on contour direction
+      (scripts/quality/checks.py, reversals): it samples a contour at
+      fixed steps from its start, in its direction, and groups the turns
+      into lobes without wrapping round, so the same outline read
+      backwards finds other wobbles near the thresholds (2026-11-24: the
+      Bold's quality list gained 6 wobbles and lost 1 with only its
+      directions turned; HEAD's Bold Italic 7 read backwards had two).
+      Make it the same either way (e.g. sample from a fixed point, wrap
+      the lobes round, or take both directions), then accept the lists
+      once with that as the reason.
+
+From "Phase 6: the Italic harmonised with the Regular, and its long tail":
+- [x] (2026-11-25: ɂ's own Italic band; the Bold Italic's kept whole as
+      ʔ, approved) make_italic prints "recipe failed: ɂ (glottal): glottal_stem:
+      uni0294 crosses 967 4 times, not 2" (make generate, 2026-11-24,
+      after 522505e2); the Italic's ɂ stays as saved. Find why the
+      Italic ʔ is crossed four times at 967 (the head's cut height) and
+      make the recipe run again.
+      Found 2026-11-25: not ʔ's shape. make_italic.build_own took every
+      `glottal` op as the Italic's ʔ (ITALIC_GLOTTAL on its source), so
+      the Regular's new ɂ recipe ran ʔ's cut on ʔ itself. Now build_own
+      leaves a banded glottal to derive.build, and data_italic gives ɂ
+      its own band (ITALIC_GLOTTAL_SMALL: ʔ scaled to o, its head lifted
+      to 884, a plain stem of 164 as ʔ's, no serif). The committed ɂ was
+      still the sloped Regular's, with ı's foot serif. `make only`:
+      checks and lint clean, 22 nodes to 15. Sheet
+      build/pending/italic-glottal-small-2026-11-25.pdf, approved by the
+      designer. Generated: only ɂ moved (Italic 645 -> 644, Bold Italic
+      715 -> 720). The Bold Italic's rebuild from its own ʔ strays (the
+      band's stem is the Italic's 164): kept whole as its ʔ
+      (ITALIC_BOLD_KEEP_WHOLE, one line more in emboldened-whole,
+      accepted by the designer). Open: a Bold Italic band for ɂ (and ʔ)
+      at its own stem weight, to build both from the Bold Italic's ?.
+
+From "Phase 11: coverage (after the release, FONT-DESIGN.md's order)":
+- [x] Letters that compose from existing glyphs: Ẁ ẁ Ẃ ẃ Ẅ ẅ Ỳ ỳ, the
+      Irish dotted Ḃ ḃ Ḟ ḟ Ṁ ṁ Ṗ ṗ, Ǆ-ǌ, ḁ ḉ ḝ.
+      Done 2026-11-14, before the release at the designer's wish: 86 of the
+      88 Latin letters Charis has that compose from Myia's glyphs (Ǖ-ǜ Ǟ-ǡ
+      Ǵ ǵ, the inverted breve and double grave ones, Ḃ-ẙ, ẛ on ſ with f's
+      anchors) and the 12 digraphs Ǆ-ǌ Ǳ-ǳ (composites.DIGRAPHS: two
+      letters at their kerning; kern_groups.ALIKE; smallcaps ǆ.sc ...).
+      Left: the 32 Cyrillic ones (ӑ ӓ ӛ ...: outside basic Cyrillic).
+
+From "Tooling track, "Checks for what the designer found by eye on 2026-11-27"":
+      1. [x] (done 2026-11-27: `scripts/degenerate.py`, moved from
+         quality/; `mend` in derive.py, smallcaps.py and
+         make_bold.finalize, `--fix` run once on the four UFOs for the
+         drawn glyphs (35 Regular, 53 Italic, 23 Bold, 74 Bold Italic),
+         each mend proven to draw the same segments; glyph_lint's kinds
+         zero, unsmooth (held at none) and stub (the sliver of this note,
+         renamed: glyph_lint has a sliver; listed). Every generated style
+         came out as HEAD plus the mends, nothing else (scratch runs
+         compared glyph by glyph), once make_bold.rederive counts only the
+         ink's kinds (glyph_lint.INK_KINDS): with all kinds its fault count
+         chose other builds for Ƙ ɭ Ⱳ ⱳ ц щ.loclBGR and ƴ. Uncovered:
+         ʈ.sc's zero segment hid a 5-degree kink at 500,48 (quality list,
+         for the retroflex tails' next pass)) `scripts/quality/degenerate.py` (built, not wired): zero-length
+         segments, lined-up nodes not marked smooth, curves under 16 units
+         between corners. On HEAD: Regular 48 glyphs, Italic 90, Bold 59,
+         Bold Italic 138 (T's 732,1352 among them). The first two are mended
+         exactly (no visible change): a finishing pass in the generators and
+         `--fix` for the Regular, then the lint holds them at zero; slivers
+         into glyph_lint as a kind with its list (some are drawn serif
+         corners). One commit, `make diffenator` over all four styles.
+      2. [x] (runs built 2026-11-27: `curvature.py` reads each run turning one way
+         (lines inside, an inflection ends it) as radius per 10 degrees against
+         the source's run, log((r+100)/(r_src*sx+100)) off its straight trend
+         by 0.7 listed; tests/test_curvature.py; `--sheet`. Bold Italic 108
+         finds in 89 glyphs (the T family among the first ten: 738,1352, r 79
+         against 441), Bold 96 in 79; sheets
+         build/quality/curvature-{BoldItalic,Bold}.pdf; all accepted by the
+         designer 2026-11-27, now baselines curvature-Bold.txt and
+         -BoldItalic.txt that only shrink, tests/test_curvature.py)
+         `scripts/quality/curvature.py` (prototype): curvature jumps at
+         smooth joins (none in T: stroke_bold refits G2) and flat spots
+         inside a curve (T's long bracket piece 0.43 inside against 2.48 at
+         its ends; the Italic's 2.4 at most). Per curve it lists 395 Bold
+         Italic glyphs and, filtered by turn, loses T (its flat piece hardly
+         turns: the turning crowded into its neighbours). Next: read a
+         whole smooth run (bracket to stem) and compare its curvature
+         profile with the source's run; sheet of the top finds for the
+         designer before any list.
+
+From "Assessment in short (2026-11-10)":
+- Regular: release quality. Lowercase stems 164, hairlines 48 (of 2048):
+  a text Didot. Even colour at 9-12 pt.
+- Italic: sound, about 5 % lighter and 5 % narrower than the Regular; the
+  longest quality list (735 entries, 215 kinks, 126 unsmooth joins), mostly
+  inherited from Old Standard, and all of it passes on to the Bold Italic.
+- Bold: sound. Stems x1.59, hairlines x1.15.
+- Bold Italic: usable at text size, the weakest above about 48 pt (638
+  entries: 115 wobbles, 88 kinks).
+- The faults a reader meets first are not in the drawing: kerning copied
+  from the upright into the italics, common pairs unkerned, punctuation
+  collisions, loose tabular figures in running text.
+
+From "Phase 0: close the present state (all done)":
+Model: Sonnet; the CI step with F5.
+
+From "Phase 4: figures (all done)":
+Model: Opus for the default's change in space_figures.py, Sonnet for the rest.
 
 
 Acknowledgements
