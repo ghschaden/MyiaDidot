@@ -2013,12 +2013,23 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       their stems; ratios and heights are design), the turned and
       enlarged forms (ɥ ɯ ɹ, ɴ ɦ.sc). Singles: ʝ ƛ (a diagonal across j,
       λ), ǂ (the click's bars).
-- [ ] The Bold Italic's tone letters are not bold (the designer,
+- [x] The Bold Italic's tone letters are not bold (the designer,
       2026-11-29, build/proofs/samples.pdf p. 6, the IPA line's last four
       signs: ˥˦˧˨˩, U+02E5-02E9): their bars stand as thin as the
-      Italic's. To be reinforced to the Bold Italic's weight (see how the
-      Bold makes them, and whether make_bold takes them as signs or leaves
-      them unweighted).
+      Italic's. Done 2026-12-01. Measured (proofs/2026-12/tone-letters-weight-2026-12-01.pdf):
+      the Regular's already light, stem and tick 64 = 0.58 of its bar `|`
+      (Charis 0.92, Noto Serif 1.10; Libertinus has none), and make_bold,
+      which weights stems by their weight but gives every horizontal the
+      hairline's +8, made the bolds' ticks thinner than their stems (94 /
+      72). The designer chose Charis's ratio: stem and tick of one weight,
+      Regular 98 (0.91 of `|`), Bold 140 (0.87), the italics their
+      uprights slanted (Italic 0.99 of its lighter `|`, Bold Italic 0.94),
+      the ticks evenly spaced (proofs/2026-12/tone-letters-charis-ratio-2026-12-01.pdf,
+      approved). scripts/tone_bars.py draws them from one table
+      (draft_ipa_marks.py reads it); the Regular's redrawn, the Italic
+      generated, the Bold's and Bold Italic's drawn and marked drawn.
+      Not done: Charis joins adjacent tone letters into one contour glyph
+      (a ligature per sequence); Myia sets them side by side.
 - [ ] The Bold Italic's c_t and s_t: the ligatures' connecting hairline
       too fine, it reads as interrupted (the designer, 2026-11-29). To be
       made as heavy as the style's hairlines (see how the stroker takes the

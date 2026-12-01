@@ -4,14 +4,27 @@
 	<advance width="560"/>
 	<outline>
 		<contour>
-			<point x="405" y="-4" type="line"/>
-			<point x="405" y="681" type="line"/>
-			<point x="105" y="681" type="line"/>
-			<point x="105" y="753" type="line"/>
-			<point x="405" y="753" type="line"/>
-			<point x="405" y="1438" type="line"/>
+			<point x="359" y="-4" type="line"/>
+			<point x="359" y="647" type="line"/>
+			<point x="105" y="647" type="line"/>
+			<point x="105" y="787" type="line"/>
+			<point x="359" y="787" type="line"/>
+			<point x="359" y="1438" type="line"/>
 			<point x="499" y="1438" type="line"/>
 			<point x="499" y="-4" type="line"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-01</string>
+				<key>source</key>
+				<string>011c1c656877</string>
+				<key>why</key>
+				<string>tone letters: stem and tick of one weight, 140, 0.9 of the bar as Charis (scripts/tone_bars.py); make_bold gives the ticks only the hairline's +8</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

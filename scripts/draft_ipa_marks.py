@@ -24,6 +24,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tone_bars
 from derive import BIG, draw_path, path_op, rect, rect_path, stroke, to_path
 
 DRAFT_KEY = "org.myiadidot.draft"
@@ -86,7 +87,6 @@ def hollow(outer, inner):
 
 
 MID = (LO + HI) / 2
-TICK = (1402, 1076, 717, 358, 32)  # tone bar levels, extra-high to extra-low
 
 # (glyph name, code point, width, category, anchors, shapes)
 GLYPHS = [
@@ -169,8 +169,9 @@ GLYPHS = [
     ("uniA78B", 0xA78B, 528, "base", [], [part("quotesingle", (1, 0, 0, 1, 0, 1434 - 1518))]),
     ("uniA78C", 0xA78C, 528, "base", [], [part("quotesingle", (1, 0, 0, 1, 0, 884 - 1518))]),
     # tone bars: the stem on the right, a tick to the left at five levels
-    *[(f"uni{0x02E5 + i:04X}", 0x02E5 + i, 560, "base", [],
-       [rects((420, 0, 484, 1434), (120, y - 32, 484, y + 32))]) for i, y in enumerate(TICK)],
+    # (the weight and the levels are tone_bars.py's, which redraws them)
+    *[(f"uni{0x02E5 + i:04X}", 0x02E5 + i, 560, "base", [], [rects(*boxes)])
+      for i, boxes in enumerate(tone_bars.outline(*tone_bars.BOX["Regular"]))],
     # low ring, undertie
     ("uni02F3", 0x02F3, 600, "base", [], [part("ring", (0.85, 0, 0, 0.85, 300 - 0.85 * 440, -440 - 0.85 * 1028 + 0.85 * 0))]),
     ("uni203F", 0x203F, 1000, "base", [], [part("uni032E", (1.6, 0, 0, 1, 500 + 1.6 * 440, 0))]),
