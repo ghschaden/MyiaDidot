@@ -2049,9 +2049,47 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       out there (φ the gap 120-320 and the foot 40-480, ψ the terminal
       60-230), φ +48 for what the fades take (stroke 0.97 of n, gap 62);
       Bold φ the rounder way (data_bold.BOLD_ROUNDER: no slit left to
-      find by weight). Bold φ gap 29 (HEAD 33), ψ's wobble gone. Next: the rest of the "lighter than every reference" list,
-      on a text sheet first; the darker ones (Italic ẞ З Э, Regular э є ω
-      ϖ) likewise; the letters with too few references by eye.
+      find by weight). Bold φ gap 29 (HEAD 33), ψ's wobble gone.
+      Batch 2 (2026-12-01): every remaining line of the summary measured
+      again at HEAD and sorted in three. (a) Reachable and kept as saved
+      (Regular master, Italic drawn): the trial
+      proofs/2026-12/weight-trial-batch2-2026-12-01.pdf and its text sheet
+      weight-trial-text-batch2-2026-12-01.pdf, all approved by the
+      designer; taken: Regular Σ +31, Ɩ +37, ϟ +20, Ϟ +53, G -17, Ɠ
+      -20, ω -25, ϖ -22, ϡ -53; Italic q -17, β -34, ω -17, 2 -39, З -22,
+      Э -56 (marked drawn again; q relevelled after, a 2.1-degree break
+      from rounding). Σ and З faded out
+      at their serifs (reweight.KEEP): weighted whole, Σ's left tip lost
+      its vertical cut and its right spur leaned (the Bold: a 2.9-degree
+      kink, a bracket 5 past), З's bottom serif join ran 5 left past its
+      end (the Bold Italic stroked a knot of nodes there) and its small cap
+      split the top join at 4.8 degrees. Dropped after the first generate:
+      the small ones (0.04 of the ratio each, too little to see), each of
+      which brought a new finding where a generator read it: ℓ +6 (the
+      Bold's loop 18 past its stem), W +10 (the Bold Italic's bracket
+      wobble), ѵ +8 and ĸ +13 (Bold Italic extremes), к +11 (the Bold
+      Italic's drawn қ no longer on it: 20% kept), p -11 (stubs where s_p
+      ү ᵱ ᵽ join its edges, ұ's 20-degree wobble). ꞷ rebuilt too (derive's
+      alias of ω, 1300 -> 1275 with ω): left at its old width, its offset
+      no longer the cut's, so make_italic no longer took it for an alias
+      and gave the Italic ꞷ the Regular's raw anchors (marks over it 176
+      left, found in the shaping report). Not followed, as drawn in their
+      styles (drawn.stale lists them; for the designer's eye): the Bold's
+      Ɩ Ϟ Ɠ, the Italic's Σ G ϖ Ϟ ϟ. Ǥ ₲
+      Ꞷ ꞷ.sc rebuilt by derive.py on the new G and ω (Ǥ ₲ reproduce HEAD
+      exactly from HEAD's G; Ꞷ ꞷ.sc had drifted up to 12 units from their
+      recipe, and the rebuild drops their kink and smooth lines):
+      proofs/2026-12/reweight-batch2-derived-2026-12-01.pdf. Approved but
+      withdrawn on the checks: ǥ (+34 made its stem 192 against g's 161;
+      the reference measure read another stroke, g is in range) and ǀ ǁ ǂ
+      (-18 left them 90 against the bar's 108 they are built from: if the
+      clicks are dark, the bar `|` is the place, a question for the
+      designer). (b) Beyond weight_thick (|amount| 80 or more, as δ):
+      Regular Ɣ ζ ξ τ ϑ ς ϛ γ э є ℵ, Italic Ɣ ʐ ƹ z ẞ ℵ Ɲ ŋ.sc: by eye,
+      a measure reading the wrong stroke or a letter to redraw. (c)
+      Generated, a reweight in the UFO undone by the generators: Regular
+      x.sc s.sc g.sc (smallcaps), Italic ʂ Ҳ Ʒ ʄ I 0 ɉ ɟ ʝ n.sc ʁ and the
+      drafts x.sc w.sc v.sc z.sc: each in its recipe or fit; қ follows к.
 - [ ] The Italic's x.sc: a bump on the right side of the left lower serif
       (the designer, 2026-12-01, seen on proofs/2026-12/weight-trial-2026-12-01.pdf).
       In the committed glyph: the hairline's foot bulges out at about

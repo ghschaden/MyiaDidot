@@ -2573,6 +2573,13 @@
 			<key>public.kern2.Y.sc</key>
 			<integer>-38</integer>
 		</dict>
+		<key>public.kern1.Sigma</key>
+		<dict>
+			<key>uni1F32</key>
+			<integer>4</integer>
+			<key>uni1F33</key>
+			<integer>10</integer>
+		</dict>
 		<key>public.kern1.T</key>
 		<dict>
 			<key>public.kern2.A</key>
@@ -4621,7 +4628,7 @@
 		<key>uni0193</key>
 		<dict>
 			<key>uni0209</key>
-			<integer>70</integer>
+			<integer>60</integer>
 		</dict>
 		<key>uni0194</key>
 		<dict>
@@ -4663,7 +4670,7 @@
 		<key>uni01A9</key>
 		<dict>
 			<key>uni0209</key>
-			<integer>28</integer>
+			<integer>38</integer>
 		</dict>
 		<key>uni01AD</key>
 		<dict>
@@ -5120,7 +5127,7 @@
 			<key>threesuperior</key>
 			<integer>40</integer>
 			<key>uni03E1</key>
-			<integer>100</integer>
+			<integer>102</integer>
 			<key>uni1F32</key>
 			<integer>178</integer>
 			<key>uni1F33</key>
@@ -6442,7 +6449,7 @@
 			<key>public.kern2.Psi</key>
 			<integer>-449</integer>
 			<key>public.kern2.Sigma</key>
-			<integer>-538</integer>
+			<integer>-553</integer>
 			<key>public.kern2.Tau</key>
 			<integer>-219</integer>
 			<key>public.kern2.comma</key>

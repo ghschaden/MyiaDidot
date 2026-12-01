@@ -20,7 +20,6 @@ a.sc zone 1                      # 2026-10-16 known at the start (quality checks
 ae zone 1                        # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 alpha.sc zone 1                  # 2026-10-16 known at the start (quality checks added): top +5 from 1040
 aogonek.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +5 from 1040
-beta stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 204 against 185 (1.10, darker)
 c.sc kink 1                      # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 350,-13 7.9 degrees
 c.sc slant 1                     # 2026-10-16 known at the start (quality checks added): 10.4 degrees, not 15.2
 c.sc smooth 1                    # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Italic); a few units of extreme moved, neighbours kept: 593,1059 2.1 degrees
@@ -61,7 +60,6 @@ n slant 1                        # 2026-10-16 known at the start (quality checks
 n.sc stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 125 against 184 (0.68, lighter)
 o.sc kink 3                      # 2026-10-21 Italic reweighted and tightened: 304,650 2.9 degrees; 94,346 5.9 degrees; 958,653 6.0 degrees
 oe stroke 1                      # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 215 against 185 (1.17, darker)
-omega stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 206 against 185 (1.12, darker)
 omega.sc kink 1                  # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 1045,408 7.0 degrees
 omega.sc slant 1                 # 2026-11-05 italic small caps at their capitals' weight (make_italic.as_capitals; Bold Italic rounds' side white, x.sc fillets): reviewed on the sheet: 17.5 degrees, not 15.2
 oslash.sc kink 3                 # 2026-10-21 Italic reweighted and tightened: 97,356 6.7 degrees; 955,642 6.1 degrees; 304,650 2.9 degrees
@@ -70,7 +68,6 @@ phi.sc smooth 2                  # phase 6, longtail family 3: the Italic's smal
 pi stroke 1                      # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 161 against 183 (0.88, lighter)
 pisymbolgreek stroke 1           # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 206 against 185 (1.12, darker)
 psi.sc kink 11                   # 2026-10-21 Italic reweighted and tightened: 108,901 6.9 degrees; 459,942 5.8 degrees; 372,732 4.6 degrees; 304,520 6.3 degrees; 1001,488 6.7 degrees; 1440,897 4.6 degrees; 1252,836 6.6 degrees; 1151,8
-q stroke 1                       # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 q weight 1                       # 2026-10-16 known at the start (quality checks added): at 442 stem 171 against 195
 q.sc kink 6                      # 2026-11-05 italic small caps at their capitals' weight (make_italic.as_capitals; Bold Italic rounds' side white, x.sc fillets): reviewed on the sheet: 297,272 6.2 degrees; 807,735 5.1 degr
 s stroke 1                       # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 135 against 183 (0.74, lighter)
@@ -216,14 +213,12 @@ uni0416 zone 2                   # 2026-10-16 known at the start (quality checks
 uni0417 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 298 against 222 (1.34, darker)
 uni041A zone 2                   # 2026-10-16 known at the start (quality checks added): bottom -23 from 0; top +26 from 1434
 uni041C zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -23 from 0
-uni042D stroke 1                 # 2026-10-21 Italic reweighted and tightened: uc 220 against 197 (1.11, darker)
 uni042F zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -23 from 0
 uni0430.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +5 from 1040
 uni0431 zone 1                   # 2026-10-16 known at the start (quality checks added): top +13 from 1434
 uni0433 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 154 against 183 (0.84, lighter)
 uni0434 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0436 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 151 against 183 (0.82, lighter)
-uni0437.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 239 against 184 (1.30, darker)
 uni0438 slant 1                  # 2026-10-16 known at the start (quality checks added): 19.7 degrees, not 15.2
 uni0438.sc kink 2                # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 950,931 5.9 degrees; 295,99 6.6 degrees
 uni043A stroke 1                 # 2026-11-12: Italic Greek and Cyrillic lowercase redrawn onto clean nodes (redraw.md), accepted by the designer on proofs/2026-11/bold-italic-cyrillic-followers-2026-11-12.pdf: lc 148 against 167 (0.88, lighte
@@ -275,7 +270,7 @@ uni04E9.sc kink 2                # 2026-10-21 Italic reweighted and tightened: 9
 uni1D71 stroke 1                 # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni1D72 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 209 against 185 (1.13, darker)
 uni1D73 step 1                   # 2026-11-22 phase 6 step D, third batch: the curl ball on the outer edge's normal (derive.curl), ɾ's straight stem, ɬ's belt, ү ʔ splits, ɱ's leg, Bold Italic Ƈ Ɠ hooks at the terminal's edge: 340,50 5
-uni1D74 stroke 1                 # 2026-12-01 reweight (scripts/reweight.py): Regular α ρ φ ψ thick strokes to the references' range, Italic s 6 a; what follows in the bolds (Bold ψ wobble, Bold Italic s_p s_t wobbles from the stroker 
+uni1D74 stroke 1                 # 2026-12-01 reweight (scripts/reweight.py): Regular α ρ φ ψ thick strokes to the references' range, Italic s 6 a; what follows in the bolds (Bold ψ wobble, Bold Italic s_p s_t wobbles from the stroker
 uni1D76 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 79 against 183 (0.43, lighter)
 uni1E9E stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 299 against 222 (1.35, darker)
 uni1FC0.iota extreme 1           # 2026-10-16 known at the start (quality checks added): 1049,1354 5 units past
@@ -304,7 +299,6 @@ uniA78C stroke 1                 # stroke weights against the kind's (scripts/qu
 uniA78C.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 136 against 178 (0.77, lighter)
 uniA7B2 style 1                  # T12 (2026-11-29): Ʝ on the Regular's one stroke by design (the Regular's form, as Charis): closer to the Regular's uniA7B2 (0.77) than to J (0.63)
 uniA7B6 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 245 against 222 (1.10, darker)
-uniA7B7.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 261 against 184 (1.41, darker)
 uogonek slant 1                  # 2026-10-16 known at the start (quality checks added): 19.7 degrees, not 15.2
 uogonek.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +4 from 1040
 v slant 1                        # 2026-10-16 known at the start (quality checks added): 23.5 degrees, not 15.2

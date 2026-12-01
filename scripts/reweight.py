@@ -27,7 +27,8 @@ x-height's middle and slanted back):
 The Regular's letters are the master's (the Bold follows in make_bold);
 the Italic's are drawn letters (org.myiadidot.drawn), marked again after
 this with scripts/drawn.py. Recorded per glyph in lib org.myiadidot.reweighted;
-a glyph recorded already is refused.
+a glyph recorded already is skipped (refused if the table
+now says otherwise), so a later batch runs over the earlier ones.
 """
 
 import argparse
@@ -47,9 +48,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 KEY = "org.myiadidot.reweighted"
 TABLE = {
-    "MyiaDidot-Regular": {"alpha": ("thick", 22), "rho": ("thick", 45), "phi": ("thick", 48),
-                          "psi": ("thick", 28)},
-    "MyiaDidot-Italic": {"s": ("thick", 28), "six": ("thick", -31), "a": ("bowl", 20)},
+    "MyiaDidot-Regular": {
+        # batch 1 (2026-12-01, weight-trial-text-2026-12-01.pdf)
+        "alpha": ("thick", 22), "rho": ("thick", 45), "phi": ("thick", 48), "psi": ("thick", 28),
+        # batch 2 (2026-12-01, weight-trial-batch2-2026-12-01.pdf and its text sheet): heavier
+        "Sigma": ("thick", 31), "uni0196": ("thick", 37),
+        "uni03DF": ("thick", 20), "uni03DE": ("thick", 53),
+        # lighter
+        "G": ("thick", -17), "uni0193": ("thick", -20), "omega": ("thick", -25),
+        "pisymbolgreek": ("thick", -22), "uni03E1": ("thick", -53),
+        # not ǥ (+34 made its stem 192 against g's 161: the reference measure
+        # read another stroke, g is in range) nor ǀ ǁ ǂ (-18 left them 90
+        # against the bar's 108 they are built from: the bar is the place),
+        # nor ℓ (+6: the Bold's loop 18 past its stem for a change nobody sees)
+    },
+    "MyiaDidot-Italic": {
+        # batch 1
+        "s": ("thick", 28), "six": ("thick", -31), "a": ("bowl", 20),
+        # batch 2, lighter
+        "q": ("thick", -17), "beta": ("thick", -34), "omega": ("thick", -17),
+        "two": ("thick", -39), "uni0417": ("thick", -22), "uni042D": ("thick", -56),
+        # not the small ones (0.04 of the ratio each), every one a new finding
+        # where the generators read it: W +10 (the Bold Italic's bracket
+        # wobbles), ѵ +8 and ĸ +13 (Bold Italic extremes), к +11 (the Bold
+        # Italic's drawn қ no longer on it), p -11 (stubs where s_p ү ᵱ ᵽ
+        # join its edges, ұ's wobble)
+    },
 }
 # places where the weight fades out, (x, y, r0, r1) in the glyph's own
 # frame: none within r0, all beyond r1, eased between (a node's handles
@@ -66,6 +90,18 @@ KEEP = {
         # ψ: the right arm's terminal (thick, its arm thin: weighted whole
         # its outer handle went 22 out past the arm, a shoulder under it)
         "psi": [(1110, 850, 60, 230)],
+        # Σ (batch 2): the lower arm's two ends, the left tip's vertical cut
+        # (114,0-35: weighted it slanted, the Bold's tip a 2.9-degree kink)
+        # and the right spur's outer edge (leaning; the Bold's bracket 5
+        # past its end)
+        "Sigma": [(114, 18, 40, 160), (1150, 300, 90, 220), (1164, 0, 40, 160), (1164, 439, 40, 160)],
+    },
+    "MyiaDidot-Italic": {
+        # З (batch 2): where the serifs meet the bowl, the bottom's inner
+        # curve (170,240-190,297: weighted it ran 5 left past its end, an
+        # S the Bold Italic stroked into a knot of nodes) and the top's
+        # (466,1500-517,1382: its small cap split there, 4.8 degrees)
+        "uni0417": [(180, 270, 50, 170), (470, 1440, 60, 170)],
     },
 }
 
@@ -206,8 +242,11 @@ def main():
 
     done, deltas = {}, {}
     for name, (op, amount) in table.items():
-        if KEY in font[name].lib:
-            sys.exit(f"{name}: reweighted already ({font[name].lib[KEY]})")
+        rec = font[name].lib.get(KEY)
+        if rec:  # an earlier batch: skipped as it stands, never weighted twice
+            if (rec.get("op"), rec.get("amount")) != (op, amount):
+                sys.exit(f"{name}: reweighted already ({rec}), the table says {op} {amount:+}")
+            continue
         before = sides(font, font[name])
         new = reweighted(font, name, op, amount, KEEP.get(Path(args.ufo).stem, {}).get(name, ()))
         after = sides(font, new)

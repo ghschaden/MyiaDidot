@@ -1,6 +1,5 @@
 # Known scripts/quality/checks.py findings (glyph kind count); fixing one = deleting its line.
 Cedilla smooth 1                 # 2026-10-16 known at the start (quality checks added): 329,-430 2.2 degrees
-G stroke 1                       # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 231 against 208 (1.11, darker)
 J zone 1                         # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 R zone 1                         # 2026-10-16 known at the start (quality checks added): bottom -16 from 0
 Sigma stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 122 against 208 (0.59, lighter)
@@ -42,13 +41,11 @@ longs_longs_k kink 1             # 2026-11-08 ligatures: tt (dlig), ſſb ſſh 
 nine smooth 1                    # 2026-10-16 known at the start (quality checks added): 365,183 2.1 degrees
 nu zone 1                        # 2026-10-16 known at the start (quality checks added): bottom -24 from 0
 oe stroke 1                      # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 219 against 182 (1.20, darker)
-omega stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 204 against 182 (1.12, darker)
 one stroke 1                     # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 184 against 208 (0.88, lighter)
 ordfeminine smooth 1             # 2026-10-16 known at the start (quality checks added): 261,1328 4.0 degrees
 oslash zone 2                    # 2026-10-16 known at the start (quality checks added): bottom -24 from 0; top +24 from 884
 phi zone 1                       # 2026-10-16 known at the start (quality checks added): top +24 from 884
 pi stroke 1                      # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 135 against 164 (0.82, lighter)
-pisymbolgreek stroke 1           # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 202 against 182 (1.11, darker)
 rhosymbolgreek stroke 1          # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 115 against 164 (0.70, lighter)
 s.sc stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 150 against 176 (0.85, lighter)
 seven stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 132 against 208 (0.64, lighter)
@@ -77,7 +74,6 @@ u1D516 kink 1                    # 2026-10-16 known at the start (quality checks
 u1D516 stroke 1                  # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 458 against 231 (1.98, darker)
 uni0190 kink 3                   # 2026-10-16 known at the start (quality checks added): 986,1280 6.8 degrees; 198,969 3.6 degrees; 171,498 3.2 degrees
 uni0190 zone 1                   # 2026-10-16 known at the start (quality checks added): top +18 from 1434
-uni0193 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 231 against 208 (1.11, darker)
 uni0194 kink 1                   # 2026-10-16 known at the start (quality checks added): 828,-500 1.2 degrees
 uni0194 smooth 1                 # 2026-10-16 known at the start (quality checks added): 1223,1425 2.3 degrees
 uni0194 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 79 against 208 (0.38, lighter)
@@ -187,12 +183,6 @@ uni2C6D step 1                   # 2026-10-27 step check added (checks.py step):
 uni2C72 smooth 1                 # 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 1882,1260 2.1 degrees
 uniA78C stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 112 against 164 (0.68, lighter)
 uniA78C.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 105 against 176 (0.60, lighter)
-uniA7B6 kink 5                   # 2026-10-16 known at the start (quality checks added): 465,1457 5.6 degrees; 866,1071 6.7 degrees; 1212,1465 5.1 degrees; 1217,-28 1.1 degrees; 533,-25 1.2 degrees
-uniA7B6 smooth 1                 # 2026-10-16 known at the start (quality checks added): 622,97 2.4 degrees
-uniA7B6 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 259 against 231 (1.12, darker)
-uniA7B7.sc kink 1                # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Regular); a few units of extreme moved, neighbours kept: 373,1059 3.3 degrees
-uniA7B7.sc smooth 2              # 2026-10-16 known at the start (quality checks added): 712,780 2.6 degrees; 1005,964 2.3 degrees
-uniA7B7.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 219 against 196 (1.12, darker)
 uniA7CB kink 2                   # 2026-10-16 known at the start (quality checks added): 722,-28 2.4 degrees; 321,1276 2.2 degrees
 uniA7CB smooth 1                 # 2026-10-16 known at the start (quality checks added): 1144,1392 2.7 degrees
 uogonek.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
