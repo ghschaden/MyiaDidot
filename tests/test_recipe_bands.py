@@ -310,3 +310,31 @@ def test_top_hook_on_its_stem(italic, bold_italic, style, ch):
     (ga, gb), (ba, bb) = rows
     assert abs(ga - ba) <= TOL and abs(gb - bb) <= TOL, (
         f"{ch}: its stem's edges move {ga:.1f}, {gb:.1f} from {y0} to {y1}, {base}'s {ba:.1f}, {bb:.1f}")
+
+
+# Stroke on a bottom stroke (family 7, 2026-12-01): the curls at the
+# baseline of c z s leave the base's bottom stroke where it lies, its
+# bottom edge within TOL of the base's at the curl's start, read upright
+# this far right of both letters' left edge at 450. Copied, the Italic's
+# ʐ began 138 thick on z's 117 (z's width taken unscaled), its turn's
+# inner edge 21 under z's, a nub at the corner; the Bold Italic's ɕ loop
+# 7 under c's. ʑ's start lies under its tail; the Bold Italic's ʐ is drawn.
+CURLS = {("Italic", "ɕ"): ("c", 420), ("Italic", "ʐ"): ("z", 240), ("Italic", "ʂ"): ("s", 140),
+         ("BoldItalic", "ɕ"): ("c", 460), ("BoldItalic", "ʂ"): ("s", 220)}
+
+
+@pytest.mark.parametrize("style,ch", sorted(CURLS))
+def test_curl_on_its_bottom_stroke(italic, bold_italic, style, ch):
+    font = italic if style == "Italic" else bold_italic
+    base, off = CURLS[style, ch]
+    cmap = {u: g.name for g in font for u in g.unicodes}
+    rows = []
+    for c in (ch, base):
+        name = derive.resolve(cmap, c)
+        up = ufoLib2.Font()
+        up[name] = font[name].copy()
+        shear(up[name], -math.tan(math.radians(-font.info.italicAngle)))
+        x = derive.stems_at(up, name, 450)[0][0] + off
+        rows.append(next(r for r in derive.vertical_runs(up, name, x) if r[1] > -60 and r[0] < 60))
+    (g0, _), (b0, _) = rows
+    assert abs(g0 - b0) <= TOL, f"{ch}: its bottom edge {g0:.0f} at the curl's start, {base}'s {b0:.0f}"

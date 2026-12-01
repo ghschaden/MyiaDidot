@@ -1940,6 +1940,25 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
          fails the Italic's four by 4-6). Family 6 done; next, family 7.
       7. Curls at the baseline of c z s: ɕ ʑ ʐ ʂ, both italics (the
          terminal's position and the stroke under it).
+         2026-12-01 (sheet approved by the designer:
+         proofs/2026-12/curls-measured-2026-12-01.pdf): recipe_bands.Stroke
+         on the base's bottom stroke read upward (across, pick 0) where the
+         curl leaves it (data_italic loop_c loop_z hook_z hook_s,
+         data_bold_italic loop_c loop_z hook_z). Stale found: the Italic's ʐ
+         copied z's width (117) unscaled, drawn 138, centred 9 low: its
+         turn's inner edge 21 under z's, a nub at the corner (now z's own
+         thickness, centre 44); the Bold Italic's ɕ loop centred at 10 on
+         c's -9..42, its outer edge 7 under c's; its ʐ 21 low and 26 thin,
+         a sag of 11 under z's before the turn, but marked drawn
+         (2026-11-08): kept, its recipe reads z for when it is not (the
+         designer: leave it). ʑ: the polygon's root on z's edges at the cut
+         (copied 8 below, 26 under the Bold Italic's top): under the tail.
+         ʂ pure in the Italic; the Bold Italic's, rebuilt from the Italic's
+         recipe on its own s (7 higher), got its stem's top from the turn's
+         end (a fixed -70 left a sliver). Kept as design (the designer):
+         the Italic ɕ's loop hairline (64 on c's 41: a point at the
+         counter's lower right). test_curl_on_its_bottom_stroke (HEAD fails
+         the Italic's ʐ, the Bold Italic's ɕ). Family 7 done; next, family 8.
       8. Currency strokes: ₮ ₸ ₵ ₲ ₡ ₿ ₩ ₫ ₴ (stem centres and letter
          extents; ₮ "centred on the Italic's stem, 650").
       Probably nothing to read: the curl recipes that find their stroke

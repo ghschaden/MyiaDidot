@@ -352,6 +352,71 @@ def hook_w_arm(l, r, l2, r2, t):
              ("curl", {"at": ("pt", round(c + (at - 900) * k, 1), at, w), "dir": d, "turn": "cw",
                        "r": (160, 150), "sweep": 210, "ball": 75, "t": (w, 52), "lead": 10}, (0, 0), (1, 1, 0, 0))])
 
+
+# Family 7 (2026-12-01): the curls at the baseline of c z s, the base's
+# bottom stroke read upward at the x where the curl leaves it (Stroke's
+# across, pick 0); what is the curl's own (its radii, the loop's
+# hairline, the tail through it) stays a number
+
+def loop_c(l, r, t):
+    """ɕ: c's bottom stroke (read at 550) runs on into a loop from its
+    centre, an upright tail through it (copied: 12 on a stroke of -10..32)"""
+    return ([(560, -10000, 10000, 400)],
+            [("curl", {"at": ("pt", 550, round((l + r) / 2, 1), 50), "dir": 10, "turn": "ccw",
+                       "r": (100, 130), "sweep": 270, "ball": 36, "t": (90, 50)},
+              (0, 0), (1, 1, 0, 0)),
+             ("line", ((433, 150), (433, -200), 90), (0, 0), (1, 1, 0, 0))])
+
+
+def loop_z(l, r, t):
+    """ʑ: z's bottom stroke (read at the cut, 600) run on from its edges,
+    thinning into a small loop at its end, an upright tail down through
+    the loop's left side (copied: -23..106 on a stroke of -15..103, 8
+    below it, inside the tail)"""
+    l, r = round(l, 1), round(r, 1)
+    return ([(600, -10000, 10000, 400)],
+            [("poly", [(560, l), (600, l), ((630, -18), (660, -14), (690, -12)),
+                       (690, 52), ((660, 62), (630, 84), (600, r)), (560, r)],
+              (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", 680, 20, 50), "dir": 3, "turn": "ccw",
+                       "r": (95, 115), "sweep": 270, "ball": 30, "t": (90, 50), "lead": 10},
+              (0, 0), (1, 1, 0, 0)),
+             ("line", ((578, 140), (578, -200), 92), (0, 0), (1, 1, 0, 0))])
+
+
+def hook_z(l, r, t):
+    """ʐ: z's bottom stroke (read at the cut, 600) turning down from its
+    centre at its own thickness into a stem that hooks right (copied: 35
+    and 117, z's width unscaled, drawn 138: the turn's inner edge 20 under
+    z's, a nub at the corner)"""
+    y = round((l + r) / 2, 1)
+    return ([(600, -10000, 10000, 400)],
+            [("curl", {"at": ("pt", 600, y, t), "dir": 0, "turn": "cw",
+                       "r": (90, 90), "sweep": 90, "ball": 30, "t": (110, t)},
+              (0, 0), (1, 1, 0, 0)),
+             ("line", ((690, -20), (690, -330), 110), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", 690, -330, 110), "dir": 270, "turn": "ccw",
+                       "r": (135, 95), "sweep": 150, "ball": 60, "t": (110, 40)},
+              (0, 0), (1, 1, 0, 0))])
+
+
+def hook_s(l, r, t):
+    """ʂ: s's bottom stroke (read at the cut, 435, where it runs level)
+    turning down at the left from its centre at its own thickness into an
+    upright stem that hooks right, as ʐ's (copied 4 and 30 on -15..23:
+    pure). The stem from 6 above where the turn ends (its 80 below the
+    start): the Bold Italic rebuilds this on its own s, 7 higher, and a
+    fixed -70 left a sliver between them"""
+    y = round((l + r) / 2, 1)
+    return ([(-10000, -10000, 435, 360)],
+            [("curl", {"at": ("pt", 435, y, t), "dir": 180, "turn": "ccw",
+                       "r": (145, 80), "sweep": 90, "ball": 30, "t": (110, t)},
+              (0, 0), (1, 1, 0, 0)),
+             ("line", ((290, round(y - 74)), (290, -330), 110), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", 290, -330, 110), "dir": 270, "turn": "ccw",
+                       "r": (135, 95), "sweep": 150, "ball": 60, "t": (110, 40)},
+              (0, 0), (1, 1, 0, 0))])
+
 # where a recipe's straight piece meets an italic stroke that leans or
 # curves (ɰ ɱ ɳ: a leg running on into a descender; ⱳ: the arm into its
 # curl), the join faired between these heights (derive.fair_joins): the
@@ -579,34 +644,16 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                                         [("o", (-BIG, -BIG, 440, BIG), (0, 0), (1, 1, -20, 0))])),
                   # c's bottom stroke runs on into a loop, an upright tail
                   # through it; s's turns down at the left and hooks right
-                  "ɕ": ("attach", "c", ("x", [(560, -BIG, BIG, 400)],
-                                        [("curl", {"at": ("pt", 550, 12, 50), "dir": 10, "turn": "ccw",
-                                                   "r": (100, 130), "sweep": 270, "ball": 36, "t": (90, 50)},
-                                          (0, 0), (1, 1, 0, 0)),
-                                         ("line", ((433, 150), (433, -200), 90), (0, 0), (1, 1, 0, 0))])),
+                  "ɕ": ("attach", "c", Stroke("c", 550, loop_c, across=True, pick=0, frame="x")),
                   # z's bottom stroke runs on (its rising end cut away), thinning
                   # into a small loop at its end, an upright tail down through
                   # the loop's left side (as the Regular's)
-                  "ʑ": ("attach", "z", ("x", [(600, -BIG, BIG, 400)],
-                                        [("poly", [(560, -23), (600, -21), ((630, -18), (660, -14), (690, -12)),
-                                                   (690, 52), ((660, 62), (630, 84), (600, 106)), (560, 106)],
-                                          (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 680, 20, 50), "dir": 3, "turn": "ccw",
-                                                   "r": (95, 115), "sweep": 270, "ball": 30, "t": (90, 50), "lead": 10},
-                                          (0, 0), (1, 1, 0, 0)),
-                                         ("line", ((578, 140), (578, -200), 92), (0, 0), (1, 1, 0, 0))])),
+                  "ʑ": ("attach", "z", Stroke("z", 600, loop_z, across=True, pick=0, frame="x")),
                   # z's bottom stroke, where it turns up, turns down instead into a
                   # stem that hooks to the right (as the Regular's and Charis's ʐ),
                   # the stem 110 as tuned (0.85 of the weighted n), run up
                   # into the stroke so the inner corner is the two edges meeting
-                  "ʐ": ("attach", "z", ("x", [(600, -BIG, BIG, 400)],
-                                        [("curl", {"at": ("pt", 600, 35, 117), "dir": 0, "turn": "cw",
-                                                   "r": (90, 90), "sweep": 90, "ball": 30, "t": (110, 117)},
-                                          (0, 0), (1, 1, 0, 0)),
-                                         ("line", ((690, -20), (690, -330), 110), (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 690, -330, 110), "dir": 270, "turn": "ccw",
-                                                   "r": (135, 95), "sweep": 150, "ball": 60, "t": (110, 40)},
-                                          (0, 0), (1, 1, 0, 0))])),
+                  "ʐ": ("attach", "z", Stroke("z", 600, hook_z, across=True, pick=0, frame="x")),
                   # ʂ (T12, 2026-11-29, as the Regular's and Charis's): s's bottom
                   # stroke, where it runs level, turns down at the left into an
                   # upright stem below the baseline that hooks to the right, as
@@ -614,14 +661,7 @@ ITALIC_RECIPES = {"₮": ("lines", "T", ("c", 64, [((400, 380), (900, 620)), ((4
                   # down and round, out past s on the left. Its start on s's
                   # stroke at the cut (-15..23): 30, the hairline scale making it 38
                   # (36 stood 46, a step on both edges, the designer)
-                  "ʂ": ("attach", "s", ("x", [(-BIG, -BIG, 435, 360)],
-                                        [("curl", {"at": ("pt", 435, 4, 30), "dir": 180, "turn": "ccw",
-                                                   "r": (145, 80), "sweep": 90, "ball": 30, "t": (110, 30)},
-                                          (0, 0), (1, 1, 0, 0)),
-                                         ("line", ((290, -70), (290, -330), 110), (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 290, -330, 110), "dir": 270, "turn": "ccw",
-                                                   "r": (135, 95), "sweep": 150, "ball": 60, "t": (110, 40)},
-                                          (0, 0), (1, 1, 0, 0))])),
+                  "ʂ": ("attach", "s", Stroke("s", 435, hook_s, across=True, pick=0, frame="x")),
                   # the stroke across the tail higher, where the tail is
                   "ʝ": ("attach", "j", ("x", [], [("line", ((-20, -400), (580, -110), 50), (0, 0), (1, 1, 0, 0))])),
                   # l on a straight stem to the baseline, Old Standard's ʒ beside

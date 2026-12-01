@@ -324,6 +324,52 @@ def hook_w_arm_sc(l, r, l2, r2, t):
              ("curl", {"at": ("pt", round(c + (at - 600) * k, 1), at, w), "dir": d, "turn": "cw",
                        "r": (135, 125), "sweep": 210, "ball": 58, "t": (w, 42), "lead": 10}, (0, 0), (1, 1, 0, 0))])
 
+
+# Family 7 (2026-12-01): the curls at the baseline of c z, as the
+# Italic's (data_italic.loop_c): the base's bottom stroke read upward
+# where the curl leaves it; drawn at (1, 1), so t is its width
+
+def loop_c(l, r, t):
+    """ɕ: c's bottom stroke (read at 600) runs on into the loop from its
+    centre, at the Bold Italic's weight (copied: 10 on a stroke of
+    -9..42, the loop's outer edge 7 under c's)"""
+    return ([(525, -10000, 10000, 400)],
+            [("curl", {"at": ("pt", 600, round((l + r) / 2, 1), 60), "dir": 10, "turn": "ccw",
+                       "r": (150, 150), "sweep": 270, "ball": 55, "t": (160, 60), "lead": 35},
+              (0, 0), (1, 1, 0, 0)),
+             ("line", ((445, 180), (445, -200), 160), (0, 0), (1, 1, 0, 0))])
+
+
+def loop_z(l, r, t):
+    """ʑ: z's bottom stroke (read at the cut, 600) run on from its edges,
+    thinning into the loop (copied: the Italic's -23..108 on a stroke of
+    -14..134: inside the tail, the run-on 26 under z's top)"""
+    l, r = round(l, 1), round(r, 1)
+    return ([(600, -10000, 10000, 400)],
+            [("poly", [(560, l), (600, l), ((630, -21), (660, -18), (690, -15)),
+                       (690, 55), ((660, 66), (630, 88), (600, r)), (560, r)],
+              (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", 680, 20, 70), "dir": 3, "turn": "ccw",
+                       "r": (125, 135), "sweep": 270, "ball": 40, "t": (150, 70), "lead": 10},
+              (0, 0), (1, 1, 0, 0)),
+             ("line", ((555, 200), (555, -200), 152), (0, 0), (1, 1, 0, 0))])
+
+
+def hook_z(l, r, t):
+    """ʐ: z's bottom stroke (read at the cut, 660) turning down from its
+    centre at its own thickness into the stem (copied: 40 and 125 on a
+    stroke of -15..137, 151: the turn's lower edge 11 under z's from
+    the cut back, a sag)"""
+    y = round((l + r) / 2, 1)
+    return ([(660, -10000, 10000, 400)],
+            [("curl", {"at": ("pt", 660, y, t), "dir": 0, "turn": "cw",
+                       "r": (150, 120), "sweep": 90, "ball": 30, "t": (225, t)},
+              (0, 0), (1, 1, 0, 0)),
+             ("line", ((810, -60), (810, -300), 225), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", 810, -300, 225), "dir": 270, "turn": "ccw",
+                       "r": (180, 140), "sweep": 150, "ball": 95, "t": (225, 60)},
+              (0, 0), (1, 1, 0, 0))])
+
 ITALIC_BOLD_RECIPES = {
     # ʉ: the bar on the Bold Italic's u (ITALIC_BOLD_REBUILD) as heavy and
     # long as emboldened, as ɨ's: the Italic's 56 and AY, its overhang
@@ -705,33 +751,15 @@ ITALIC_BOLD_RECIPES = {
     "ɱ": ("attach", "m", ("x", [(1150, -10000, 10000, 200), (1490, -10000, 10000, 450)],
                           [("uni0237", (-10000, -10000, 10000, 210), (442.5, 200), (229 / 241, 1, 1317.5, 200))])),
     # ʐ: the Italic's, its stem 225 (0.85 of n) and the turns opened to suit
-    "ʐ": ("attach", "z", ("x", [(660, -10000, 10000, 400)],
-                          [("curl", {"at": ("pt", 660, 40, 125), "dir": 0, "turn": "cw",
-                                     "r": (150, 120), "sweep": 90, "ball": 30, "t": (225, 125)},
-                            (0, 0), (1, 1, 0, 0)),
-                           ("line", ((810, -60), (810, -300), 225), (0, 0), (1, 1, 0, 0)),
-                           ("curl", {"at": ("pt", 810, -300, 225), "dir": 270, "turn": "ccw",
-                                     "r": (180, 140), "sweep": 150, "ball": 95, "t": (225, 60)},
-                            (0, 0), (1, 1, 0, 0))])),
+    # (z's bottom stroke read: recipe_bands.Stroke, family 7)
+    "ʐ": ("attach", "z", Stroke("z", 660, hook_z, across=True, pick=0, frame="x")),
     # ʑ: the Italic's: the bottom stroke run on (its rising end cut away),
     # thinning into a small loop at its end, an upright tail down through
     # the loop's left side
-    "ʑ": ("attach", "z", ("x", [(600, -10000, 10000, 400)],
-                          [("poly", [(560, -20), (600, -23), ((630, -21), (660, -18), (690, -15)),
-                                     (690, 55), ((660, 66), (630, 88), (600, 108)), (560, 108)],
-                            (0, 0), (1, 1, 0, 0)),
-                           ("curl", {"at": ("pt", 680, 20, 70), "dir": 3, "turn": "ccw",
-                                     "r": (125, 135), "sweep": 270, "ball": 40, "t": (150, 70), "lead": 10},
-                            (0, 0), (1, 1, 0, 0)),
-                           ("line", ((555, 200), (555, -200), 152), (0, 0), (1, 1, 0, 0))])),
+    "ʑ": ("attach", "z", Stroke("z", 600, loop_z, across=True, pick=0, frame="x")),
     # ɕ: the Italic's, its loop and tail at the Bold Italic's weight, c cut
     # at the tail, the loop alone the bottom (as ʑ)
-    "ɕ": ("attach", "c", ("x", [(525, -10000, 10000, 400)],
-                          [("curl", {"at": ("pt", 600, 10, 60), "dir": 10, "turn": "ccw",
-                                     "r": (150, 150), "sweep": 270, "ball": 55, "t": (160, 60),
-                                     "lead": 35},
-                            (0, 0), (1, 1, 0, 0)),
-                           ("line", ((445, 180), (445, -200), 160), (0, 0), (1, 1, 0, 0))])),
+    "ɕ": ("attach", "c", Stroke("c", 600, loop_c, across=True, pick=0, frame="x")),
     # ɞ: the Italic's (ɜ closed by the left half of o), joined at x=440,
     # where o's and ɜ's strokes meet at one height; the half 80 further left
     # than there, so o's stem, twice as heavy, leaves the counters open (its
