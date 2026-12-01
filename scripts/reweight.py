@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""Letters whose main stroke stood outside the references' range, reweighted.
+
+    python scripts/reweight.py UFO [--dry-run]
+
+The stroke clusters of the quality lists (docs/claude/longtail.md family 5)
+measured against the reference fonts with the check's own measure
+(2026-12-01): a letter lighter (or heavier) than every reference that has
+it gets its thick strokes moved to about the lightest (heaviest) one, its
+hairlines and thin strokes as they are, and keeps its side bearings (the
+advance grows or shrinks by what the ink did; composites built on it at
+no offset follow, respace.sidebearings). Chosen by the designer on text
+sheets (proofs/2026-12/weight-trial-text-2026-12-01.pdf,
+italic-a-weight-2026-12-01.pdf); not δ (the measure reads a stroke the
+operation cannot reach) and not the Regular's old-style 3 8
+(lighten_figures.py's weight kept).
+
+Operations, in the style's upright frame (the Italic set upright about the
+x-height's middle and slanted back):
+
+    thick   make_italic.weight_thick: the thick strokes AMOUNT heavier
+            (negative: lighter), none below 80 units, all above 120
+    bowl    the Italic a's bowl left of its counter's middle AMOUNT heavier
+            (make_italic.lighten_a's operation, the other way: lighten_a
+            took 40 off on 2026-10-21, this gives 20 back)
+
+The Regular's letters are the master's (the Bold follows in make_bold);
+the Italic's are drawn letters (org.myiadidot.drawn), marked again after
+this with scripts/drawn.py. Recorded per glyph in lib org.myiadidot.reweighted;
+a glyph recorded already is refused.
+"""
+
+import argparse
+import copy
+import math
+import sys
+from datetime import date
+from pathlib import Path
+
+import ufoLib2
+from fontTools.misc.roundTools import otRound
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import RecordingPen
+from fontTools.pens.transformPen import TransformPen
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+KEY = "org.myiadidot.reweighted"
+TABLE = {
+    "MyiaDidot-Regular": {"alpha": ("thick", 22), "rho": ("thick", 45), "phi": ("thick", 48),
+                          "psi": ("thick", 28)},
+    "MyiaDidot-Italic": {"s": ("thick", 28), "six": ("thick", -31), "a": ("bowl", 20)},
+}
+# places where the weight fades out, (x, y, r0, r1) in the glyph's own
+# frame: none within r0, all beyond r1, eased between (a node's handles
+# take its factor, so a smooth node stays smooth). Where a thick part meets
+# a thin one or a narrow white, a full weight on one side only steps the
+# edge or closes the white, and the Bold makes it worse (2026-12-01):
+KEEP = {
+    "MyiaDidot-Regular": {
+        # φ: the white between the left loop's terminal and the stem (67
+        # units, 39 weighted whole; the Bold's closed), and the stem's foot
+        # at the bowl (the more slanted stem met it with a corner, a notch
+        # in the Bold)
+        "phi": [(460, 785, 120, 320), (515, 330, 40, 480)],
+        # ψ: the right arm's terminal (thick, its arm thin: weighted whole
+        # its outer handle went 22 out past the arm, a shoulder under it)
+        "psi": [(1110, 850, 60, 230)],
+    },
+}
+
+
+def sides(font, g):
+    bp = BoundsPen(font)
+    g.draw(bp)
+    return bp.bounds[0], g.width - bp.bounds[2]
+
+
+def faded(old, new, keep):
+    """new's points pulled back toward old's where KEEP fades the weight out"""
+    def w_at(x, y):
+        w = 1.0
+        for kx, ky, r0, r1 in keep:
+            t = min(1.0, max(0.0, (math.dist((x, y), (kx, ky)) - r0) / (r1 - r0)))
+            w = min(w, t * t * (3 - 2 * t))
+        return w
+
+    for ca, cb in zip(old.contours, new.contours, strict=True):
+        pa, pb = ca.points, cb.points
+        n = len(pa)
+        for i, (a, b) in enumerate(zip(pa, pb, strict=True)):
+            k = i if a.type else next(j % n for j in (i - 1, i + 1) if pa[j % n].type)
+            w = w_at(pa[k].x, pa[k].y)
+            b.x, b.y = a.x + w * (b.x - a.x), a.y + w * (b.y - a.y)
+
+
+def reweighted(font, name, op, amount, keep=()):
+    """the glyph's contours, reweighted, as a new glyph (components kept)"""
+    from make_italic import weight_thick
+
+    slant = math.tan(math.radians(-(font.info.italicAngle or 0)))
+    y0 = font.info.xHeight / 2
+    g = font[name]
+    rec = RecordingPen()
+    for c in g.contours:
+        c.draw(TransformPen(rec, (1, 0, -slant, 1, slant * y0, 0)))
+    if op == "thick":
+        out = weight_thick(rec, amount)
+    elif op == "bowl":
+        from derive import embolden
+        from smallcaps import ink_slice
+
+        up = ufoLib2.Font()
+        a = ufoLib2.objects.Glyph(name=name, width=g.width)
+        rec.replay(a.getPen())
+        up.layers.defaultLayer.insertGlyph(a, name)
+        xs = ink_slice(up, name, font.info.xHeight / 2)
+        cut = (xs[1] + xs[2]) / 2  # the counter's middle
+        out = embolden(rec, amount, 0, lambda x, y, inward: 1.0 if x < cut else 0.0)
+    else:
+        raise ValueError(op)
+    new = copy.deepcopy(g)
+    new.clearContours()
+    out.draw(TransformPen(new.getPen(), (1, 0, slant, 1, -slant * y0, 0)))
+    if keep:
+        faded(g, new, keep)
+    for c in new.contours:  # plain ints, rounded as RoundingPen rounds (numpy floats empty an outline at normalizing)
+        for p in c.points:
+            p.x, p.y = int(otRound(float(p.x))), int(otRound(float(p.y)))
+    mend_bends(new)
+    return new
+
+
+def mend_bends(glyph):
+    """the curves that the moved nodes left bending the other way a little
+    at one end (redraw.wrong_turn: a node moves out more than its handle's
+    far end, 2026-12-01: the Italic a 2.3 degrees, s 1.4, ρ 1.0) drawn back
+    one way by redraw.one_bend (the far handle shortened along its own
+    direction: the tangents, and so the smooth nodes, as they were).
+    Returns the curves mended."""
+    import numpy as np
+    from redraw import one_bend, wrong_turn
+
+    mended = 0
+    for c in glyph.contours:
+        pts = c.points
+        n = len(pts)
+        for i, p in enumerate(pts):
+            if p.type != "curve":
+                continue
+            seg = [pts[(i - 3) % n], pts[(i - 2) % n], pts[(i - 1) % n], p]
+            if seg[1].type or seg[2].type:
+                continue
+            ctrl = np.array([(q.x, q.y) for q in seg], float)
+            if wrong_turn(ctrl) is None:
+                continue
+            t0 = (ctrl[1] - ctrl[0]) / np.linalg.norm(ctrl[1] - ctrl[0])
+            t3 = (ctrl[3] - ctrl[2]) / np.linalg.norm(ctrl[3] - ctrl[2])
+            fixed = one_bend(ctrl, t0, t3)
+            for q, (x, y) in zip(seg[1:3], fixed[1:3]):
+                q.x, q.y = int(round(float(x))), int(round(float(y)))
+            mended += 1
+    return mended
+
+
+def marks_follow(font, name, shift):
+    """the glyph's anchors, and the marks of the composites built on it (at
+    no offset, composites on composites too), moved by shift: the ink's
+    centre moves where the weight grew more on one side than the other
+    (ρ's stem 22 out on the left, its bowl 4 on the right: -9), and a mark
+    sits over the ink, not over the old side bearing (2026-12-01: the
+    accents over ρ stood 9 right, over α 5.5 left)"""
+    if not shift:
+        return []
+    for a in font[name].anchors:
+        a.x += shift
+    built, grown = {name}, True
+    while grown:
+        grown = False
+        for g in font:
+            if g.name in built or not g.components or g.contours:
+                continue
+            if any(c.baseGlyph in built and abs(c.transformation[4]) < 1 and abs(c.transformation[5]) < 1
+                   for c in g.components):
+                built.add(g.name)
+                grown = True
+                for c in g.components:
+                    if c.baseGlyph not in built:
+                        xx, xy, yx, yy, dx, dy = c.transformation
+                        c.transformation = (xx, xy, yx, yy, dx + shift, dy)
+                for a in g.anchors:
+                    a.x += shift
+    return sorted(built - {name})
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("ufo")
+    ap.add_argument("--dry-run", action="store_true", help="measure and say, change nothing")
+    args = ap.parse_args()
+    font = ufoLib2.Font.open(args.ufo)
+    table = TABLE.get(Path(args.ufo).stem)
+    if not table:
+        sys.exit(f"{args.ufo}: nothing to reweight")
+    from respace import sidebearings
+
+    done, deltas = {}, {}
+    for name, (op, amount) in table.items():
+        if KEY in font[name].lib:
+            sys.exit(f"{name}: reweighted already ({font[name].lib[KEY]})")
+        before = sides(font, font[name])
+        new = reweighted(font, name, op, amount, KEEP.get(Path(args.ufo).stem, {}).get(name, ()))
+        after = sides(font, new)
+        dl, dr = round(before[0] - after[0]), round(before[1] - after[1])
+        print(f"{name:8} {op} {amount:+}: sides {before[0]:.0f} {before[1]:.0f} -> {after[0]:.0f} {after[1]:.0f}, "
+              f"kept ({dl:+} {dr:+}): advance {font[name].width} -> {font[name].width + dl + dr}")
+        if args.dry_run:
+            continue
+        font.layers.defaultLayer.insertGlyph(new, name, overwrite=True)
+        # the ink's centre moved by half what its two sides moved
+        marks_follow(font, name, otRound(((after[0] - before[0]) + (before[1] - after[1])) / 2))
+        font[name].lib[KEY] = {"date": date.today().isoformat(), "op": op, "amount": amount}
+        deltas[name] = (dl, dr)
+        done[name] = amount
+    if args.dry_run:
+        return
+    moved = sidebearings(font, deltas)
+    font.save()
+    print(f"{args.ufo}: {len(done)} reweighted; side bearings kept on {len(moved)} glyphs (with their composites)")
+
+
+if __name__ == "__main__":
+    main()

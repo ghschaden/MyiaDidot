@@ -6,7 +6,6 @@ R zone 1                         # 2026-10-16 known at the start (quality checks
 Sigma stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 122 against 208 (0.59, lighter)
 T_h smooth 1                     # 2026-11-08 Th th discretionary ligatures (Th: T's bar run on to h; th: crossbar upright, arch in the italics): 1278,1329 2.3 degrees
 Xi stroke 1                      # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 62 against 208 (0.30, lighter)
-alpha stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 143 against 164 (0.87, lighter)
 delta stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 134 against 164 (0.82, lighter)
 delta.sc stroke 1                # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 142 against 176 (0.81, lighter)
 eightoldstyle stroke 1           # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 134 against 164 (0.81, lighter)
@@ -47,13 +46,9 @@ omega stroke 1                   # stroke weights against the kind's (scripts/qu
 one stroke 1                     # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 184 against 208 (0.88, lighter)
 ordfeminine smooth 1             # 2026-10-16 known at the start (quality checks added): 261,1328 4.0 degrees
 oslash zone 2                    # 2026-10-16 known at the start (quality checks added): bottom -24 from 0; top +24 from 884
-phi smooth 1                     # 2026-10-16 known at the start (quality checks added): 412,729 7.1 degrees
-phi stroke 1                     # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 143 against 164 (0.87, lighter)
 phi zone 1                       # 2026-10-16 known at the start (quality checks added): top +24 from 884
 pi stroke 1                      # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 135 against 164 (0.82, lighter)
 pisymbolgreek stroke 1           # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 202 against 182 (1.11, darker)
-psi stroke 1                     # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 140 against 164 (0.85, lighter)
-rho stroke 1                     # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 141 against 164 (0.86, lighter)
 rhosymbolgreek stroke 1          # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 115 against 164 (0.70, lighter)
 s.sc stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 150 against 176 (0.85, lighter)
 seven stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 132 against 208 (0.64, lighter)

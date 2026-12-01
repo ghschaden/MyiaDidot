@@ -367,6 +367,19 @@ clusters with five lines and more:
 The singles (about 20 a style) are judged with the letter they stand
 on.
 
+**Sheets made 2026-12-01** (`scripts/quality/cluster_sheet.py --style S
+OUT.pdf`, one page per cluster of three lines or more, the smaller ones
+named on a last page): `proofs/2026-12/design-clusters-Regular-2026-12-01.pdf`
+(14 clusters), `design-clusters-Italic-2026-12-01.pdf` (23). Each page:
+the cluster in Myia with the line's measure, the same characters in Old
+Standard, Bodoni Moda, Libre Bodoni, GFS Didot (Regular), Charis and
+Libertinus (a small cap by smcp, an old-style figure by onum), each row
+led by its own font's reference letters in grey. The counts differ from
+the table above (lists shrank since). The Italic's 12 lines "the Bold
+Italic's drawn letters keep the old -23 bottoms ... and the small caps'
+ov" carry no measure (the reason cut off): drawn on baseline and
+x-height. Waiting for the designer's verdicts.
+
 ### 6. The derived letters, by operation (proposed; Opus for an operation, Sonnet for a recipe)
 
 `recipe`: Regular 53, Italic 44, Bold 64, Bold Italic 67 lines. The

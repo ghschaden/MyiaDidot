@@ -193,6 +193,9 @@ BOLD_ROUNDER = {
     # kept as chosen before the rounder way kept smooth nodes smooth (2026-10-27)
     "uni02C0": "ˀ: kept the rounder way (accepted)",
     "psi": "ψ: by weight the right arm's terminal overshoots its curve, a shoulder under it",
+    # the Regular's φ reweighted (2026-12-01): by weight its left loop's
+    # terminal now meets the stem (no slit left to find), the gap closed
+    "phi": "φ: by weight the left loop's terminal closes onto the stem",
     # kept the rounder way when by weight came to keep its bends (2026-10-27)
     "uni0255": "ɕ: kept the rounder way",
     "uni0266.sc": "ɦ.sc: kept the rounder way",

@@ -136,6 +136,23 @@ review before its baseline is accepted.
       build/pending/singles/relevel_all_italic.py): smooth 67 -> 1, but
       464 nodes in 241 glyphs move 1-2 units and every Bold Italic glyph
       stroked from them; taken 2026-11-22 for six letters only.
+      Run again 2026-12-01 on HEAD 2ef043f3 (worktree, make_italic with
+      relevel at put for every glyph, the Bold Italic stroked from that
+      Italic, both --out; checks, lint and the hinting tests' measure on
+      both): the premise is gone. The Italic's list has 26 smooth lines
+      now, not 67, and relevel at put reaches 8 of them (the small caps'
+      and others' are made after put). 124 Italic glyphs change (handles
+      1-3 units; ʛ ɠ.sc ð.sc restructured), 38 Bold Italic glyphs. Clean
+      gains, nothing new in either style: Ƭ ɯ.sc ɲ.sc ϟ.sc u.sc.horn
+      (5 smooth lines), and ɸ Ʝ's two `style` lines go. Not clean: ƹ
+      (CFF top884 again, as on 2026-11-22), ʛ (smooth turns kink; Bold
+      Italic extreme), ʉ.sc (Bold Italic restructured 65 -> 95 points, a
+      3.7 kink), ξ.sc (Bold Italic kink 6.0 at 517,649), ʉ ʋ (lint notch 31
+      at 721,367); Bold Italic new wobbles on ɮ (17 degrees at 1003,29) and
+      a worse ᶶ kink. The other ~110 changed glyphs move no finding.
+      Proposed: the five clean letters (and ɸ Ʝ if their sheet agrees)
+      added to data_italic.RELEVEL, the whole-Italic pass dropped.
+      Sheet of the Bold Italic's changes: proofs/2026-12/relevel-trial-bolditalic-2026-12-01.pdf.
 - [x] (in the 2026-11-22 commit) Next batch, the same hook family: ɗ (line node 817,980 at the cut,
       5.0 degrees) and ɠ (784,800 at the cut, 1.7) into
       ITALIC_JOINS_SPLIT, bands kept above the bowl's join to the stem
@@ -377,7 +394,8 @@ the other models. One item per session.
       four commits, each proven by every line moved, every value equal
       and `make reproduce`). Read from the code, nothing changed.
       With it F6 is complete.
-- [ ] Tried 2026-11-22, to the designer (build/pending/m-hook-trial.pdf):
+- [x] (in the 2026-11-22 commit: data_italic's ɱ box at x0 1460; the
+      trial sheets in build/pending/ since cleared) Tried 2026-11-22, to the designer (build/pending/m-hook-trial.pdf):
       ɱ's step 1278,200 (35 units): derive.hook_path measured the leg at
       the cut before the recipe's `cuts` box took m's exit flare off, so
       ȷ's descender was set 35 wider than the leg (44 at cut 250, 52 at
@@ -2005,6 +2023,45 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       too fine, it reads as interrupted (the designer, 2026-11-29). To be
       made as heavy as the style's hairlines (see how the stroker takes the
       arch from c and s to the t, and the Italic's c_t s_t against it).
+      Seen again on s_t by the designer 2026-12-01 (proofs/2026-12/reweight-followers-2026-12-01.pdf),
+      beside the heavier s of the reweight: "hairline too weak".
+- [ ] Weights to the references' range (family 5's stroke clusters,
+      2026-12-01). The clusters' letters measured in the references with
+      the check's own measure (build/logs/stroke-refs-*.tsv): Regular 13
+      inside the range, 23 lighter and 13 heavier than every reference,
+      23 with under two; Italic 32, 24, 18, 43. Trial on single glyphs
+      (proofs/2026-12/weight-trial-2026-12-01.pdf) and in text
+      (weight-trial-text-2026-12-01.pdf, italic-a-weight-2026-12-01.pdf);
+      the designer: the reweighted text better, "especially as at 12 pt";
+      not δ (the measure reads a stroke weight_thick cannot reach: +90 to
+      move it, the top turned heavy), not the Italic 3, not the old-style
+      3 8 (lighten_figures.py's weight kept). First batch, by
+      scripts/reweight.py (lib org.myiadidot.reweighted, side bearings
+      kept, composites along): Regular α ρ φ ψ thick strokes +22 +45 +48
+      +28; Italic s +28, 6 -31, a's bowl +20 (of lighten_a's 40; colour
+      0.95 -> 1.01 of n, references 0.97-1.07), the three marked drawn
+      again. Found in the Bold (the designer: "remove the problem in bold
+      ψ, reopen bold φ on top left"): weighted whole, φ's white between
+      the left loop's terminal and the stem went 67 -> 39 (the Bold's
+      closed), its stem met its foot at the bowl with a corner (a notch in
+      the Bold), and ψ's thick right terminal went 22 out past its thin
+      arm (the shoulder data_bold names). reweight.KEEP fades the weight
+      out there (φ the gap 120-320 and the foot 40-480, ψ the terminal
+      60-230), φ +48 for what the fades take (stroke 0.97 of n, gap 62);
+      Bold φ the rounder way (data_bold.BOLD_ROUNDER: no slit left to
+      find by weight). Bold φ gap 29 (HEAD 33), ψ's wobble gone. Next: the rest of the "lighter than every reference" list,
+      on a text sheet first; the darker ones (Italic ẞ З Э, Regular э є ω
+      ϖ) likewise; the letters with too few references by eye.
+- [ ] The Italic's x.sc: a bump on the right side of the left lower serif
+      (the designer, 2026-12-01, seen on proofs/2026-12/weight-trial-2026-12-01.pdf).
+      In the committed glyph: the hairline's foot bulges out at about
+      368,120-140 (341,158 -> 368,119 -> 363,89, handles 339,150 / 367,137:
+      an S where the bracket should run one way into the serif). x.sc is a
+      small-cap draft fitted in family 3 (2026-11-23, accepted, lib
+      org.myiadidot.accepted), so the fit's input or the fit is the place,
+      not the generated UFO. Look at the Bold Italic's x.sc (accepted the
+      same day) and the other fitted drafts with this foot (k.sc, the
+      sc_feet row above) for the same bulge; no check found it.
 - [ ] The Bold Italic's T: the bracket under the left arm is not round (the
       designer, 2026-11-27, seen on Ʈ). stroke_bold makes it four curves
       from the Italic's two (redrawn 2026-11-11): 732,1352 a corner with a

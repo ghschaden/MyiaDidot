@@ -1,60 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="six" format="2">
 	<unicode hex="0036"/>
-	<advance width="1117"/>
+	<advance width="1087"/>
 	<outline>
 		<contour>
-			<point x="347" y="233" type="curve" smooth="yes"/>
-			<point x="347" y="122"/>
-			<point x="398" y="31"/>
-			<point x="505" y="31" type="curve" smooth="yes"/>
-			<point x="717" y="31"/>
+			<point x="317" y="233" type="curve" smooth="yes"/>
+			<point x="317" y="121"/>
+			<point x="387" y="31"/>
+			<point x="490" y="31" type="curve" smooth="yes"/>
+			<point x="702" y="31"/>
 			<point x="821" y="340"/>
 			<point x="821" y="551" type="curve" smooth="yes"/>
-			<point x="821" y="628"/>
-			<point x="805" y="756"/>
-			<point x="667" y="756" type="curve" smooth="yes"/>
-			<point x="577" y="756"/>
-			<point x="482" y="702"/>
-			<point x="396" y="514" type="curve" smooth="yes"/>
-			<point x="359" y="433"/>
-			<point x="347" y="365"/>
+			<point x="821" y="629"/>
+			<point x="787" y="756"/>
+			<point x="652" y="756" type="curve" smooth="yes"/>
+			<point x="566" y="756"/>
+			<point x="452" y="702"/>
+			<point x="366" y="514" type="curve" smooth="yes"/>
+			<point x="329" y="433"/>
+			<point x="317" y="365"/>
 		</contour>
 		<contour>
 			<point x="163" y="411" type="curve" smooth="yes"/>
 			<point x="163" y="801"/>
-			<point x="446" y="1408"/>
-			<point x="843" y="1408" type="curve" smooth="yes"/>
-			<point x="989" y="1408"/>
-			<point x="1080" y="1307"/>
-			<point x="1080" y="1183" type="curve" smooth="yes"/>
-			<point x="1080" y="1089"/>
-			<point x="1031" y="983"/>
-			<point x="934" y="983" type="curve" smooth="yes"/>
-			<point x="897" y="983"/>
+			<point x="431" y="1408"/>
+			<point x="828" y="1408" type="curve" smooth="yes"/>
+			<point x="979" y="1408"/>
+			<point x="1050" y="1306"/>
+			<point x="1050" y="1183" type="curve" smooth="yes"/>
+			<point x="1050" y="1089"/>
+			<point x="998" y="983"/>
+			<point x="919" y="983" type="curve" smooth="yes"/>
+			<point x="883" y="983"/>
 			<point x="834" y="998"/>
 			<point x="834" y="1075" type="curve" smooth="yes"/>
-			<point x="834" y="1217"/>
-			<point x="979" y="1167"/>
-			<point x="979" y="1250" type="curve" smooth="yes"/>
-			<point x="979" y="1293"/>
-			<point x="936" y="1339"/>
-			<point x="839" y="1339" type="curve" smooth="yes"/>
-			<point x="622" y="1339"/>
-			<point x="438" y="961"/>
-			<point x="397" y="673" type="curve"/>
-			<point x="405" y="663" type="line"/>
-			<point x="477" y="772"/>
-			<point x="578" y="826"/>
-			<point x="693" y="826" type="curve" smooth="yes"/>
-			<point x="890" y="826"/>
-			<point x="1003" y="682"/>
-			<point x="1003" y="506" type="curve" smooth="yes"/>
-			<point x="1003" y="277"/>
-			<point x="811" y="-31"/>
-			<point x="489" y="-31" type="curve" smooth="yes"/>
-			<point x="278" y="-31"/>
-			<point x="163" y="144"/>
+			<point x="834" y="1219"/>
+			<point x="964" y="1167"/>
+			<point x="964" y="1250" type="curve" smooth="yes"/>
+			<point x="964" y="1293"/>
+			<point x="921" y="1339"/>
+			<point x="824" y="1339" type="curve" smooth="yes"/>
+			<point x="607" y="1339"/>
+			<point x="408" y="961"/>
+			<point x="367" y="673" type="curve"/>
+			<point x="396" y="663" type="line"/>
+			<point x="469" y="774"/>
+			<point x="565" y="826"/>
+			<point x="678" y="826" type="curve" smooth="yes"/>
+			<point x="880" y="826"/>
+			<point x="973" y="681"/>
+			<point x="973" y="506" type="curve" smooth="yes"/>
+			<point x="973" y="277"/>
+			<point x="798" y="-31"/>
+			<point x="474" y="-31" type="curve" smooth="yes"/>
+			<point x="259" y="-31"/>
+			<point x="163" y="145"/>
 		</contour>
 	</outline>
 	<lib>
@@ -62,11 +62,11 @@
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-16</string>
+				<string>2026-12-01</string>
 				<key>source</key>
 				<string>3fa31c83c1d9</string>
 				<key>why</key>
-				<string>redrawn onto clean nodes, proofs/2026-11/italic-redraw-figures-2026-11-16.pdf</string>
+				<string>reweighted (scripts/reweight.py, org.myiadidot.reweighted): s thick strokes +28, six -31, a's bowl +20 back of lighten_a's 40; to the references' range on text sheets proofs/2026-12/weight-trial-text-2026-12-01.pdf, italic-a-weight-2026-12-01.pdf, chosen by the designer</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
@@ -82,6 +82,15 @@
 				<string>Old Standard</string>
 				<key>tol</key>
 				<integer>2</integer>
+			</dict>
+			<key>org.myiadidot.reweighted</key>
+			<dict>
+				<key>amount</key>
+				<integer>-31</integer>
+				<key>date</key>
+				<string>2026-12-01</string>
+				<key>op</key>
+				<string>thick</string>
 			</dict>
 		</dict>
 	</lib>
