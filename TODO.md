@@ -400,6 +400,16 @@ the Italic on a weight that might change) and phase 9's automated parts
 regressions while the styles are redrawn. (The earlier recommendation,
 0.900 after phases 0-4 and 9, set aside.)
 
+Phases 5 and 6 in this order (the designer, 2026-12-01): phase 6's
+harmonisation (steps A-D, shapes and proportions) before phase 5, since
+phase 5 keeps each letter's shape and rebuilds only its nodes (done but
+for what D leaves). Phase 6's long tail after phase 5, on the redrawn
+bases. Before it, only recipe mends that read their base (ҳ, Ɽ and the
+`attach` kinks); nothing newly marked drawn (phase 8 judges each drawn
+glyph again), and nothing whose fault comes from a base's node
+structure (ꟈ: the union cuts d's curve). The Bold Italic's T moved to
+phase 8.
+
 ## Phase 5: the Italic's core set redrawn
 
 Model: pilot and tool are F1; batches Sonnet by docs/claude/redraw.md, Opus where it refuses a letter.
@@ -1000,6 +1010,43 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       their stems; ratios and heights are design), the turned and
       enlarged forms (ɥ ɯ ɹ, ɴ ɦ.sc). Singles: ʝ ƛ (a diagonal across j,
       λ), ǂ (the click's bars).
+      2. Cyrillic descenders (Қ Җ җ қ ң ҷ ҳ): Italic 8
+         (data_italic.descender), Bold Italic 5. The same `Tail`, curling
+         left (cw), the stroke possibly leaning (x0 != x1), descender's
+         run-on (`on`) and normal=False kept. Measured 2026-11-26: the
+         same fault as the tails. The Italic keeps one depth (270, Қ Җ
+         294: every curl starts at -150 on fixed radii per family), the
+         Bold the Regular's (356, 458); the Bold Italic spreads (ң 316, ҷ
+         308, қ 308, җ 312, Қ 350, Җ 355, ҳ 287), its radii copied per
+         letter. Drafted (tails_entries.py): the Italic's six and the Bold
+         Italic's five as exact refactors (start -150, radii as copied);
+         audited 2026-11-27 in the frame: not exact, the Bold Italic's five
+         copied lines stand left of their legs (Қ -11, Җ -17, җ -24, қ -16,
+         ң -8 and 11 too wide), the build pulling the legs 5-10 at the cut;
+         К's and Ж's legs are diagonals: the band must measure the lean too;
+         the Italic's depth for the Bold Italic (rule A) a second, visible
+         step for the designer's sheet. ҳ's diagonal stays numbers.
+      3. Grafts, a piece of another letter scaled onto a stem (ɧ ɱ ɰ, in
+         both italics: "251 / 241", "centred at 714.5"): both stems
+         measured, as make_italic.build_own's ɗ already does. Drafted
+         2026-11-26 (tails.py `Graft`, tails_entries.py: the Bold Italic's
+         ɧ ɱ ɰ, the Italic's ɧ ɰ; the Italic's ɱ is a hook recipe). ɰ's
+         cuts and clip are placeholders until measured in the frame; the
+         Italic ɧ's taper keeps its absolute x (550-720). The module's
+         name at install: scripts/recipe_bands.py (Tail and Graft), not
+         tails.py.
+      4. Curls off a stem's top or arm (Ɓ Ɗ Ƥ Ɦ ɦ.sc Ƙ Ʋ Ƴ ƴ ʋ ɠ.sc;
+         Italic about 10, Bold Italic 11): derive.curl's `at` ("y", ...)
+         already measures the start; only the cut boxes copy stem edges
+         (Ɓ: "290, a unit inside the stem"): boxes counted from the
+         measured run.
+      5. Hooks off a terminal (ƈ Ƈ Ɠ Ƭ ƈ.sc) and the z/c curls (ʐ ʑ ɕ):
+         placed on terminals, harder to measure than a stem. Last; perhaps
+         left as numbers with a test that flags them when the base moves.
+      6. Bars (ʉ ǥ ɉ ұ ᵽ): mostly the designer's choices (height, reach),
+         not copies: left.
+      The Regular's and Bold's recipes copy numbers the same way; finished
+      and on bases that hardly move: after the italics.
 - [ ] Weights to the references' range (family 5's stroke clusters,
       2026-12-01). The clusters' letters measured in the references with
       the check's own measure (build/logs/stroke-refs-*.tsv): Regular 13
@@ -1065,55 +1112,6 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       Generated, a reweight in the UFO undone by the generators: Regular
       x.sc s.sc g.sc (smallcaps), Italic ʂ Ҳ Ʒ ʄ I 0 ɉ ɟ ʝ n.sc ʁ and the
       drafts x.sc w.sc v.sc z.sc: each in its recipe or fit; қ follows к.
-- [ ] The Bold Italic's T: the bracket under the left arm is not round (the
-      designer, 2026-11-27, seen on Ʈ). stroke_bold makes it four curves
-      from the Italic's two (redrawn 2026-11-11): 732,1352 a corner with a
-      zero-length line after it, 601,1315 and 512,1242 close together, and
-      512 -> 363,1041 nearly straight (handles on the chord), so the turn
-      crowds under the arm; the right bracket is one curve and round. No
-      check sees it (tangents continuous; nothing measures how evenly a
-      curve turns). Mend locally: the left bracket redrawn as two curves on
-      the Italic's node structure at the Bold Italic's weight, T marked
-      drawn; Ʈ Ţ Ť Ț Ƭ Ⱦ ₮ follow at the next generate. Sheet first.
-      Worth a sweep afterwards: other Bold Italic brackets stroked into
-      short curves with a long flat one (a curvature-evenness measure).
-      2. Cyrillic descenders (Қ Җ җ қ ң ҷ ҳ): Italic 8
-         (data_italic.descender), Bold Italic 5. The same `Tail`, curling
-         left (cw), the stroke possibly leaning (x0 != x1), descender's
-         run-on (`on`) and normal=False kept. Measured 2026-11-26: the
-         same fault as the tails. The Italic keeps one depth (270, Қ Җ
-         294: every curl starts at -150 on fixed radii per family), the
-         Bold the Regular's (356, 458); the Bold Italic spreads (ң 316, ҷ
-         308, қ 308, җ 312, Қ 350, Җ 355, ҳ 287), its radii copied per
-         letter. Drafted (tails_entries.py): the Italic's six and the Bold
-         Italic's five as exact refactors (start -150, radii as copied);
-         audited 2026-11-27 in the frame: not exact, the Bold Italic's five
-         copied lines stand left of their legs (Қ -11, Җ -17, җ -24, қ -16,
-         ң -8 and 11 too wide), the build pulling the legs 5-10 at the cut;
-         К's and Ж's legs are diagonals: the band must measure the lean too;
-         the Italic's depth for the Bold Italic (rule A) a second, visible
-         step for the designer's sheet. ҳ's diagonal stays numbers.
-      3. Grafts, a piece of another letter scaled onto a stem (ɧ ɱ ɰ, in
-         both italics: "251 / 241", "centred at 714.5"): both stems
-         measured, as make_italic.build_own's ɗ already does. Drafted
-         2026-11-26 (tails.py `Graft`, tails_entries.py: the Bold Italic's
-         ɧ ɱ ɰ, the Italic's ɧ ɰ; the Italic's ɱ is a hook recipe). ɰ's
-         cuts and clip are placeholders until measured in the frame; the
-         Italic ɧ's taper keeps its absolute x (550-720). The module's
-         name at install: scripts/recipe_bands.py (Tail and Graft), not
-         tails.py.
-      4. Curls off a stem's top or arm (Ɓ Ɗ Ƥ Ɦ ɦ.sc Ƙ Ʋ Ƴ ƴ ʋ ɠ.sc;
-         Italic about 10, Bold Italic 11): derive.curl's `at` ("y", ...)
-         already measures the start; only the cut boxes copy stem edges
-         (Ɓ: "290, a unit inside the stem"): boxes counted from the
-         measured run.
-      5. Hooks off a terminal (ƈ Ƈ Ɠ Ƭ ƈ.sc) and the z/c curls (ʐ ʑ ɕ):
-         placed on terminals, harder to measure than a stem. Last; perhaps
-         left as numbers with a test that flags them when the base moves.
-      6. Bars (ʉ ǥ ɉ ұ ᵽ): mostly the designer's choices (height, reach),
-         not copies: left.
-      The Regular's and Bold's recipes copy numbers the same way; finished
-      and on bases that hardly move: after the italics.
 - [ ] A needle detector for glyph_lint (an on-curve point whose two
       neighbours leave it within 8 degrees, both arms over 15 units): it
       found the Bold Italic's њ (mended 2026-12-01) and ҳ's crack; the
@@ -1361,6 +1359,22 @@ Model: Opus by F3's map and F4's measures; Sonnet for batches and the drawn glyp
 
 No further hand fixes before phase 5 is through: a glyph marked drawn
 does not follow the Italic, so each would be redone.
+
+- [ ] The Bold Italic's T: the bracket under the left arm is not round (the
+      designer, 2026-11-27, seen on Ʈ). stroke_bold makes it four curves
+      from the Italic's two (redrawn 2026-11-11): 732,1352 a corner with a
+      zero-length line after it, 601,1315 and 512,1242 close together, and
+      512 -> 363,1041 nearly straight (handles on the chord), so the turn
+      crowds under the arm; the right bracket is one curve and round. No
+      check sees it (tangents continuous; nothing measures how evenly a
+      curve turns). Mend locally: the left bracket redrawn as two curves on
+      the Italic's node structure at the Bold Italic's weight, T marked
+      drawn; Ʈ Ţ Ť Ț Ƭ Ⱦ ₮ follow at the next generate. Sheet first.
+      Moved here from phase 6 (2026-12-01): T is a core letter,
+      redrawn in phase 5; mended on the redrawn Italic T, unless
+      the clean input already strokes it round.
+      Worth a sweep afterwards: other Bold Italic brackets stroked into
+      short curves with a long flat one (a curvature-evenness measure).
 
 - [ ] Before phase 5 changes the Italic: list the 53 drawn Bold Italic
       glyphs with what was fixed in each (FONTLOG, the review documents),
