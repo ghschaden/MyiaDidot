@@ -77,12 +77,9 @@
 			<point x="915" y="174"/>
 			<point x="908" y="148"/>
 			<point x="908" y="115" type="curve" smooth="yes"/>
-			<point x="908" y="102"/>
-			<point x="903" y="95"/>
-			<point x="903" y="92" type="curve" smooth="yes"/>
-			<point x="903" y="91"/>
-			<point x="905" y="90"/>
-			<point x="909" y="90" type="curve" smooth="yes"/>
+			<point x="908" y="100"/>
+			<point x="911" y="90"/>
+			<point x="929" y="90" type="curve" smooth="yes"/>
 			<point x="964" y="90"/>
 			<point x="1019" y="206"/>
 			<point x="1030" y="247" type="curve"/>
@@ -136,11 +133,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-26</string>
+				<string>2026-12-01</string>
 				<key>glyph</key>
-				<string>f1065398e617</string>
+				<string>ddcd3faa848b</string>
 				<key>review</key>
-				<string>proofs/2026-11/bolditalic-rejoin-dense-2026-11-26.pdf</string>
+				<string>proofs/2026-12/bold-italic-nje-ka-sc-mends-2026-12-01.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-01</string>
+				<key>source</key>
+				<string>8ba2f686b0dd</string>
+				<key>why</key>
+				<string>the curled foot's knot (908,115 -&gt; 903,92 -&gt; 909,90, a jog 5 left) made one curve to 929,90 on the Italic's proportions</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

@@ -112,14 +112,20 @@ def sides(font, g):
     return bp.bounds[0], g.width - bp.bounds[2]
 
 
+def fade(keep, x, y):
+    """how much of the weight a point at (x, y) takes under keep (KEEP's
+    (x, y, r0, r1) entries): 0 within r0, 1 beyond r1, eased between"""
+    w = 1.0
+    for kx, ky, r0, r1 in keep:
+        t = min(1.0, max(0.0, (math.dist((x, y), (kx, ky)) - r0) / (r1 - r0)))
+        w = min(w, t * t * (3 - 2 * t))
+    return w
+
+
 def faded(old, new, keep):
     """new's points pulled back toward old's where KEEP fades the weight out"""
     def w_at(x, y):
-        w = 1.0
-        for kx, ky, r0, r1 in keep:
-            t = min(1.0, max(0.0, (math.dist((x, y), (kx, ky)) - r0) / (r1 - r0)))
-            w = min(w, t * t * (3 - 2 * t))
-        return w
+        return fade(keep, x, y)
 
     for ca, cb in zip(old.contours, new.contours, strict=True):
         pa, pb = ca.points, cb.points

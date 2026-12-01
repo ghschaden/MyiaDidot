@@ -112,6 +112,7 @@ from data_italic import (
     SC_DRAFTED,
     SC_LEVEL_GAIN,
     SC_TAIL,  # noqa: F401  (the tails' Tail bands, read through ITALIC_RECIPES)
+    SC_WEIGHT_KEEP,
     TAIL_START,  # noqa: F401  (the tails' Tail bands, read through ITALIC_RECIPES)
     TRANSPLANT,
     TUNED_AX,
@@ -475,13 +476,14 @@ def lighten_a(font):
 
 
 
-def weight_thick(rec, ax, thin=80, thick=120):
+def weight_thick(rec, ax, thin=80, thick=120, keep=()):
     """rec with its thick upright strokes ax heavier, its hairlines and thin
     strokes as they are (embolden() with a factor per node): none below
     thin, all above thick, by the stroke's thickness measured across the
     ink. A node at the end of a long straight edge takes the thickness at
     the edge's middle, so both ends of the edge move alike (it keeps its
-    slant)."""
+    slant). keep: places where the weight fades out (reweight.KEEP's
+    (x, y, r0, r1), in rec's frame)."""
     import numpy as np
 
     glyph = ufoLib2.objects.Glyph()
@@ -552,10 +554,16 @@ def weight_thick(rec, ax, thin=80, thick=120):
             for q in (p0, p1):
                 edge_k.setdefault((q.x, q.y), []).append(k)
 
+    if keep:
+        from reweight import fade
+    else:
+        def fade(_keep, _x, _y):
+            return 1.0
+
     def factor(x, y, inward):
         if (x, y) in edge_k:
-            return max(edge_k[(x, y)])
-        return k_of(across(x, y, *inward))
+            return max(edge_k[(x, y)]) * fade(keep, x, y)
+        return k_of(across(x, y, *inward)) * fade(keep, x, y)
 
     return embolden(rec, ax, 0, factor)
 
@@ -1839,7 +1847,8 @@ def as_capitals(font, made, height):
             # and split again where its curves now run past their points
             # (put() split them so before the weighting moved them)
             heavier = RecordingPen()
-            weight_thick(rec, ax).draw(TransformPen(heavier, (1, 0, 0, 1, ax / 2, 0)))
+            weight_thick(rec, ax, keep=SC_WEIGHT_KEEP.get(name, ())).draw(
+                TransformPen(heavier, (1, 0, 0, 1, ax / 2, 0)))
             derive.with_extremes(heavier, g.getPen(), round_points=False, past=EXTREME_PAST)
             for a in g.anchors:
                 a.x += ax / 2

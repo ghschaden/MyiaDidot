@@ -92,6 +92,13 @@ TRANSPLANT = set()  # other recipes better transplanted
 # (not ƭ.sc ɲ.sc since 2026-11-30, the designer: FontForge closed ɲ.sc's
 # hook, and ran ƭ.sc's arm 38 longer when Ƭ's changed; ƭ.sc is built on
 # t.sc, ɲ.sc is Ɲ enlarged as the Regular's)
+# where as_capitals' weighting fades out (reweight.KEEP's (x, y, r0, r1), in
+# the slanted draft's frame as as_capitals reads it): x.sc's left foot, where
+# the hairline's right edge runs into the serif's bracket (339,119): measured
+# across there the bracket's flare (about 120) took the full weight, the
+# hairline above it (335,158) almost none, and the edge came out an S
+# (368,119 in the Italic, the designer, 2026-12-01)
+SC_WEIGHT_KEEP = {"x.sc": [(339, 119, 25, 75)]}
 SC_DRAFTED = {"ɑ.sc", "ɂ.sc", "ʒ.sc", "ʊ.sc", "ʋ.sc", "ꞵ.sc", "ƙ.sc",
               "ʝ.sc", "ϗ.sc", "ƴ.sc", "ƈ.sc", "ɠ.sc", "ƥ.sc",
               # ƒ.sc: the Regular's hook recipe takes ȷ's tail, a swash here,

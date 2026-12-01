@@ -1065,16 +1065,6 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       Generated, a reweight in the UFO undone by the generators: Regular
       x.sc s.sc g.sc (smallcaps), Italic ʂ Ҳ Ʒ ʄ I 0 ɉ ɟ ʝ n.sc ʁ and the
       drafts x.sc w.sc v.sc z.sc: each in its recipe or fit; қ follows к.
-- [ ] The Italic's x.sc: a bump on the right side of the left lower serif
-      (the designer, 2026-12-01, seen on proofs/2026-12/weight-trial-2026-12-01.pdf).
-      In the committed glyph: the hairline's foot bulges out at about
-      368,120-140 (341,158 -> 368,119 -> 363,89, handles 339,150 / 367,137:
-      an S where the bracket should run one way into the serif). x.sc is a
-      small-cap draft fitted in family 3 (2026-11-23, accepted, lib
-      org.myiadidot.accepted), so the fit's input or the fit is the place,
-      not the generated UFO. Look at the Bold Italic's x.sc (accepted the
-      same day) and the other fitted drafts with this foot (k.sc, the
-      sc_feet row above) for the same bulge; no check found it.
 - [ ] The Bold Italic's T: the bracket under the left arm is not round (the
       designer, 2026-11-27, seen on Ʈ). stroke_bold makes it four curves
       from the Italic's two (redrawn 2026-11-11): 732,1352 a corner with a
@@ -1124,12 +1114,18 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
          not copies: left.
       The Regular's and Bold's recipes copy numbers the same way; finished
       and on bases that hardly move: after the italics.
-- [ ] The Bold Italic's њ has a zero-width needle at 686,195-256 on the
-      bowl's left edge. A detector for these (an on-curve point whose two
-      neighbours leave it within 8 degrees, both arms over 15 units) found
-      it and ҳ's crack; the rest it lists are crotches and tapered ends (m
-      n и ш, ct st, §, ђ.sc), so it needs the arms on the outline, not the
-      handles, before it can go into glyph_lint.
+- [ ] A needle detector for glyph_lint (an on-curve point whose two
+      neighbours leave it within 8 degrees, both arms over 15 units): it
+      found the Bold Italic's њ (mended 2026-12-01) and ҳ's crack; the
+      rest it lists are crotches and tapered ends (m n и ш, ct st, §,
+      ђ.sc), so it needs the arms on the outline, not the handles, before
+      it can go into glyph_lint. Beside it, an S detector (a run turning
+      against both neighbours, each over 8 degrees, corners by geometry:
+      the session's scratch inflections.py, 2026-12-01) found x.sc's foot
+      and the Bold Italic к.sc's; the rest it lists at HEAD are 1-unit
+      wiggles at the small caps' stem brackets (ƚ.sc ɫ.sc ƭ.sc ʈ.sc ң.sc
+      ұ.sc ɓ.sc ɗ.sc) and joins it should not count (ж.sc э.sc ø.sc):
+      worth a threshold on length before it is a check.
       Curls against `edges` (the mend of ʋ): each curl's stroke at its
       start against t at the style's scale (lowercase 1.19, capitals
       1.11-1.13): all within 2 units but ɽ (stem 146 -> 135 into the

@@ -26,6 +26,19 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-01 Italic x.sc's left foot one curve; Bold Italic њ and к.sc mended
+  The Italic x.sc's hairline ran into its left foot as an S (a bump at
+  368,119, seen by the designer on the weight trial). as_capitals'
+  weighting (weight_thick) measured the bracket's flare (about 120 across)
+  and gave that node the full weight, the hairline above it almost none.
+  The weight now fades out there (data_italic.SC_WEIGHT_KEEP, with the
+  fade shared with reweight.KEEP); ҳ.sc and the Bold Italic's x.sc follow.
+  In the Bold Italic, drawn: њ's zero-width needle on the bowl's left
+  edge (686,195-256) taken out, and к.sc's curled foot, a knot of short
+  curves with a jog 5 units left, made one curve on the Italic's
+  proportions. Sheets: proofs/2026-12/italic-x-sc-foot-2026-12-01.pdf,
+  proofs/2026-12/bold-italic-nje-ka-sc-mends-2026-12-01.pdf.
+
 2026-12-01 Four Italic smooth nodes put in line (Ƭ ɯ.sc ϟ.sc u.sc.horn)
   Whole-unit rounding of short handles had left their smooth nodes 2.2
   degrees off line; derive.relevel puts them in line again (handles 1-5
