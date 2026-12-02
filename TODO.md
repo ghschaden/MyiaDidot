@@ -494,9 +494,6 @@ change to an Italic base.
           wobbles (ƙ.sc ƴ ɫ ө.sc p w.sc, the ſ ligatures). Taken up with
           derive.unsplit everywhere. ϝ's 263x is not this: its inner
           curve offset past its radius (a 6-unit handle at -21,-459).
-      - ф's central stroke steps (the designer, 2026-12-02, on the sheet
-        above): at HEAD too; the Italic draws the stroke with many nodes a
-        side, the Bold Italic follows them;
       - joins inside long strokes where the contrast changes (θ ϑ 6 B.sc
         ɓ.sc ϕ.sc ф.sc Ꞓ ϰ ℵ ж) and crotches (k 723,684, ℵ 924,606): by
         eye on the sheet, most likely design;
