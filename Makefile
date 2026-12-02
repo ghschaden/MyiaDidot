@@ -17,7 +17,7 @@ WOFF2 := $(patsubst sources/%.ufo,fonts/webfonts/%.woff2,$(UFOS))
 UFO_FILES = $$(shell find sources/$$*.ufo -type f)
 .SECONDARY:
 
-.PHONY: all setup oldstand test lint test-data fonts otf ttf webfonts release compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only check-regular
+.PHONY: all setup oldstand test lint test-data fonts otf ttf webfonts release compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only check-regular precommit
 
 all: fonts
 
@@ -45,6 +45,13 @@ check-regular:
 	@status=0; flock $(VALIDATE_LOCK) .venv/bin/pytest -n $(JOBS) -q -p no:cacheprovider \
 	    -k "not MyiaDidot-Italic and not MyiaDidot-Bold and not test_class_holds_the_measured_letters[Bold]" \
 	    || status=$$?; $(PY) scripts/stale.py mark-regular $$status; exit $$status
+
+# The commit's own checks (tools/git-hooks/pre-commit) on the staged tree,
+# before `git commit`: the commit reuses the result of the same tree, and
+# Claude Code's commit gate (tools/claude-hooks/commit-gate.sh) lets a
+# commit through only after it passed. Stage everything first.
+precommit:
+	@sh tools/git-hooks/pre-commit && echo "precommit: pass for the staged tree; git commit will reuse it"
 
 # ruff, lint only (no formatter: the recipe tables are aligned by hand)
 lint:

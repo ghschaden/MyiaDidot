@@ -14,14 +14,11 @@
 			<point x="780" y="1330"/>
 			<point x="771" y="1352"/>
 			<point x="732" y="1352" type="curve" smooth="yes"/>
-			<point x="714" y="1352"/>
-			<point x="663" y="1351"/>
-			<point x="601" y="1315" type="curve" smooth="yes"/>
-			<point x="575" y="1300"/>
-			<point x="543" y="1276"/>
-			<point x="512" y="1242" type="curve" smooth="yes"/>
-			<point x="480" y="1206"/>
-			<point x="400" y="1103"/>
+			<point x="636" y="1352"/>
+			<point x="559" y="1284"/>
+			<point x="504" y="1226" type="curve" smooth="yes"/>
+			<point x="450" y="1169"/>
+			<point x="402" y="1106"/>
 			<point x="363" y="1041" type="curve" smooth="yes"/>
 			<point x="332" y="989"/>
 			<point x="295" y="904"/>
@@ -55,6 +52,15 @@
 	<anchor name="Cedilla" x="569" y="0"/>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-02</string>
+				<key>source</key>
+				<string>3f4a091efa1d</string>
+				<key>why</key>
+				<string>left bracket under the arm redrawn as two curves (stroke_bold made four, crowded under the arm): fitted for even curvature on the Italic's shape</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>

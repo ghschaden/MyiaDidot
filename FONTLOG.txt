@@ -26,6 +26,36 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-02 A commit never finds a failure: the commit gate
+  A commit stopped on baselines not yet accepted (the glyphs that follow
+  a changed base, the shaping digest). Asked by the designer: such a
+  block must not happen again. `make precommit` runs the hook's own
+  checks on the staged tree (the commit reuses the result of the same
+  tree); the pre-commit hook reports that result without running
+  (MYIA_CHECK_STATUS=1); a Claude Code hook (.claude/settings.json,
+  tools/claude-hooks/commit-gate.sh) blocks every `git commit` whose
+  staged tree has no pass. CLAUDE.md's cycle says the order: accepts on a
+  sheet, FONTLOG and TODO.md, stage, make precommit, commit; and that a
+  finished step leaves TODO.md for FONTLOG in its own commit.
+
+2026-12-02 Bold Italic T's left bracket two curves; E F L's beak brackets even
+  The Bold Italic T's bracket under the left arm was not round (the
+  designer, seen on Ʈ): stroke_bold made four curves of the Italic's two,
+  crowded under the arm and nearly straight from 512,1242 to 363,1041,
+  with a 4.7x curvature jump at 732,1352. Redrawn as two curves (732,1352
+  -> 504,1226 -> 363,1041): the Italic's bracket mapped onto the Bold
+  Italic's ends and fitted for a curvature falling steadily from the arm
+  to the beak; T marked drawn. Ʈ Ƭ Ⱦ ₸ T_h follow; ₮, drawn since
+  2026-11-08, took the same bracket by hand, shifted to its stem. The
+  sweep for the same fault found E F L: the Italic's two curves, but
+  stroked with lopsided handles (L E bottom beak 4.8x at 1064,173, E F top
+  beak 3.3x at 1358,1008); their handle lengths refitted, nodes and
+  tangents kept, marked drawn; Ɫ Ɬ and the accented letters follow. No
+  curvature join left in T E F L ₮ ₸; the accepted curvature runs (the
+  stem's own fillet at 737,1352, the right bracket at 1148) as before.
+  Sheets: proofs/2026-12/bi-T-bracket-2026-12-02.pdf,
+  proofs/2026-12/bi-beak-brackets-2026-12-02.pdf (approved).
+
 2026-12-01 TODO.md swept again: finished steps out, phase 5 recorded done
   The steps left open though finished (phase 5, which was done 2026-11-10
   to 11-16; phase 6's steps A-D, its first item, the bar family, the
@@ -6273,6 +6303,13 @@ From "Phase 8: the Bold Italic" (second sweep, 2026-12-01):
 - [ ] For each drawn glyph whose Italic base changed: regenerated beside
       drawn; keep the better, redo the fix on the new outline if still
       needed, or drop the mark.
+
+
+From "Phase 8: the Bold Italic" (2026-12-02):
+- [x] The Bold Italic's T: the bracket under the left arm is not round (the
+      designer, 2026-11-27, seen on Ʈ). Done 2026-12-02: redrawn as two
+      curves, T marked drawn, ₮ by hand; the sweep afterwards mended E F L
+      (handle lengths); see the ChangeLog entry of that day.
 
 
 Acknowledgements

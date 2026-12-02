@@ -118,12 +118,23 @@ The cycle (2026-11-22; a full one is about 45 minutes):
   (`make only STYLE=... GLYPHS=... PARTIAL=1`, or the whole Italic
   without PARTIAL in about a minute) and on its sheet; then 3 to 5 of
   them through one `make generate` and one commit, not a cycle each.
-- **The checks once.** After `make generate`: the quality and lint
-  lists read directly (`scripts/quality/checks.py`, `glyph_lint.py`),
-  the baselines accepted, then commit: the hook's `make test` and `make
-  reproduce` are the full run. No separate `make test` or `make
-  reproduce` before it (the hook keys its result on the exact tree, and
-  a baseline accepted after a test run makes a new tree).
+- **The checks once, before the commit.** After `make generate`: the
+  quality and lint lists read directly (`scripts/quality/checks.py`,
+  `glyph_lint.py`), the accepted glyphs that changed
+  (`tests/test_accepted.py`) and the shaping report
+  (`update_test_data.py --digest`) put on a sheet and accepted, FONTLOG
+  and TODO.md updated, everything staged; then `make precommit` (the
+  hook's own `make test` and `make reproduce` on the staged tree, in the
+  background), and `git commit` only once it reports a pass: the commit
+  reuses it. A commit never finds a failure (the designer, 2026-12-02):
+  the commit gate (`.claude/settings.json`,
+  `tools/claude-hooks/commit-gate.sh`) blocks any `git commit` whose
+  staged tree has no pass. No separate `make test` or `make reproduce`
+  (a baseline accepted after a test run makes a new tree).
+- **A finished step leaves TODO.md in its own commit** (the designer,
+  2026-12-02): a dated ChangeLog entry in FONTLOG.txt and the step under
+  its appendix "the plan's finished steps"; TODO.md keeps only what is
+  still open of it, as a "Left of ..." item.
 - **The waiting used.** While a run goes, analysis only on a HEAD
   extract (`git archive HEAD sources/... | tar -x -C SCRATCH`): nothing
   that writes `sources/` or runs a generator.

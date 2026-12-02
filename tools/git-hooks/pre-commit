@@ -67,6 +67,18 @@ fi
 
 running() { [ -f "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null; }
 
+# MYIA_CHECK_STATUS=1: report the result for the staged tree and start
+# nothing: "pass" (exit 0), "fail", "running" or "none" (exit 1). Read by
+# tools/claude-hooks/commit-gate.sh, which lets a `git commit` through only
+# on "pass" (2026-12-02), so a commit is never the run that finds a failure.
+if [ -n "$MYIA_CHECK_STATUS" ]; then
+    if [ -f "$state/$key.pass" ]; then echo pass; exit 0
+    elif [ -f "$state/$key.fail" ]; then echo fail
+    elif running "$state/$key.pid"; then echo running
+    else echo none; fi
+    exit 1
+fi
+
 if [ -f "$state/$key.pass" ]; then
     echo "pre-commit: checks already passed for this tree." >&2
     exit 0

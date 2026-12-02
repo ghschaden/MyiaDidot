@@ -446,18 +446,13 @@ Phase 5 is through (2026-11-16), so hand fixes go on here; a glyph marked
 drawn does not follow the Italic, so drawn.stale is read after every
 change to an Italic base.
 
-- [ ] The Bold Italic's T: the bracket under the left arm is not round (the
-      designer, 2026-11-27, seen on Ʈ). stroke_bold makes it four curves
-      from the Italic's two (redrawn 2026-11-11): 732,1352 a corner with a
-      zero-length line after it, 601,1315 and 512,1242 close together, and
-      512 -> 363,1041 nearly straight (handles on the chord), so the turn
-      crowds under the arm; the right bracket is one curve and round. No
-      check sees it (tangents continuous; nothing measures how evenly a
-      curve turns). Mend locally: the left bracket redrawn as two curves on
-      the Italic's node structure at the Bold Italic's weight, T marked
-      drawn; Ʈ Ţ Ť Ț Ƭ Ⱦ ₮ follow at the next generate. Sheet first.
-      Worth a sweep afterwards: other Bold Italic brackets stroked into
-      short curves with a long flat one (a curvature-evenness measure).
+- [ ] Left of the T bracket mend (2026-12-02, FONTLOG; T E F L ₮ drawn):
+      curvature joins in letters that took T's or L's new bracket onto
+      parts of their own: T_h 363,1041 4.2x (its beak tip is not T's,
+      its incoming curve tighter), Ʈ's tail ball 1076,-101 5.5x (the tail
+      moved a unit), Ɫ's tilde join 675,728 4.9x -> 5.9x. The rest of the
+      style's 400 joins not sorted for this fault: the sweep took only the
+      capitals with arms and beaks.
 
 - [ ] Each drawn Bold Italic glyph (53 on 2026-11-10, 56 on 2026-11-27)
       judged again against its version regenerated from the redrawn
