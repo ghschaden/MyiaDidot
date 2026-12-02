@@ -446,13 +446,28 @@ Phase 5 is through (2026-11-16), so hand fixes go on here; a glyph marked
 drawn does not follow the Italic, so drawn.stale is read after every
 change to an Italic base.
 
-- [ ] Left of the T bracket mend (2026-12-02, FONTLOG; T E F L ₮ drawn):
-      curvature joins in letters that took T's or L's new bracket onto
-      parts of their own: T_h 363,1041 4.2x (its beak tip is not T's,
-      its incoming curve tighter), Ʈ's tail ball 1076,-101 5.5x (the tail
-      moved a unit), Ɫ's tilde join 675,728 4.9x -> 5.9x. The rest of the
-      style's 400 joins not sorted for this fault: the sweep took only the
-      capitals with arms and beaks.
+- [ ] Left of the T bracket mend (2026-12-02, FONTLOG): the style's
+      curvature joins, 236 at 208 places since the rounding tolerance,
+      sorted 2026-12-02 (the strongest 60 by eye; the rest by ratio only:
+      build/quality/bi-joins-sorted-2026-12-02.txt and .pdf, whole glyph |
+      zoom with nodes | the Italic there):
+      - the same fault, a beak or bracket stroked lopsided: G's beak under
+        its top spur 1531,1313 17x (Ɠ Ǥ with it at 1490,1313), 3's top-left
+        beak 533,1388 13x, д.sc's stem into its top bracket 527,837 20x,
+        Ψ's left arm top 562,1332 13x (maybe): mended as T E F L were
+        (handle lengths refitted or two curves, marked drawn);
+      - terminals and curls, the strongest family: f's ear in the
+        ligatures (ﬂ ﬄ 143x at 889,1368 and 1508,1369; ﬁ f_j ﬃ f_f_j
+        29-31x; ffi ffl 13x, 8x), f's and j's lower hooks (ϝ 263x, f_j 138x,
+        ﬀ ﬂ ﬄ ȷ ɟ ɽ f 10-29x), ɮ's tail 24x, the cedilla 10x, balls and
+        flags (Ђ 70x, ƴ.sc 44x, ʸ y W.sc 𝔐 cyrBreve 5 threeoldstyle ϡ.sc
+        horn): the stroker's curls against the Italic's, a family for
+        stroke_bold or the curl recipes, not one letter at a time;
+      - joins inside long strokes where the contrast changes (θ ϑ 6 B.sc
+        ɓ.sc ϕ.sc ф.sc Ꞓ ϰ ℵ ж) and crotches (k 723,684, ℵ 924,606): by
+        eye on the sheet, most likely design;
+      - 36 places a near-straight curve running into a turn (radius 3000
+        and more on one side): no fault, the ratio means nothing there.
 
 - [ ] Each drawn Bold Italic glyph (53 on 2026-11-10, 56 on 2026-11-27)
       judged again against its version regenerated from the redrawn
