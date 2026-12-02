@@ -87,21 +87,12 @@ alongside, each when the phase that needs it comes up.
 
 ### Alongside the phases
 
-- [ ] derive.unsplit everywhere (2026-12-02): pathops cuts curves where
-      it cuts, and unsplit joins exact pieces again (no extreme of 5 units
-      or more lost, no node with an axis tangent). On only in make_bold,
-      on letters built from a drawn base (derive.UNSPLIT, drawn_base):
-      there it mended Ɠ Ǥ on the drawn G. Joined everywhere it moved 240
-      glyphs in the three generated styles (none in the Regular): lint
-      41/53/123 -> 24/39/57, quality 543 -> 528 in the Bold Italic, but
-      new entries (the Bold Italic's ҷ.sc 5 -> 9 stubs from its Italic
-      draft, ſ_b ſ_ſ_b wobbles, ⁂ kinks, ғ lighter, ɺ ǥ.sc stubs; the
-      Bold's 𝔓 ƛ ǥ л љ) and the Italic's ligatures' 2-unit crumbs at ſ's
-      top turned from lines into curves (stubs). Each traced, then on a
-      sheet with the accepted glyphs it moves
-      (build/logs/xor-unsplit-2026-12-02.txt, sweep-unsplit-2026-12-02.txt).
-      With it the parked stroker change (phase 8, "f's ear and lower
-      hooks"), whose crumbs are this step's.
+- [ ] Left of derive.unsplit everywhere (done 2026-12-02, FONTLOG): the
+      parked stroker change (phase 8, "f's ear and lower hooks"; stash
+      "stroker input cuts joined by CUT_ERR",
+      build/pending/stroker-input-cuts-2026-12-02.patch), now on top of
+      unsplit: tried again on a scratch run, its new entries traced
+      against the lists as they now stand.
 
 - [ ] One sheet of the 36 italic composites whose parts keep the
       Regular's vertical offsets (`: ;`, `÷ ±`, inferiors, denominators)
@@ -489,10 +480,10 @@ change to an Italic base.
           can go in, about 20 new list entries
           (build/logs/{checks,lint,curv}-v2.txt against -sources-...):
           crumbs where a later union recuts a curve now drawn whole (c_t
-          614,714; f_f_* and ſſ_* at 986,1359: with "derive.unsplit
-          everywhere" above), җ.sc's stubs and wobbles, single kinks and
-          wobbles (ƙ.sc ƴ ɫ ө.sc p w.sc, the ſ ligatures). Taken up with
-          derive.unsplit everywhere. ϝ's 263x is not this: its inner
+          614,714; f_f_* and ſſ_* at 986,1359), җ.sc's stubs and
+          wobbles, single kinks and wobbles (ƙ.sc ƴ ɫ ө.sc p w.sc, the ſ
+          ligatures). Next, on top of unsplit (on everywhere since
+          2026-12-02): "Left of derive.unsplit everywhere" above. ϝ's 263x is not this: its inner
           curve offset past its radius (a 6-unit handle at -21,-459).
       - joins inside long strokes where the contrast changes (θ ϑ 6 B.sc
         ɓ.sc ϕ.sc ф.sc Ꞓ ϰ ℵ ж) and crotches (k 723,684, ℵ 924,606): by

@@ -26,6 +26,31 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-02 derive.unsplit everywhere; joined contours rounded smoothly
+  pathops cuts curves where it cuts; derive.unsplit joins the exact
+  pieces of one cubic again (no extreme of 5 units or more lost, no node
+  with an axis tangent). Until now on only in make_bold and only on
+  drawn bases (Ɠ Ǥ on the drawn G); now on in every generator for every
+  base (derive.UNSPLIT, default on). The trial's own faults, traced: a
+  joined curve's handle, 10-15 units long, rounded point by point turned
+  its node by up to 3 degrees (the Bold's л љ ƛ ǥ): a contour with a
+  joined curve is now rounded by style_write.round_smoothly
+  (derive.SMOOTH_UNSPLIT; the whole glyph so rounded narrowed the Italic
+  Q_u's crotch by 2 units into a notch), but in the Bold Italic, whose
+  letters are stroked after: there the same rounding broke ᴅ's bowl into
+  pieces and moved Ɠ ƙ, as it once moved the superiors
+  (SMOOTH_SUPERIORS). Moved: Italic 90 glyphs, Bold 32, Bold Italic 98,
+  outline the same to the eye but for some 45 (listed: Italic lint 37 ->
+  23; Bold quality 415 -> 405, lint 39 -> 36; Bold Italic quality 495 ->
+  481, lint 73 -> 40). New entries, each traced and accepted: Bold 𝔓's
+  kinks and ⱥ's one smooth node (turns over 3 degrees, which smooth
+  rounding leaves); the Bold Italic's ſ_b ſſ_b wobble and ɺ ҷ.sc stubs
+  in crotches of crumbs at HEAD as well, ⁂'s 2.1-degree smooth nodes now
+  3.0-degree kinks, ғ's stroke now as г's. The Bold Italic's ɲ draws a
+  larger, rounder ball from its joined hook (the designer: the larger
+  ball kept). Some 160 accepted glyphs accepted anew (e46234e1). Sheet:
+  proofs/2026-12/unsplit-everywhere-2026-12-02.pdf.
+
 2026-12-02 Bold Italic ф's central stroke one width
   The designer, on the stroker-cuts sheet: ф's central stroke stepped.
   The Italic draws it 144 wide top to bottom; the stroker gave it 203
