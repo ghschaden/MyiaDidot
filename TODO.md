@@ -451,11 +451,24 @@ change to an Italic base.
       sorted 2026-12-02 (the strongest 60 by eye; the rest by ratio only:
       build/quality/bi-joins-sorted-2026-12-02.txt and .pdf, whole glyph |
       zoom with nodes | the Italic there):
-      - the same fault, a beak or bracket stroked lopsided: G's beak under
-        its top spur 1531,1313 17x (Ɠ Ǥ with it at 1490,1313), 3's top-left
-        beak 533,1388 13x, д.sc's stem into its top bracket 527,837 20x,
-        Ψ's left arm top 562,1332 13x (maybe): mended as T E F L were
-        (handle lengths refitted or two curves, marked drawn);
+      - G's beak under its top spur 1531,1313 17x (Ɠ Ǥ with it), next:
+        refitted (handle lengths, nodes kept: 1.8x, 14 units at most; the
+        sheet was approved on 2026-12-02), held back for its followers.
+        Two causes, both reproduced by `make_bold.py --only uni0193
+        uni01E4 uni20B2`: (1) G marked drawn alone, even on its old
+        outline, splits the 29-unit curve 1183,402-1190,431 at an
+        upright-frame extreme in Ɠ Ǥ (+3 nodes each, wobbles), a fault of
+        deriving from a drawn base, not of G; (2) Ɠ's Stroke reads G's
+        spur at 1320, 7 above its foot, so the rounder foot moved the
+        stroke about 6 right and left a crumb at the spur's top
+        (1567,1441-1578,1450, lint stub), ₲ a stub at 1179,1370 and a
+        smooth. Mend: the split at its source; Ɠ read higher (about
+        1360, where the spur's width holds), its offset set so the stroke
+        stands where it did; then G, Ɠ Ǥ ₲ on a sheet;
+      - д.sc's stem into its top bracket 527,837 20x: not the T/L fault
+        (З Ψ were, done 2026-12-02, FONTLOG): the zigzag bracket is
+        already in the Italic's generated д.sc (497,876 8.2x, a handle
+        doubling back), so it is mended in the small caps' generation;
       - terminals and curls, the strongest family: f's ear in the
         ligatures (ﬂ ﬄ 143x at 889,1368 and 1508,1369; ﬁ f_j ﬃ f_f_j
         29-31x; ffi ffl 13x, 8x), f's and j's lower hooks (ϝ 263x, f_j 138x,
