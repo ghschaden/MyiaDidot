@@ -353,6 +353,24 @@ def test_a_quarter_turn_is_not_fitted_square():
     assert R.deviation(best, pts)[0] < 2.0
 
 
+def test_a_near_straight_span_keeps_its_handles_apart():
+    """the Italic's д.sc draft, its inner stem from 395,876 down to 401,760
+    (both directions straight down): fitted with handles of 58 and 116,
+    faired to 85 and 128 on a chord of 116, crossed, the curve stalling
+    halfway; the Bold Italic's stroke made a 20x join of it (2026-12-02)"""
+    p0, p3 = np.array([395.0, 876.0]), np.array([401.0, 760.0])
+    down = np.array([0.0, -1.0])
+    pts = np.column_stack([np.linspace(395, 401, 80), np.linspace(876, 760, 80)])
+    along, chord = R.unit(p3 - p0), np.linalg.norm(p3 - p0)
+    cut = R.uncrossed(np.array([85.0, 128.0]), p0, down, p3, down)
+    assert abs(cut[0] / cut[1] - 85 / 128) < 1e-9
+    assert abs((cut[0] + cut[1]) * np.dot(down, along) - chord) < 1e-6
+    best = R.fit_best(pts, p0, down, p3, down)
+    reach = np.dot(best[1] - best[0], along) + np.dot(best[3] - best[2], along)
+    assert reach <= chord + 1e-6
+    assert R.deviation(best, pts)[0] < 2.0
+
+
 def test_one_bend_draws_back_as_far_as_it_takes():
     """psi's 778,576 to 668,198, straight but for a degree: the far handle
     had to come back 40 units, and one_bend gave up after 16"""

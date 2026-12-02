@@ -372,6 +372,23 @@ and A-Z, `build/redraw/alphabet.txt` (not kept in git; 2 min 15 s). All
   pass on: look at that curve's handles before the sheet is made. What
   found it was a recipe (ɾ, made of f's hook) moving 25 units in the
   sweep.
+- **Handles crossing on a near-straight span** (2026-12-02, the
+  Italic's д.sc draft, its inner stem 395,876 to 401,760, both ends
+  straight down). Where the ends are nearly parallel `handle_bounds`
+  allows each handle two chords; the fit gave 58 and 116 and the
+  fairing 85 and 128 on a chord of 116, the handles past each other,
+  the curve stalling halfway: straight on the page, and the Bold
+  Italic's stroke made a 20x join of it (wobbles of 105 and 84
+  degrees). Mended in the tool: `uncrossed` cuts both back in
+  proportion (SHARE holds) so that along the chord they reach no
+  further than it, in `fit_best` and `fair`, and a crossed plain fit
+  does not stand (test_a_near_straight_span_keeps_its_handles_apart).
+  On all 146 drafts it acted in seven: д.sc, its kin л.sc љ.sc (the
+  same stem, handles up to 17 units) and э.sc (the other crossed
+  curve) refitted into the store; ж.sc and ŋ.sc moved 1-3 units by
+  the fairing alone and gained Bold Italic wobbles, so they keep their
+  fits of 2026-11-23 (a redraft refits them); ø.sc unchanged. Sheet:
+  proofs/2026-12/sc-fit-uncrossed-2026-12-02.pdf.
 - **The same quarter turn, where the plain fit is already square**
   (2026-11-16, the Italic's raw small-cap drafts: x.sc's inner
   brackets, a handle of 3 units and the other at the corner; 11 of 133

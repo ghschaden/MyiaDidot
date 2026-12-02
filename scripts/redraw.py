@@ -564,6 +564,27 @@ BETTER = 0.1  # units: by how much another start has to be nearer the target to 
 SHARE = 0.15  # neither handle of a fitted curve shorter than this share of the other (a quarter turn come out square)
 
 
+def uncrossed(x, p0, t0, p3, t3):
+    """handle lengths x (leaving p0 along t0, arriving at p3 along t3) cut
+    back together, in proportion, so that along the chord they do not
+    pass each other: where both directions run along the chord and the
+    ends nearly parallel, handle_bounds allows each two chords, and a
+    near-straight span came out with its handles crossed, the curve
+    stalling halfway (the Italic's д.sc draft, its inner stem 876 to 760:
+    58 and 116, fairing 85 and 128 on a chord of 116, which the Bold
+    Italic's stroke turned into a 20x join; э.sc 1058 to 984, 2026-12-02).
+    Their ratio is kept, so SHARE holds as before."""
+    d = p3 - p0
+    chord = float(np.linalg.norm(d))
+    if chord < 1e-6:
+        return x
+    pa, pb = float(np.dot(t0, d)) / chord, float(np.dot(t3, d)) / chord
+    reach = x[0] * pa + x[1] * pb
+    if pa > 0 and pb > 0 and reach > chord:
+        return np.asarray(x, float) * (chord / reach)
+    return x
+
+
 def offsets(ctrl, pts):
     """from each of pts to the nearest place on the cubic (as a polyline of 200 pieces)"""
     line = bezier(ctrl, np.linspace(0, 1, 201))
@@ -608,7 +629,8 @@ def fit_best(pts, p0, t0, p3, t3, hold=(True, True)):
 
     def held(x):
         x = np.clip(np.array(x, float), low, high)
-        return np.minimum(np.where(held_ends, np.maximum(x, SHARE * x[::-1]), x), high)
+        x = np.minimum(np.where(held_ends, np.maximum(x, SHARE * x[::-1]), x), high)
+        return uncrossed(x, p0, t0, p3, t3)
 
     def polished(x):
         x = held(x)
@@ -634,7 +656,8 @@ def fit_best(pts, p0, t0, p3, t3, hold=(True, True)):
 
     first = (float(np.linalg.norm(plain[1] - plain[0])), float(np.linalg.norm(plain[3] - plain[2])))
     err, best = deviation(plain, pts)[0], plain
-    if (np.array(first) < SHARE * np.array(first[::-1]))[held_ends].any():  # the plain fit lopsided: it does not stand
+    if ((np.array(first) < SHARE * np.array(first[::-1]))[held_ends].any()  # the plain fit lopsided
+            or not np.allclose(uncrossed(np.array(first), p0, t0, p3, t3), first)):  # or crossed: it does not stand
         err, best = math.inf, curve(held(first))
     for x in (first, *(np.array(f) * room for f in STARTS)):
         e, c = polished(x)
@@ -773,7 +796,10 @@ def fair(out, tol, notes=None):
         fairing kept it no more than the plain fit, uogonek.sc 6 against 64)"""
         x = np.clip(x, lows, highs)
         other = x.reshape(-1, 2)[:, ::-1].ravel()
-        return np.minimum(np.where(smooth_end, np.maximum(x, SHARE * other), x), highs)
+        x = np.minimum(np.where(smooth_end, np.maximum(x, SHARE * other), x), highs)
+        for i in curves:  # (fit_best's too: the handles not passing each other)
+            x[slot[i]:slot[i] + 2] = uncrossed(x[slot[i]:slot[i] + 2], *geo[i][:4])
+        return x
 
     limit = {i: max(span_tol(out[i][3], tol) * (1 + FAIR_ROOM), deviation(out[i][2], out[i][3])[0] + 0.25)
              for i in curves}

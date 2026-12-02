@@ -713,10 +713,19 @@ ITALIC_BOLD_RECIPES = {
     # ʋ: a short hook over the stem, ending in a ball hanging from its outer
     # edge, as on r (2026-10-29: curling on, 190 degrees, the
     # ring lay on the left stem's hook and closed the top; narrower, its
-    # eye closed to a slit; the stem tapered into it, a dead end)
-    "ʋ": ("curl", "u", ("x", [(705, 700, 10000, 10000)],
-                        {"at": ("y", 700, "last"), "dir": 90, "turn": "ccw", **CURL_LOW, "sweep": 105,
-                         "ball": 95, "t": (251, 62), "normal": "parametric"})),
+    # eye closed to a slit). The stem thins into it so the hook stands
+    # apart (the designer, 2026-12-02; it ran in at its full 251): u's stem
+    # cut at 399, a "taper" run upward (over -30) from 400 to the ring's
+    # 175 at 700, its outer edge on the stem's (993 in the frame), the
+    # inner one coming in over the 300 units (from 450 it stood in a
+    # shoulder; from 340 it ran into the crotch). Rings of 160 170 180-205
+    # left a 2-unit crumb where the ball meets the ring's top (stub).
+    # Sheet: proofs/2026-12/bi-v-hook-taper-2026-12-02.pdf
+    "ʋ": ("attach", "u", ("x", [(700, 399, BIG, BIG)],
+                          [("taper", (400, 860, (905.5, 175, 700), "both", (0, -1), -30), (0, 0), (1, 1, 0, 0)),
+                           ("curl", {"at": ("pt", 905.5, 700, 175), "dir": 90, "turn": "ccw", **CURL_LOW,
+                                     "sweep": 105, "ball": 95, "t": (175, 62), "normal": "parametric"},
+                            (0, 0), (1, 1, 0, 0))])),
     # ⱳ: the Italic's, on the Bold Italic's arm, cut below where it flares
     # (1312-1404 at 600) and narrowing to the curl's stroke (a straight
     # stroke at the curl's width stepped 36 units aside of the arm at 645);

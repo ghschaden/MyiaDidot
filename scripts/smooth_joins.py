@@ -42,7 +42,10 @@ CRUMB = 12
 
 # glyph: nodes (x, y) whose handles are put in line
 JOINS = {
-    "uni028B": [(697, 889), (888, 168)],  # (the second: the one-way foot, below)
+    # ʋ: the ball's join with the ring (was 697,889; 747,889 since the stem
+    # tapers into a ring of 175, 2026-12-02: 17 degrees there, crumbs of 9
+    # units before it); the second: the one-way foot, below
+    "uni028B": [(747, 889), (888, 168)],
     "m": [(770, 598)],
     "uni0442": [(770, 598)],
     "uni026F": [(900, 286), (1354, 194)],  # (the second: the one-way foot, below)
