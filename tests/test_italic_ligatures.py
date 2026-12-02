@@ -53,6 +53,19 @@ def test_ligatures_follow_their_final_base(ufo):
         assert trial[name] == ufo[name], name
 
 
+def test_th_is_its_t_where_it_is_t(ufo):
+    """T_h keeps T's own nodes, exactly, from the left foot round the
+    bracket and beak and down the stem (italic_ligatures.keep_base: made
+    upright and slanted back, the Bold Italic's came 2 units off and split,
+    a 4.2x curvature jump at 363,1041 that T has not; 2026-12-02)"""
+    if not ufo.info.italicAngle:
+        pytest.skip("italic construction")
+    th = {(p.x, p.y, p.type) for c in ufo["T_h"].contours for p in c.points}
+    stem = max(p.x for c in ufo["T"].contours for p in c.points if p.type and p.y < 200 and p.x < 800)
+    left = [(p.x, p.y, p.type) for c in ufo["T"].contours for p in c.points if p.x <= stem]
+    assert left and [p for p in left if p not in th] == []
+
+
 def test_new_ligature_feature_and_language_policy(shaper):
     def names(text, features=None, language="en"):
         return [g[0] for g in shaper.shape(text, features, language=language)]

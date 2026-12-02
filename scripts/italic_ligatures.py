@@ -1,6 +1,7 @@
 """Accepted italic ligatures, built from the final same-style letters."""
 
 import math
+from collections import namedtuple
 from contextlib import contextmanager
 from copy import deepcopy
 
@@ -110,6 +111,112 @@ def italic_th(up, closer=ITALIC_TH_CLOSER, peak=TH_PEAK):
     return out, dx + up["h"].width
 
 
+KEEP_NEAR = 3  # units: a ligature's node this close to its base's is the base's
+_XY = namedtuple("_XY", "x y")
+
+
+def _sample(start, segment, n=48):
+    """Points along a segment (start, then its off-curves and end)."""
+    pts = [(start.x, start.y)] + [(p.x, p.y) for p in segment]
+    if len(pts) == 2:
+        (x0, y0), (x1, y1) = pts
+        return [(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n) for k in range(n + 1)]
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = pts
+    out = []
+    for k in range(n + 1):
+        t = k / n
+        m = 1 - t
+        out.append((m**3 * x0 + 3 * m * m * t * x1 + 3 * m * t * t * x2 + t**3 * x3,
+                    m**3 * y0 + 3 * m * m * t * y1 + 3 * m * t * t * y2 + t**3 * y3))
+    return out
+
+
+def _segments(points):
+    """(start index, [points after it up to and with the next on-curve])
+    for each segment of a closed contour."""
+    ons = [i for i, p in enumerate(points) if p.type]
+    out = []
+    for k, i in enumerate(ons):
+        j = ons[(k + 1) % len(ons)]
+        span = [points[(i + d) % len(points)] for d in range(1, (j - i) % len(points) + 1)]
+        out.append((i, span))
+    return out
+
+
+def keep_base(glyph, base, dx=0):
+    """Put the base's own nodes back where the ligature is the base.
+
+    The ligature is made in the upright frame, by boolean operations, and
+    slanted back: the base's outline returns a unit or two off and split at
+    the upright frame's extremes (the Bold Italic's T_h: T's bracket 2 units
+    off, the beak cut in two at 301,899, a 4.2x curvature jump at 363,1041
+    where T has 2.1x; 2026-12-02). Where two consecutive on-curve nodes of
+    the base stand in the ligature within KEEP_NEAR, in the same order, and
+    the ligature's outline between them keeps within KEEP_NEAR of the
+    base's segment, that stretch becomes the base's segment, exactly.
+    Elsewhere (the joins with the other letter) nothing moves. Returns the
+    number of stretches replaced."""
+    def near(p, x, y):
+        return math.hypot(p.x - x, p.y - y) <= KEEP_NEAR
+
+    replaced = 0
+    for bc in base.contours:
+        for bi, bspan in _segments(bc.points):
+            ax, ay = bc.points[bi].x + dx, bc.points[bi].y
+            ex, ey = bspan[-1].x + dx, bspan[-1].y
+            seg = [(p.x + dx, p.y, p.type, p.smooth) for p in bspan]
+            dense = _sample(_XY(ax, ay), [_XY(x, y) for x, y, _, _ in seg], 96)
+            for contour in glyph.contours:
+                pts = contour.points
+                n = len(pts)
+                starts = [i for i, p in enumerate(pts) if p.type and near(p, ax, ay)]
+                for i in starts:
+                    # walk on-curve by on-curve to a node near the base's end
+                    j, ok, walked = i, True, 0
+                    while True:
+                        j2 = (j + 1) % n
+                        while pts[j2].type is None:
+                            j2 = (j2 + 1) % n
+                        span = [pts[(j + d) % n] for d in range(1, (j2 - j) % n + 1)]
+                        for x, y in _sample(pts[j], span, 24):
+                            if min(math.hypot(x - u, y - v) for u, v in dense) > KEEP_NEAR:
+                                ok = False
+                                break
+                        walked += 1
+                        j = j2
+                        if not ok or near(pts[j], ex, ey) or walked > 4:
+                            break
+                    if not ok or not near(pts[j], ex, ey):
+                        continue
+                    old = [(pts[(i + d) % n].x, pts[(i + d) % n].y, pts[(i + d) % n].type)
+                           for d in range((j - i) % n + 1)]
+                    new = [(ax, ay, pts[i].type)] + [(x, y, t) for x, y, t, _ in seg]
+                    if old == new:
+                        continue
+                    pts[i].x, pts[i].y = ax, ay
+                    kept = [pts[(i + d) % n] for d in range(1, (j - i) % n + 1)]
+                    proto = kept[-1]
+                    fresh = []
+                    for x, y, t, smooth in seg:
+                        q = deepcopy(proto)
+                        q.x, q.y, q.type, q.smooth = x, y, t, smooth
+                        fresh.append(q)
+                    # rebuild the contour: i, then fresh, then the rest after
+                    # j; turned back to start where it started (when that
+                    # point is not one of those replaced)
+                    order = [pts[(i + d) % n] for d in range(n)]
+                    rest = order[(j - i) % n + 1:]
+                    out = [order[0], *fresh, *rest]
+                    first = pts[0]
+                    if any(q is first for q in out):
+                        at = next(k for k, q in enumerate(out) if q is first)
+                        out = out[at:] + out[:at]
+                    contour.points[:] = out
+                    replaced += 1
+                    break
+    return replaced
+
+
 @contextmanager
 def held():
     """A block that reads a glyph the run does not hold is left out under
@@ -132,7 +239,7 @@ def make(font):
     up = upright(font)
     made = []
 
-    def put(name, path, width, carets=()):
+    def put(name, path, width, carets=(), keep=()):
         # what the glyph made before carries over: its code points (ſt st:
         # U+FB05 U+FB06) and its acceptance (accepted.py compares outlines)
         before = font[name] if name in font else None
@@ -166,6 +273,9 @@ def make(font):
                     if turn < 8:
                         del points[i]
         fair_joins(final)
+        # the base's own nodes where the ligature is the base (keep_base)
+        for base in keep:
+            keep_base(final, font[base])
         final.width = round(width)
         final.lib["org.myiadidot.italicSource"] = "ligature"
         if before is not None:
@@ -299,7 +409,7 @@ def make(font):
     with held():
         ta, tb = stems_at(up, "T", 700)[0]
         out, width = th_ligature(up, reach=0.8 * (tb - ta))
-        put("T_h", out, width, [width - up["h"].width + stems_at(up, "h", 700)[0][0]])
+        put("T_h", out, width, [width - up["h"].width + stems_at(up, "h", 700)[0][0]], keep=("T",))
     # th (accepted 2026-11-08): an arch from the t's top to the h's, as the
     # ct st arches: a hairline rising from the t's top, its stem's top a
     # concave scoop as the Regular t's (leaving the stem's left edge level,

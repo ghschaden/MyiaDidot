@@ -24,7 +24,12 @@ Three measures:
   keeps a small corner round, 8 against 40 units, from counting as a
   fivefold change). The ends of a common stretch are left out: there the
   run meets a straight, and where the turn starts is not the shape.
-- joins: the curvature at either side of a smooth node, JUMP times apart.
+- joins: the curvature at either side of a smooth node, JUMP times apart,
+  and still so with every handle moved by up to ROUNDING (half a unit): on
+  a short handle integer coordinates alone make a large ratio (the Bold
+  Italic Ʈ's tail 2.1x -> 5.5x by one unit; the tolerance, 2026-12-02,
+  took the lists from 411/355/808/570 to 181/153/556/236 in the Regular,
+  Italic, Bold, Bold Italic).
 - flats: a curve that turns one way but is FLAT times flatter inside than at
   both ends.
 
@@ -56,6 +61,7 @@ from fontTools.pens.transformPen import TransformPen
 SMOOTH = 3  # degrees: tangents this close make a smooth join
 JUMP = 3.0  # curvature ratio across a smooth join reported
 MIN_LEG = 4  # units: a shorter handle leaves the curvature undefined
+ROUNDING = 0.5  # units: how far integer coordinates may stand from the drawn curve
 NEAR = 80  # units: the source's node counted as the same place
 SOURCE = {"BoldItalic": "Italic", "Bold": "Regular"}
 
@@ -280,9 +286,10 @@ def end_curvature(p0, p1, p2):
     return 2 / 3 * _cross(d1, d2) / n**3
 
 
-def joins(glyph):
-    """[(x, y, k_before, k_after)] at each smooth join of two curves"""
-    out = []
+def _join_points(glyph):
+    """(x, y, before, after) at each smooth join of two curves: before the
+    curve that ends there reversed (its handles from the node), after the
+    one that starts there, each as (node, handle, next handle)"""
     for contour in glyph.contours:
         pts = [(p.x, p.y, p.type) for p in contour.points]
         n = len(pts)
@@ -299,24 +306,59 @@ def joins(glyph):
             turn = math.degrees(math.atan2(_cross(ta, tb), ta[0] * tb[0] + ta[1] * tb[1]))
             if abs(turn) > SMOOTH:
                 continue
-            # curvature at the end of the curve before: reversed, from (x, y)
-            kb = end_curvature((x, y), a[:2], pts[(i - 2) % n][:2])
-            ka = end_curvature((x, y), b[:2], pts[(i + 2) % n][:2])
-            if kb is None or ka is None:
-                continue
-            out.append((x, y, -kb, ka))  # (the reversed curve turns the other way)
+            yield x, y, ((x, y), a[:2], pts[(i - 2) % n][:2]), ((x, y), b[:2], pts[(i + 2) % n][:2])
+
+
+def joins(glyph):
+    """[(x, y, k_before, k_after)] at each smooth join of two curves"""
+    out = []
+    for x, y, before, after in _join_points(glyph):
+        # curvature at the end of the curve before: reversed, from (x, y)
+        kb, ka = end_curvature(*before), end_curvature(*after)
+        if kb is None or ka is None:
+            continue
+        out.append((x, y, -kb, ka))  # (the reversed curve turns the other way)
     return out
 
 
+def _k_range(p0, p1, p2):
+    """the least and greatest |curvature| at p0 with its two handles each
+    anywhere within ROUNDING of where they stand (None: undefined)"""
+    ks = []
+    for dx1, dy1, dx2, dy2 in itertools.product((-ROUNDING, 0, ROUNDING), repeat=4):
+        k = end_curvature(p0, (p1[0] + dx1, p1[1] + dy1), (p2[0] + dx2, p2[1] + dy2))
+        if k is None:
+            return None
+        ks.append(k)
+    if min(ks) < 0 < max(ks):  # rounding could turn it the other way
+        return 0.0, max(abs(k) for k in ks)
+    return min(abs(k) for k in ks), max(abs(k) for k in ks)
+
+
 def jumps(glyph):
-    """[(x, y, ratio, kb, ka)] the joins whose curvature jumps by JUMP or more"""
+    """[(x, y, ratio, kb, ka)] the joins whose curvature jumps by JUMP or
+    more, and would still with every handle moved by the rounding (a
+    ratio that integer coordinates make on short handles is noise: the
+    Bold Italic Ʈ's tail went from 2.1x to 5.5x by a 13-unit handle moved
+    one unit; 2026-12-02)"""
     out = []
-    for x, y, kb, ka in joins(glyph):
+    for x, y, before, after in _join_points(glyph):
+        kb, ka = end_curvature(*before), end_curvature(*after)
+        if kb is None or ka is None:
+            continue
+        kb = -kb  # (the reversed curve turns the other way)
         lo, hi = sorted((abs(kb), abs(ka)))
         same_side = kb * ka > 0
         ratio = hi / lo if lo > 1e-9 else math.inf
-        if same_side and ratio >= JUMP:
-            out.append((x, y, ratio, kb, ka))
+        if not (same_side and ratio >= JUMP):
+            continue
+        rb, ra = _k_range(*before), _k_range(*after)
+        if rb is None or ra is None:
+            continue
+        (l1, h1), (l2, h2) = sorted((rb, ra), key=lambda r: r[1])  # the flatter side first
+        if l2 < JUMP * h1:  # within the rounding the jump can be under JUMP
+            continue
+        out.append((x, y, ratio, kb, ka))
     return out
 
 

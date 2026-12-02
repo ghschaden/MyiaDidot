@@ -59,6 +59,36 @@ def test_uneven_arc_found_in_its_quarter():
     assert x < 600 and y > 600, (x, y)
 
 
+def joined(before, node, after, start, end):
+    """a glyph whose one smooth join at node meets a curve ending with the
+    handles before and one starting with after (and a line back)"""
+    font = ufoLib2.Font()
+    g = font.newGlyph("j")
+    g.width = 1500
+    pen = g.getPen()
+    pen.moveTo(start)
+    pen.curveTo(*before, node)
+    pen.curveTo(*after, end)
+    pen.closePath()
+    return g
+
+
+def test_a_real_jump_is_a_join():
+    """a quarter of radius 400 run on into one of radius 100: 4x, its
+    handles long enough that no rounding explains it"""
+    g = joined(((0, 221), (179, 400)), (400, 400), ((455, 400), (500, 355)), (0, 0), (500, 300))
+    assert [(x, y) for x, y, *_ in curvature.jumps(g)] == [(400, 400)]
+
+
+def test_a_jump_the_rounding_makes_is_not():
+    """Regular nine's 837,876 (2026-12-02): a 5-unit handle, 61x on its
+    integer coordinates, anything from 0 within half a unit"""
+    g = joined(((830, 760), (837, 871)), (837, 876), ((837, 1191), (772, 1402)), (820, 700), (600, 1402))
+    x, y, kb, ka = next(j for j in curvature.joins(g) if j[:2] == (837, 876))
+    assert max(abs(kb), abs(ka)) / min(abs(kb), abs(ka)) >= curvature.JUMP
+    assert curvature.jumps(g) == []
+
+
 def test_curvature_runs(ufo, ufo_path):
     source = curvature.source_of(ufo_path)
     if source is None:

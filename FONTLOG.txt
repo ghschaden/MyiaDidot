@@ -26,6 +26,23 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-02 T_h is its T where it is T; curvature joins read past the rounding
+  The joins left after the T and L brackets (Bold Italic T_h 363,1041
+  4.2x, Ʈ's tail ball 1076,-101 5.5x, Ɫ's tilde 675,728 4.9x -> 5.9x) were
+  rounding, not shape. T_h is made upright by boolean operations and
+  slanted back: T's bracket came 2 units off and its beak split at the
+  upright extreme (301,899). italic_ligatures.keep_base now puts the base's
+  own nodes back where the ligature is the base: T_h carries T's bracket,
+  beak, stem and left foot node for node (the Bold Italic's 2 units and a
+  node fewer, the Italic's two handles 1 unit; accepted again). Ʈ and Ɫ
+  unchanged, a verdict: a 13-unit handle moved one unit (Ʈ), a node moved
+  one unit beside the tilde's other end at 4.9x since before (Ɫ).
+  curvature.py's joins now list a jump only if it stays JUMP apart with
+  every handle anywhere within half a unit (ROUNDING): 411/355/808/570 ->
+  181/153/556/236 (Regular, Italic, Bold, Bold Italic; what went:
+  build/logs/joins-tolerance-2026-12-02.txt). The joins are a report, not a
+  gate. Sheet: proofs/2026-12/bi-T-L-joins-2026-12-02.pdf (approved).
+
 2026-12-02 A commit never finds a failure: the commit gate
   A commit stopped on baselines not yet accepted (the glyphs that follow
   a changed base, the shaping digest). Asked by the designer: such a
