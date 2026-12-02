@@ -400,6 +400,8 @@ def merged(font, src, extra):
     extra.replay(path.getPen())
     out = RecordingPen()
     pathops.union([path], out)
+    if drawn_base(src):
+        unsplit(out)
     return out
 
 
@@ -1338,6 +1340,125 @@ class CubicPen(BasePen):
         self.out.endPath()
 
 
+# units: an extreme reaching less past its curve's ends is not one the
+# styles keep (italic_geometry.EXTREME_PAST: the italics split a slanted
+# curve only past it; checks.py's `extreme` the same)
+RENOISE = 5
+
+
+# unsplit on: set by make_bold (and only_glyph, which does what it does) only.
+# In the Italic, built from drawn bases nearly throughout since phase 5,
+# joining moved 57 glyphs and turned the ligatures' 2-unit crumbs at ſ's
+# top from lines into curves (2026-12-02); joining everywhere, 240 glyphs
+# in three styles, some with new faults: a step of its own (TODO.md).
+UNSPLIT = False
+
+
+def drawn_base(glyph):
+    """unsplit is on and glyph is marked drawn (drawn.py): it comes to the
+    recipes in whole units, and only then does pathops cut its curves where
+    unsplit joins them again (an undrawn base, made in the same run, is
+    exact)"""
+    return UNSPLIT and "org.myiadidot.drawn" in getattr(glyph, "lib", {})
+
+
+def unsplit(rec):
+    """rec (a cubic RecordingPen, in place) with the curves pathops split
+    made one again: a near-straight curve of a drawn base (whole units,
+    sheared into the upright frame) bends there by a fraction of a unit,
+    and pathops cut it into pieces (the Bold Italic Ɠ Ǥ's 29-unit curve at
+    G's 1183,402 in three when G was marked drawn, 2026-12-02). Two
+    curves are joined only if they are exact parts of one (splitting the
+    joined curve again gives both back) and that curve reaches nowhere
+    RENOISE or more past its ends in x or y, so no extreme's node goes.
+    Returns how many were joined."""
+    def lerp(a, b, t):
+        return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+
+    def split(c, t):
+        p01, p12, p23 = lerp(c[0], c[1], t), lerp(c[1], c[2], t), lerp(c[2], c[3], t)
+        a, b = lerp(p01, p12, t), lerp(p12, p23, t)
+        m = lerp(a, b, t)
+        return (c[0], p01, a, m), (m, b, p23, c[3])
+
+    def joined(a, b):
+        p3 = a[3]
+        la, lb = math.dist(a[2], p3), math.dist(p3, b[1])
+        if la < 1e-6 or lb < 1e-6:
+            return None
+        u, v = ((p3[0] - a[2][0]) / la, (p3[1] - a[2][1]) / la), ((b[1][0] - p3[0]) / lb, (b[1][1] - p3[1]) / lb)
+        if abs(u[0] * v[1] - u[1] * v[0]) > 1e-4 or u[0] * v[0] + u[1] * v[1] < 0:
+            return None
+        if min(abs(u[0]), abs(u[1])) < 1e-3:  # an extreme's node: add_extrema would cut there again, a unit off
+            return None
+        t = la / (la + lb)
+        c = (a[0], lerp(a[0], a[1], 1 / t), lerp(b[3], b[2], 1 / (1 - t)), b[3])
+        if any(math.dist(p, q) > 0.05 for h, k in zip(split(c, t), (a, b)) for p, q in zip(h, k)):
+            return None
+        # no extreme of the joined curve, in x or y, lost with the node
+        for axis in (0, 1):
+            ends = (c[0][axis], c[3][axis])
+            for k in range(1, 64):
+                v = split(c, k / 64)[0][3][axis]
+                if max(v - max(ends), min(ends) - v) >= RENOISE:
+                    return None
+        return c
+
+    count = 0
+    out, contour = [], []
+
+    def flush():
+        nonlocal count
+        if not contour:
+            return
+        if contour[0][0] != "moveTo" or any(op not in ("lineTo", "curveTo", "closePath", "endPath") for op, _ in contour[1:]):
+            out.extend(contour)  # a quadratic or open start: as it came
+            contour.clear()
+            return
+        start = contour[0][1][0]
+        segs = []  # (op, points from the start of the segment)
+        cur = start
+        for op, args in contour[1:]:
+            if op in ("lineTo", "curveTo"):
+                segs.append((op, (cur, *args)))
+                cur = args[-1]
+        closed = contour[-1][0] == "closePath"
+        if closed and math.dist(cur, start) > 1e-9:
+            segs.append(("lineTo", (cur, start)))
+        changed = True
+        while changed:
+            changed = False
+            n = len(segs)
+            for i in range(n if closed else n - 1):
+                j = (i + 1) % n
+                if n < 3 or segs[i][0] != "curveTo" or segs[j][0] != "curveTo":
+                    continue
+                c = joined(segs[i][1], segs[j][1])
+                if c:
+                    segs[i] = ("curveTo", c)
+                    del segs[j]
+                    count += 1
+                    changed = True
+                    break
+        if segs and segs[-1][0] == "lineTo" and math.dist(segs[-1][1][1], segs[0][1][0]) < 1e-9:
+            segs.pop()  # the closing line: closePath draws it
+        out.append(("moveTo", (segs[0][1][0],)))
+        for op, pts in segs:
+            out.append((op, tuple(pts[1:])))
+        out.append(contour[-1] if contour[-1][0] in ("closePath", "endPath") else ("endPath", ()))
+        contour.clear()
+
+    for op, args in rec.value:
+        if op == "moveTo":
+            flush()
+        contour.append((op, args))
+        if op in ("closePath", "endPath"):
+            flush()
+    flush()
+    rec.value = out
+    return count
+
+
 def draw_path(font, src, dst, out, smooth=False):
     """Draw a merged outline (a pathops Path or a recording) into dst,
     rounded and in the source's contour direction. smooth: rounded by
@@ -1353,6 +1474,8 @@ def draw_path(font, src, dst, out, smooth=False):
     # pathops can return a quadratic segment; the font is cubic
     cubic = CubicPen(rec)
     out.draw(cubic) if hasattr(out, "draw") else out.replay(cubic)
+    if drawn_base(src):
+        unsplit(rec)
     ref = DecomposingRecordingPen(font)
     src.draw(ref)
     first = len(dst.contours)

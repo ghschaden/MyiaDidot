@@ -209,6 +209,9 @@ ITALIC_BOLD_REBUILD = {
     # bump; ₿'s stubs grew into the stem's bracket and the bars
     "uni20B5": "₵: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the line bent and C's back bumped",
     "uni20BF": "₿: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the stubs ran into the stem and the bars",
+    # ₲ (2026-12-02): emboldened whole, the Italic's gap of 40 closed and
+    # the line ran into G's crossbar
+    "uni20B2": "₲: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the line ran into the crossbar",
     # ₸ ₫ (family 8, 2026-12-01): emboldened whole the Italic's line grew less
     # than the letter: ₸'s 6-7 past T's arm (the rule 14), ₫'s 34 inside
     # đ's bowl (the rule: from its back)
@@ -259,6 +262,16 @@ def cent_line(l, r):
     right of the C's middle (copied: 817-915, 133 right of C's middle)"""
     m = round((l + r) / 2) + 112
     return 98, [(m - 49, -180, m + 49, 1640)]
+
+
+def guarani_line(l, r, bar):
+    """₲: the line 98 across as ₵'s, its right edge 40 short of G's
+    crossbar's left end (read at 620): the Italic's ₲ emboldened whole
+    closed the Italic's gap of 40, its line running into the bar between
+    590 and 650 (the designer, 2026-12-02). l, r as cent_line's, read for
+    the line's height only."""
+    right = round(bar) - 40
+    return 98, [(right - 98, -180, right, 1640)]
 
 
 def colon_slashes(l, r):
@@ -324,11 +337,26 @@ def hook_h_stem_top_sc(l, r, t):
 
 
 def spur_terminal(l, r, t):
-    """Ƈ Ɠ (recipe_bands.Stroke, family 5, 2026-11-30): the stroke rising
+    """Ƈ (Ɠ: spur_terminal_right; recipe_bands.Stroke, family 5, 2026-11-30): the stroke rising
     from the terminal (read at 1320), 5 right of its centre, from 1290,
     within the terminal's ink, the cut 10 left of it (copied: 1305 and 1347
     on terminals of 1244-1356 and 1278-1406)"""
     x = round((l + r) / 2 + 5)
+    return ([(x - 10, 1320, 10000, 10000)],
+            [("line", ((x, 1290), (x, 1500), 53), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", x, 1500, 53), "dir": 90, "turn": "cw", "r": (165, 150),
+                       "sweep": 200, "ball": 85, "t": (53, 45), "lead": 10}, (0, 0), (1, 1, 0, 0))])
+
+
+def spur_terminal_right(l, r, t):
+    """Ɠ: spur_terminal's stroke and cut, placed from the terminal's right
+    edge, 58 inside it (where spur_terminal's centre + 5 put it on G's
+    terminal of 1186.5-1313.4 at 1320). At 1320 G's spur is 7 units above
+    its foot, where its inner edge moves with the foot's rounding (the
+    foot's curvature joined evenly, 2026-12-02: the inner edge 11 units
+    right at 1320, the stroke 6 with it, a crumb at the spur's top); its
+    right edge holds."""
+    x = round(r - 58)
     return ([(x - 10, 1320, 10000, 10000)],
             [("line", ((x, 1290), (x, 1500), 53), (0, 0), (1, 1, 0, 0)),
              ("curl", {"at": ("pt", x, 1500, 53), "dir": 90, "turn": "cw", "r": (165, 150),
@@ -553,7 +581,7 @@ ITALIC_BOLD_RECIPES = {
        # stroke as a shelf (Ƈ at 60 still 31 units of it), Ɠ's left edge
        # stepped at 75 and more, 2026-11-22)
     "Ƈ": ("attach", "C", Stroke("C", 1320, spur_terminal)),
-    "Ɠ": ("attach", "G", Stroke("G", 1320, spur_terminal)),
+    "Ɠ": ("attach", "G", Stroke("G", 1320, spur_terminal_right)),
     # Ƭ: the Italic's, its strokes at this weight (as rederive scales them)
     # and its ball as large as the curl takes with no notch (80-90 at 180-200
     # degrees; the case's, 96, notched it): the Italic's smaller one (65)
@@ -645,12 +673,14 @@ ITALIC_BOLD_RECIPES = {
     "ж.loclBGR": ("attach", "uni0436", Graft("uni0436", "l", 800, 1000, clip=790, pick=2, above=True, scale="trim",
                                              cuts=((-230, 800, 230, BIG),))),
     # ₮ ₵ ₡ ₿ ₸ ₫ read their letters (recipe_bands.Lines, family 8, 2026-12-01:
-    # proofs/2026-12/currency-measured-2026-12-01.pdf); ₲ ₩ are the
-    # Italic's emboldened whole, ₸ ₫ (their lines then grew less than the
-    # letter) their own. ₮ is marked drawn (2026-11-08) and kept: its
+    # proofs/2026-12/currency-measured-2026-12-01.pdf); ₩ is the
+    # Italic's emboldened whole (₲ was too, until its line ran into the
+    # bar, 2026-12-02), ₸ ₫ (their lines then grew less than the letter)
+    # their own. ₮ is marked drawn (2026-11-08) and kept: its
     # bars stand 25 left of the stem; its recipe reads T for when it is not
     "₮": ("lines", "T", Lines("T", ((600, 0, 0), (600, 0, 1)), tugrik_bars)),
     "₵": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), cent_line)),
+    "₲": ("lines", "G", Lines("G", ((700, 0, 0), (1380, -1, 1), (620, -1, 0)), guarani_line)),
     "₡": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), colon_slashes)),
     "₿": ("lines", "B", Lines("B", ((1300, 0, 1),), bitcoin_stubs)),
     "₸": ("lines", "T", Lines("T", ((1425, 0, 0), (1425, -1, 1)), tenge_line)),
@@ -934,6 +964,8 @@ ITALIC_SIDEBEARINGS = {"uni025E": (100, 0),  # ɞ: its bowl widened leftward (IT
                        # ₵ ₿ on the Bold Italic's C and B (ITALIC_BOLD_RECIPES, 2026-11-12):
                        # the side bearings they had emboldened whole (10 and 261, 9 and 200)
                        "uni20B5": (16, 3), "uni20BF": (16, 14),
+                       # ₲ on its own recipe (2026-12-02): the sides it had emboldened whole (175 and 56)
+                       "uni20B2": (17, 19),
                        # ₸ ₫ on their own recipes (family 8, 2026-12-01): the
                        # advances and the letters' places they had emboldened whole
                        "uni20B8": (17, 17), "uni20AB": (24, 22),

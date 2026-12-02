@@ -87,6 +87,19 @@ alongside, each when the phase that needs it comes up.
 
 ### Alongside the phases
 
+- [ ] derive.unsplit everywhere (2026-12-02): pathops cuts curves where
+      it cuts, and unsplit joins exact pieces again (no extreme of 5 units
+      or more lost, no node with an axis tangent). On only in make_bold,
+      on letters built from a drawn base (derive.UNSPLIT, drawn_base):
+      there it mended Ɠ Ǥ on the drawn G. Joined everywhere it moved 240
+      glyphs in the three generated styles (none in the Regular): lint
+      41/53/123 -> 24/39/57, quality 543 -> 528 in the Bold Italic, but
+      new entries (the Bold Italic's ҷ.sc 5 -> 9 stubs from its Italic
+      draft, ſ_b ſ_ſ_b wobbles, ⁂ kinks, ғ lighter, ɺ ǥ.sc stubs; the
+      Bold's 𝔓 ƛ ǥ л љ) and the Italic's ligatures' 2-unit crumbs at ſ's
+      top turned from lines into curves (stubs). Each traced, then on a
+      sheet with the accepted glyphs it moves
+      (build/logs/xor-unsplit-2026-12-02.txt, sweep-unsplit-2026-12-02.txt).
 
 - [ ] One sheet of the 36 italic composites whose parts keep the
       Regular's vertical offsets (`: ;`, `÷ ±`, inferiors, denominators)
@@ -451,20 +464,13 @@ change to an Italic base.
       sorted 2026-12-02 (the strongest 60 by eye; the rest by ratio only:
       build/quality/bi-joins-sorted-2026-12-02.txt and .pdf, whole glyph |
       zoom with nodes | the Italic there):
-      - G's beak under its top spur 1531,1313 17x (Ɠ Ǥ with it), next:
-        refitted (handle lengths, nodes kept: 1.8x, 14 units at most; the
-        sheet was approved on 2026-12-02), held back for its followers.
-        Two causes, both reproduced by `make_bold.py --only uni0193
-        uni01E4 uni20B2`: (1) G marked drawn alone, even on its old
-        outline, splits the 29-unit curve 1183,402-1190,431 at an
-        upright-frame extreme in Ɠ Ǥ (+3 nodes each, wobbles), a fault of
-        deriving from a drawn base, not of G; (2) Ɠ's Stroke reads G's
-        spur at 1320, 7 above its foot, so the rounder foot moved the
-        stroke about 6 right and left a crumb at the spur's top
-        (1567,1441-1578,1450, lint stub), ₲ a stub at 1179,1370 and a
-        smooth. Mend: the split at its source; Ɠ read higher (about
-        1360, where the spur's width holds), its offset set so the stroke
-        stands where it did; then G, Ɠ Ǥ ₲ on a sheet;
+      - ʋ's stem thinning into its hook, so the hook stands apart (the
+        designer, 2026-12-02): the Bold Italic's runs into it at its full
+        251 (ITALIC_BOLD_RECIPES "ʋ", t (251, 62)); a thinner ring alone
+        leaves a ledge (tried 2026-10-29: "the stem tapered into it, a dead
+        end"). derive.taper_path narrows a leg downward into a tail only (ɳ
+        ɖ ɧ); run upward, it would take the stem from 251 to the ring's
+        start without a ledge. Next;
       - д.sc's stem into its top bracket 527,837 20x: not the T/L fault
         (З Ψ were, done 2026-12-02, FONTLOG): the zigzag bracket is
         already in the Italic's generated д.sc (497,876 8.2x, a handle

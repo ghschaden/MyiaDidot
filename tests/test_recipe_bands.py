@@ -412,7 +412,14 @@ def test_currency_strokes_on_their_base(italic, bold_italic, style, ch):
 
 
 @pytest.mark.parametrize("style", ["Italic", "BoldItalic"])
-def test_cent_lines_share_their_offset(italic, bold_italic, style):
+def test_guarani_line_clear_of_the_bar(italic, bold_italic, style):
+    """₲'s line stops 40 short of G's crossbar (guarani_line; the designer,
+    2026-12-02): on ₵'s offset it ran into the bar, in the Bold Italic
+    between 590 and 650 once emboldened. (₵ and ₲ shared one offset from
+    2026-12-01 to then.)"""
     font = italic if style == "Italic" else bold_italic
-    c, g = cent_offset(font, "₵", "C"), cent_offset(font, "₲", "G")
-    assert abs(c - g) <= TOL, f"₵'s line {c:+.0f} from C's middle, ₲'s {g:+.0f} from G's"
+    up, n, _, _ = sign_and_base(font, "₲", "G", 700)
+    runs = derive.stems_at(up, n, 620)
+    assert len(runs) == 3, f"₲ at 620: {[(round(a), round(b)) for a, b in runs]}: the line meets the bar"
+    gap = runs[2][0] - runs[1][1]
+    assert abs(gap - 40) <= TOL, f"₲: the line {gap:.0f} short of the bar, not 40"

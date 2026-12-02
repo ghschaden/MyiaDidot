@@ -123,6 +123,7 @@ from data_bold_italic import (
     cent_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
     colon_slashes,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
     dong_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
+    guarani_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
     hook_h_stem_top,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     hook_h_stem_top_sc,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     hook_stem_top,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
@@ -132,6 +133,7 @@ from data_bold_italic import (
     loop_z,  # noqa: F401  (family 7's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     run_b_serif,  # noqa: F401  (Ꞵ's Run recipe, read through ITALIC_BOLD_RECIPES)
     spur_terminal,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
+    spur_terminal_right,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     tenge_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
     tugrik_bars,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
 )
@@ -1702,6 +1704,10 @@ def main():
         args.bold = str(prepare(args.bold, args.out))
     global SLANT, AX, THIN, THICK
     from drawn import restore, saved, strip
+
+    # a drawn base's cut curves joined again (derive.unsplit: Ɠ Ǥ on the
+    # drawn G, 2026-12-02)
+    derive.UNSPLIT = True
 
     # the glyphs kept as drawn (drawn.py), as last saved: put back before
     # anything is derived from them, and again at the end

@@ -161,7 +161,7 @@ uni0187 slant 1                  # 2026-10-16 Bold Italic: first generated (make
 uni0188.sc slant 1               # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 10.4 degrees, not 15.2
 uni0190 slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 11.7 degrees, not 15.2
 uni0193 slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 11.6 degrees, not 15.2
-uni0193 smooth 1                 # 2026-11-19 phase 6 step D: Ɠ's recipe on the wider G (x +148); the point is G's own known smooth entry (2.2 degrees at G's 1283,111), shifted 41 with the spur's stroke: mended with G
+uni0193 wobble 1                 # 2026-12-02 (the designer): where the spur's inner edge meets the stroke, G v2's straighter upper spur (proofs/2026-12/bi-G-followers-guarani-2026-12-02.pdf): 2 against 0: 1571,1440 10 degrees; 1575,1449 8 degrees
 uni0194 slant 1                  # 2026-11-12: Italic Greek and Cyrillic lowercase redrawn onto clean nodes (redraw.md), accepted by the designer on proofs/2026-11/bold-italic-cyrillic-followers-2026-11-12.pdf: 12.6 degrees, not 15.2
 uni0194 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 170 against 307 (0.55, lighter)
 uni0194 zone 1                   # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +10 from 1434
@@ -189,7 +189,6 @@ uni01C0 stroke 1                 # stroke weights against the kind's (scripts/qu
 uni01C1 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 239 against 289 (0.83, lighter)
 uni01C2 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 198 against 279 (0.71, lighter)
 uni01E4 slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 11.0 degrees, not 15.2
-uni01E4 smooth 1                 # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni01E5.sc kink 1                # g.sc made from G, ɦ.sc from Ɦ (Italic) and its own curl on h.sc (Bold Italic), Bold Italic Ɦ as its Ɓ: 333,86 2.6 degrees
 uni01E5.sc slant 1               # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 17.6 degrees, not 15.2
 uni01E5.sc wobble 1              # 2026-11-12: the Italic's capitals A-Z redrawn onto clean nodes and what follows them: 4 against 0: 737,291 11 degrees; 738,295 17 degrees; 739,298 12 degrees; 759,392 11 degrees
@@ -440,8 +439,6 @@ uni20A1 wobble 1                 # 2026-11-19, phase 6 step C: the Italic's over
 uni20A9 wobble 1                 # W's serifs kept 0.75 of V's gap apart (ITALIC_W_SERIF_GAP; 2026-11-03): 1 against 0: 1699,1277 6 degrees
 uni20B1 kink 2                   # 2026-11-10: Italic n a e o s g redrawn onto clean nodes and what follows them; stems run straight into their serifs (stem_joins); bowls redone as two curves (bowl_counters); approved on the sheets of
 uni20B1 smooth 2                 # 2026-11-12: the Italic's capitals A-Z redrawn onto clean nodes and what follows them: 1086,779 2.4 degrees; 1199,1004 2.5 degrees
-uni20B2 kink 1                   # 2026-11-12: the Italic's capitals A-Z redrawn onto clean nodes and what follows them: 1009,84 2.9 degrees
-uni20B2 smooth 2                 # family 8 (recipe_bands.Lines): ₲'s line 2 right with the Italic's (shared offset with ₵), its smooth node moved; ₸ its own recipe, its step gone: 1233,1352 2.3 degrees; 1154,97 2.0 degrees
 uni20B9 step 2                   # 2026-11-03: crotches meet where the strokes cross (stroke_bold Strokes.crossing; & root 0.7; ξ split fit); reviewed in proofs (γ & ξ ү q.sc), new findings proofed: 1404,1044 52 units asi
 uni2113 slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 24.7 degrees, not 15.2
 uni2113 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
@@ -473,7 +470,7 @@ uniA7AA kink 1                   # g.sc made from G, ɦ.sc from Ɦ (Italic) and
 uniA7B2 smooth 1                 # 2026-11-30 family 4 (recipe_bands.Run, RunOn): run-on stems read their bases; sheet approved by the designer, proofs/2026-11/runon-stems-measured-2026-11-30.pdf: 447,72 2.3 degrees
 uniA7B5.sc kink 1                # 2026-11-30 family 4 (recipe_bands.Run, RunOn): run-on stems read their bases; sheet approved by the designer, proofs/2026-11/runon-stems-measured-2026-11-30.pdf: 82,87 2.8 degrees
 uniA7B5.sc step 2                # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 267,-288 63 units aside; -81,-288 64 units aside
-uniA7B6 extreme 1                # 2026-12-01 reweight batch 2 (scripts/reweight.py): Regular Σ Ɩ ϟ Ϟ heavier, G Ɠ ω ϖ ϡ lighter, Italic q β ω 2 З Э lighter, to the references' range (proofs/2026-12/weight-trial-batch2-2026-12-01.pdf, 
+uniA7B6 extreme 1                # 2026-12-01 reweight batch 2 (scripts/reweight.py): Regular Σ Ɩ ϟ Ϟ heavier, G Ɠ ω ϖ ϡ lighter, Italic q β ω 2 З Э lighter, to the references' range (proofs/2026-12/weight-trial-batch2-2026-12-01.pdf,
 uniA7C8 wobble 1                 # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uogonek slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 20.0 degrees, not 15.2
 uogonek.sc wobble 1              # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 1 against 0: 1038,865 8 degrees

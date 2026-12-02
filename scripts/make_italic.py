@@ -126,6 +126,7 @@ from data_italic import (
     colon_slashes,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_RECIPES)
     descender,  # noqa: F401  (read as make_italic.descender elsewhere)
     dong_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_RECIPES)
+    guarani_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_RECIPES)
     hook_c_top,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     hook_n_stem,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_RECIPES)
     hook_s,  # noqa: F401  (family 7's Stroke recipes, read through ITALIC_RECIPES)

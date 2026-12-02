@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-02 Bold Italic G's beak even; Ɠ Ǥ on it; ₲'s line clear of the bar
+  G's beak under its top spur (1531,1313, radius 195 | 12, 16.7x): handle
+  lengths refitted, nodes kept (1.8x), the spur's inner edge kept from
+  turning back in the recipes' upright frame (the first refit's 3.3 units
+  left crumbs where Ɠ's stroke and ₲'s cut met it; 27 units at most);
+  marked drawn. Ɠ Ǥ follow. A drawn base comes to the recipes in whole
+  units, and pathops cut a near-straight curve of it in pieces (Ɠ Ǥ +3
+  nodes, wobbles, at G's 1183,402): derive.unsplit joins exact pieces
+  again, on only in make_bold and for drawn bases (ƙ ǥ.sc ʉ ʋ lose a crumb
+  each; everywhere it moved 240 glyphs, a step of its own, TODO.md). Ɠ's
+  stroke placed from the spur's right edge (spur_terminal_right), which
+  the refit leaves where it was. ₲'s line no longer runs into G's
+  crossbar (the designer): the Italic's on its own placement
+  (guarani_line), its right edge 40 short of the bar's end; the Bold
+  Italic's on its own recipe, as ₵'s (98 across, 40 short; stroked from
+  the Italic's, the gap closed), its sides kept. Verdicts listed: Ɠ's
+  spur meeting the stroke (wobble 1571,1440), ǥ.sc's 4-unit curve at the
+  bar. Sheets: proofs/2026-12/bi-G-v2-followers-trial-2026-12-02.pdf,
+  bi-G-followers-guarani-2026-12-02.pdf, bi-guarani-recipe-2026-12-02.pdf
+  (approved).
+
 2026-12-02 Bold Italic З Ψ: beak joins even
   The T/L fault again, from the sorted curvature joins: the stroker
   shortened the Italic's handle on one side of a beak, so the curve turned

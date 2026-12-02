@@ -566,6 +566,16 @@ def cent_line(l, r):
     return 64, [(m - 32, -180, m + 32, 1640)]
 
 
+def guarani_line(l, r, bar):
+    """₲: cent_line's line, but clear of G's crossbar: its right edge
+    40 short of the bar's left end (read at 620), where cent_line's
+    offset ran it into the bar (the Italic's 660-724 on a bar from 681, the
+    Bold Italic's 720-807 on one from 760; the designer, 2026-12-02). l, r
+    as cent_line's, read for the line's height only."""
+    right = round(bar) - 40
+    return 64, [(right - 64, -180, right, 1640)]
+
+
 def colon_slashes(l, r):
     """₡: the Regular's slashes, their feet 86 left and 214 right of the C's
     middle (as cent_line's; copied: 610 and 910 on a middle of 696)"""
@@ -600,7 +610,7 @@ def bitcoin_stubs(r):
 ITALIC_RECIPES = {"₮": ("lines", "T", Lines("T", ((600, 0, 0), (600, 0, 1)), tugrik_bars)),
                   "₸": ("lines", "T", Lines("T", ((1425, 0, 0), (1425, -1, 1)), tenge_line)),
                   "₵": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), cent_line)),
-                  "₲": ("lines", "G", Lines("G", ((700, 0, 0), (1380, -1, 1)), cent_line)),
+                  "₲": ("lines", "G", Lines("G", ((700, 0, 0), (1380, -1, 1), (620, -1, 0)), guarani_line)),
                   "₡": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), colon_slashes)),
                   "₩": ("lines", "W", Lines("W", ((None, 0, 0), (None, 0, 1)), won_bars)),
                   "₫": ("lines", "dcroat", Lines("dcroat", ((None, 0, 0), (20, -1, 1)), dong_line, frame="x")),

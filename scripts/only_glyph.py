@@ -36,6 +36,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "scripts" / "quality"))
 
 import derive  # noqa: E402
+
+derive.UNSPLIT = True  # as make_bold sets it
 import make_bold as mb  # noqa: E402
 import ufoLib2  # noqa: E402
 from fontTools.pens.svgPathPen import SVGPathPen  # noqa: E402
