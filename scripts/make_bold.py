@@ -1705,10 +1705,6 @@ def main():
     global SLANT, AX, THIN, THICK
     from drawn import restore, saved, strip
 
-    # a drawn base's cut curves joined again (derive.unsplit: Ɠ Ǥ on the
-    # drawn G, 2026-12-02)
-    derive.UNSPLIT = True
-
     # the glyphs kept as drawn (drawn.py), as last saved: put back before
     # anything is derived from them, and again at the end
     kept = saved(args.bold)
@@ -1730,6 +1726,8 @@ def main():
     angle = -(regular.info.italicAngle or 0)
     SLANT = math.tan(math.radians(angle))
     italic = bool(angle)
+    # the Bold Italic's joined curves rounded plainly: it is stroked after
+    derive.SMOOTH_UNSPLIT = not italic
     if italic:
         AX, THIN, THICK = ITALIC_AX, ITALIC_THIN, ITALIC_THICK
         part_ff(font)

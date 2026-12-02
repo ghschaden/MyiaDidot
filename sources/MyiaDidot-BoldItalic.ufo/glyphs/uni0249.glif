@@ -11,12 +11,9 @@
 			<point x="0" y="-157"/>
 			<point x="60" y="-189"/>
 			<point x="60" y="-253" type="curve" smooth="yes"/>
-			<point x="60" y="-298"/>
-			<point x="37" y="-311"/>
-			<point x="2" y="-330" type="curve"/>
-			<point x="0" y="-331"/>
-			<point x="-4" y="-333"/>
-			<point x="-6" y="-335" type="curve"/>
+			<point x="60" y="-302"/>
+			<point x="33" y="-313"/>
+			<point x="-6" y="-335" type="curve" smooth="yes"/>
 			<point x="-32" y="-349"/>
 			<point x="-38" y="-378"/>
 			<point x="-38" y="-398" type="curve" smooth="yes"/>
@@ -28,12 +25,9 @@
 			<point x="168" y="-157" type="curve" smooth="yes"/>
 			<point x="170" y="-142"/>
 			<point x="172" y="-130"/>
-			<point x="173" y="-119" type="curve" smooth="yes"/>
-			<point x="173" y="-112"/>
-			<point x="174" y="-105"/>
-			<point x="175" y="-98" type="curve" smooth="yes"/>
-			<point x="178" y="-77"/>
-			<point x="181" y="-58"/>
+			<point x="173" y="-119" type="curve"/>
+			<point x="177" y="-91"/>
+			<point x="179" y="-64"/>
 			<point x="187" y="-37" type="curve" smooth="yes"/>
 			<point x="310" y="410" type="line"/>
 			<point x="230" y="410" type="line"/>
@@ -96,11 +90,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-26</string>
+				<string>2026-12-02</string>
 				<key>glyph</key>
-				<string>7723cbd1ef6d</string>
+				<string>17e663b6babd</string>
 				<key>review</key>
-				<string>proofs/2026-11/bolditalic-rejoin-dense-2026-11-26.pdf</string>
+				<string>proofs/2026-12/unsplit-everywhere-2026-12-02.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

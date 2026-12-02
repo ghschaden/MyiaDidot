@@ -9,6 +9,18 @@ from italic_ligatures import F_LIGATURES, LONGS, NAMES, make
 from quality.checks import construction
 
 
+@pytest.fixture(autouse=True)
+def _rounded_as_generated(request, monkeypatch):
+    """the ligatures made again rounded as their generator rounds them:
+    make_bold turns derive's smooth rounding of joined curves off in the
+    Bold Italic (SMOOTH_UNSPLIT)"""
+    if "ufo" in request.fixturenames:
+        import derive
+
+        ufo = request.getfixturevalue("ufo")
+        monkeypatch.setattr(derive, "SMOOTH_UNSPLIT", ufo.info.styleName != "Bold Italic")
+
+
 def outline(glyph):
     pen = RecordingPen()
     glyph.draw(pen)

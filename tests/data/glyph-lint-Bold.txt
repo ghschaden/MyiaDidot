@@ -1,5 +1,5 @@
 # Known glyph_lint.py findings (glyph kind count); fixing one = deleting its line.
-Hook stub 3                      # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 432,1608 ; 445,1603 ; 426,1819
+Hook stub 1                      # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 426,1819
 dcaron notch 1                   # reviewed 2026-10-15, leave: emboldening leaves a slit at the join (1059,1413 43 px)
 f_f_b stub 1                     # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 915,1314
 f_f_h stub 1                     # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 915,1314
@@ -19,9 +19,7 @@ longs_longs_j stub 1             # 2026-11-27: a curve under 16 units between tw
 longs_longs_k stub 1             # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 915,1314
 longs_longs_l stub 1             # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 915,1314
 longs_longs_t stub 1             # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 915,1314
-u1D510 stub 2                    # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1892,1054 ; 1898,1055
 u1D513 stub 1                    # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1470,1015
-u1D52D stub 1                    # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 200,930
 uni0198 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1091,1225
 uni023B stub 4                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 870,1462 ; 871,1462 ; 872,1462
 uni023C.sc stub 1                # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 873,1024
@@ -31,10 +29,9 @@ uni0260 stub 1                   # 2026-11-27: a curve under 16 units between tw
 uni0261 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 162,-209
 uni0282 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 253,-300
 uni0289 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 479,-16
-uni0292.sc stub 1                # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 367,42
 uni0449.loclBGR stub 1           # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1642,57
 uni1D6F stub 2                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 760,393 ; 1046,491
 uni1E29.sc ledge 1               # 2026-11-14 the batch of composed letters (the designer: listed, looks right): ḩ.sc's cedilla corner on h.sc's foot serif: 694,9 8 units
 uni20BF stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 809,61
-uni2C65 stub 6                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 230,567 ; 229,567 ; 456,900 ; 8
+uni2C65 stub 2                   # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 808,718 ; 849,561
 uni2C73 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1369,685

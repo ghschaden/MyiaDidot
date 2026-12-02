@@ -85,11 +85,10 @@ def test_pathops_pieces_of_a_drawn_curve_are_joined():
     assert len(_curves(out)) == 1
 
 
-def test_only_a_drawn_base_is_unsplit():
-    """the cut curves are joined again only where the base is drawn (whole
-    units) and the generator turned unsplit on (make_bold): joined
-    everywhere, 240 glyphs moved, some with new faults (2026-12-02; a step
-    of its own in TODO.md)"""
+def test_every_base_is_unsplit():
+    """the cut curves are joined again whatever the base, drawn or made in
+    the same run, in every generator (2026-12-02, the designer: before,
+    only make_bold's drawn bases); UNSPLIT off leaves them cut"""
     import ufoLib2
 
     font = ufoLib2.Font()
@@ -105,7 +104,7 @@ def test_only_a_drawn_base_is_unsplit():
     pen.closePath()
     was = derive.UNSPLIT
     try:
-        for on, drawn, curves in ((True, False, 2), (False, True, 2), (True, True, 1)):
+        for on, drawn, curves in ((True, False, 1), (True, True, 1), (False, True, 2)):
             derive.UNSPLIT = on
             if drawn:
                 base.lib["org.myiadidot.drawn"] = {"date": "2026-12-02"}
@@ -113,6 +112,15 @@ def test_only_a_drawn_base_is_unsplit():
             assert len(_curves(out)) == curves
     finally:
         derive.UNSPLIT = was
+
+
+def test_joined_curves_rounded_smoothly():
+    """a glyph with joined curves is rounded by round_smoothly (draw_path's
+    smooth), but in the Bold Italic, which make_bold turns off
+    (SMOOTH_UNSPLIT: the stroker's fit moved, ᴅ's bowl in pieces)"""
+    src = (ROOT / "scripts" / "make_bold.py").read_text(encoding="utf-8")
+    assert "derive.SMOOTH_UNSPLIT = not italic" in src
+    assert derive.SMOOTH_UNSPLIT
 
 
 def test_a_node_on_an_axis_tangent_stays():

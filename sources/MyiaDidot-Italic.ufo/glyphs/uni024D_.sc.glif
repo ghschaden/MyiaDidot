@@ -45,13 +45,10 @@
 			<point x="950" y="180"/>
 			<point x="966" y="237" type="curve"/>
 			<point x="1017" y="228" type="line"/>
-			<point x="1012" y="212"/>
-			<point x="1009" y="194"/>
-			<point x="1005" y="176" type="curve"/>
-			<point x="1002" y="160"/>
-			<point x="1000" y="144"/>
+			<point x="1007" y="197"/>
+			<point x="1005" y="161"/>
 			<point x="995" y="126" type="curve" smooth="yes"/>
-			<point x="967" y="25"/>
+			<point x="967" y="24"/>
 			<point x="902" y="-20"/>
 			<point x="797" y="-20" type="curve" smooth="yes"/>
 			<point x="683" y="-20"/>
@@ -60,12 +57,9 @@
 			<point x="650" y="171"/>
 			<point x="668" y="232"/>
 			<point x="680" y="272" type="curve" smooth="yes"/>
-			<point x="680" y="273" type="line"/>
-			<point x="684" y="284"/>
-			<point x="687" y="295"/>
-			<point x="690" y="304" type="curve" smooth="yes"/>
-			<point x="700" y="340"/>
-			<point x="706" y="360"/>
+			<point x="680" y="273" type="line" smooth="yes"/>
+			<point x="697" y="330"/>
+			<point x="706" y="355"/>
 			<point x="706" y="381" type="curve" smooth="yes"/>
 			<point x="706" y="464"/>
 			<point x="656" y="492"/>
@@ -109,11 +103,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-23</string>
+				<string>2026-12-02</string>
 				<key>glyph</key>
-				<string>cde73b801478</string>
+				<string>9e3dcd71e6a8</string>
 				<key>review</key>
-				<string>docs/claude/longtail.md</string>
+				<string>proofs/2026-12/unsplit-everywhere-2026-12-02.pdf</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>

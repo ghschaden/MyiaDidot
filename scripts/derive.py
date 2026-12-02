@@ -49,6 +49,7 @@ from pathlib import Path
 
 import pathops
 import ufoLib2
+from fontTools.misc.roundTools import otRound
 from fontTools.misc.transform import Transform
 from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.basePen import BasePen
@@ -400,7 +401,7 @@ def merged(font, src, extra):
     extra.replay(path.getPen())
     out = RecordingPen()
     pathops.union([path], out)
-    if drawn_base(src):
+    if UNSPLIT:
         unsplit(out)
     return out
 
@@ -1346,23 +1347,26 @@ class CubicPen(BasePen):
 RENOISE = 5
 
 
-# unsplit on: set by make_bold (and only_glyph, which does what it does) only.
-# In the Italic, built from drawn bases nearly throughout since phase 5,
-# joining moved 57 glyphs and turned the ligatures' 2-unit crumbs at ſ's
-# top from lines into curves (2026-12-02); joining everywhere, 240 glyphs
-# in three styles, some with new faults: a step of its own (TODO.md).
-UNSPLIT = False
+# unsplit on in every generator (2026-12-02, the designer, on
+# proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): before, only make_bold
+# and only on drawn bases; everywhere it moved some 220 glyphs in the three
+# generated styles (lint 217 -> 129, quality 1402 -> 1373), the Bold
+# Italic's ɲ's ball larger from its joined hook. Off only in tests.
+UNSPLIT = True
 
 
-def drawn_base(glyph):
-    """unsplit is on and glyph is marked drawn (drawn.py): it comes to the
-    recipes in whole units, and only then does pathops cut its curves where
-    unsplit joins them again (an undrawn base, made in the same run, is
-    exact)"""
-    return UNSPLIT and "org.myiadidot.drawn" in getattr(glyph, "lib", {})
+# a contour with curves joined by unsplit rounded smoothly (draw_path): a
+# joined curve's handle, 10-15 units long, rounded point by point turned
+# its node by up to 3 degrees (the Bold's л љ ƛ ǥ); the other contours
+# plainly (the whole glyph so rounded narrowed the Italic Q_u's crotch by
+# 2 units, a notch). Off in the
+# Bold Italic (make_bold), whose letters are stroked after: there the same
+# rounding moved the stroker's fit (ᴅ's bowl in pieces, Ɠ ƙ, 2026-12-02),
+# as it did the superiors' (SMOOTH_SUPERIORS)
+SMOOTH_UNSPLIT = True
 
 
-def unsplit(rec):
+def unsplit(rec, joined_in=None):
     """rec (a cubic RecordingPen, in place) with the curves pathops split
     made one again: a near-straight curve of a drawn base (whole units,
     sheared into the upright frame) bends there by a fraction of a unit,
@@ -1371,7 +1375,8 @@ def unsplit(rec):
     curves are joined only if they are exact parts of one (splitting the
     joined curve again gives both back) and that curve reaches nowhere
     RENOISE or more past its ends in x or y, so no extreme's node goes.
-    Returns how many were joined."""
+    Returns how many were joined; joined_in (a list), if given, gets the
+    index of each contour with a curve joined."""
     def lerp(a, b, t):
         return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
 
@@ -1404,13 +1409,14 @@ def unsplit(rec):
                     return None
         return c
 
-    count = 0
+    count, index = 0, -1
     out, contour = [], []
 
     def flush():
-        nonlocal count
+        nonlocal count, index
         if not contour:
             return
+        index += 1
         if contour[0][0] != "moveTo" or any(op not in ("lineTo", "curveTo", "closePath", "endPath") for op, _ in contour[1:]):
             out.extend(contour)  # a quadratic or open start: as it came
             contour.clear()
@@ -1439,6 +1445,8 @@ def unsplit(rec):
                     del segs[j]
                     count += 1
                     changed = True
+                    if joined_in is not None and index not in joined_in:
+                        joined_in.append(index)
                     break
         if segs and segs[-1][0] == "lineTo" and math.dist(segs[-1][1][1], segs[0][1][0]) < 1e-9:
             segs.pop()  # the closing line: closePath draws it
@@ -1474,20 +1482,25 @@ def draw_path(font, src, dst, out, smooth=False):
     # pathops can return a quadratic segment; the font is cubic
     cubic = CubicPen(rec)
     out.draw(cubic) if hasattr(out, "draw") else out.replay(cubic)
-    if drawn_base(src):
-        unsplit(rec)
+    joined = []  # the contours unsplit joined curves in: rounded smoothly
+    if UNSPLIT:
+        unsplit(rec, joined if SMOOTH_UNSPLIT else None)
     ref = DecomposingRecordingPen(font)
     src.draw(ref)
     first = len(dst.contours)
-    pen = dst.getPen() if smooth else RoundingPen(dst.getPen())
+    pen = dst.getPen() if smooth or joined else RoundingPen(dst.getPen())
     if orientation(rec) != orientation(ref):
         pen = ReverseContourPen(pen)
     rec.replay(pen)
-    if smooth:
+    if smooth or joined:
         from style_write import round_smoothly
 
-        for contour in dst.contours[first:]:
-            round_smoothly(contour.points)
+        for k, contour in enumerate(dst.contours[first:]):
+            if smooth or k in joined:
+                round_smoothly(contour.points)
+            else:
+                for p in contour.points:  # as RoundingPen rounds
+                    p.x, p.y = otRound(p.x), otRound(p.y)
 
 
 # superiors rounded smoothly (draw_path's smooth): set by make_italic only.

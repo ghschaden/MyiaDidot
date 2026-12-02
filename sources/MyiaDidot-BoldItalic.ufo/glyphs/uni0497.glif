@@ -11,10 +11,10 @@
 			<point x="497" y="-15"/>
 			<point x="239" y="-15" type="curve" smooth="yes"/>
 			<point x="80" y="-15"/>
-			<point x="47" y="97"/>
-			<point x="47" y="224" type="curve" smooth="yes"/>
-			<point x="47" y="246"/>
-			<point x="48" y="269"/>
+			<point x="47" y="96"/>
+			<point x="47" y="222" type="curve" smooth="yes"/>
+			<point x="47" y="245"/>
+			<point x="48" y="268"/>
 			<point x="50" y="291" type="curve"/>
 			<point x="113" y="307" type="line"/>
 			<point x="110" y="279"/>
@@ -25,12 +25,9 @@
 			<point x="230" y="43" type="curve" smooth="yes"/>
 			<point x="307" y="43"/>
 			<point x="334" y="119"/>
-			<point x="373" y="205" type="curve"/>
-			<point x="373" y="207"/>
-			<point x="375" y="209"/>
-			<point x="375" y="211" type="curve"/>
-			<point x="448" y="374"/>
-			<point x="509" y="516"/>
+			<point x="373" y="205" type="curve" smooth="yes"/>
+			<point x="446" y="371"/>
+			<point x="510" y="514"/>
 			<point x="509" y="689" type="curve" smooth="yes"/>
 			<point x="509" y="766"/>
 			<point x="501" y="829"/>
@@ -73,12 +70,9 @@
 			<point x="1394" y="569"/>
 			<point x="1342" y="603"/>
 			<point x="1342" y="660" type="curve" smooth="yes"/>
-			<point x="1342" y="715"/>
-			<point x="1390" y="742"/>
-			<point x="1405" y="751" type="curve"/>
-			<point x="1406" y="751"/>
-			<point x="1406" y="752"/>
-			<point x="1408" y="752" type="curve"/>
+			<point x="1342" y="720"/>
+			<point x="1399" y="747"/>
+			<point x="1409" y="752" type="curve" smooth="yes"/>
 			<point x="1443" y="769"/>
 			<point x="1461" y="790"/>
 			<point x="1461" y="812" type="curve" smooth="yes"/>
@@ -105,13 +99,9 @@
 			<point x="643" y="-320"/>
 			<point x="553" y="-267"/>
 			<point x="550" y="-196" type="curve"/>
-			<point x="552" y="-192"/>
-			<point x="552" y="-189"/>
-			<point x="553" y="-185" type="curve" smooth="yes"/>
-			<point x="553" y="-183"/>
-			<point x="554" y="-181"/>
-			<point x="554" y="-179" type="curve" smooth="yes"/>
-			<point x="557" y="-170" type="line" smooth="yes"/>
+			<point x="553" y="-187"/>
+			<point x="554" y="-179"/>
+			<point x="557" y="-170" type="curve" smooth="yes"/>
 			<point x="573" y="-109"/>
 			<point x="636" y="-60"/>
 			<point x="697" y="-60" type="curve" smooth="yes"/>
@@ -152,11 +142,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-29</string>
+				<string>2026-12-02</string>
 				<key>glyph</key>
-				<string>fb3bd7d86438</string>
+				<string>3e02b20bd1d1</string>
 				<key>review</key>
-				<string>proofs/2026-11/descenders-measured-2026-11-29.pdf</string>
+				<string>proofs/2026-12/unsplit-everywhere-2026-12-02.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
