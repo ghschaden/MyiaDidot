@@ -464,17 +464,6 @@ change to an Italic base.
       sorted 2026-12-02 (the strongest 60 by eye; the rest by ratio only:
       build/quality/bi-joins-sorted-2026-12-02.txt and .pdf, whole glyph |
       zoom with nodes | the Italic there):
-      - ʋ's stem thinning into its hook, so the hook stands apart (the
-        designer, 2026-12-02): the Bold Italic's runs into it at its full
-        251 (ITALIC_BOLD_RECIPES "ʋ", t (251, 62)); a thinner ring alone
-        leaves a ledge (tried 2026-10-29: "the stem tapered into it, a dead
-        end"). derive.taper_path narrows a leg downward into a tail only (ɳ
-        ɖ ɧ); run upward, it would take the stem from 251 to the ring's
-        start without a ledge. Next;
-      - д.sc's stem into its top bracket 527,837 20x: not the T/L fault
-        (З Ψ were, done 2026-12-02, FONTLOG): the zigzag bracket is
-        already in the Italic's generated д.sc (497,876 8.2x, a handle
-        doubling back), so it is mended in the small caps' generation;
       - terminals and curls, the strongest family: f's ear in the
         ligatures (ﬂ ﬄ 143x at 889,1368 and 1508,1369; ﬁ f_j ﬃ f_f_j
         29-31x; ffi ffl 13x, 8x), f's and j's lower hooks (ϝ 263x, f_j 138x,
