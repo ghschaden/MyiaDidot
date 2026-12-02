@@ -21,10 +21,10 @@
 			<point x="276" y="-423"/>
 			<point x="290" y="-423" type="curve" smooth="yes"/>
 			<point x="397" y="-423"/>
-			<point x="450" y="-173"/>
-			<point x="471" y="-97" type="curve" smooth="yes"/>
-			<point x="512" y="51" type="line"/>
-			<point x="459" y="0"/>
+			<point x="429" y="-173"/>
+			<point x="451" y="-97" type="curve" smooth="yes"/>
+			<point x="493" y="51" type="line"/>
+			<point x="440" y="0"/>
 			<point x="408" y="-23"/>
 			<point x="335" y="-23" type="curve" smooth="yes"/>
 			<point x="158" y="-23"/>
@@ -34,13 +34,10 @@
 			<point x="270" y="884"/>
 			<point x="586" y="884" type="curve" smooth="yes"/>
 			<point x="658" y="884"/>
-			<point x="704" y="855"/>
-			<point x="727" y="795" type="curve"/>
-			<point x="758" y="908" type="line" smooth="yes"/>
-			<point x="763" y="926"/>
-			<point x="747" y="933"/>
-			<point x="750" y="952" type="curve" smooth="yes"/>
-			<point x="760" y="1018"/>
+			<point x="683" y="855"/>
+			<point x="706" y="795" type="curve"/>
+			<point x="751" y="952" type="line" smooth="yes"/>
+			<point x="770" y="1018"/>
 			<point x="791" y="1091"/>
 			<point x="831" y="1160" type="curve" smooth="yes"/>
 			<point x="913" y="1301"/>
@@ -65,10 +62,10 @@
 			<point x="1191" y="1353"/>
 			<point x="1177" y="1353" type="curve" smooth="yes"/>
 			<point x="1075" y="1353"/>
-			<point x="1008" y="1083"/>
-			<point x="983" y="987" type="curve" smooth="yes"/>
-			<point x="936" y="806" type="line"/>
-			<point x="990" y="860"/>
+			<point x="1032" y="1082"/>
+			<point x="1005" y="987" type="curve" smooth="yes"/>
+			<point x="953" y="806" type="line"/>
+			<point x="1007" y="860"/>
 			<point x="1036" y="884"/>
 			<point x="1113" y="884" type="curve" smooth="yes"/>
 			<point x="1292" y="884"/>
@@ -78,10 +75,10 @@
 			<point x="1180" y="-23"/>
 			<point x="862" y="-23" type="curve" smooth="yes"/>
 			<point x="795" y="-23"/>
-			<point x="743" y="2"/>
-			<point x="717" y="57" type="curve"/>
-			<point x="694" y="-25" type="line" smooth="yes"/>
-			<point x="647" y="-194"/>
+			<point x="765" y="2"/>
+			<point x="739" y="57" type="curve"/>
+			<point x="715" y="-25" type="line" smooth="yes"/>
+			<point x="667" y="-194"/>
 			<point x="561" y="-487"/>
 			<point x="290" y="-487" type="curve" smooth="yes"/>
 			<point x="201" y="-487"/>
@@ -126,6 +123,15 @@
 	</outline>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-02</string>
+				<key>source</key>
+				<string>df95f905a1fe</string>
+				<key>why</key>
+				<string>central stroke one width (244) top to bottom, both edges straight through the bowls, the notch at 908-952 gone; the stroker gave 203 below, 244 between, 205-225 above; proofs/2026-12/bi-ef-stem-2026-12-02.pdf, B1, chosen by the designer</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>
