@@ -49,14 +49,18 @@ Moved from CLAUDE.md (its ground rules apply).
   it had cost every such commit a Bold Italic reproduce). It does read
   `tests/data/nfd-exceptions.txt`, the one data file the generators
   read.
-- scripts/ enters the proof and the stamp's generator hashes as
-  `stale.scripts_digest` and `code_bytes` read it (T8, 2026-11-27): a
-  Python file as its syntax tree without docstrings, so a commit that
-  changes only comments or docstrings keeps the proof and skips the
-  reproduce; dot-directories and `__pycache__` are left out. Before
-  that the proof never held in the hook: the stamp was taken over the
-  working copy's `scripts/.ruff_cache`, which the snapshot lacks, so
-  every commit touching sources/ or scripts/ made all three styles again.
+- scripts/ enters the proof via `stale.style_scripts_digest` (and the stamp's
+  generator hashes via `build_support.code_bytes`, T8, 2026-11-27; scoped per
+  style 2026-12-03): each style's proof hashes only the generator modules,
+  `finalization.PASSES` modules, and `scripts/data/` files that can reach that
+  style, with Python files as their syntax tree without docstrings, so editing
+  comments, docstrings, or unrelated diagnostic/review scripts keeps the proof
+  and skips `make reproduce`. `build_support.toolchain()` runs `fontforge
+  -version` under `LC_ALL=C` and hashes `stdout` only (ignoring localized
+  stderr warnings), so proofs and caches agree across shells. Compiled test
+  fonts (`scripts/font_builds.py`) are cached under
+  `$XDG_CACHE_HOME/myiadidot/compiled` (`MYIA_COMPILED_CACHE`), shared by
+  `validate_snapshot.py` runs.
 - The post-commit hook rebuilds the proofs (`make proof`) in the
   background after commits touching sources, scripts or proofs/: the
   commit built is in `build/proofs/built-from`, the output in

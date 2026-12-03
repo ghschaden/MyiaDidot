@@ -260,6 +260,7 @@ def test_compilation_cache_keys_sources_and_options(tmp_path, monkeypatch):
     source.mkdir()
     (source / "glyph").write_text("first")
     monkeypatch.setattr(font_builds, "ROOT", tmp_path)
+    monkeypatch.setattr(font_builds, "CACHE_DIR", tmp_path / "compiled")
     monkeypatch.setattr(font_builds, "toolchain", lambda: {"compiler": "test"})
     monkeypatch.setattr(font_builds.ufoLib2.Font, "open", lambda *_: object())
     builds = []
@@ -300,6 +301,51 @@ def test_compilation_cache_keys_sources_and_options(tmp_path, monkeypatch):
     (source / "glyph").write_text("changed")
     assert font_builds.compiled_variant(source, "test_otf") != first
     assert len(builds) == 4
+
+
+def test_compilation_cache_shared_across_roots(tmp_path, monkeypatch):
+    import font_builds
+
+    shared = tmp_path / "xdg-cache"
+    source = tmp_path / "source.ufo"
+    source.mkdir()
+    (source / "glyph").write_text("same")
+    monkeypatch.setattr(font_builds, "CACHE_DIR", None)
+    monkeypatch.setenv("MYIA_COMPILED_CACHE", str(shared))
+    monkeypatch.setattr(font_builds, "toolchain", lambda: {"compiler": "test"})
+    monkeypatch.setattr(font_builds.ufoLib2.Font, "open", lambda *_: object())
+    builds = []
+
+    class Font:
+        def save(self, path):
+            path.write_bytes(b"compiled")
+
+    class Parsed:
+        def __init__(self, path, **kwargs):
+            assert path.read_bytes() == b"compiled"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            pass
+
+        def ensureDecompiled(self):
+            pass
+
+    def compile_otf(*args, **options):
+        builds.append(options)
+        return Font()
+
+    monkeypatch.setattr(font_builds, "TTFont", Parsed)
+    monkeypatch.setattr(font_builds.ufo2ft, "compileOTF", compile_otf)
+    monkeypatch.setattr(font_builds, "ROOT", tmp_path / "workcopy")
+    first = font_builds.compiled_variant(source, "test_otf")
+    assert first.parent == shared
+    monkeypatch.setattr(font_builds, "ROOT", tmp_path / "snapshot")
+    second = font_builds.compiled_variant(source, "test_otf")
+    assert second == first
+    assert len(builds) == 1
 
 
 def test_published_font_manifest_hashes_file_bytes(tmp_path, monkeypatch):

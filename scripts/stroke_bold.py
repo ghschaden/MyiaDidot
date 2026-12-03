@@ -30,9 +30,9 @@ import os
 import numpy as np
 import pathops
 import ufoLib2
-from derive import ZONE_BOTTOMS, ZONE_TOPS, merged_glyph
 from fair_arcs import LIMIT, SHORT, arcs, draw, fair_contour, segments
 from fontTools.pens.recordingPen import RecordingPen
+from stroke_geom import ZONE_BOTTOMS, ZONE_TOPS, merged_glyph
 
 STEP = 2.0          # units between samples
 BLOCK = 32          # samples whose sections are measured together

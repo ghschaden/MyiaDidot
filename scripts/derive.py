@@ -52,7 +52,6 @@ import ufoLib2
 from fontTools.misc.roundTools import otRound
 from fontTools.misc.transform import Transform
 from fontTools.pens.areaPen import AreaPen
-from fontTools.pens.basePen import BasePen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 from fontTools.pens.reverseContourPen import ReverseContourPen
@@ -76,6 +75,7 @@ from data_regular import (
 )
 from smallcaps import DEFAULT_HEIGHT, HEIGHT_KEY, ink_bounds, ink_slice
 from smallcaps import DRAFT_KEY as SMALLCAP_DRAFT_KEY
+from stroke_geom import ZONE_BOTTOMS, ZONE_TOPS, CubicPen, merged_glyph  # noqa: F401  (re-exported)
 
 DRAFT_KEY = "org.myiadidot.draft"
 DERIVED_KEY = "org.myiadidot.derived"
@@ -896,12 +896,6 @@ def inflects(pts):
     return len(signs) > 1
 
 
-# the alignment edges (flat tops and bottoms) of the Regular, which
-# emboldening by ay moves by ay / 2: bottoms (descender, baseline), tops
-ZONE_BOTTOMS = (-612, 0)
-ZONE_TOPS = (884, 1040, 1434, 1496)
-
-
 def rezone(glyph, ay):
     """Undo what emboldening by ay does to the alignment: the flat edges it
     moved by ay / 2 (bottoms down, tops up) put back on the zones, the
@@ -923,32 +917,6 @@ def rezone(glyph, ay):
     for c in glyph.contours:
         for p in c.points:
             p.y = f(p.y)
-    return glyph
-
-
-def merged_glyph(rec):
-    """rec's outline with overlaps removed (pathops), as a ufoLib2 Glyph,
-    cubic, winding as rec's does (pathops turns contours round)."""
-    def winding(g):
-        best = 0.0
-        for c in g.contours:
-            pen = AreaPen()
-            c.draw(pen)
-            if abs(pen.value) > abs(best):
-                best = pen.value
-        return best
-
-    source = ufoLib2.objects.Glyph()
-    rec.replay(source.getPen())
-    merged = pathops.Path()
-    rec.replay(merged.getPen())
-    merged = pathops.simplify(merged)
-    glyph = ufoLib2.objects.Glyph()
-    merged.draw(CubicPen(glyph.getPen()))
-    if winding(glyph) * winding(source) < 0:
-        turned = ufoLib2.objects.Glyph()
-        glyph.draw(ReverseContourPen(turned.getPen()))
-        glyph = turned
     return glyph
 
 
@@ -1318,29 +1286,6 @@ def enlarge(font, source, src_ref, dst_ref, fit=None, stretch=False, stems=None,
     moved = RecordingPen()
     out.replay(TransformPen(moved, (1, 0, 0, 1, lsb - x0, 0 if on_baseline else b1[1] - y0)))
     return moved, round(lsb + (x1 - x0) + rsb)
-
-
-class CubicPen(BasePen):
-    """Passes outlines on with quadratic segments made cubic."""
-
-    def __init__(self, out):
-        super().__init__(None)
-        self.out = out
-
-    def _moveTo(self, p):
-        self.out.moveTo(p)
-
-    def _lineTo(self, p):
-        self.out.lineTo(p)
-
-    def _curveToOne(self, p1, p2, p3):
-        self.out.curveTo(p1, p2, p3)
-
-    def _closePath(self):
-        self.out.closePath()
-
-    def _endPath(self):
-        self.out.endPath()
 
 
 # units: an extreme reaching less past its curve's ends is not one the

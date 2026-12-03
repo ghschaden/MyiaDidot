@@ -162,3 +162,40 @@ def test_scripts_digest_blind_to_comments_and_docstrings(tmp_path):
     (root / "m.py").write_text(src)
     (root / "sub" / "d.json").write_text('{"a": 1}')
     assert stale.scripts_digest(root) != base
+
+
+def test_style_scripts_digest_ignores_unrelated_scripts_and_scopes_by_style():
+    """Unrelated diagnostic scripts (e.g. stem_lines.py, quality/stem_lines.py)
+    are not in any style's generator closure; BoldItalic-only modules stay out
+    of Bold and Italic."""
+    bold = set(stale.style_script_files("Bold"))
+    italic = set(stale.style_script_files("Italic"))
+    bi = set(stale.style_script_files("BoldItalic"))
+    for files in (bold, italic, bi):
+        assert "stem_lines.py" not in files
+        assert "quality/stem_lines.py" not in files
+        assert "derive.py" in files
+        assert "stroke_geom.py" in files
+    assert {"stroke_bold.py", "fair_arcs.py", "data_bold_italic.py", "quality/checks.py", "t_slash.py"} <= bi
+    assert not ({"stroke_bold.py", "data_bold_italic.py", "make_italic.py", "data_italic.py", "t_slash.py"} & bold)
+    assert not ({"stroke_bold.py", "data_bold_italic.py", "t_slash.py"} & italic)
+
+
+def test_toolchain_ignores_locale_and_stderr(monkeypatch):
+    import build_support
+
+    calls = []
+
+    def fake_run(cmd, **kwargs):
+        calls.append(kwargs.get("env", {}))
+        return type("R", (), {"stdout": "fontforge 20251009\nbuild date: 2025-12-31\n",
+                              "stderr": "Impossible de trouver votre fichier de raccourcis clavier !\n"})()
+
+    build_support.toolchain.cache_clear()
+    monkeypatch.setattr(build_support.subprocess, "run", fake_run)
+    try:
+        info = build_support.toolchain()
+    finally:
+        build_support.toolchain.cache_clear()
+    assert info["fontforge"] == "fontforge 20251009\nbuild date: 2025-12-31"
+    assert calls[0]["LC_ALL"] == "C" and calls[0]["LANGUAGE"] == "C"

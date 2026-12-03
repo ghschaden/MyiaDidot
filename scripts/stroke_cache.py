@@ -31,14 +31,23 @@ import os
 import pickle
 import platform
 import sqlite3
+import sys
 import time
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+from build_support import code_bytes
+
 ENTRY = "stroke_bold"
+# leaf files outside SCRIPTS/ read dynamically by stroke_bold (checks.construction
+# and checks.reversals use only stdlib/ufoLib2/fontTools, not checks.py's lazy
+# imports of make_bold/strokes/derived)
+EXTRA_LEAF_FILES = ("quality/checks.py",)
 PRUNE_DAYS = 30
 # variables that change how a run goes, not what it makes
-STEERING = {"MYIA_JOBS", "MYIA_RECHECK", "MYIA_STROKE_CACHE", "MYIA_BLEND_LOG"}
+STEERING = {"MYIA_JOBS", "MYIA_RECHECK", "MYIA_STROKE_CACHE", "MYIA_COMPILED_CACHE", "MYIA_BLEND_LOG"}
 # every MYIA_* variable the project reads (one list: check_reproducible
 # refuses any other, so that a stale switch left set in a shell is told);
 # none of them changes an outline or a side bearing (docs/claude/stroking.md)
@@ -50,17 +59,21 @@ def unknown(environ=None):
     return sorted(k for k in (os.environ if environ is None else environ) if k.startswith("MYIA_") and k not in KNOWN)
 
 
-def modules(entry=ENTRY):
-    """{module name: sha256 of its source} for entry and the project
-    modules it imports at any depth (imports inside functions too)."""
-    seen, todo = {}, [entry]
+def modules(entry=ENTRY, skip=()):
+    """{module name: sha256 of its code_bytes} for entry (a module name or
+    iterable of module names) and the project modules they import at any depth
+    (imports inside functions too). Modules in skip are neither hashed nor
+    traversed."""
+    skip = set(skip)
+    seen = {}
+    todo = [entry] if isinstance(entry, str) else list(entry)
     while todo:
         name = todo.pop()
         path = SCRIPTS / f"{name}.py"
-        if name in seen or not path.exists():
+        if name in seen or name in skip or not path.exists():
             continue
         source = path.read_bytes()
-        seen[name] = hashlib.sha256(source).hexdigest()
+        seen[name] = hashlib.sha256(code_bytes(path)).hexdigest()
         for node in ast.walk(ast.parse(source)):
             if isinstance(node, ast.Import):
                 todo += [alias.name.split(".")[0] for alias in node.names]
@@ -70,9 +83,14 @@ def modules(entry=ENTRY):
 
 
 def code_key():
+    mods = dict(modules())
+    for rel in EXTRA_LEAF_FILES:
+        leaf = SCRIPTS / rel
+        if leaf.exists():
+            mods[rel] = hashlib.sha256(code_bytes(leaf)).hexdigest()
     packages = sorted((d.metadata["Name"] or "", d.version) for d in importlib.metadata.distributions())
     env = sorted((k, v) for k, v in os.environ.items() if k.startswith("MYIA_") and k not in STEERING)
-    blob = repr((sorted(modules().items()), packages, platform.python_version(), env))
+    blob = repr((sorted(mods.items()), packages, platform.python_version(), env))
     return hashlib.sha256(blob.encode()).hexdigest()
 
 

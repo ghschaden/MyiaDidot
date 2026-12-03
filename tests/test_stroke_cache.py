@@ -11,8 +11,25 @@ import stroke_cache
 
 def test_modules_cover_the_stroker():
     mods = stroke_cache.modules()
-    # stroke_bold's own imports and theirs (derive imports others in turn)
-    assert {"stroke_bold", "fair_arcs", "derive"} <= set(mods)
+    # stroke_bold's own imports only: stroke_geom stays a leaf so derive.py
+    # and the rest of the generators do not invalidate all 821 strokes
+    assert {"stroke_bold", "fair_arcs", "stroke_geom"} <= set(mods)
+    assert "derive" not in mods
+    assert "make_bold" not in mods
+
+
+def test_code_key_covers_checks_and_ignores_comments(tmp_path, monkeypatch):
+    (tmp_path / "quality").mkdir()
+    (tmp_path / "stroke_bold.py").write_text('"""doc."""\ndef f():\n    return 1  # a\n')
+    (tmp_path / "quality" / "checks.py").write_text('def c():\n    return 2\n')
+    monkeypatch.setattr(stroke_cache, "SCRIPTS", tmp_path)
+    base = stroke_cache.code_key()
+    # comments and docstrings alone keep the key
+    (tmp_path / "stroke_bold.py").write_text('"""other."""\ndef f():\n    return 1  # b\n')
+    assert stroke_cache.code_key() == base
+    # editing quality/checks.py (dynamically imported by stroke_bold.findings) changes it
+    (tmp_path / "quality" / "checks.py").write_text('def c():\n    return 3\n')
+    assert stroke_cache.code_key() != base
 
 
 def test_round_trip_and_keys(tmp_path, monkeypatch):

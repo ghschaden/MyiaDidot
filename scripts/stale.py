@@ -35,7 +35,6 @@ been through `make check-regular` as it now stands (`mark-regular`), unless
 SKIP_CHECK is set in the environment.
 """
 
-import ast
 import hashlib
 import json
 import os
@@ -46,6 +45,7 @@ from pathlib import Path
 import ufoLib2
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_support import code_bytes  # noqa: E402, F401  (re-exported as stale.code_bytes)
 from built_from import fingerprint  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,16 +64,27 @@ GENERATOR_GLOBS = [
 
 
 STYLES = ["Italic", "Bold", "BoldItalic"]
+FINALIZATION_STYLE = {"Italic": "Italic", "Bold": "Bold", "BoldItalic": "Bold Italic"}
+STYLE_ENTRIES = {
+    "Italic": ("make_italic", "smallcaps", "smallcaps_draft"),
+    "Bold": ("make_bold", "smallcaps"),
+    "BoldItalic": ("make_bold", "smallcaps"),
+}
 # generator files that can change only some styles (checked 2026-11-21 in
 # make_bold.py: every use of data_italic's and data_bold_italic's tables,
-# and every import from make_italic, is behind its `italic` flag, so the
-# upright Bold reads none of them); a file not named reaches every style
+# stroke_bold/stroke_cache/fair_arcs, and every import from make_italic, is
+# behind its `italic` flag, so the upright Bold reads none of them); a file
+# not named reaches every style whose entry graph reaches it, else all styles
 REACHES = {
     "make_italic.py": {"Italic", "BoldItalic"},
     "data_italic.py": {"Italic", "BoldItalic"},
     "fontforge_inputs.py": {"Italic", "BoldItalic"},
     "smallcaps_draft.py": {"Italic", "BoldItalic"},
     "data_bold_italic.py": {"BoldItalic"},
+    "stroke_bold.py": {"BoldItalic"},
+    "stroke_cache.py": {"BoldItalic"},
+    "fair_arcs.py": {"BoldItalic"},
+    "quality/checks.py": {"BoldItalic"},
 }
 EXTRA_FILES = ("kerning.plist", "groups.plist", "features.fea")
 
@@ -91,39 +102,42 @@ def fingerprints(style):
 ENTRIES = ("make_italic", "make_bold", "smallcaps")
 
 
-def generator_hashes():
-    """the generator files: GENERATOR_GLOBS (smallcaps_draft.py is run by
-    FontForge, not imported) and every project module the generators import
-    at any depth (stroke_cache.modules; 2026-11-21: the globs alone missed
-    composites, kern_clear, respace and some thirty more)"""
+def style_script_files(style, root=None):
+    """Relative paths under scripts/ that a generator run for style can read:
+    its entry modules, its finalization.PASSES modules (dynamically imported),
+    their transitive imports (excluding files REACHES confines to other
+    styles), any leaf files (quality/checks.py for BoldItalic), and static
+    generator data under scripts/data/."""
+    import finalization
     import stroke_cache
 
+    root = Path(root) if root else ROOT / "scripts"
+    skip = {f[:-3] for f, reaches in REACHES.items()
+            if f.endswith(".py") and "/" not in f and style not in reaches}
+    entries = list(STYLE_ENTRIES[style])
+    fname = FINALIZATION_STYLE[style]
+    entries += [stage.module for stage in finalization.PASSES if fname in stage.styles]
+    names = {f"{m}.py" for m in stroke_cache.modules(entries, skip=skip)}
+    for rel, reaches in REACHES.items():
+        if style in reaches and (root / rel).is_file():
+            names.add(rel)
+    data_dir = root / "data"
+    if data_dir.is_dir():
+        for item in data_dir.rglob("*"):
+            if item.is_file() and "__pycache__" not in item.parts:
+                names.add(str(item.relative_to(root)))
+    return sorted(n for n in names if (root / n).is_file())
+
+
+def generator_hashes():
+    """the generator files: GENERATOR_GLOBS (smallcaps_draft.py is run by
+    FontForge, not imported) and every project module the generators and
+    finalization.PASSES import at any depth."""
     names = {p.name for pattern in GENERATOR_GLOBS for p in (ROOT / "scripts").glob(pattern)}
-    for entry in ENTRIES:
-        names |= {f"{m}.py" for m in stroke_cache.modules(entry)}
-    return {n: hashlib.sha1(code_bytes(ROOT / "scripts" / n)).hexdigest()[:12] for n in sorted(names)}
-
-
-def code_bytes(path):
-    """what a script file contributes to a run: for Python its syntax tree
-    without docstrings (comments are not in it, line numbers left out), so
-    an edit to comments or docstrings alone keeps the stamp and the proof
-    (T8, 2026-11-27); any other file, or Python that does not parse, as its
-    bytes"""
-    data = path.read_bytes()
-    if path.suffix != ".py":
-        return data
-    try:
-        tree = ast.parse(data)
-    except (SyntaxError, ValueError):
-        return data
-    for node in ast.walk(tree):
-        body = getattr(node, "body", None)
-        if (isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
-                and body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant)
-                and isinstance(body[0].value.value, str)):
-            node.body = body[1:]
-    return ast.dump(tree).encode()
+    for s in STYLES:
+        names |= {n for n in style_script_files(s) if not n.startswith("data/")}
+    return {n: hashlib.sha1(code_bytes(ROOT / "scripts" / n)).hexdigest()[:12]
+            for n in sorted(names) if (ROOT / "scripts" / n).is_file()}
 
 
 def scripts_digest(root=None):
@@ -141,6 +155,17 @@ def scripts_digest(root=None):
     return digest.hexdigest()
 
 
+def style_scripts_digest(style, root=None):
+    """Digest of only the scripts/ files that style's generator can read,
+    Python by code_bytes: editing an unrelated diagnostic, review or
+    other-style script keeps this style's proof intact."""
+    root = Path(root) if root else ROOT / "scripts"
+    digest = hashlib.sha256()
+    for rel in style_script_files(style, root):
+        digest.update(rel.encode() + b"\0" + code_bytes(root / rel) + b"\0")
+    return digest.hexdigest()
+
+
 # what a style's proof is taken over: a run of the generators made these
 # outputs from these inputs (the hook's `proven`, instead of make reproduce)
 PROOF_FILES = ("Makefile", "pyproject.toml", "uv.lock", ".python-version",
@@ -153,13 +178,13 @@ def proof_inputs(style):
     """a digest of everything a run of style reads: its source UFO (as
     ufo_digest reads it: the acceptances accepted.py writes after a run left
     out, or accepting the Italic's glyphs unproved the Bold Italic made from
-    them and cost the hook a reproduce, 2026-11-22), every file under
-    scripts/ (scripts_digest: blind to comments and docstrings), the build files and the toolchain (strict: any other change
-    there and the proof no longer holds)"""
+    them and cost the hook a reproduce, 2026-11-22), the scripts/ files that
+    can reach this style (style_scripts_digest: blind to comments, docstrings,
+    and unrelated diagnostic scripts), the build files and the toolchain."""
     from build_support import content_hash, json_digest, toolchain
 
     parts = {"source": ufo_digest(SOURCES / f"{FAMILY}-{SOURCE_OF[style]}.ufo"),
-             "scripts": scripts_digest(),
+             "scripts": style_scripts_digest(style),
              "files": {n: content_hash(ROOT / n) for n in PROOF_FILES if (ROOT / n).exists()},
              "toolchain": toolchain()}
     if style == "Italic":
@@ -283,13 +308,14 @@ def changed(a, b):
 def styles():
     """the styles a run must make, in STYLES' order (all without a stamp)"""
     data, code = load(), generator_hashes()
+    by_style = {s: set(style_script_files(s)) for s in STYLES}
     prints, need = {}, set()
     for s in STYLES:
         if s not in data:
             need.add(s)
             continue
         files = changed(code, data[s]["generators"])
-        if any(s in REACHES.get(f, set(STYLES)) for f in files):
+        if any(s in REACHES.get(f, {st for st, fs in by_style.items() if f in fs} or set(STYLES)) for f in files):
             need.add(s)
             continue
         src = SOURCE_OF[s]

@@ -1,7 +1,16 @@
-"""Lazy compiler variants shared by baseline tools and tests."""
+"""Lazy compiler variants shared by baseline tools, tests and validation snapshots.
 
+Compiled OTF/TTF variants are strictly content-addressed (SHA-256 of source UFO,
+variant, options, toolchain and this helper) and stored outside the working copy
+under $XDG_CACHE_HOME/myiadidot/compiled (~/.cache by default, or
+MYIA_COMPILED_CACHE), so pre-commit runs inside validate_snapshot.py share
+cached builds instead of recompiling every style from scratch.
+"""
+
+import os
 import shutil
 import tempfile
+import time
 from functools import cached_property
 from pathlib import Path
 
@@ -11,12 +20,45 @@ from build_support import atomic_output, content_hash, file_lock, json_digest, t
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
+CACHE_DIR = None  # override in tests
+PRUNE_DAYS = 30
 OPTIONS = {
     "test_otf": ("otf", {"useProductionNames": False, "optimizeCFF": 0}),
     "release_otf": ("otf", {}),
     "cff_otf": ("otf", {"removeOverlaps": True}),
     "hint_ttf": ("ttf", {"flattenComponents": True, "removeOverlaps": True}),
 }
+
+
+def cache_dir():
+    """Shared compiled-font cache directory (falls back to ROOT/build/cache/compiled)."""
+    if CACHE_DIR is not None:
+        return Path(CACHE_DIR)
+    if setting := os.environ.get("MYIA_COMPILED_CACHE"):
+        return Path(setting)
+    base = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+    target = base / "myiadidot" / "compiled"
+    try:
+        target.mkdir(parents=True, exist_ok=True)
+        return target
+    except OSError:
+        return ROOT / "build/cache/compiled"
+
+
+def _prune(directory, max_age=PRUNE_DAYS * 86400):
+    cutoff = time.time() - max_age
+    try:
+        entries = list(directory.iterdir())
+    except OSError:
+        return
+    for item in entries:
+        if item.suffix not in (".otf", ".ttf", ".lock"):
+            continue
+        try:
+            if item.stat().st_mtime < cutoff:
+                item.unlink()
+        except OSError:
+            pass
 
 
 def compiled_variant(source, variant):
@@ -26,17 +68,22 @@ def compiled_variant(source, variant):
     digest = content_hash(source)
     key = json_digest({"source": digest, "variant": variant, "options": options,
                        "toolchain": toolchain(), "compiler_helper": content_hash(Path(__file__))})
-    path = ROOT / "build/cache/compiled" / f"{key}.{kind}"
+    directory = cache_dir()
+    path = directory / f"{key}.{kind}"
     with file_lock(path.with_suffix(path.suffix + ".lock")):
         if path.exists():
             try:
                 with TTFont(path, checkChecksums=2) as font:
                     font.ensureDecompiled()
+                try:
+                    os.utime(path, None)
+                except OSError:
+                    pass
                 return path
             except Exception:
                 pass  # a truncated cache entry is rebuilt below
-        with tempfile.TemporaryDirectory(prefix="myia-compile-") as directory:
-            copy = Path(directory) / source.name
+        with tempfile.TemporaryDirectory(prefix="myia-compile-") as temp_dir:
+            copy = Path(temp_dir) / source.name
             shutil.copytree(source, copy)
             if content_hash(copy) != digest:
                 raise RuntimeError("source changed during compilation snapshot; retry")
@@ -46,6 +93,7 @@ def compiled_variant(source, variant):
                 compiler(font, **options).save(temporary)
                 with TTFont(temporary, checkChecksums=2) as built:
                     built.ensureDecompiled()
+    _prune(directory)
     return path
 
 

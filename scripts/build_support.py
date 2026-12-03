@@ -1,5 +1,6 @@
 """Atomic publication and input/toolchain identities shared by build tools."""
 
+import ast
 import fcntl
 import hashlib
 import importlib.metadata
@@ -12,6 +13,28 @@ import unicodedata
 from contextlib import ExitStack, contextmanager
 from functools import cache
 from pathlib import Path
+
+
+def code_bytes(path):
+    """What a script file contributes to a run: for Python its syntax tree
+    without docstrings (comments are not in it, line numbers left out), so an
+    edit to comments or docstrings alone keeps caches and proofs; any other
+    file, or Python that does not parse, as its raw bytes."""
+    path = Path(path)
+    data = path.read_bytes()
+    if path.suffix != ".py":
+        return data
+    try:
+        tree = ast.parse(data)
+    except (SyntaxError, ValueError):
+        return data
+    for node in ast.walk(tree):
+        body = getattr(node, "body", None)
+        if (isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
+                and body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant)
+                and isinstance(body[0].value.value, str)):
+            node.body = body[1:]
+    return ast.dump(tree).encode()
 
 
 def content_hash(path):
@@ -31,11 +54,12 @@ def toolchain():
     import uharfbuzz
 
     versions = {d.metadata["Name"]: d.version for d in importlib.metadata.distributions()}
+    env = {**os.environ, "LC_ALL": "C", "LANGUAGE": "C"}
     ff = subprocess.run(["sh", "-c", "command -v fontforge >/dev/null && fontforge -version"],
-                        capture_output=True, text=True, check=False)
+                        capture_output=True, text=True, check=False, env=env)
     return {"python": platform.python_version(), "unicode": unicodedata.unidata_version,
             "harfbuzz": uharfbuzz.version_string(), "packages": dict(sorted(versions.items())),
-            "fontforge": (ff.stdout + ff.stderr).strip()}
+            "fontforge": ff.stdout.strip()}
 
 
 def json_digest(value):
