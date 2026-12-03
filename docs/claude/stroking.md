@@ -57,7 +57,9 @@ come from any of these; find the stage before changing one (below).
 
 `embolden_by_strokes` strokes a letter up to three times and chooses:
 
-1. **Tidy**: overlaps merged, the merge's near-zero lines dropped (TINY).
+1. **Tidy**: overlaps merged, the merge's near-zero lines dropped (TINY);
+   the nodes the merge added (pathops cuts some curves where they turn:
+   273 Italic glyphs) noted as `cuts` (`merged_input`, 2026-12-02).
 2. **First stroking**, one_way off: its only use when one_way is on is
    to find the knees on the outline as plainly moved.
 3. **Second stroking** (whenever ONE_WAY is on, or a knee was found):
@@ -87,7 +89,7 @@ One stroking (`stroked` → `Strokes.draw`) runs, per contour:
 | l | knees noted (a curve beside a line whose fit bends back); one-way curves refitted to bend one way | `one_way_fit` | ONE_WAY_LIMIT, _SCALES, _SHARP, _HANDLE |
 | m | listed letters: a curve into a crotch fitted with more cubics | `split_fit` | SPLIT_ERR |
 | n | cleaning: pathops removes the crossing sides; slivers dropped | `merged_glyph` | SLIVER |
-| o | the cleaning's splits undone, its leftovers merged; near a blend a short curve joined into its curve | `rejoined` | LEFTOVER, BLEND_SHORT, REGION, G2_ERR |
+| o | the cleaning's splits undone, its leftovers merged; near a blend a short curve joined into its curve; the input's cuts (stroked as nodes, not anchors) joined where one cubic holds | `rejoined` | LEFTOVER, BLEND_SHORT, REGION, G2_ERR, CUT_ERR |
 | p | each whole arc (corner to corner) refitted fair, taken only within LIMIT; a faired contour crossing itself more than the fitted is refused | `fair_arcs.fair_contour` | fair_arcs' |
 
 Why this order, where it is not obvious:
@@ -157,6 +159,7 @@ about 110, wobbles 352 → about 190.
 | TINY | 4 | a line this short from the overlap removal is dropped | 2's and 7's kinks were 3-unit lines; a contour starting on one hung `tidy` (2026-11-04, tested) |
 | LEFTOVER | 8 | a cleaned piece shorter is merged (must equal fair_arcs.SHORT; a separate literal) | flagged pieces 386 → 234 |
 | REJOIN_ERR, REJOIN_STEP | 2, 1 | units a run of the cleaning's pieces may stray from them as one cubic (else kept as cut); measured by `strays`, every sample to the other's polyline, samples REJOIN_STEP apart | unchecked, π's leg 91 units off (2026-11-25); first measured by `apart` (80 points on the cubic, 39 a piece): on a long curve its gaps read α's sound merge, 0.7 units, as 6.7, kept the cleaning's cuts at inflections and extremes, and fairing bent them into 25 wobbles (2026-11-26) |
+| CUT_ERR | 5 | the same across a node pathops added to the input (`Strokes.cuts`) | kept as anchors (before 2026-12-02), the two pieces met with no shared curvature (fl's ear 143x, f's lower hook 13x); the input's curves joined whole instead, ж.sc's long S could not follow as one cubic (20 units) and the ff balls closed a notch. Measured: fl's ear 1.75, f's hook 2.2, the asterisk's arm 6.3 (joined: a 120x corner), ж.sc 20. A join across a cut whose handles cross (the second behind the first along the chord) is refused: p's entry joined so by fit_g2 within 5 units, and the fairing put a node with a 1.3-unit handle in it, a 20-degree wobble once rounded (2026-12-03, tested on p) |
 | SLIVER | 800 | area of a crotch's crossing sides, dropped | none |
 | TS, TS_G2 | 200, 80 | sampling of a cubic in the fits | none |
 

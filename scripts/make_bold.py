@@ -1257,7 +1257,14 @@ def attached_small(source, font, italic):
             if compare(Outline(None, None, path=b), Outline(None, None, path=out))[0]["lost"] > 0.01:
                 continue
         glyph = ufoLib2.objects.Glyph()
-        pathops.simplify(out).draw(TransformPen(glyph.getPen(), (1, 0, SLANT, 1, 0, 0)))
+        # (the union's cuts of one cubic joined again, as derive.draw_path
+        # does: it cut the Bold Italic l's top bracket in ɬ at its
+        # inflection, an 11-unit stub at 366,1399, 2026-12-03)
+        joined = RecordingPen()
+        pathops.simplify(out).draw(TransformPen(joined, (1, 0, SLANT, 1, 0, 0)))
+        if derive.UNSPLIT:
+            derive.unsplit(joined)
+        joined.replay(glyph.getPen())
         redraw(font[name], glyph)
         changed.append(name)
     return changed
@@ -1882,8 +1889,13 @@ def main():
                                          AY))
 
                 bold = make(wide)
-                # (a slashed round as its round: by weight, ring and slash apart)
+                # (a slashed round as its round: by weight, ring and slash apart;
+                # the Bold Italic's ff-ligatures stroked: their one notch is the
+                # second ball run into the first stem, which smooth_joins.hook_ball
+                # redraws; ffi f_f_j went the rounder way on it once the stroker's
+                # input kept its curves whole, 2026-12-02, and their hooks broke)
                 if g.name in rounder_ones or (g.name not in by_weight and g.name not in SLASHED
+                                              and not (italic and g.name in FF_LIGATURES)
                                               and slit(bold, regular[g.name], regular)):
                     # parts close to each other (x's inner serifs) closed to a
                     # slit: the rounder emboldening, which leaves them apart,

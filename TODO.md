@@ -191,6 +191,30 @@ alongside, each when the phase that needs it comes up.
 
 ### Tools the phases need (made in their phase, listed here to see them together)
 
+- [ ] Straight stems into their joins, three detectors (asked by the
+      designer 2026-12-03, on the Bold Italic's p and w.sc, mended by
+      hand that day: proofs/2026-12/bi-p-wsc-hand-2026-12-03.pdf,
+      bi-wsc-stems-2026-12-03.pdf). None of the checks saw them:
+      stem_retreats reads only curves between a stem's edge and its
+      serif's flat, and only steps into the ink; the kink check wants
+      both arms 20 or longer and 1-8 degrees.
+      - a knee at a stem's end: in `stem_joins.retreats`, a short line
+        (under about 16) between the edge and the flat counted with the
+        bracket, any corner over 2 degrees in it listed (w.sc's left and
+        middle strokes' right edges: 526,904 + 530,915; 1032,918);
+      - a stem's edge out of line across a crotch: two near-parallel
+        steep lines on one side of a stroke whose extensions pass within
+        about 12 units but over 1.5 apart, listed in a generated style
+        only where the source's lines are in line (w.sc's middle left
+        edge, 8 units off above the crotch at 738,646);
+      - a stem bending before its join: a long line continued by curves
+        within about 10 degrees of it for over 60 units, drifting off its
+        line by more than a few units (p's left edge, 620 to 790,
+        14 off): candidates for the eye.
+      Proven on HEAD's Bold Italic before the mends (p, w.sc's three
+      places found), run on the four styles, a list in tests/data that
+      only shrinks.
+
 - [ ] Node-economy check for the core sets: a core letter's node count
       against its counterpart's (the Regular's; for the Bold Italic the
       Italic's), nodes off extremes and corners listed; a test with a

@@ -325,3 +325,79 @@ def test_rejoin_measures_a_long_curve_densely():
     pts = np.concatenate([bez(sg, ts) for sg in run] + [run[-1][-1][None]])
     assert apart(pts, whole) > 1.0  # the coarse measure's gap, what the guard no longer uses
     assert 2.9 < strays(run, whole + [3, 0]) < 3.1
+
+
+def _bent_halves(bump):
+    """a contour whose top is a cubic cut in half, the second half's
+    inner handle raised by bump (the halves no longer one cubic), and the
+    node between the halves"""
+    from fontTools.misc.bezierTools import splitCubicAtT
+
+    a, b = splitCubicAtT((0, 0), (0, 300), (300, 500), (600, 500), 0.5)
+    b = (b[0], b[1], (b[2][0], b[2][1] + bump), b[3])
+    g = ufoLib2.objects.Glyph()
+    pen = g.getPen()
+    pen.moveTo(a[0])
+    pen.curveTo(*a[1:])
+    pen.curveTo(*b[1:])
+    pen.lineTo((600, -100))
+    pen.lineTo((0, -100))
+    pen.closePath()
+    return g.contours[0], a[3]
+
+
+def test_a_cut_of_the_input_joins_where_one_cubic_holds():
+    """rejoined: a node pathops cut in the input (Strokes.cuts, their moved
+    ends passed as cuts) joins its two curves where one cubic strays up to
+    CUT_ERR; the cleaning's splits only up to REJOIN_ERR (the Bold Italic
+    fl's ear, 1.75 units, f's hook 2.2: joined; ж.sc's long S, 20: kept
+    cut, 2026-12-02)"""
+    from stroke_bold import rejoined
+
+    def curves(bump, cut):
+        c, node = _bent_halves(bump)
+        rec = rejoined(c, np.empty((0, 2)), cuts=[node] if cut else ())
+        return sum(op == "curveTo" for op, _ in rec.value)
+
+    assert curves(20, cut=False) == 2  # over REJOIN_ERR
+    assert curves(20, cut=True) == 1  # under CUT_ERR
+    assert curves(80, cut=True) == 2  # over it: as cut
+    assert curves(5, cut=False) == 1
+
+
+def test_the_stroker_input_names_the_cuts_of_pathops():
+    """merged_input: the Italic fl (upright frame) cut by pathops at its S's
+    inflection, 521,1369, among the cuts; none of the outline's own nodes"""
+    import make_bold as mb
+    from stroke_bold import merged_input
+
+    italic = ufoLib2.Font.open(SOURCES / "MyiaDidot-Italic.ufo")
+    slant = math.tan(math.radians(-italic.info.italicAngle))
+    rec = RecordingPen()
+    mb.contours_only(italic["fl"]).replay(TransformPen(TransformPen(rec, (mb.KX, 0, 0, 1, 0, 0)), (1, 0, -slant, 1, 0, 0)))
+    _glyph, cuts = merged_input(rec)
+    own = np.array([args[-1] for _op, args in rec.value if args], float)
+    assert any(np.hypot(*(c - (521.3, 1369.3))) < 1 for c in cuts)
+    assert all(np.min(np.linalg.norm(own - c, axis=1)) >= 0.01 for c in cuts)
+
+
+
+def test_a_cut_of_the_input_does_not_join_into_crossed_handles():
+    """rejoined: two pieces of an input cut that one cubic holds only with
+    its handles crossed (the second behind the first along the chord) stay
+    two. The Bold Italic p's entry (622 to 732 upright, cut at 667) joined
+    so within CUT_ERR, and the fairing put a node with a 1-unit handle in
+    it, a 20-degree wobble once rounded (2026-12-03): every handle of the
+    stroked p's left side between two curves is 5
+    units or longer"""
+    italic = ufoLib2.Font.open(SOURCES / "MyiaDidot-Italic.ufo")
+    g = stroked_from_italic(italic, italic["p"])
+    short = []
+    for c in g.contours:
+        P = c.points
+        for i, q in enumerate(P):
+            a, b = P[i - 1], P[(i + 1) % len(P)]
+            if q.type == "curve" and a.type is None and b.type is None and 560 < q.y < 820 and q.x < 160:
+                if min(math.dist((q.x, q.y), (h.x, h.y)) for h in (a, b)) < 5:
+                    short.append((round(q.x), round(q.y)))
+    assert not short, short

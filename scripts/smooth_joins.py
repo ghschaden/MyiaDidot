@@ -58,8 +58,10 @@ JOINS = {
     "uni044F.sc": [(465, 195)],
     # ⱦ: the slash's lower edge into the stem's inner curve, a 4-unit crumb
     # there (2026-11-09, its slash drawn at this weight)
-    # was (278, 167): the rebuilt ⱦ and ƭ (2026-11-20) have it at (294, 164)
-    "uni2C66": [(294, 164)], "uni01AD": [(294, 164)],
+    # was (278, 167): the rebuilt ⱦ and ƭ (2026-11-20) have it at (294, 164);
+    # ⱦ's gone since the stroker joins its input's cuts (2026-12-03: one
+    # curve from the slash to the stem, nothing to align)
+    "uni01AD": [(294, 164)],
     # ʢ: the bar merged onto ʕ (ITALIC_BOLD_REBUILD, 2026-11-24) rounds ʕ's
     # 2-unit handle at the head's inner turn anew, its node no longer
     # smooth: the short curve after it bends back (a wobble, 17 degrees)

@@ -83,7 +83,7 @@ ANCHORS = {"y": {**{a: (-1, 0) for a in _ANCHOR_NAMES}, "DotBelow": (-14, 0)},
 # tails' bends the coarse guard kept are gone, ц's extreme and wobble at
 # the stem's foot back)
 FINDINGS = {"uni019C": [("kink", 1212, 1355)],
-            "uni0446": [("extreme", 995, 63), ("wobble", 843, -44), ("wobble", 346, 704)],
+            "uni0446": [("extreme", 995, 63), ("wobble", 346, 704)],  # (843,-44 gone with the input cuts joined, 2026-12-03)
             "uni0449": [("extreme", 1478, 63)],
             # џ: the counter's bottom past its ends as ц's and щ's, since its redraw (2026-11-16)
             "uni045F": [("extreme", 654, 66)],

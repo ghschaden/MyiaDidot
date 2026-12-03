@@ -55,8 +55,11 @@ ITALIC_BOLD_UNJOINED = {"uni2C72": "Ⱳ: the curl's join tangled (53 nodes)"}
 # ɽ.sc's band up through 120, where the shorter tail met r.sc's stem 1.1
 # degrees off its slant (the edge from stem to curl one curve)
 # Җ (2026-11-29): its descender begun at the cut on Ж's leg, which narrows
-# on the left above it: a 6-degree corner there, faired
-ITALIC_BOLD_JOINS = {"ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 240), "ɰ": (290, 305), "Ƈ": (1440, 1520), "Ɠ": (1470, 1520), "ү": (-130, -30, 25, 16, 1, True),
+# on the left above it: a 6-degree corner there, faired; split since Ж's
+# leg is one cubic from 495 to 109 (the stroker's input cut at 285 joined,
+# 2026-12-03): unsplit, the faired curve ran on to the line's far end and
+# bent the whole descender (122x at the curl)
+ITALIC_BOLD_JOINS = {"ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 240, 25, 16, 1, True), "ɰ": (290, 305), "Ƈ": (1440, 1520), "Ɠ": (1470, 1520), "ү": (-130, -30, 25, 16, 1, True),
                      "ɽ.sc": (-130, 130, 25, 16, 1, True), "ʈ.sc": (-130, -70, 25, 16, 1, True),
                      # T12 (2026-11-29): the Italic's new ʂ (s's stroke turning
                      # down into the stem, 4-5 degree corners at 29 and -70) and

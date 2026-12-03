@@ -117,6 +117,12 @@ WIDTH = 3.0
 # cleaning's cuts at inflections and extremes, which fairing bent into
 # wobbles, 2026-11-26)
 REJOIN_ERR = 2.0
+# units: the same across a node pathops cut in the input (merged_input):
+# one cubic fitted to the moved Italic curve; the cuts measured 2026-12-02
+# stray 0.8-6.3 (fl's ear 1.75, f's hook 2.2, the asterisk's arm 6.3,
+# which joined at a 120x corner) and ж.sc's long S 20 (joined, it filled
+# the foot's pocket)
+CUT_ERR = 5.0
 REJOIN_STEP = 1.0  # units between the samples strays compares
 LEFTOVER = SHORT  # units (fair_arcs's, the same by design): a piece of the cleaned outline shorter is merged into its neighbours
 TS = np.linspace(0, 1, 200)  # the fit's sampling of a cubic
@@ -362,6 +368,11 @@ class Strokes:
         self.knees, self.found = set(), {}
         self.turned = []  # (contour, curve, way, degrees): kept turning one way (one_way)
         self.turning, self.untouched = True, set()  # (one_way: asked for; the knees it leaves)
+        # the input's nodes pathops added (merged_input): stroked as nodes,
+        # but not anchors, so rejoined joins their two curves where one
+        # cubic holds them
+        self.cuts = np.empty((0, 2))
+        self.cut_ends = []  # (their moved positions, draw's)
 
     def offset(self, k):
         return (self.hair + (self.ax - self.hair) * k) / 2
@@ -1144,7 +1155,9 @@ class Strokes:
                     tans.append((t, t))
             for k, t in shifts.items():  # a bracket keeps its nodes' directions
                 tans[k] = (t, t)
-            anchors += [p for e in ends for p in e]
+            for k, e in enumerate(ends):
+                cut = len(self.cuts) and np.min(np.linalg.norm(self.cuts - segs[k][0][0], axis=1)) < 0.01
+                (self.cut_ends if cut else anchors).extend(e)
             fits = [None] * L
             for k in range(L):
                 if not lines[k]:
@@ -1192,6 +1205,22 @@ def pieces(contours):
     return list(pathops.simplify(path).contours)
 
 
+def merged_input(rec):
+    """(rec's outline merged as the strokes' input, the nodes pathops
+    added, none of rec's own). It cuts some curves where they turn (273
+    Italic glyphs gain curves): the Italic fl's S at its inflection (521,1369
+    upright), whose two pieces, fitted apart and kept apart as anchors, met
+    with no shared curvature (fl 131x, f's lower hook 13x); stroked as one,
+    ж.sc's long S could not follow its moved samples (2026-12-02). Hence
+    stroked as cut, and rejoined decides (Strokes.cuts)"""
+    nodes = np.array([args[-1] for op, args in rec.value if op in ("moveTo", "lineTo", "curveTo", "qCurveTo") and args],
+                     float).reshape(-1, 2)
+    glyph = merged_glyph(rec)
+    cuts = [(p.x, p.y) for c in glyph.contours for p in c.points
+            if p.type and (not len(nodes) or np.min(np.linalg.norm(nodes - (p.x, p.y), axis=1)) >= 0.01)]
+    return glyph, np.array(cuts, float).reshape(-1, 2)
+
+
 def tidy(glyph):
     """glyph without the overlap removal's near-zero lines (a node and its
     copy a unit apart): the copy goes, the node takes its smoothness"""
@@ -1218,7 +1247,7 @@ def contour_area(c):
     return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))) / 2
 
 
-def rejoined(contour, anchors, short=False, acted=None):
+def rejoined(contour, anchors, short=False, acted=None, cuts=()):
     """contour with the cleaning's splits undone: a smooth node that is
     none of the moved nodes joins the cubics either side (refitted through
     both, exact where they are halves of one cubic); short, (points, r):
@@ -1227,8 +1256,10 @@ def rejoined(contour, anchors, short=False, acted=None):
     cleaning's split at an extreme just before the line, blended: one curve
     into the line, as the source draws it; not elsewhere: ц's tail, joined
     so, overshot its extreme more); acted, a list: where short changed the
-    outline is added to it"""
+    outline is added to it; cuts: the moved nodes of the input's pathops
+    cuts (Strokes.cut_ends), joined where one cubic strays CUT_ERR at most"""
     acted = [] if acted is None else acted
+    cuts = np.asarray(cuts, float).reshape(-1, 2)
     if short:
         region, r = np.asarray(short[0], float).reshape(-1, 2), short[1]
         short = lambda q: bool(near(np.asarray(q, float)[None], region, r)[0])  # noqa: E731
@@ -1349,7 +1380,15 @@ def rejoined(contour, anchors, short=False, acted=None):
             ctrl = got[0]
         if any(k % len(segs) in asked for k in range(a + 1, b)):
             return ctrl  # (the join blend asked for: m's step, u's knee)
-        return ctrl if strays(run, np.array(ctrl)) <= REJOIN_ERR else None
+        cut = len(cuts) and any(np.min(np.linalg.norm(cuts - sg[-1], axis=1)) < 0.5 for sg in run[:-1])
+        if cut and float(np.dot(np.subtract(ctrl[2], ctrl[1]), np.subtract(ctrl[3], ctrl[0]))) < 0:
+            # handles crossed: one source curve, cut, comes back as one
+            # with its handles in order or not at all (p's entry, 622 to
+            # 732 upright: crossed by a quarter of the chord, within
+            # CUT_ERR, and the fairing put a node with a 1-unit handle in
+            # it, a 20-degree wobble once rounded; 2026-12-03)
+            return None
+        return ctrl if strays(run, np.array(ctrl)) <= (CUT_ERR if cut else REJOIN_ERR) else None
 
     def emit(a, b):
         """segments a..b-1 drawn: one cubic where it holds, else cut at the
@@ -1788,7 +1827,7 @@ def stroked(strokes, flat, sliver, fair=True):
         if contour_area(c) < sliver:
             continue
         rec = rejoined(c, anchors, short=strokes.blended and (list(blended), REGION * strokes.ax),
-                       acted=strokes.region)
+                       acted=strokes.region, cuts=strokes.cut_ends)
         segs = segments(rec.value) if fair else None
         if segs:
             faired = [fair_contour(sg, strokes.upright)[0] for sg in segs]
@@ -1898,7 +1937,9 @@ def embolden_by_strokes(rec, ax, ay, thin, thick, hair, slant, sliver=SLIVER, ro
     this itself, past the cache: make_bold's jobs pass the rest
     positionally and cannot set them; docs/claude/stroking.md)"""
     strokes = Strokes(ax, ay, thin, thick, hair, slant, root, split, free)
-    flat = tidy(merged_glyph(rec))
+    flat, cuts = merged_input(rec)
+    flat = tidy(flat)
+    strokes.cuts = cuts
     if not flat.contours:
         return ufoLib2.objects.Glyph()
     strokes.turning = False  # (the knees found on the outline as moved)
@@ -1913,6 +1954,7 @@ def embolden_by_strokes(rec, ax, ay, thin, thick, hair, slant, sliver=SLIVER, ro
         # its line too, and judged by the knee's step; the arcs leaving a
         # line kept turning one way (one_way), but for the knees
         again = Strokes(ax, ay, thin, thick, hair, slant, root, split, free)
+        again.cuts = cuts
         again.knees = knees
         again.untouched = set(knees)
         again.turning = one_way
@@ -1925,6 +1967,7 @@ def embolden_by_strokes(rec, ax, ay, thin, thick, hair, slant, sliver=SLIVER, ro
         # (guarded: the outline away from the blend, contours, bounds, the
         # strokes' widths and the white between them); else as reviewed
         plain = Strokes(ax, ay, thin, thick, hair, slant, root, split, free)
+        plain.cuts = cuts
         plain.blending, plain.turning = False, one_way
         plain.untouched = set(knees)
         before, was = stroked(plain, flat, sliver, fair)

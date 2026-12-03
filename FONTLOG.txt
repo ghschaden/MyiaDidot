@@ -26,6 +26,45 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-03 Bold Italic: the stroker's input cuts joined; p, w.sc, n.sc drawn
+  pathops cuts the stroker's input where a curve turns (fl's S at its
+  inflection); the two pieces, kept as anchors, met with no shared
+  curvature (fl ffl's ear 143x, fi ffi 30x, f's lower hooks 10-20x).
+  Now stroked as nodes but not anchors and rejoined where one cubic
+  strays CUT_ERR (5) at most (stroke_bold.merged_input, Strokes.cuts,
+  rejoined; parked 2026-12-02, taken up on top of derive.unsplit). A
+  join across a cut whose handles cross is refused: p's entry joined so
+  within 5 units and the fairing put a node with a 1.3-unit handle in
+  it, a 20-degree wobble once rounded (tested on p). make_bold keeps
+  the Bold Italic's ff-ligatures off the rounder emboldening (their
+  notch is hook_ball's).
+  Mends that followed: Җ's join band split (Ж's leg is one cubic now;
+  the faired curve had run on and bent the whole descender, 122x);
+  smooth_joins' fixed point for ⱦ dropped (its crumb is gone).
+  By hand, marked drawn, on the designer's sheets: p's stem's left edge
+  one straight line to the hook's crotch, the hook 10 units left; w.sc's
+  right arm's top one curve with a node at its extreme, its left and
+  middle strokes straight into their brackets, the middle's left edge
+  in one line through the crotch (the Italic's is); n.sc's stems
+  straight into their brackets, one curve each, nodes at the flares.
+  Each bracket free of inflections (pathops cut one in ⱳ.sc, a stub);
+  make_bold.attached_small joins the belt union's cuts of one cubic
+  again (derive.unsplit: l's top bracket in ɬ had been cut, a stub).
+  Lists, Bold Italic: quality 523 -> 500, lint 58 -> 58, curvature
+  joins 413 -> 400 lines (44 glyphs better; fl ffl 143x -> 5x, ſ_i 45x
+  -> 0, ж.sc 36x -> 0). New entries, each on the sheets and accepted:
+  ƙ.sc one kink, ɫ a 2.5-degree kink (its two wobbles gone), ʋ.sc two
+  wobbles, ө.sc a smooth node, җ.sc four stubs, л.sc a run;
+  ү a 3.4-degree smooth node at its foot (built on the drawn p, the
+  foot node a unit left, by rounding: accepted as is). s's top join
+  24x -> 28x and ʂ ᵴ Ж ǫ.sc's new joins judged on the sheet.
+  98 accepted glyphs accepted anew (87 moved under 5 units, mostly
+  nodes saved). Shaping: 8108 strings by 1 unit (ɴ +1, 𝔖 -1, A before
+  c d e o -1, marks on ɴ), ʁ before ; and ⁰ by 2.
+  Sheets: proofs/2026-12/bi-stroker-cuts-unsplit-2026-12-03.pdf,
+  bi-p-wsc-hand-2026-12-03.pdf, bi-wsc-stems-2026-12-03.pdf,
+  bi-nsc-stems-2026-12-03.pdf, bi-accepted-moved-2026-12-03.pdf.
+
 2026-12-03 TODO.md: phase 7's first step recorded done
   The sheet Regular | Bold | Old Standard Bold and the measures per
   letter were F4's (2026-11-11), done while the step's box stayed open;
