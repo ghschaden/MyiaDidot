@@ -26,6 +26,13 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-03 TODO.md: phase 7's first step recorded done
+  The sheet Regular | Bold | Old Standard Bold and the measures per
+  letter were F4's (2026-11-11), done while the step's box stayed open;
+  the step moved to the appendix of finished steps. Phase 7 in TODO.md
+  now says what is begun (F4, B1 in make_bold, the hook batch of
+  2026-11-24) and that the pilot's hand decisions are still open.
+
 2026-12-02 derive.unsplit everywhere; joined contours rounded smoothly
   pathops cuts curves where it cuts; derive.unsplit joins the exact
   pieces of one cubic again (no extreme of 5 units or more lost, no node
@@ -6458,6 +6465,15 @@ From "Phase 8: the Bold Italic" (2026-12-02):
       designer, 2026-12-02). Done 2026-12-02: a hand fix, marked drawn,
       the stroke 244 wide with straight edges (B1); see the ChangeLog
       entry of that day.
+
+From "Phase 7: the Bold's core set finished by hand" (2026-12-03):
+- [x] Sheet Regular | Bold | Old Standard Bold for the core set, and
+      measure per letter: counter area, aperture, join thickness where
+      arches and bowls meet stems, ball size, width gain (rounds against
+      straights). Done 2026-11-11 as F4 (above, "While Fable is
+      available"): docs/claude/bold.md, scripts/quality/bold_measures.py
+      and bold_targets.py, proofs/2026-11/bold-trial-2026-11-11.pdf; the
+      box left open until 2026-12-03.
 
 
 Acknowledgements

@@ -421,16 +421,23 @@ nodes. Old Standard Bold (`make oldstand`) is Kryukov's own emboldening
 and the calibrated reference; the Regular's node structure is kept, so
 the Bold stays point for point comparable.
 
-- [ ] Sheet Regular | Bold | Old Standard Bold for the core set, and
-      measure per letter: counter area, aperture, join thickness where
-      arches and bowls meet stems, ball size, width gain (rounds against
-      straights).
+Begun (FONTLOG): the sheet and the measures per letter are F4's
+(2026-11-11, from "While Fable is available"; `docs/claude/bold.md`,
+`scripts/quality/bold_measures.py`, `bold_targets.py`,
+`proofs/2026-11/bold-trial-2026-11-11.pdf`); of its rules B1 carried out
+(make_bold.keep_gaps), B2 B3 B4 declined; the hook batch (2026-11-24:
+f ſ ʃ's neck drawn, Ɓ Ɗ Ƥ Ɦ's stems straight).
+
 - [ ] Pilot on a e s g n o: counters and apertures opened, joins
       thinned, balls in proportion; review at 144 and 12 pt against
-      today's.
+      today's. (F4's trial showed these six with KX 1.00 only, B2,
+      declined: the pilot's hand decisions are still to be made; bold.md
+      proposes no join thinning, the place if the sheet asks for it is
+      derive.py's `factor`.)
 - [ ] If a correction recurs in a family (all arch joins, all balls), it
       goes into make_bold as a rule for that family; what is one
-      letter's stays a hand fix marked drawn.
+      letter's stays a hand fix marked drawn. (B1, the serif gaps, is
+      the first such rule.)
 - [ ] Batches as in phase 5; then the long tail: wobbles (134) and kinks
       (78) by family, the 11 letters still emboldened whole
       (`emboldened-whole-Bold.txt`) each a recipe at the Bold's weight
