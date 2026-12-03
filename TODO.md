@@ -30,6 +30,53 @@ review before its baseline is accepted.
   method does not cover the case; then the method's document gets the
   case added, so the next one does not need to.
 
+## Next, in this order (the designer, 2026-12-03)
+
+From the review of the stem-lines sheets (build/quality/stem-lines-*.pdf;
+the rest of the sheets approved). Each on a sheet for the designer before
+its baseline is accepted; the batch through one `make generate` where
+they can share one.
+
+- [ ] 1. T_h's join, Italic and Bold Italic (`scripts/italic_ligatures.py`,
+      `put("T_h", ...)` from `draft_ligatures.th_ligature`, T kept by
+      `keep_base`). Where h's ascender meets T's bar the union leaves a
+      5-unit step in the bar's underside (Bold Italic 1391,1347 against
+      the bar at 1352; Italic 1305,1360 against 1365) and a 15.3-degree
+      knee on the ascender's right edge under the bar (Bold Italic
+      1481,1236, Italic 1411,1250: `knee T_h` in tests/data/stem-lines-
+      Italic.txt and -BoldItalic.txt, to delete once mended). The
+      ascender into the bar, its underside running on without a step,
+      the edge into it without a corner; mend in the Italic's recipe,
+      the Bold Italic follows by its stroke.
+- [ ] 2. ₾ (U+20BE, lari) redrawn to the references' form: Charis, Noto
+      Serif, Noto Serif Italic and Noto Serif Georgian agree on a C open
+      to the right, its top arm curling over to the right, the two bars
+      crossing that arm, a flat foot joined to the bowl's bottom running
+      out to the right. Myia's is a U open at the top right: no top arm,
+      the bars free above the left side, the right side rising as a tail,
+      the foot a separate underline. Drawn in the Regular, the italics
+      following (check how the Italic makes it first).
+- [ ] 3. ℓ (U+2113) in the Italic and Bold Italic leans about twice the
+      Regular's ℓ, which already leans as a script letter: the Regular's
+      slanted again. Charis and Libertinus lean their italic ℓ only a
+      little more than their roman one. Find where make_italic takes it
+      (a recipe or the shear) and keep the Regular's slope, or add a
+      little. The narrow, hairline loop stays (Didot contrast).
+- [ ] 4. The Bold's arch starts left inside the stem (make_bold): the
+      emboldening moves the stem's edge (Regular n 370 -> Bold 455) but
+      the arch's first node only 14 (382,671 -> 396,674), so the outline
+      runs 59 units back into the stem and crosses itself. Invisible in
+      the fonts (font_builds removes overlaps) but a fault in the source
+      that misleads the measures. A rough count (pathops simplify
+      changing a single contour's area): Bold 142 glyphs (h hbar m n r
+      eng M N a b d ...), Regular 20, Italic 23, Bold Italic 6. A family
+      fault, so in make_bold: the arch's start moved with the edge.
+      Then a check (glyph_lint or a test) that a contour does not cross
+      itself, with a list of the Regular's, Italic's and Bold Italic's
+      that only shrinks. The Bold's `bend` entries at the arch crotches
+      (h hbar m n r 455,412, 23 units) are the design, approved; they
+      stay listed.
+
 ## Phase 2: missing kerning
 
 Model: Sonnet, the measuring by font-measure.
