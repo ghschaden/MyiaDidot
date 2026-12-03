@@ -8,9 +8,46 @@ does a listed one that is gone (delete its line), so the lists only shrink.
 After an intended change: scripts/update_test_data.py --lint.
 """
 
+import pathops
 from conftest import style_data
-from glyph_lint import lint
+from glyph_lint import cross_findings, lint
+from make_bold import uncross
 from test_composites import read_list
+from ufoLib2.objects import Glyph
+
+
+def _poly(pts):
+    g = Glyph("x")
+    pen = g.getPen()
+    pen.moveTo(pts[0])
+    for pt in pts[1:]:
+        pen.lineTo(pt)
+    pen.closePath()
+    return g
+
+
+def test_cross_findings_and_uncross():
+    # a simple rectangle does not cross itself
+    box = _poly([(0, 0), (0, 200), (100, 200), (100, 0)])
+    assert cross_findings(box) == []
+    assert uncross(box) is box
+
+    # an inverted crotch bridge (arch running back into a vertical stem)
+    bowtie = _poly([(0, 0), (0, 300), (100, 300), (100, 100), (40, 100), (140, 250), (200, 250), (200, 0)])
+    found = cross_findings(bowtie)
+    assert len(found) == 1 and found[0][0] == "cross"
+    cleaned = uncross(bowtie)
+    assert cross_findings(cleaned) == []
+    # compiled ink (pathops.simplify) is unchanged
+    p0, p1 = pathops.Path(), pathops.Path()
+    bowtie.draw(p0.getPen())
+    cleaned.draw(p1.getPen())
+    assert abs(pathops.op(pathops.simplify(p0), pathops.simplify(p1), pathops.PathOp.XOR).area) < 1.0
+
+    # a figure-8 crossing (zero net area, splits into two contours)
+    fig8 = _poly([(0, 0), (0, 100), (100, 0), (100, 100)])
+    found8 = cross_findings(fig8)
+    assert len(found8) == 1 and found8[0][0] == "cross" and "2 contours" in found8[0][2]
 
 
 def lint_keys(ufo):

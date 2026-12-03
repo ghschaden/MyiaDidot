@@ -1,20 +1,43 @@
 # Known glyph_lint.py findings (glyph kind count); fixing one = deleting its line.
 Hook stub 1                      # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 910,1828
+b cross 1                        # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 113,309 area 36
+d cross 1                        # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 754,720 area 17
 f_f_t stub 1                     # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 1197,101
 f_t stub 1                       # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 702,101
+h cross 1                        # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 313,474 area 93
+hook cross 1                     # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 690,1064 area 101
 longs_longs_t stub 1             # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1197,101
 longs_t stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 702,101
+oogonek.sc cross 1               # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 357,-24 area 22
+p cross 1                        # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 330,145 area 3
+q cross 1                        # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 607,217 area 15
+q.sc cross 1                     # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 297,249 area 14
+thorn cross 1                    # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 330,145 area 149
+uni0188.sc cross 1               # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 306,224 area 775
 uni0188.sc notch 1               # 2026-11-18 phase 6 step B (bowls wider; small caps of C D G O Q drafted again): ƈ.sc's crotch for the designer's eye, the rest candidates: 1160,1118 39 px
 uni0199.sc stub 1                # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 993,893
 uni01AD stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 206,101
 uni01B4 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 344,661
+uni01B9.sc cross 1               # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 588,405 area 37
+uni0242.sc cross 1               # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 321,505 area 116
 uni025E stub 2                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 272,-7 ; 262,-7
+uni0260.sc cross 1               # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 1225,1136 area 681
+uni0264 cross 1                  # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 479,415 area 339
+uni0265 cross 1                  # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 703,410 area 93
 uni0284 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 391,593
 uni028B stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 970,700
+uni028B.sc cross 1               # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 897,946 area 30
 uni0290 stub 1                   # family 7: the curls at the baseline read c z s (recipe_bands.Stroke): 710,690
 uni0291 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 710,690
+uni0292.sc cross 1               # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 443,405 area 37
+uni029B cross 1                  # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 237,236 area 480
 uni029B stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 237,219
+uni02B0 cross 1                  # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 338,905 area 1310
+uni02B8 cross 1                  # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 510,677 area 215
+uni02E0 cross 1                  # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 420,591 area 5
 uni0493 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 406,473
+uni1D43 cross 1                  # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 423,718 area 62
+uni1D4D cross 1                  # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 581,1008 area 138
 uni1D6F stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 937,491
 uni1D75 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 206,101
 uni1D76 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 710,690

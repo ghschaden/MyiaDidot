@@ -22,6 +22,8 @@ Prints one line per finding: "glyph  kind  where  detail". What it looks for
   unsmooth a corner whose two sides leave it along one line, not marked
            smooth (an editor lets the sides drift apart)
   stub     a curve under 16 units between two corners
+  cross    a single contour crossing itself (invisible once font builds
+           remove overlaps, but a source fault that misleads measures)
 
 --fix cleans the specks, twists, pinholes, steps and ledges in place (the
 outline merged as it renders, the crumbs dropped, each step or ledge shrunk
@@ -68,8 +70,9 @@ LEDGE_TURN = 40  # ... the outline turning this much at each end, opposite ways
 LEDGE_KEEP = {"uni0249", "uni0249.sc", "uni20B2", "uni2135"}
 
 TWIST_AREA = 2  # a piece this small is a self-crossing of the outline, not ink
-KINDS = ("speck", "twist", "pinhole", "sliver", "notch", "step", "ledge", "zero", "unsmooth", "stub")
-DRAWN_KINDS = ("zero", "unsmooth", "stub")  # read on the glyph's own contours (degenerate.py)
+CROSS_AREA = 1.0  # units²: area change between a contour and its simplification
+KINDS = ("speck", "twist", "pinhole", "sliver", "notch", "step", "ledge", "zero", "unsmooth", "stub", "cross")
+DRAWN_KINDS = ("zero", "unsmooth", "stub", "cross")  # read on the glyph's own contours (degenerate.py + cross)
 INK_KINDS = tuple(k for k in KINDS if k not in DRAWN_KINDS)  # a repair's result before the writer mends it
 
 
@@ -428,6 +431,48 @@ def _notches(pen, w, h, tx, ty):
     return out
 
 
+def contour_crosses(contour):
+    """(area diff, simplified contour count, simplified path) when a single
+    closed contour crosses itself (pathops.simplify changes its area by more
+    than CROSS_AREA or splits it into more than one contour); None otherwise."""
+    if len(contour.points) < 3 or contour.points[0].type == "move":
+        return None
+    pen = AreaPen()
+    contour.draw(pen)
+    a0 = abs(pen.value)
+    p = pathops.Path()
+    contour.draw(p.getPen())
+    s = pathops.simplify(p)
+    diff = abs(a0 - abs(s.area))
+    nc = sum(1 for _ in s.contours)
+    if diff > CROSS_AREA or nc > 1:
+        return diff, nc, s
+    return None
+
+
+def cross_findings(glyph):
+    """Contours of glyph that cross themselves (read on the drawn contours,
+    before ink() merges overlaps)."""
+    out = []
+    for c in glyph.contours:
+        hit = contour_crosses(c)
+        if not hit:
+            continue
+        diff, nc, s = hit
+        orig = {(round(p.x), round(p.y)) for p in c.points if p.type}
+        added = sorted({(round(pts[-1][0]), round(pts[-1][1]))
+                        for sc in s.contours for _op, pts in sc if pts} - orig)
+        if added:
+            where = f"{added[0][0]},{added[0][1]}"
+        else:
+            xs = [p.x for p in c.points if p.type]
+            ys = [p.y for p in c.points if p.type]
+            where = f"{round(sum(xs) / len(xs))},{round(sum(ys) / len(ys))}"
+        detail = f"area {diff:.0f}, {nc} contours" if nc > 1 else f"area {diff:.0f}"
+        out.append(("cross", where, detail))
+    return out
+
+
 def lint_glyph(font, glyph, kinds=KINDS):
     path = ink(font, glyph)
     if not path.contours:
@@ -441,10 +486,12 @@ def lint_glyph(font, glyph, kinds=KINDS):
         out += ledge_findings(path)
     if "notch" in kinds:
         out += notch_findings(font, glyph, path.bounds)
-    if set(DRAWN_KINDS) & set(kinds) and glyph.contours:
+    if {"zero", "unsmooth", "stub"} & set(kinds) and glyph.contours:
         from degenerate import findings
 
         out += [(k, f"{round(x)},{round(y)}", "") for k, x, y in findings(glyph) if k in kinds]
+    if "cross" in kinds and glyph.contours:
+        out += cross_findings(glyph)
     return out
 
 

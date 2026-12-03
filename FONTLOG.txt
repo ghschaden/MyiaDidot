@@ -26,6 +26,38 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-03 Bold: self-crossing contours resolved; self-crossing check (cross)
+  Step 4 of the 2026-12-03 stem-lines review (TODO.md, moved to the
+  appendix of finished steps). In the upright Bold, derive.embolden_by_weight
+  thickens strokes into crotches past their short 4-20 unit bridge segments
+  (n h m r eng a b d p q M N AE Upsilon gamma chi ...), inverting the bridge
+  into a self-crossing loop inside the stem (141 generated Bold glyphs;
+  invisible once font builds remove overlaps, but misleading raw-contour
+  measures such as derive.stems_at). Moving an arch start onto the stem edge
+  at its old height would pinch n's arch join from 69 to 21 font units and
+  distort diagonals like M's. Instead, make_bold.uncross runs on the upright
+  Bold after r_hook.fair_bold_stem and stem_handles.fair (so inner-arch
+  handles are already on the stem edge before pathops runs) and before
+  follow_bases/rederive: any glyph with a self-crossing contour is simplified
+  whole (keeping the nonzero-winding rule on counter bowties like AE and
+  ae.sc), rejoined with derive.unsplit, and given back its winding and smooth
+  flags. Compiled ink is unchanged (0 of 2,422,321 shaped strings differ from
+  HEAD); 158 Bold GLIFs updated (0 generated self-crossings left; 2 hand-drawn
+  Bold glyphs, ʋ and ℓ, left untouched and listed).
+  draft_ligatures.th_ligature: with Bold h's self-crossing gone, y=700 lies
+  inside the arch join (2 runs instead of 3), so it now reads h's free
+  ascender stem at y=1000 when fewer than 3 runs exist at y=700; Bold's
+  finish() passes BOLD_TH_REACH=46 to keep T_h's approved spacing (width
+  2386, foot serifs clear).
+  glyph_lint.py: added `cross` to KINDS/DRAWN_KINDS (contour_crosses /
+  cross_findings, shared with make_bold.uncross) with unit tests in
+  tests/test_glyph_lint.py. Known self-crossings listed on the shrinking
+  glyph-lint lists: Regular 20, Italic 23, Bold Italic 6, Bold 2 (drawn
+  uni028B and uni2113; Hook and hook stubs fixed). Bold quality-Bold.txt
+  shrank by 11 net (15 gone, 4 new/shifted); curvature-Bold.txt updated; 49
+  Bold acceptance fingerprints renewed against
+  proofs/2026-12/bold-uncross-2026-12-03.pdf.
+
 2026-12-03 TODO.md: steps 1-3 of the stem-lines review done, to FONTLOG
   T_h's join, ₾ and ℓ (the ChangeLog entry of the same day, 95b9d4fb)
   moved to the appendix of finished steps. Left of them: nothing; step 4
@@ -6722,6 +6754,26 @@ From "Next, in this order (the designer, 2026-12-03)" (2026-12-03):
       Done 2026-12-03: SLOPED_IN_ROMAN; and the Regular's ℓ redrawn as
       one stroke crossing the stem (scripts/regular_ell.py, C1's weight,
       C5's entry), the Bold's and Bold Italic's mended and drawn.
+- [x] 4. The Bold's arch starts left inside the stem (make_bold): the
+      emboldening moves the stem's edge (Regular n 370 -> Bold 455) but
+      the arch's first node only 14 (382,671 -> 396,674), so the outline
+      runs 59 units back into the stem and crosses itself. Invisible in
+      the fonts (font_builds removes overlaps) but a fault in the source
+      that misleads the measures. A rough count (pathops simplify
+      changing a single contour's area): Bold 142 glyphs (h hbar m n r
+      eng M N a b d ...), Regular 20, Italic 23, Bold Italic 6. A family
+      fault, so in make_bold: the arch's start moved with the edge.
+      Then a check (glyph_lint or a test) that a contour does not cross
+      itself, with a list of the Regular's, Italic's and Bold Italic's
+      that only shrinks. The Bold's `bend` entries at the arch crotches
+      (h hbar m n r 455,412, 23 units) are the design, approved; they
+      stay listed.
+      Done 2026-12-03 (ChangeLog, the same day): make_bold.uncross resolves
+      all 141 generated upright Bold self-crossings (compiled ink unchanged,
+      proofs/2026-12/bold-uncross-2026-12-03.pdf), draft_ligatures.th_ligature
+      reads h's free ascender stem with BOLD_TH_REACH=46, and glyph_lint.py
+      `cross` enforces the shrinking lists across all four styles (Regular
+      20, Italic 23, Bold Italic 6, Bold 2 hand-drawn uni028B and uni2113).
 
 
 Acknowledgements

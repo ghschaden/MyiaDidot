@@ -70,7 +70,9 @@ Moved from CLAUDE.md (its ground rules apply).
   fontbakery with an allowlist, and outlines gone wrong
   (`scripts/glyph_lint.py`: specks, twists, pinholes, slivers, notches,
   steps, ledges; on the drawn contours, `scripts/degenerate.py`: zero
-  segments, lined-up corners not smooth, stubs) and design quality (`scripts/quality/checks.py`: smooth
+  segments, lined-up corners not smooth, stubs; and `cross`: a single
+  contour crossing itself, resolved for generated upright Bold outlines by
+  `make_bold.uncross`) and design quality (`scripts/quality/checks.py`: smooth
   nodes, kinks, extremes, steps on the outline (a short straight jog
   between edges running on the same way: a tail or hook set beside its
   stroke, which the raster lint misses), wobbles (the Bold and Bold

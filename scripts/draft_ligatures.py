@@ -330,7 +330,10 @@ def th_ligature(font, s=TH_FLOW, reach=0, into=8):
     bracket = path_op(tee, arm, "INTERSECTION")
     x0, y0, x1, _ = bracket.bounds
     foot_in = min(x for c in to_glif(bracket) for x, y in c if y < y0 + 20)
-    sa, sb = stems_at(font, "h", 700)[0]
+    # at y=700 an upright Bold h's arch already meets the stem (no gap
+    # between stem and arch until y~766): measure the free ascender above it
+    runs = stems_at(font, "h", 700)
+    sa, sb = runs[0] if len(runs) >= 3 else stems_at(font, "h", 1000)[0]
     dx = x1 - sb + reach
     rec = RecordingPen()
     # about (x1, under), then its inner foot `into` units into the stem
@@ -383,12 +386,18 @@ def t_t_ligature(font, closer=TT_CLOSER):
     return out, shift + font["t"].width
 
 
+# Bold T_h: keeps its approved spacing (T's and h's foot serifs clear) once
+# Bold h's arch self-crossing is removed and h's stem is read at its true edge
+BOLD_TH_REACH = 46
+
+
 def finish(font):
     """The Bold's Th th tt Qu made again from its own final letters
     (finalization): emboldened whole from the Regular's, the T's and the h's
     foot serifs grew into each other, Qu's tail stayed light. Their review
     records are kept."""
-    for name, make in (("T_h", th_ligature), ("t_h", t_h_ligature), ("t_t", t_t_ligature), ("Q_u", qu_ligature)):
+    for name, make in (("T_h", lambda f: th_ligature(f, reach=BOLD_TH_REACH)),
+                       ("t_h", t_h_ligature), ("t_t", t_t_ligature), ("Q_u", qu_ligature)):
         if name not in font:
             continue
         out, width = make(font)

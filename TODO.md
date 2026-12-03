@@ -30,28 +30,6 @@ review before its baseline is accepted.
   method does not cover the case; then the method's document gets the
   case added, so the next one does not need to.
 
-## Next, in this order (the designer, 2026-12-03)
-
-From the review of the stem-lines sheets (build/quality/stem-lines-*.pdf;
-the rest of the sheets approved). Each on a sheet for the designer before
-its baseline is accepted; the batch through one `make generate` where
-they can share one. Steps 1-3 done 2026-12-03 (FONTLOG, 95b9d4fb).
-
-- [ ] 4. The Bold's arch starts left inside the stem (make_bold): the
-      emboldening moves the stem's edge (Regular n 370 -> Bold 455) but
-      the arch's first node only 14 (382,671 -> 396,674), so the outline
-      runs 59 units back into the stem and crosses itself. Invisible in
-      the fonts (font_builds removes overlaps) but a fault in the source
-      that misleads the measures. A rough count (pathops simplify
-      changing a single contour's area): Bold 142 glyphs (h hbar m n r
-      eng M N a b d ...), Regular 20, Italic 23, Bold Italic 6. A family
-      fault, so in make_bold: the arch's start moved with the edge.
-      Then a check (glyph_lint or a test) that a contour does not cross
-      itself, with a list of the Regular's, Italic's and Bold Italic's
-      that only shrinks. The Bold's `bend` entries at the arch crotches
-      (h hbar m n r 455,412, 23 units) are the design, approved; they
-      stay listed.
-
 ## Phase 2: missing kerning
 
 Model: Sonnet, the measuring by font-measure.

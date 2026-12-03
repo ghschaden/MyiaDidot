@@ -2,8 +2,13 @@
 Hook stub 1                      # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 920,1819
 Q_u stub 1                       # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 1914,377
 X stub 1                         # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1074,163
+ampersand cross 1                # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 615,386 area 2
+hook cross 1                     # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 692,1058 area 982
+oneoldstyle cross 1              # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 336,680 area 293
 scedilla step 1                  # 2026-12-01 reweight (scripts/reweight.py): Regular α ρ φ ψ thick strokes to the references' range, Italic s 6 a; what follows in the bolds (Bold ψ wobble, Bold Italic s_p s_t wobbles from the stroker
+section cross 1                  # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 288,-104 area 6
 uni0188.sc stub 2                # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1063,953 ; 1268,1094
+uni01A5 cross 1                  # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 474,706 area 119
 uni01B4.sc stub 1                # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 908,797
 uni01E5.sc stub 1                # 2026-12-02 (the designer): a 4-unit curve at ǥ.sc's bar corner, left of two crumbs derive.unsplit joined on the drawn g.sc: 760,392
 uni023A notch 1                  # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 453,287 75 px
@@ -21,6 +26,7 @@ uni0280 stub 1                   # 2026-11-27: a curve under 16 units between tw
 uni0284 stub 2                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: -134,-338 ; 45,-135
 uni0288.sc stub 1                # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 881,-138
 uni02B0 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 379,1417
+uni02B7 cross 1                  # 2026-12-03: self-crossing contour check added (glyph_lint.py cross); list only shrinks: 359,1034 area 12
 uni02DE stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 478,512
 uni0359 stub 1                   # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): -514,-446
 uni0475.sc stub 1                # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1110,1003
