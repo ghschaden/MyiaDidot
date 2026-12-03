@@ -88,6 +88,21 @@ Moved from CLAUDE.md (its ground rules apply).
   (`scripts/stem_joins.py`, sc_feet.fillets); a glyph kept as drawn is
   mended where it is drawn. `scripts/quality/stem_retreats.py UFO`
   lists them; tests/test_stem_joins.py holds all four styles to none.
+  Nor does it kink or drift on its way into a join (the designer,
+  2026-12-03, on the Bold Italic's p and w.sc, mended by hand):
+  `scripts/stem_lines.py` finds a knee (a corner over 2 degrees between
+  the edge and its serif's flat, a line under 16 counted with the
+  bracket), an offset (two near-parallel lines of one edge, one beyond
+  the other across a crotch or a bar, 1.5 to 12 units out of line; in a
+  generated style only where its source, the Regular for the Bold and
+  Italic, the Italic for the Bold Italic, is more nearly in line by 1.5)
+  and a bend (a stem's edge run on by curves within 12 degrees, their end
+  within 6 of the line, over 60 units, drifting more than 4 off it:
+  candidates for the eye, as p's left edge 14 off from 620 to 790).
+  `scripts/quality/stem_lines.py UFO --sheet` lists and rings them;
+  tests/test_stem_lines.py holds each style to its list
+  (tests/data/stem-lines*.txt, 2026-12-03: Regular 39, Italic 469, Bold
+  80, Bold Italic 508), which only shrinks.
 - A bowl's inside between two flats (D Ь Ы Ъ Б, their small caps) is
   two curves: level out of the flats, upright through its widest point
   (the designer, 2026-11-10: "the insides of curves, e.g. in D, are not

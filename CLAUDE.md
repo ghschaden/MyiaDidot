@@ -78,7 +78,8 @@ Details by topic, read the one the task touches:
 - Verify geometry operations; regenerate whole styles, never copy glyphs
   between UFOs.
 - A straight stem is one thickness from top to bottom and never steps in
-  at its serif (`scripts/quality/stem_retreats.py`).
+  at its serif (`scripts/quality/stem_retreats.py`), nor kinks or drifts
+  into a join (`scripts/quality/stem_lines.py`).
 - A bowl's inside (D and its kind) is two clean curves
   (`scripts/bowl_counters.py`).
 - The tools find candidates; the designer's eye decides.

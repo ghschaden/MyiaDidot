@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-03 Straight stems into their joins: three detectors
+  Asked by the designer on the Bold Italic's p and w.sc (mended by hand
+  the same day), which no check saw: stem_retreats reads only curves
+  between a stem's edge and its serif's flat, and only steps into the
+  ink; the kink check wants arms 20 long and 1-8 degrees.
+  scripts/stem_lines.py: knees (a corner over 2 degrees, up to 45,
+  between a stem's edge and its serif's flat, a line under 16 counted
+  with the bracket), offsets (two near-parallel lines of one edge across
+  a crotch or a bar, 1.5 to 12 units out of line; in a generated style
+  only where its source, the Regular for the Bold and Italic, the Italic
+  for the Bold Italic, is more nearly in line by 1.5: the Italic's w.sc
+  is 1.8 off there, the Bold Italic's was 8.9) and bends (an edge run on
+  by curves within 12 degrees, their end within 6 of the line, over 60
+  units, drifting more than 4 off it; an arch leaving its stem, h n m u,
+  ends 9-12 off and is not one). Proven on the Bold Italic before the
+  mends (bd2e2b34^): w.sc's knees at 526,904 530,915 1032,918, its
+  offset at 738,646, p's bend at 282,620 (13.8); the drawn glyphs clear;
+  the drawn n.sc's knees, found too, went with its mend.
+  scripts/quality/stem_lines.py lists and rings them (--sheet);
+  tests/test_stem_lines.py holds each style to tests/data/stem-lines*.txt
+  (Regular 39, Italic 469, Bold 80, Bold Italic 508; knees 0/58/0/52,
+  offsets 16/237/24/182, bends 23/174/56/274), which only shrink.
+  Sheets: build/quality/stem-lines-STYLE.pdf.
+
 2026-12-03 TODO.md: the stroker's input cuts done, to FONTLOG
   "Left of derive.unsplit everywhere" (the parked stroker change tried
   again on top of unsplit) went in with the ChangeLog entry of the same
