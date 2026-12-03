@@ -282,3 +282,18 @@ its faults lie the other way. Against Bodoni Moda and Libre Bodoni
 
 None of this can be tried before phase 8: the stroker's constants are
 mapped in stroking.md, and a change there waits for T4.
+
+## A stem crossed by a closed stroke (2026-12-03)
+
+Where a stroke crosses a stem and closes a counter beyond it (ℓ's loop
+since its redraw), the stem's edge above the crossing belongs to the
+counter's contour and below it to the outer one; emboldened whole, each
+contour moves by its own rule and the edge steps at the crossing or turns
+where it meets the counter's curve (ℓ: the Bold Italic's right edge 9
+units, the Bold's counter side 3.9 degrees off the edge at 628,1025).
+`scripts/quality/stem_lines.py` finds the step as an offset only within
+its range (1.5-12 units, the lines near-parallel). ℓ was mended by hand in
+both styles and marked drawn (each edge one line from the foot to the
+loop, the Bold's handle on it); a letter of the same build added later
+meets the same, and is better made by recipe, base and crossing stroke
+apart.

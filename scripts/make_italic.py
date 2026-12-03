@@ -113,6 +113,7 @@ from data_italic import (
     SC_LEVEL_GAIN,
     SC_TAIL,  # noqa: F401  (the tails' Tail bands, read through ITALIC_RECIPES)
     SC_WEIGHT_KEEP,
+    SLOPED_IN_ROMAN,
     TAIL_START,  # noqa: F401  (the tails' Tail bands, read through ITALIC_RECIPES)
     TRANSPLANT,
     TUNED_AX,
@@ -204,7 +205,8 @@ def origin(g):
 
 def keeps_upright(u):
     """Signs an italic sets upright (the letterlike and mathematical
-    letters 𝔐 𝑙 ℓ ℵ are slanted with the rest)."""
+    letters 𝔐 𝑙 ℵ are slanted with the rest, ℓ kept as the Regular slopes
+    it: SLOPED_IN_ROMAN)."""
     return (0x2190 <= u <= 0x21FF or 0x2460 <= u <= 0x24FF or 0x25A0 <= u <= 0x25FF
             or 0x3000 <= u <= 0x303F or 0x23D1 <= u <= 0x23D9 or u in (0x22EE, 0x2042)
             or u in MATH_SIGNS)
@@ -2401,8 +2403,11 @@ def main():
     # what Old Standard lacks, made from what it has
     upright_signs = 0
     for g in list(font):
-        if g.unicode is not None and g.lib.get(SOURCE_KEY) == "sloped roman" and keeps_upright(g.unicode):
+        if g.unicode is not None and g.lib.get(SOURCE_KEY) == "sloped roman" and (
+                keeps_upright(g.unicode) or g.unicode in SLOPED_IN_ROMAN):
             r = copy.deepcopy(regular[g.name])
+            if SLOPED_IN_ROMAN.get(g.unicode):
+                shear(r, SLANT * SLOPED_IN_ROMAN[g.unicode], extremes=True)
             r.lib[SOURCE_KEY] = "roman"
             font.layers.defaultLayer.insertGlyph(r, g.name, overwrite=True)
             upright_signs += 1

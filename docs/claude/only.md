@@ -205,6 +205,18 @@ glyphs, at every use.
 | never | anything under `sources/` or `tests/data`: `--out` resolving inside `sources/` is refused before a file is opened; `fontforge_inputs.drafts` asked for a draft the store lacks ends the run ("run make generate") where a whole run would call FontForge and write `sources/drafts`; no `make normalize` |
 | locks | not the validation lock (nothing shared is written); `flock build/only/.lock`, so two runs do not share a work folder |
 
+## Checking a trial (2026-12-03)
+
+`scripts/quality/checks.py` reads a generated style beside its source:
+for `X-Bold.ufo` it opens `X-Regular.ufo` in the same folder, for
+`X-BoldItalic.ufo` the `X-Italic.ufo`. `build/only/` holds no Regular, so
+on a Bold trial it ends in a traceback with nothing on stdout, and a
+filter over its output reads that as "no findings" (the Bold's ₾ and ℓ
+trials of 2026-12-03 looked clean and were not). Check a Bold trial from a
+folder with a copy of `sources/MyiaDidot-Regular.ufo` beside it; a Bold
+Italic trial has its scratch Italic beside it already when that Italic was
+made by `make only`. Look at the exit code, not only the output.
+
 ## The sheet
 
 `scripts/only_sheet.py STYLE GLYPH ...`, called by `make only`:

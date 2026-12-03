@@ -15,6 +15,34 @@ F_TOP = (-BIG, 1000, BIG, BIG)
 F_HOOK = (-BIG, 1100, BIG, BIG)
 J_TAIL = (-BIG, -BIG, BIG, 100)
 
+
+def lari(bar, width=1446, cut=834):
+    """₾ (2026-12-03, to the references' form: Charis, Noto Serif and Noto
+    Serif Georgian agree): C, its top arm curling over to the right, its
+    bowl's bottom run on at its extreme into L's foot (the hairline flat on
+    the baseline, the serif rising at its end), two uprights bar thick
+    crossing the arm; the foot also runs left under the bowl to 330 (B,
+    chosen 2026-12-03 over A, the foot from the bowl's extreme only: as the
+    references run it), the flat of L's foot (650-820, flat in every
+    style's L) drawn out. C and L brought down onto the baseline (no
+    overshoot under a flat foot) and set as C is spaced (20 in from the
+    undo frame). The Bold and the Bold Italic make it again on their own C
+    and L, their bars at their weight (data_bold.py, data_bold_italic.py):
+    emboldened whole, a bar thickened where it left the arm (the Bold's 76
+    below, 95 above) and the Bold Italic's stood 10 off its line. width: the
+    advance (C's 1446 here; the others' set so the sign stands as their C:
+    their own C's width, or where their ₾ reaches further than C, enough to
+    keep C's side bearings in sum). cut: C's lowest point, where its bowl
+    runs into L's foot (the Bold's C is wider: there the Regular's 834 fell
+    on the bowl's rise, a 3.5-degree kink)."""
+    big = 10000
+    sy = 1462 / 1490  # C (-28 to 1462) and L's foot scaled about the top onto the baseline
+    return ("c", [], [("C", [(-big, -big, big, big), (cut, -big, big, 712)], (cut, 1462), (1, sy, cut - 20, 1462)),
+                      ("L", (820, -big, big, 712), (820, 0), (1, sy, cut - 20, 0)),
+                      ("line", ((726, 760), (726, 1560), bar), (0, 0), (1, 1, 0, 0)),
+                      ("line", ((902, 760), (902, 1560), bar), (0, 0), (1, 1, 0, 0)),
+                      ("L", (650, -big, 820, 300), (650, 0), ((cut - 344) / 170, sy, 330, 0))], width)
+
 # (character, operation, source, band) -- band only for turn/flip
 RECIPES = [
     # same shape as an existing letter
@@ -583,12 +611,8 @@ RECIPES = [
                                         ("rect", (100, 0, 287, 720), (0, 0), (1, 1, 0, 0)),
                                         ("rect", (1014, 0, 1201, 720), (0, 0), (1, 1, 0, 0)),
                                         ("rect", (590, 0, 710, 1600), (0, 0), (1, 1, 0, 0))], 1300)),
-    # ₾: O open at the upper right, two uprights in the top, a bar beneath
-    ("₾", "attach", "space", ("c", [], [("O", (-BIG, -BIG, 834, BIG), (834, -28), (0.85, 0.85, 760, 120)),
-                                        ("O", (834, -BIG, BIG, 717), (834, -28), (0.85, 0.85, 760, 120)),
-                                        ("rect", (640, 760, 704, 1560), (0, 0), (1, 1, 0, 0)),
-                                        ("rect", (816, 760, 880, 1560), (0, 0), (1, 1, 0, 0)),
-                                        ("rect", (80, 0, 1440, 64), (0, 0), (1, 1, 0, 0))], 1520)),
+    # ₾: lari() above
+    ("₾", "attach", "space", lari(64)),
     # ₹: two bars, the bowl of P, and the leg as a thick diagonal
     ("₹", "attach", "space", ("c", [], [("P", (522, 560, BIG, BIG), (522, 0), (1, 1, 350, 0)),
                                         ("rect", (150, 1382, 400, 1434), (0, 0), (1, 1, 0, 0)),
@@ -744,6 +768,10 @@ NARROW = {"ɑ": (0.93, "q")}
 # the derived letters whose curves are made smooth between these heights
 # after they are built (smooth_curves)
 SMOOTH_CURVES = {"Ƭ": (1300, 1400), "ⱳ.sc": (900, 960)}
+# attach recipes rounded smoothly (derive.draw_path's smooth): ₾'s C is
+# scaled onto the baseline, and rounded point by point the Bold Italic's
+# 15-unit handle after the arm's inner line turned 2.1 degrees off it
+ROUND_SMOOTHLY = {"₾"}
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):
 # scaled into the fit band as the plain letter would be, not by its own ink
 ENLARGE_LIKE = {"ʛ": "g.sc"}

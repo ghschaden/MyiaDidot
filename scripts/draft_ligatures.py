@@ -304,7 +304,7 @@ def shifted(path, dx):
     return to_path(None, rec=rec)
 
 
-def th_ligature(font, s=TH_FLOW, reach=0):
+def th_ligature(font, s=TH_FLOW, reach=0, into=8):
     """Th: the T's crossbar runs on to the h's stem, standing where the
     T's right arm ended; the arm's bracket (the curve from the bar's
     underside into its serif), scaled by s about the arm's end, flows from
@@ -313,12 +313,18 @@ def th_ligature(font, s=TH_FLOW, reach=0):
     italics: italic_ligatures.py, upright frame). reach: the h this much
     further right than the arm's end, the crossbar run on to it (the
     italics' T has a short arm: under it the h's stem stood tight against
-    the T's, 2026-11-08)."""
+    the T's, 2026-11-08). into: the bracket's inner foot this far inside the
+    h's stem (the italics: at its edge, so the curve leaves the edge without
+    a knee, 2026-12-03)."""
     T = font["T"]
     top = max(p.y for c in T.contours for p in c.points)
     stem = stems_at(font, "T", 700)[0][1]
     under = max(p.y for c in T.contours for p in c.points if p.type and p.x > stem + 50 and p.y < top)
-    arm = rect_path(stem + 1, under / 2, BIG, under)  # below the bar, above the foot serif
+    # below the bar, above the foot serif, from where the underside is at the
+    # bar's height: the italics' T brackets its stem into the bar, and that
+    # bracket, scaled, hung 5 units under the bar (2026-12-03)
+    flat = [p.x for c in T.contours for p in c.points if p.type and p.y == under and p.x >= stem]
+    arm = rect_path(max(stem + 1, min(flat, default=stem + 1)), under / 2, BIG, under)
     tee = to_path(font, T)
     core = path_op(tee, arm, "DIFFERENCE")
     bracket = path_op(tee, arm, "INTERSECTION")
@@ -327,8 +333,8 @@ def th_ligature(font, s=TH_FLOW, reach=0):
     sa, sb = stems_at(font, "h", 700)[0]
     dx = x1 - sb + reach
     rec = RecordingPen()
-    # about (x1, under), then its inner foot 8 units into the stem
-    move = x1 * (1 - s) + (sa + dx - (x1 - (x1 - foot_in) * s)) + 8
+    # about (x1, under), then its inner foot `into` units into the stem
+    move = x1 * (1 - s) + (sa + dx - (x1 - (x1 - foot_in) * s)) + into
     bracket.draw(TransformPen(rec, (s, 0, 0, s, move, under * (1 - s))))
     h = path_op(to_path(font, font["h"]), rect_path(-BIG, under, BIG, BIG), "DIFFERENCE")
     out = path_op(path_op(core, shifted(h, dx), "UNION"), to_path(None, rec=rec), "UNION")

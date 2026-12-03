@@ -55,6 +55,7 @@ ITALIC_TT_CLOSER = 100  # tt: the second t as near as th's h was, kept so 2026-1
 HOOK_MARGIN = 40  # ſ ligatures: the f's hook below is cleared this much further left of the stem than it reaches
 HOOK_TOP = -120  # and under this height (the hook leaves the stem's edge by more than the crossbar's 220 below -180)
 J_BELOW = 1100  # fj ffj: a contour ending under this is the j's (x-height 884, the f's top 1451)
+TH_INTO = 0  # Th: the bracket's inner foot at the h's stem's edge, not 8 units in (the curve crossed the edge at 15 degrees, 2026-12-03)
 TH_PEAK = 1600  # th: the arch's top, above the ascender (1434) and below the accents
 
 
@@ -408,7 +409,7 @@ def make(font):
     # (chosen 2026-11-08 from 0, 0.5, 1)
     with held():
         ta, tb = stems_at(up, "T", 700)[0]
-        out, width = th_ligature(up, reach=0.8 * (tb - ta))
+        out, width = th_ligature(up, reach=0.8 * (tb - ta), into=TH_INTO)
         put("T_h", out, width, [width - up["h"].width + stems_at(up, "h", 700)[0][0]], keep=("T",))
     # th (accepted 2026-11-08): an arch from the t's top to the h's, as the
     # ct st arches: a hairline rising from the t's top, its stem's top a

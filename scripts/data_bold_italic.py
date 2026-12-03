@@ -8,6 +8,7 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 import math
 
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS
+from data_regular import lari
 from recipe_bands import BIG, Graft, Lines, Run, RunOn, Stroke, Tail
 
 # the Bold Italic's, from the Italic's lighter stems (data_italic.WEIGHT 10):
@@ -90,6 +91,7 @@ ITALIC_BOLD_HAIR_KEPT = {"x.sc"}
 # notch at that size, kept as stroked)
 ITALIC_BOLD_REBUILD_OPS = {"superior": "a modifier letter: the Bold Italic's letter made small"}
 ITALIC_BOLD_REBUILD = {
+    "uni20BE": "₾: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the bars stood 10 off their line across the arm",
     "uni029D.sc": "ʝ.sc: its tail run on past the emboldened stem (ITALIC_BOLD_RECIPES, 2026-11-30)",
     # the slashed letters: the slash drawn on the stroked base at the Bold
     # Italic's weight (emboldened whole, it left a slit by the diagonal it
@@ -460,6 +462,10 @@ def hook_z(l, r, t):
               (0, 0), (1, 1, 0, 0))])
 
 ITALIC_BOLD_RECIPES = {
+    # ₾: the Regular's (data_regular.lari) on the Bold Italic's C and L, the
+    # bars 75, as ₴'s; the advance 1600, C's side bearings in sum (145 and 0
+    # to C's 187 and -42: its ink stands 42 left of C's)
+    "₾": ("attach", "space", lari(75, 1600)),
     # ʉ: the bar on the Bold Italic's u (ITALIC_BOLD_REBUILD) as heavy and
     # long as emboldened, as ɨ's: the Italic's 56 and AY, its overhang
     # less by about half of AX (the stems are wider)

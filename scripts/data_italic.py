@@ -10,7 +10,7 @@ other data modules, italic_geometry and the standard library
 
 import math
 
-from data_regular import BIG
+from data_regular import BIG, lari
 from italic_geometry import SLANT
 from recipe_bands import Graft, Lezh, Lines, Run, Stroke, Tail, Twice
 
@@ -75,6 +75,12 @@ MATH_SIGNS = set(map(ord, "+<=>±×÷¬−≈≠≤≥⁺⁻⁼₊₋₌⊗"))
 ROMAN_SIGNS = set(map(ord, "‹›θæɐᵃ"))
 # unencoded glyphs taken the same way: a in IPA text (locl IPPH)
 ROMAN_GLYPHS = {"a.ipa"}
+# signs already sloped in the Regular, taken as they are (after spacing,
+# with the upright signs) and given this share of the italic's slant on
+# top: ℓ, a script letter, leaned twice the Regular's when sloped again
+# (24.4 degrees to the Regular's 10.3; the references' italic ℓ 1.9 to 15.8,
+# Charis and Noto Serif the same as their roman's; 2026-12-03)
+SLOPED_IN_ROMAN = {0x2113: 0}
 
 LETTERS = {"₨": "Rs"}  # signs that are letters side by side
 # ... closer by this much, joined: R's leg runs out into the ball of s
@@ -82,7 +88,8 @@ LETTER_JOIN = {"₨": 240}
 NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ", "ɺ", "ɰ",
                  "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɖ", "ɗ", "ɭ", "Ɽ",
                  "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
-                 "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR"}  # its own recipe fits the Italic better
+                 "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR",
+                 "₾"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
 TRANSPLANT = set()  # other recipes better transplanted
 
 # small caps left to FontForge's drafts of the Italic's capitals (as the
@@ -607,7 +614,10 @@ def bitcoin_stubs(r):
                 (s, -200, s + 64, 120), (s + 240, -200, s + 304, 120)]
 
 
-ITALIC_RECIPES = {"₮": ("lines", "T", Lines("T", ((600, 0, 0), (600, 0, 1)), tugrik_bars)),
+# ₾: the Regular's (data_regular.lari) on the Italic's C and L
+# (NO_TRANSPLANT), the advance C's: its ink is C's (167-1505, C 166-1509)
+ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
+                  "₮": ("lines", "T", Lines("T", ((600, 0, 0), (600, 0, 1)), tugrik_bars)),
                   "₸": ("lines", "T", Lines("T", ((1425, 0, 0), (1425, -1, 1)), tenge_line)),
                   "₵": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), cent_line)),
                   "₲": ("lines", "G", Lines("G", ((700, 0, 0), (1380, -1, 1), (620, -1, 0)), guarani_line)),

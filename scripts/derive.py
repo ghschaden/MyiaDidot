@@ -69,8 +69,10 @@ from data_regular import (
     J_TAIL,  # noqa: F401  (read as derive.J_TAIL elsewhere)
     NARROW,
     RECIPES,
+    ROUND_SMOOTHLY,
     SMOOTH_CURVES,
     SPACING,
+    lari,  # noqa: F401  (derive re-exports every data name)
 )
 from smallcaps import DEFAULT_HEIGHT, HEIGHT_KEY, ink_bounds, ink_slice
 from smallcaps import DRAFT_KEY as SMALLCAP_DRAFT_KEY
@@ -2589,7 +2591,7 @@ def build(font, ch, op, source, band, name=None):
             anchors = ([(a.name, a.x, a.y) for a in font[above].anchors if a.name in tops]
                        + [a for a in anchors if a[0] not in tops])
             anchors = [(n, round((x0 - (x0 - x) * factor if x < x0 else x) + dx), y) for n, x, y in anchors]
-        draw_path(font, src, g, out)
+        draw_path(font, src, g, out, smooth=ch in ROUND_SMOOTHLY)
         for n, x, y in anchors:
             g.appendAnchor({"name": n, "x": x, "y": y})
     elif op in ("ezh", "esh"):

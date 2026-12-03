@@ -352,13 +352,11 @@ uni2071 width 1                  # 2026-10-16 known at the start (quality checks
 uni207F wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 353,1033 4 degrees
 uni20A1 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 0: 1235,202 10 degrees; 1233,199 13 degrees; 1000,1458 16 degrees
 uni20BA kink 2                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1041,715 7.0 degrees; 1293,715 7.0 degrees
-uni20BE kink 2                   # 2026-10-16 known at the start (quality checks added): 1237,754 6.3 degrees; 1444,754 6.3 degrees
 uni20BF kink 1                   # Bold derived letters made of their Bold base (make_bold.py follow_bases): 1159,1369 4.3 degrees
 uni20BF step 5                   # 2026-10-27 step check added (checks.py step): a candidate to review: 965,91 36 units aside; 674,59 68 units aside; 674,127 41 units aside; 633,1292 41 units aside; 924,1292 62 units aside
 uni20BF wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 1163,1367 4 degrees
-uni2113 extreme 3                # 2026-10-26 curves split at the extremes a slant moves (derive.with_extremes): 553,555 20 units past; 465,152 16 units past; 608,773 9 units past
+uni2113 extreme 2                # 2026-10-26 curves split at the extremes a slant moves (derive.with_extremes): 560,667 8 units past; 463,152 15 units past
 uni2113 smooth 1                 # joins the rounding to whole units broke kept smooth (make_bold.round_smoothly); bracket ends run on along their strokes: 677,55 2.1 degrees
-uni2113 stroke 1                 # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: lc 235 against 261 (0.90, lighter)
 uni2113 zone 1                   # 2026-10-16 known at the start (quality checks added): top +4 from 1496
 uni2135 stroke 1                 # accepted 2026-10-25 upright italic aleph and retained smaller alternate; optical weight approved in height proof; lc 310 against 278 (1.12)
 uni2135 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 1: 980,19 8 degrees; 980,33 8 degrees; 237,203 13 degrees

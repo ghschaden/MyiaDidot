@@ -36,6 +36,19 @@ Moved from CLAUDE.md (its ground rules apply).
 - New letters derived from existing ones (same shape, turned, mirrored, with a bar, slash or middle tilde merged in, the Ц tail added, enlarged to capital weight):
   recipes in `scripts/derive.py` (also their small caps, "ɔ.sc"); drafts
   carry `org.myiadidot.draft` and are reviewed in `drafts-review.pdf`.
+  A script that redraws a glyph through `derive.draw_path` (a pathops
+  merge drawn back) gets every node as a corner: the smooth flags are
+  not carried. Put them back where the glyph had them and at the new
+  joins whose handles are in line (`scripts/regular_ell.py`, 2026-12-03:
+  ℓ's foot hook lost four and the Bold's emboldening, which keeps only
+  flagged nodes smooth, turned them into a wobble). An `attach` recipe
+  whose parts are scaled can break a short handle by rounding: such a
+  character goes in `data_regular.ROUND_SMOOTHLY` (₾). A recipe placed by
+  the Regular's numbers can miss a generated style's wider letters: the
+  style's own recipe from a shared function with the numbers as
+  arguments (`data_regular.lari`: bar weight, advance, join point), and
+  the Italic builds it on its own letters only if the character is in
+  `data_italic.NO_TRANSPLANT` (otherwise it slants the Regular's).
   The Vietnamese hook and horn, and circumflex + tone marks set side by
   side (ccmp lookup ccmpVietnameseToneMarks; composites.py uses them):
   `scripts/draft_vietnamese_marks.py`; IPA

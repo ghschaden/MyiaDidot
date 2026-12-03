@@ -7,6 +7,7 @@ through make_bold. This module imports only other data modules,
 italic_geometry and the standard library (tests/test_data_modules.py).
 """
 
+from data_regular import lari
 
 KX = 1.04  # widening, so the counters keep their light
 AX, AY = 90, 8  # stems 164 -> 254 (lowercase), 208 -> 298 (capitals); hairlines +8
@@ -45,6 +46,7 @@ BOLD_KEEP_WHOLE = {
 # ... and those made again though they differ from the emboldened letter
 # more than rederive allows: the difference is the point (reviewed)
 BOLD_REBUILD = {
+    "uni20BE": "₾: its own recipe (BOLD_RECIPES); emboldened whole, the bars thickened where they left the arm",
     "uni0290": "ʐ: the foot at the Bold's weight; emboldened whole it was much too fat",
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",
     "uni0260": "ɠ: the hook at the Bold's weight overhangs 5 % further than emboldened (derive.SPACING)",
@@ -94,6 +96,12 @@ BOLD_REBUILD = {
 # loop's counter closes, its turn too tight for a stroke twice as heavy):
 # used as given, nothing scaled
 BOLD_RECIPES = {
+    # ₾: the Regular's (data_regular.lari) on the Bold's C and L, the bars
+    # 76 (as emboldened below the arm; whole, they thickened to 95 above it),
+    # the join at the Bold C's lowest point (869 as saved, 889 in the
+    # recipes' frame); the advance for C's side bearings (107 and 122: its
+    # foot, joined there, reaches 31 past C's beak)
+    "₾": ("attach", "space", lari(76, 1578, 889)),
     # ᵴ: on the Bold's s (2026-11-09) the tapered tilde's left tip hung
     # 5-8 units over the foot serif's top, a notch; 30 higher it stands clear
     # (from 487 its right end crowds the top serif)

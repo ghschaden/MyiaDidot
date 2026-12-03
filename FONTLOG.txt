@@ -26,6 +26,74 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-03 T_h's join in the italics; ₾ to the references' form; ℓ one stroke
+  The first three of the designer's steps from the stem-lines review
+  (TODO.md, 2026-12-03), each approved on its sheet.
+  T_h, Italic and Bold Italic (draft_ligatures.th_ligature): the arm's
+  bracket was cut from the T's stem edge on, and the italic T brackets its
+  stem into the bar, so a sliver of that bracket came with it and, scaled
+  to the h, hung 5 units under the bar (Italic 1305,1360 against 1365,
+  Bold Italic 1391,1347 against 1352); it is now cut from where the
+  underside is flat (the Regular's and the Bold's T have no stem bracket:
+  unchanged). The bracket's foot stood 8 units inside h's ascender and its
+  curve crossed the edge at 15.3 degrees (knees 1411,1250 1412,1272 and
+  1481,1236): th_ligature takes into= (8 as before, the Bold), the italics
+  0 (italic_ligatures.TH_INTO), the foot on the edge. T's own stem bracket
+  in T_h comes back whole (972,1307 -> 1043,1365, was cut to a corner).
+  ₾: was an O open at the top right, the bars free over its left side,
+  the foot a separate underline. Charis, Noto Serif (and Italic) and Noto
+  Serif Georgian agree on a C open to the right, the bars crossing its
+  top arm, a flat foot from the bowl's bottom out to the right. Now
+  (data_regular.lari) C, its arm and beak, its bowl run on at its lowest
+  point into L's foot (the hairline on the baseline, L's serif rising at
+  its end), the foot also running left under the bowl to 330 (B, chosen
+  over A, the foot from the bowl's lowest point only; L's own flat drawn
+  out, so each style's hairline), both brought onto the baseline (scaled
+  1462/1490 about the top), two bars crossing the arm; width 1446 (C's,
+  was 1520). The Regular's made again (regular_attach.rederive). Each
+  style makes it on its own C and L: the Italic no longer transplants the
+  Regular's (NO_TRANSPLANT; advance C's 1435), the Bold and Bold Italic
+  remake it (BOLD_REBUILD, ITALIC_BOLD_REBUILD) with their own bars, 76
+  and 75 (emboldened whole a bar thickened where it left the arm, the
+  Bold's 76 below, 95 above, and the Bold Italic's stood 10 off its line
+  across it), the Bold's join at its own C's lowest point (889; the
+  Regular's 834 fell on its bowl's rise, a 3.5-degree kink), advances for
+  C's side bearings (Bold 1578, Bold Italic 1600). Rounded smoothly
+  (data_regular.ROUND_SMOOTHLY, derive's attach): rounded point by point,
+  the Bold Italic's 15-unit handle after the arm's inner line turned 2.1
+  degrees off it.
+  ℓ: the italics sloped the Regular's ℓ, already a slanted script letter,
+  again: 24.4 degrees of ink slant to the Regular's 10.3 (the references'
+  italic ℓ 1.9 to 15.8; Charis and Noto Serif keep their roman's). Now
+  taken as the Regular draws it (data_italic.SLOPED_IN_ROMAN, with a share
+  of the slant to add, 0: 10.3, the italic l 10.6). The Regular's ℓ
+  redrawn (scripts/regular_ell.py, run once): its loop closed onto the
+  stem from the right and stopped; the references' cross the stem. Now
+  one stroke: entering at the left (a square cut about 200,635, level),
+  crossing the stem on the curve the rising stroke shows (its centre line
+  one curve; a stub at 25 degrees from 190,470 read too low beside the
+  turning hook, curved or straight through the stem: the centre line and
+  the rising stroke carried back as a circle, drawn in red and blue on the
+  sheet, placed it), rising into the loop, weighted as it turns
+  upright (72 at 1215, was 31; 60 was the other weight shown) and thinning
+  over the top, each curve turning one way; the stem's right edge one
+  straight line 387,152 -> 545,1030 (it had bent upright at 520,776,
+  hidden by the loop's bottom); the stem's foot, 5.1 degrees off its edge
+  (quality.txt's kink since the start), put on its line. The Bold and
+  Bold Italic thicken it whole: the Bold Italic's stem stepped 9 units on
+  its right edge where the crossing meets it (above, the edge is the
+  counter's), the Bold's counter side left the stem's edge 3.9 degrees off
+  it at 628,1025; both mended by hand (each stem edge one line from the
+  foot to the loop, the Bold's handle put on that line) and marked drawn
+  (drawn.py).
+  Notes for later sessions: draw_path drops smooth flags (glyphs.md),
+  checks.py on a Bold trial needs the Regular beside it (only.md), a
+  stem crossed by a closed stroke steps when emboldened (bold.md).
+  Sheets: proofs/2026-12/lari-ell-th-2026-12-03.pdf (as generated), the
+  designs on lari-ell-th-options-2026-12-03.pdf,
+  ell-one-stroke-2026-12-03.pdf and ell-curve-2026-12-03.pdf (C5) in the
+  same folder.
+
 2026-12-03 TODO.md: the straight-stem detectors done, to FONTLOG
   "Straight stems into their joins, three detectors" built (the
   ChangeLog entry of the same day) and moved to the appendix of finished
