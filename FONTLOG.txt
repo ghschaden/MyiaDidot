@@ -26,6 +26,12 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-03 TODO.md: the straight-stem detectors done, to FONTLOG
+  "Straight stems into their joins, three detectors" built (the
+  ChangeLog entry of the same day) and moved to the appendix of finished
+  steps. Left of it: nothing; its lists (tests/data/stem-lines*.txt)
+  are mended with the letters, in their phases.
+
 2026-12-03 Straight stems into their joins: three detectors
   Asked by the designer on the Bold Italic's p and w.sc (mended by hand
   the same day), which no check saw: stem_retreats reads only curves
@@ -6579,6 +6585,36 @@ From "Phase 8: the Bold Italic", its terminals and curls (2026-12-03):
           2026-12-02): "Left of derive.unsplit everywhere" above. ϝ's 263x is not this: its inner
           curve offset past its radius (a 6-unit handle at -21,-459).
           Done 2026-12-03 (the same entry).
+
+From "Tools the phases need" (2026-12-03):
+
+        - [x] Straight stems into their joins, three detectors (asked by the
+              designer 2026-12-03, on the Bold Italic's p and w.sc, mended by
+              hand that day: proofs/2026-12/bi-p-wsc-hand-2026-12-03.pdf,
+              bi-wsc-stems-2026-12-03.pdf). None of the checks saw them:
+              stem_retreats reads only curves between a stem's edge and its
+              serif's flat, and only steps into the ink; the kink check wants
+              both arms 20 or longer and 1-8 degrees.
+              - a knee at a stem's end: in `stem_joins.retreats`, a short line
+                (under about 16) between the edge and the flat counted with the
+                bracket, any corner over 2 degrees in it listed (w.sc's left and
+                middle strokes' right edges: 526,904 + 530,915; 1032,918);
+              - a stem's edge out of line across a crotch: two near-parallel
+                steep lines on one side of a stroke whose extensions pass within
+                about 12 units but over 1.5 apart, listed in a generated style
+                only where the source's lines are in line (w.sc's middle left
+                edge, 8 units off above the crotch at 738,646);
+              - a stem bending before its join: a long line continued by curves
+                within about 10 degrees of it for over 60 units, drifting off its
+                line by more than a few units (p's left edge, 620 to 790,
+                14 off): candidates for the eye.
+              Proven on HEAD's Bold Italic before the mends (p, w.sc's three
+              places found), run on the four styles, a list in tests/data that
+              only shrinks.
+          Done 2026-12-03: scripts/stem_lines.py (ChangeLog, the same
+          day), the offsets against a source more nearly in line by 1.5
+          (the Italic's w.sc is 1.8 off), bends at 12 degrees (p's first
+          curve 10.8).
 
 Acknowledgements
 ----------------
