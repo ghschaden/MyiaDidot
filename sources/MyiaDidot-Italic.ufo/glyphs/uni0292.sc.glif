@@ -5,17 +5,19 @@
 		<contour>
 			<point x="867" y="884" type="line"/>
 			<point x="613" y="884" type="line" smooth="yes"/>
-			<point x="592" y="884"/>
-			<point x="448" y="886"/>
+			<point x="613" y="884"/>
+			<point x="613" y="884"/>
+			<point x="612" y="884" type="curve" smooth="yes"/>
+			<point x="589" y="884"/>
+			<point x="447" y="884"/>
 			<point x="390" y="686" type="curve"/>
 			<point x="337" y="686" type="line"/>
 			<point x="434" y="1060" type="line"/>
 			<point x="1153" y="1060" type="line"/>
 			<point x="1116" y="987" type="line"/>
-			<point x="428" y="392" type="line"/>
-			<point x="435" y="403" type="line"/>
-			<point x="459" y="409"/>
-			<point x="480" y="411"/>
+			<point x="443" y="405" type="line"/>
+			<point x="464" y="409"/>
+			<point x="483" y="411"/>
 			<point x="503" y="411" type="curve" smooth="yes"/>
 			<point x="684" y="411"/>
 			<point x="778" y="270"/>
@@ -78,11 +80,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-29</string>
+				<string>2026-12-03</string>
 				<key>glyph</key>
-				<string>3f1282132bef</string>
+				<string>379d7c6f898e</string>
 				<key>review</key>
-				<string>proofs/2026-11/t12-italics-mends-2026-11-29.pdf</string>
+				<string>proofs/2026-12/cross-cleanup-2026-12-03.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

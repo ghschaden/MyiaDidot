@@ -43,21 +43,6 @@
 			<point x="65" y="127"/>
 		</contour>
 		<contour>
-			<point x="353" y="400" type="curve" smooth="yes"/>
-			<point x="353" y="200"/>
-			<point x="345" y="32"/>
-			<point x="509" y="32" type="curve" smooth="yes"/>
-			<point x="556" y="32"/>
-			<point x="584" y="60"/>
-			<point x="589" y="62" type="curve"/>
-			<point x="589" y="739" type="line"/>
-			<point x="584" y="741"/>
-			<point x="556" y="769"/>
-			<point x="509" y="769" type="curve" smooth="yes"/>
-			<point x="345" y="769"/>
-			<point x="353" y="600"/>
-		</contour>
-		<contour>
 			<point x="862" y="62" type="line"/>
 			<point x="866" y="60"/>
 			<point x="894" y="32"/>
@@ -72,6 +57,21 @@
 			<point x="866" y="741"/>
 			<point x="862" y="739" type="curve"/>
 		</contour>
+		<contour>
+			<point x="353" y="400" type="curve" smooth="yes"/>
+			<point x="353" y="200"/>
+			<point x="345" y="32"/>
+			<point x="509" y="32" type="curve" smooth="yes"/>
+			<point x="556" y="32"/>
+			<point x="584" y="60"/>
+			<point x="589" y="62" type="curve"/>
+			<point x="589" y="739" type="line"/>
+			<point x="584" y="741"/>
+			<point x="556" y="769"/>
+			<point x="509" y="769" type="curve" smooth="yes"/>
+			<point x="345" y="769"/>
+			<point x="353" y="600"/>
+		</contour>
 	</outline>
 	<lib>
 		<dict>
@@ -80,9 +80,9 @@
 				<key>date</key>
 				<string>2026-12-03</string>
 				<key>glyph</key>
-				<string>f0a998dbaf2b</string>
+				<string>160c2d6496ef</string>
 				<key>review</key>
-				<string>proofs/2026-12/bold-uncross-2026-12-03.pdf</string>
+				<string>proofs/2026-12/cross-cleanup-2026-12-03.pdf</string>
 			</dict>
 		</dict>
 	</lib>

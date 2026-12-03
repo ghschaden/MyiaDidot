@@ -139,8 +139,8 @@ from data_bold_italic import (
 )
 from data_italic import ITALIC_CORNERS, ITALIC_JOINS, ITALIC_RUNS, POINT_REPAIRS, SC_DRAFT_SIDES, SC_LEVEL_GAIN
 from data_italic import ITALIC_SIDEBEARINGS as SOURCE_SPACING
-from derive import embolden, embolden_by_weight, embolden_simple, rezone
-from glyph_lint import contour_crosses, fix
+from derive import embolden, embolden_by_weight, embolden_simple, rezone, uncross
+from glyph_lint import fix
 from italic_geometry import XH, shear
 from make_italic import (
     SOURCE_KEY,
@@ -559,55 +559,6 @@ def bridge(glyph, maxgap=24, overlap=8):
         path = pathops.op(path, f, pathops.PathOp.UNION)
     out = ufoLib2.objects.Glyph()
     draw_path(None, glyph, out, path)
-    return out
-
-
-def uncross(glyph):
-    """glyph (a ufoLib2 Glyph or RecordingPen, upright Bold) with any
-    self-crossing contours resolved (pathops.simplify on the whole outline,
-    so counter bowties follow the nonzero winding rule as font builds do,
-    rejoined by derive.unsplit, winding and smooth flags kept). Emboldening
-    by weight moves thick edges into crotches past their short bridge
-    segment (n h m r a b d M N ...), inverting the bridge into a loop
-    inside the stem; resolving it here keeps the compiled ink intact while
-    giving clean source contours. Unchanged glyphs are returned as given."""
-    if not hasattr(glyph, "contours"):
-        tmp = ufoLib2.objects.Glyph()
-        glyph.replay(tmp.getPen())
-        g = tmp
-    else:
-        g = glyph
-    if not g.contours or not any(contour_crosses(c) for c in g.contours):
-        return glyph
-    smooth_pts = [(p.x, p.y) for c in g.contours for p in c.points if p.type and p.smooth]
-
-    def main_sign(contours):
-        best = 0.0
-        for c in contours:
-            pen = AreaPen()
-            c.draw(pen)
-            if abs(pen.value) > abs(best):
-                best = pen.value
-        return best
-
-    was = main_sign(g.contours)
-    p = pathops.Path()
-    for c in g.contours:
-        c.draw(p.getPen())
-    s = pathops.simplify(p)
-    rec = RecordingPen()
-    s.draw(derive.CubicPen(rec))
-    derive.unsplit(rec)
-    out = ufoLib2.objects.Glyph()
-    rec.replay(out.getPen())
-    if main_sign(out.contours) * was < 0:
-        turned = ufoLib2.objects.Glyph()
-        out.draw(ReverseContourPen(turned.getPen()))
-        out = turned
-    for c in out.contours:
-        for pt in c.points:
-            if pt.type and any(math.hypot(pt.x - sx, pt.y - sy) < 0.05 for sx, sy in smooth_pts):
-                pt.smooth = True
     return out
 
 

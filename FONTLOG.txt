@@ -26,6 +26,52 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-03 All styles: remaining 51 self-crossing contours resolved (0 cross left)
+  Follow-up to 2cc03533 (glyph_lint.py cross): all 51 remaining self-crossing
+  contours across Regular (20), Italic (23), Bold (2 drawn) and Bold Italic (6)
+  resolved, leaving 0 self-crossings in the four styles.
+  - scripts/derive.py (uncross, main): moved uncross from make_bold.py (still
+    re-exported there) into derive.py, preserving original contour order when
+    the contour count is unchanged (keeping multi-contour index matching in
+    curvature.py intact for Bold ae and Italic/Bold Italic q.sc). Called at the
+    end of derive.py main() on newly built Regular glyphs right after fix().
+  - scripts/style_write.py (finalize): runs uncross + smooth rounding after
+    finish_glyphs() and refit_horns() (before mend_font(); drawn glyphs are
+    restored untouched afterwards in write()), catching self-crossings left by
+    smallcaps, emboldening, stroking, rederive and oldstyle_figures across
+    Italic (13 generated glyphs) and Bold Italic (oneoldstyle, section,
+    uni02B7).
+  - sources/MyiaDidot-Regular.ufo: cleaned hook's folded bottom loop (points
+    10..15) into a straight bottom edge and merged its redundant inner-neck
+    split node (eliminating hook's crossing in Regular, Italic and Bold Italic,
+    and preventing a stub in Bold hook); uncrossed the other 19 Regular glyphs
+    (alpha, 8 enlarge glyphs, 8 superiors, uni043B.sc, uni0459.sc), also
+    clearing uni1D4D's stub. built_from hashes accepted for uni0264.sc and
+    uniA7CB.
+  - Drawn glyphs uncrossed in place (keeping org.myiadidot.drawn): Italic 8
+    (b, d, h, p, q, q.sc, thorn, uni0242.sc; uni0265 follows h), Bold 2
+    (uni028B, uni2113), Bold Italic 2 (ampersand, uni01A5).
+  - Baselines and records:
+    - tests/data/glyph-lint*.txt: -52 findings, 0 new (Regular -21, Italic -23,
+      Bold -2, Bold Italic -6; 0 cross findings remain in any style).
+    - tests/data/quality-*.txt: Bold -2 net (hook smooth and uni0263.sc smooth
+      gone; hook kink 2 -> 3); Italic +2 (hook smooth 2.0°, uni0260.sc smooth
+      3.8° pre-existing join exposed when a collinear cubic simplified to a
+      line); Bold Italic section kink 2 -> 1 (-1), uni0260.sc wobble 1
+      (pre-existing wobble now 1 against 0 after Italic uni0260.sc's 681 u²
+      ball loop was removed).
+    - tests/data/curvature-Bold.txt: -1 net (2 gone, ae runs 1 restored by
+      contour-order preservation).
+    - tests/data/stem-lines-{Italic,BoldItalic}.txt: net 0 (2 shifted in
+      Italic, 4 shifted in Bold Italic).
+    - Shaping baselines reviewed and updated (Regular 0 changed; Italic 3,124
+      strings from uni0257 -1u and 4 kern_clear pairs; Bold 6,246 from uni0299
+      +3u and uni1D4B -5u; Bold Italic 21,828 from 7 uncrossed/re-stroked
+      glyphs and 2 kern_clear pairs).
+    - Acceptance fingerprints renewed against
+      proofs/2026-12/cross-cleanup-2026-12-03.pdf (Regular 1, Italic 24, Bold
+      7, Bold Italic 32).
+
 2026-12-03 Bold: self-crossing contours resolved; self-crossing check (cross)
   Step 4 of the 2026-12-03 stem-lines review (TODO.md, moved to the
   appendix of finished steps). In the upright Bold, derive.embolden_by_weight

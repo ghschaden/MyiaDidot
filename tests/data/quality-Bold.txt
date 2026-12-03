@@ -49,8 +49,7 @@ gamma stroke 1                   # stroke weights against the kind's (scripts/qu
 germandbls.sc kink 1             # 2026-10-16 known at the start (quality checks added): 741,173 6.9 degrees
 germandbls.sc smooth 2           # 2026-10-16 known at the start (quality checks added): 987,853 2.0 degrees; 426,122 2.2 degrees
 germandbls.sc zone 1             # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: top +12 from 1039
-hook kink 2                      # 2026-10-16 known at the start (quality checks added): 278,1313 5.2 degrees; 348,1270 1.7 degrees
-hook smooth 1                    # 2026-12-03: Bold self-crossing contours resolved (make_bold.uncross, proofs/2026-12/bold-uncross-2026-12-03.pdf): 414,1311 2.6 degrees
+hook kink 3                      # 2026-12-03: self-crossing contours resolved (proofs/2026-12/cross-cleanup-2026-12-03.pdf): 278,1313 5.2 degrees; 414,1311 2.6 degrees; 348,1270 1.7 degrees
 horn wobble 1                    # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 537,278 7 degrees; 536,296 97 degrees
 i accent 1                       # 2026-10-16 known at the start (quality checks added): above dotaccent gap 346, usually 178
 iota stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 222 against 261 (0.85, lighter)
@@ -190,7 +189,6 @@ uni0260 zone 1                   # contrast-aware Bold (emboldened by stroke wei
 uni0262 step 1                   # 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: 706,301 62 units aside
 uni0262 wobble 1                 # 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: 2 against 0: 792,839 95 degrees; 821,41 94 degrees
 uni0263.sc kink 3                # 2026-10-16 known at the start (quality checks added): 70,942 5.1 degrees; 820,893 4.4 degrees; 553,0 2.0 degrees
-uni0263.sc smooth 1              # 2026-10-16 known at the start (quality checks added): 778,1074 2.1 degrees
 uni0264 kink 5                   # 2026-10-16 known at the start (quality checks added): 60,802 4.8 degrees; 683,919 3.2 degrees; 727,755 4.2 degrees; 489,-16 3.7 degrees; 340,92 2.7 degrees
 uni0264.sc kink 1                # 2026-10-16 known at the start (quality checks added): 565,-20 1.6 degrees
 uni0264.sc smooth 1              # joins the rounding to whole units broke kept smooth (make_bold.round_smoothly); bracket ends run on along their strokes: 943,1002 2.4 degrees

@@ -1469,6 +1469,76 @@ def unsplit(rec, joined_in=None):
     return count
 
 
+def uncross(glyph):
+    """glyph (a ufoLib2 Glyph or RecordingPen) with any self-crossing
+    contours resolved (pathops.simplify on the whole outline, so counter
+    bowties follow the nonzero winding rule as font builds do, rejoined by
+    unsplit, winding and smooth flags kept). Emboldening moves thick edges
+    into crotches past their short bridge segment (n h m r a b d M N ...),
+    inverting the bridge into a loop inside the stem; resolving it here
+    keeps the compiled ink intact while giving clean source contours.
+    Unchanged glyphs are returned as given."""
+    from glyph_lint import contour_crosses
+
+    if not hasattr(glyph, "contours"):
+        tmp = ufoLib2.objects.Glyph()
+        glyph.replay(tmp.getPen())
+        g = tmp
+    else:
+        g = glyph
+    if not g.contours or not any(contour_crosses(c) for c in g.contours):
+        return glyph
+    smooth_pts = [(p.x, p.y) for c in g.contours for p in c.points if p.type and p.smooth]
+
+    def main_sign(contours):
+        best = 0.0
+        for c in contours:
+            pen = AreaPen()
+            c.draw(pen)
+            if abs(pen.value) > abs(best):
+                best = pen.value
+        return best
+
+    was = main_sign(g.contours)
+    p = pathops.Path()
+    for c in g.contours:
+        c.draw(p.getPen())
+    s = pathops.simplify(p)
+    rec = RecordingPen()
+    s.draw(CubicPen(rec))
+    unsplit(rec)
+    out = ufoLib2.objects.Glyph()
+    rec.replay(out.getPen())
+    if main_sign(out.contours) * was < 0:
+        turned = ufoLib2.objects.Glyph()
+        out.draw(ReverseContourPen(turned.getPen()))
+        out = turned
+    if len(out.contours) == len(g.contours) > 1:
+        def sig(c):
+            pen = AreaPen()
+            c.draw(pen)
+            xs = [p.x for p in c.points if p.type]
+            ys = [p.y for p in c.points if p.type]
+            return (min(xs), min(ys), max(xs), max(ys), abs(pen.value))
+
+        sigs = [sig(c) for c in out.contours]
+        used, order = set(), []
+        for orig_c in g.contours:
+            x0, y0, x1, y1, a0 = sig(orig_c)
+            best = min(
+                (i for i in range(len(sigs)) if i not in used),
+                key=lambda i: abs(sigs[i][0] - x0) + abs(sigs[i][1] - y0) + abs(sigs[i][2] - x1) + abs(sigs[i][3] - y1) + abs(sigs[i][4] - a0) / 1000,
+            )
+            used.add(best)
+            order.append(out.contours[best])
+        out.contours[:] = order
+    for c in out.contours:
+        for pt in c.points:
+            if pt.type and any(math.hypot(pt.x - sx, pt.y - sy) < 0.05 for sx, sy in smooth_pts):
+                pt.smooth = True
+    return out
+
+
 def draw_path(font, src, dst, out, smooth=False):
     """Draw a merged outline (a pathops Path or a recording) into dst,
     rounded and in the source's contour direction. smooth: rounded by
@@ -2732,8 +2802,17 @@ def main():
     # what a recipe drew without merging (enlarged, turned) cleaned too
     from degenerate import mend_font
     from glyph_lint import fix
+    from style_write import redraw, round_smoothly
 
     fix(font, built)
+    for name in built:
+        g = font[name]
+        if g.contours:
+            fixed = uncross(g)
+            if fixed is not g:
+                redraw(g, fixed)
+                for c in g.contours:
+                    round_smoothly(c.points)
     mend_font(font, built)  # zero segments, lined-up corners (degenerate.py)
     if done:
         respace(font, classifier(font, done["cut"], done["greekLower"]))

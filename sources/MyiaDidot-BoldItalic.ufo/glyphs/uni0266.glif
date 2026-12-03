@@ -5,7 +5,7 @@
 	<outline>
 		<contour>
 			<point x="-13" y="0" type="line"/>
-			<point x="259" y="994" type="line"/>
+			<point x="259" y="993" type="line"/>
 			<point x="338" y="1218"/>
 			<point x="525" y="1512"/>
 			<point x="789" y="1512" type="curve" smooth="yes"/>
@@ -31,16 +31,17 @@
 			<point x="568" y="1234"/>
 			<point x="543" y="1079" type="curve" smooth="yes"/>
 			<point x="538" y="1048"/>
-			<point x="533" y="1017"/>
+			<point x="532" y="1018"/>
 			<point x="527" y="994" type="curve" smooth="yes"/>
+			<point x="527" y="993" type="line"/>
 			<point x="425" y="615" type="line"/>
-			<point x="479" y="703"/>
-			<point x="527" y="778"/>
+			<point x="479" y="702"/>
+			<point x="526" y="777"/>
 			<point x="624" y="834" type="curve" smooth="yes"/>
-			<point x="709" y="883"/>
-			<point x="769" y="884"/>
+			<point x="708" y="883"/>
+			<point x="768" y="884"/>
 			<point x="783" y="884" type="curve" smooth="yes"/>
-			<point x="917" y="884"/>
+			<point x="916" y="884"/>
 			<point x="965" y="782"/>
 			<point x="966" y="666" type="curve" smooth="yes"/>
 			<point x="966" y="610"/>
@@ -96,11 +97,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-26</string>
+				<string>2026-12-03</string>
 				<key>glyph</key>
-				<string>5ba41c7707eb</string>
+				<string>de5b90feeba8</string>
 				<key>review</key>
-				<string>proofs/2026-11/bolditalic-rejoin-dense-2026-11-26.pdf</string>
+				<string>proofs/2026-12/cross-cleanup-2026-12-03.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

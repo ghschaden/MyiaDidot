@@ -197,6 +197,22 @@ def finalize(font, smooth=True, separate_stacks=False, plain=()):
     if separate_stacks:
         separate_breve_grave_stacks(font)
     refit_horns(font)
+    from derive import uncross
+
+    # resolve any self-crossing contours left by smallcaps, emboldening,
+    # stroking or finishing passes (oldstyle_figures, rederive); drawn glyphs
+    # are restored untouched afterwards in write()
+    for g in font:
+        if g.contours:
+            fixed = uncross(g)
+            if fixed is not g:
+                redraw(g, fixed)
+                for c in g.contours:
+                    if smooth and g.name not in plain:
+                        round_smoothly(c.points)
+                    else:
+                        for p in c.points:
+                            p.x, p.y = round(p.x), round(p.y)
     from degenerate import mend_font
 
     mend_font(font)  # zero segments, lined-up corners the rounding left (degenerate.py)
