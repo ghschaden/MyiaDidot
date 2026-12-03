@@ -26,6 +26,11 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-03 TODO.md: steps 1-3 of the stem-lines review done, to FONTLOG
+  T_h's join, ₾ and ℓ (the ChangeLog entry of the same day, 95b9d4fb)
+  moved to the appendix of finished steps. Left of them: nothing; step 4
+  (the Bold's arch starting inside the stem) is next.
+
 2026-12-03 T_h's join in the italics; ₾ to the references' form; ℓ one stroke
   The first three of the designer's steps from the stem-lines review
   (TODO.md, 2026-12-03), each approved on its sheet.
@@ -6683,6 +6688,41 @@ From "Tools the phases need" (2026-12-03):
           day), the offsets against a source more nearly in line by 1.5
           (the Italic's w.sc is 1.8 off), bends at 12 degrees (p's first
           curve 10.8).
+
+From "Next, in this order (the designer, 2026-12-03)" (2026-12-03):
+- [x] 1. T_h's join, Italic and Bold Italic (`scripts/italic_ligatures.py`,
+      `put("T_h", ...)` from `draft_ligatures.th_ligature`, T kept by
+      `keep_base`). Where h's ascender meets T's bar the union leaves a
+      5-unit step in the bar's underside (Bold Italic 1391,1347 against
+      the bar at 1352; Italic 1305,1360 against 1365) and a 15.3-degree
+      knee on the ascender's right edge under the bar (Bold Italic
+      1481,1236, Italic 1411,1250: `knee T_h` in tests/data/stem-lines-
+      Italic.txt and -BoldItalic.txt, to delete once mended). The
+      ascender into the bar, its underside running on without a step,
+      the edge into it without a corner; mend in the Italic's recipe,
+      the Bold Italic follows by its stroke.
+      Done 2026-12-03 (ChangeLog, the same day): th_ligature's cut and
+      into=, the italics' TH_INTO 0.
+- [x] 2. ₾ (U+20BE, lari) redrawn to the references' form: Charis, Noto
+      Serif, Noto Serif Italic and Noto Serif Georgian agree on a C open
+      to the right, its top arm curling over to the right, the two bars
+      crossing that arm, a flat foot joined to the bowl's bottom running
+      out to the right. Myia's is a U open at the top right: no top arm,
+      the bars free above the left side, the right side rising as a tail,
+      the foot a separate underline. Drawn in the Regular, the italics
+      following (check how the Italic makes it first).
+      Done 2026-12-03: data_regular.lari (B, the foot also under the
+      bowl), each style on its own C and L.
+- [x] 3. ℓ (U+2113) in the Italic and Bold Italic leans about twice the
+      Regular's ℓ, which already leans as a script letter: the Regular's
+      slanted again. Charis and Libertinus lean their italic ℓ only a
+      little more than their roman one. Find where make_italic takes it
+      (a recipe or the shear) and keep the Regular's slope, or add a
+      little. The narrow, hairline loop stays (Didot contrast).
+      Done 2026-12-03: SLOPED_IN_ROMAN; and the Regular's ℓ redrawn as
+      one stroke crossing the stem (scripts/regular_ell.py, C1's weight,
+      C5's entry), the Bold's and Bold Italic's mended and drawn.
+
 
 Acknowledgements
 ----------------
