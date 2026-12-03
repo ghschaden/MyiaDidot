@@ -87,13 +87,6 @@ alongside, each when the phase that needs it comes up.
 
 ### Alongside the phases
 
-- [ ] Left of derive.unsplit everywhere (done 2026-12-02, FONTLOG): the
-      parked stroker change (phase 8, "f's ear and lower hooks"; stash
-      "stroker input cuts joined by CUT_ERR",
-      build/pending/stroker-input-cuts-2026-12-02.patch), now on top of
-      unsplit: tried again on a scratch run, its new entries traced
-      against the lists as they now stand.
-
 - [ ] One sheet of the 36 italic composites whose parts keep the
       Regular's vertical offsets (`: ;`, `÷ ±`, inferiors, denominators)
       for the designer (`docs/claude/collisions.md`, its last section);
@@ -495,27 +488,10 @@ change to an Italic base.
         flags (Ђ 70x, ƴ.sc 44x, ʸ y W.sc 𝔐 cyrBreve 5 threeoldstyle ϡ.sc
         horn): the stroker's curls against the Italic's, a family for
         stroke_bold or the curl recipes, not one letter at a time;
-        - f's ear and lower hooks found (2026-12-02): pathops cuts the
-          stroker's input where a curve turns (273 Italic glyphs; fl's S
-          at its inflection, 521,1369 upright) and the two pieces, kept
-          as anchors, meet with no shared curvature. Mended and parked
-          with the designer (stash "stroker input cuts joined by CUT_ERR",
-          build/pending/stroker-input-cuts-2026-12-02.patch): the cuts
-          stroked as nodes but not anchors, rejoined where one cubic
-          strays CUT_ERR (5) at most (ж.sc's long S, 20, stays cut);
-          make_bold keeps ff ffi ffl f_f_j off the rounder emboldening
-          (their notch is hook_ball's). Scratch run: quality 539 -> 519,
-          lint 121 -> 111, curvature runs 118 -> 112, fl ffl's ear 143x ->
-          5x, the f hooks gone; sheet accepted by the designer
-          (proofs/2026-12/bi-stroker-cuts-2026-12-02.pdf). Left before it
-          can go in, about 20 new list entries
-          (build/logs/{checks,lint,curv}-v2.txt against -sources-...):
-          crumbs where a later union recuts a curve now drawn whole (c_t
-          614,714; f_f_* and ſſ_* at 986,1359), җ.sc's stubs and
-          wobbles, single kinks and wobbles (ƙ.sc ƴ ɫ ө.sc p w.sc, the ſ
-          ligatures). Next, on top of unsplit (on everywhere since
-          2026-12-02): "Left of derive.unsplit everywhere" above. ϝ's 263x is not this: its inner
-          curve offset past its radius (a 6-unit handle at -21,-459).
+        - f's ear and lower hooks: done 2026-12-03 (FONTLOG, the stroker's
+          input cuts joined). Not this: ϝ's 263x (its inner curve offset
+          past its radius, a 6-unit handle at -21,-459) and f_j's lower
+          hook 138x at 450,-335.
       - joins inside long strokes where the contrast changes (θ ϑ 6 B.sc
         ɓ.sc ϕ.sc ф.sc Ꞓ ϰ ℵ ж) and crotches (k 723,684, ℵ 924,606): by
         eye on the sheet, most likely design;

@@ -26,6 +26,13 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-03 TODO.md: the stroker's input cuts done, to FONTLOG
+  "Left of derive.unsplit everywhere" (the parked stroker change tried
+  again on top of unsplit) went in with the ChangeLog entry of the same
+  day; moved to the appendix of finished steps, with phase 8's note on
+  f's ear and lower hooks, which TODO.md now gives as done. Left of it:
+  nothing; ϝ's 263x and f_j's lower hook stay with phase 8's terminals.
+
 2026-12-03 Bold Italic: the stroker's input cuts joined; p, w.sc, n.sc drawn
   pathops cuts the stroker's input where a curve turns (fl's S at its
   inflection); the two pieces, kept as anchors, met with no shared
@@ -6514,6 +6521,40 @@ From "Phase 7: the Bold's core set finished by hand" (2026-12-03):
       and bold_targets.py, proofs/2026-11/bold-trial-2026-11-11.pdf; the
       box left open until 2026-12-03.
 
+
+From "Alongside the phases" (2026-12-03):
+- [x] Left of derive.unsplit everywhere (done 2026-12-02, FONTLOG): the
+      parked stroker change (phase 8, "f's ear and lower hooks"; stash
+      "stroker input cuts joined by CUT_ERR",
+      build/pending/stroker-input-cuts-2026-12-02.patch), now on top of
+      unsplit: tried again on a scratch run, its new entries traced
+      against the lists as they now stand.
+      Done 2026-12-03: see the ChangeLog entry of that day (the cuts
+      joined, crossed handles refused; p, w.sc, n.sc drawn).
+
+From "Phase 8: the Bold Italic", its terminals and curls (2026-12-03):
+        - f's ear and lower hooks found (2026-12-02): pathops cuts the
+          stroker's input where a curve turns (273 Italic glyphs; fl's S
+          at its inflection, 521,1369 upright) and the two pieces, kept
+          as anchors, meet with no shared curvature. Mended and parked
+          with the designer (stash "stroker input cuts joined by CUT_ERR",
+          build/pending/stroker-input-cuts-2026-12-02.patch): the cuts
+          stroked as nodes but not anchors, rejoined where one cubic
+          strays CUT_ERR (5) at most (ж.sc's long S, 20, stays cut);
+          make_bold keeps ff ffi ffl f_f_j off the rounder emboldening
+          (their notch is hook_ball's). Scratch run: quality 539 -> 519,
+          lint 121 -> 111, curvature runs 118 -> 112, fl ffl's ear 143x ->
+          5x, the f hooks gone; sheet accepted by the designer
+          (proofs/2026-12/bi-stroker-cuts-2026-12-02.pdf). Left before it
+          can go in, about 20 new list entries
+          (build/logs/{checks,lint,curv}-v2.txt against -sources-...):
+          crumbs where a later union recuts a curve now drawn whole (c_t
+          614,714; f_f_* and ſſ_* at 986,1359), җ.sc's stubs and
+          wobbles, single kinks and wobbles (ƙ.sc ƴ ɫ ө.sc p w.sc, the ſ
+          ligatures). Next, on top of unsplit (on everywhere since
+          2026-12-02): "Left of derive.unsplit everywhere" above. ϝ's 263x is not this: its inner
+          curve offset past its radius (a 6-unit handle at -21,-459).
+          Done 2026-12-03 (the same entry).
 
 Acknowledgements
 ----------------
