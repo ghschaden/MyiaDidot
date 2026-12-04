@@ -10,24 +10,24 @@
 			<point x="832" y="823" type="line"/>
 			<point x="360" y="55" type="line"/>
 			<point x="544" y="55" type="line" smooth="yes"/>
-			<point x="652" y="55"/>
-			<point x="691" y="104"/>
-			<point x="735" y="176" type="curve" smooth="yes"/>
-			<point x="774" y="240"/>
-			<point x="782" y="299"/>
-			<point x="797" y="383" type="curve"/>
+			<point x="664" y="55"/>
+			<point x="720" y="102"/>
+			<point x="768" y="174" type="curve" smooth="yes"/>
+			<point x="806" y="231"/>
+			<point x="824" y="302"/>
+			<point x="838" y="383" type="curve"/>
 			<point x="898" y="383" type="line"/>
 			<point x="884" y="0" type="line"/>
 			<point x="72" y="0" type="line"/>
 			<point x="72" y="63" type="line"/>
 			<point x="544" y="829" type="line"/>
 			<point x="375" y="829" type="line" smooth="yes"/>
-			<point x="292" y="829"/>
-			<point x="264" y="810"/>
-			<point x="219" y="757" type="curve" smooth="yes"/>
-			<point x="185" y="716"/>
-			<point x="173" y="629"/>
-			<point x="161" y="575" type="curve"/>
+			<point x="266" y="829"/>
+			<point x="224" y="801"/>
+			<point x="186" y="748" type="curve" smooth="yes"/>
+			<point x="156" y="706"/>
+			<point x="138" y="636"/>
+			<point x="126" y="575" type="curve"/>
 		</contour>
 	</outline>
 	<anchor name="DotBelow" x="493" y="-20"/>
@@ -36,4 +36,17 @@
 	<anchor name="Grave" x="475" y="980"/>
 	<anchor name="Acute" x="475" y="980"/>
 	<anchor name="Top" x="475" y="1000"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-04</string>
+				<key>source</key>
+				<string>18c57a6abea3</string>
+				<key>why</key>
+				<string>Phase 7 Bold Batch 1 (proofs/2026-12/bold-lc-batch1-2026-12-04.pdf)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

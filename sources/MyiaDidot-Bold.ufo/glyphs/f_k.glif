@@ -30,6 +30,14 @@
 			<point x="1660" y="55" type="line"/>
 			<point x="1785" y="55" type="line"/>
 			<point x="1785" y="1" type="line"/>
+			<point x="1216" y="1" type="line"/>
+			<point x="1216" y="55" type="line"/>
+			<point x="1351" y="55" type="line"/>
+			<point x="1067" y="444" type="line"/>
+			<point x="1043" y="444" type="line"/>
+			<point x="1043" y="55" type="line"/>
+			<point x="1159" y="55" type="line"/>
+			<point x="1159" y="1" type="line"/>
 			<point x="641" y="1" type="line"/>
 			<point x="641" y="55" type="line"/>
 			<point x="782" y="55" type="line"/>
@@ -52,12 +60,6 @@
 			<point x="195" y="55" type="line"/>
 			<point x="195" y="829" type="line"/>
 		</contour>
-		<contour>
-			<point x="1043" y="55" type="line"/>
-			<point x="1351" y="55" type="line"/>
-			<point x="1067" y="444" type="line"/>
-			<point x="1043" y="444" type="line"/>
-		</contour>
 	</outline>
 	<lib>
 		<dict>
@@ -66,9 +68,9 @@
 				<key>date</key>
 				<string>2026-12-04</string>
 				<key>glyph</key>
-				<string>db03e04f868c</string>
+				<string>ae708af4e73f</string>
 				<key>review</key>
-				<string>proofs/2026-12/bold-family-rules-2026-12-04.pdf</string>
+				<string>proofs/2026-12/bold-lc-batch1-2026-12-04.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

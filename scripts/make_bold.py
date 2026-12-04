@@ -558,6 +558,7 @@ PART_KEEP = 0.5  # of the source's gap that stays open where they would only tou
 PART_STEP = 8
 GAP_SHARE = 0.9  # of the share the source's gap has of the white between the strokes (keep_gaps)
 GAP_AT = 221  # units into the letter from the serifs' edge where that white is measured: a quarter of the x-height
+GAP_AT_SHALLOW = 120  # fallback height for shallow V counters (x, uni04B3) whose vertex lies closer than GAP_AT
 GAP_MIN_WHITE = 120  # a white narrower than this between the strokes is no counter
 GAP_STEP = 4
 
@@ -585,9 +586,17 @@ def _simple_path(g):
 def _shortened(wide, pairs, s):
     """wide with both tips of each pair moved s apart: each point with its
     handles, so a smooth join stays smooth"""
+    return _shortened_per(wide, [(pair, s) for pair in pairs])
+
+
+def _shortened_per(wide, pairs_steps):
+    """wide with both tips of each (pair, s) moved s apart (each point with its
+    adjacent off-curve handles, so smooth joins stay smooth)"""
     moved = ufoLib2.objects.Glyph()
     wide.replay(moved.getPen())
-    for ta, tb, *_ in pairs:
+    for (ta, tb, *_), s in pairs_steps:
+        if s <= 0:
+            continue
         for tips, dx in ((ta, -s), (tb, s)):
             for ci, i in tips:
                 pts = moved.contours[ci].points
@@ -707,19 +716,48 @@ def _white(path, x, y):
     return right - left if left is not None and right is not None else 0
 
 
+def _gap_near(path, mid, y, half_span):
+    """Width of the open white gap at y closest to mid within +/-half_span;
+    handles gaps shifted sideways by asymmetric thickening (x, uni04B3, T_h),
+    returning 0 when facing serifs fused solid (k, ч, ш, щ)."""
+    w = _white(path, mid, y)
+    if w > 0:
+        return w
+    for d in range(8, int(half_span) + 1, 8):
+        for sgn in (1, -1):
+            w = _white(path, mid + sgn * d, y)
+            if w > 0:
+                return w
+    return 0
+
+
+def _pair_overhang(src, ta, tb):
+    """Minimum serif overhang (distance from tip to stem corner) of facing pair (ta, tb)."""
+    ovs = []
+    for tips, sign in ((ta, -1), (tb, 1)):
+        ci, i0 = tips[0]
+        _, i1 = tips[1]
+        pts = src.contours[ci].points
+        n = len(pts)
+        step = 1 if (i0 + 1) % n == i1 else -1
+        k = (i1 + step) % n
+        while pts[k].type is None:
+            k = (k + step) % n
+        ovs.append((pts[i1].x - pts[k].x) * (-sign))
+    return min(ovs)
+
+
 def keep_gaps(wide, bold, make):
     """bold (wide emboldened by make) with the gaps between facing serifs
     kept in proportion (the upright Bold; docs/claude/bold.md, B1, approved
-    2026-11-11).  The stems grow toward each other and the serifs keep their
-    reach, so the gap between n's feet fell to 0.39 of the Regular's while
-    the counter kept 0.82; the reference bolds keep the gap's share of the
-    counter (0.89 to 0.91).  For part_serifs' pairs: where the gap's share
-    of the white between the strokes, measured GAP_AT into the letter, is
-    below GAP_SHARE of the source's, both tips are shortened in the source
-    in steps of GAP_STEP until it is.  A glyph where that is not reached
-    within the serifs' length stays as it is.  The far tip of a diagonal's
-    serif follows by a few units: embolden_by_weight weighs a serif's edge
-    at its middle, which the shortening moves.  Returns (glyph, pairs)."""
+    2026-11-11; extended 2026-12-04 for fused facing serifs, shifted gaps,
+    shallow-V counters, and per-pair stepping).  For part_serifs' pairs: where
+    the gap's share of the white between the strokes (at GAP_AT, or
+    GAP_AT_SHALLOW for shallow V counters) is below GAP_SHARE of the source's
+    — including pairs that fused solid (g_bold == 0) — each deficient pair is
+    shortened independently in steps of GAP_STEP until all meet target, while
+    leaving at least 80 u of source serif overhang so small superscript serifs
+    (ʰ ʷ ʸ ⁿ) are never shortened into stem steps.  Returns (glyph, pairs)."""
     src = ufoLib2.objects.Glyph()
     wide.replay(src.getPen())
     sp, bp = _simple_path(src), _simple_path(bold)
@@ -729,18 +767,41 @@ def keep_gaps(wide, bold, make):
         if len(ta) < 2 or len(tb) < 2:
             continue  # no serif's end but a stroke's flat foot (M's vertex): shortening it would thin the stroke
         y, side = (band[0], 1) if above else (band[1], -1)
-        w_src, w_bold = _white(sp, mid, y + side * GAP_AT), _white(bp, mid, y + side * GAP_AT)
-        g_bold = _white(bp, mid, y + side * 6)
-        if w_src >= max(GAP_MIN_WHITE, gap) and w_bold >= GAP_MIN_WHITE and g_bold \
-                and g_bold < GAP_SHARE * gap / w_src * w_bold - 2:
-            todo.append((*pair, y + side * 6, y + side * GAP_AT, GAP_SHARE * gap / w_src))
+        at = GAP_AT
+        w_src, w_bold = _white(sp, mid, y + side * at), _white(bp, mid, y + side * at)
+        if not (w_src >= max(GAP_MIN_WHITE, gap) and w_bold >= GAP_MIN_WHITE):
+            at = GAP_AT_SHALLOW
+            w_src, w_bold = _white(sp, mid, y + side * at), _white(bp, mid, y + side * at)
+            if not (w_src >= max(GAP_MIN_WHITE, gap) and w_bold >= GAP_MIN_WHITE):
+                continue
+        g_bold = _gap_near(bp, mid, y + side * 6, gap * 0.6 + 60)
+        target = GAP_SHARE * gap / w_src
+        if g_bold < target * w_bold - 2:
+            todo.append((*pair, y + side * 6, y + side * at, target))
     if not todo:
         return bold, 0
-    for s in range(GAP_STEP, int(min(t[5] for t in todo)) - 20, GAP_STEP):
-        out = make(_shortened(wide, todo, s))
+    steps = [0] * len(todo)
+    max_steps = [min(int(t[5]) - 12, int(_pair_overhang(src, t[0], t[1])) - 80) for t in todo]
+    out = bold
+    for _ in range(30):
         op = _simple_path(out)
-        if all(_white(op, t[2], t[7]) >= t[9] * _white(op, t[2], t[8]) - 2 for t in todo):
+        need = [
+            idx for idx, t in enumerate(todo)
+            if _gap_near(op, t[2], t[7], t[3] * 0.6 + 60) < t[9] * _white(op, t[2], t[8]) - 2
+        ]
+        if not need:
             return out, len(todo)
+        progressed = False
+        for idx in need:
+            if steps[idx] + GAP_STEP <= max_steps[idx]:
+                steps[idx] += GAP_STEP
+                progressed = True
+        if not progressed:
+            break
+        out = make(_shortened_per(wide, list(zip(todo, steps))))
+    op = _simple_path(out)
+    if all(_gap_near(op, t[2], t[7], t[3] * 0.6 + 60) >= t[9] * _white(op, t[2], t[8]) - 2 for t in todo):
+        return out, len(todo)
     return bold, 0
 
 
@@ -1885,30 +1946,50 @@ def main():
                 # second ball run into the first stem, which smooth_joins.hook_ball
                 # redraws; ffi f_f_j went the rounder way on it once the stroker's
                 # input kept its curves whole, 2026-12-02, and their hooks broke)
-                if g.name in rounder_ones or (g.name not in by_weight and g.name not in SLASHED
-                                              and not (italic and g.name in FF_LIGATURES)
-                                              and slit(bold, regular[g.name], regular)):
-                    # parts close to each other (x's inner serifs) closed to a
-                    # slit: the rounder emboldening, which leaves them apart,
-                    # where it has fewer faults (a thin arch springing from a
-                    # thick stem, the italic n's, is a narrow crotch either way)
-                    def rounder(w, sc=sc):
-                        # smooth nodes kept smooth in the Bold (φ); the Bold
-                        # Italic's rounder letters not yet reviewed so
-                        return rezone(embolden_simple(w, AX * sc, AY, weighted=True, keep_smooth=not italic, thin=THIN * sc,
-                                                      thick=THICK * sc), AY)
+                def _rounder(w, sc=sc):
+                    # smooth nodes kept smooth in the Bold (φ); the Bold
+                    # Italic's rounder letters not yet reviewed so
+                    return rezone(embolden_simple(w, AX * sc, AY, weighted=True, keep_smooth=not italic, thin=THIN * sc,
+                                                  thick=THICK * sc), AY)
 
-                    alt = rounder(wide)
-                    if g.name in rounder_ones or faults(alt, regular) < faults(bold, regular):
-                        make, bold = rounder, alt
-                        simple.append(g.name)
-                bold, n = part_serifs(wide, bold, make)
-                if n:
-                    parted.append(g.name)
-                elif not italic:
-                    bold, n = keep_gaps(wide, bold, make)
+                if not italic and g.name not in rounder_ones:
+                    # Try serif parting / gap keeping on embolden_by_weight first so narrow
+                    # facing serif slits (k, kgreenlandic, ƙ, f_k, longs_k) are opened cleanly
+                    # rather than routed to rounder and welded shut.
+                    bold, n = part_serifs(wide, bold, make)
                     if n:
-                        gapped.append(g.name)
+                        parted.append(g.name)
+                    else:
+                        bold, n = keep_gaps(wide, bold, make)
+                        if n:
+                            gapped.append(g.name)
+                    if g.name not in by_weight and g.name not in SLASHED and slit(bold, regular[g.name], regular):
+                        alt = _rounder(wide)
+                        if faults(alt, regular) < faults(bold, regular):
+                            make, bold = _rounder, alt
+                            simple.append(g.name)
+                            bold, n = part_serifs(wide, bold, make)
+                            if n:
+                                parted.append(g.name)
+                            else:
+                                bold, n = keep_gaps(wide, bold, make)
+                                if n:
+                                    gapped.append(g.name)
+                else:
+                    if g.name in rounder_ones or (g.name not in by_weight and g.name not in SLASHED
+                                                  and not (italic and g.name in FF_LIGATURES)
+                                                  and slit(bold, regular[g.name], regular)):
+                        alt = _rounder(wide)
+                        if g.name in rounder_ones or faults(alt, regular) < faults(bold, regular):
+                            make, bold = _rounder, alt
+                            simple.append(g.name)
+                    bold, n = part_serifs(wide, bold, make)
+                    if n:
+                        parted.append(g.name)
+                    elif not italic:
+                        bold, n = keep_gaps(wide, bold, make)
+                        if n:
+                            gapped.append(g.name)
                 refit = (italic_counter if italic else oval) if g.name in (ITALIC_OVALS if italic else OVALS) else None
                 if refit:
                     bold = refit(wide, bold)

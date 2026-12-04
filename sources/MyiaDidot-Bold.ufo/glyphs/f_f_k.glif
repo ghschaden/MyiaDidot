@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="f_f_k" format="2">
-	<advance width="2417"/>
+	<advance width="2404"/>
 	<outline>
 		<contour>
 			<point x="89" y="829" type="line"/>
@@ -39,6 +39,14 @@
 			<point x="2264" y="55" type="line"/>
 			<point x="2389" y="55" type="line"/>
 			<point x="2389" y="1" type="line"/>
+			<point x="1820" y="1" type="line"/>
+			<point x="1820" y="55" type="line"/>
+			<point x="1955" y="55" type="line"/>
+			<point x="1671" y="444" type="line"/>
+			<point x="1647" y="444" type="line"/>
+			<point x="1647" y="55" type="line"/>
+			<point x="1763" y="55" type="line"/>
+			<point x="1763" y="1" type="line"/>
 			<point x="1245" y="1" type="line"/>
 			<point x="1245" y="55" type="line"/>
 			<point x="1386" y="55" type="line"/>
@@ -97,12 +105,6 @@
 			<point x="195" y="55" type="line"/>
 			<point x="195" y="829" type="line"/>
 		</contour>
-		<contour>
-			<point x="1647" y="55" type="line"/>
-			<point x="1955" y="55" type="line"/>
-			<point x="1671" y="444" type="line"/>
-			<point x="1647" y="444" type="line"/>
-		</contour>
 	</outline>
 	<lib>
 		<dict>
@@ -111,9 +113,9 @@
 				<key>date</key>
 				<string>2026-12-04</string>
 				<key>glyph</key>
-				<string>96774e2383c9</string>
+				<string>b9b26a1a5082</string>
 				<key>review</key>
-				<string>proofs/2026-12/bold-family-rules-2026-12-04.pdf</string>
+				<string>proofs/2026-12/bold-lc-batch1-2026-12-04.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

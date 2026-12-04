@@ -24,12 +24,12 @@
 			<point x="364" y="-486"/>
 			<point x="394" y="-400" type="curve" smooth="yes"/>
 			<point x="482" y="-153" type="line" smooth="yes"/>
-			<point x="492" y="-125"/>
-			<point x="497" y="-78"/>
-			<point x="497" y="-26" type="curve" smooth="yes"/>
-			<point x="497" y="17"/>
-			<point x="458" y="62"/>
-			<point x="444" y="94" type="curve" smooth="yes"/>
+			<point x="493" y="-122"/>
+			<point x="502" y="-86"/>
+			<point x="502" y="-48" type="curve" smooth="yes"/>
+			<point x="502" y="-14"/>
+			<point x="479" y="12"/>
+			<point x="465" y="45" type="curve" smooth="yes"/>
 			<point x="126" y="829" type="line"/>
 			<point x="10" y="829" type="line"/>
 			<point x="10" y="883" type="line"/>
@@ -56,4 +56,17 @@
 	<anchor name="Grave" x="587" y="980"/>
 	<anchor name="Acute" x="584" y="980"/>
 	<anchor name="Top" x="584" y="1000"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-04</string>
+				<key>source</key>
+				<string>49e3476430cd</string>
+				<key>why</key>
+				<string>Phase 7 Bold Batch 1 (proofs/2026-12/bold-lc-batch1-2026-12-04.pdf)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

@@ -44,3 +44,29 @@ def test_bold_ball_family_is_round_and_clean():
     # upsilon.sc ball cleared of extreme and curvature jump
     assert not checks.construction(bold["upsilon.sc"])
     assert not curvature.jumps(bold["upsilon.sc"])
+
+
+def test_bold_batch1_serif_gaps_and_lowercase_clean():
+    import derive
+    import make_bold
+
+    bold = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Bold.ufo")
+    # k: B1 keep_gaps runs before rounder, keeping bottom serifs parted (1 contour, 27 points)
+    assert len(bold["k"].contours) == 1
+    assert len(bold["k"].contours[0].points) == 27
+    # x: top serif gap opened cleanly (shifted V gap, >= 65 u)
+    xp = make_bold._simple_path(bold["x"])
+    assert make_bold._gap_near(xp, 635, 878, 80) >= 65
+    # Cyrillic ч, ш, щ: top serifs parted (2 runs on ч, 3 on ш/щ, every gap >= 40 u)
+    for gn, expected_runs in (("uni0447", 2), ("uni0448", 3), ("uni0449", 3)):
+        runs = derive.stems_at(bold, gn, 878)
+        assert len(runs) == expected_runs, f"{gn}: expected {expected_runs} top serif runs, got {runs}"
+        for i in range(len(runs) - 1):
+            assert runs[i + 1][0] - runs[i][1] >= 40, f"{gn}: top gap {i} too narrow"
+    # c, t, z, y: drawn Batch 1 letters clean; t right stem straight at x=455 above and below crossbar
+    for gn in ("c", "t", "z", "y"):
+        assert not checks.construction(bold[gn]), f"{gn}: {checks.construction(bold[gn])}"
+        assert not curvature.jumps(bold[gn]), f"{gn}: {curvature.jumps(bold[gn])}"
+    tp = bold["t"].contours[0].points
+    assert round(tp[12].x) == round(tp[15].x) == 455
+

@@ -26,6 +26,62 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-04 Phase 7: Bold Batch 1 (lowercase b-z finished) and B1 keep_gaps completion
+  Completed Phase 7's first core batch across the remaining 20 Bold lowercase
+  letters (`b c d f h dotlessi i uni0237 j k l m p q r t u v w x y z`;
+  `proofs/2026-12/bold-lc-batch1-2026-12-04.pdf`, approved by the designer;
+  4 hand-drawn marks added in Bold: `c`, `t`, `z`, `y`, 30 -> 34 drawn, 0 stale):
+  - B1 `keep_gaps` family completion (`scripts/make_bold.py`):
+    - Upright Bold now runs `part_serifs` / `keep_gaps` on `embolden_by_weight`
+      before considering the `slit -> rounder` fallback, preventing narrow facing
+      serif slits (`k`, `kgreenlandic`, `uni0199` ƙ, `f_k`, `longs_k`) from being
+      routed to `embolden_simple` and welded into solid bars (`k` restored from
+      2 contours / 25 points to clean 1 contour / 27 points matching Regular).
+    - Extended `keep_gaps` with `_gap_near` (locating gaps shifted sideways by
+      asymmetric thickening, opening `x` and `uni04B3` ҳ top gaps 41 -> 74 u),
+      fused-gap inclusion (`g_bold == 0`, parting Cyrillic `ч ш щ ҷ` top serifs),
+      a shallow-V counter fallback (`GAP_AT_SHALLOW = 120`), per-pair stepping
+      (`_shortened_per`, avoiding overshortening on `K`, `X`, `w`), and a
+      `_pair_overhang` floor (leaving >= 80 u of source serif overhang so small
+      superscript serifs `ʰ ʷ ʸ ⁿ` are never shortened into stem steps).
+  - Bold lowercase hand-drawn refinements (`sources/MyiaDidot-Bold.ufo`, marked
+    `org.myiadidot.drawn`; 0 construction, 0 wobbles, 0 curvature jumps, 0
+    `stem_lines` bends):
+    - `c`: slimmed lower-right hairline terminal `125 -> 64 u` (`864..928`,
+      matching pilot `e`'s `64 u`, preserving `xMax=928` and advance `982`).
+    - `t`: slimmed lower-right hairline terminal `95 -> 60 u` (`679..739`,
+      advance `759 -> 749` keeping 10 u right sidebearing across `t` and all
+      `t`-composites) and removed the 23 u right-stem notch above the crossbar
+      (`x=432 -> 455`, dead straight through the crossbar).
+    - `z`: slimmed vertical serif flags `93/101 -> 58/60 u` (matching pilot `s`'s
+      `56/57 u`) and smoothed both inner brackets (clearing the 8.7x/3.9x jumps).
+    - `y`: smoothed crotch-to-tail transition `(444,94) -> (497,-26)` to
+      `(465,45) -> (502,-48)` (78 u throat matching Regular 77 u), clearing
+      both `y`'s and follower `uni028E` (ʎ)'s `stem_lines` bends (`8.2 -> 0`).
+  - Design decisions recorded from `bold-lc-batch1-2026-12-04.pdf`:
+    - `b`, `d`, `p`, `q` keep their current `281 u` bowls (matching `e`);
+      `h`, `m`, `u`, `r`, `f`, `dotlessi`, `i`, `uni0237`, `j`, `l`, `v`, `w`
+      approved as generated (0 findings).
+  - Tests, baselines, and acceptances:
+    - Extended `tests/test_bold_family_rules.py` for `k`, `x`, `ч ш щ`, `t`'s
+      straight right stem, and `c t z y`.
+    - `stem-lines-Bold.txt` -2 (`bend y 444,94` and `bend uni028E 629,790`
+      mended; 46 -> 44); 0 new findings in any quality/lint/curvature list.
+    - Acceptance fingerprints renewed against
+      `proofs/2026-12/bold-lc-batch1-2026-12-04.pdf` for 18 reviewed Bold
+      followers (`f_f_k`, `f_f_t`, `f_k`, `f_t`, `k.sc`, `longs_k`,
+      `longs_longs_k`, `longs_longs_t`, `longs_t`, `t_h`, `t_t`, `uni0198`,
+      `uni0290`, `uni049B.sc`, `uni04B3.sc`, `uni1E6B`, `uni2C73`, `x.sc`).
+    - Shaping baselines reviewed and accepted (0 glyph-sequence changes):
+      Bold `49764/2422321` strings (report
+      `21f4a4ce8416ec9f67262dd3f190885cda43b532240f0964add1179e65718f1f`: `t` and
+      8 `t`-followers `-10 u` from slimmer `60 u` tip, `x` and 4 `x`-followers
+      `-1 u`, `f_f_k` `-13 u`, `longs_k` `-1 u`, `uni0288` `+1 u`, `uni2C73`
+      `-2 u`, and 5 Greek `kern_clear` pairs `+1..+2 u`); Bold Italic
+      `144/2422321` strings (report
+      `50b5d42bb34b789d66a9a4773104c80c0d99a97215282219d1836d5b8676b45a`:
+      `public.kern1.Y` x `public.kern2.y` `-52 -> -53`).
+
 2026-12-04 Phase 7: Bold family rules (vaulted G2 inner arches, round ball terminals)
   Completed the Phase 7 family rules uncovered by the Bold core pilot
   (proofs/2026-12/bold-family-rules-2026-12-04.pdf, approved by the designer

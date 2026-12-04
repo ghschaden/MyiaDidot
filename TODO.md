@@ -421,12 +421,21 @@ and the pilot's family rules carried out (2026-12-04,
 `proofs/2026-12/bold-family-rules-2026-12-04.pdf`, FONTLOG: vaulted
 proportional G2 inner-arch fairing in `stem_handles.py` retiring
 `r_hook.fair_bold_stem`, round ball terminals in `bold_balls.py` across
-`c f r y j` and `upsilon.sc`, releasing `n f longs uni0283` from `drawn`).
+`c f r y j` and `upsilon.sc`, releasing `n f longs uni0283` from `drawn`);
+and Batch 1 (remaining lowercase `b-z`, 2026-12-04,
+`proofs/2026-12/bold-lc-batch1-2026-12-04.pdf`, FONTLOG: B1 `keep_gaps`
+extended for fused/shifted/shallow-V serif gaps and run before `rounder`,
+fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
+`b d p q` kept at 281 u, rest approved — lowercase `a-z` complete).
 
 - [ ] If another correction recurs in a family, it goes into make_bold as a
       rule for that family; what is one letter's stays a hand fix marked
-      drawn. (B1, the serif gaps, is the first such rule.)
-- [ ] Batches as in phase 5; then the long tail: wobbles (134) and kinks
+      drawn. (B1, the serif gaps, is the first such rule; Batch 2 capitals
+      `C E F G L S T Z` share `s`/`z`'s vertical flag bloat and are a candidate
+      for a `bold_terminals` family rule.)
+- [ ] Remaining core batches (Batch 2: capitals `A-Z`; Batch 3: Greek/Cyrillic
+      lowercase; Batch 4: figures, basic punctuation, Greek/Cyrillic capitals);
+      then the long tail: wobbles (134) and kinks
       (78) by family, the 11 letters still emboldened whole
       (`emboldened-whole-Bold.txt`) each a recipe at the Bold's weight
       or a recorded decision.
