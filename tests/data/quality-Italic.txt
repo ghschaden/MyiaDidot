@@ -21,6 +21,7 @@ ae zone 1                        # 2026-11-19, phase 6 step C: the Italic's over
 alpha.sc zone 1                  # 2026-10-16 known at the start (quality checks added): top +5 from 1040
 aogonek.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +5 from 1040
 c.sc slant 1                     # 2026-10-16 known at the start (quality checks added): 10.4 degrees, not 15.2
+c.sc smooth 1                    # 2026-12-04 checks.construction collapses coincident points: 987,942 103.3 degrees
 d weight 1                       # 2026-10-16 known at the start (quality checks added): at 442 stem 171 against 195
 delta.sc stroke 1                # 2026-11-08 italic Λ Δ λ.sc δ.sc sheared to lean as A: diagonal letters' weight, as A V a.sc v.sc: sc 169 against 194 (0.87, lighter)
 dollar smooth 1                  # 2026-10-21 Italic reweighted and tightened: 762,535 2.3 degrees
@@ -33,6 +34,7 @@ estimated smooth 1               # 2026-10-26 curves split at the extremes a sla
 eta stroke 1                     # 2026-10-21 Italic reweighted and tightened: lc 194 against 172 (1.13, darker)
 fi slant 1                       # 2026-10-21 Italic reweighted and tightened: 17.2 degrees, not 15.2
 g.sc slant 1                     # 2026-10-16 known at the start (quality checks added): 11.2 degrees, not 15.2
+g.sc smooth 1                    # 2026-12-04 checks.construction collapses coincident points: 1013,942 66.4 degrees
 gamma slant 1                    # 2026-11-12: Italic Greek and Cyrillic lowercase redrawn onto clean nodes (redraw.md), accepted by the designer on proofs/2026-11/bold-italic-cyrillic-followers-2026-11-12.pdf: 12.4 degrees, not 15.2
 gamma stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 85 against 183 (0.46, lighter)
 hook kink 2                      # 2026-10-16 known at the start (quality checks added): 650,1313 4.7 degrees; 694,1274 2.0 degrees
@@ -59,6 +61,7 @@ n slant 1                        # 2026-10-16 known at the start (quality checks
 n.sc stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 125 against 184 (0.68, lighter)
 oe stroke 1                      # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 215 against 185 (1.17, darker)
 p stroke 1                       # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
+perthousand kink 1               # 2026-12-04 checks.construction collapses coincident points: 1422,1372 3.8 degrees
 phi.sc smooth 2                  # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 831,938 2.1 degrees; 408,93 2.2 degrees
 pi stroke 1                      # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 161 against 183 (0.88, lighter)
 pisymbolgreek stroke 1           # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 206 against 185 (1.12, darker)
@@ -66,6 +69,7 @@ psi.sc kink 11                   # 2026-10-21 Italic reweighted and tightened: 1
 q weight 1                       # 2026-10-16 known at the start (quality checks added): at 442 stem 171 against 195
 s stroke 1                       # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 135 against 183 (0.74, lighter)
 s.sc slant 1                     # 2026-10-21 Italic reweighted and tightened: 12.7 degrees, not 15.2
+s.sc smooth 1                    # 2026-12-04 checks.construction collapses coincident points: 781,973 29.1 degrees
 seven stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 151 against 209 (0.72, lighter)
 sevenoldstyle stroke 1           # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 58 against 183 (0.32, lighter)
 sigma.sc stroke 1                # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 70 against 178 (0.39, lighter)

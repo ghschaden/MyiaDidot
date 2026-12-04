@@ -50,6 +50,7 @@ import argparse
 import itertools
 import math
 import subprocess
+import sys
 from pathlib import Path
 
 import ufoLib2
@@ -57,6 +58,8 @@ from fontTools.pens.basePen import BasePen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 SMOOTH = 3  # degrees: tangents this close make a smooth join
 JUMP = 3.0  # curvature ratio across a smooth join reported
@@ -267,11 +270,11 @@ def run_keys(font, source, limit=LIMIT):
     return keys
 
 
-def source_of(path):
-    """the source style's UFO beside a generated style's, or None"""
-    path = Path(path)
-    style = path.stem.split("-")[-1]
-    return path.with_name(path.name.replace(style, SOURCE[style])) if style in SOURCE else None
+def source_of(path, source=None):
+    """the source style's UFO for a generated style (sibling first, then sources/), or None"""
+    from source_ufo import source_of as resolve
+
+    return resolve(path, source, styles=SOURCE)
 
 
 # -- joins and flats ----------------------------------------------------------
@@ -503,13 +506,15 @@ def main():
     ap.add_argument("ufo")
     ap.add_argument("glyphs", nargs="*")
     ap.add_argument("--sheet", help="PDF of the strongest runs finds (generated styles)")
+    ap.add_argument("--source", help="source style UFO (default: sibling, else sources/)")
     ap.add_argument("--top", type=int, default=24, help="groups on the sheet")
     ap.add_argument("--limit", type=float, default=LIMIT)
     a = ap.parse_args()
     path = Path(a.ufo)
     font = ufoLib2.Font.open(path)
     style = path.stem.split("-")[-1]
-    source = ufoLib2.Font.open(source_of(path)) if source_of(path) else None
+    src_path = source_of(path, a.source)
+    source = ufoLib2.Font.open(src_path) if src_path else None
     found_runs, found_points = [], {}
     for g in font:
         if a.glyphs and g.name not in a.glyphs or not (g.contours or g.components):

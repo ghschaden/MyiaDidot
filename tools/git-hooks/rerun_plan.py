@@ -1,29 +1,20 @@
-"""The pre-commit hook's shortcut for a commit that only accepts baselines
-(TODO.md, T11): when the staged tree differs from one already checked only
-under tests/data/, run what that can change instead of the whole suite.
-
-    rerun_plan.py record STATE KEY TREE HEAD TOOLCHAIN REPRO OUTCOME
-        after a run: STATE/KEY.meta, with the tests that failed (read from
-        STATE/KEY.log's FAILED/ERROR lines) when OUTCOME is "fail"
-    rerun_plan.py plan STATE TREE HEAD TOOLCHAIN REPRO
-        before a run: prints the path of a file listing the pytest
-        selection, or nothing (run everything)
-
-A run is reused only with the same HEAD, toolchain and reproduce flag. The
-selection is the earlier run's failed tests and every test module that
-names a changed data file (its name without the style, as style_data()
-builds it). A data file no test module names gives no plan: the full
-suite runs. A run whose failure was not a test (reproduce, a crash) or
-that was stopped records nothing.
-
-A changed test module (tests/test_*.py, T11b) joins the selection itself:
-it changes neither the fonts nor another module's outcome. One that
-another module imports (test_composites's read_list), conftest.py, any
-other helper under tests/ and anything outside tests/ give no plan. A
-deleted module drops its earlier failures.
+"""The pre-commit hook's cache-key and selective-rerun helper (T11, T11b, T13):
+- `tree-key TREE`: hashes only the paths tests can observe (sources, tests,
+  scripts, skills, tools/git-hooks, build/config files, OFL.txt, FONTLOG.txt
+  existence, and the set of paths under docs/ and proofs/), so editing
+  FONTLOG.txt, TODO.md, or existing docs after a pass keeps the cached pass.
+- `record STATE KEY TREE HEAD TOOLCHAIN REPRO OUTCOME`: saves STATE/KEY.meta
+  with the failed test node ids when OUTCOME is "fail".
+- `plan STATE TREE HEAD TOOLCHAIN REPRO`: when the staged tree differs from a
+  checked one only in tests/data/, standalone test modules, docs/proofs paths,
+  or non-test files (FONTLOG.txt, TODO.md, ...), prints a pytest selection file
+  listing only what that diff can change.
+- `only-singles HEAD TREE`: prints 1 when tier-3 single-glyph --only tests need
+  to run (only.py, only_run.py, or def main() of make_bold / make_italic).
 """
 
 import ast
+import hashlib
 import json
 import re
 import subprocess
@@ -32,12 +23,40 @@ from pathlib import Path
 
 STYLES = ("BoldItalic", "Regular", "Italic", "Bold")
 MODULE = re.compile(r"tests/test_[^/]*\.py$")
+TEST_RELEVANT = re.compile(
+    r"^(?:sources/|tests/|scripts/|skills/|tools/git-hooks/"
+    r"|Makefile$|pyproject\.toml$|uv\.lock$|\.python-version$|OFL\.txt$)"
+)
+REVIEW_DOC = re.compile(r"^(?:docs|proofs)/")
 ONLY_CORE_FILES = ("scripts/only.py", "scripts/only_run.py")
 GENERATOR_MAIN_FILES = ("scripts/make_bold.py", "scripts/make_italic.py")
 
 
 def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout
+
+
+def tree_key(tree):
+    """Digest of only the parts of `tree` that pre-commit tests can observe:
+    exact git blobs for TEST_RELEVANT paths, existence of FONTLOG.txt (read by
+    test_release.py), and the sorted path list under docs/ and proofs/ (checked
+    for existence by test_accepted.py). Content edits to FONTLOG.txt, TODO.md,
+    CLAUDE.md, README.md or existing docs/ files produce the same key."""
+    h = hashlib.sha256()
+    has_fontlog = False
+    review_paths = []
+    for line in git("ls-tree", "-r", tree).splitlines():
+        meta, _, path = line.partition("\t")
+        if TEST_RELEVANT.match(path):
+            h.update(f"blob\0{meta}\0{path}\n".encode())
+        elif path == "FONTLOG.txt":
+            has_fontlog = True
+        elif REVIEW_DOC.match(path):
+            review_paths.append(path)
+    h.update(f"fontlog\0{int(has_fontlog)}\n".encode())
+    for path in sorted(review_paths):
+        h.update(f"review\0{path}\n".encode())
+    return h.hexdigest()
 
 
 def failed_tests(log):
@@ -87,14 +106,24 @@ def plan(state, tree, head, toolchain, repro):
         if m["tree"] == tree:
             continue
         changed = git("diff-tree", "-r", "--name-only", m["tree"], tree).split()
-        data = [p for p in changed if p.startswith("tests/data/")]
-        changed_modules = [p for p in changed if p not in data]
-        if not changed or not all(MODULE.match(p) for p in changed_modules):
+        if not changed:
+            continue
+        # Deleting FONTLOG.txt can break test_release.py; content edits cannot.
+        if "FONTLOG.txt" in changed and not git("ls-tree", tree, "FONTLOG.txt").strip():
+            continue
+        review_changed = [p for p in changed if REVIEW_DOC.match(p)]
+        relevant = [p for p in changed if TEST_RELEVANT.match(p)]
+        data = [p for p in relevant if p.startswith("tests/data/")]
+        changed_modules = [p for p in relevant if p not in data]
+        if not all(MODULE.match(p) for p in changed_modules):
             continue
         modules = git("ls-tree", "--name-only", tree, "tests/").split()
         modules = [p for p in modules if MODULE.match(p)]
         texts = {p: git("show", f"{tree}:{p}") for p in modules}
         selection = set()
+        if review_changed and "tests/test_accepted.py" in texts:
+            # test_accepted.py checks existence of docs/ and proofs/ review paths
+            selection.add("tests/test_accepted.py")
         for path in changed_modules:
             name = Path(path).stem
             # an import line, or its path in quotes (a spec_from_file_location);
@@ -172,7 +201,9 @@ def only_singles_needed(head, tree):
 
 def main():
     cmd, *args = sys.argv[1:]
-    if cmd == "record":
+    if cmd == "tree-key":
+        print(tree_key(*args))
+    elif cmd == "record":
         record(*args)
     elif cmd == "plan":
         out = plan(*args)

@@ -274,7 +274,9 @@ def derived(font, path=None, only=None, regular=None):
         return derive.resolve(cmap, c)
 
     if italic and regular is None and path is not None:
-        rpath = Path(path).parent / "MyiaDidot-Regular.ufo"
+        from source_ufo import regular_of
+
+        rpath = regular_of(path)
         regular = ufoLib2.Font.open(rpath) if rpath.exists() else None
 
     out, metrics = [], {}
@@ -389,10 +391,13 @@ def main():
     ap.add_argument("ufo")
     ap.add_argument("glyphs", nargs="*")
     ap.add_argument("--all", action="store_true", help="print every glyph's measures")
+    ap.add_argument("--source", "--regular", dest="regular",
+                    help="Regular UFO for italic style checks (default: sibling, else sources/)")
     ap.add_argument("--json", type=Path, help="write the measures and findings here")
     args = ap.parse_args()
     font = ufoLib2.Font.open(args.ufo)
-    found, metrics = derived(font, args.ufo, set(args.glyphs) or None)
+    regular = ufoLib2.Font.open(args.regular) if args.regular else None
+    found, metrics = derived(font, args.ufo, set(args.glyphs) or None, regular=regular)
     if args.json:
         args.json.write_text(json.dumps(report(font, args.ufo, found, metrics), indent=1,
                                         sort_keys=True, ensure_ascii=False) + "\n")

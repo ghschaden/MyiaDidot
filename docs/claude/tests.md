@@ -32,16 +32,21 @@ Moved from CLAUDE.md (its ground rules apply).
   as well (2026-11-14: a batch took six 25-minute rounds, five of them
   failing on what the Regular alone showed).
 - The hook runs pytest without `-x`: a failing commit lists every
-  failure, so one round of baselines takes them all. A commit whose tree
+  failure, so one round of baselines takes them all. The hook's cache key
+  (`rerun_plan.py tree-key`, 2026-12-04) hashes only test-relevant paths
+  (`sources/`, `tests/`, `scripts/`, `skills/`, `tools/git-hooks/`, build
+  files, `OFL.txt`, `FONTLOG.txt` existence, and the path list under
+  `docs/` and `proofs/`), so editing `FONTLOG.txt`, `TODO.md` or existing
+  docs after a pass reuses the cached pass. A commit whose tree
   differs from one the hook already checked (same HEAD, same toolchain)
-  only under `tests/data/` runs just the tests that failed there and the
-  modules naming a changed data file (`tools/git-hooks/rerun_plan.py`,
-  T11, 2026-11-22; tests/test_rerun_plan.py); a data file no module
-  names, or `MYIA_RECHECK=1`, runs everything. The same for changed test
-  modules (`tests/test_*.py`, T11b, 2026-11-29): the earlier failures and
-  the changed modules run; a module another one imports
-  (`from test_composites import read_list`), `conftest.py`, `shaping.py`
-  or anything outside `tests/` runs everything.
+  only under `tests/data/`, standalone test modules, `docs/`/`proofs/` paths
+  (which select `tests/test_accepted.py`), or non-test prose runs just what
+  that diff can change (`tools/git-hooks/rerun_plan.py`, T11, T11b); a data
+  file no module names, deleting `FONTLOG.txt`, a shared test helper, or
+  `MYIA_RECHECK=1` runs everything.
+- A passing `check_reproducible.py` in the hook (or `make reproduce`) records
+  the proven styles into `build/stale/stamp.json` (`stale.py record-proof`,
+  2026-12-04), so subsequent commits on unchanged inputs skip re-proving them.
 - The proof that lets the hook skip `make reproduce` (`stale.py
   unproven`) reads a style's source as `ufo_digest` does, without the
   acceptances `accepted.py` writes after a run: accepting the Italic's

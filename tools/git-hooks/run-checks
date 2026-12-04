@@ -81,6 +81,12 @@ checks() {
             echo "  Move the edit into the Regular or the generator (CLAUDE.md), or rerun them."
             return 1
         fi
+        # Record the freshly proven styles into the working copy's stamp so
+        # subsequent commits on unchanged inputs do not re-prove them.
+        if [ -n "$root" ]; then
+            # shellcheck disable=SC2086
+            .venv/bin/python -I scripts/stale.py record-proof "$root/build/stale/stamp.json" $styles >/dev/null 2>&1 || true
+        fi
     else
         echo "pre-commit: fontforge missing; required reproduction cannot run"
         return 1

@@ -15,6 +15,7 @@ places ringed (red a knee, blue an offset, green a bend).
 """
 
 import argparse
+import importlib.util
 import subprocess
 import sys
 from pathlib import Path
@@ -25,7 +26,10 @@ from fontTools.pens.transformPen import TransformPen
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
-import stem_lines  # noqa: E402
+_spec = importlib.util.spec_from_file_location("_stem_lines_core", ROOT / "scripts" / "stem_lines.py")
+stem_lines = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(stem_lines)
+from source_ufo import source_of  # noqa: E402
 
 OUT = ROOT / "build" / "quality"
 KINDS = ("knee", "offset", "bend")
@@ -39,9 +43,9 @@ def style_of(path):
     return Path(path).stem.split("-", 1)[-1]
 
 
-def source_font(path):
-    s = SOURCE.get(style_of(path))
-    return ufoLib2.Font.open(Path(path).with_name(f"MyiaDidot-{s}.ufo")) if s else None
+def source_font(path, source=None):
+    src = source_of(path, source, styles=SOURCE)
+    return ufoLib2.Font.open(src) if src else None
 
 
 def found(font, source=None):
@@ -115,13 +119,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("ufo", nargs="+")
     ap.add_argument("--sheet", action="store_true", help="a PDF beside each report")
+    ap.add_argument("--source", help="source style UFO for offset checks (default: sibling, else sources/)")
     ap.add_argument("--kind", choices=KINDS, action="append", help="only these kinds")
     ap.add_argument("--glyphs", nargs="+", help="only these glyphs")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     for path in a.ufo:
         font = ufoLib2.Font.open(path)
-        got = found(font, source_font(path))
+        got = found(font, source_font(path, a.source))
         got = {k: m for k, m in got.items()
                if (not a.kind or k[0] in a.kind) and (not a.glyphs or k[1] in a.glyphs)}
         style = style_of(path)

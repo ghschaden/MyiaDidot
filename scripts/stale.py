@@ -5,6 +5,7 @@
     python scripts/stale.py styles           # the styles a run must make (make generate STYLES=auto)
     python scripts/stale.py proven [STAMP]   # exit 0 if make reproduce would only repeat the last run
     python scripts/stale.py unproven [STAMP] # the styles make reproduce must make again (the hook's)
+    python scripts/stale.py record-proof STAMP STYLE ...  # record passing reproduce proofs into STAMP
     python scripts/stale.py mark-regular [STATUS]  # record that make check-regular ran on this Regular
     python scripts/stale.py guard            # exit 1 unless they did for the Regular as it is now
 
@@ -70,21 +71,40 @@ STYLE_ENTRIES = {
     "Bold": ("make_bold", "smallcaps"),
     "BoldItalic": ("make_bold", "smallcaps"),
 }
-# generator files that can change only some styles (checked 2026-11-21 in
-# make_bold.py: every use of data_italic's and data_bold_italic's tables,
-# stroke_bold/stroke_cache/fair_arcs, and every import from make_italic, is
-# behind its `italic` flag, so the upright Bold reads none of them); a file
-# not named reaches every style whose entry graph reaches it, else all styles
+# generator files that can change only some styles (checked in make_bold.py:
+# every use of data_italic's and data_bold_italic's tables, stroke_bold/
+# stroke_cache/fair_arcs, italic_inside/italic_kerning/cyrillic_signs/y_dot,
+# and every import from make_italic, is behind its `italic` flag, so the
+# upright Bold reads none of them); a file not named reaches every style whose
+# entry graph reaches it, else all styles
 REACHES = {
     "make_italic.py": {"Italic", "BoldItalic"},
     "data_italic.py": {"Italic", "BoldItalic"},
     "fontforge_inputs.py": {"Italic", "BoldItalic"},
     "smallcaps_draft.py": {"Italic", "BoldItalic"},
+    "italic_i.py": {"Italic"},
+    "italic_kerning.py": {"Italic", "BoldItalic"},
+    "italic_ligatures.py": {"Italic", "BoldItalic"},
+    "cyrillic_signs.py": {"Italic", "BoldItalic"},
+    "y_dot.py": {"Italic", "BoldItalic"},
     "data_bold_italic.py": {"BoldItalic"},
+    "italic_inside.py": {"BoldItalic"},
     "stroke_bold.py": {"BoldItalic"},
     "stroke_cache.py": {"BoldItalic"},
     "fair_arcs.py": {"BoldItalic"},
-    "quality/checks.py": {"BoldItalic"},
+    # stroke_bold (BoldItalic) and oldstyle_figures (Bold, BoldItalic) read checks.construction
+    "quality/checks.py": {"Bold", "BoldItalic"},
+}
+# modules imported lazily only for --only, --out, or MYIA_DUMP_FRAME (never
+# executed by a plain make generate / make reproduce run); skipping them keeps
+# tooling edits from invalidating style proofs and stops make_italic -> only_run
+# -> only -> make_bold from pulling Bold modules into Italic's closure
+NON_GENERATOR = frozenset({"only", "only_run", "scratch_out", "check_reproducible", "stale"})
+# static generator inputs under scripts/data/ read by each style's run
+STYLE_DATA = {
+    "Italic": ("data/aleph/Italic.glif", "data/italic-i/I.glif", "data/oldstyle-italic/*.glif"),
+    "Bold": ("data/aleph/BoldItalic.glif",),
+    "BoldItalic": ("data/aleph/BoldItalic.glif",),
 }
 EXTRA_FILES = ("kerning.plist", "groups.plist", "features.fea")
 
@@ -105,15 +125,15 @@ ENTRIES = ("make_italic", "make_bold", "smallcaps")
 def style_script_files(style, root=None):
     """Relative paths under scripts/ that a generator run for style can read:
     its entry modules, its finalization.PASSES modules (dynamically imported),
-    their transitive imports (excluding files REACHES confines to other
-    styles), any leaf files (quality/checks.py for BoldItalic), and static
-    generator data under scripts/data/."""
+    their transitive imports (excluding NON_GENERATOR helpers and files REACHES
+    confines to other styles), any leaf files (quality/checks.py), and the
+    static generator data under scripts/data/ that style reads."""
     import finalization
     import stroke_cache
 
     root = Path(root) if root else ROOT / "scripts"
-    skip = {f[:-3] for f, reaches in REACHES.items()
-            if f.endswith(".py") and "/" not in f and style not in reaches}
+    skip = set(NON_GENERATOR) | {f[:-3] for f, reaches in REACHES.items()
+                                 if f.endswith(".py") and "/" not in f and style not in reaches}
     entries = list(STYLE_ENTRIES[style])
     fname = FINALIZATION_STYLE[style]
     entries += [stage.module for stage in finalization.PASSES if fname in stage.styles]
@@ -121,9 +141,8 @@ def style_script_files(style, root=None):
     for rel, reaches in REACHES.items():
         if style in reaches and (root / rel).is_file():
             names.add(rel)
-    data_dir = root / "data"
-    if data_dir.is_dir():
-        for item in data_dir.rglob("*"):
+    for pattern in STYLE_DATA.get(style, ()):
+        for item in root.glob(pattern):
             if item.is_file() and "__pycache__" not in item.parts:
                 names.add(str(item.relative_to(root)))
     return sorted(n for n in names if (root / n).is_file())
@@ -266,6 +285,40 @@ def stamp(*styles):
           f"{len(code)} generator files" + ("" if proof else " (no proof: not a plain run)"))
 
 
+def record_proof(stamp_path, *styles):
+    """Record passing check_reproducible.py proofs for styles into stamp_path
+    without clobbering other styles or non-proof fields."""
+    from build_support import atomic_output
+
+    styles = [s for s in styles] or STYLES
+    unknown = [s for s in styles if s not in STYLES]
+    if unknown:
+        raise SystemExit(f"stale.py record-proof: no such style {unknown}")
+    if not plain_run():
+        return 0
+    path = Path(stamp_path)
+    data = {}
+    if path.exists():
+        try:
+            raw = json.loads(path.read_text())
+            data = raw.get("styles", {}) if "styles" in raw else {}
+        except (OSError, ValueError):
+            data = {}
+    code = None
+    for s in styles:
+        entry = dict(data.get(s, {}))
+        if "source" not in entry:
+            entry["source"] = fingerprints(SOURCE_OF[s])
+        if "generators" not in entry:
+            code = code if code is not None else generator_hashes()
+            entry["generators"] = code
+        entry["proof"] = {"inputs": proof_inputs(s), "output": proof_output(s)}
+        data[s] = entry
+    with atomic_output(path) as temporary:
+        temporary.write_text(json.dumps({"styles": data}))
+    return 0
+
+
 def unproven(stamp_path=None, say=print):
     """the styles a plain make generate did not make, from inputs exactly as
     they are here, into what they still are: those make reproduce must make
@@ -383,5 +436,6 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "report"
     rest = sys.argv[2:]
     sys.exit({"report": report, "stamp": lambda: stamp(*rest) or 0, "styles": styles, "proven": lambda: proven(*rest),
+              "record-proof": lambda: record_proof(*rest),
               "unproven": lambda: print(" ".join(unproven(*rest, say=lambda m: print(m, file=sys.stderr)))) or 0,
               "mark-regular": lambda: mark_regular(*rest) or 0, "guard": guard}[cmd]())

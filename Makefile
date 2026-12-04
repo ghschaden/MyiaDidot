@@ -295,6 +295,7 @@ generate-styles:
 	@if find sources -iname '*conflict*' | grep -q .; then \
 	    echo "sync conflicts in sources/:"; find sources -iname '*conflict*'; exit 1; fi
 	@$(PY) scripts/stale.py stamp $(GEN_STYLES) $(if $(KEEP_DRAFTS),--no-proof)
+	@$(PY) scripts/drawn.py --summary $(GEN_STYLES)
 	@$(PY) scripts/progress.py end generate
 
 # Old Standard's SFD converted again with FontForge (scripts/fontforge_inputs.py)
@@ -330,7 +331,9 @@ only-check:
 
 reproduce:
 	@$(PY) scripts/progress.py begin reproduce 1; $(PY) scripts/progress.py step reproduce 1 "Italic Bold BoldItalic"
-	rc=0; flock $(VALIDATE_LOCK) $(PY) scripts/check_reproducible.py || rc=$$?; $(PY) scripts/progress.py end reproduce; exit $$rc
+	rc=0; flock $(VALIDATE_LOCK) $(PY) scripts/check_reproducible.py || rc=$$?; \
+	[ $$rc -ne 0 ] || $(PY) scripts/stale.py record-proof build/stale/stamp.json Italic Bold BoldItalic >/dev/null 2>&1 || true; \
+	$(PY) scripts/progress.py end reproduce; exit $$rc
 
 pairs: $(OTF)
 	@mkdir -p build/quality

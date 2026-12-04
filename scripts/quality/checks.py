@@ -65,10 +65,11 @@ import ufoLib2
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.transformPen import TransformPen
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from case_reference import reference_top
+from source_ufo import source_of
 
 KINDS = ("smooth", "kink", "extreme", "step", "wobble", "grid", "zone", "weight", "slant", "accent", "width",
          "base", "stem", "advance", "style", "stroke")
@@ -91,8 +92,14 @@ def _bez(p, t):
 STEP_LEN, STEP_SAME, STEP_JOG = 70, 35, 40  # units; degrees (step)
 
 
-def construction(glyph):
-    """smooth, kink, extreme, step, grid findings of one glyph's contours."""
+def construction(glyph, *, collapse_duplicates=False):
+    """smooth, kink, extreme, step, grid findings of one glyph's contours.
+
+    With collapse_duplicates=True (used by check()), coincident neighbouring
+    points (zero-length lines and zero-length cubic handles) are stepped past
+    when measuring the incoming/outgoing tangents at an on-curve node so a
+    duplicate node or zero handle cannot hide a smooth break, kink or step.
+    """
     out = []
     for c in glyph.contours:
         P = list(c.points)
@@ -102,8 +109,25 @@ def construction(glyph):
         for i, p in enumerate(P):
             if p.type is None:
                 continue
-            prev, nxt = P[i - 1], P[(i + 1) % n]
-            a, h, b = (prev.x, prev.y), (p.x, p.y), (nxt.x, nxt.y)
+            h = (p.x, p.y)
+            if collapse_duplicates:
+                prev_raw = P[i - 1]
+                if prev_raw.type is not None and (prev_raw.x, prev_raw.y) == h:
+                    continue  # second node of a zero-length line; checked on the first
+                k = 1
+                while k < n and (P[(i - k) % n].x, P[(i - k) % n].y) == h:
+                    k += 1
+                m = 1
+                while m < n and (P[(i + m) % n].x, P[(i + m) % n].y) == h:
+                    m += 1
+                if k >= n or m >= n:
+                    continue
+                prev, nxt = P[(i - k) % n], P[(i + m) % n]
+                nxt_idx = (i + m) % n
+            else:
+                prev, nxt = P[i - 1], P[(i + 1) % n]
+                nxt_idx = (i + 1) % n
+            a, b = (prev.x, prev.y), (nxt.x, nxt.y)
             la, lb = math.dist(a, h), math.dist(h, b)
             if not la or not lb:
                 continue
@@ -114,7 +138,13 @@ def construction(glyph):
                 out.append(("kink", f"{round(p.x)},{round(p.y)}", f"{t:.1f} degrees"))
             # a step: the line from p to nxt, between the edge into p and
             # the one out of nxt (each toward its nearest point)
-            after = P[(i + 2) % n]
+            after_idx = (nxt_idx + 1) % n
+            if collapse_duplicates:
+                s = 1
+                while s < n and (P[(nxt_idx + s) % n].x, P[(nxt_idx + s) % n].y) == b:
+                    s += 1
+                after_idx = (nxt_idx + s) % n
+            after = P[after_idx]
             if nxt.type == "line" and 0 < lb <= STEP_LEN and (after.x, after.y) != b:
                 d_in, d_step, d_out = _angle(a, h), _angle(h, b), _angle(b, (after.x, after.y))
                 if (_turn(d_in, d_out) <= STEP_SAME and _turn(d_in, d_step) >= STEP_JOG
@@ -466,12 +496,12 @@ def widths(font, regular):
             for n, r in ratios.items() if abs(r / med - 1) > 0.10]
 
 
-def check(font, path=None, kinds=KINDS):
+def check(font, path=None, kinds=KINDS, source=None):
     """{glyph: [(kind, where, detail), ...]} for the glyphs with findings."""
     found = collections.defaultdict(list)
     if {"smooth", "kink", "extreme", "step", "grid"} & set(kinds):
         for g in font:
-            for k, where, detail in construction(g):
+            for k, where, detail in construction(g, collapse_duplicates=True):
                 if k in kinds:
                     found[g.name].append((k, where, detail))
     shapes = Shapes(font)
@@ -485,10 +515,10 @@ def check(font, path=None, kinds=KINDS):
     if "accent" in kinds:
         rest += accents(font, shapes)
     if "wobble" in kinds and path and Path(path).name.endswith(("-Bold.ufo", "-BoldItalic.ufo")):
-        source = str(path).replace("-BoldItalic.ufo", "-Italic.ufo").replace("-Bold.ufo", "-Regular.ufo")
-        rest += wobbles(font, ufoLib2.Font.open(source))
+        src_path = source_of(path, source)
+        rest += wobbles(font, ufoLib2.Font.open(src_path))
     if "width" in kinds and path and Path(path).name.endswith("-Bold.ufo"):
-        regular = ufoLib2.Font.open(str(path).replace("-Bold.ufo", "-Regular.ufo"))
+        regular = ufoLib2.Font.open(source_of(path, source))
         rest += widths(font, regular)
     if "stroke" in kinds:
         from strokes import strokes
@@ -509,9 +539,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("ufo")
     ap.add_argument("--kind", action="append", choices=KINDS)
+    ap.add_argument("--source", help="source style UFO for wobble/width checks (default: sibling, else sources/)")
     args = ap.parse_args()
     font = ufoLib2.Font.open(args.ufo)
-    found = check(font, args.ufo, tuple(args.kind or KINDS))
+    found = check(font, args.ufo, tuple(args.kind or KINDS), source=args.source)
     counts = collections.Counter()
     for name, items in sorted(found.items()):
         for k, where, detail in items:

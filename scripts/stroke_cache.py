@@ -47,11 +47,17 @@ ENTRY = "stroke_bold"
 EXTRA_LEAF_FILES = ("quality/checks.py",)
 PRUNE_DAYS = 30
 # variables that change how a run goes, not what it makes
-STEERING = {"MYIA_JOBS", "MYIA_RECHECK", "MYIA_STROKE_CACHE", "MYIA_COMPILED_CACHE", "MYIA_BLEND_LOG"}
+STEERING = {
+    "MYIA_JOBS", "MYIA_RECHECK", "MYIA_STROKE_CACHE", "MYIA_COMPILED_CACHE",
+    "MYIA_BLEND_LOG", "MYIA_PROGRESS_DIR", "MYIA_CHECK_STATUS",
+}
 # every MYIA_* variable the project reads (one list: check_reproducible
 # refuses any other, so that a stale switch left set in a shell is told);
 # none of them changes an outline or a side bearing (docs/claude/stroking.md)
-KNOWN = STEERING | {"MYIA_STROKE_OUT_LOG", "MYIA_REPRODUCE_KEEP", "MYIA_SOURCES", "MYIA_REQUIRE_REFERENCES"}
+KNOWN = STEERING | {
+    "MYIA_STROKE_OUT_LOG", "MYIA_REPRODUCE_KEEP", "MYIA_SOURCES",
+    "MYIA_REQUIRE_REFERENCES", "MYIA_DUMP_FRAME", "MYIA_DUMP_ITALIC_FRAME",
+}
 
 
 def unknown(environ=None):

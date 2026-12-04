@@ -12,7 +12,7 @@ Details by topic, read the one the task touches:
 | `docs/claude/glyphs.md` | composites, accents, NFD, small caps, derived letters and drafts, locl forms |
 | `docs/claude/styles.md` | how the Bold, Bold Italic and Italic are generated |
 | `docs/claude/bold.md` | the upright Bold against its references (F4): how it is made, the measures, the rules proposed, what carries to the Bold Italic |
-| `docs/claude/italic.md` | the Italic against the Regular (phase 6's measure, built 2026-11-15: `scripts/quality/italic_measures.py`; the sheet not yet): pairs, measures, the gate, the first run's findings, where a fault is mended |
+| `docs/claude/italic.md` | the Italic against the Regular (phase 6's measure, built 2026-11-15: `scripts/quality/italic_measures.py`, `scripts/italic_sheet.py`): pairs, measures, the gate, the first run's findings, where a fault is mended |
 | `docs/claude/stroking.md` | the Bold Italic's stroker (stroke_bold, fair_arcs): stages, constants, invariants, tests, dead ends, T4's switches |
 | `docs/claude/spacing.md` | spacing, kerning, Greek/Cyrillic pairs, figures, cpsp, case |
 | `docs/claude/hinting.md` | TTF and CFF hinting and their tests |
@@ -23,7 +23,7 @@ Details by topic, read the one the task touches:
 | `docs/claude/collisions.md` | the sweep for letters meeting signs (phase 1's specification; built 2026-11-13: `make collisions`, tests/test_collisions.py) |
 | `docs/claude/drawn.md` | one mark for "drawn and kept" in the three generated styles (T6, built 2026-11-13: `scripts/drawn.py`) |
 | `docs/claude/tables.md` | the generators' tables in data modules per style (`scripts/data_regular.py`, `data_italic.py`, `data_bold.py`, `data_bold_italic.py`; T5, built 2026-11-13) |
-| `docs/claude/only.md` | `--only` and `--out`: one glyph made again into a scratch UFO (T2: stage A, `--out`, built 2026-11-13; stage B, `--only`, not) |
+| `docs/claude/only.md` | `--only` and `--out`: one glyph made again into a scratch UFO (T2: stage A `--out`, 2026-11-13; stage B `--only`, 2026-11-20) |
 | `docs/claude/commands.md` | handy commands, the Claude Code plugin |
 
 ## Ground rules

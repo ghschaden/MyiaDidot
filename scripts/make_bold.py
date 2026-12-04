@@ -71,11 +71,13 @@ from data_bold import (
     BOLD_SIDEBEARINGS,
     BOLD_STRAIGHT_HOOK,
     KX,
+    LINING_FIGURES,  # noqa: F401  (re-exported from data_bold)
     MARK_AX,
     MARK_AY,
     MOVED_EXACT_FOR,
     OVALS,
     SLASHED,
+    SMALL_SUFFIXES,
     THICK,  # noqa: F401  (read as make_bold.THICK elsewhere)
     THIN,  # noqa: F401  (read as make_bold.THIN elsewhere)
 )
@@ -117,26 +119,6 @@ from data_bold_italic import (
     ITALIC_SIDEBEARINGS,
     ITALIC_THICK,
     ITALIC_THIN,
-    bar_t_left,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
-    bar_t_left_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
-    bitcoin_stubs,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
-    cent_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
-    colon_slashes,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
-    dong_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
-    guarani_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
-    hook_h_stem_top,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
-    hook_h_stem_top_sc,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
-    hook_stem_top,  # noqa: F401  (family 6's Stroke recipes, read through ITALIC_BOLD_RECIPES)
-    hook_w_arm_sc,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
-    hook_z,  # noqa: F401  (family 7's Stroke recipes, read through ITALIC_BOLD_RECIPES)
-    loop_c,  # noqa: F401  (family 7's Stroke recipes, read through ITALIC_BOLD_RECIPES)
-    loop_z,  # noqa: F401  (family 7's Stroke recipes, read through ITALIC_BOLD_RECIPES)
-    run_b_serif,  # noqa: F401  (Ꞵ's Run recipe, read through ITALIC_BOLD_RECIPES)
-    spur_terminal,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
-    spur_terminal_c_sc,  # noqa: F401  (ƈ.sc's Stroke recipe, read through ITALIC_BOLD_RECIPES)
-    spur_terminal_right,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
-    tenge_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
-    tugrik_bars,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
 )
 from data_italic import ITALIC_CORNERS, ITALIC_JOINS, ITALIC_RUNS, POINT_REPAIRS, SC_DRAFT_SIDES, SC_LEVEL_GAIN
 from data_italic import ITALIC_SIDEBEARINGS as SOURCE_SPACING
@@ -265,7 +247,7 @@ def part_ff(font, apart=ITALIC_BOLD_FF_APART):
 RESHAPES = {"enlarge", "stretch", "superior", "lower", "ezh", "esh", "nodot", "upright"}
 FIGURE_NAMES = {f"{n}{s}" for n in ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
                 for s in ("", "oldstyle")} | {"uni2007", "figuredash"}
-LINING_FIGURES = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+# lining figures live in data_bold.LINING_FIGURES (re-exported above)
 
 
 def tabular_figures(font):
@@ -947,7 +929,7 @@ def in_line(glyph, base, most=5):
             h.x, h.y = p.x + ux * hl, p.y + uy * hl
 
 
-SMALL_SUFFIXES = ("superior", "inferior", ".numr", ".dnom", ".sups", ".subs")
+# small figure/fraction suffixes live in data_bold.SMALL_SUFFIXES (re-exported above)
 
 
 def small_glyphs(regular, italic):

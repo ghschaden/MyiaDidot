@@ -76,3 +76,40 @@ def test_wobbles_read_either_way(ufo):
         found = reversals(ufo[name])
         assert reversals(redrawn(ufo[name], True)) == found, name
         assert reversals(redrawn(ufo[name], False)) == found, name
+
+
+def test_construction_collapses_coincident_points():
+    """Coincident duplicate on-curve nodes and zero-length cubic handles no
+    longer hide smooth breaks or kinks when collapse_duplicates=True."""
+    from checks import construction
+    from ufoLib2.objects import Glyph
+
+    # Duplicate on-curve point (zero-length line) right next to a 4-degree kink
+    g = Glyph("dup")
+    pen = g.getPointPen()
+    pen.beginPath()
+    pen.addPoint((0, 0), "line", False)
+    pen.addPoint((100, 0), "line", False)
+    pen.addPoint((100, 0), "line", False)  # duplicate node
+    pen.addPoint((200, 7), "line", False)  # ~4 deg kink at (100, 0)
+    pen.addPoint((200, 200), "line", False)
+    pen.addPoint((0, 200), "line", False)
+    pen.endPath()
+    assert not any(k == "kink" for k, _, _ in construction(g, collapse_duplicates=False))
+    kinks = [f for f in construction(g, collapse_duplicates=True) if f[0] == "kink"]
+    assert len(kinks) == 1 and kinks[0][1] == "100,0"
+
+    # Zero-length cubic handle hiding a 90-degree smooth corner
+    g2 = Glyph("zerohandle")
+    pen = g2.getPointPen()
+    pen.beginPath()
+    pen.addPoint((0, 0), "line", False)
+    pen.addPoint((100, 0), "line", True)
+    pen.addPoint((100, 0), None, False)     # zero-length leaving handle
+    pen.addPoint((100, 60), None, False)
+    pen.addPoint((100, 100), "curve", False)
+    pen.addPoint((0, 100), "line", False)
+    pen.endPath()
+    assert not any(k == "smooth" for k, _, _ in construction(g2, collapse_duplicates=False))
+    smooths = [f for f in construction(g2, collapse_duplicates=True) if f[0] == "smooth"]
+    assert len(smooths) == 1 and smooths[0][1] == "100,0"

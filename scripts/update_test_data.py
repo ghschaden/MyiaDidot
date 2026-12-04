@@ -5,6 +5,7 @@
     python scripts/update_test_data.py --lint --ufo UFO --reason "..."
     python scripts/update_test_data.py --quality --ufo UFO --reason "..."
     python scripts/update_test_data.py --curvature --ufo UFO --reason "..."
+    python scripts/update_test_data.py --stem-lines --ufo UFO --reason "..."
     python scripts/update_test_data.py --emboldened --ufo UFO --reason "..."
     python scripts/update_test_data.py --styles --ufo UFO --reason "..."
     python scripts/update_test_data.py --lookups --ufo UFO
@@ -27,6 +28,8 @@ get --reason, fixed ones go. --quality does the same for the list of known
 scripts/quality/checks.py findings (quality.txt, quality-Italic.txt ...).
 --curvature: the Bold's and the Bold Italic's runs turning unlike their
 source's (curvature-Bold.txt ..., scripts/quality/curvature.py).
+--stem-lines: stems not straight into their joins (stem-lines.txt,
+stem-lines-Italic.txt ..., scripts/quality/stem_lines.py).
 --emboldened: the derived letters a weighted style leaves emboldened whole
 (emboldened-whole-Bold.txt ..., from the style's lib, make_bold.WHOLE_KEY).
 --styles: where a generated style differs from the Regular
@@ -153,6 +156,7 @@ def main():
     ap.add_argument("--lint", action="store_true")
     ap.add_argument("--quality", action="store_true")
     ap.add_argument("--curvature", action="store_true")
+    ap.add_argument("--stem-lines", action="store_true")
     ap.add_argument("--emboldened", action="store_true")
     ap.add_argument("--styles", action="store_true")
     ap.add_argument("--hinting", action="store_true")
@@ -188,6 +192,18 @@ def main():
         lists.append(("curvature.txt", "scripts/quality/curvature.py runs",
                       lambda: curvature.run_keys(ufoLib2.Font.open(args.ufo),
                                                  ufoLib2.Font.open(curvature.source_of(args.ufo)))))
+    if args.stem_lines:
+        import importlib.util
+
+        def stem_line_keys():
+            spec = importlib.util.spec_from_file_location(
+                "stem_lines_report", ROOT / "scripts" / "quality" / "stem_lines.py")
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            found = mod.found(ufoLib2.Font.open(args.ufo), mod.source_font(args.ufo))
+            return {mod.key(*k): f"{m:g}" for k, m in found.items()}
+
+        lists.append(("stem-lines.txt", "scripts/quality/stem_lines.py", stem_line_keys))
     if args.emboldened:
         from make_bold import WHOLE_KEY
 
@@ -217,14 +233,24 @@ def main():
         path = style_data(name, args.ufo)
         listed = read_list(path.name)
         found = keys()
-        what = {"emboldened-whole.txt": "glyph: why", "styles-agree.txt": "kind glyph [detail]",
-                "hint-zones.txt": "interpreter glyph:zone sizes",
-                "hint-zones-cff.txt": "cff glyph:zone sizes"}.get(
-            name, "glyph kind count")
-        lines = [f"# Known {tool} findings ({what}); fixing one = deleting its line.\n"]
-        for k in sorted(found):
-            why = listed.get(k) or (f"{args.reason}: {found[k]}" if found[k] else args.reason)[:200]
-            lines.append(f"{k:32} # {why}\n")
+        if name == "stem-lines.txt":
+            lines = [
+                "# Stems not straight into their joins (kind glyph x,y # degrees or units), tests/test_stem_lines.py,\n",
+                "# mending one = deleting its line. Bends are candidates for the eye.\n",
+            ]
+            for k in sorted(found):
+                val = found[k]
+                why = listed.get(k) or (f"{args.reason}: {val}" if args.reason != "baseline" else val)[:200]
+                lines.append(f"{k} # {why}\n")
+        else:
+            what = {"emboldened-whole.txt": "glyph: why", "styles-agree.txt": "kind glyph [detail]",
+                    "hint-zones.txt": "interpreter glyph:zone sizes",
+                    "hint-zones-cff.txt": "cff glyph:zone sizes"}.get(
+                name, "glyph kind count")
+            lines = [f"# Known {tool} findings ({what}); fixing one = deleting its line.\n"]
+            for k in sorted(found):
+                why = listed.get(k) or (f"{args.reason}: {found[k]}" if found[k] else args.reason)[:200]
+                lines.append(f"{k:32} # {why}\n")
         outputs[path] = "".join(lines)
         print(f"{path.name}: {len(found)} findings, {len(set(found) - set(listed))} new, "
               f"{len(set(listed) - set(found))} gone")

@@ -35,7 +35,7 @@ if git diff --cached --name-only --diff-filter=d | grep -qE '\.py$|^pyproject\.t
     fi
 fi
 
-if ! git diff --cached --name-only | grep -qE '^(sources|tests|scripts|tools/git-hooks|Makefile|pyproject.toml|uv.lock|\.python-version)'; then
+if ! git diff --cached --name-only | grep -qE '^(sources|tests|scripts|skills|tools/git-hooks|Makefile|pyproject\.toml|uv\.lock|\.python-version|OFL\.txt)'; then
     exit 0  # nothing that affects the fonts
 fi
 
@@ -56,6 +56,7 @@ fi
 state="$(git rev-parse --git-dir)/myia-checks"
 mkdir -p "$state"
 staged=$(git write-tree)
+tree_key=$(.venv/bin/python -I tools/git-hooks/rerun_plan.py tree-key "$staged") || exit 1
 head=$(git rev-parse HEAD)
 # Tool upgrades invalidate a cached pass even when source files are unchanged.
 toolchain=$(.venv/bin/python -I -c 'import sys; sys.path.insert(0, "scripts"); from build_support import json_digest, toolchain; print(json_digest(toolchain()))') || exit 1
@@ -67,7 +68,7 @@ if [ -n "${ONLY_SINGLES:-}" ] && [ "${ONLY_SINGLES}" != 0 ]; then
 elif .venv/bin/python -I tools/git-hooks/rerun_plan.py only-singles "$head" "$staged" 2>/dev/null | grep -qx 1; then
     only_singles=1
 fi
-key=$(printf '%s %s %s %s %s\n' "$staged" "$repro" "$head" "$toolchain" "$only_singles" | git hash-object --stdin)
+key=$(printf '%s %s %s %s %s\n' "$tree_key" "$repro" "$head" "$toolchain" "$only_singles" | git hash-object --stdin)
 
 if [ -n "$MYIA_RECHECK" ]; then
     rm -f "$state/$key.pass" "$state/$key.fail" "$state"/*.meta

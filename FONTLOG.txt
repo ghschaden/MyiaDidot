@@ -26,6 +26,55 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-04 Tooling: tighter style proofs, doc-blind pre-commit cache, scratch source fallback, and workflow fixes
+  Tooling improvements with no changes to any UFO or font output:
+  - Stale proofs & reproduce stamping (`scripts/stale.py`, `tools/git-hooks/run-checks`,
+    `Makefile`, `tests/test_data_modules.py`, `scripts/data_bold.py`,
+    `scripts/make_bold.py`, `scripts/make_italic.py`,
+    `scripts/{cyrillic_signs,italic_contours,kern_clear,r_hook}.py`):
+    - Scoped `stale.REACHES` with italic/BoldItalic-only modules
+      (`italic_inside`, `italic_kerning`, `italic_ligatures`, `italic_i`,
+      `cyrillic_signs`, `y_dot`) and `quality/checks.py` (`Bold`, `BoldItalic`),
+      excluded lazy `--only`/reproduce helpers (`NON_GENERATOR`), pointed
+      `round_smoothly`/`LINING_FIGURES` imports directly to `style_write`/`data_bold`,
+      and scoped `scripts/data/` per style (`STYLE_DATA`); closures drop from
+      90/84/103 to 61/44/67 files (Italic/Bold/BoldItalic).
+    - Scoped `test_data_modules.test_generator_reexports` to table/constant
+      assignments (`ast.Assign`) and removed 49 `# noqa: F401` recipe helper
+      imports from `make_bold.py` and `make_italic.py`, so adding a Bold Italic
+      recipe helper no longer invalidates Bold's proof.
+    - Added `stale.py record-proof` and wired it into `tools/git-hooks/run-checks`
+      and `make reproduce`, refreshing `build/stale/stamp.json` after a passing
+      reproduction check.
+  - Pre-commit cache & selective rerun (`tools/git-hooks/rerun_plan.py`,
+    `tools/git-hooks/pre-commit`):
+    - Added `rerun_plan.py tree-key`, hashing only test-relevant paths,
+      `FONTLOG.txt` existence, and `docs/`/`proofs/` path lists, so editing
+      `FONTLOG.txt`, `TODO.md`, `CLAUDE.md` or existing docs after a pass
+      reuses the cached pass; `rerun_plan.py plan` ignores non-test prose diffs
+      and routes `docs/`/`proofs/` path changes to `tests/test_accepted.py`.
+  - Scratch-UFO source resolution (`scripts/source_ufo.py`, `scripts/drawn.py`,
+    `scripts/quality/{checks,curvature,derived,stem_lines}.py`):
+    - Shared `source_of`/`regular_of` (sibling first, then `sources/`, plus
+      `--source` CLI flag) across all five tools so `build/only/` trials no
+      longer fail on missing sibling Regular/Italic UFOs; fixed `sys.path`
+      shadowing between `scripts/stem_lines.py` and `scripts/quality/stem_lines.py`.
+  - Workflow & quality checks (`scripts/update_test_data.py`, `scripts/drawn.py`,
+    `scripts/status.py`, `Makefile`, `scripts/quality/checks.py`,
+    `scripts/stroke_cache.py`):
+    - Added `--stem-lines` to `update_test_data.py`.
+    - Added `drawn.py --summary`, printed at the end of `make generate` and
+      included in `status.py --long`/`--json`.
+    - Collapsed coincident duplicate nodes and zero-length cubic handles in
+      `checks.construction(..., collapse_duplicates=True)` (called from
+      `checks.check()`, leaving `stroke_bold`/`oldstyle_figures` unchanged);
+      dated baseline lines added for the 6 newly exposed findings (`quality.txt`
+      +1 `asterisk`, `quality-Italic.txt` +4 `c.sc`/`g.sc`/`perthousand`/`s.sc`,
+      `quality-BoldItalic.txt` +1 `uni03DA`).
+    - Added `MYIA_PROGRESS_DIR`/`MYIA_CHECK_STATUS` to `stroke_cache.STEERING`
+      and `MYIA_DUMP_FRAME`/`MYIA_DUMP_ITALIC_FRAME` to `KNOWN`; updated
+      `CLAUDE.md`, `TODO.md`, and `docs/claude/{commands,only,tests}.md`.
+
 2026-12-04 Phase 8: Italic & Bold Italic c.sc rebuilt from redrawn C and g.sc/c.sc weight aligned
   Completed Phase 8's rebuild of Italic c.sc from redrawn C and Bold Italic
   weight alignment for c.sc and g.sc (proofs/2026-12/sc-cg-2026-12-04.pdf,

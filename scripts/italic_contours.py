@@ -203,7 +203,7 @@ def finish(font, skip=(), smooth=True):
     are never processed. Widths, anchors and glyph metadata are preserved.
     """
     from glyph_lint import fix
-    from make_bold import round_smoothly
+    from style_write import round_smoothly
 
     slant = math.tan(math.radians(-(font.info.italicAngle or 0)))
     names = [name for name, source in TARGET_SOURCES.items() if name not in skip and name in font

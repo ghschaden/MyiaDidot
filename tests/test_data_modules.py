@@ -53,14 +53,16 @@ def test_functions_read_only_their_arguments(path):
 
 @pytest.mark.parametrize("path", DATA, ids=lambda p: p.stem)
 def test_generator_reexports(path):
+    """Tables and constants (assignments) are re-exported on the generator so
+    GENERATOR.NAME reads them; internal recipe helper functions (def) stay in
+    the data module so adding one does not touch the generator or bust other
+    styles' proofs."""
     data = importlib.import_module(path.stem)
     generator = importlib.import_module(GENERATOR[path.stem])
     tree = ast.parse(path.read_text())
     names = set()
     for node in tree.body:
-        if isinstance(node, ast.FunctionDef):
-            names.add(node.name)
-        elif isinstance(node, ast.Assign):
+        if isinstance(node, ast.Assign):
             for target in node.targets:
                 names |= {x.id for x in ast.walk(target) if isinstance(x, ast.Name)}
     missing = sorted(n for n in names if getattr(generator, n, None) is not getattr(data, n))

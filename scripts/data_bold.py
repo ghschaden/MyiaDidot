@@ -23,6 +23,9 @@ MOVED_EXACT_FOR = {"uni0281": 0.97, "uni0245": 0.85}
 
 MARK_AX, MARK_AY = 30, 8  # accents a little heavier
 
+LINING_FIGURES = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+SMALL_SUFFIXES = ("superior", "inferior", ".numr", ".dnom", ".sups", ".subs")
+
 # derived letters their recipe does not make well from the Bold's glyphs
 # (rederive): its cuts, placed for the Regular, leave a stub of the Bold's
 # wider serif or step into the stem; left emboldened whole (reviewed)

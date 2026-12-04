@@ -165,20 +165,41 @@ def test_scripts_digest_blind_to_comments_and_docstrings(tmp_path):
 
 
 def test_style_scripts_digest_ignores_unrelated_scripts_and_scopes_by_style():
-    """Unrelated diagnostic scripts (e.g. stem_lines.py, quality/stem_lines.py)
-    are not in any style's generator closure; BoldItalic-only modules stay out
-    of Bold and Italic."""
+    """Unrelated diagnostic scripts, --only/reproduce tooling, and other styles'
+    modules/data stay out of a style's generator closure."""
     bold = set(stale.style_script_files("Bold"))
     italic = set(stale.style_script_files("Italic"))
     bi = set(stale.style_script_files("BoldItalic"))
     for files in (bold, italic, bi):
-        assert "stem_lines.py" not in files
-        assert "quality/stem_lines.py" not in files
+        assert not ({"stem_lines.py", "quality/stem_lines.py", "only.py", "only_run.py",
+                     "scratch_out.py", "check_reproducible.py", "stale.py",
+                     "data/arith_probe_jobs.json", "data/reference-inputs.json"} & files)
         assert "derive.py" in files
         assert "stroke_geom.py" in files
-    assert {"stroke_bold.py", "fair_arcs.py", "data_bold_italic.py", "quality/checks.py", "t_slash.py"} <= bi
-    assert not ({"stroke_bold.py", "data_bold_italic.py", "make_italic.py", "data_italic.py", "t_slash.py"} & bold)
-    assert not ({"stroke_bold.py", "data_bold_italic.py", "t_slash.py"} & italic)
+    assert {"stroke_bold.py", "fair_arcs.py", "data_bold_italic.py", "italic_inside.py",
+            "quality/checks.py", "t_slash.py", "data/aleph/BoldItalic.glif"} <= bi
+    assert not ({"stroke_bold.py", "data_bold_italic.py", "make_italic.py", "data_italic.py",
+                 "italic_inside.py", "italic_kerning.py", "italic_ligatures.py", "italic_i.py",
+                 "cyrillic_signs.py", "y_dot.py", "t_slash.py", "data/italic-i/I.glif"} & bold)
+    assert not ({"stroke_bold.py", "data_bold_italic.py", "italic_inside.py",
+                 "make_bold.py", "t_slash.py"} & italic)
+    assert "data/italic-i/I.glif" in italic and "data/italic-i/I.glif" not in bi
+
+
+def test_record_proof_updates_only_proven_styles(stamped, tmp_path):
+    """Recording a passing check_reproducible.py proof refreshes that style's
+    proof in stamp.json without clobbering other styles."""
+    stamp_file = tmp_path / "stamp.json"
+    data = json.loads(stamped)
+    if not all("proof" in v for v in data["styles"].values()):
+        pytest.skip("stamped in an environment that is not a plain run")
+    del data["styles"]["Bold"]["proof"]
+    del data["styles"]["Italic"]["proof"]
+    stamp_file.write_text(json.dumps(data))
+    quiet = lambda m: None  # noqa: E731
+    assert stale.unproven(stamp_file, say=quiet) == ["Italic", "Bold"]
+    assert stale.record_proof(stamp_file, "Bold") == 0
+    assert stale.unproven(stamp_file, say=quiet) == ["Italic"]
 
 
 def test_toolchain_ignores_locale_and_stderr(monkeypatch):

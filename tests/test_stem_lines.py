@@ -12,7 +12,6 @@ import importlib.util
 import subprocess
 from pathlib import Path
 
-import stem_lines
 import ufoLib2
 from conftest import style_data
 from fontTools.ufoLib.glifLib import readGlyphFromString
@@ -20,7 +19,11 @@ from test_composites import read_list
 from ufoLib2.objects import Glyph
 
 ROOT = Path(__file__).resolve().parents[1]
-# the report (scripts/quality/stem_lines.py) shares the measure's name: by path
+# scripts/stem_lines.py and scripts/quality/stem_lines.py share a basename; load
+# both by path so tests that put scripts/quality on sys.path never shadow it.
+_core_spec = importlib.util.spec_from_file_location("_stem_lines_core", ROOT / "scripts" / "stem_lines.py")
+stem_lines = importlib.util.module_from_spec(_core_spec)
+_core_spec.loader.exec_module(stem_lines)
 REPORT = ROOT / "scripts" / "quality" / "stem_lines.py"
 
 
@@ -147,3 +150,24 @@ def test_stems_run_straight_into_their_joins(ufo, ufo_path):
                      f"{new}")
     stale = sorted(set(listed) - set(found))
     assert not stale, f"mended, remove from the list: {stale}"
+
+
+def test_update_test_data_stem_lines_preserves_existing_reasons(tmp_path, monkeypatch):
+    """scripts/update_test_data.py --stem-lines writes the stem-lines format
+    and preserves existing line comments while recording new findings."""
+    import sys
+
+    import update_test_data as updater
+
+    ufo_path = tmp_path / "MyiaDidot-Regular.ufo"
+    ufo = ufoLib2.Font()
+    ufo.layers.defaultLayer.insertGlyph(glyph(lambda pen: stem_on_foot(pen, knee=(-3, 11))), "x")
+    ufo.save(ufo_path)
+    baseline = tmp_path / "stem-lines.txt"
+    baseline.write_text("# header\nknee x 100,111 # kept note\n")
+    monkeypatch.setattr(updater, "style_data", lambda *_: baseline)
+    monkeypatch.setattr(updater, "read_list", lambda *_: {"knee x 100,111": "kept note"})
+    monkeypatch.setattr(sys, "argv", ["update_test_data.py", "--stem-lines", "--ufo", str(ufo_path)])
+    updater.main()
+    lines = [ln for ln in baseline.read_text().splitlines() if not ln.startswith("#")]
+    assert lines == ["knee x 100,111 # kept note", "knee x 97,100 # 15.3"]

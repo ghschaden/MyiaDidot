@@ -152,3 +152,87 @@ def test_only_singles_needed(tmp_path, monkeypatch):
     assert needed_for({"scripts/make_bold.py": 'JOBS = 8\ndef helper():\n    return 1\ndef main():\n    return helper() + 1\n'})
     assert needed_for({"scripts/make_italic.py": "def main():\n    return 2\n"})
     assert needed_for({"scripts/make_bold.py": "def main(:\n"})
+
+
+def test_tree_key_ignores_docs_and_fontlog_content(tmp_path, monkeypatch):
+    """Editing FONTLOG.txt, TODO.md, CLAUDE.md, or an existing docs/ file does
+    not change tree_key; deleting FONTLOG.txt, adding/removing docs/ or proofs/
+    paths, or changing test-relevant code/data does."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    git(repo, "init", "-q")
+    base = tree(repo, {
+        "sources/x.txt": "1\n",
+        "scripts/a.py": "x = 1\n",
+        "tests/test_a.py": "pass\n",
+        "OFL.txt": "license\n",
+        "FONTLOG.txt": "entry 1\n",
+        "TODO.md": "todo 1\n",
+        "docs/note.md": "v1\n",
+        "proofs/p1.pdf": "pdf1\n",
+    })
+    monkeypatch.chdir(repo)
+    base_key = rerun_plan.tree_key(base)
+
+    # Non-test prose edits keep the exact same key
+    prose = tree(repo, {"FONTLOG.txt": "entry 2\n", "TODO.md": "todo 2\n",
+                        "CLAUDE.md": "notes\n", "docs/note.md": "v2\n"})
+    assert rerun_plan.tree_key(prose) == base_key
+
+    # Adding a proof PDF changes the key (test_accepted.py checks existence)
+    added_pdf = tree(repo, {"proofs/p2.pdf": "pdf2\n"})
+    assert rerun_plan.tree_key(added_pdf) != base_key
+
+    # Deleting FONTLOG.txt changes the key (test_release.py reads it)
+    (repo / "proofs/p2.pdf").unlink()
+    (repo / "FONTLOG.txt").unlink()
+    git(repo, "add", "-A")
+    no_fontlog = git(repo, "write-tree")
+    assert rerun_plan.tree_key(no_fontlog) != base_key
+
+    # Changing a script changes the key
+    (repo / "FONTLOG.txt").write_text("entry 1\n")
+    changed_script = tree(repo, {"scripts/a.py": "x = 2\n"})
+    assert rerun_plan.tree_key(changed_script) != base_key
+
+
+def test_plan_ignores_non_test_files_and_routes_review_docs(tmp_path, monkeypatch):
+    """Updating baselines alongside FONTLOG/TODO still uses selective rerun;
+    adding/removing docs/ or proofs/ files selects tests/test_accepted.py;
+    deleting FONTLOG.txt falls back to the full suite."""
+    repo, state = tmp_path / "repo", tmp_path / "state"
+    repo.mkdir()
+    state.mkdir()
+    git(repo, "init", "-q")
+    base = tree(repo, {
+        "tests/test_fake_quality.py": 'style_data("quality.txt", p)\n',
+        "tests/test_accepted.py": "pass\n",
+        "tests/data/quality-Italic.txt": "a\n",
+        "FONTLOG.txt": "v1\n",
+        "TODO.md": "v1\n",
+        "proofs/p1.pdf": "pdf\n",
+    })
+    git(repo, "commit", "-q", "-m", "base")
+    head = git(repo, "rev-parse", "HEAD")
+    monkeypatch.chdir(repo)
+    (state / "k.log").write_text("")
+    rerun_plan.record(str(state), "k", base, head, "T", "1", "pass")
+
+    # Baseline + FONTLOG + TODO: still selective (only quality module)
+    with_docs = tree(repo, {"tests/data/quality-Italic.txt": "b\n",
+                            "FONTLOG.txt": "v2\n", "TODO.md": "v2\n"})
+    out = rerun_plan.plan(str(state), with_docs, head, "T", "1")
+    assert out.read_text().split() == ["tests/test_fake_quality.py"]
+
+    # Adding a review PDF after pass: runs only tests/test_accepted.py
+    git(repo, "checkout", "-q", "HEAD", "--", ".")
+    with_pdf = tree(repo, {"proofs/p2.pdf": "pdf2\n", "FONTLOG.txt": "v3\n"})
+    out = rerun_plan.plan(str(state), with_pdf, head, "T", "1")
+    assert out.read_text().split() == ["tests/test_accepted.py"]
+
+    # Deleting FONTLOG.txt: full suite (None)
+    git(repo, "checkout", "-q", "HEAD", "--", ".")
+    git(repo, "clean", "-qfd")
+    (repo / "FONTLOG.txt").unlink()
+    git(repo, "add", "-A")
+    assert rerun_plan.plan(str(state), git(repo, "write-tree"), head, "T", "1") is None

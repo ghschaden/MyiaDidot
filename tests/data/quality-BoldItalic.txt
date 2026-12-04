@@ -276,6 +276,7 @@ uni03D7 stroke 1                 # stroke weights against the kind's (scripts/qu
 uni03D7 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni03D7.sc wobble 1              # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 1 against 0: 626,-289 18 degrees
 uni03DA extreme 1                # 2026-10-21 Italic reweighted and tightened: 531,442 18 units past
+uni03DA smooth 1                 # 2026-12-04 checks.construction collapses coincident points: 1309,1405 7.7 degrees
 uni03DB stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 146 against 279 (0.52, lighter)
 uni03DD slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 12.1 degrees, not 15.2
 uni03DD stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 159 against 289 (0.55, lighter)

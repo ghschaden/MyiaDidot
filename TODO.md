@@ -342,13 +342,9 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       of 8-14 degrees at 550,661 and 410,727-418,742): the designer's look
       first. Next of the Regular's operations: families.py (`ezh`, `bar`,
       `superior`, `stretch`).
-- [ ] checks.construction's blind spots (found 2026-11-24): a node
-      beside a duplicate is skipped (a zero-length line, `if not la or not
-      lb`: 7 corners in the Regular's hook letters were hidden so, and
-      Italic ƙ 611,207 1.5, Bold Italic ж.sc 1185,321 smooth 2.6, ө.sc
-      807,800 smooth 4.8); corners between segments under about 12 units
-      are not seen. Collapse duplicates in the check (new lines, dated),
-      or glyph_lint flags duplicates.
+- [ ] checks.construction's remaining blind spot (2026-11-24; coincident
+      duplicates and zero-length handles now collapsed in `checks.check()`,
+      2026-12-04): corners between segments under about 12 units are not seen.
 - [ ] hook_path starting the piece no higher than f's straight top (the
       Bold's ɓ ɗ ɦ join kinks of 3.7-5.2 degrees, made by rederive; it
       changes the italics' hooks too: its own trial). With it f.short's

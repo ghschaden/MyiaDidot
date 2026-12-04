@@ -1,6 +1,7 @@
 """Glyphs of a generated style (Italic, Bold, Bold Italic) kept as drawn.
 
     python scripts/drawn.py UFO                                  # list them
+    python scripts/drawn.py --summary [STYLE ...]                # counts & stale counts
     python scripts/drawn.py UFO GLYPH ... --date D --why TEXT    # mark
     python scripts/drawn.py UFO GLYPH ... --release              # unmark
 
@@ -34,6 +35,7 @@ import ufoLib2
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from built_from import fingerprint
+from source_ufo import source_of as _resolve_source
 
 KEY = "org.myiadidot.drawn"
 SOURCE_KEY = "org.myiadidot.italicSource"
@@ -136,27 +138,54 @@ def stale(font, source):
     return out
 
 
-def source_of(path):
+def source_of(path, source=None):
     """the UFO a generated style is made from: Italic and Bold from the
-    Regular, Bold Italic from the Italic"""
-    p = Path(path)
-    if "BoldItalic" in p.name:
-        return p.with_name(p.name.replace("BoldItalic", "Italic"))
-    return p.with_name(p.name.replace("Italic", "Regular").replace("Bold", "Regular"))
+    Regular, Bold Italic from the Italic (sibling first, then sources/)"""
+    return _resolve_source(path, source)
+
+
+def summary(styles=("Italic", "Bold", "BoldItalic"), sources_dir=None):
+    """Return {style: (drawn_count, sorted_stale_names)} for generated styles."""
+    root = Path(sources_dir) if sources_dir is not None else Path(__file__).resolve().parent.parent / "sources"
+    out = {}
+    for style in styles:
+        ufo_path = root / f"MyiaDidot-{style}.ufo"
+        if not ufo_path.exists():
+            continue
+        font = ufoLib2.Font.open(ufo_path, lazy=True)
+        src_path = source_of(ufo_path)
+        src = ufoLib2.Font.open(src_path, lazy=True) if src_path and src_path.exists() else ufoLib2.Font()
+        total = sum(1 for g in font if is_drawn(g))
+        out[style] = (total, sorted(stale(font, src)))
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("ufo")
+    ap.add_argument("ufo", nargs="?")
     ap.add_argument("glyphs", nargs="*")
+    ap.add_argument("--summary", action="store_true", help="print drawn and stale counts per style")
+    ap.add_argument("--source", help="source style UFO (default: sibling, else sources/)")
     ap.add_argument("--date")
     ap.add_argument("--why")
     ap.add_argument("--release", action="store_true")
     args = ap.parse_args()
+    if args.summary:
+        styles = ([args.ufo] if args.ufo else []) + list(args.glyphs) or ["Italic", "Bold", "BoldItalic"]
+        counts = summary(styles)
+        parts = [f"{s} {len(old)}/{total}" for s, (total, old) in counts.items()]
+        print("drawn stale: " + ", ".join(parts))
+        for s, (_, old) in counts.items():
+            if old:
+                shown = " ".join(old[:15]) + (f" ... (+{len(old) - 15})" if len(old) > 15 else "")
+                print(f"  {s} stale ({len(old)}): {shown}")
+        return
+    if not args.ufo:
+        ap.error("ufo is required (or pass --summary)")
     if not any(k in Path(args.ufo).name for k in ("Bold", "Italic")):
         raise SystemExit("only the generated styles (Italic, Bold, Bold Italic): the Regular is the master")
     font = ufoLib2.Font.open(args.ufo)
-    source = ufoLib2.Font.open(source_of(args.ufo))
+    source = ufoLib2.Font.open(source_of(args.ufo, args.source))
     if not args.glyphs:
         old = stale(font, source)
         for g in font:

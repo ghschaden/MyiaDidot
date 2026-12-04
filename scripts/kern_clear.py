@@ -131,7 +131,7 @@ def sets(font):
     """{name: [glyph names]} for LETTERS FIGURES CAPITALS CLOSERS OPENERS
     SUPERIORS F_FAMILY, as docs/claude/collisions.md defines them: taken
     from the font, so a new letter is in them the day it is added."""
-    from make_bold import LINING_FIGURES, SMALL_SUFFIXES
+    from data_bold import LINING_FIGURES, SMALL_SUFFIXES
 
     cut_for = respace.classifier(font, 1, 1)
     superiors = [f + SMALL_SUFFIXES[0] for f in LINING_FIGURES if f + SMALL_SUFFIXES[0] in font]

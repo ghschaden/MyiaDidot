@@ -97,6 +97,7 @@ whole; the commit's hook may take a plain full run's proof instead
 (docs/claude/tests.md).
 
 `.venv/bin/python -I scripts/make_bold.py sources/MyiaDidot-Regular.ufo sources/MyiaDidot-Bold.ufo --only a b`
-makes those glyphs and what is built from them (the Bold only; the Bold Italic's is not
-exact yet) into `build/only/MyiaDidot-Bold.ufo` in seconds, and says what it did not show.
-`scripts/only.py Bold a` prints the closure alone. docs/claude/only.md, last section.
+(or `make only STYLE=Italic|Bold|BoldItalic GLYPHS="a b" PARTIAL=1`)
+makes those glyphs and what is built from them into `build/only/MyiaDidot-STYLE.ufo`
+in seconds across all three generated styles, and says what it did not show.
+`scripts/only.py Bold a` prints the closure alone. `docs/claude/only.md`.

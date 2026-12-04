@@ -150,3 +150,20 @@ def test_the_committed_marks():
     same = [g.name for g in bold_italic if KEY in g.lib and g.name in italic and KEY in italic[g.name].lib
             and (g.lib[KEY]["date"], g.lib[KEY]["why"]) == (italic[g.name].lib[KEY]["date"], italic[g.name].lib[KEY]["why"])]
     assert not same
+
+
+def test_summary_reports_drawn_and_stale_counts(tmp_path):
+    from built_from import fingerprint
+    from drawn import summary
+
+    reg = styled(0, 400)
+    reg.save(tmp_path / "MyiaDidot-Regular.ufo")
+    bold = styled(0, 700)
+    bold["H"].lib[KEY] = {"date": "d", "why": "w", "source": fingerprint(reg, "H")}
+    bold.layers.defaultLayer.insertGlyph(square("I", 5), "I")
+    bold["I"].lib[KEY] = {"date": "d", "why": "w", "source": "stale-fp"}
+    reg.layers.defaultLayer.insertGlyph(square("I", 0), "I")
+    reg.save(tmp_path / "MyiaDidot-Regular.ufo", overwrite=True)
+    bold.save(tmp_path / "MyiaDidot-Bold.ufo")
+    res = summary(("Bold",), sources_dir=tmp_path)
+    assert res == {"Bold": (2, ["I"])}

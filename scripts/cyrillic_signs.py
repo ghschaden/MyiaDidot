@@ -113,7 +113,7 @@ def outline(p, kind, b):
 
 
 def redraw(font):
-    from make_bold import round_smoothly
+    from style_write import round_smoothly
 
     if not font.info.italicAngle:
         raise ValueError('Cyrillic sign drawings require an italic master')

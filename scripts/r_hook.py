@@ -115,7 +115,7 @@ def _run_as(glyph, model):
 
 def _finish_geometry(glyph, region):
     from italic_contours import _add_extrema, _align_handles
-    from make_bold import round_smoothly
+    from style_write import round_smoothly
 
     for contour in glyph.contours:
         for _ in range(4):

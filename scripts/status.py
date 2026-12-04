@@ -76,6 +76,18 @@ def main():
             "sets": per_set,
         })
 
+    drawn_info = None
+    if args.long or args.json:
+        import drawn
+
+        drawn_info = drawn.summary()
+        for f in fonts:
+            style = f["name"].split("-", 1)[-1]
+            if style in drawn_info:
+                total, old = drawn_info[style]
+                f["drawn"] = total
+                f["stale_drawn"] = len(old)
+
     tests = None
     status_file = ROOT / "build" / "test-status.json"
     if status_file.exists():
@@ -104,7 +116,10 @@ def main():
 
     if args.long:
         for f in fonts:
-            print(f"\n{f['name']}: {f['glyphs']} glyphs, {f['chars']} characters")
+            extra = ""
+            if "drawn" in f:
+                extra = f", {f['drawn']} drawn ({f['stale_drawn']} stale)"
+            print(f"\n{f['name']}: {f['glyphs']} glyphs, {f['chars']} characters{extra}")
             for gs, n, miss in f["sets"]:
                 bar = "done" if miss == 0 else f"{miss} missing"
                 print(f"  {gs:26} {n - miss:4}/{n:<4} {bar}")
