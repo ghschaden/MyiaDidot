@@ -6,6 +6,7 @@
     python scripts/update_test_data.py --quality --ufo UFO --reason "..."
     python scripts/update_test_data.py --curvature --ufo UFO --reason "..."
     python scripts/update_test_data.py --stem-lines --ufo UFO --reason "..."
+    python scripts/update_test_data.py --node-economy --ufo UFO --reason "..."
     python scripts/update_test_data.py --emboldened --ufo UFO --reason "..."
     python scripts/update_test_data.py --styles --ufo UFO --reason "..."
     python scripts/update_test_data.py --lookups --ufo UFO
@@ -30,6 +31,9 @@ scripts/quality/checks.py findings (quality.txt, quality-Italic.txt ...).
 source's (curvature-Bold.txt ..., scripts/quality/curvature.py).
 --stem-lines: stems not straight into their joins (stem-lines.txt,
 stem-lines-Italic.txt ..., scripts/quality/stem_lines.py).
+--node-economy: core-set node counts above counterpart and nodes off extremes
+and corners (node-economy.txt, node-economy-Italic.txt ...,
+scripts/quality/node_economy.py).
 --emboldened: the derived letters a weighted style leaves emboldened whole
 (emboldened-whole-Bold.txt ..., from the style's lib, make_bold.WHOLE_KEY).
 --styles: where a generated style differs from the Regular
@@ -157,6 +161,7 @@ def main():
     ap.add_argument("--quality", action="store_true")
     ap.add_argument("--curvature", action="store_true")
     ap.add_argument("--stem-lines", action="store_true")
+    ap.add_argument("--node-economy", action="store_true")
     ap.add_argument("--emboldened", action="store_true")
     ap.add_argument("--styles", action="store_true")
     ap.add_argument("--hinting", action="store_true")
@@ -204,6 +209,13 @@ def main():
             return {mod.key(*k): f"{m:g}" for k, m in found.items()}
 
         lists.append(("stem-lines.txt", "scripts/quality/stem_lines.py", stem_line_keys))
+    if args.node_economy:
+        sys.path.insert(0, str(ROOT / "scripts" / "quality"))
+        import node_economy
+
+        lists.append(("node-economy.txt", "scripts/quality/node_economy.py",
+                      lambda: node_economy.economy_keys(ufoLib2.Font.open(args.ufo),
+                                                        node_economy.counterpart_font(args.ufo))))
     if args.emboldened:
         from make_bold import WHOLE_KEY
 

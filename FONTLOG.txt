@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-04 Tooling: core-set node-economy check and shrinking test baselines
+  Completed the core-set node-economy check (moved from TODO.md to the appendix
+  of finished steps; no UFO or generator changes):
+  - `scripts/quality/node_economy.py`: checks the 184 contour-bearing core
+    glyphs (`a-z` with `dotlessi`/`uni0237`, `A-Z`, lining and old-style
+    figures, basic punctuation, core f-ligatures, Greek and Cyrillic basic
+    alphabets) per style for:
+    - `surplus`: on-curve nodes exceeding its counterpart (Regular for Italic
+      and Bold, Italic for BoldItalic) by more than `MAX_SURPLUS = 4`
+      (`redraw.py`'s gate);
+    - `off`: on-curve nodes between two curves that are neither true corners
+      (tangent turn > `CORNER = 8` degrees) nor at horizontal/vertical extremes
+      (both handles axial within `AXIS_TOL = 0.5` units), invariant to contour
+      winding and start node.
+    Writes detailed reports to `build/quality/node-economy-STYLE.txt`.
+  - `tests/test_node_economy.py` and `tests/data/node-economy*.txt`: ratcheting
+    per-style lists that only shrink (Regular 112 entries / 360 off-extreme;
+    Italic 153 entries: 57 surplus, 96 glyphs / 296 off-extreme; Bold 113
+    entries: 0 surplus, 113 glyphs / 369 off-extreme; BoldItalic 163 entries:
+    8 surplus, 155 glyphs / 721 off-extreme), plus synthetic and
+    winding-invariance tests.
+  - `scripts/update_test_data.py --node-economy`: updates a style's list while
+    preserving existing line comments.
+
 2026-12-04 Phase 7: Bold Batch 1 (lowercase b-z finished) and B1 keep_gaps completion
   Completed Phase 7's first core batch across the remaining 20 Bold lowercase
   letters (`b c d f h dotlessi i uni0237 j k l m p q r t u v w x y z`;
@@ -7349,6 +7373,14 @@ From "Phase 8: the Bold Italic" (done 2026-12-04):
       4 drawn marks released in Bold (`n f longs uni0283`, 34 -> 30);
       stem-lines-Bold -31, curvature-Bold -14, glyph-lint-Bold -20,
       quality-Bold -14 gone / 2 lowered (0 new findings).
+- [x] Node-economy check for the core sets: a core letter's node count
+      against its counterpart's (the Regular's; for the Bold Italic the
+      Italic's), nodes off extremes and corners listed; a test with a
+      list that only shrinks. Phase 5's gate checked it letter by letter
+      (`scripts/redraw.py`); nothing keeps it since.
+      Done 2026-12-04 (ChangeLog, the same day): `scripts/quality/node_economy.py`,
+      `tests/test_node_economy.py`, `tests/data/node-economy*.txt`, and
+      `scripts/update_test_data.py --node-economy`.
 
 
 Acknowledgements

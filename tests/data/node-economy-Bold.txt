@@ -1,0 +1,114 @@
+# Known scripts/quality/node_economy.py findings (glyph kind count); fixing one = deleting its line.
+C off 4                          # baseline: 1164,19; 1164,1415; 1189,194; 1189,1239
+E off 4                          # baseline: 888,614; 888,882; 1119,1272; 1193,192
+F off 3                          # baseline: 875,614; 875,880; 1115,1260
+G off 3                          # baseline: 1153,1415; 1172,38; 1186,1239
+Gamma off 1                      # baseline: 1102,1210
+J off 1                          # baseline: 307,151
+L off 1                          # baseline: 1136,195
+Omegagreek off 4                 # baseline: 215,238; 554,357; 1046,357; 1385,238
+P off 2                          # baseline: 914,1346; 1164,1329
+Psi off 6                        # baseline: 315,1142; 452,606; 575,1341; 629,1016; 1461,1016; 1534,1017
+Q off 7                          # baseline: 682,-4; 829,-185; 887,-71; 1007,-389; 1027,-126; 1310,-273; 1396,-391
+S off 6                          # baseline: 396,213; 453,35; 669,644; 763,882; 865,1431; 893,1273
+Sigma off 2                      # baseline: 1001,1283; 1162,270
+T off 2                          # baseline: 340,1214; 1339,1214
+Upsilon off 4                    # baseline: 462,1157; 728,1211; 928,1057; 1177,1296
+Xi off 2                         # baseline: 214,270; 1257,270
+Z off 2                          # baseline: 379,1236; 1130,212
+a off 3                          # baseline: 303,712; 379,450; 408,400
+alpha off 1                      # baseline: 540,384
+ampersand off 2                  # baseline: 260,96; 486,241
+asterisk off 16                  # baseline: 348,986; 348,1140; 440,881; 440,1245; 524,803; 524,1323; 541,987; 541,1139; 697,987; 697,1139; 714,803; 714,1323; 798,881; 798,1245; 890,986; 890,1140
+at off 1                         # baseline: 734,529
+b off 2                          # baseline: 920,34; 920,850
+beta off 4                       # baseline: 133,34; 149,785; 187,1301; 313,-292
+braceleft off 4                  # baseline: 387,23; 387,953; 602,1048; 603,-73
+braceright off 4                 # baseline: 281,-72; 281,1049; 496,23; 496,953
+c off 1                          # baseline: 683,679
+chi off 3                        # baseline: 107,-447; 292,730; 1020,-452
+comma off 1                      # baseline: 365,-118
+d off 2                          # baseline: 282,34; 282,850
+delta off 2                      # baseline: 481,1102; 751,720
+dollar off 2                     # baseline: 308,271; 933,1189
+epsilon off 1                    # baseline: 525,726
+eta off 7                        # baseline: 274,742; 339,289; 399,659; 401,538; 899,52; 1040,349; 1084,-140
+f off 2                          # baseline: 311,1314; 696,1330
+f_f_j off 4                      # baseline: 311,1314; 696,1330; 1255,-412; 1300,1330
+f_j off 3                        # baseline: 311,1314; 651,-412; 696,1330
+ff off 3                         # baseline: 311,1314; 696,1330; 1300,1330
+ffi off 3                        # baseline: 311,1314; 696,1330; 1300,1330
+ffl off 2                        # baseline: 311,1314; 696,1330
+fi off 2                         # baseline: 311,1314; 696,1330
+five off 1                       # baseline: 339,217
+fiveoldstyle off 1               # baseline: 161,283
+fl off 1                         # baseline: 311,1314
+four off 3                       # baseline: 397,843; 567,1322; 608,921
+fouroldstyle off 3               # baseline: 207,431; 217,252; 549,686
+g off 1                          # baseline: 544,60
+gamma off 4                      # baseline: 436,559; 539,-205; 757,-187; 1004,661
+h off 2                          # baseline: 483,702; 972,814
+iota off 2                       # baseline: 132,470; 351,506
+kappa off 5                      # baseline: 208,737; 320,269; 322,699; 522,136; 860,622
+lambda off 5                     # baseline: 249,1297; 447,1265; 764,871; 887,257; 1031,134
+m off 2                          # baseline: 488,702; 1063,702
+mugreek off 3                    # baseline: 342,436; 346,-381; 992,528
+n off 2                          # baseline: 490,702; 978,814
+nine off 2                       # baseline: 442,183; 823,785
+nineoldstyle off 3               # baseline: 305,-210; 719,346; 804,-166
+nu off 5                         # baseline: 156,677; 365,393; 406,590; 621,455; 694,831
+omega off 3                      # baseline: 454,726; 990,800; 1214,720
+omicron off 2                    # baseline: 311,577; 595,307
+p off 2                          # baseline: 910,34; 910,850
+phi off 6                        # baseline: 372,678; 417,-371; 510,333; 628,656; 686,-334; 957,132
+pi off 5                         # baseline: 100,809; 114,607; 307,302; 505,282; 810,336
+psi off 7                        # baseline: 337,652; 522,1213; 563,-380; 838,-380; 846,1214; 1002,355; 1141,756
+q off 2                          # baseline: 282,34; 282,850
+quoteleft off 1                  # baseline: 292,1127
+quoteright off 1                 # baseline: 338,1238
+r off 2                          # baseline: 484,714; 660,717
+rho off 3                        # baseline: 148,-32; 335,-270; 620,307
+s off 5                          # baseline: 272,8; 368,362; 502,548; 538,869; 564,778
+seven off 10                     # baseline: 173,1067; 178,1140; 417,1189; 567,639; 573,158; 671,1322; 825,958; 924,1295; 929,1377; 964,1239
+sevenoldstyle off 4              # baseline: 158,713; 266,-93; 533,259; 621,183
+sigma off 3                      # baseline: 322,609; 578,191; 637,617
+sigma1 off 5                     # baseline: 211,525; 270,18; 462,176; 570,-149; 633,662
+six off 2                        # baseline: 408,644; 789,1249
+sixoldstyle off 3                # baseline: 298,1047; 379,535; 757,1090
+t off 1                          # baseline: 356,1118
+tau off 3                        # baseline: 128,809; 142,607; 564,336
+theta off 2                      # baseline: 299,758; 649,758
+three off 3                      # baseline: 341,246; 405,1220; 577,803
+threeoldstyle off 2              # baseline: 234,-120; 241,706
+two off 3                        # baseline: 293,959; 505,417; 928,242
+twooldstyle off 2                # baseline: 381,208; 827,154
+u off 2                          # baseline: 249,70; 738,182
+uni0237 off 1                    # baseline: 58,-412
+uni0411 off 1                    # baseline: 1129,1222
+uni0414 off 4                    # baseline: 260,-152; 549,761; 606,734; 1246,-152
+uni0416 off 10                   # baseline: 288,408; 400,1307; 551,1128; 600,1135; 616,423; 1479,423; 1495,1135; 1544,1128; 1695,1307; 1807,408
+uni0417 off 5                    # baseline: 346,234; 401,1245; 457,1420; 551,718; 551,797
+uni041A off 5                    # baseline: 919,424; 922,1135; 971,1128; 1145,1307; 1251,409
+uni041B off 4                    # baseline: 318,88; 347,157; 539,444; 627,446
+uni0423 off 1                    # baseline: 518,-301
+uni0426 off 4                    # baseline: 565,-308; 874,-316; 1066,-195; 1462,80
+uni0429 off 4                    # baseline: 1118,-308; 1535,-327; 1720,-191; 2181,80
+uni042A off 1                    # baseline: 282,1210
+uni042D off 6                    # baseline: 454,44; 516,1248; 572,1418; 598,159; 701,782; 895,664
+uni0431 off 3                    # baseline: 376,698; 626,1158; 783,1321
+uni0433 off 1                    # baseline: 746,722
+uni0434 off 4                    # baseline: 202,-100; 389,470; 437,452; 900,-100
+uni0436 off 10                   # baseline: 193,255; 312,792; 405,683; 446,688; 467,263; 1105,263; 1126,688; 1167,683; 1260,792; 1379,255
+uni0437 off 5                    # baseline: 250,154; 290,754; 311,863; 393,435; 393,508
+uni043A off 5                    # baseline: 675,264; 689,689; 729,683; 837,792; 956,256
+uni043B off 4                    # baseline: 250,65; 270,111; 423,354; 482,372
+uni0442 off 2                    # baseline: 223,735; 864,735
+uni0446 off 4                    # baseline: 420,-243; 635,-247; 767,-152; 1055,57
+uni0449 off 4                    # baseline: 817,-242; 1089,-255; 1219,-153; 1547,57
+uni044A off 1                    # baseline: 185,736
+uni044D off 6                    # baseline: 290,32; 313,757; 359,863; 378,133; 436,501; 568,393
+upsilon off 6                    # baseline: 108,660; 170,456; 281,588; 604,256; 706,742; 860,729
+xi off 3                         # baseline: 511,161; 528,-9; 688,-136
+y off 1                          # baseline: 181,-467
+z off 2                          # baseline: 186,748; 768,174
+zeta off 4                       # baseline: 243,1569; 505,161; 522,-9; 641,-174

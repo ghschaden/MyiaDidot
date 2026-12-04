@@ -182,14 +182,6 @@ alongside, each when the phase that needs it comes up.
       runs. Run it again first: the recipe families of 2026-11-27 to 12-01
       mended some (Ɲ's hook, the tails, the currency lines).
 
-### Tools the phases need (made in their phase, listed here to see them together)
-
-- [ ] Node-economy check for the core sets: a core letter's node count
-      against its counterpart's (the Regular's; for the Bold Italic the
-      Italic's), nodes off extremes and corners listed; a test with a
-      list that only shrinks. Phase 5's gate checked it letter by letter
-      (`scripts/redraw.py`); nothing keeps it since.
-
 ## Phases 5-8: the three other styles to the Regular's standard
 
 Why they lag (measured 2026-11-10, nodes of a-z / A-Z): Regular 924 / 816;

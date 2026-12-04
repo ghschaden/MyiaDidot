@@ -1,0 +1,154 @@
+# Known scripts/quality/node_economy.py findings (glyph kind count); fixing one = deleting its line.
+A surplus 5                      # baseline: 24 vs 19 (+5)
+C off 4                          # baseline: 458,-5; 781,1373; 804,1451; 1196,311
+D off 4                          # baseline: 1075,158; 1095,78; 1308,1245; 1311,1385
+D surplus 8                      # baseline: 22 vs 14 (+8)
+E off 1                          # baseline: 1029,163
+G off 3                          # baseline: 404,9; 779,1374; 1108,1375
+H surplus 8                      # baseline: 36 vs 28 (+8)
+K surplus 8                      # baseline: 37 vs 29 (+8)
+L off 1                          # baseline: 1029,163
+Lambda off 1                     # baseline: 323,140
+Lambda surplus 5                 # baseline: 20 vs 15 (+5)
+M surplus 8                      # baseline: 34 vs 26 (+8)
+N surplus 6                      # baseline: 28 vs 22 (+6)
+O off 6                          # baseline: 195,281; 651,1393; 674,1307; 968,110; 998,37; 1453,1117
+O surplus 6                      # baseline: 14 vs 8 (+6)
+Phi off 2                        # baseline: 358,1026; 1348,386
+Phi surplus 6                    # baseline: 38 vs 32 (+6)
+Pi surplus 8                     # baseline: 28 vs 20 (+8)
+Psi off 1                        # baseline: 1358,657
+Psi surplus 8                    # baseline: 40 vs 32 (+8)
+Q off 4                          # baseline: 421,6; 651,1393; 674,1307; 1453,1117
+Q surplus 7                      # baseline: 28 vs 21 (+7)
+Sigma off 1                      # baseline: 1255,304
+T off 2                          # baseline: 332,1045; 463,1251
+T surplus 5                      # baseline: 23 vs 18 (+5)
+U surplus 7                      # baseline: 25 vs 18 (+7)
+V surplus 5                      # baseline: 20 vs 15 (+5)
+W surplus 7                      # baseline: 33 vs 26 (+7)
+X surplus 12                     # baseline: 40 vs 28 (+12)
+Xi surplus 14                    # baseline: 48 vs 34 (+14)
+Y surplus 7                      # baseline: 28 vs 21 (+7)
+Z off 2                          # baseline: 412,1198; 986,153
+a off 2                          # baseline: 406,757; 433,47
+alpha off 4                      # baseline: 669,804; 806,655; 1027,705; 1061,777
+asterisk off 6                   # baseline: 453,888; 505,796; 509,1144; 857,801; 861,1149; 913,888
+at off 1                         # baseline: 725,843
+b off 3                          # baseline: 112,340; 549,8; 639,233
+beta off 2                       # baseline: 216,640; 318,729
+dollar off 3                     # baseline: 210,268; 997,1052; 1062,1077
+dollar surplus 6                 # baseline: 56 vs 50 (+6)
+dotlessi surplus 6               # baseline: 16 vs 10 (+6)
+e off 2                          # baseline: 313,607; 538,479
+eight off 2                      # baseline: 318,556; 1005,772
+eightoldstyle off 13             # baseline: 135,283; 215,284; 289,554; 310,501; 337,872; 431,1136; 471,927; 759,250; 775,75; 897,336; 938,693; 955,919; 1058,961
+epsilon off 1                    # baseline: 644,724
+eta off 4                        # baseline: 539,611; 765,229; 777,-302; 841,196
+exclam off 3                     # baseline: 360,955; 399,1245; 508,820
+exclamdown off 2                 # baseline: 239,-345; 279,-62
+f off 1                          # baseline: -17,-135
+f_f_j off 5                      # baseline: -15,-135; 406,1237; 480,-135; 1105,-137; 1341,725
+f_f_j surplus 7                  # baseline: 65 vs 58 (+7)
+f_j off 4                        # baseline: -15,-135; 406,1237; 610,-137; 846,725
+f_j surplus 12                   # baseline: 44 vs 32 (+12)
+ff off 3                         # baseline: -16,-135; 406,1237; 480,-135
+ffi off 3                        # baseline: -15,-135; 406,1237; 480,-135
+ffi surplus 8                    # baseline: 63 vs 55 (+8)
+ffl off 4                        # baseline: -16,-135; 406,1237; 480,-135; 1206,122
+fi off 2                         # baseline: -15,-135; 406,1237
+fi surplus 13                    # baseline: 42 vs 29 (+13)
+five off 3                       # baseline: 224,192; 274,198; 382,615
+five surplus 5                   # baseline: 27 vs 22 (+5)
+fiveoldstyle off 9               # baseline: 11,-156; 114,-180; 203,282; 255,197; 268,-94; 580,-136; 657,188; 674,-234; 834,139
+fiveoldstyle surplus 7           # baseline: 31 vs 24 (+7)
+fl off 3                         # baseline: -16,-136; 406,1237; 711,122
+fl surplus 8                     # baseline: 36 vs 28 (+8)
+fouroldstyle surplus 5           # baseline: 24 vs 19 (+5)
+g off 3                          # baseline: 325,620; 481,98; 550,-31
+gamma off 1                      # baseline: 810,467
+h off 1                          # baseline: 586,834
+k off 2                          # baseline: 596,735; 639,731
+kappa off 3                      # baseline: 307,103; 486,465; 737,795
+l off 1                          # baseline: 213,129
+l surplus 5                      # baseline: 15 vs 10 (+5)
+m off 5                          # baseline: 572,715; 839,714; 981,571; 1073,714; 1090,670
+n off 2                          # baseline: 578,716; 594,673
+nine off 1                       # baseline: 879,812
+nineoldstyle off 15              # baseline: 164,-199; 214,-330; 222,380; 237,-252; 272,-304; 283,-207; 353,340; 354,-113; 369,756; 429,682; 743,-59; 830,-103; 830,373; 870,645; 1007,468
+nineoldstyle surplus 5           # baseline: 24 vs 19 (+5)
+nu off 2                         # baseline: 634,198; 755,426
+o off 2                          # baseline: 477,44; 729,853
+p off 3                          # baseline: 29,-381; 337,733; 604,762
+percent off 1                    # baseline: 1422,1372
+percent surplus 8                # baseline: 28 vs 20 (+8)
+phi off 3                        # baseline: 587,-326; 622,376; 778,357
+pi off 1                         # baseline: 179,142
+psi off 2                        # baseline: 563,-409; 778,576
+q off 1                          # baseline: 444,-381
+quoteleft off 1                  # baseline: 395,1073
+quoteright off 1                 # baseline: 507,1211
+rho off 4                        # baseline: 356,609; 362,-205; 375,-375; 616,252
+seven off 3                      # baseline: 270,191; 325,297; 963,954
+sevenoldstyle off 9              # baseline: 191,-258; 440,-245; 492,18; 587,666; 742,773; 878,522; 901,809; 957,723; 1029,774
+sevenoldstyle surplus 15         # baseline: 28 vs 13 (+15)
+six off 1                        # baseline: 366,514
+sixoldstyle off 14               # baseline: 209,371; 357,211; 385,954; 400,463; 489,905; 740,178; 818,112; 818,496; 826,964; 903,1068; 917,1177; 963,455; 972,1205; 1029,1060
+sixoldstyle surplus 5            # baseline: 24 vs 19 (+5)
+theta off 2                      # baseline: 163,766; 858,806
+threeoldstyle off 9              # baseline: -11,-145; 127,-143; 222,613; 400,253; 495,-204; 604,-280; 694,456; 775,39; 898,587
+threeoldstyle surplus 8          # baseline: 33 vs 25 (+8)
+two off 1                        # baseline: 147,258
+two surplus 5                    # baseline: 26 vs 21 (+5)
+twooldstyle off 5                # baseline: 109,60; 302,96; 349,186; 651,680; 818,663
+twooldstyle surplus 8            # baseline: 30 vs 22 (+8)
+u off 3                          # baseline: 564,189; 582,145; 673,289
+u surplus 7                      # baseline: 28 vs 21 (+7)
+uni0414 off 3                    # baseline: 226,167; 651,1208; 701,1138
+uni0414 surplus 9                # baseline: 31 vs 22 (+9)
+uni0416 off 2                    # baseline: 469,279; 1673,1064
+uni0416 surplus 8                # baseline: 62 vs 54 (+8)
+uni0418 surplus 8                # baseline: 36 vs 28 (+8)
+uni041A off 2                    # baseline: 1055,1146; 1099,1056
+uni041A surplus 7                # baseline: 40 vs 33 (+7)
+uni041B off 3                    # baseline: 461,205; 540,223; 853,1101
+uni041B surplus 6                # baseline: 28 vs 22 (+6)
+uni0423 surplus 6                # baseline: 29 vs 23 (+6)
+uni0424 off 2                    # baseline: 358,1026; 1348,386
+uni0427 surplus 7                # baseline: 32 vs 25 (+7)
+uni0428 surplus 12               # baseline: 40 vs 28 (+12)
+uni042A off 1                    # baseline: 445,1256
+uni042B surplus 7                # baseline: 38 vs 31 (+7)
+uni042F off 3                    # baseline: 267,271; 463,250; 558,547
+uni042F surplus 5                # baseline: 33 vs 28 (+5)
+uni0431 off 5                    # baseline: 186,768; 587,252; 700,1142; 774,1325; 958,1421
+uni0433 off 2                    # baseline: 406,473; 448,427
+uni0434 off 2                    # baseline: 587,252; 792,349
+uni0436 off 1                    # baseline: 367,196
+uni0438 off 1                    # baseline: 414,18
+uni043A off 2                    # baseline: 711,735; 751,723
+uni043C surplus 6                # baseline: 31 vs 25 (+6)
+uni043F off 1                    # baseline: 712,850
+uni043F surplus 6                # baseline: 26 vs 20 (+6)
+uni0442 surplus 16               # baseline: 34 vs 18 (+16)
+uni0444 off 1                    # baseline: 820,1163
+uni0444 surplus 6                # baseline: 42 vs 36 (+6)
+uni0446 off 2                    # baseline: 574,254; 926,62
+uni0448 surplus 6                # baseline: 34 vs 28 (+6)
+uni0449 off 2                    # baseline: 574,254; 1390,62
+uni044A off 10                   # baseline: 106,739; 114,622; 131,710; 192,280; 321,260; 328,747; 582,844; 646,295; 652,833; 805,310
+uni044A surplus 9                # baseline: 31 vs 22 (+9)
+uni044B off 6                    # baseline: 192,280; 321,260; 356,755; 478,690; 646,295; 805,310
+uni044C off 6                    # baseline: 192,280; 321,260; 356,755; 478,690; 646,295; 805,310
+uni044F off 1                    # baseline: 552,378
+uni044F surplus 7                # baseline: 35 vs 28 (+7)
+upsilon off 1                    # baseline: 737,128
+v off 2                          # baseline: 747,675; 802,638
+v surplus 5                      # baseline: 20 vs 15 (+5)
+w off 3                          # baseline: 609,188; 1230,675; 1289,631
+y off 1                          # baseline: 545,-361
+z off 2                          # baseline: 398,468; 445,414
+z surplus 8                      # baseline: 24 vs 16 (+8)
+zero off 2                       # baseline: 478,865; 853,461
+zerooldstyle off 6               # baseline: 198,317; 348,185; 429,551; 636,299; 717,674; 867,533
+zeta off 2                       # baseline: 250,690; 747,931
