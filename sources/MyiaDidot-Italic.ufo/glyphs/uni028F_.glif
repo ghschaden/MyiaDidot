@@ -8,11 +8,11 @@
 			<point x="217" y="55" type="line"/>
 			<point x="337" y="55" type="line" smooth="yes"/>
 			<point x="360" y="55"/>
-			<point x="367" y="64"/>
+			<point x="366" y="62"/>
 			<point x="372" y="83" type="curve" smooth="yes"/>
-			<point x="454" y="382" type="line"/>
+			<point x="455" y="382" type="line"/>
 			<point x="356" y="769" type="line" smooth="yes"/>
-			<point x="342" y="824"/>
+			<point x="342" y="825"/>
 			<point x="312" y="824"/>
 			<point x="297" y="824" type="curve" smooth="yes"/>
 			<point x="201" y="824" type="line"/>
@@ -20,10 +20,13 @@
 			<point x="617" y="884" type="line"/>
 			<point x="601" y="824" type="line"/>
 			<point x="522" y="824" type="line" smooth="yes"/>
-			<point x="484" y="824"/>
-			<point x="463" y="795"/>
-			<point x="475" y="759" type="curve" smooth="yes"/>
-			<point x="587" y="427" type="line"/>
+			<point x="499" y="824"/>
+			<point x="474" y="820"/>
+			<point x="468" y="796" type="curve" smooth="yes"/>
+			<point x="465" y="784"/>
+			<point x="466" y="775"/>
+			<point x="473" y="766" type="curve"/>
+			<point x="587" y="426" type="line"/>
 			<point x="799" y="664" type="line" smooth="yes"/>
 			<point x="822" y="689"/>
 			<point x="851" y="722"/>
@@ -35,14 +38,14 @@
 			<point x="760" y="884" type="line"/>
 			<point x="1130" y="884" type="line"/>
 			<point x="1114" y="824" type="line"/>
-			<point x="1052" y="824" type="line" smooth="yes"/>
-			<point x="990" y="824"/>
+			<point x="1053" y="824" type="line" smooth="yes"/>
+			<point x="991" y="824"/>
 			<point x="948" y="776"/>
 			<point x="909" y="731" type="curve" smooth="yes"/>
 			<point x="619" y="394" type="line"/>
 			<point x="533" y="83" type="line" smooth="yes"/>
 			<point x="530" y="72"/>
-			<point x="520" y="55"/>
+			<point x="521" y="55"/>
 			<point x="551" y="55" type="curve" smooth="yes"/>
 			<point x="674" y="55" type="line"/>
 			<point x="663" y="0" type="line"/>
@@ -60,11 +63,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-23</string>
+				<string>2026-12-04</string>
 				<key>glyph</key>
-				<string>753c4ba5ced5</string>
+				<string>7ad98bcc163a</string>
 				<key>review</key>
-				<string>docs/claude/longtail.md</string>
+				<string>proofs/2026-12/sc-rounds-omega-2026-12-04.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

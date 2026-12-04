@@ -94,9 +94,6 @@ mugreek.sc zone 1                # 2026-10-16 Bold Italic: first generated (make
 n slant 1                        # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 19.9 degrees, not 15.2
 n.sc stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 142 against 282 (0.50, lighter)
 nine stroke 1                    # 2026-10-21 Italic reweighted and tightened: uc 342 against 300 (1.14, darker)
-o.sc smooth 1                    # 2026-11-05 Bold Italic counters from the Italic (o o.sc O 0, slashed; recipe scale and hinting zones moved with o): reviewed: 440,648 2.2 degrees
-omega.sc slant 1                 # 2026-11-05 italic small caps at their capitals' weight (make_italic.as_capitals; Bold Italic rounds' side white, x.sc fillets): reviewed on the sheet: 17.6 degrees, not 15.2
-oslash.sc smooth 1               # 2026-11-05 Bold Italic counters from the Italic (o o.sc O 0, slashed; recipe scale and hinting zones moved with o): reviewed: 438,648 2.3 degrees
 phi.sc kink 2                    # 2026-11-05 italic small caps at their capitals' weight (make_italic.as_capitals; Bold Italic rounds' side white, x.sc fillets): reviewed on the sheet: 634,929 5.6 degrees; 690,100 4.4 degr
 quoteleft wobble 1               # the Italic's redraw of 2026-11-16 (phase 5's batches, family 2); new lines in the Bold Italic are the stroker's on the new nodes, for phase 8: 2 against 0: 473,1071 3 degrees; 483,1059 54 degrees
 quotereversed extreme 1          # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 358,1132 16 units past
@@ -149,7 +146,7 @@ uni0194 zone 1                   # 2026-10-16 Bold Italic: first generated (make
 uni0196 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0198 kink 1                   # 2026-11-12: the hooks of Ƙ Ƴ (version C) and Ʋ (version D), chosen on proofs/2026-11/bold-italic-hook-arms-2026-11-12.pdf: 1283,1111 3.8 degrees
 uni0199 kink 1                   # 2026-10-21 Italic reweighted and tightened: 273,983 7.5 degrees
-uni0199.sc kink 4                # the stroker's input cuts joined (CUT_ERR, crossed handles refused) on top of unsplit; p and w.sc drawn; accepted on sheets proofs/2026-12/bi-stroker-cuts-unsplit-2026-12-03.pdf, bi-p-wsc-hand-2026-12-
+uni0199.sc kink 2                # Phase 8: round small caps (o.sc q.sc oslash.sc oogonek.sc) widened and omega.sc rebuilt (proofs/2026-12/sc-rounds-omega-2026-12-04.pdf): 811,818 4.9 degrees; 972,796 7.2 degrees
 uni019B kink 2                   # 2026-12-04 Bold Italic stale drawn audit (proofs/2026-12/bi-drawn-audit-2026-12-04.pdf): 700,1386 5.3 degrees; 758,165 1.4 degrees
 uni019B wobble 1                 # Bold Italic keep_bends; o/O/zero refitted as ovals: 1 against 0: 559,403 6 degrees
 uni019C kink 1                   # 2026-10-29: Ɯ the twin of the Bold Italic's U (ITALIC_BOLD_REBUILD), the copy's bracket a unit under the first's serif where the union joins them; reviewed, taken as is: 1227,1355 1.9 degrees
@@ -228,6 +225,7 @@ uni0272 slant 1                  # 2026-10-16 Bold Italic: first generated (make
 uni0272 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0272.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 143 against 282 (0.51, lighter)
 uni0274 stroke 1                 # 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: lc 144 against 269 (0.53, lighter)
+uni0274 wobble 1                 # Phase 8: round small caps (o.sc q.sc oslash.sc oogonek.sc) widened and omega.sc rebuilt (proofs/2026-12/sc-rounds-omega-2026-12-04.pdf): 4 against 2: 328,90 14 degrees; 329,94 11 degrees; 331,107 11 d
 uni0276 zone 1                   # 2026-11-09 ɶ ᴅ at the x-height from oe.sc d.sc (derive enlarge), accepted with the letters: docs/2026-11/ipa-oe-d-smallcaps-review-2026-11-09.md: top +20 from 884
 uni0278 base 1                   # approved 2026-10-25: bowl 5% wider with equal inner/outer expansion, smoothed counters; 45% exact/covered overlap with unexpanded o
 uni0278 style 1                  # approved 2026-10-25: o plus lighter through-stem and wider counters; whole silhouette closer to roman phi (0.72) than o (0.46)
@@ -249,7 +247,7 @@ uni028A.sc kink 1                # 2026-11-19, phase 6 step C: the Italic's over
 uni028B kink 1                   # Bold Italic entry strokes kept turning one way (stroke_bold.one_way); ɯ ᵯ ɰ to smooth further: 871,75 2.6 degrees
 uni028B slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 20.2 degrees, not 15.2
 uni028B zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
-uni028B.sc wobble 1              # the stroker's input cuts joined (CUT_ERR, crossed handles refused) on top of unsplit; p and w.sc drawn; accepted on sheets proofs/2026-12/bi-stroker-cuts-unsplit-2026-12-03.pdf, bi-p-wsc-hand-2026-12-
+uni028B.sc smooth 1              # Phase 8: round small caps (o.sc q.sc oslash.sc oogonek.sc) widened and omega.sc rebuilt (proofs/2026-12/sc-rounds-omega-2026-12-04.pdf): 712,834 2.6 degrees
 uni028C zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +18 from 884
 uni028C.sc stroke 1              # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: sc 266 against 300 (0.89, lighter)
 uni028C.sc zone 1                # italic small caps derived after the italic small caps, not from the Regular's (make_italic.py); derived checks: stem guard 25, no style test for twin: bottom -4 from 0
@@ -264,6 +262,7 @@ uni0292 zone 1                   # 2026-10-28: Bold Italic emboldened by strokes
 uni0292.sc stroke 1              # T12 (2026-11-29): ʒ.sc drafted from the lowered Ʒ; the measure's rows cross the diagonal, not the bowl: sc 249 against 300 (0.83, lighter)
 uni0298 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni029B slant 1                  # 2026-11-08 ʛ at the x-height, made from ɠ.sc as ɢ from g.sc: ɢ's own findings (G's spur, curl slant): 10.1 degrees, not 15.2
+uni029B stroke 1                 # Phase 8: round small caps (o.sc q.sc oslash.sc oogonek.sc) widened and omega.sc rebuilt (proofs/2026-12/sc-rounds-omega-2026-12-04.pdf): lc 236 against 269 (0.88, lighter)
 uni029D step 2                   # reviewed 2026-11-04: ʝ's crossbar end, designed: -204,-397 64 units aside; -273,-377 47 units aside
 uni029D stroke 1                 # 2026-10-28: whole arcs faired in the Bold Italic (fair_arcs); round_smoothly moves both handles: lc 242 against 269 (0.90, lighter)
 uni029D.sc kink 1                # 2026-11-30 family 4 (recipe_bands.Run, RunOn): run-on stems read their bases; sheet approved by the designer, proofs/2026-11/runon-stems-measured-2026-11-30.pdf: 630,4 1.2 degrees
@@ -373,8 +372,7 @@ uni04B7 wobble 1                 # 2026-10-27 wobble check added (checks.py wobb
 uni04B7.sc kink 1                # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 983,300 1.0 degrees
 uni04B7.sc smooth 1              # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 935,-208 2.5 degrees
 uni04E8 wobble 1                 # 2026-11-24 wobble check read the same either way (each contour clockwise, lobes round the contour): a candidate to review: 1 against 0: 791,1331 3 degrees
-uni04E9.sc kink 1                # 2026-11-26 Bold Italic rejoin guard measured densely (stroke_bold.strays): the cleaning's cuts no longer kept and bent by fairing; ʝ's tail bar run on 90 to the right: 768,975 3.9 degrees
-uni04E9.sc smooth 2              # the stroker's input cuts joined (CUT_ERR, crossed handles refused) on top of unsplit; p and w.sc drawn; accepted on sheets proofs/2026-12/bi-stroker-cuts-unsplit-2026-12-03.pdf, bi-p-wsc-hand-2026-12-
+uni04E9.sc kink 2                # Phase 8: round small caps (o.sc q.sc oslash.sc oogonek.sc) widened and omega.sc rebuilt (proofs/2026-12/sc-rounds-omega-2026-12-04.pdf): 389,112 4.0 degrees; 877,956 4.6 degrees
 uni1D4D wobble 1                 # 2026-11-02: modifier letters made small from the Bold Italic's own letters (make_bold ITALIC_BOLD_REBUILD_OPS), reviewed on before/after proofs, taken as is; ˠ ᶶ inherit the Bold Italic'
 uni1D58 wobble 1                 # 2026-11-18 phase 6 step B carried to the Bold Italic: Ɠ Ƈ ɖ ɳ ɠ drawn on the old bases (step D); Ǥ's top with the wider G; ay zt a hair outside the references: 1 against 0: 716,636 21 degrees
 uni1D70 kink 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov

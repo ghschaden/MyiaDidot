@@ -32,8 +32,11 @@ ITALIC_BOLD_HEAVIER = {"z": 1.15,
                        # o.sc 0.86 and x.sc 0.75 where the Bold's are 1.07 and 0.87
                        # (samples.pdf, 2026-11-01); n.sc's 1.32 dropped
                        # once the Italic made it from N at weight (2026-11-05: its
-                       # diagonal stood 1.28 of h.sc, N's 0.77)
-                       "o.sc": 1.15, "c.sc": 1.15, "g.sc": 1.15, "q.sc": 1.15,
+                       # diagonal stood 1.28 of h.sc, N's 0.77); o.sc and q.sc
+                       # lowered 1.15 -> 1.04 once widened from redrawn O/Q
+                       # (2026-12-04: holds BI o.sc stem at 312.2 ~ 312.9 so
+                       # derived small caps stay steady)
+                       "o.sc": 1.04, "c.sc": 1.15, "g.sc": 1.15, "q.sc": 1.04,
                        "x.sc": 1.6, "z.sc": 1.32}
 # Bold Italic derived letters by strokes not joined to their base after
 # (follow_bases): the same Italic strokes give the same base, the join
@@ -1010,8 +1013,20 @@ ITALIC_SIDEBEARINGS = {"uni025E": (100, 0),  # ɞ: its bowl widened leftward (IT
                        "uni027B": (0, -47)}
 # Joining the light belts changes the temporary weighted shape's optical
 # fit. Keep their established advances/anchors before rebuilding the belts
-# on this style's final base letters.
-ITALIC_FIT_CORRECTIONS = {"uni026C": (-3, 0), "uniA7AD": (-2, 0)}
+# on this style's final base letters. Lowering o.sc/q.sc gain 1.15 -> 1.04
+# (2026-12-04) also dropped stroke_out below STROKE_OUT_MIN; keep their
+# established round small-cap sidebearings (lsb ~68, rsb ~75) across o.sc,
+# q.sc, oslash.sc, oogonek.sc, and uni04E9.sc for sc_sides, composites, and
+# derived small caps.
+ITALIC_FIT_CORRECTIONS = {
+    "uni026C": (-3, 0),
+    "uniA7AD": (-2, 0),
+    "o.sc": (11, 10),
+    "q.sc": (11, 10),
+    "oslash.sc": (11, 10),
+    "oogonek.sc": (11, 10),
+    "uni04E9.sc": (11, 10),
+}
 
 # the horn on u right, so that its outer edge runs on from the stem's as in
 # the Italic (the stem top 840-981, the horn there 883-984): the heavier

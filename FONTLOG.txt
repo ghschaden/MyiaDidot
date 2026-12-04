@@ -26,6 +26,55 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-04 Phase 8: Italic & Bold Italic round small caps (o.sc, q.sc, ø.sc, ǫ.sc) widened and omega.sc rebuilt
+  Completed Phase 8's widening of o.sc, q.sc, oslash.sc (with companion
+  oogonek.sc) and the rebuild of omega.sc from redrawn capitals, resolving the
+  two remaining items from the Bold Italic drawn audit (proofs/2026-12/
+  sc-rounds-omega-2026-12-04.pdf, approved by the designer; both steps moved
+  from TODO.md to the appendix of finished steps):
+  - Italic (marked org.myiadidot.drawn, italicSource="small cap draft" on
+    o.sc/q.sc/oogonek.sc/omega.sc and "drawn" on oslash.sc):
+    - o.sc (1060 -> 1147), q.sc (1078 -> 1147), oogonek.sc (1061 -> 1145):
+      built from redrawn O, Q, Oogonek via weighted emboldening (o.sc stem
+      205.2, hair 52.9, lsb/rsb 78/78; q.sc tail aligned with 0 kink/extreme
+      and tip slimmed to 52 u).
+    - oslash.sc (1063 -> 1147): widened o.sc unioned with a 47.4 u diagonal
+      slash matching Oslash's protrusion (below Bold Italic ITALIC_THIN=60 so
+      Bold Italic oslash.sc stays at yMax=1063 with 0 oslashacute.sc gap).
+    - omega.sc (1289 -> 1149): built from redrawn Omegagreek via weighted
+      emboldening (widen_x=1.04; vertical foot serifs slimmed 135 -> 46-55 u,
+      bowls ~202 u, foot fillets smoothed).
+    - uni04E9.sc (ө.sc, 1060 -> 1147), omicron.sc, uni043E.sc, and accented
+      o.sc composites follow automatically. All five targets + ө.sc pass with
+      0 checks, 0 lint, 0 stem-lines.
+  - Bold Italic (scripts/data_bold_italic.py; 0 hand-drawn exceptions added,
+    2 released, 64 -> 62 drawn, 0 stale):
+    - ITALIC_BOLD_HEAVIER: lowered o.sc and q.sc 1.15 -> 1.04, holding Bold
+      Italic o.sc stem at 312.2 (vs 312.9 before, d.sc 311.0) and q.sc at
+      310.1 so downstream ("O", "o.sc") small caps stay steady and 0 glyphs
+      fall to emboldened whole.
+    - ITALIC_FIT_CORRECTIONS: added (11, 10) for o.sc, q.sc, oslash.sc,
+      oogonek.sc, and uni04E9.sc to preserve established round small-cap
+      sidebearings (lsb ~68, rsb ~75) for sc_sides (0 new findings; c R co
+      improved 0.93 -> 0.94), composites (oslashacute.sc w=1265), and
+      derived small caps (ƙ.sc/ƴ.sc/ʋ.sc within 0-1 u).
+    - Released q.sc and omega.sc from org.myiadidot.drawn (both regenerate
+      cleanly from Italic; 0 checks, 0 lint, 0 stem-lines); re-stamped source
+      hashes on n.sc, uni0264.sc, uni028F (0-2 u Italic shifts).
+  - Baselines & records:
+    - quality-Italic.txt: -6 net (316; 7 gone, 1 new: uni0262 smooth 2.3 deg).
+    - quality-BoldItalic.txt: -2 net (447; 7 gone, 5 new).
+    - glyph-lint-BoldItalic.txt: -2 net (32; 3 gone, 1 new: uni0274 stub).
+    - curvature-BoldItalic.txt: +1 net (85; uni1D05 runs).
+    - stem-lines-Italic.txt: +0 net (467); stem-lines-BoldItalic.txt: +6 net
+      (503; shifted coordinates on downstream ("O", "o.sc") glyphs).
+    - Shaping baselines updated: Italic 12,484 of 2,422,321 strings changed
+      (digest fa88227524b1408eb46c89b5977be322bf375d91052b9ec92858b9ad4e08423c),
+      Bold Italic 15,600 of 2,422,321 strings changed (digest
+      6c1fa7023f24ba71ece596795951157ec6729f80e69e15915d2156f481b686a0).
+    - Acceptance fingerprints renewed against
+      proofs/2026-12/sc-rounds-omega-2026-12-04.pdf (Italic 31, Bold Italic 31).
+
 2026-12-04 Bold Italic stale drawn audit (47 glyphs) and centered ɟ bar (Italic & Bold Italic)
   Completed Phase 8's side-by-side audit of all 47 stale drawn Bold Italic
   glyphs against versions freshly regenerated from the redrawn Italic
@@ -6977,6 +7026,24 @@ From "Phase 8: the Bold Italic" (2026-12-04):
       mends m/p/uni0264.sc/uni0452.sc, 26 kept & re-stamped; 0 stale left);
       uni025F horizontal bar centred in Italic and Bold Italic recipes;
       quality-BoldItalic.txt down from 640 (2026-11-10) to 449 lines.
+
+From "Phase 8: the Bold Italic" (done 2026-12-04):
+
+- [x] Left of the Bold Italic drawn audit (done 2026-12-04, FONTLOG,
+      0 stale drawn glyphs left): Italic `omega.sc` carries heavy hairlines
+      (92 u vs 60-72 u in `o.sc`/`d.sc`, fattening its Bold Italic regen)
+      and Italic `q.sc` carries a step magnified in Bold Italic (to check
+      with `o.sc`/`q.sc`/`ø.sc` widening below).
+- [x] o.sc q.sc ø.sc widened with the Bold Italic's o.sc, as the Italic's
+      were in step B (italic.md; `scripts/italic_round_sc.py`); the
+      Italic's ø.sc is kept as drawn beside the narrow o.sc.
+      Done 2026-12-04 (ChangeLog, the same day; proofs/2026-12/sc-rounds-omega-2026-12-04.pdf):
+      Italic o.sc (1147), q.sc (1147), oslash.sc (1147), companion oogonek.sc
+      (1145), and omega.sc (1149) built from redrawn capitals via weighted
+      emboldening (0 checks/lint/stems); Bold Italic ITALIC_BOLD_HEAVIER
+      o.sc/q.sc lowered 1.15 -> 1.04 (stem 312.2) with ITALIC_FIT_CORRECTIONS
+      (11, 10) across the round small caps; Bold Italic q.sc and omega.sc
+      released from drawn (64 -> 62 drawn, 0 stale).
 
 
 Acknowledgements

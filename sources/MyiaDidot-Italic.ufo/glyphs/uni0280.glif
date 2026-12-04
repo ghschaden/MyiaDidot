@@ -8,15 +8,15 @@
 			<point x="8" y="71" type="line"/>
 			<point x="100" y="71" type="line" smooth="yes"/>
 			<point x="124" y="71"/>
-			<point x="127" y="79"/>
-			<point x="133" y="101" type="curve" smooth="yes"/>
+			<point x="128" y="80"/>
+			<point x="133" y="100" type="curve" smooth="yes"/>
 			<point x="316" y="792" type="line" smooth="yes"/>
 			<point x="322" y="814"/>
 			<point x="324" y="824"/>
 			<point x="301" y="824" type="curve" smooth="yes"/>
 			<point x="201" y="824" type="line"/>
 			<point x="219" y="884" type="line"/>
-			<point x="620" y="884" type="line" smooth="yes"/>
+			<point x="621" y="884" type="line" smooth="yes"/>
 			<point x="820" y="884"/>
 			<point x="861" y="756"/>
 			<point x="861" y="673" type="curve" smooth="yes"/>
@@ -27,22 +27,22 @@
 			<point x="713" y="460"/>
 			<point x="636" y="444" type="curve"/>
 			<point x="705" y="406"/>
-			<point x="738" y="336"/>
+			<point x="737" y="336"/>
 			<point x="738" y="285" type="curve" smooth="yes"/>
 			<point x="738" y="254"/>
-			<point x="733" y="223"/>
+			<point x="732" y="221"/>
 			<point x="726" y="190" type="curve" smooth="yes"/>
-			<point x="720" y="162"/>
-			<point x="714" y="139"/>
-			<point x="714" y="121" type="curve" smooth="yes"/>
+			<point x="721" y="164"/>
+			<point x="715" y="139"/>
+			<point x="714" y="121" type="curve"/>
 			<point x="714" y="97"/>
 			<point x="716" y="84"/>
 			<point x="742" y="84" type="curve" smooth="yes"/>
 			<point x="803" y="84"/>
 			<point x="835" y="166"/>
-			<point x="849" y="217" type="curve"/>
+			<point x="850" y="217" type="curve"/>
 			<point x="893" y="209" type="line"/>
-			<point x="884" y="180"/>
+			<point x="885" y="180"/>
 			<point x="882" y="153"/>
 			<point x="874" y="123" type="curve" smooth="yes"/>
 			<point x="851" y="38"/>
@@ -53,14 +53,14 @@
 			<point x="585" y="113" type="curve" smooth="yes"/>
 			<point x="585" y="160"/>
 			<point x="601" y="212"/>
-			<point x="610" y="245" type="curve" smooth="yes"/>
+			<point x="611" y="245" type="curve" smooth="yes"/>
 			<point x="624" y="293"/>
 			<point x="634" y="313"/>
 			<point x="634" y="334" type="curve" smooth="yes"/>
-			<point x="633" y="403"/>
-			<point x="589" y="425"/>
-			<point x="544" y="425" type="curve" smooth="yes"/>
-			<point x="386" y="425" type="line"/>
+			<point x="634" y="403"/>
+			<point x="591" y="426"/>
+			<point x="545" y="426" type="curve" smooth="yes"/>
+			<point x="387" y="426" type="line"/>
 			<point x="299" y="103" type="line" smooth="yes"/>
 			<point x="294" y="84"/>
 			<point x="291" y="71"/>
@@ -74,12 +74,12 @@
 			<point x="650" y="480"/>
 			<point x="728" y="545"/>
 			<point x="728" y="656" type="curve" smooth="yes"/>
-			<point x="728" y="746"/>
+			<point x="728" y="745"/>
 			<point x="716" y="824"/>
-			<point x="609" y="824" type="curve" smooth="yes"/>
+			<point x="610" y="824" type="curve" smooth="yes"/>
 			<point x="513" y="824" type="line" smooth="yes"/>
 			<point x="488" y="824"/>
-			<point x="487" y="814"/>
+			<point x="487" y="815"/>
 			<point x="482" y="793" type="curve" smooth="yes"/>
 		</contour>
 	</outline>
@@ -95,11 +95,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-23</string>
+				<string>2026-12-04</string>
 				<key>glyph</key>
-				<string>445a715c9b26</string>
+				<string>7833c7fae476</string>
 				<key>review</key>
-				<string>docs/claude/longtail.md</string>
+				<string>proofs/2026-12/sc-rounds-omega-2026-12-04.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
