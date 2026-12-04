@@ -105,6 +105,9 @@ ITALIC_BOLD_REBUILD = {
     # ɉ: emboldened whole its dot came out larger than j's (2026-11-09); the
     # bar on the Bold Italic's j, its arms then lengthened by j_bar.py
     "uni0249": "ɉ: the bar on the Bold Italic's j (ITALIC_BOLD_RECIPES)",
+    # ɟ: the bar centred on the Bold Italic's dotless j (2026-12-04: stroked
+    # whole from the Italic, the bar stepped at the stem and wobbled)
+    "uni025F": "ɟ: the bar centred on the Bold Italic's dotless j (ITALIC_BOLD_RECIPES)",
     # ɍ: stroked whole from the Italic's, an 11-degree wobble on a run of
     # 3-10-unit curves at the bar's left end (2026-11-26)
     "uni024D": "ɍ: the bar on the Bold Italic's r",
@@ -505,6 +508,9 @@ ITALIC_BOLD_RECIPES = {
     # the Italic's, as heavy as emboldened (the Italic's 56 and AY, as ʉ's;
     # at the stroke scale it came to 56); j_bar.py then sets its arms
     "ɉ": ("bar", "j", ("x", None, "all", (92, 92), 56 + AY)),
+    # ɟ: the bar centred on the Bold Italic's dotless j (ITALIC_BOLD_REBUILD,
+    # 2026-12-04: 158 each side, 64 thick as ᵽ's; proofs/2026-12/bi-drawn-audit-2026-12-04.pdf)
+    "ɟ": ("bar", "uni0237", ("x", 442, "all", (158, 158), 64)),
     # ʝ: the Italic's crossed tail, its line run on 90 to the right: on the
     # Bold Italic's wider stem the Italic's end (580,-110) stood out only a
     # few units past the stem ("it kind of sticks out, but not very

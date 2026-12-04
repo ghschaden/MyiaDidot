@@ -13,11 +13,8 @@
 			<point x="526" y="947"/>
 			<point x="516" y="964"/>
 			<point x="491" y="964" type="curve" smooth="yes"/>
-			<point x="425" y="964"/>
-			<point x="398" y="911"/>
-			<point x="375" y="889" type="curve"/>
-			<point x="242" y="800"/>
-			<point x="190" y="628"/>
+			<point x="312" y="964"/>
+			<point x="214" y="784"/>
 			<point x="189" y="624" type="curve"/>
 			<point x="139" y="628" type="line"/>
 			<point x="231" y="1040" type="line"/>
@@ -85,20 +82,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-20</string>
+				<string>2026-12-04</string>
 				<key>glyph</key>
-				<string>a0d375d3144e</string>
+				<string>07527e060213</string>
 				<key>review</key>
-				<string>proofs/2026-11/smallcap-overshoot-BoldItalic-2026-11-20.pdf</string>
+				<string>proofs/2026-12/bi-drawn-audit-2026-12-04.pdf</string>
 			</dict>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-07</string>
+				<string>2026-12-04</string>
 				<key>source</key>
-				<string>bca8fa031eec</string>
+				<string>bb559f28f3f3</string>
 				<key>why</key>
-				<string>Approved local small-cap and Cyrillic drawing repairs; docs/2026-11/bold-italic-smallcaps-completion-2026-11-07.md</string>
+				<string>kept drawn bowl; left top serif unsmooth corner (375,889) replaced with one sweeping curve matching T; proofs/2026-12/bi-drawn-audit-2026-12-04.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

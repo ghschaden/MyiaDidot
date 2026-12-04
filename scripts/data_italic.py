@@ -656,6 +656,10 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # (derive's bar stops at the ink, j's stem on the right:
                   # 169 left, 14 right; "not centred", 2026-11-05)
                   "ɉ": ("bar", "j", ("x", None, "all", (92, 92))),
+                  # ɟ: the bar centred on dotless j's stem (the Regular's
+                  # fixed-x lines stood 281 left and 75 right on the Italic's ȷ;
+                  # centred here, 178 each side, 56 thick; 2026-12-04)
+                  "ɟ": ("bar", "uni0237", ("x", 442, "all", (178, 178), 56)),
                   # ᵽ: the bar centred over the foot serif, not the stem
                   # (the serif stands out further right: centred on the
                   # stem, 167 | 168, the bar sat 17 units left of the

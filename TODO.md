@@ -277,10 +277,9 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
 - [ ] Drawn glyphs left on old bases (the stem sweep of 2026-11-26): the
       Italic's ƥ (its ascender 110 wide on p's stem of 166; the Regular's
       and Bold's at p's full stem, the Bold Italic's drawn one 218 of
-      270) and the Bold Italic's ⱳ (w's right foot edge 10-16 in at y
-      50-150, drawn 2026-11-08): for the designer, released to their
-      recipes or redrawn. ʛ (enlarge, 737,63, 3.7 degrees): left, the
-      family looked at 2026-11-24.
+      270); the Bold Italic's ⱳ was reviewed 2026-12-04 and kept drawn
+      (the curl recipe still thins its right upstroke; FONTLOG). ʛ
+      (enlarge, 737,63, 3.7 degrees): left, the family looked at 2026-11-24.
 - [ ] The Regular's and Bold's recipes copy their bases' numbers as the
       italics' did; the italics' eight families read their bases since
       2026-11-27 to 12-01 (`scripts/recipe_bands.py`: Tail, Graft, Run,
@@ -480,12 +479,11 @@ change to an Italic base.
       - 36 places a near-straight curve running into a turn (radius 3000
         and more on one side): no fault, the ratio means nothing there.
 
-- [ ] Each drawn Bold Italic glyph (53 on 2026-11-10, 56 on 2026-11-27)
-      judged again against its version regenerated from the redrawn
-      Italic, side by side (drawn.stale lists those whose base changed):
-      keep the better, redo the fix on the new outline if still needed,
-      or drop the mark; checks.py's counts (wobble, kink, smooth) against
-      those of 2026-11-10, to see what the clean input alone gave.
+- [ ] Left of the Bold Italic drawn audit (done 2026-12-04, FONTLOG,
+      0 stale drawn glyphs left): Italic `omega.sc` carries heavy hairlines
+      (92 u vs 60-72 u in `o.sc`/`d.sc`, fattening its Bold Italic regen)
+      and Italic `q.sc` carries a step magnified in Bold Italic (to check
+      with `o.sc`/`q.sc`/`ø.sc` widening below).
 - [ ] o.sc q.sc ø.sc widened with the Bold Italic's o.sc, as the Italic's
       were in step B (italic.md; `scripts/italic_round_sc.py`); the
       Italic's ø.sc is kept as drawn beside the narrow o.sc.

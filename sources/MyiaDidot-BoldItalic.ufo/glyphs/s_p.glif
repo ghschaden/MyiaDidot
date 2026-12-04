@@ -103,9 +103,12 @@
 			<point x="1294" y="1271"/>
 			<point x="1294" y="1039" type="curve" smooth="yes"/>
 			<point x="1294" y="969"/>
-			<point x="1283" y="894"/>
+			<point x="1283" y="892"/>
 			<point x="1262" y="815" type="curve" smooth="yes"/>
-			<point x="1226" y="680" type="line"/>
+			<point x="1240" y="734" type="line"/>
+			<point x="1240" y="713"/>
+			<point x="1232" y="694"/>
+			<point x="1226" y="680" type="curve"/>
 			<point x="1300" y="799"/>
 			<point x="1400" y="884"/>
 			<point x="1534" y="884" type="curve" smooth="yes"/>
@@ -160,9 +163,9 @@
 				<key>date</key>
 				<string>2026-12-04</string>
 				<key>glyph</key>
-				<string>07b8c24e9419</string>
+				<string>962cd9e8b069</string>
 				<key>review</key>
-				<string>proofs/2026-12/bi-curvature-joins-2026-12-04.pdf</string>
+				<string>proofs/2026-12/bi-drawn-audit-2026-12-04.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>ligature</string>

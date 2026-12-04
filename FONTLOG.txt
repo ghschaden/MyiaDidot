@@ -26,6 +26,63 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-04 Bold Italic stale drawn audit (47 glyphs) and centered ɟ bar (Italic & Bold Italic)
+  Completed Phase 8's side-by-side audit of all 47 stale drawn Bold Italic
+  glyphs against versions freshly regenerated from the redrawn Italic
+  (proofs/2026-12/bi-drawn-audit-2026-12-04.pdf, approved by the designer;
+  moved from TODO.md to the appendix of finished steps; 0 stale drawn glyphs
+  remain in Bold Italic, 81 -> 64 drawn total):
+  - Released to regenerated (17 glyphs): d.sc, five, g.sc, lambda, lambda.sc,
+    uni0188, uni0242.sc, uni025F, uni0260, uni0280.sc, uni0284, uni0299,
+    uni0442, uni044E.sc, uni0473.sc, uniA7C8.sc, x.
+  - Updated / new drawn mends (4 glyphs marked org.myiadidot.drawn):
+    - m: rebuilt on widened Italic width (1745), middle-stroke top-right
+      shoulder rounded slightly wider right (x=1064), arch-1 inner 90-degree
+      corner/notch smoothed, arch-3 crotch lifted to y=590 (0 lint/curv).
+    - p: kept 2026-12-03 straight left stem; boxy top-right stem shoulder
+      rounded with right extreme (532,742) matching n/m.
+    - uni0264.sc (ɤ.sc): compromise width (1105) between drawn 1207 and regen
+      1003 on regen's 17-node topology, left top arch (231 -> 148 u), left
+      entry (181 -> 117 u) and downstroke slimmed to small-cap weight (0 checks,
+      0 curv, 0 lint, 0 stems).
+    - uni0452.sc (ђ.sc): kept drawn bowl; unsmooth left top serif corner
+      (375,889) replaced with one smooth sweeping beak curve matching T.
+  - Kept drawn & source hash re-stamped where regen regressed (26 glyphs):
+    ampersand, b.sc, nu, omega.sc, phi.sc, q.sc, u, u.sc.horn, uni01A5.sc,
+    uni01AD, uni0253.sc, uni0257.sc, uni025E, uni0260.sc, uni0267, uni0271,
+    uni028F, uni0290, uni0443.sc, uni0444.sc, uni049B, uni04B2, uni04B3,
+    uni04B3.sc, uni04B7, uni2C73.
+  - Recipes & smooth_joins:
+    - scripts/data_italic.py (ITALIC_RECIPES): added "ɟ" (uni025F) bar recipe
+      centred on uni0237 (y=442, 178/178 overhang, t=56; was 281 L / 75 R from
+      Regular's fixed-x lines). Only uni025F_.glif changed in Italic (0 of
+      2,422,321 shaped strings changed).
+    - scripts/data_bold_italic.py (ITALIC_BOLD_REBUILD, ITALIC_BOLD_RECIPES):
+      added "ɟ" (uni025F) bar recipe centred on Bold Italic uni0237 (y=442,
+      158/158 overhang, t=64; clears wobble, bend, offset, and avoids bar step).
+    - scripts/smooth_joins.py: removed obsolete "m" entry (drawn m smooth at
+      808,598) and updated "uni026F" (ɯ, turned m) to [(937, 286), (1426, 194)]
+      for widened m.
+  - Bold Italic checks.py counts vs 2026-11-10 (0a122423, pre-redraw): wobble
+    118 -> 92 (-26), kink 88 -> 42 (-46), smooth 46 -> 32 (-14), extreme
+    70 -> 27 (-43), zone 119 -> 80 (-39), step 17 -> 14 (-3); total
+    quality-BoldItalic.txt lines 640 -> 449 (-191, -30%).
+  - Baselines & records:
+    - tests/data/quality-BoldItalic.txt: -5 net (449; 15 gone, 10 new).
+    - tests/data/glyph-lint-BoldItalic.txt: -2 net (34; 4 gone, 2 new).
+    - tests/data/curvature-BoldItalic.txt: -3 net (84; 3 gone, 0 new).
+    - tests/data/stem-lines-BoldItalic.txt: -7 net (47 knees, 177 offsets,
+      273 bends; 26 gone, 19 new).
+    - Shaping baselines updated for Bold Italic (52,784 of 2,422,321 strings
+      changed from widened/released bases and anchored marks; reviewed report
+      digest 9be81bf7786a077bbb760eba7c023168f245d5db21a3536d3b38240582d05961).
+    - Acceptance fingerprints renewed against
+      proofs/2026-12/bi-drawn-audit-2026-12-04.pdf (Italic 1: uni025F;
+      Bold Italic 28: d.sc, g.sc, lambda.sc, m, p, s_p, uni0188, uni019B,
+      uni01E5.sc, uni0242.sc, uni025F, uni0260, uni0264.sc, uni026F, uni0270,
+      uni0280.sc, uni0284, uni0299, uni0442, uni0442.loclBGR, uni044E.sc,
+      uni0452.sc, uni0473.sc, uni1D6F, uni1D71, uni1D7D, uniA7C8.sc, x).
+
 2026-12-04 Bold Italic curvature joins (8 drawn mends) and italic arch ligatures G2
   Resolved the remaining sharpest Bold Italic curvature-join pinches and cusps
   (r_min <= 14) and removed the arch-peak curvature jump across the italic
@@ -6907,6 +6964,19 @@ From "Tooling track" (2026-12-04):
       NORMALIZE_UFOS in `Makefile`, tier 2 combined runs + tier 3 gated
       via `ONLY_SINGLES` / `CI`, `make only-check`, and `rerun_plan.py
       only-singles` in `pre-commit`.
+
+From "Phase 8: the Bold Italic" (2026-12-04):
+- [x] Each drawn Bold Italic glyph (53 on 2026-11-10, 56 on 2026-11-27)
+      judged again against its version regenerated from the redrawn
+      Italic, side by side (drawn.stale lists those whose base changed):
+      keep the better, redo the fix on the new outline if still needed,
+      or drop the mark; checks.py's counts (wobble, kink, smooth) against
+      those of 2026-11-10, to see what the clean input alone gave.
+      Done 2026-12-04 (ChangeLog, the same day; proofs/2026-12/bi-drawn-audit-2026-12-04.pdf):
+      all 47 stale drawn Bold Italic glyphs audited (17 released, 4 redrawn
+      mends m/p/uni0264.sc/uni0452.sc, 26 kept & re-stamped; 0 stale left);
+      uni025F horizontal bar centred in Italic and Bold Italic recipes;
+      quality-BoldItalic.txt down from 640 (2026-11-10) to 449 lines.
 
 
 Acknowledgements

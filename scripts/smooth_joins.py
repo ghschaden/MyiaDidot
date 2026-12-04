@@ -46,9 +46,10 @@ JOINS = {
     # tapers into a ring of 175, 2026-12-02: 17 degrees there, crumbs of 9
     # units before it); the second: the one-way foot, below
     "uni028B": [(747, 889), (888, 168)],
-    "m": [(770, 598)],
+    # m kept drawn at adv 1745 (2026-12-04), inner arch 1 already smooth at 808,598
     "uni0442": [(770, 598)],
-    "uni026F": [(900, 286), (1354, 194)],  # (the second: the one-way foot, below)
+    # ɯ (turned m): shifted +37 / +72 with widened m (adv 1745, 2026-12-04; were 900,286 and 1354,194)
+    "uni026F": [(937, 286), (1426, 194)],  # (the second: the one-way foot, below)
     # Җ: the ball's joins with the ring 17 right since its descender reads
     # Ж's leg (2026-11-29; were 1016,-314 and 926,-237)
     "uni0496": [(1033, -314), (944, -237), (1774, 285), (1447, 268)],

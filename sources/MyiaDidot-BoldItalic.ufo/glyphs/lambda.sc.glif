@@ -1,64 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="lambda.sc" format="2">
-	<advance width="1154"/>
+	<advance width="1155"/>
 	<outline>
 		<contour>
-			<point x="-114" y="0" type="line"/>
-			<point x="-106" y="71" type="line"/>
-			<point x="-25" y="71" type="line" smooth="yes"/>
-			<point x="30" y="71"/>
-			<point x="111" y="132"/>
-			<point x="140" y="174" type="curve" smooth="yes"/>
+			<point x="-110" y="0" type="line"/>
+			<point x="-102" y="71" type="line"/>
+			<point x="-22" y="71" type="line" smooth="yes"/>
+			<point x="37" y="71"/>
+			<point x="105" y="123"/>
+			<point x="140" y="173" type="curve" smooth="yes"/>
 			<point x="746" y="1060" type="line"/>
 			<point x="860" y="1060" type="line"/>
 			<point x="841" y="107" type="line" smooth="yes"/>
-			<point x="841" y="84"/>
-			<point x="861" y="69"/>
-			<point x="872" y="69" type="curve" smooth="yes"/>
-			<point x="958" y="69" type="line"/>
-			<point x="955" y="0" type="line"/>
-			<point x="438" y="0" type="line"/>
-			<point x="443" y="69" type="line"/>
-			<point x="534" y="69" type="line" smooth="yes"/>
-			<point x="562" y="69"/>
-			<point x="568" y="82"/>
-			<point x="569" y="107" type="curve" smooth="yes"/>
-			<point x="588" y="730" type="line"/>
-			<point x="251" y="214" type="line"/>
-			<point x="236" y="195"/>
-			<point x="223" y="157"/>
-			<point x="229" y="128" type="curve" smooth="yes"/>
-			<point x="233" y="108"/>
-			<point x="244" y="92"/>
-			<point x="261" y="82" type="curve" smooth="yes"/>
-			<point x="279" y="72"/>
-			<point x="300" y="71"/>
-			<point x="318" y="71" type="curve" smooth="yes"/>
-			<point x="392" y="71" type="line"/>
-			<point x="387" y="0" type="line"/>
+			<point x="841" y="83"/>
+			<point x="846" y="69"/>
+			<point x="873" y="69" type="curve" smooth="yes"/>
+			<point x="948" y="69" type="line"/>
+			<point x="945" y="0" type="line"/>
+			<point x="440" y="0" type="line"/>
+			<point x="445" y="69" type="line"/>
+			<point x="535" y="69" type="line" smooth="yes"/>
+			<point x="563" y="69"/>
+			<point x="569" y="83"/>
+			<point x="570" y="107" type="curve" smooth="yes"/>
+			<point x="588" y="729" type="line"/>
+			<point x="252" y="214" type="line" smooth="yes"/>
+			<point x="252" y="213"/>
+			<point x="250" y="207"/>
+			<point x="249" y="205" type="curve" smooth="yes"/>
+			<point x="240" y="193"/>
+			<point x="220" y="168"/>
+			<point x="236" y="126" type="curve" smooth="yes"/>
+			<point x="247" y="96"/>
+			<point x="271" y="71"/>
+			<point x="310" y="71" type="curve" smooth="yes"/>
+			<point x="384" y="71" type="line"/>
+			<point x="379" y="0" type="line"/>
 		</contour>
 	</outline>
-	<anchor name="Bottom" x="450" y="0"/>
-	<anchor name="DotBelow" x="449" y="-20"/>
+	<anchor name="Bottom" x="449" y="0"/>
+	<anchor name="DotBelow" x="448" y="-20"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-20</string>
+				<string>2026-12-04</string>
 				<key>glyph</key>
-				<string>289440a70bfc</string>
+				<string>6e430aaef959</string>
 				<key>review</key>
-				<string>proofs/2026-11/smallcap-overshoot-BoldItalic-2026-11-20.pdf</string>
-			</dict>
-			<key>org.myiadidot.drawn</key>
-			<dict>
-				<key>date</key>
-				<string>2026-11-08</string>
-				<key>source</key>
-				<string>314d0d308357</string>
-				<key>why</key>
-				<string>sheared about the baseline to lean as a.sc (Old Standard's Λ Δ leaned 30-34 degrees)</string>
+				<string>proofs/2026-12/bi-drawn-audit-2026-12-04.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
