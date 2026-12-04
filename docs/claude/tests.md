@@ -60,7 +60,12 @@ Moved from CLAUDE.md (its ground rules apply).
   stderr warnings), so proofs and caches agree across shells. Compiled test
   fonts (`scripts/font_builds.py`) are cached under
   `$XDG_CACHE_HOME/myiadidot/compiled` (`MYIA_COMPILED_CACHE`), shared by
-  `validate_snapshot.py` runs.
+  `validate_snapshot.py` runs. Default concurrency is `JOBS=8` / `MYIA_JOBS=8`
+  (raised from 4 on 2026-12-04, T13), `make generate` normalizes only the
+  generated UFOs in parallel, and `tests/test_only.py` runs 3 combined sample
+  `--only` runs (tier 2) on every commit while the 25 single-glyph runs
+  (tier 3) run on `make only-check`, CI, or pre-commit when `only.py`,
+  `only_run.py`, or a generator's `main()` changes.
 - The post-commit hook rebuilds the proofs (`make proof`) in the
   background after commits touching sources, scripts or proofs/: the
   commit built is in `build/proofs/built-from`, the output in

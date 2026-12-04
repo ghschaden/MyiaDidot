@@ -171,7 +171,7 @@ The generator's own `main`, with three changes, each behind
 
 Nothing else differs: the same passes in the same order on fewer glyphs.
 No pass is skipped for speed. One process unless `MYIA_JOBS` is given
-(the four-core limit counts this run with whatever else is going).
+(the eight-core limit counts this run with whatever else is going).
 
 ### Putting it together
 
@@ -402,3 +402,9 @@ missing edges, all in `only.py`: `serbian_gje` and `serbian_bars` read imacron, 
 hyphen a b O s i k z t T m W e Q ь т г Ƈ ǥ ú ǜ c x r p g ɸ $ Α come out exact in the Italic
 (tests: the 13 of `test_italic_only_...`). Not tried in any style: figures (`zero` is a measure,
 so a figure asked for is refused), the Greek and the less common Latin.
+
+Since 2026-12-04 (T13): `tests/test_only.py` runs tier 2 as the 3 combined sample runs (one per
+generated style) on every commit, and gates the 25 individual single-glyph runs as tier 3 behind
+`make only-check`, CI (`ONLY_SINGLES=1` / `CI=true`), or pre-commit when `scripts/only.py`,
+`scripts/only_run.py`, or `def main()` of `make_bold.py` / `make_italic.py` changes
+(`tools/git-hooks/rerun_plan.py only-singles`).

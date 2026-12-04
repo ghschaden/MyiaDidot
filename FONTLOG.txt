@@ -26,6 +26,26 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-04 Tooling: JOBS=8, parallel normalize, and test_only tier 2/3 split (T13)
+  Completed T13 (moved from TODO.md to the appendix of finished steps) with no
+  changes to font outputs:
+  - Default worker concurrency raised from 4 to 8 (`JOBS ?= 8` in `Makefile`,
+    `MYIA_JOBS` default 8 in `scripts/make_bold.py` and
+    `tools/git-hooks/run-checks`; `CLAUDE.md`, `VENV-HOWTO.md`,
+    `docs/claude/only.md` and `docs/claude/tests.md` updated).
+  - `make normalize` runs `ufonormalizer -m` in parallel over `NORMALIZE_UFOS`
+    (all four UFOs by default), and `make generate` passes only the generated
+    `GEN_STYLES` UFOs (skipping the untouched Regular).
+  - `tests/test_only.py`: consolidated the 25 single-glyph `--only` subprocess
+    runs into the 3 combined sample runs per generated style (tier 2, every
+    commit; 15-25 s each) and gated the 25 individual single-glyph runs as
+    tier 3 (`make only-check`, CI via `ONLY_SINGLES=1` / `CI=true`, and
+    automatically in `tools/git-hooks/pre-commit` via
+    `tools/git-hooks/rerun_plan.py only-singles` when `scripts/only.py`,
+    `scripts/only_run.py`, or `def main()` of `make_bold.py` /
+    `make_italic.py` changes, ignoring comments and docstrings). Added unit
+    tests in `tests/test_only.py` and `tests/test_rerun_plan.py`.
+
 2026-12-03 All styles: remaining 51 self-crossing contours resolved (0 cross left)
   Follow-up to 2cc03533 (glyph_lint.py cross): all 51 remaining self-crossing
   contours across Regular (20), Italic (23), Bold (2 drawn) and Bold Italic (6)
@@ -6820,6 +6840,30 @@ From "Next, in this order (the designer, 2026-12-03)" (2026-12-03):
       reads h's free ascender stem with BOLD_TH_REACH=46, and glyph_lint.py
       `cross` enforces the shrinking lists across all four styles (Regular
       20, Italic 23, Bold Italic 6, Bold 2 hand-drawn uni028B and uni2113).
+
+From "Tooling track" (2026-12-04):
+- [x] T13. Remaining iteration speedups (2026-12-03; after the stroke
+      cache's `stroke_geom` split, locale-free `toolchain()` + per-style
+      `stale.py` proofs, and shared `$XDG_CACHE_HOME/myiadidot/compiled`
+      cache):
+      - [x] Raise default `JOBS` / `MYIA_JOBS` from 4 to 8 (`Makefile`,
+            `scripts/make_bold.py`, `tools/git-hooks/run-checks`,
+            `CLAUDE.md`): the 4-core cap dates from 2026-11-03 when two
+            worktrees ran side by side (`MyiaDidot-shapes` is paused/gone,
+            machine has 12 cores / 31 GB RAM); also parallelize
+            `make normalize` across only the generated UFOs during
+            `make generate`.
+      - [x] Consolidate `tests/test_only.py`'s 25 per-glyph `--only`
+            subprocess runs (6 Bold, 6 Bold Italic, 13 Italic) into the
+            3 combined sample runs per style specified in
+            `docs/claude/only.md` (tier 2, every commit), moving the
+            individual single-glyph runs to tier 3 (`make only-check`,
+            CI, or when `only.py` / `only_run.py` / generator `main`
+            changes).
+      Done 2026-12-04 (ChangeLog, the same day): JOBS=8, parallel
+      NORMALIZE_UFOS in `Makefile`, tier 2 combined runs + tier 3 gated
+      via `ONLY_SINGLES` / `CI`, `make only-check`, and `rerun_plan.py
+      only-singles` in `pre-commit`.
 
 
 Acknowledgements

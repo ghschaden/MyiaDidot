@@ -67,6 +67,8 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1
       - run: .venv/bin/ruff check --output-format github .
       - run: .venv/bin/pytest -q --durations=15
+        env:
+          ONLY_SINGLES: "1"
       - name: build all styles (OTF, TTF, WOFF2; hinted and with STAT, as make builds them)
         run: make fonts
       - name: audit OpenType features

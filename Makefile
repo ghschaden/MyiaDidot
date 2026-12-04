@@ -17,7 +17,7 @@ WOFF2 := $(patsubst sources/%.ufo,fonts/webfonts/%.woff2,$(UFOS))
 UFO_FILES = $$(shell find sources/$$*.ufo -type f)
 .SECONDARY:
 
-.PHONY: all setup oldstand test lint test-data fonts otf ttf webfonts release compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only check-regular precommit
+.PHONY: all setup oldstand test lint test-data fonts otf ttf webfonts release compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only only-check check-regular precommit
 
 all: fonts
 
@@ -27,8 +27,8 @@ setup:
 	@echo "git hooks installed (tools/git-hooks: pre-commit runs the tests, post-commit rebuilds the proofs)"
 
 # one test or validation run at a time across all working copies
-# (worktrees), at most JOBS cores each (review: 4, 2026-11-03)
-JOBS ?= 4
+# (worktrees), at most JOBS cores each (8, 2026-12-04; was 4 while two worktrees ran)
+JOBS ?= 8
 export MYIA_JOBS = $(JOBS)
 VALIDATE_LOCK = $(shell cd "$$(git rev-parse --git-common-dir)" && pwd)/myia-validate.lock
 
@@ -291,7 +291,7 @@ generate-styles:
 	@$(PY) scripts/progress.py step generate 3 "Bold Italic small caps"
 	$(if $(call gen_has,BoldItalic),$(PY) scripts/smallcaps.py sources/$(FAMILY)-BoldItalic.ufo,@true)
 	@$(PY) scripts/progress.py step generate 4 "normalize"
-	$(MAKE) normalize
+	$(MAKE) normalize NORMALIZE_UFOS="$(patsubst %,sources/$(FAMILY)-%.ufo,$(GEN_STYLES))"
 	@if find sources -iname '*conflict*' | grep -q .; then \
 	    echo "sync conflicts in sources/:"; find sources -iname '*conflict*'; exit 1; fi
 	@$(PY) scripts/stale.py stamp $(GEN_STYLES) $(if $(KEEP_DRAFTS),--no-proof)
@@ -324,6 +324,10 @@ _only:
 	@$(PY) scripts/progress.py step only 3 "$(STYLE): sheet"
 	rc=0; $(PY) scripts/only_sheet.py $(STYLE) $(GLYPHS) --source $(ONLY_SOURCE) --new $(ONLY_OUT) || rc=$$?; $(PY) scripts/progress.py end only; exit $$rc
 
+only-check:
+	@$(PY) scripts/progress.py begin only-check 1; $(PY) scripts/progress.py step only-check 1 "pytest test_only (tier 3)"
+	rc=0; ONLY_SINGLES=1 flock $(VALIDATE_LOCK) .venv/bin/pytest -n $(JOBS) tests/test_only.py || rc=$$?; $(PY) scripts/progress.py end only-check; exit $$rc
+
 reproduce:
 	@$(PY) scripts/progress.py begin reproduce 1; $(PY) scripts/progress.py step reproduce 1 "Italic Bold BoldItalic"
 	rc=0; flock $(VALIDATE_LOCK) $(PY) scripts/check_reproducible.py || rc=$$?; $(PY) scripts/progress.py end reproduce; exit $$rc
@@ -336,8 +340,11 @@ pairs: $(OTF)
 	done
 	@echo "reports: build/quality/pairs-*.txt"
 
+NORMALIZE_UFOS ?= $(UFOS)
 normalize:
-	for u in $(UFOS); do .venv/bin/ufonormalizer -m $$u || exit 1; done
+	pids=""; rc=0; \
+	for u in $(NORMALIZE_UFOS); do .venv/bin/ufonormalizer -m $$u & pids="$$pids $$!"; done; \
+	for p in $$pids; do wait $$p || rc=1; done; exit $$rc
 
 # --- one-off import (overwrites the source UFO!) -------------------------
 

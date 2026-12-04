@@ -54,7 +54,7 @@ Details by topic, read the one the task touches:
   indefinitely (2026-11-14); its working copy is gone. Stay on `main`, and
   leave that branch and any merging of it to the designer.
   `make test` / `make reproduce` and the commit checks take one lock
-  (4 cores at most: `JOBS`/`MYIA_JOBS`; your own parallel runs too).
+  (8 cores at most: `JOBS`/`MYIA_JOBS`; your own parallel runs too).
 - The working copy is no longer file-synced (T1, 2026-11-22; git is the
   sync). Until 2026-12-22 still run `scripts/sync_check.py` after big
   generation runs; if a month passes with no finding, the check and this

@@ -181,24 +181,6 @@ alongside, each when the phase that needs it comes up.
       it, the accepted ones as a list that only shrinks, as the curvature
       runs. Run it again first: the recipe families of 2026-11-27 to 12-01
       mended some (Ɲ's hook, the tails, the currency lines).
-- [ ] T13. Remaining iteration speedups (2026-12-03; after the stroke
-      cache's `stroke_geom` split, locale-free `toolchain()` + per-style
-      `stale.py` proofs, and shared `$XDG_CACHE_HOME/myiadidot/compiled`
-      cache):
-      - [ ] Raise default `JOBS` / `MYIA_JOBS` from 4 to 8 (`Makefile`,
-            `scripts/make_bold.py`, `tools/git-hooks/run-checks`,
-            `CLAUDE.md`): the 4-core cap dates from 2026-11-03 when two
-            worktrees ran side by side (`MyiaDidot-shapes` is paused/gone,
-            machine has 12 cores / 31 GB RAM); also parallelize
-            `make normalize` across only the generated UFOs during
-            `make generate`.
-      - [ ] Consolidate `tests/test_only.py`'s 25 per-glyph `--only`
-            subprocess runs (6 Bold, 6 Bold Italic, 13 Italic) into the
-            3 combined sample runs per style specified in
-            `docs/claude/only.md` (tier 2, every commit), moving the
-            individual single-glyph runs to tier 3 (`make only-check`,
-            CI, or when `only.py` / `only_run.py` / generator `main`
-            changes).
 
 ### Tools the phases need (made in their phase, listed here to see them together)
 

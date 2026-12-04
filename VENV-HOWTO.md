@@ -60,7 +60,7 @@ After a `git pull` that changed `uv.lock`, run `uv sync` again.
 
 ```sh
 make otf                  # the four OTFs in fonts/otf
-make test                 # the suite (a few minutes, 4 cores at most: JOBS)
+make test                 # the suite (a few minutes, 8 cores at most: JOBS)
 make reproduce            # the generated styles match what the generators make
 ```
 
@@ -73,5 +73,5 @@ All three should pass on a clean checkout of `main`.
   `gpg.format ssh` and `user.signingkey` for the new machine.
 - The Claude Code plugin (optional): `claude plugin install
   myia-didot@myia-didot` (CONTRIBUTING.md).
-- Max 4 cores for generation and tests together (`JOBS`/`MYIA_JOBS`, 4 by
+- Max 8 cores for generation and tests together (`JOBS`/`MYIA_JOBS`, 8 by
   default).

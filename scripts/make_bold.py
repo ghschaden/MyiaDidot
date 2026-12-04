@@ -167,7 +167,7 @@ from style_write import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-JOBS = int(os.environ.get("MYIA_JOBS", "4"))  # processes at most (the project's limit: 4, 2026-11-03)
+JOBS = int(os.environ.get("MYIA_JOBS", "8"))  # processes at most (8, 2026-12-04; was 4 while two worktrees ran)
 # a turned, mirrored or flipped letter is its base moved when this share of
 # the base's spans is its own (follow_bases); for one letter, less: the
 # Italic's ʁ has its bowl's inside redone (bowl_counters), r.sc's stands as

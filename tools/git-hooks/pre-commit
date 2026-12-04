@@ -59,7 +59,15 @@ staged=$(git write-tree)
 head=$(git rev-parse HEAD)
 # Tool upgrades invalidate a cached pass even when source files are unchanged.
 toolchain=$(.venv/bin/python -I -c 'import sys; sys.path.insert(0, "scripts"); from build_support import json_digest, toolchain; print(json_digest(toolchain()))') || exit 1
-key=$(printf '%s %s %s %s\n' "$staged" "$repro" "$head" "$toolchain" | git hash-object --stdin)
+# Tier 3 single-glyph --only tests run when only.py, only_run.py, or a
+# generator's main() changed (or when ONLY_SINGLES=1 is set explicitly).
+only_singles=0
+if [ -n "${ONLY_SINGLES:-}" ] && [ "${ONLY_SINGLES}" != 0 ]; then
+    only_singles=1
+elif .venv/bin/python -I tools/git-hooks/rerun_plan.py only-singles "$head" "$staged" 2>/dev/null | grep -qx 1; then
+    only_singles=1
+fi
+key=$(printf '%s %s %s %s %s\n' "$staged" "$repro" "$head" "$toolchain" "$only_singles" | git hash-object --stdin)
 
 if [ -n "$MYIA_RECHECK" ]; then
     rm -f "$state/$key.pass" "$state/$key.fail" "$state"/*.meta
@@ -108,7 +116,10 @@ else
     if [ -n "$select" ]; then
         echo "pre-commit: only baselines or test modules changed since a checked tree: running $(wc -l < "$select") test selections, not the whole suite" >&2
     fi
-    CHECKS_SELECT="$select" CHECKS_TOOLCHAIN="$toolchain" \
+    if [ "$only_singles" = 1 ]; then
+        echo "pre-commit: tier 3 single-glyph --only checks enabled" >&2
+    fi
+    CHECKS_SELECT="$select" CHECKS_TOOLCHAIN="$toolchain" ONLY_SINGLES="$only_singles" \
         setsid sh tools/git-hooks/run-checks "$state" "$key" "$repro" "$staged" "$head" </dev/null >/dev/null 2>&1 &
     i=0
     while [ ! -f "$state/$key.pid" ] && [ $i -lt 50 ]; do sleep 0.1; i=$((i + 1)); done

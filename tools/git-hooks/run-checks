@@ -11,7 +11,7 @@ root=${5:-}
 if [ "${4:-}" != --inside ]; then
     echo $$ > "$state/$key.pid"
     # one validation at a time on this machine, whichever working copy
-    # (worktree) it is for: each uses up to 4 cores (pytest -n 4, MYIA_JOBS)
+    # (worktree) it is for: each uses up to 8 cores (pytest -n 8, MYIA_JOBS)
     lock="$(cd "$(git rev-parse --git-common-dir)" && pwd)/myia-validate.lock"
     root=$(pwd)  # (here $5 is HEAD: the working copy is where the hook started)
     if flock "$lock" .venv/bin/python -I scripts/validate_snapshot.py --tree "$4" --head "$5" -- \
@@ -46,7 +46,7 @@ checks() {
         set --
     fi
     prog step commit 1 "tests"
-    if ! .venv/bin/pytest -q -n "${MYIA_JOBS:-4}" -p no:cacheprovider "$@"; then
+    if ! .venv/bin/pytest -q -n "${MYIA_JOBS:-8}" -p no:cacheprovider "$@"; then
         echo
         echo "pre-commit: tests failed; commit aborted."
         echo "  Fix the cause, or if the change is intended, update the baselines:"

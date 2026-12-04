@@ -3,6 +3,7 @@ with --out, never into sources/. No generator is run whole here: make
 reproduce holds the run's result on every commit, and --out only moves
 where it is written."""
 
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -75,70 +76,92 @@ def test_sheet_words():
     assert only_sheet.characters(font, ["n", "aacute", "f_f"])[:2] == ["n", "á"]
 
 
-# stage B, tier 2 (docs/claude/only.md): the Bold's `--only` makes what it is
-# asked for exactly as the whole run did, and what it holds but was not asked
-# for comes out as committed. The Bold Italic's, below, the same with the Italic's
-# own finishing passes (finalization.absent: a pass goes on without a glyph the run
-# does not hold).
-@pytest.mark.parametrize("asked", [["a"], ["b"], ["O"], ["e"], ["T", "hyphen"], ["gravecomb"]])
+def _run_singles(env=None):
+    env = os.environ if env is None else env
+    val = env.get("ONLY_SINGLES")
+    if val is not None:
+        return val.lower() not in ("", "0", "false", "no")
+    return env.get("CI", "").lower() == "true"
+
+
+RUN_SINGLES = _run_singles()
+TIER3 = pytest.mark.skipif(
+    not RUN_SINGLES,
+    reason="tier 3 single-glyph --only checks (run via make only-check, CI, or ONLY_SINGLES=1)",
+)
+
+BOLD_SINGLES = [["a"], ["b"], ["O"], ["e"], ["T", "hyphen"], ["gravecomb"]]
+BOLD_ITALIC_SINGLES = [["hyphen"], ["a"], ["T"], ["m"], ["uni044C"], ["y"]]
+ITALIC_SINGLES = [["hyphen"], ["a"], ["T"], ["m"], ["W"], ["uni044C"], ["y"], ["e"], ["b"],
+                  ["Q"], ["uni0442"], ["Alpha"], ["t"]]
+
+
+def _assert_only_matches_committed(script, source_ufo, target_ufo, asked, tmp_path, timeout=900):
+    out = tmp_path / target_ufo
+    before = subprocess.run(["git", "status", "--porcelain", "sources", "tests/data"], cwd=ROOT,
+                            capture_output=True, text=True).stdout
+    r = subprocess.run([PY, "-I", str(ROOT / "scripts" / script), str(ROOT / "sources" / source_ufo),
+                        str(ROOT / "sources" / target_ufo), "--only", *asked, "--out", str(out)],
+                       capture_output=True, text=True, timeout=timeout)
+    assert r.returncode == 0, r.stdout[-800:] + r.stderr[-800:]
+    assert "come out as committed" in r.stdout
+    from check_reproducible import differences
+
+    lines = [ln for ln in differences(ufoLib2.Font.open(out), ufoLib2.Font.open(ROOT / "sources" / target_ufo))
+             if ln.startswith("glyph ")]
+    assert not lines, lines[:5]
+    after = subprocess.run(["git", "status", "--porcelain", "sources", "tests/data"], cwd=ROOT,
+                           capture_output=True, text=True).stdout
+    assert before == after
+
+
+def test_run_singles_env():
+    assert not _run_singles({})
+    assert _run_singles({"CI": "true"})
+    assert _run_singles({"ONLY_SINGLES": "1"})
+    assert not _run_singles({"ONLY_SINGLES": "0", "CI": "true"})
+
+
+# stage B, tier 2 (docs/claude/only.md): one combined sample run per generated
+# style on every commit: what is asked for comes out as the whole run made it,
+# and what is read but not asked for comes out as committed.
+def test_bold_only_sample_makes_the_glyphs_as_committed(tmp_path):
+    _assert_only_matches_committed("make_bold.py", "MyiaDidot-Regular.ufo", "MyiaDidot-Bold.ufo",
+                                   [g for grp in BOLD_SINGLES for g in grp], tmp_path, timeout=300)
+
+
+def test_bold_italic_only_sample_makes_the_glyphs_as_committed(tmp_path):
+    _assert_only_matches_committed("make_bold.py", "MyiaDidot-Italic.ufo", "MyiaDidot-BoldItalic.ufo",
+                                   [g for grp in BOLD_ITALIC_SINGLES for g in grp], tmp_path, timeout=900)
+
+
+def test_italic_only_sample_makes_the_glyphs_as_committed(tmp_path):
+    _assert_only_matches_committed("make_italic.py", "MyiaDidot-Regular.ufo", "MyiaDidot-Italic.ufo",
+                                   [g for grp in ITALIC_SINGLES for g in grp], tmp_path, timeout=900)
+
+
+# stage B, tier 3 (docs/claude/only.md): each sample glyph asked for alone
+# (finds missing edges that a combined closure masks); run via `make only-check`,
+# CI, or pre-commit when only.py / only_run.py / a generator's main() changes.
+@TIER3
+@pytest.mark.parametrize("asked", BOLD_SINGLES)
 def test_bold_only_makes_the_glyphs_as_committed(asked, tmp_path):
-    out = tmp_path / "MyiaDidot-Bold.ufo"
-    before = subprocess.run(["git", "status", "--porcelain", "sources", "tests/data"], cwd=ROOT,
-                            capture_output=True, text=True).stdout
-    r = subprocess.run([PY, "-I", str(ROOT / "scripts/make_bold.py"), str(ROOT / "sources/MyiaDidot-Regular.ufo"),
-                        str(ROOT / "sources/MyiaDidot-Bold.ufo"), "--only", *asked, "--out", str(out)],
-                       capture_output=True, text=True, timeout=300)
-    assert r.returncode == 0, r.stdout[-800:] + r.stderr[-800:]
-    assert "come out as committed" in r.stdout
-    from check_reproducible import differences
-
-    lines = [ln for ln in differences(ufoLib2.Font.open(out), ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Bold.ufo"))
-             if ln.startswith("glyph ")]
-    assert not lines, lines[:5]
-    after = subprocess.run(["git", "status", "--porcelain", "sources", "tests/data"], cwd=ROOT,
-                           capture_output=True, text=True).stdout
-    assert before == after
+    _assert_only_matches_committed("make_bold.py", "MyiaDidot-Regular.ufo", "MyiaDidot-Bold.ufo",
+                                   asked, tmp_path, timeout=300)
 
 
-@pytest.mark.parametrize("asked", [["hyphen"], ["a"], ["T"], ["m"], ["uni044C"], ["y"]])
+@TIER3
+@pytest.mark.parametrize("asked", BOLD_ITALIC_SINGLES)
 def test_bold_italic_only_makes_the_glyphs_as_committed(asked, tmp_path):
-    out = tmp_path / "MyiaDidot-BoldItalic.ufo"
-    before = subprocess.run(["git", "status", "--porcelain", "sources", "tests/data"], cwd=ROOT,
-                            capture_output=True, text=True).stdout
-    r = subprocess.run([PY, "-I", str(ROOT / "scripts/make_bold.py"), str(ROOT / "sources/MyiaDidot-Italic.ufo"),
-                        str(ROOT / "sources/MyiaDidot-BoldItalic.ufo"), "--only", *asked, "--out", str(out)],
-                       capture_output=True, text=True, timeout=900)
-    assert r.returncode == 0, r.stdout[-800:] + r.stderr[-800:]
-    assert "come out as committed" in r.stdout
-    from check_reproducible import differences
-
-    lines = [ln for ln in differences(ufoLib2.Font.open(out), ufoLib2.Font.open(ROOT / "sources/MyiaDidot-BoldItalic.ufo"))
-             if ln.startswith("glyph ")]
-    assert not lines, lines[:5]
-    after = subprocess.run(["git", "status", "--porcelain", "sources", "tests/data"], cwd=ROOT,
-                           capture_output=True, text=True).stdout
-    assert before == after
+    _assert_only_matches_committed("make_bold.py", "MyiaDidot-Italic.ufo", "MyiaDidot-BoldItalic.ufo",
+                                   asked, tmp_path, timeout=900)
 
 
-@pytest.mark.parametrize("asked", [["hyphen"], ["a"], ["T"], ["m"], ["W"], ["uni044C"], ["y"], ["e"], ["b"],
-                                   ["Q"], ["uni0442"], ["Alpha"], ["t"]])
+@TIER3
+@pytest.mark.parametrize("asked", ITALIC_SINGLES)
 def test_italic_only_makes_the_glyphs_as_committed(asked, tmp_path):
-    out = tmp_path / "MyiaDidot-Italic.ufo"
-    before = subprocess.run(["git", "status", "--porcelain", "sources", "tests/data"], cwd=ROOT,
-                            capture_output=True, text=True).stdout
-    r = subprocess.run([PY, "-I", str(ROOT / "scripts/make_italic.py"), str(ROOT / "sources/MyiaDidot-Regular.ufo"),
-                        str(ROOT / "sources/MyiaDidot-Italic.ufo"), "--only", *asked, "--out", str(out)],
-                       capture_output=True, text=True, timeout=900)
-    assert r.returncode == 0, r.stdout[-800:] + r.stderr[-800:]
-    assert "come out as committed" in r.stdout
-    from check_reproducible import differences
-
-    lines = [ln for ln in differences(ufoLib2.Font.open(out), ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Italic.ufo"))
-             if ln.startswith("glyph ")]
-    assert not lines, lines[:5]
-    after = subprocess.run(["git", "status", "--porcelain", "sources", "tests/data"], cwd=ROOT,
-                           capture_output=True, text=True).stdout
-    assert before == after
+    _assert_only_matches_committed("make_italic.py", "MyiaDidot-Regular.ufo", "MyiaDidot-Italic.ufo",
+                                   asked, tmp_path, timeout=900)
 
 
 def test_a_measure_cannot_be_asked_for_in_a_run():

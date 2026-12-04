@@ -23,6 +23,7 @@ other helper under tests/ and anything outside tests/ give no plan. A
 deleted module drops its earlier failures.
 """
 
+import ast
 import json
 import re
 import subprocess
@@ -31,6 +32,8 @@ from pathlib import Path
 
 STYLES = ("BoldItalic", "Regular", "Italic", "Bold")
 MODULE = re.compile(r"tests/test_[^/]*\.py$")
+ONLY_CORE_FILES = ("scripts/only.py", "scripts/only_run.py")
+GENERATOR_MAIN_FILES = ("scripts/make_bold.py", "scripts/make_italic.py")
 
 
 def git(*args):
@@ -120,6 +123,53 @@ def plan(state, tree, head, toolchain, repro):
     return None
 
 
+def _git_show_optional(rev, path):
+    r = subprocess.run(["git", "show", f"{rev}:{path}"], capture_output=True, text=True, check=False)
+    return r.stdout if r.returncode == 0 else None
+
+
+def _strip_docstrings(node):
+    for n in ast.walk(node):
+        if (isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
+                and n.body and isinstance(n.body[0], ast.Expr)
+                and isinstance(n.body[0].value, ast.Constant)
+                and isinstance(n.body[0].value.value, str)):
+            n.body = n.body[1:]
+    return node
+
+
+def _ast_dump(text, func_name=None):
+    if text is None:
+        return None
+    tree = _strip_docstrings(ast.parse(text))
+    if func_name is not None:
+        funcs = [n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == func_name]
+        return [ast.dump(f) for f in funcs]
+    return ast.dump(tree)
+
+
+def only_singles_needed(head, tree):
+    """True when `tree` vs `head` changes only.py, only_run.py, or def main()
+    in make_bold.py / make_italic.py (comments and docstrings ignored;
+    SyntaxError fails safe to True)."""
+    changed = set(git("diff-tree", "-r", "--name-only", head, tree).split())
+    for path in ONLY_CORE_FILES:
+        if path in changed:
+            try:
+                if _ast_dump(_git_show_optional(head, path)) != _ast_dump(_git_show_optional(tree, path)):
+                    return True
+            except SyntaxError:
+                return True
+    for path in GENERATOR_MAIN_FILES:
+        if path in changed:
+            try:
+                if _ast_dump(_git_show_optional(head, path), "main") != _ast_dump(_git_show_optional(tree, path), "main"):
+                    return True
+            except SyntaxError:
+                return True
+    return False
+
+
 def main():
     cmd, *args = sys.argv[1:]
     if cmd == "record":
@@ -128,6 +178,9 @@ def main():
         out = plan(*args)
         if out:
             print(Path(out).resolve())
+    elif cmd == "only-singles":
+        if only_singles_needed(*args):
+            print("1")
     else:
         sys.exit(f"unknown command {cmd}")
 

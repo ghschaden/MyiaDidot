@@ -118,3 +118,37 @@ def test_plan_test_modules(tmp_path, monkeypatch):
     assert plan_for({"tests/test_helper.py": "def read_list(): return 1\n"}) is None
     assert plan_for({"tests/conftest.py": "b\n"}) is None
     assert plan_for({"tests/test_gate.py": "b\n", "scripts/x.py": "b\n"}) is None
+
+
+def test_only_singles_needed(tmp_path, monkeypatch):
+    """T13: tier 3 single-glyph --only tests run in pre-commit when only.py,
+    only_run.py, or def main() of make_bold.py / make_italic.py changes
+    (ignoring comments and docstrings; SyntaxError fails safe to True)."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    git(repo, "init", "-q")
+    base_files = {
+        "scripts/only.py": '"""doc"""\nROOTS = ["o"]\n',
+        "scripts/only_run.py": "def begin():\n    return 1\n",
+        "scripts/make_bold.py": 'JOBS = 8\ndef helper():\n    return 1\ndef main():\n    """doc"""\n    return helper()\n',
+        "scripts/make_italic.py": "def main():\n    return 1\n",
+        "scripts/other.py": "x = 1\n",
+    }
+    tree(repo, base_files)
+    git(repo, "commit", "-q", "-m", "base")
+    head = git(repo, "rev-parse", "HEAD")
+    monkeypatch.chdir(repo)
+
+    def needed_for(changes):
+        git(repo, "checkout", "-q", "HEAD", "--", ".")
+        return rerun_plan.only_singles_needed(head, tree(repo, changes))
+
+    assert not needed_for({"scripts/other.py": "x = 2\n"})
+    assert not needed_for({"scripts/only.py": '"""updated doc"""\n# comment\nROOTS = ["o"]\n'})
+    assert needed_for({"scripts/only.py": '"""doc"""\nROOTS = ["o", "n"]\n'})
+    assert needed_for({"scripts/only_run.py": "def begin():\n    return 2\n"})
+    # module constant or helper change outside def main(): tier 2 suffices
+    assert not needed_for({"scripts/make_bold.py": 'JOBS = 4\ndef helper():\n    return 2\ndef main():\n    """other"""\n    return helper()\n'})
+    assert needed_for({"scripts/make_bold.py": 'JOBS = 8\ndef helper():\n    return 1\ndef main():\n    return helper() + 1\n'})
+    assert needed_for({"scripts/make_italic.py": "def main():\n    return 2\n"})
+    assert needed_for({"scripts/make_bold.py": "def main(:\n"})
