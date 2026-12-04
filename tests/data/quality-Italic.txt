@@ -20,9 +20,7 @@ a.sc zone 1                      # 2026-10-16 known at the start (quality checks
 ae zone 1                        # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 alpha.sc zone 1                  # 2026-10-16 known at the start (quality checks added): top +5 from 1040
 aogonek.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +5 from 1040
-c.sc kink 1                      # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 350,-13 7.9 degrees
 c.sc slant 1                     # 2026-10-16 known at the start (quality checks added): 10.4 degrees, not 15.2
-c.sc smooth 1                    # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Italic); a few units of extreme moved, neighbours kept: 593,1059 2.1 degrees
 d weight 1                       # 2026-10-16 known at the start (quality checks added): at 442 stem 171 against 195
 delta.sc stroke 1                # 2026-11-08 italic Λ Δ λ.sc δ.sc sheared to lean as A: diagonal letters' weight, as A V a.sc v.sc: sc 169 against 194 (0.87, lighter)
 dollar smooth 1                  # 2026-10-21 Italic reweighted and tightened: 762,535 2.3 degrees
@@ -135,7 +133,6 @@ uni0251.sc stroke 1              # stroke weights against the kind's (scripts/qu
 uni0251.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +5 from 1040
 uni0252 zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +23 from 884
 uni0253.sc kink 2                # 2026-11-10: Italic n a e o s g redrawn onto clean nodes and what follows them; stems run straight into their serifs (stem_joins); bowls redone as two curves (bowl_counters); approved on the sheets of
-uni0254.sc kink 1                # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 549,-13 6.6 degrees
 uni0254.sc slant 1               # italic small caps derived after the italic small caps, not from the Regular's (make_italic.py); derived checks: stem guard 25, no style test for twin: 19.8 degrees, not 15.2
 uni025E zone 1                   # 2026-10-16 known at the start (quality checks added): bottom +7 from -23
 uni025F stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 157 against 183 (0.86, lighter)

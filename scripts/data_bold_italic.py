@@ -35,8 +35,12 @@ ITALIC_BOLD_HEAVIER = {"z": 1.15,
                        # diagonal stood 1.28 of h.sc, N's 0.77); o.sc and q.sc
                        # lowered 1.15 -> 1.04 once widened from redrawn O/Q
                        # (2026-12-04: holds BI o.sc stem at 312.2 ~ 312.9 so
-                       # derived small caps stay steady)
-                       "o.sc": 1.04, "c.sc": 1.15, "g.sc": 1.15, "q.sc": 1.04,
+                       # derived small caps stay steady); c.sc and g.sc dropped
+                       # (2026-12-04, proofs/2026-12/sc-cg-2026-12-04.pdf: built
+                       # from redrawn C/G, plain stroking lands at 315/319
+                       # beside o.sc 313 and d.sc 311, removing g.sc's darker
+                       # stroke finding)
+                       "o.sc": 1.04, "q.sc": 1.04,
                        "x.sc": 1.6, "z.sc": 1.32}
 # Bold Italic derived letters by strokes not joined to their base after
 # (follow_bases): the same Italic strokes give the same base, the join
@@ -71,7 +75,13 @@ ITALIC_BOLD_JOINS = {"ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 24
                      # runs on: through it, min_turn 0; down to 150 with tiny 24
                      # the 16-unit stub in the loop's closed counter went but
                      # the loop's foot ran 14 units past its extreme)
-                     "ʂ": (-110, 60, 25, 16, 1, True), "Ʝ": (340, 520, 25, 16, 0, True)}
+                     "ʂ": (-110, 60, 25, 16, 1, True), "Ʝ": (340, 520, 25, 16, 0, True),
+                     # g.sc / ǥ.sc (2026-12-04): plain stroking leaves a 12-unit
+                     # stub on the spur's left edge (848,84->96), and pathops.UNION
+                     # splits ǥ.sc's upright top-right terminal x-extreme; refit
+                     # right of x=800/850 only so the bowl and left arch stay untouched
+                     "g.sc": (75, 105, 25, 10, 1, False, 800),
+                     "ǥ.sc": ((965, 1055, 25, 10, 0, False, 850), (75, 105, 25, 10, 1, False, 800))}
 # Bold Italic letters still emboldened by weight: a repair after matches
 # that outline's points (to redo on the stroked outline)
 ITALIC_BOLD_BY_POINTS = {
@@ -374,6 +384,26 @@ def spur_terminal_right(l, r, t):
                        "sweep": 200, "ball": 85, "t": (53, 45), "lead": 10}, (0, 0), (1, 1, 0, 0))])
 
 
+def spur_terminal_c_sc(l, r, t):
+    """ƈ.sc (2026-12-04): rising stroke and concave terminal taper read from
+    c.sc's upper-right terminal at y=1000 (upright frame), running along its
+    right-edge slope (-0.0904) into the curl at y=1110."""
+    r935 = r + (1000 - 935) * 0.0904
+    r1110 = r - (1110 - 1000) * 0.0904
+    cx0 = round(r935 - 26.5)
+    cx1 = round(r1110 - 26.5)
+    rx = round(r1110)
+    lx = round(l)
+    return ([(round(r - 22), 957, 10000, 10000), (lx, 980, cx1, 10000)],
+            [("line", ((cx0, 935), (cx1, 1110), 53), (0, 0), (1, 1, 0, 0)),
+             ("poly", [(lx, 900), (rx, 900), (rx, 1110), (cx1 - 27, 1110),
+                       ((cx1 - 27, 1040), (round((lx + cx1 - 27) / 2), 990), (lx, 980))],
+              (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", cx1, 1110, 53), "dir": 90, "turn": "cw", "r": (130, 115),
+                       "sweep": 200, "ball": 66, "t": (53, 45), "lead": 10},
+              (0, 0), (1, 1, 0, 0))])
+
+
 def bar_t_left(l, r, t):
     """Ƭ (family 5): T's bar (read upward at x 500) run on left at its own
     weight from its centre, the stub of its top-left serif cut away up to
@@ -636,13 +666,7 @@ ITALIC_BOLD_RECIPES = {
     # its flat top was a shelf beside the stroke. The stroke's foot 14 to
     # the right, along the terminal's edge (upright, it leans 4.5 degrees):
     # plumb, the edges met at a 3.1-degree kink
-    "ƈ.sc": ("attach", "c.sc", ("s", [(1073, 957, 10000, 10000), (944, 980, 1083, 10000)],
-                                [("line", ((1097, 935), (1083, 1110), 53), (0, 0), (1, 1, 0, 0)),
-                                 ("poly", [(944, 900), (1110, 900), (1110, 1110), (1056, 1110),
-                                           ((1056, 1040), (1000, 990), (944, 980))], (0, 0), (1, 1, 0, 0)),
-                                 ("curl", {"at": ("pt", 1083, 1110, 53), "dir": 90, "turn": "cw", "r": (130, 115),
-                                           "sweep": 200, "ball": 66, "t": (53, 45), "lead": 10},
-                                  (0, 0), (1, 1, 0, 0))])),
+    "ƈ.sc": ("attach", "c.sc", Stroke("c.sc", 1000, spur_terminal_c_sc, frame="s")),
     # Ƙ Ƴ: the arm cut below its flare into the serif (its own width there),
     # running on in its own direction; Ʋ: U's right stem.
     # 2026-11-12 ("the arm leading to the hook is not good"; version C of

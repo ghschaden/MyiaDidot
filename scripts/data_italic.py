@@ -113,14 +113,17 @@ SC_DRAFTED = {"ɑ.sc", "ɂ.sc", "ʒ.sc", "ʊ.sc", "ʋ.sc", "ꞵ.sc", "ƙ.sc",
               "ƒ.sc"}
 # small caps the Italic makes from its own capitals where FontForge's
 # draft was faulty, before derive.py's recipes (those made of them follow:
-# ǥ.sc, ɢ): g.sc's counter ran straight down its left side into a corner
-# (G's is round); ɦ.sc (ITALIC_RECIPES) notched where its hook met the stem
+# ɔ.sc, ȼ.sc, ǥ.sc, ɢ): c.sc's inner curve flattened and kinked at the
+# bottom (C's is round; 2026-12-04, proofs/2026-12/sc-cg-2026-12-04.pdf);
+# g.sc's counter ran straight down its left side into a corner (G's is
+# round); ɦ.sc (ITALIC_RECIPES) notched where its hook met the stem
 # s.sc n.sc є.sc ϟ.sc: as_capitals could not bring the draft's main stroke
 # to its capital's weight (s.sc's spine 0.65 of h.sc against S's 0.99,
 # n.sc's diagonal 0.63 against N's 0.84, є.sc 0.83 against Є's 1.07, ϟ.sc's
 # bar 0.91; the weighting thickened their bowls and serifs, not that
 # stroke): made from the capital, which has it, at the draft's side bearings
-ITALIC_SC_RECIPES = [("g.sc", "enlarge", "G", ("O", "o.sc")),
+ITALIC_SC_RECIPES = [("c.sc", "enlarge", "C", ("O", "o.sc")),
+                     ("g.sc", "enlarge", "G", ("O", "o.sc")),
                      ("s.sc", "enlarge", "S", ("O", "o.sc")),
                      ("n.sc", "enlarge", "N", ("O", "o.sc")),
                      ("є.sc", "enlarge", "Є", ("O", "o.sc")),

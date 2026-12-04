@@ -479,13 +479,6 @@ change to an Italic base.
       - 36 places a near-straight curve running into a turn (radius 3000
         and more on one side): no fault, the ratio means nothing there.
 
-- [ ] Bold Italic `c.sc` (noted by the designer 2026-12-04 on
-      `proofs/2026-12/sc-rounds-omega-2026-12-04.pdf`): its inner curve
-      reads slightly flat/unround beside the widened `o.sc` (Italic `c.sc`
-      is still a FontForge small-cap draft and Bold Italic `c.sc` still
-      carries `ITALIC_BOLD_HEAVIER = 1.15`, stem 338 vs `o.sc`/`d.sc`
-      311–312; check `c.sc` from redrawn `C` + `ITALIC_BOLD_HEAVIER` as
-      done for `o.sc`/`q.sc`).
 - [ ] s_p's outline moved with the t-bar commit (c461b1de, advance +1):
       looked at when the Bold Italic's ligatures are next.
 - [ ] What the Bold decided in phase 7 carried over as measures, not

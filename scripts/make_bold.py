@@ -133,6 +133,7 @@ from data_bold_italic import (
     loop_z,  # noqa: F401  (family 7's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     run_b_serif,  # noqa: F401  (Ꞵ's Run recipe, read through ITALIC_BOLD_RECIPES)
     spur_terminal,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
+    spur_terminal_c_sc,  # noqa: F401  (ƈ.sc's Stroke recipe, read through ITALIC_BOLD_RECIPES)
     spur_terminal_right,  # noqa: F401  (family 5's Stroke recipes, read through ITALIC_BOLD_RECIPES)
     tenge_line,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)
     tugrik_bars,  # noqa: F401  (family 8's Lines recipes, read through ITALIC_BOLD_RECIPES)

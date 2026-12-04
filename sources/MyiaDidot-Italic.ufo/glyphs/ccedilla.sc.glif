@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="ccedilla.sc" format="2">
-	<advance width="1146"/>
+	<advance width="1100"/>
 	<outline>
 		<component base="c.sc"/>
-		<component base="Cedilla" xOffset="79" yOffset="122"/>
+		<component base="Cedilla" xOffset="47" yOffset="122"/>
 	</outline>
-	<anchor name="Top" x="737" y="1156"/>
-	<anchor name="Acute" x="732" y="1136"/>
-	<anchor name="Grave" x="732" y="1136"/>
-	<anchor name="Dotaccent" x="742" y="1176"/>
-	<anchor name="TopCap" x="745" y="1186"/>
-	<anchor name="Bottom" x="486" y="0"/>
-	<anchor name="DotBelow" x="481" y="-20"/>
-	<anchor name="Cedilla" x="486" y="0"/>
+	<anchor name="Top" x="726" y="1156"/>
+	<anchor name="Acute" x="721" y="1136"/>
+	<anchor name="Grave" x="721" y="1136"/>
+	<anchor name="Dotaccent" x="731" y="1176"/>
+	<anchor name="TopCap" x="734" y="1186"/>
+	<anchor name="Bottom" x="454" y="0"/>
+	<anchor name="DotBelow" x="448" y="-20"/>
+	<anchor name="Horn" x="917" y="921"/>
+	<anchor name="Cedilla" x="454" y="0"/>
 </glyph>

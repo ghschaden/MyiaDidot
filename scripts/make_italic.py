@@ -1027,6 +1027,14 @@ def enlarged(font, up, ch, op, source, band, name):
     w = case_weight(up, up[name])
     if w:
         reweight(up, name, w)
+    # derive.enlarge copies dst_ref's anchors (o.sc lacks Cedilla); if source
+    # has Cedilla (C -> c.sc), place it at the enlarged glyph's Bottom anchor
+    if (source in up and any(a.name == "Cedilla" for a in up[source].anchors)
+            and not any(a.name == "Cedilla" for a in up[name].anchors)):
+        for a in up[name].anchors:
+            if a.name == "Bottom":
+                up[name].appendAnchor({"name": "Cedilla", "x": a.x, "y": a.y})
+                break
 
 
 def exit_face(glyph):

@@ -97,17 +97,19 @@ def split_extremes(contour, min_t=0.02):
     return was
 
 
-def _rejoin(points, was):
+def _rejoin(points, was, keep=()):
     """points with each curve split_extremes split, and left whole, joined
-    again: between two of its own on-curve points only split ones"""
+    again: between two of its own on-curve points only split ones (excluding
+    any split indices listed in keep)."""
     on = [i for i, p in enumerate(points) if p.type]
     n = len(points)
     drop, put = set(), {}
     for k, i in enumerate(on):
-        if points[i].name == SPLIT:
+        if points[i].name == SPLIT and i not in keep:
             continue
         m = 1
-        while points[on[(k + m) % len(on)]].name == SPLIT and m < len(on):
+        while (points[on[(k + m) % len(on)]].name == SPLIT
+               and on[(k + m) % len(on)] not in keep and m < len(on)):
             m += 1
         j = on[(k + m) % len(on)]
         key = ((points[i].x, points[i].y), (points[j].x, points[j].y))
@@ -188,11 +190,17 @@ def replace(wide, bold, start, end):
     if len(wide.contours) != 1 or len(bold.contours) != 1:
         raise ValueError("italic_inside: one contour each")
     wc, bc = wide.contours[0], bold.contours[0]
-    split_extremes(wc)
+    was_w = split_extremes(wc)
     was = split_extremes(bc)
     (wk, wstep), (bk, bstep) = anchors(wc, start, end), anchors(bc, start, end)
     if wstep != bstep or len(wk) != len(bk):
         raise ValueError("italic_inside: the runs do not match")
+    # Rejoin non-anchor splits on wc before piece-wise affine mapping (affine
+    # scaling commutes with Bézier subdivision, so keeping extra splits like
+    # g.sc's upright jaw extreme only leaves short rounded segments that kink).
+    anchor_pts = [wc.points[k] for k in wk]
+    wc.points[:] = _rejoin(wc.points, was_w, keep=set(wk))
+    wk = [wc.points.index(p) for p in anchor_pts]
     if wstep == -1:  # both walked in the contour's own order
         wk, bk = wk[::-1], bk[::-1]
     wpts, bpts = wc.points, bc.points

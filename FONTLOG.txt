@@ -26,6 +26,48 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-04 Phase 8: Italic & Bold Italic c.sc rebuilt from redrawn C and g.sc/c.sc weight aligned
+  Completed Phase 8's rebuild of Italic c.sc from redrawn C and Bold Italic
+  weight alignment for c.sc and g.sc (proofs/2026-12/sc-cg-2026-12-04.pdf,
+  approved by the designer; step moved from TODO.md to the appendix of
+  finished steps; 0 hand-drawn exceptions added):
+  - Italic (scripts/data_italic.py, scripts/make_italic.py):
+    - Added ("c.sc", "enlarge", "C", ("O", "o.sc")) to ITALIC_SC_RECIPES (as
+      g.sc from G): c.sc 1146 -> 1100 (lsb 78.2, rsb 77.6, stem 205.8, hair
+      52.4), replacing the FontForge small-cap draft's flattened inner curve
+      and bottom kink.
+    - Preserved Cedilla anchor from Bottom in make_italic.enlarged() when the
+      source capital carries Cedilla (c.sc Cedilla=(454, 0) at bottom extreme
+      455,-20).
+    - Direct c.sc followers (cacute.sc, ccaron.sc, ccedilla.sc, ccircumflex.sc,
+      cdotaccent.sc, uni1E09.sc, uni0441.sc, uni023C.sc, uni0254.sc) follow
+      automatically (10 glyphs changed; quality-Italic.txt -3: c.sc kink &
+      smooth, uni0254.sc kink gone; curvature -2 net glyphs; sc_sides 0 outside).
+  - Bold Italic (scripts/data_bold_italic.py, scripts/italic_inside.py,
+    scripts/make_bold.py):
+    - Removed c.sc and g.sc from ITALIC_BOLD_HEAVIER (1.15 -> 1.00), bringing
+      main stroke to 315.4 / 319.3 (from 332.8 / 334.7) beside o.sc (312.6)
+      and d.sc (311.0); c.sc 1248 -> 1196, g.sc 1331 -> 1324; sc_sides drops
+      from 1 to 0 sides outside (c R co 0.93 -> 1.01).
+    - Rejoined non-anchor SPLIT points on the Italic run in
+      italic_inside.replace() before piece-wise affine mapping (clears g.sc
+      and ǥ.sc's upright jaw extreme kink without altering any other glyph).
+    - Updated ƈ.sc (uni0188.sc) in ITALIC_BOLD_RECIPES to read c.sc's
+      upper-right terminal dynamically via Stroke("c.sc", 1000,
+      spur_terminal_c_sc, frame="s"), and added right-side ITALIC_BOLD_JOINS
+      bands for g.sc and ǥ.sc (lower spur stub and top-right terminal split).
+    - Direct c.sc/g.sc followers (20 glyphs changed; 0 stale drawn glyphs;
+      quality-BoldItalic.txt -2: c.sc step & g.sc darker stroke gone;
+      glyph-lint-BoldItalic.txt -2: uni0188.sc & uni023C.sc stubs gone;
+      curvature -2 net glyphs; stem-lines-BoldItalic.txt +0 net: uni01E5.sc
+      bar-end offset 1178,224 -> 1176,224).
+  - Baselines & acceptance:
+    - quality-Italic.txt 316 -> 313, quality-BoldItalic.txt 447 -> 445,
+      glyph-lint-BoldItalic.txt 32 -> 30, stem-lines-BoldItalic.txt 503 (+0).
+    - Shaping digest unchanged (0 of 2,422,321 strings differ in both styles);
+      shaping-golden-{Italic,BoldItalic}.json updated for c.sc/g.sc small-cap
+      advances; acceptance fingerprints renewed (Italic 3, Bold Italic 6).
+
 2026-12-04 Phase 8: Italic & Bold Italic round small caps (o.sc, q.sc, ø.sc, ǫ.sc) widened and omega.sc rebuilt
   Completed Phase 8's widening of o.sc, q.sc, oslash.sc (with companion
   oogonek.sc) and the rebuild of omega.sc from redrawn capitals, resolving the
@@ -7044,6 +7086,22 @@ From "Phase 8: the Bold Italic" (done 2026-12-04):
       o.sc/q.sc lowered 1.15 -> 1.04 (stem 312.2) with ITALIC_FIT_CORRECTIONS
       (11, 10) across the round small caps; Bold Italic q.sc and omega.sc
       released from drawn (64 -> 62 drawn, 0 stale).
+- [x] Bold Italic `c.sc` (noted by the designer 2026-12-04 on
+      `proofs/2026-12/sc-rounds-omega-2026-12-04.pdf`): its inner curve
+      reads slightly flat/unround beside the widened `o.sc` (Italic `c.sc`
+      is still a FontForge small-cap draft and Bold Italic `c.sc` still
+      carries `ITALIC_BOLD_HEAVIER = 1.15`, stem 338 vs `o.sc`/`d.sc`
+      311–312; check `c.sc` from redrawn `C` + `ITALIC_BOLD_HEAVIER` as
+      done for `o.sc`/`q.sc`).
+      Done 2026-12-04 (ChangeLog, the same day; proofs/2026-12/sc-cg-2026-12-04.pdf):
+      Italic c.sc rebuilt from redrawn C via ITALIC_SC_RECIPES (enlarge from C,
+      w 1146 -> 1100, Cedilla anchor preserved from Bottom); Bold Italic c.sc
+      and g.sc removed from ITALIC_BOLD_HEAVIER (1.15 -> 1.00, main 315/319
+      beside o.sc 313, sc_sides 1 -> 0 outside), non-anchor SPLIT points
+      rejoined in italic_inside.replace(), ƈ.sc updated to Stroke("c.sc", 1000,
+      spur_terminal_c_sc, frame="s"), g.sc/ǥ.sc right-side ITALIC_BOLD_JOINS
+      added; 0 hand-drawn exceptions added; quality-Italic -3, quality-BI -2,
+      glyph-lint-BI -2, curvature -2/-2.
 
 
 Acknowledgements
