@@ -492,6 +492,21 @@ change to an Italic base.
       they are a family's.
 - [ ] Core set finished by hand to the gate (against the Italic's node
       counts), batches as in phase 5, at 72 and 144 pt beside the Italic.
+      - Bold Italic `e` review (2026-12-04, `drawn = None`, compared
+        against Bodoni Moda, Libre Bodoni, Latin Modern, EB Garamond,
+        Libertinus, Charis SIL, Times BI at matched x-height = 1000;
+        proofs in `build/glyph-review/bi-e-compare/`): looks lopsided,
+        narrow, and bottom-starved beside `o`/`n` and the Didone refs —
+        (1) starved upper-right arch (170 vs 262–294 in Libre Bodoni /
+        Bodoni Moda BI, while left bowl is 309 matching `o`'s 311);
+        (2) narrowest `e/o` width ratio of all 8 fonts (0.82 vs
+        0.87–0.96), producing a tall vertical-slot eye (348 × 402);
+        (3) near-Italic crossbar (71, +13 from Italic, vs 91–149 in all
+        7 refs, +54 in Bodoni Moda BI); (4) spindly bottom-right belly
+        and steeply rising, bluntly chopped exit tail. Direction for
+        hand drawing: widen toward `e/o` ≈ 0.88–0.91, weight the
+        upper-right arch to ~240–270, thicken the crossbar to ~95–110,
+        and add meat/openness through the bottom-right curve and exit.
 - [ ] The exits and entries: Codex's audit found the stroked exits much
       lighter than the by-weight ones (n's 178 -> 48); settle their
       weight in words at text size on the clean letters.
