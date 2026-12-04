@@ -275,6 +275,19 @@ def qu_ligature(font, tail=None):
     # (to three places: the Regular measures 183.9998 and 48.0004)
     _, stem, hair = derive.strokes(font, "o")
     rec = _weighted(rec, round(stem / QU_DRAWN["stem"], 3), round(hair / QU_DRAWN["hair"], 3))
+    if tail is None and len(font["O"].contours) >= 2:
+        o_in_y = max(min(p.y for p in c.points if p.type) for c in font["O"].contours if len(c.points))
+        box = RecordingPen()
+        box.moveTo((ox0, o_in_y - 1))
+        box.lineTo((ox1, o_in_y - 1))
+        box.lineTo((ox1, o_in_y + 200))
+        box.lineTo((ox0, o_in_y + 200))
+        box.closePath()
+        cut = path_op(to_path(None, rec=rec), to_path(None, rec=box), "INTERSECTION")
+        if cut.bounds is not None:
+            shifted_rec = RecordingPen()
+            rec.replay(TransformPen(shifted_rec, (1, 0, 0, 1, 0, (o_in_y - 1) - cut.bounds[3])))
+            rec = shifted_rec
     area = AreaPen()
     rec.replay(area)
     if area.value > 0:  # wound as the O's outer contour

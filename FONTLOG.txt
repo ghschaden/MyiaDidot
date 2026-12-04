@@ -26,6 +26,71 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-04 Phase 7: Bold core pilot (a, e, s, g, n, o) drawn and followers rebuilt
+  Completed Phase 7's pilot on the six lowercase core letters a, e, s, g, n, o
+  (proofs/2026-12/bold-pilot-2026-12-04.pdf, approved by the designer; step
+  moved from TODO.md to the appendix of finished steps; 6 hand-drawn marks
+  added in Bold, 28 -> 34 drawn, 0 new stale):
+  - Bold pilot outlines (`sources/MyiaDidot-Bold.ufo`, marked `org.myiadidot.drawn`,
+    exact ink bounds and advances preserved across all composites and aliases;
+    0 lint, 0 construction, 0 wobbles, 0 curvature joins, 0 stem-line bends):
+    - `a`: rounded squashed ball terminal (`277x189` w/h 1.47 -> `234x214` w/h
+      1.09, opening ball-to-stem throat 224 -> 265 u) and restored crisp
+      bottom-right foot crotch (`y=128`, removing the 2 u flat stub).
+    - `e`: slimmed bloated lower-right terminal (`117 -> 64 u`) to a crisp Didot
+      hairline taper and aligned the inner left eye wall across the crossbar
+      (`317 -> 334`, matching lower `336`).
+    - `s`: balanced spine and bends (`182/219 u`, strokes `192 -> 219 u`),
+      slimmed vertical serif flags (`94/99 -> 56/57 u`) and shortened their
+      vertical reach (`337 -> 308`, `613 -> 640`) to keep apertures open
+      (`70 / 63` in 1000-em, matching Old Standard Bold `64 / 61`).
+    - `g`: cleared the 180-degree ear-neck wobble (`971,822`) and all 4
+      curvature jumps with a tucked round ear ball (`xMax=1190`), strengthened
+      lower-loop sides (`194/201 -> 235/248 u`) to balance the `258 u` upper
+      bowl, and cleaned neck/counter joins.
+    - `n`: G2-faired the inner arch leaving the left stem (`8.1x -> 1.002x`,
+      join `32.7 -> 29.6` beside Old Standard Bold `29.0`), holding the stem
+      straight through `y=530` (`261.0 u`); prototyped the `n m h u` arch rule.
+    - `o`: strengthened sides `281 -> 301 u` (counter `410 -> 370 u`, `198 ->
+      178` per 1000-em inside the reference range `150..190`) with slightly
+      fuller shoulders while preserving outer box (`55..1027`), advance (`1082`),
+      and `56 u` hairlines.
+  - Bold generator & follower updates (`scripts/make_bold.py`,
+    `scripts/data_bold.py`, `scripts/draft_ligatures.py`):
+    - `make_bold.slashed`: accepts `drawn_ring` so `ø` (`oslash`) inherits
+      drawn Bold `o` aligned to the slash bar.
+    - `make_bold.rederive`: measures `base_o_strokes` before `drawn.restore` so
+      hand-drawn optical round overshoot on `o` does not inflate unrelated
+      recipe strokes (`ʐ` stays untouched, `ʂ` builds cleanly).
+    - `data_bold.BOLD_REBUILD` & `BOLD_RECIPES`: rebuilt `ǥ` (`uni01E5`, bar
+      overhang `(75, 85)` clearing its step and short-bar review note), `ʂ`
+      (`uni0282`, cut box top `360 -> 330` below `s`'s spine), and `ⱥ`
+      (`uni2C65`) directly on drawn `g`, `s`, `a` instead of unioning old
+      emboldened bases.
+    - `draft_ligatures.qu_ligature`: keeps upright `QU_TAIL` below `O`'s inner
+      counter bottom when lowercase `o` carries extra Bold round weight (clears
+      Bold `Q_u` `6.4°` kink; 0 change in Regular, Italic, Bold Italic).
+  - Baselines & acceptance:
+    - `quality-Bold.txt` -9 (`g wobble`, `uni01E5 step/wobble`, `uni0272/uni0273
+      smooth`, `uni2135 stroke`, `uni2C65 kink/smooth/wobble`), `glyph-lint-Bold.txt`
+      -2 (`uni0282`/`uni2C65` stubs), `curvature-Bold.txt` -1 (`uni0282` runs),
+      `stem-lines-Bold.txt` -3 (`n`/`uni0272`/`uni0273` bends); 0 new findings
+      in any list.
+    - Bold shaping baselines updated after reviewing the complete JSON report
+      (9,395 of 2,422,321 strings changed, 0 sequence changes: `ɂ` `+20 u`
+      enlarged to `o`, `ɳ` `+1 u`, `ⱥ` `-1 u`, 9 old-style figures `-2..-5 u`
+      spaced to darker `o`, 4 `kern_clear` pairs `1–2 u`, and mark anchors on
+      those bases; digest
+      `dcc67ffd648fff6adffe39fa3244d4b0204ee78be85b70ede75c6c1248d11978`).
+    - Bold Italic kerning regenerated against the updated Bold (8 Latin pairs
+      against `a`/`g` shifted `-2..-11 u`: `F g`, `T a`, `U a/g`, `V g`,
+      `W g/à`, `ƒ g`; 0 outline changes); Bold Italic shaping baselines updated
+      after reviewing the complete JSON report (1,625 of 2,422,321 strings
+      changed, 0 sequence changes; digest
+      `dfb09207d4e6c5df3f85b9222c23ca2933dc49c04489d89e93f92014e858f776`).
+    - Acceptance fingerprints renewed for 12 reviewed Bold followers (`Q_u`,
+      `a.ipa`, `uni0282`, and 9 old-style figures).
+
 2026-12-04 Tooling: tighter style proofs, doc-blind pre-commit cache, scratch source fallback, and workflow fixes
   Tooling improvements with no changes to any UFO or font output:
   - Stale proofs & reproduce stamping (`scripts/stale.py`, `tools/git-hooks/run-checks`,
@@ -7151,6 +7216,17 @@ From "Phase 8: the Bold Italic" (done 2026-12-04):
       spur_terminal_c_sc, frame="s"), g.sc/ǥ.sc right-side ITALIC_BOLD_JOINS
       added; 0 hand-drawn exceptions added; quality-Italic -3, quality-BI -2,
       glyph-lint-BI -2, curvature -2/-2.
+- [x] Phase 7 pilot on `a e s g n o` (moved from TODO.md, 2026-12-04;
+      ChangeLog, the same day; `proofs/2026-12/bold-pilot-2026-12-04.pdf`):
+      `a`, `e`, `s`, `g`, `n`, `o` drawn and marked `org.myiadidot.drawn` in
+      `sources/MyiaDidot-Bold.ufo` (round balls on `a`/`g`, slender `64 u` `e`
+      tip + aligned eye wall, balanced `s` spine with `56/57 u` serifs and open
+      apertures, wobble-free `g` with strengthened lower loop, G2 inner arch on
+      `n`, heavier `301 u` `o` with `178`/1000-em counter); `ø`, `ǥ`, `ʂ`, `ⱥ`,
+      and `Q_u` updated cleanly; quality-Bold -9, glyph-lint-Bold -2,
+      curvature-Bold -1, stem-lines-Bold -3 (0 new findings); family rules for
+      `n m h u` inner-arch fairing and `c f r y j` ball roundness left open in
+      TODO.md.
 
 
 Acknowledgements

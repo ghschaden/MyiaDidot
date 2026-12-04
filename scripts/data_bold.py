@@ -92,6 +92,11 @@ BOLD_REBUILD = {
         # moved ᵶ's node at the foot's right edge up to 24 (a 2-degree kink)
         ("uni1D74", "ᵴ", "s"), ("uni1D75", "ᵵ", "t"), ("uni1D76", "ᵶ", "z"),
         ("uni026B", "ɫ", "l"), ("uni2C62", "Ɫ", "L"), ("uni026B.sc", "ɫ.sc", "l.sc"))},
+    # rebuilt on hand-drawn Bold pilot bases (2026-12-04, proofs/2026-12/bold-pilot-2026-12-04.pdf):
+    # follow_bases would union old emboldened base with the drawn base (ǥ, ⱥ), and ʂ strays from emboldened s
+    "uni01E5": "ǥ: its own recipe (BOLD_RECIPES) on drawn Bold g with full Bold bar overhang",
+    "uni0282": "ʂ: rebuilt on drawn Bold s; emboldened whole strays from drawn s",
+    "uni2C65": "ⱥ: rebuilt on drawn Bold a; follow_bases unioned old emboldened a",
 }
 
 # recipes drawn at the Bold's weight (in the Bold Italic, in its upright
@@ -99,6 +104,14 @@ BOLD_REBUILD = {
 # loop's counter closes, its turn too tight for a stroke twice as heavy):
 # used as given, nothing scaled
 BOLD_RECIPES = {
+    # ǥ: bar on drawn Bold g (2026-12-04) with Bold overhang (75, 85) clearing its step and short-bar review note
+    "ǥ": ("bar", "g", ("x", -340, "all", (75, 85))),
+    # ʂ: on drawn Bold s (2026-12-04), cut box top lowered 360 -> 330 below s's spine to avoid a corner stub
+    "ʂ": ("attach", "s", ("x", [(-10000, -10000, 420, 330)], [
+        ("curl", {"at": ("pt", 420, 8, 56), "dir": 180, "turn": "ccw", "r": (200, 100), "sweep": 90, "ball": 40, "t": (214, 56)}, (0, 0), (1, 1, 0, 0)),
+        ("line", ((220, -92), (220, -300), 214), (0, 0), (1, 1, 0, 0)),
+        ("curl", {"at": ("pt", 220, -300, 214), "dir": 270, "turn": "ccw", "r": (140, 120), "sweep": 150, "ball": None, "t": (214, 61)}, (0, 0), (1, 1, 0, 0)),
+    ])),
     # ₾: the Regular's (data_regular.lari) on the Bold's C and L, the bars
     # 76 (as emboldened below the arm; whole, they thickened to 95 above it),
     # the join at the Bold C's lowest point (869 as saved, 889 in the

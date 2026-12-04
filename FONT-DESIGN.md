@@ -43,7 +43,7 @@ only on new evidence (a raster or a proof).
   as done: Regular 𝑙 (U+1D459) to smooth; ɉ's bar too short on the right;
   ɝ's hook badly attached; Italic Ⱦ not flat on top; ₮'s bars too short on
   the right, off centre; ⱦ.sc a step on top. Bold: ɉ's bar off centre; 𝑙
-  to smooth; ǥ's bar too short; ₿'s bars unequal. Bold Italic: 𝑙 to
+  to smooth; ₿'s bars unequal (ǥ's bar fixed 2026-12-04 in `BOLD_RECIPES`). Bold Italic: 𝑙 to
   smooth. (𝑙: draft_letterlike.py italic_l.) Check each against the
   current glyph before drawing.
 - Bold: the hooks' inner corners (J ȷ ɽ ɳ, Œ) turned a little tighter by

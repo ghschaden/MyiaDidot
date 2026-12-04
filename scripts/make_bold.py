@@ -272,7 +272,7 @@ STROKE_OUT_LOG = os.environ.get("MYIA_STROKE_OUT_LOG")
 STROKE_OUT_MIN = 4
 
 
-def slashed(wide, ring, make, refit, bar):
+def slashed(wide, ring, make, refit, bar, drawn_ring=None):
     """wide (a slashed round) as its round emboldened as the round itself is
     (make, then refit: oval, italic_counter or None) joined to its slash (what it has beyond ring, the
     round's own wide outline: slivers where the two rings differ left out)
@@ -331,6 +331,14 @@ def slashed(wide, ring, make, refit, bar):
     whole = make(ring)
     if refit:
         whole = refit(ring, whole)
+    if drawn_ring is not None:
+        bp = BoundsPen(None)
+        (whole.replay if hasattr(whole, "replay") else whole.draw)(bp)
+        wb, db = bp.bounds, drawn_ring.getBounds(None)
+        dx = ((wb[0] + wb[2]) - (db[0] + db[2])) / 2
+        aligned = RecordingPen()
+        drawn_ring.draw(TransformPen(aligned, (1, 0, 0, 1, dx, 0)))
+        whole = aligned
     before, rec = RecordingPen(), RecordingPen()
     (whole.replay if hasattr(whole, "replay") else whole.draw)(before)
     pathops.op(path(whole), path(bar(slash)), pathops.PathOp.UNION).draw(rec)
@@ -1479,7 +1487,7 @@ def finish_recipe(up, new, ch, name, op, tmp, italic):
         sidebearings(up, {tmp: delta})
 
 
-def rederive(source, font, italic, whole):
+def rederive(source, font, italic, whole, base_o_strokes=None):
     """Derived letters left emboldened whole because they cut their base (a
     hook replacing a stem's end, Ц's tail its foot) made again by their
     recipe (derive.py) from the Bold's own glyphs, in the upright frame: a
@@ -1515,7 +1523,7 @@ def rederive(source, font, italic, whole):
     cmap = {u: g.name for g in up for u in g.unicodes}
     # what the recipes draw by number (a hook's stem, a curl), at the Bold's
     # stems and hairlines, not the source's
-    (_, stem, hair), (_, stem0, hair0) = derive.strokes(up, "o"), derive.strokes(source, "o")
+    (_, stem, hair), (_, stem0, hair0) = base_o_strokes or derive.strokes(up, "o"), derive.strokes(source, "o")
     scale = (stem / stem0, hair / hair0)
     if italic:
         # the Italic's recipes are tuned at lighter strokes than the Italic's
@@ -1913,7 +1921,8 @@ def main():
                     round_ = SLASHED[g.name]
                     bold = slashed(wide, ring, make,
                                    (italic_counter if italic else oval) if round_ in (ITALIC_OVALS if italic else OVALS) else None,
-                                   functools.partial(make, strokes=False))
+                                   functools.partial(make, strokes=False),
+                                   drawn_ring=kept.get(round_) if not italic else None)
                 # each side's ink grew by the weight of the stroke there, not
                 # as the earlier emboldening grew it (every side AX / 2, its
                 # convex corners up to twice that: a serif's tip): the side
@@ -2036,12 +2045,13 @@ def main():
                 if fixed is not g:
                     redraw(g, fixed)
     whole = {}
+    base_o_strokes = derive.strokes(font, "o") if not italic and "o" in font else None
     restore(kept, font, spaced=True)
     # (Ⱳ by strokes keeps its W; joined to it, the curl's join tangled)
     followed = follow_bases(regular, font, italic, whole=whole,
                             skip=set(ITALIC_BOLD_UNJOINED if italic else ()) | set(kept))
     followed += attached_small(regular, font, italic)
-    followed += rederive(regular, font, italic, whole)
+    followed += rederive(regular, font, italic, whole, base_o_strokes=base_o_strokes)
     restore(kept, font, spaced=True)
     if italic:
         # the joins the Italic faired, faired again (emboldened whole or

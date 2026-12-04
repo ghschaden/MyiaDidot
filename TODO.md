@@ -414,18 +414,19 @@ Begun (FONTLOG): the sheet and the measures per letter are F4's
 `scripts/quality/bold_measures.py`, `bold_targets.py`,
 `proofs/2026-11/bold-trial-2026-11-11.pdf`); of its rules B1 carried out
 (make_bold.keep_gaps), B2 B3 B4 declined; the hook batch (2026-11-24:
-f ſ ʃ's neck drawn, Ɓ Ɗ Ƥ Ɦ's stems straight).
+f ſ ʃ's neck drawn, Ɓ Ɗ Ƥ Ɦ's stems straight); the pilot on a e s g n o
+done (2026-12-04, `proofs/2026-12/bold-pilot-2026-12-04.pdf`, FONTLOG:
+round balls, slender e tip, balanced s and heavier o, G2 inner arch on n).
 
-- [ ] Pilot on a e s g n o: counters and apertures opened, joins
-      thinned, balls in proportion; review at 144 and 12 pt against
-      today's. (F4's trial showed these six with KX 1.00 only, B2,
-      declined: the pilot's hand decisions are still to be made; bold.md
-      proposes no join thinning, the place if the sheet asks for it is
-      derive.py's `factor`.)
-- [ ] If a correction recurs in a family (all arch joins, all balls), it
-      goes into make_bold as a rule for that family; what is one
-      letter's stays a hand fix marked drawn. (B1, the serif gaps, is
-      the first such rule.)
+- [ ] Family rules uncovered by the pilot (`make_bold` / `stem_handles`):
+      (a) proportional G2 inner-arch fairing in `stem_handles.py` for the
+      arch family (`n m h u`, `r`; `n` may then be released from `drawn` if
+      reproduced); (b) ball roundness across `c f r y j` (like `a` and `g`'s
+      ear: `+AX` across without `+AY` turns circular balls into horizontal
+      ovals).
+- [ ] If another correction recurs in a family, it goes into make_bold as a
+      rule for that family; what is one letter's stays a hand fix marked
+      drawn. (B1, the serif gaps, is the first such rule.)
 - [ ] Batches as in phase 5; then the long tail: wobbles (134) and kinks
       (78) by family, the 11 letters still emboldened whole
       (`emboldened-whole-Bold.txt`) each a recipe at the Bold's weight

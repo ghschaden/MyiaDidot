@@ -1,5 +1,5 @@
 # Stems not straight into their joins (kind glyph x,y # degrees or units), tests/test_stem_lines.py,
-# first listed 2026-12-03; mending one = deleting its line. Bends are candidates for the eye.
+# mending one = deleting its line. Bends are candidates for the eye.
 bend Q_u 2455,472 # 23
 bend T_h 1614,412 # 23
 bend at 1263,324 # 7
@@ -14,9 +14,8 @@ bend h 449,412 # 23
 bend hbar 451,412 # 23
 bend longs_h 1043,412 # 23
 bend longs_longs_h 1647,412 # 23
-bend m 455,412 # 23
 bend m 1033,412 # 10
-bend n 455,412 # 23
+bend m 455,412 # 23
 bend quotesingle 186,1294 # 8.2
 bend quotesingle 450,1294 # 9.5
 bend r 455,412 # 17
@@ -26,21 +25,19 @@ bend uni01B4 444,94 # 8.2
 bend uni0265 772,472 # 23
 bend uni0266 449,412 # 23
 bend uni0267 449,412 # 23
-bend uni026F 772,472 # 25
 bend uni026F 1376,472 # 24
-bend uni0270 772,472 # 25
+bend uni026F 772,472 # 25
 bend uni0270 1376,472 # 24
-bend uni0271 455,412 # 23
+bend uni0270 772,472 # 25
 bend uni0271 1033,412 # 10
-bend uni0272 405,412 # 23
-bend uni0273 455,412 # 23
+bend uni0271 455,412 # 23
 bend uni0279 473,472 # 17
 bend uni027A 473,472 # 17
 bend uni027B 473,472 # 17
 bend uni027D 390,412 # 17
 bend uni028E 629,790 # 8.2
-bend uni0449.loclBGR 772,472 # 25
 bend uni0449.loclBGR 1376,472 # 5
+bend uni0449.loclBGR 772,472 # 25
 bend uni0474 1102,913 # 12.2
 bend uni0474 1171,873 # 8.7
 bend uni0475 741,647 # 9.7
@@ -65,13 +62,13 @@ offset longs_t 1041,829 # 2
 offset uni01E4 1455,226 # 3.7
 offset uni023B 1098,1338 # 6.6
 offset uni023C.sc 835,951 # 9.1
-offset uni023E 490,37 # 4.2
-offset uni023E 998,886 # 5
 offset uni023E 1114,1372 # 1.8
 offset uni023E 1219,1340 # 10.6
+offset uni023E 490,37 # 4.2
+offset uni023E 998,886 # 5
 offset uni0255 416,0 # 3.7
-offset uni0418 593,201 # 2.2
 offset uni0418 1121,1113 # 2.2
+offset uni0418 593,201 # 2.2
 offset uni0436.loclBGR 656,438 # 7
 offset uni04B1 667,-228 # 2.9
 offset uni20A1 980,-26 # 4.7
