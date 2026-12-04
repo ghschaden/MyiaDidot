@@ -103,3 +103,15 @@ def test_new_ligature_feature_and_language_policy(shaper):
     assert names("fi", language="tr") == ["f.short", "i"]
     assert names("ffi") == ["ffi"]
     assert names("ffl") == ["ffl"]
+
+
+def test_arch_ligatures_have_even_peak_curvature(ufo):
+    """italic_ligatures.arch keeps the full hairline while avoiding the
+    (la/ra)^2 curvature jump at the arch underside peak (2026-12-04)."""
+    if not ufo.info.italicAngle:
+        pytest.skip("italic construction")
+    from quality import curvature
+
+    for name in ("t_h", "c_t", "s_t", "s_p"):
+        arch_jumps = [(x, y, r) for x, y, r, *_ in curvature.jumps(ufo[name]) if y > 1250]
+        assert not arch_jumps, (name, arch_jumps)

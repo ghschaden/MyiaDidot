@@ -62,22 +62,44 @@ TH_PEAK = 1600  # th: the arch's top, above the ascender (1434) and below the ac
 def arch(left, right, base, peak, t_left, t_right, t_top, clip):
     """The italics' arch (ct st sp th): the upper half of an elliptical ring
     from x=left to x=right (outer), springing at y=base and reaching peak,
-    cut off below clip. Its inside is two quarter ellipses on the outer's
-    own centre: the left one t_left in from the left leg and t_top under
-    the top, an even hairline over the whole left half; the right one
-    swelling from t_top at the top to the t_right stem. (The upright
-    styles' draft_ligatures.arch shifts one inner ellipse towards the thin
-    leg: with the italics' wide arch and a stem six times the hairline its
-    inside closed on the outer just left of the top, 11-19 units in the
-    Italic, 1-12 in the Bold Italic, where c_t broke; the designer
-    2026-11-29 and 2026-12-01: "hairline too weak".)"""
+    cut off below clip. Its inside keeps the left side concentric with the
+    outer ellipse (t_left in, t_top under the top: an even hairline, no dip
+    as draft_ligatures.arch's shifted ellipse left in the wide italic arches,
+    2026-12-01). When the thick right stem leaves ra much narrower than la
+    (la > 1.5 * ra: t_h's (la/ra)^2 was 33x in the Bold Italic and 4.6x in
+    the Italic), the concentric left quarter-ellipse stops slightly left of
+    the top and meets one G2-continuous cubic down to (cx + ra, base),
+    keeping the full t_top hairline while removing the curvature jump at the
+    arch peak (2026-12-04)."""
     cx, rx, ry = (left + right) / 2, (right - left) / 2, peak - base
     iy = ry - t_top
     ra, la = rx - t_right, rx - t_left
     inner = RecordingPen()
     inner.moveTo((cx + ra, base))
-    inner.curveTo((cx + ra, base + KAPPA * iy), (cx + KAPPA * ra, base + iy), (cx, base + iy))
-    inner.curveTo((cx - KAPPA * la, base + iy), (cx - la, base + KAPPA * iy), (cx - la, base))
+    if la <= 1.5 * ra:
+        inner.curveTo((cx + ra, base + KAPPA * iy), (cx + KAPPA * ra, base + iy), (cx, base + iy))
+        inner.curveTo((cx - KAPPA * la, base + iy), (cx - la, base + KAPPA * iy), (cx - la, base))
+    else:
+        def lerp(a, b, t):
+            return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+
+        u = min(0.30, 0.12 + 0.14 * (1.0 - ra / la))
+        q0, q1, q2, q3 = (0.0, iy), (-KAPPA * la, iy), (-la, KAPPA * iy), (-la, 0.0)
+        a, b, c = lerp(q0, q1, u), lerp(q1, q2, u), lerp(q2, q3, u)
+        d, e = lerp(a, b, u), lerp(b, c, u)
+        p0 = lerp(d, e, u)  # split point on concentric left quarter-ellipse
+        # left segment from p0 to q3: [p0, e, c, q3]; tangent into right segment is -(e - p0)
+        d1 = (e[0] - p0[0], e[1] - p0[1])
+        d2 = (c[0] - e[0], c[1] - e[1])
+        n1 = math.hypot(*d1)
+        t0 = (-d1[0] / n1, -d1[1] / n1)
+        k_left = -2 / 3 * (d1[0] * d2[1] - d1[1] * d2[0]) / n1 ** 3
+        p2 = (ra, 0.60 * p0[1])
+        num = 2 / 3 * (t0[0] * (p2[1] - p0[1]) - t0[1] * (p2[0] - p0[0]))
+        h0 = math.sqrt(num / k_left)
+        p1 = (p0[0] + h0 * t0[0], p0[1] + h0 * t0[1])
+        inner.curveTo((cx + p2[0], base + p2[1]), (cx + p1[0], base + p1[1]), (cx + p0[0], base + p0[1]))
+        inner.curveTo((cx + e[0], base + e[1]), (cx + c[0], base + c[1]), (cx + q3[0], base + q3[1]))
     # on down through the outer's lower half (th clips a unit under its base:
     # a bar across the foot otherwise)
     inner.lineTo((cx - la, base - ry))

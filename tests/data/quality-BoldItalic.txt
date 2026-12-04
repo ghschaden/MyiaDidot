@@ -45,8 +45,6 @@ eight stroke 1                   # stroke weights against the kind's (scripts/qu
 eightoldstyle stroke 1           # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 207 against 279 (0.74, lighter)
 eng.sc stroke 1                  # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 142 against 282 (0.50, lighter)
 eogonek.sc smooth 2              # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 382,106 2.4 degrees; 455,-190 2.3 degrees
-f_f_j kink 1                     # 2026-11-21 phase 6 step C: ſ, the f-ligatures and k on the raised Italic; the built ligatures' node pairs for phase 8, ſg a hair tight (designer): 1077,-331 4.8 degrees
-f_j kink 1                       # 2026-10-28: leftover pieces of the stroked Bold Italic merged (stroke_bold), fairing without libm (fair_arcs): 456,-338 7.0 degrees
 ffi wobble 1                     # 2026-11-21 phase 6 step C: ſ, the f-ligatures and k on the raised Italic; the built ligatures' node pairs for phase 8, ſg a hair tight (designer): 1 against 0: 1431,146 7 degrees
 fi slant 1                       # Bold Italic entry strokes kept turning one way (stroke_bold.one_way); ɯ ᵯ ɰ to smooth further: 17.3 degrees, not 15.2
 fi wobble 1                      # the Italic's b-z redrawn, f's hook, followers (2026-11-11): 1 against 0: 788,699 6 degrees

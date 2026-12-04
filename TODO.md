@@ -465,9 +465,15 @@ change to an Italic base.
         horn): the stroker's curls against the Italic's, a family for
         stroke_bold or the curl recipes, not one letter at a time;
         - f's ear and lower hooks: done 2026-12-03 (FONTLOG, the stroker's
-          input cuts joined). Not this: ϝ's 263x (its inner curve offset
-          past its radius, a 6-unit handle at -21,-459) and f_j's lower
-          hook 138x at 450,-335.
+          input cuts joined).
+        - sharpest pinches and cusps (r_min <= 14) and italic arch peaks: done
+          2026-12-04 (FONTLOG, proofs/2026-12/bi-curvature-joins-2026-12-04.pdf):
+          ϝ, Ђ, s (and s_t, s_p, ʂ, ᵴ), ϛ.sc (beak and lower-stem knee),
+          threeoldstyle, cyrBreve, f_j and f_f_j (and longs_j, longs_longs_j)
+          mended and marked drawn; italic_ligatures.arch G2-concentric for t_h,
+          c_t, s_t, s_p in both italics. Left of the family: minor tight inner
+          turns (5 drawn, ϡ.sc, Ⱳ, ɍ.sc) and smooth ball inflections (ɗ, ɮ, ɽ,
+          ƴ.sc, ƙ.sc, cedilla: clean at glyph scale).
       - joins inside long strokes where the contrast changes (θ ϑ 6 B.sc
         ɓ.sc ϕ.sc ф.sc Ꞓ ϰ ℵ ж) and crotches (k 723,684, ℵ 924,606): by
         eye on the sheet, most likely design;

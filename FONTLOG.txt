@@ -26,6 +26,49 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-04 Bold Italic curvature joins (8 drawn mends) and italic arch ligatures G2
+  Resolved the remaining sharpest Bold Italic curvature-join pinches and cusps
+  (r_min <= 14) and removed the arch-peak curvature jump across the italic
+  ligatures (proofs/2026-12/bi-curvature-joins-2026-12-04.pdf, approved by the
+  designer with uni03DB.sc's lower-stem knee also mended):
+  - Bold Italic drawn mends (8 glyphs marked with org.myiadidot.drawn in
+    sources/MyiaDidot-BoldItalic.ufo):
+    - uni03DD (ϝ): lower hook inner throat cusp (-21,-459, 262.9x, 6 u handle)
+      restored to Italic teardrop handle proportions (0 jumps).
+    - uni0402 (Ђ): bottom ball throat pinched elbow (1049,113, 69.8x) refitted
+      for even curvature (0 jumps).
+    - s: upper inner hook pinched elbow (686,723, 27.8x) refitted for even
+      curvature, right extreme kept vertical (0 jumps; propagates to s_t, s_p,
+      ʂ, ᵴ, ₨ and accented s).
+    - uni03DB.sc (ϛ.sc): top-right beak notch (938,988, 42.3x) refitted and
+      lower-stem knee (374,371) replaced with a smooth fillet matching the
+      Italic (0 jumps, curvature run cleared).
+    - threeoldstyle: lower inner ball throat pinched elbow (107,-193, 8.1x)
+      refitted for even curvature, counter kept round (0 jumps).
+    - cyrBreve: both inner ball throats pinched by mark emboldening (21.8x,
+      13.4x) refitted for even curvature (0 jumps; propagates to Й, Ў, й.sc,
+      ў.sc).
+    - f_j and f_f_j: j's lower hook split inflection kink (450,-335 138.0x and
+      1077,-331 4.8°) rejoined to a single S-curve matching uni0237 (0 jumps;
+      longs_j 13.0x and longs_longs_j 12.2x follow to 0 jumps).
+  - scripts/italic_ligatures.py (arch): when la > 1.5 * ra, splits the left
+    concentric inner quarter-ellipse slightly before the top and joins one G2
+    cubic down to (cx + ra, base) with vertical handle 0.60 * p0.y, keeping
+    the full hairline (43.3-43.4 u BI, 38.4-38.5 u Italic) while clearing the
+    arch-peak curvature jumps in t_h (BI 30.0x, Italic 4.5x), c_t (5.7x), s_t
+    (5.0x) and s_p (3.4x). Added test_arch_ligatures_have_even_peak_curvature
+    in tests/test_italic_ligatures.py.
+  - Baselines and records (20 GLIFs changed: 4 Italic, 16 Bold Italic; 0 of
+    2,422,321 shaped strings changed in any style):
+    - tests/data/quality-BoldItalic.txt: -2 (f_j kink 1, f_f_j kink 1 gone).
+    - tests/data/curvature-BoldItalic.txt: -1 (uni03DB.sc runs 1 gone).
+    - tests/data/stem-lines-BoldItalic.txt: net 0 (bend t_h 934,1294 # 20.4
+      shifted and reduced to 937,1305 # 12.2).
+    - Acceptance fingerprints renewed against
+      proofs/2026-12/bi-curvature-joins-2026-12-04.pdf (Italic 2: s_p, t_h;
+      Bold Italic 9: longs_j, longs_longs_j, s_p, t_h, threeoldstyle, uni0282,
+      uni03DB.sc, uni1D74, uni20A8).
+
 2026-12-04 Tooling: JOBS=8, parallel normalize, and test_only tier 2/3 split (T13)
   Completed T13 (moved from TODO.md to the appendix of finished steps) with no
   changes to font outputs:
