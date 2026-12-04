@@ -220,3 +220,7 @@ matching `docs/2026-MM/*-review-*.md` (docs/INDEX.md) or in FONTLOG.txt's append
 - w-lowercase-2026-11-14.pdf
 - y-arm-candidates-2026-11-13.pdf
 
+## proofs/2026-12/
+
+- bold-family-rules-2026-12-04.pdf
+

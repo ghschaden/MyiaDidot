@@ -2030,12 +2030,12 @@ def main():
         # (r's shoulders not rounded after: the by-weight r's stepped arch
         # and return, the stroked r has neither)
     else:
-        from r_hook import fair_bold_stem
+        from bold_balls import finish as round_balls
 
-        fair_bold_stem(font, bold=True)  # (the font still named Regular)
+        round_balls(font, regular)  # round teardrop balls (c f r y j J, upsilon.sc) before arches & rederive
         from stem_handles import fair
 
-        fair(font, bold=True)  # curves into a stem kept off its edge (n m u J Œ ...)
+        fair(font, bold=True)  # vaulted G2 inner arches (n m h u r ...) and stem-edge curves (J ȷ Œ ...)
         # resolve self-crossings emboldening left (reversed short crotch
         # bridges in n h m r a b d M N ...), after stem_handles so inner
         # arch handles are already on the stem edge before pathops runs

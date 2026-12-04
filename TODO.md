@@ -110,7 +110,7 @@ alongside, each when the phase that needs it comes up.
       | script (entry) | called from | styles | glyphs | test | drawn in |
       |---|---|---|---|---|---|
       | r_hook.round_shoulder | make_italic | It | r ɽ | test_r_hook | r It (skipped) |
-      | r_hook.fair_bold_stem | make_bold, FP | B | r ɽ | test_r_hook | - |
+      | ~~r_hook.fair_bold_stem~~ (retired 2026-12-04, superseded by `stem_handles` vaulted G2 arch fairing) | — | B | r ɽ | test_r_hook | - |
       | bold_dots.finish | make_bold | B BI | dots of i/j kinds | - | - |
       | y_dot.y_dot_anchor | make_italic, make_bold | It BI | y | test_y_dot | y It (skipped) |
       | cyrillic_signs.redraw | make_italic, make_bold | It BI | ь ы ъ ь.loclBGR ъ.loclBGR | test_cyrillic_signs | - |
@@ -416,14 +416,13 @@ Begun (FONTLOG): the sheet and the measures per letter are F4's
 (make_bold.keep_gaps), B2 B3 B4 declined; the hook batch (2026-11-24:
 f ſ ʃ's neck drawn, Ɓ Ɗ Ƥ Ɦ's stems straight); the pilot on a e s g n o
 done (2026-12-04, `proofs/2026-12/bold-pilot-2026-12-04.pdf`, FONTLOG:
-round balls, slender e tip, balanced s and heavier o, G2 inner arch on n).
+round balls, slender e tip, balanced s and heavier o, G2 inner arch on n);
+and the pilot's family rules carried out (2026-12-04,
+`proofs/2026-12/bold-family-rules-2026-12-04.pdf`, FONTLOG: vaulted
+proportional G2 inner-arch fairing in `stem_handles.py` retiring
+`r_hook.fair_bold_stem`, round ball terminals in `bold_balls.py` across
+`c f r y j` and `upsilon.sc`, releasing `n f longs uni0283` from `drawn`).
 
-- [ ] Family rules uncovered by the pilot (`make_bold` / `stem_handles`):
-      (a) proportional G2 inner-arch fairing in `stem_handles.py` for the
-      arch family (`n m h u`, `r`; `n` may then be released from `drawn` if
-      reproduced); (b) ball roundness across `c f r y j` (like `a` and `g`'s
-      ear: `+AX` across without `+AY` turns circular balls into horizontal
-      ovals).
 - [ ] If another correction recurs in a family, it goes into make_bold as a
       rule for that family; what is one letter's stays a hand fix marked
       drawn. (B1, the serif gaps, is the first such rule.)

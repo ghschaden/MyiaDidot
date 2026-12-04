@@ -90,7 +90,7 @@ def test_bold_inner_stems_do_not_dent():
     font = ufoLib2.Font.open(ROOT / 'sources/MyiaDidot-Bold.ufo')
     for name in ('r', 'uni027D'):
         points = font[name].contours[0].points
-        start = next(i for i, p in enumerate(points) if p.type == 'curve' and p.y == 699)
+        start = next(i for i, p in enumerate(points) if p.type == 'curve' and 680 <= p.y <= 740 and p.x < 550)
         curve = points[start:start + 4]
         a, b, c, d = calcCubicParameters(*[(p.x, p.y) for p in curve])
         xs = [a[0] * t**3 + b[0] * t**2 + c[0] * t + d[0] for t in [i / 100 for i in range(101)]]

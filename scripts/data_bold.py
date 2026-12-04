@@ -97,6 +97,16 @@ BOLD_REBUILD = {
     "uni01E5": "ǥ: its own recipe (BOLD_RECIPES) on drawn Bold g with full Bold bar overhang",
     "uni0282": "ʂ: rebuilt on drawn Bold s; emboldened whole strays from drawn s",
     "uni2C65": "ⱥ: rebuilt on drawn Bold a; follow_bases unioned old emboldened a",
+    # rebuilt on Bold ball & vaulted-arch family bases (2026-12-04,
+    # proofs/2026-12/bold-family-rules-2026-12-04.pdf): follow_bases would
+    # union old emboldened outlines with the rounded balls / lifted stem
+    "uni023C": "ȼ: slash on Bold c with rounded ball",
+    "uni0248": "Ɉ: bar on Bold J with rounded ball",
+    "uni0249": "ɉ: bar on Bold j with rounded ball",
+    "uni024D": "ɍ: bar on Bold r with rounded ball and vaulted G2 arch",
+    "uni025F": "ɟ: bar on Bold dotlessj with rounded ball",
+    "uni0289": "ʉ: bar on Bold u with vaulted G2 arch (keeps upper/lower inner stem aligned)",
+    "uni029D": "ʝ: its own recipe (BOLD_RECIPES) on Bold j with rounded ball (Regular line clips ball and stops short)",
 }
 
 # recipes drawn at the Bold's weight (in the Bold Italic, in its upright
@@ -106,6 +116,8 @@ BOLD_REBUILD = {
 BOLD_RECIPES = {
     # ǥ: bar on drawn Bold g (2026-12-04) with Bold overhang (75, 85) clearing its step and short-bar review note
     "ǥ": ("bar", "g", ("x", -340, "all", (75, 85))),
+    # ʝ: Bold hairline diagonal (59 u) on Bold j with rounded ball (2026-12-04), matching Bold overhang
+    "ʝ": ("attach", "j", ("x", [], [("line", ((-40, -540), (600, -175), 59), (0, 0), (1, 1, 0, 0))])),
     # ʂ: on drawn Bold s (2026-12-04), cut box top lowered 360 -> 330 below s's spine to avoid a corner stub
     "ʂ": ("attach", "s", ("x", [(-10000, -10000, 420, 330)], [
         ("curl", {"at": ("pt", 420, 8, 56), "dir": 180, "turn": "ccw", "r": (200, 100), "sweep": 90, "ball": 40, "t": (214, 56)}, (0, 0), (1, 1, 0, 0)),

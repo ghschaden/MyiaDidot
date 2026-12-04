@@ -92,6 +92,8 @@ REACHES = {
     "stroke_bold.py": {"BoldItalic"},
     "stroke_cache.py": {"BoldItalic"},
     "fair_arcs.py": {"BoldItalic"},
+    "bold_balls.py": {"Bold"},
+    "stem_handles.py": {"Bold"},
     # stroke_bold (BoldItalic) and oldstyle_figures (Bold, BoldItalic) read checks.construction
     "quality/checks.py": {"Bold", "BoldItalic"},
 }

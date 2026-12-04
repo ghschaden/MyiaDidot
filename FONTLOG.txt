@@ -26,6 +26,61 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-04 Phase 7: Bold family rules (vaulted G2 inner arches, round ball terminals)
+  Completed the Phase 7 family rules uncovered by the Bold core pilot
+  (proofs/2026-12/bold-family-rules-2026-12-04.pdf, approved by the designer
+  after round-2 revisions; step moved from TODO.md to the appendix of finished
+  steps; 4 drawn marks released in Bold: n, f, longs, uni0283, 34 -> 30 drawn,
+  0 new stale):
+  - Vaulted proportional G2 inner-arch fairing (`scripts/stem_handles.py`):
+    - Smooth two-span inner arches (`apex` horizontal -> `mid` oblique -> `edge`
+      vertical) in upright Bold (`n m h u r`, `eng`, `upsilon.sc`, derivatives,
+      and ligatures; 32 arches, 0 false positives) now lift the stem join along
+      the straight stem (`ARCH_LIFT = 0.31`) and place the mid-arch node
+      proportionally (`ARCH_MID = (0.16, 0.58)`, `ARCH_OUT = (0.015, 0.40)`,
+      `ARCH_EDGE = 0.20`, `ARCH_MAX_IN = 0.80`) with an analytical G2 solve and
+      integer-collinear handle snapping, preserving the vaulted Didot silhouette
+      of `m`/`h`/`u` (now shared by `n`) while eliminating curvature jumps and
+      all 31 arch `stem-lines` bends.
+    - Single-span quarter-turns (`J`, `ȷ`, `Œ`, `a`, `n`'s right arch, Cyrillic
+      tails) keep the existing stem-edge handle clamp.
+    - Retired `r_hook.fair_bold_stem` (TODO T7) from `scripts/r_hook.py`,
+      `scripts/make_bold.py`, and `scripts/finalization.py`; updated
+      `tests/test_r_hook.py` to locate `r`/`uni027D`'s mid-arch node by band.
+  - Round ball terminals (`scripts/bold_balls.py`, called in `scripts/make_bold.py`
+    before `stem_handles.fair`, tracked in `scripts/stale.py`):
+    - Rounds horizontal-oval balls across `c`, `c_t`, `f`, `longs`, `uni0283`,
+      `r`, `y`, `uni0237`, `J` (`WIDTH_SHARE = 0.56`, `HEIGHT_SHARE = 0.28`),
+      collapsing spurious emboldening extremes (`r`), aligning neck inflection
+      handles collinearly (with minimum handle length on `derive.HOOK_SRC`
+      sources `f` and `uni0237` so scaled `.sc` hooks stay < 2 deg smooth), and
+      giving `r` a fuller round ball (`BALL_TARGET["r"] = (256, 238)`, inscribed
+      disc 114.5 matching old Bold `r`'s 115.6).
+    - Replaces Bold `upsilon.sc`'s pinched 39-degree-wobble right-arm beak with
+      a clean round teardrop ball (`224x236`).
+    - Bold Italic `uni027D` automatically inherits Bold `uni027D`'s rounder
+      retroflex hook via `r_hook.finish` (visually verified and accepted).
+  - Clean Bold follower rebuilds (`scripts/data_bold.py`):
+    - Added `uni023C` (ȼ), `uni0248` (Ɉ), `uni0249` (ɉ), `uni024D` (ɍ),
+      `uni025F` (ɟ), `uni0289` (ʉ), and `uni029D` (ʝ, with Bold hairline
+      diagonal recipe in `BOLD_RECIPES`) to `BOLD_REBUILD` so `follow_bases`
+      never unions old emboldened balls onto rounded Bold bases.
+  - Tests, baselines, and acceptances:
+    - Added `tests/test_bold_family_rules.py` covering arch curvature/dents,
+      idempotence, ball aspect ratios, and drawn-mark release of `n f longs uni0283`.
+    - Exception lists shrank with 0 regressions: `stem-lines-Bold.txt` -31
+      (77 -> 46), `curvature-Bold.txt` -14 (83 -> 69), `glyph-lint-Bold.txt`
+      -20 (32 -> 12), `quality-Bold.txt` -14 gone and 2 lowered (`uni0288.sc`
+      kink 2 -> 1, `uni03CF` kink 3 -> 2; 381 -> 367).
+    - Acceptance fingerprints renewed against
+      `proofs/2026-12/bold-family-rules-2026-12-04.pdf` for 51 Bold followers/
+      ligatures and Bold Italic `uni027D`.
+    - Shaping baselines reviewed and accepted (0 glyph-sequence changes):
+      Bold `28230/2422321` strings (report `fb3bfa675267644470e1d2a0e141161ead601b14f86418e1abcd97877d99333d`:
+      9 rebuilt/re-derived glyph advances + 105 `kern_clear` updates); Bold
+      Italic `44/2422321` strings (report `f967beff4827d7d5032094345b45fc89da32dfc2b416bf31abefec741631b305`:
+      `public.kern1.N` x `public.kern2.J` -24 -> -32).
+
 2026-12-04 Phase 7: Bold core pilot (a, e, s, g, n, o) drawn and followers rebuilt
   Completed Phase 7's pilot on the six lowercase core letters a, e, s, g, n, o
   (proofs/2026-12/bold-pilot-2026-12-04.pdf, approved by the designer; step
@@ -7227,6 +7282,17 @@ From "Phase 8: the Bold Italic" (done 2026-12-04):
       curvature-Bold -1, stem-lines-Bold -3 (0 new findings); family rules for
       `n m h u` inner-arch fairing and `c f r y j` ball roundness left open in
       TODO.md.
+- [x] Phase 7 Bold family rules (moved from TODO.md, 2026-12-04; ChangeLog, the
+      same day; `proofs/2026-12/bold-family-rules-2026-12-04.pdf`): vaulted
+      proportional G2 inner-arch fairing in `scripts/stem_handles.py` across
+      `n m h u r`, `eng`, `upsilon.sc`, derivatives, and ligatures (retiring
+      `r_hook.fair_bold_stem`, TODO T7); round ball terminals in
+      `scripts/bold_balls.py` across `c c_t f longs uni0283 r y uni0237 J` plus
+      clean teardrop ball on Bold `upsilon.sc`; 7 followers added to
+      `BOLD_REBUILD` (`uni023C uni0248 uni0249 uni024D uni025F uni0289 uni029D`);
+      4 drawn marks released in Bold (`n f longs uni0283`, 34 -> 30);
+      stem-lines-Bold -31, curvature-Bold -14, glyph-lint-Bold -20,
+      quality-Bold -14 gone / 2 lowered (0 new findings).
 
 
 Acknowledgements
