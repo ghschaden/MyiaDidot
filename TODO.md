@@ -431,6 +431,13 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
       (78) by family, the 11 letters still emboldened whole
       (`emboldened-whole-Bold.txt`) each a recipe at the Bold's weight
       or a recorded decision.
+      - Dense interior counters & apertures (2026-12-05, `specimen.pdf` p. 3):
+        open pinched counters in `%`/`‰` (ring counter shrunk `296 -> 237` u,
+        lower-ring gap `160 -> 95` u vs Regular) and in `Æ`/`Œ`/`æ.sc`/`œ.sc`
+        (`oe.sc` counter `437 -> 365` u, `ae.sc` `270 -> 231` u, with `E`-half
+        vertical flag bloat closing right-side apertures — same family as
+        `bold_terminals`); check punctuation sidebearings (`[]` vs `()`/`{}`)
+        in Batch 4.
 - [ ] Marked "to review" in FONT-DESIGN.md: the hooks' inner corners
       after stem_handles (J ȷ ɽ ɳ Œ), the middle tildes' weight.
 - [ ] From the Regular's `curl` and `attach` families (2026-11-24): the
@@ -515,6 +522,12 @@ change to an Italic base.
 - [ ] Its own spacing after the letters are final: sides by
       derived_spacing.py and evenness.py, then phase 3's kerning for
       this style again.
+      - Punctuation sidebearings & dense counters (2026-12-05, `specimen.pdf`
+        p. 3): `{}` sits `+71` u wider inside than Italic (`braceleft` rsb
+        `-65`, `braceright` lsb `+17` vs `-103`/`-16`), `!¿` nearly collides
+        at the bottom while `¿¡` and `§¶` sit loose and `¶†‡` pack tightly;
+        also open tight counters in `æ.sc`/`œ.sc` and `%`/`‰` (lower-ring
+        gap `126 -> 82` u vs Italic).
 - [ ] Open from FONT-DESIGN.md if still there after regeneration: ⱳ.sc's
       kinks at the curl; ᵘ ⁿ's 32-degree corner; 𝑙 to smooth; the 8
       letters emboldened whole; the step candidates (₿ ǥ ɉ bar ends, ₡ ₹
@@ -544,6 +557,9 @@ Model: Sonnet and the agents; the reading is the designer's.
       `hint-zones*.txt` entries have verdicts, so only new findings count.
 - [ ] `make udhr` read through once per script for stray pairs.
 - [ ] `make qa` (fontbakery) clean but for the allow-lists.
+- [ ] `proofs/specimen.tex` line 110 (2026-12-05): align the Dutch `locl`
+      input case (`Íjssel` -> `ÍJssel` in the left English column, matching
+      the right Dutch column).
 
 ## Phase 10: release 0.900
 
