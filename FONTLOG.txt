@@ -26,6 +26,41 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-05 Phase 8: Bold Italic `e` hand-drawn and followers rebuilt
+  Hand-drew the Bold Italic lowercase `e` to the Phase 8 core-set gate
+  (`proofs/2026-12/bi-e-2026-12-05.pdf`, approved by the designer; 1 drawn
+  mark added in Bold Italic, 62 -> 63 drawn, 0 stale):
+  - Bold Italic `e` outline (`sources/MyiaDidot-BoldItalic.ufo`, marked
+    `org.myiadidot.drawn`): widened `846 -> 922` (`LSB 58`, `RSB 36`, `e/o`
+    ink `0.82 -> 0.90`), upper-right arch weighted to `240-252` `@xH=1000`,
+    crossbar thickened to `100-115` `@xH=1000`, fuller bottom-right curve and
+    open exit terminal; `12` on-curve nodes, `0` off-extremes, `0`
+    lint/curvature/construction findings.
+  - Drawn-base alias and advance propagation (`scripts/make_bold.py`):
+    - Pure single-component aliases of `kept` bases (`uni0435 -> e`) now
+      inherit their base's width and source-matching anchors before composite
+      rebuilding, so second-level Cyrillic composites (`uni0450`, `uni0451`)
+      follow the drawn base's advance and apex anchors.
+    - After `sidebearings`, any saved width/LSB delta on a `kept` base is
+      propagated to its non-tabular single-base composites and aliases,
+      keeping NFC/NFD advances and alias widths in agreement when a hand-drawn
+      letter sets its own sidebearings (`0` changes in upright Bold).
+  - Followers, baselines, and acceptances:
+    - Rebuilt 24 Latin `e` composites (`eacute`..`uni1EC7`), Cyrillic alias
+      `uni0435` and composites `uni0450`/`uni0451` (`846 -> 922`, `+76 u`),
+      and derived `uni0258` (`840 -> 915`, `+75 u`) and `uni1D49`
+      (`619 -> 668`, `+49 u`), plus 71 Bold Italic kerning pair updates
+      (`T`/`W` x `public.kern2.egrave` and 69 `kern_clear` pairs on
+      `e`-composites).
+    - `tests/data/node-economy-BoldItalic.txt` -1 (`e off 4` removed,
+      163 -> 162); `0` new findings across quality, lint, curvature,
+      stem-lines, collisions, and hinting.
+    - Renewed acceptance fingerprints on `uni0258` and `uni1D49` against
+      `proofs/2026-12/bi-e-2026-12-05.pdf`.
+    - Bold Italic shaping baselines updated after reviewing the complete JSON
+      report (`93,085` of `2,422,321` strings changed, `0` sequence changes;
+      digest `11f42595ff0230440eef6446c44b5565b685d5715e896211ce520be7aeaf8ffd`).
+
 2026-12-04 Tooling: core-set node-economy check and shrinking test baselines
   Completed the core-set node-economy check (moved from TODO.md to the appendix
   of finished steps; no UFO or generator changes):

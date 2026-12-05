@@ -2134,6 +2134,21 @@ def main():
     followed += attached_small(regular, font, italic)
     followed += rederive(regular, font, italic, whole, base_o_strokes=base_o_strokes)
     restore(kept, font, spaced=True)
+    # pure single-component aliases of kept bases (uni0435 -> e) inherit
+    # their base's width and matching anchors before composites (uni0450,
+    # uni0451) are rebuilt from them
+    for g in font:
+        if (g.name not in kept and not g.contours and len(g.components) == 1
+                and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)
+                and g.components[0].baseGlyph in kept and g.components[0].baseGlyph in font):
+            base = g.components[0].baseGlyph
+            g.width = font[base].width
+            base_anchors = {a.name: (a.x, a.y) for a in font[base].anchors}
+            reg_base = {a.name: (a.x, a.y) for a in regular[base].anchors} if base in regular else {}
+            reg_own = {a.name: (a.x, a.y) for a in regular[g.name].anchors} if g.name in regular else {}
+            for a in g.anchors:
+                if a.name in base_anchors and reg_own.get(a.name) == reg_base.get(a.name):
+                    a.x, a.y = base_anchors[a.name]
     if italic:
         # the joins the Italic faired, faired again (emboldened whole or
         # made again by the recipe)
@@ -2247,6 +2262,50 @@ def main():
         Path(STROKE_OUT_LOG).write_text("".join(f"{n} {a} {b}\n" for n, (a, b) in stroke_out.items()))
     sidebearings(font, {n: tuple(a + b for a, b in zip(extra.get(n, (0, 0)), stroke_out.get(n, (0, 0))))
                         for n in set(extra) | set(stroke_out) if n in font})  # (--only: what is read)
+    # a drawn base whose saved sidebearings differ from the spaced outline
+    # (e.g. a hand-set advance on Bold Italic e) carries that delta to its
+    # single-base composites and aliases (NFC/NFD and alias widths agree)
+    kept_delta = {}
+    for name, kg in kept.items():
+        if name not in font or not font[name].contours:
+            continue
+        fg = font[name]
+        dw = kg.width - fg.width
+        kb, fb = kg.getBounds(None), fg.getBounds(None)
+        dx = round(kb.xMin - fb.xMin) if kb and fb else 0
+        if dw or dx:
+            kept_delta[name] = (dx, dw)
+    if kept_delta:
+        dep_base = {n: n for n in kept_delta}
+        grown = True
+        while grown:
+            grown = False
+            for g in font:
+                if g.name in dep_base or g.name in kept or g.name.endswith(".tf") or g.contours or not g.components:
+                    continue
+                non_marks = [c.baseGlyph for c in g.components if c.baseGlyph not in marks]
+                if len(non_marks) == 1 and non_marks[0] in dep_base:
+                    dep_base[g.name] = dep_base[non_marks[0]]
+                    grown = True
+        used_bases = {b for n, b in dep_base.items() if n != b}
+        for name in used_bases:
+            dx, dw = kept_delta[name]
+            if dx:
+                font[name].move((dx, 0))
+            font[name].width += dw
+        for n, b in dep_base.items():
+            if n == b:
+                continue
+            dx, dw = kept_delta[b]
+            g = font[n]
+            g.width += dw
+            if dx:
+                for c in g.components:
+                    if c.baseGlyph in marks:
+                        xx, xy, yx, yy, cx, cy = c.transformation
+                        c.transformation = (xx, xy, yx, yy, cx + dx, cy)
+                for a in g.anchors:
+                    a.x += dx
     done = regular.lib.get(CUT_KEY, {"cut": 0, "greekLower": 0})
     font.lib[CUT_KEY] = {"cut": round(done["cut"] * KX) + cut,
                          "greekLower": round(done["greekLower"] * KX) + greek_cut}

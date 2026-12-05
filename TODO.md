@@ -499,6 +499,16 @@ change to an Italic base.
         hand drawing: widen toward `e/o` ≈ 0.88–0.91, weight the
         upper-right arch to ~240–270, thicken the crossbar to ~95–110,
         and add meat/openness through the bottom-right curve and exit.
+        - **Done (2026-12-05):** Candidate v2 approved by the designer
+          (larger, lower-reaching loop: `w=922`, `e/o` ink `0.90`, arch
+          `240–252`, crossbar `100–115` `@xH=1000`, `12` on-curve nodes, `0`
+          off-extremes, `0` lint/curvature/construction findings), installed in
+          `sources/MyiaDidot-BoldItalic.ufo` and marked `org.myiadidot.drawn`
+          (`proofs/2026-12/bi-e-2026-12-05.pdf`); followers (`eacute`..`uni1EC7`,
+          `uni0435`/`uni0450`/`uni0451`, `uni0258`, `uni1D49`) rebuilt via
+          `make generate STYLES=BoldItalic` (with `make_bold.py` alias/advance
+          sync), `node-economy-BoldItalic.txt` dropped `e off 4`, and Bold
+          Italic shaping baselines & follower acceptances updated.
 - [ ] The exits and entries: Codex's audit found the stroked exits much
       lighter than the by-weight ones (n's 178 -> 48); settle their
       weight in words at text size on the clean letters.

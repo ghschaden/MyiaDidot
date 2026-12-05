@@ -1,62 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="e" format="2">
 	<unicode hex="0065"/>
-	<advance width="846"/>
+	<advance width="922"/>
 	<outline>
 		<contour>
-			<point x="58" y="325" type="curve" smooth="yes"/>
-			<point x="57" y="591"/>
-			<point x="296" y="884"/>
-			<point x="594" y="884" type="curve" smooth="yes"/>
-			<point x="715" y="884"/>
-			<point x="811" y="825"/>
-			<point x="811" y="713" type="curve" smooth="yes"/>
-			<point x="811" y="589"/>
-			<point x="693" y="516"/>
-			<point x="584" y="472" type="curve" smooth="yes"/>
-			<point x="498" y="437"/>
-			<point x="427" y="424"/>
-			<point x="342" y="417" type="curve"/>
-			<point x="322" y="331"/>
-			<point x="303" y="220"/>
-			<point x="304" y="136" type="curve" smooth="yes"/>
-			<point x="304" y="90"/>
-			<point x="310" y="31"/>
-			<point x="403" y="31" type="curve" smooth="yes"/>
-			<point x="551" y="31"/>
-			<point x="666" y="178"/>
-			<point x="716" y="307" type="curve"/>
-			<point x="771" y="291" type="line"/>
-			<point x="710" y="127"/>
-			<point x="580" y="-15"/>
-			<point x="393" y="-15" type="curve" smooth="yes"/>
-			<point x="200" y="-15"/>
-			<point x="58" y="136"/>
+			<point x="58" y="330" type="curve" smooth="yes"/>
+			<point x="58" y="608"/>
+			<point x="308" y="884"/>
+			<point x="622" y="884" type="curve" smooth="yes"/>
+			<point x="774" y="884"/>
+			<point x="886" y="774"/>
+			<point x="886" y="650" type="curve" smooth="yes"/>
+			<point x="886" y="502"/>
+			<point x="658" y="386"/>
+			<point x="332" y="358" type="curve"/>
+			<point x="318" y="286"/>
+			<point x="304" y="204"/>
+			<point x="304" y="138" type="curve" smooth="yes"/>
+			<point x="304" y="66"/>
+			<point x="328" y="40"/>
+			<point x="438" y="40" type="curve" smooth="yes"/>
+			<point x="598" y="40"/>
+			<point x="714" y="134"/>
+			<point x="784" y="240" type="curve"/>
+			<point x="826" y="214" type="line"/>
+			<point x="744" y="82"/>
+			<point x="608" y="-15"/>
+			<point x="424" y="-15" type="curve" smooth="yes"/>
+			<point x="212" y="-15"/>
+			<point x="58" y="132"/>
 		</contour>
 		<contour>
-			<point x="355" y="474" type="curve"/>
-			<point x="533" y="494"/>
-			<point x="663" y="552"/>
-			<point x="663" y="746" type="curve" smooth="yes"/>
-			<point x="663" y="778"/>
-			<point x="659" y="829"/>
-			<point x="596" y="829" type="curve" smooth="yes"/>
-			<point x="491" y="829"/>
-			<point x="418" y="687"/>
-			<point x="391" y="607" type="curve" smooth="yes"/>
-			<point x="381" y="576"/>
-			<point x="367" y="526"/>
+			<point x="346" y="446" type="curve"/>
+			<point x="554" y="468"/>
+			<point x="676" y="540"/>
+			<point x="676" y="682" type="curve" smooth="yes"/>
+			<point x="676" y="764"/>
+			<point x="646" y="829"/>
+			<point x="604" y="829" type="curve" smooth="yes"/>
+			<point x="480" y="829"/>
+			<point x="388" y="642"/>
 		</contour>
 	</outline>
-	<anchor name="DotBelow" x="380" y="-20"/>
-	<anchor name="Bottom" x="383" y="0"/>
-	<anchor name="Dotaccent" x="647" y="1020"/>
-	<anchor name="Grave" x="635" y="980"/>
-	<anchor name="Acute" x="635" y="980"/>
-	<anchor name="Top" x="641" y="1000"/>
-	<anchor name="Cedilla" x="383" y="-2"/>
+	<anchor name="DotBelow" x="411" y="-20"/>
+	<anchor name="Bottom" x="414" y="0"/>
+	<anchor name="Dotaccent" x="675" y="1020"/>
+	<anchor name="Grave" x="663" y="980"/>
+	<anchor name="Acute" x="663" y="980"/>
+	<anchor name="Top" x="669" y="1000"/>
+	<anchor name="Cedilla" x="414" y="-2"/>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-05</string>
+				<key>source</key>
+				<string>370677f49c0f</string>
+				<key>why</key>
+				<string>Phase 8 Bold Italic e hand-drawn (proofs/2026-12/bi-e-2026-12-05.pdf)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>
