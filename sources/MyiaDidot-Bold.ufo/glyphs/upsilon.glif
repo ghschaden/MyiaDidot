@@ -17,10 +17,10 @@
 			<point x="244" y="496"/>
 			<point x="214" y="421"/>
 			<point x="214" y="345" type="curve" smooth="yes"/>
-			<point x="214" y="211"/>
-			<point x="304" y="126"/>
-			<point x="391" y="126" type="curve" smooth="yes"/>
-			<point x="496" y="126"/>
+			<point x="214" y="224"/>
+			<point x="306" y="126"/>
+			<point x="420" y="126" type="curve" smooth="yes"/>
+			<point x="510" y="126"/>
 			<point x="536" y="176"/>
 			<point x="604" y="256" type="curve" smooth="yes"/>
 			<point x="678" y="345"/>
@@ -41,11 +41,11 @@
 			<point x="889" y="649"/>
 			<point x="927" y="548"/>
 			<point x="927" y="480" type="curve" smooth="yes"/>
-			<point x="927" y="216"/>
-			<point x="763" y="-16"/>
-			<point x="475" y="-16" type="curve" smooth="yes"/>
-			<point x="251" y="-16"/>
-			<point x="164" y="127"/>
+			<point x="927" y="206"/>
+			<point x="751" y="-16"/>
+			<point x="535" y="-16" type="curve" smooth="yes"/>
+			<point x="330" y="-16"/>
+			<point x="164" y="146"/>
 			<point x="164" y="346" type="curve" smooth="yes"/>
 			<point x="164" y="387"/>
 			<point x="165" y="420"/>
@@ -62,4 +62,17 @@
 	</outline>
 	<anchor name="DotBelow" x="497" y="-20"/>
 	<anchor name="GreekTop" x="468" y="980"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-06</string>
+				<key>source</key>
+				<string>0eb4d380a2d7</string>
+				<key>why</key>
+				<string>phase 7 long tail (the designer, 2026-12-06): rounder: the bowl's bottom and the counter's toward the middle, their lower quarters round</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

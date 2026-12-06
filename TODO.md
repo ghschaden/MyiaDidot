@@ -433,10 +433,10 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
       (`emboldened-whole-Bold.txt`: ɡ ɥ ǂ ƴ ɺ, Bulgarian ъ в) kept by the
       designer's verdict.
       - Left of the `letter` family (quarter handles done 2026-12-06,
-        FONTLOG): the designer's three from that sheet: Ψ Υ with Ѵ's ball
-        (their Regular balls are another drawing: a flat foot ending in a
-        point, Ѵ's curls under), ϑ's thin middle (62 under the bar against
-        91-95 around), υ rounder; then the node tidies of 1-8 degrees
+        FONTLOG; its sheet's three, Ψ Υ with Ѵ's ball, ϑ υ ŧ, done the
+        same day): the Italic's Ψ Υ Ѵ and the Bold Italic's Ψ, drawn, to
+        get Ѵ's ball too (the designer: later, in an italic batch); the
+        node tidies of 1-8 degrees
         (Hook ẞ 8 ⁸ ϑ þ ² η ϵ ѳ ¢ © ℵ ξ 𝑙 𝔐 𝔓 𝔖 𝔭); з э є's valley, ͙'s
         corners, ⸎'s stripe end are the check's own.
       - Left of the turned r's ball (ɺ's done 2026-12-06, FONTLOG): Ƴ's

@@ -15,9 +15,9 @@
 			<point x="622" y="151"/>
 			<point x="688" y="151" type="curve" smooth="yes"/>
 			<point x="842" y="151"/>
-			<point x="948" y="323"/>
-			<point x="948" y="509" type="curve" smooth="yes"/>
-			<point x="948" y="590"/>
+			<point x="920" y="323"/>
+			<point x="920" y="509" type="curve" smooth="yes"/>
+			<point x="920" y="590"/>
 			<point x="904" y="669"/>
 			<point x="889" y="747" type="curve"/>
 			<point x="884" y="748"/>
@@ -91,4 +91,17 @@
 		</contour>
 	</outline>
 	<anchor name="DotBelow" x="526" y="-20"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-06</string>
+				<key>source</key>
+				<string>9a8fe092893d</string>
+				<key>why</key>
+				<string>phase 7 long tail (the designer, 2026-12-06): the right stroke even under the bar (its left edge 948 -&gt; 920; 62 against 91-95 around)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>
