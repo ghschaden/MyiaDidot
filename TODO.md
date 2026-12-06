@@ -334,11 +334,6 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       of 8-14 degrees at 550,661 and 410,727-418,742): the designer's look
       first. Next of the Regular's operations: families.py (`ezh`, `bar`,
       `superior`, `stretch`).
-- [ ] Left of Ɛ (redrawn 2026-12-06, FONTLOG): the lowercase `ɛ` is Greek
-      `epsilon`'s shape (an alias), its horizontal stress as in GFS Didot's
-      ε (waist 30 u, upper-left side 48 u). The designer, 2026-12-06: a
-      Latin `ɛ` on c (as Ɛ on C), broader than the first try and its upper
-      bowl a bit larger against the lower; in the Regular, the Bold follows.
 - [ ] checks.construction's remaining blind spot (2026-11-24; coincident
       duplicates and zero-length handles now collapsed in `checks.check()`,
       2026-12-04): corners between segments under about 12 units are not seen.

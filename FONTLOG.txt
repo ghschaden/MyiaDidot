@@ -7529,6 +7529,15 @@ From "Phase 6: the Italic harmonised with the Regular, and its long tail" (done 
       C's flag and beak (`scripts/regular_open_e.py`, its enlarge recipe
       retired); the Bold regenerated from it, its three special entries
       retired; quality lists -2 (Regular) and -4 (Bold).
+- [x] Left of Ɛ (redrawn 2026-12-06, FONTLOG): the lowercase `ɛ` is Greek
+      `epsilon`'s shape (an alias), its horizontal stress as in GFS Didot's
+      ε (waist 30 u, upper-left side 48 u). The designer, 2026-12-06: a
+      Latin `ɛ` on c (as Ɛ on C), broader than the first try and its upper
+      bowl a bit larger against the lower; in the Regular, the Bold follows.
+      Done 2026-12-06 (ChangeLog, the same day; proofs/2026-12/open-e-lc-2026-12-06.pdf):
+      drawn on c (`scripts/regular_open_e_lc.py`), with Latin anchors; ɛ.sc
+      and ᵋ rebuilt on it; the italics keep their ε-shaped ɛ, its marks now
+      attached.
 
 From "Phase 8: the Bold Italic" (done 2026-12-06):
 
