@@ -7447,6 +7447,27 @@ From "Phase 8: the Bold Italic" (done 2026-12-04):
       `scripts/update_test_data.py --node-economy`.
 
 
+From "Phase 6: the Italic harmonised with the Regular, and its long tail" (done 2026-12-06):
+
+- [x] **Ɛ (U+0190, `uni0190`, Latin Capital Letter Open E)** hairlines
+      (spotted 2026-12-05 in `samples.pdf`, African orthographies): in the
+      Regular (built by `derive.enlarge` from `uni025B` / Greek `epsilon`),
+      the upper-left vertical curve thins to **9 font units** (`x = 189..198`
+      on a 2048 em; waist ~35 u, lower-left ~45 u) while the top/bottom
+      horizontals are 214–224 u (horizontal stress inherited from upright
+      `epsilon` instead of Didot vertical stress). The Bold inherits the
+      9-unit upper-left hairline (`x = 202..211`, below `THIN = 60` so
+      emboldening adds 0) and splits off a stray lower-right tail contour.
+      (Italic and Bold Italic `uni0190` are already vertical-stress with
+      54–66 u hairlines; check lowercase `ɛ` / `epsilon`'s 30 u waist and
+      48 u upper-left vertical alongside it.) Redraw Regular `Ɛ` with Didot
+      vertical stress and normal capital hairlines, then regenerate Bold.
+      Done 2026-12-06 (ChangeLog, the same day; proofs/2026-12/open-e-2026-12-06.pdf):
+      Regular Ɛ drawn onto clean nodes, two bowls with vertical stress and
+      C's flag and beak (`scripts/regular_open_e.py`, its enlarge recipe
+      retired); the Bold regenerated from it, its three special entries
+      retired; quality lists -2 (Regular) and -4 (Bold).
+
 Acknowledgements
 ----------------
 

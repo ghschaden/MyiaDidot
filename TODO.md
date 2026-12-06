@@ -334,6 +334,10 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       of 8-14 degrees at 550,661 and 410,727-418,742): the designer's look
       first. Next of the Regular's operations: families.py (`ezh`, `bar`,
       `superior`, `stretch`).
+- [ ] Left of Ɛ (redrawn 2026-12-06, FONTLOG): the lowercase `ɛ` is Greek
+      `epsilon`'s shape (an alias), its horizontal stress as in GFS Didot's
+      ε (waist 30 u, upper-left side 48 u): kept as Greek or given a Latin
+      `ɛ` with vertical stress like the new Ɛ, the designer's look.
 - [ ] checks.construction's remaining blind spot (2026-11-24; coincident
       duplicates and zero-length handles now collapsed in `checks.check()`,
       2026-12-04): corners between segments under about 12 units are not seen.
@@ -516,6 +520,8 @@ change to an Italic base.
           `make generate STYLES=BoldItalic` (with `make_bold.py` alias/advance
           sync), `node-economy-BoldItalic.txt` dropped `e off 4`, and Bold
           Italic shaping baselines & follower acceptances updated.
+      - Bold Italic `a` (the designer, 2026-12-06): its bowl built on the
+        Bold Italic `o`, the right side (stem and exit) kept as it is now.
 - [ ] The exits and entries: Codex's audit found the stroked exits much
       lighter than the by-weight ones (n's 178 -> 48); settle their
       weight in words at text size on the clean letters.
