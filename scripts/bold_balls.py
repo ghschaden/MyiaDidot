@@ -47,6 +47,7 @@ HEIGHT_SHARE = 0.28
 # Bold mass while staying round (r: disc ~115, matching old Bold r 115.6)
 BALL_TARGET = {
     "r": (256, 238),
+    "J": (318, 302),  # Batch 2 (2026-12-05): at the capital stem's weight (was 288x274)
 }
 
 

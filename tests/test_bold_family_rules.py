@@ -32,7 +32,7 @@ def test_bold_ball_family_is_round_and_clean():
     for name in ("c", "f", "longs", "uni0283", "r", "y", "uni0237", "J"):
         assert not checks.construction(bold[name]), f"{name}: {checks.construction(bold[name])}"
         P = bold[name].contours[0].points
-        balls = bold_balls.find_balls(P, max_w=320, max_h=300)
+        balls = bold_balls.find_balls(P, max_w=340, max_h=320)  # J 318x302 (Batch 2)
         assert balls, f"{name}: rounded ball landmarks not found"
         for idxs, _step, _sx, _sy in balls:
             w = abs(P[idxs[3]].x - P[idxs[1]].x)
@@ -70,3 +70,31 @@ def test_bold_batch1_serif_gaps_and_lowercase_clean():
     tp = bold["t"].contours[0].points
     assert round(tp[12].x) == round(tp[15].x) == 455
 
+
+
+def test_bold_batch2_flags_at_regular_weight():
+    """bold_flags: every flag of the upright Bold within GAIN of the Regular's
+    tip (nothing left for the rule to do), E T Z C G S among them; J's ball
+    at its Batch 2 target."""
+    import bold_flags
+
+    regular = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Regular.ufo")
+    bold = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Bold.ufo")
+    # left by later steps, each following its own base: г.loclBGR is the
+    # drawn s mirrored (its flags 56/57, the designer's), threeoldstyle is
+    # made again by oldstyle_figures (tip 128 -> 69, 1.6 of the Regular's)
+    left = {row[0] for row in bold_flags.plan(bold, regular)}
+    assert left <= {"uni0433.loclBGR", "threeoldstyle"}, sorted(left)
+    for name in ("C", "E", "F", "G", "L", "S", "T", "Z"):
+        P, R = bold[name].contours[0].points, regular[name].contours[0].points
+        flags = bold_flags.find_flags(P)
+        assert flags, f"{name}: no flag found"
+        for a, b, _idxs, _j in flags:
+            tip_r, tip_b = abs(R[a].x - R[b].x), abs(P[a].x - P[b].x)
+            assert tip_b <= round(tip_r * bold_flags.GAIN) + 1, f"{name}: tip {tip_b} against {tip_r}"
+        assert not checks.construction(bold[name]), f"{name}: {checks.construction(bold[name])}"
+    P = bold["J"].contours[0].points
+    (idxs, _step, _sx, _sy), = bold_balls.find_balls(P, max_w=340, max_h=320)
+    w = abs(P[idxs[3]].x - P[idxs[1]].x)
+    h = abs(P[idxs[5]].y - P[idxs[2]].y)
+    assert abs(w - 318) <= 3 and abs(h - 302) <= 3, f"J ball {w}x{h}"

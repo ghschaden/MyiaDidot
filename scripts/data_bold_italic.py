@@ -1074,6 +1074,10 @@ ITALIC_BOLD_KERNING = {
     # accented ones kept clear by kern_clear.GUARDED_AGAINST
     **{(left, right): -80 for left in ("longs", "longs_longs")
        for right in ("public.kern2.c", "public.kern2.egrave", "public.kern2.g", "q")},
+    # NJ as measured before the Bold's J ball was made fuller (Batch 2,
+    # 2026-12-06): measured against that J, italic_kerning set -40, tighter
+    # than tests/data/latin-pairs-BoldItalic.txt allows (-0.038 -> -0.069)
+    ("public.kern1.N", "public.kern2.J"): -32,
     # Greek against Greek references, as the Bold Italic's Latin sets them
     # (scripts/quality/greek_pairs.py)
     ("public.kern1.delta", "public.kern2.iota"): 78,  # δι

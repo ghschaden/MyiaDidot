@@ -195,6 +195,13 @@ nothing, the upright Bold only; the two share `serif_pairs`. Constants
   h-ligatures, ⱳ ...) changed by the rule and carry it in their
   acceptance.
 
+**Batch 2's flags, 2026-12-06** (`scripts/bold_flags.py`, beside
+bold_balls in make_bold): a flag's tip, which emboldening by weight gives
+the arm's gain (2.2-2.8 times the Regular's), brought to `GAIN` 1.3 by a
+shear of its bracket alone (outer edge, join, advance kept). Followers
+built by recipe read the thinner flag: `lezh_band` measures ʒ's flag, so
+ɮ came out 33 units wider (accepted).
+
 ## The trial
 
 a e s g n o carry B2 only (of the six, n alone has serifs facing each

@@ -26,6 +26,41 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-06 Phase 7: Bold Batch 2 (capitals A-Z), the flags at the Regular's weight
+  The Bold's capitals signed off on `proofs/2026-12/bold-uc-batch2-2026-12-05.pdf`
+  (approved by the designer 2026-12-05); the followers the rule reaches inside
+  the generator on `proofs/2026-12/bold-uc-batch2-followers-2026-12-06.pdf`
+  (accepted 2026-12-06). No new drawn marks.
+  - `scripts/bold_flags.py`, a family rule in `make_bold.py` (upright Bold,
+    after bold_balls, before stem_handles, follow_bases and rederive): a flag
+    (the thin vertical serif ending an arm: E F L T Z, C G S's beaks, Γ Σ Ξ,
+    Cyrillic г т д з, the currency signs and small caps built on them) came
+    out 2.2-2.8 times the Regular's tip, where the references gain 1.0-1.3
+    (Old Standard 1.06-1.33, Libre Bodoni 1.14, Bodoni Moda 1.0). The tip is
+    brought to `GAIN` 1.3 times the Regular's by shearing the bracket alone:
+    the outer edge, the join and its tangent, the ink bounds and the advance
+    stay. A glyph marked drawn is left alone.
+  - Left above the gain, each following its own base: г.loclBGR (the drawn
+    s mirrored: its flags 56/57) and threeoldstyle (made again by
+    oldstyle_figures: 128 -> 69, 1.6 times the Regular's).
+  - J's ball at the capital stem's weight: `bold_balls.BALL_TARGET["J"]`
+    318 x 302 (was 288 x 274).
+  - A-Z otherwise approved as generated (S's spine kept).
+  - Followers (48 accepted glyphs renewed: small caps, s_t s_p T_h, Cyrillic
+    and currency signs): 7's flag thinned like E's and T's; Ȼ ȼ.sc Ⱦ ₡ take
+    the thinner C and T; ɮ 33 units wider (`make_bold.lezh_band` sets ʒ where
+    the right edge of its flag meets l's stem, and the thinner flag's edge
+    lies further left), the only shaping change (3125 strings, advances and
+    the marks on ɮ; no sequence changed); ƈ.sc zerosuperior 22 -> 24 (its
+    beak's flag).
+  - Lists: quality-Bold.txt -5 +2 (T_h kink, summation extreme, the wobbles
+    of ǝ.sc з.sc э.sc ⱦ.sc gone; Ȼ wobble, ₡ kink new), curvature-Bold.txt
+    +8 (the bracket of S's top flag: S Ѕ Ṡ Ṣ Ṥ Ṧ Ṩ ₴), glyph-lint-Bold.txt
+    +1 (₡ stub), stem-lines-Bold.txt ₡'s two knees, node-economy 7 off
+    10 -> 9; all on the followers' sheet.
+  - Test: tests/test_bold_family_rules.py, the flags within the gain and
+    J's ball.
+
 2026-12-06 Regular: ɛ (U+025B) drawn on c, as Ɛ on C; the Bold follows
   Drew the Regular's lowercase open e as a Latin letter
   (`proofs/2026-12/open-e-lc-2026-12-06.pdf`: the second candidate, broader

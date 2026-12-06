@@ -2114,6 +2114,9 @@ def main():
         from bold_balls import finish as round_balls
 
         round_balls(font, regular)  # round teardrop balls (c f r y j J, upsilon.sc) before arches & rederive
+        from bold_flags import finish as thin_flags
+
+        thin_flags(font, regular)  # flags (E F L T Z, C G S's beaks) at 1.3x the Regular's tip
         from stem_handles import fair
 
         fair(font, bold=True)  # vaulted G2 inner arches (n m h u r ...) and stem-edge curves (J ȷ Œ ...)
