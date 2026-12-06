@@ -36,7 +36,11 @@ if git diff --cached --name-only --diff-filter=d | grep -qE '\.py$|^pyproject\.t
 fi
 
 if ! git diff --cached --name-only | grep -qE '^(sources|tests|scripts|skills|tools/git-hooks|Makefile|pyproject\.toml|uv\.lock|\.python-version|OFL\.txt)'; then
-    exit 0  # nothing that affects the fonts
+    # nothing that affects the fonts: no checks to wait for, so the status
+    # query (commit-gate.sh) gets "pass" (2026-12-06: it read the silence
+    # as "not passed" and blocked commits of TODO.md or FONTLOG alone)
+    [ -n "$MYIA_CHECK_STATUS" ] && echo pass
+    exit 0
 fi
 
 if [ ! -x .venv/bin/pytest ]; then
