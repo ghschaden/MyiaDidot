@@ -26,6 +26,35 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-06 Regular: Ɛ (U+0190) redrawn with Didot stress; the Bold follows
+  Drew the Regular's capital open E onto clean nodes
+  (`proofs/2026-12/open-e-2026-12-06.pdf`, candidate B approved by the
+  designer; candidate A, the lining three mirrored with its balls, not
+  taken):
+  - Before: `derive.enlarge` of Greek `epsilon` kept epsilon's horizontal
+    stress at capital size: the upper-left side thinned to 9 units under
+    214-224 unit horizontals, kinks at 986,1280 / 198,969 / 171,498, and
+    the top 18 over the cap height. The Bold emboldened that, with a 9-unit
+    side and a stray contour at the tail.
+  - Now (`scripts/regular_open_e.py`, a record, run once): two bowls with
+    vertical stress and C's own terminals, as the Italic's Ɛ has them (C's
+    top flag moved in 250, its foot at 1140; C's bottom beak moved in 180,
+    its top at 363); the waist a single outer corner and the middle arm's
+    tip from the lining three. Left sides 190/204 against C's 196/201 at
+    the same heights, hairlines 52-68, overshoots C's (-28, 1462), advance
+    `1161 -> 1266`; 0 lint and quality findings.
+  - Its recipe (`data_regular.RECIPES`, `enlarge` from `ɛ`) retired and its
+    builtFrom record dropped, so derive never redraws it; the Bold's three
+    special entries for the old outline (`BOLD_BY_WEIGHT`,
+    `BOLD_FIT_AS_IS`, `BOLD_REFERENCE_ROUNDER` in `data_bold.py`) retired:
+    without them the new Bold Ɛ differs by one handle (7 units).
+  - Bold Ɛ regenerated: one contour, advance `1254 -> 1359`, thick sides
+    286/302 against Bold C's 266/290; 0 lint and quality findings.
+  - Lists: `quality.txt` -2 (uni0190 kink, zone), `quality-Bold.txt` -4
+    (uni0190 extreme, kink, wobble, zone). Shaping digests of the Regular
+    and the Bold accepted: 3124 strings each, every one containing Ɛ (its
+    advance only).
+
 2026-12-05 Phase 8: Bold Italic `e` hand-drawn and followers rebuilt
   Hand-drew the Bold Italic lowercase `e` to the Phase 8 core-set gate
   (`proofs/2026-12/bi-e-2026-12-05.pdf`, approved by the designer; 1 drawn

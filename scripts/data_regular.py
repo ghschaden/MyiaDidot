@@ -278,7 +278,8 @@ RECIPES = [
     ("ɽ", "hook", "r", ("x", "down-right", "first", 48, 160, 160)),
     ("Ɽ", "hook", "R", ("c", "down-right", "first", 52, 200, 200)),
     # capitals of lowercase-only shapes: enlarged to capital weight
-    ("Ɛ", "enlarge", "ɛ", ("o", "O")),
+    # (Ɛ drawn by hand 2026-12-06, scripts/regular_open_e.py: enlarged from
+    # ε it kept ε's horizontal stress, a 9-unit side)
     # Ɑ: the bowl of O against the right stem of H, as in Charis
     # Ɑ: the bowl of O, a little lower than the cap height so its hairlines
     # run into the side of H's right stem below the serifs, as in Charis

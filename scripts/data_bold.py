@@ -214,14 +214,10 @@ BOLD_STRAIGHT_HOOK = {"Ɓ": 1100, "Ɗ": 1100, "Ƥ": 1100, "Ɦ": 1100}
 
 # Reviewed weight-aware choices: the rounder emboldening can lighten or
 # dent a body, and a local contour repair must not switch its construction.
-BOLD_BY_WEIGHT = {
-    # kept as chosen before by weight kept a curve's bends (keep_bends,
-    # 2026-10-27), which changed the fault counts the choice is made by
-    "uni0190": "Ɛ: kept by weight",
-}
+BOLD_BY_WEIGHT = {}  # Ɛ's entries here and below retired 2026-12-06 (Ɛ redrawn in the Regular)
 # letters whose fitted curves keep their bends as they came (keep_bends
 # off): there the guard thins a beak to a sliver
-BOLD_FIT_AS_IS = {"uni0190": "Ɛ: the beak at its lower arm's end thinned to a sliver"}
+BOLD_FIT_AS_IS = {}
 
 # and the other way: letters emboldened the rounder way though no slit is
 # found, their parts a hair too far apart for it
@@ -240,7 +236,7 @@ BOLD_ROUNDER = {
 # and rounder bodies spaced on the reference by weight they had before
 BOLD_REFERENCE_BY_WEIGHT = {"psi"}
 # and bodies kept by weight spaced on the rounder reference they had
-BOLD_REFERENCE_ROUNDER = {"uni0190"}
+BOLD_REFERENCE_ROUNDER = set()
 
 # the Bold's letters are spaced tighter than the Regular's (the Regular's
 # sidebearings times KX), as a bold's are: 40 off each side in all of the
