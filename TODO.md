@@ -423,9 +423,10 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
 - [ ] If another correction recurs in a family, it goes into make_bold as a
       rule for that family; what is one letter's stays a hand fix marked
       drawn. (So far B1, the serif gaps, and `bold_flags`, the flags at
-      1.3 times the Regular's tip, Batch 2, 2026-12-06.)
-- [ ] Remaining core batches (Batch 3: Greek/Cyrillic lowercase; Batch 4:
-      figures, basic punctuation, Greek/Cyrillic capitals);
+      1.3 times the Regular's tip, Batch 2, 2026-12-06; the Cyrillic balls in
+      `bold_balls`, Batch 3, 2026-12-06.)
+- [ ] Remaining core batch (Batch 4: figures, basic punctuation,
+      Greek/Cyrillic capitals; Batch 3 done 2026-12-06, FONTLOG);
       then the long tail: wobbles (134) and kinks
       (78) by family, the 11 letters still emboldened whole
       (`emboldened-whole-Bold.txt`) each a recipe at the Bold's weight
