@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-06 Phase 7: the Bold ɺ's ball round, as ɹ's
+  The step the designer saw ("balls have steps") was ɺ's, not ɹ's: the Bold ɹ
+  is the Bold r turned and ɻ is built on it, so both had r's round ball. ɺ,
+  kept whole (`BOLD_KEEP_WHOLE`), kept its emboldened ball: the neck dipped 13
+  units back on itself at 254,76 beside a spurious extreme. `bold_balls` now
+  takes ɺ with r's target (256 x 238): its ball is ɹ's to a unit, 39 -> 36
+  points, advance 928 kept, the rest of the glyph untouched. Sheet:
+  `proofs/2026-12/bold-turned-r-ball-2026-12-06.pdf` (approved by the
+  designer 2026-12-06). Shaping unchanged; quality-Bold -1 (ɺ's wobble at
+  262,120).
+  - Ƴ's 2.8-degree smooth at 1126,1150 tried and left: the curl's first
+    handle leaves at about 66 degrees whatever `dir` is (61 to 63 tried; a
+    3.8-degree kink at every value); `edges` clears the join but makes a new
+    corner where the ball meets the ring (1445,1210), 4 more nodes and the
+    advance 6 narrower.
+
 2026-12-06 Phase 7: the Bold's letters emboldened whole, made again on the final bases
   `BOLD_KEEP_WHOLE` gone through on the finished Bold (the Regular's recipes
   tried on it, a sheet of each beside the committed letter; the designer's

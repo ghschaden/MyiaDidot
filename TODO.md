@@ -432,10 +432,10 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
       (FONTLOG): ɟ ʄ ɻ Ƴ own recipes, Ʋ Ɲ the Regular's; the seven left
       (`emboldened-whole-Bold.txt`: ɡ ɥ ǂ ƴ ɺ, Bulgarian ъ в) kept by the
       designer's verdict.
-      - Next: ɹ's arm ball into `bold_balls` (the turned r's: ɹ ɺ ɻ ɹ.sc
-        ʴ ...), its step seen on the keep-whole sheet (the designer,
-        2026-12-06: "balls have steps"); Ƴ's 2.8-degree smooth at the
-        curl's inner join (1126,1150) left from the recipe.
+      - Left of the turned r's ball (ɺ's done 2026-12-06, FONTLOG): Ƴ's
+        2.8-degree smooth at the curl's inner join (1126,1150): `dir`
+        does not reach the curl's first handle and `edges` makes a corner
+        at the ball; a mend inside `derive.curl`'s start, or by hand.
       - Dense interior counters (2026-12-05, `specimen.pdf` p. 3): `%` `‰`
         `Æ` `Œ` `æ` `œ` approved as generated on Batch 4's sheet (the rings
         of % keep 0.996 of the Regular's counter); left: `æ.sc` `œ.sc`

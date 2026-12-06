@@ -47,6 +47,10 @@ BALL_GLYPHS = (
     "uni0416", "uni041A", "uni041B", "uni0409", "uni0426", "uni0429",
     "uni0496", "uni049A",
     "three", "five", "six", "nine",
+    # ɺ (2026-12-06): kept whole (BOLD_KEEP_WHOLE), so it missed r's ball
+    # that ɹ ɻ take from r; its emboldened neck dipped 13 units past itself
+    # (a step at 254,76) beside a spurious extreme
+    "uni027A",
 )
 
 # The Regular's ball looked for within (width, height, the neck's least
@@ -65,6 +69,7 @@ HEIGHT_SHARE = 0.28
 BALL_TARGET = {
     "r": (256, 238),
     "J": (318, 302),  # Batch 2 (2026-12-05): at the capital stem's weight (was 288x274)
+    "uni027A": (256, 238),  # ɺ: r's ball turned, as ɹ ɻ have it
 }
 
 
