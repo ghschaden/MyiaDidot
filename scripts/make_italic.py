@@ -1977,8 +1977,9 @@ def kept_names(previous, font):
 def missing_anchors(font, regular, marks):
     """The anchors the Regular's glyph has and the Italic's lacks (a turned
     letter takes none from its source, a drafted small cap only its
-    capital's), placed as roman_anchor places them; hand-drawn glyphs stay
-    as drawn. Returns the names given anchors."""
+    capital's), placed as roman_anchor places them, then moved by
+    ANCHOR_NUDGE; hand-drawn glyphs stay as drawn. Returns the names given
+    anchors."""
     given = []
     for g in font:
         if g.name in marks or g.name not in regular or not g.width or is_drawn(g):
@@ -1987,7 +1988,8 @@ def missing_anchors(font, regular, marks):
         roman = regular[g.name]
         for a in roman.anchors:
             if a.name not in have:
-                g.appendAnchor({"name": a.name, "x": round(roman_anchor(roman, a, g.width)), "y": a.y})
+                dx, dy = ANCHOR_NUDGE.get((g.name, a.name), (0, 0))
+                g.appendAnchor({"name": a.name, "x": round(roman_anchor(roman, a, g.width) + dx), "y": a.y + dy})
                 given.append(g.name)
     return sorted(set(given))
 
@@ -2266,9 +2268,12 @@ def main():
             kept_roman += 1
             continue
         if g.name in ITALIC_ALIASES:
-            # the italic letter itself (its width and anchors: the aliases below)
+            # the italic letter itself (its width and anchors: the aliases below;
+            # the Regular's own besides, ɛ's Latin ones on c's shape, placed
+            # anew on the italic letter by missing_anchors)
             g.clearContours()
             g.clearComponents()
+            g.clearAnchors()
             g.getPointPen().addComponent(ITALIC_ALIASES[g.name], (1, 0, 0, 1, 0, 0))
             g.lib[SOURCE_KEY] = "alias"
             continue

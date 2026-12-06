@@ -7,4 +7,15 @@
 	</outline>
 	<anchor name="DotBelow" x="396" y="-20"/>
 	<anchor name="GreekTop" x="566" y="980"/>
+	<anchor name="Top" x="569" y="1000"/>
+	<anchor name="Acute" x="564" y="980"/>
+	<anchor name="Grave" x="564" y="980"/>
+	<anchor name="Dotaccent" x="575" y="1020"/>
+	<anchor name="Bottom" x="398" y="0"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.italicSource</key>
+			<string>alias</string>
+		</dict>
+	</lib>
 </glyph>

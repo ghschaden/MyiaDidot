@@ -26,6 +26,44 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-06 Regular: ɛ (U+025B) drawn on c, as Ɛ on C; the Bold follows
+  Drew the Regular's lowercase open e as a Latin letter
+  (`proofs/2026-12/open-e-lc-2026-12-06.pdf`: the second candidate, broader
+  than the first and its upper bowl larger against the lower, approved by
+  the designer for the Regular and the Bold; its followers on pages 3-6):
+  - Before: an alias of Greek `epsilon` (data_regular.RECIPES), ε's
+    horizontal stress (waist 30, upper-left side 48) beside the new Ɛ.
+  - Now (`scripts/regular_open_e_lc.py`, a record, run once): two bowls with
+    vertical stress and c's own terminals, c's ball (at 1.1) ending the
+    upper bowl and c's beak the lower; the waist one outer corner, a short
+    middle arm inside. Upper bowl 432 tall against the lower's 484, left
+    sides 170 / 184 (c's), hairlines 48 (c's), advance `772 -> 848`; the
+    Latin lowercase anchors (Top 480, Bottom 500) for the alias's
+    GreekTop: ɛ́ ɛ̀ ɛ̃ now centre over it (Regular 480, Bold 520) where they
+    fell beside the alias's middle (332 / 388, no Top or Acute to take
+    them); 0 lint and quality findings. Its alias recipe retired.
+  - Shaping golden and digest accepted after review, 0 sequence changes:
+    the Regular and the Bold 6246 strings each (the advances of ɛ and ᵋ,
+    the marks on ɛ), the Italic and the Bold Italic 60 each (the marks on
+    ɛ).
+  - Followers: ɛ.sc (also Ɛ's small cap) and ᵋ rebuilt on it by
+    `scripts/derive.py` (`840 -> 945`, `474 -> 516`), accepted; the Bold's
+    made from them by make_bold (ɛ `828 -> 925`, ɛ.sc `897 -> 1028`,
+    ᵋ `568 -> 616`). quality.txt -2 and quality-Bold.txt -3 (all of
+    ɛ.sc's old findings), curvature-Bold.txt -1 (the old ɛ's runs).
+  - The italics keep their ε-shaped ɛ, ɛ.sc and ᵋ: ɛ in
+    `data_italic.ITALIC_ALIASES` (without it make_italic takes Old
+    Standard's ɛ once the Regular's is drawn), ᵋ's right side kept by
+    `ITALIC_SIDEBEARINGS` (0, -46) (it follows the Regular's ᵋ's sides).
+    Their ɛ takes the Regular's new Latin anchors onto its ε's own:
+    make_italic's ITALIC_ALIASES branch drops the Regular's anchors (the
+    alias pass gives the italic letter's), `missing_anchors` places the
+    rest and now reads `ANCHOR_NUDGE` too (its other keys are Old
+    Standard letters, which it never meets): Top 569, Bottom 398 on the
+    ε's GreekTop 566 and DotBelow 396. Acute, grave, tilde and circumflex
+    now attach to the italic ɛ (they fell at its advance's end); the
+    macron and breve, which attached before, stand where they stood.
+
 2026-12-06 Bold Italic: a's bowl built on the Bold Italic o; the stem kept
   Drew the Bold Italic's a as the designer asked the same day (approved on
   `proofs/2026-12/bi-a-2026-12-06.pdf`, page 1; its followers on pages 2-3):

@@ -226,5 +226,7 @@ matching `docs/2026-MM/*-review-*.md` (docs/INDEX.md) or in FONTLOG.txt's append
 - bi-e-2026-12-05.pdf
 - bold-family-rules-2026-12-04.pdf
 - bold-lc-batch1-2026-12-04.pdf
+- open-e-2026-12-06.pdf
+- open-e-lc-2026-12-06.pdf
 
 

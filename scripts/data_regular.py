@@ -52,7 +52,8 @@ RECIPES = [
     # italics' own a is not (make_italic.py: the roman's, sloped)
     ("a.ipa", "alias", "a", None),
     ("ɑ", "attach", "d", ("x", [(600, 884, BIG, BIG), (-BIG, 1000, BIG, BIG)], [])),
-    ("ɛ", "alias", "epsilon", None),
+    # (ɛ drawn by hand 2026-12-06, scripts/regular_open_e_lc.py: on c, as Ɛ
+    # on C; an alias of ε kept ε's horizontal stress)
     ("ɣ", "alias", "gamma", None),
     # ɸ: not the open Greek φ of this font, but o with a stem through it
     # (as in Charis): the top serif of l, the foot of q's descender

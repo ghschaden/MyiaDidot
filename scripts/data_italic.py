@@ -1027,7 +1027,9 @@ OS_SHIFT = {"Iogonek": ("I", -84)}
 # the Regular's short fs (calt before a mark f's hook meets; draft_ligatures
 # SHORT_F) are the italic f and ff: their hook clears the marks
 # (2026-11-14). Made a component of the letter, which it then follows
-ITALIC_ALIASES = {"f.short": "f", "ff.short": "ff"}
+# ɛ: the italics keep the alias of their ε (the Regular's and the Bold's are
+# drawn on c, 2026-12-06, the designer; without it Old Standard's ɛ comes in)
+ITALIC_ALIASES = {"f.short": "f", "ff.short": "ff", "uni025B": "epsilon"}
 
 # aliases of a plain letter in the Regular that the Italic makes itself
 ITALIC_LOCL = {"uni0433.loclSRB", "uni0434.loclSRB", "uni0453.loclSRB",
@@ -1130,6 +1132,10 @@ ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
                        # sides kept at 106); the Italic's own ! did not change:
                        # its ǃ keeps its sides (90 / -112, advance 522)
                        "uni01C3": (31, 31),
+                       # ᵋ: the Regular's ɛ drawn on c, wider (2026-12-06),
+                       # widened the Regular's ᵋ by 42; the italics keep
+                       # their ε-shaped ɛ, and so their ᵋ its sides (156 / -97)
+                       "uni1D4B": (0, -46),
                        "uni02BC": (-145, 145), "uni02BB": (-130, 130),
                        "uni0260": (0, -380), "uni0282": (-265, 0), "uni0290": (0, -275), "uni0283": (-215, -135),
                        "uni01AC": (5, 0), "uni027B": (0, -194), "uni04B7": (0, -145), "uni049B": (0, -125),
@@ -1186,7 +1192,14 @@ ANCHOR_NUDGE = {("c", "Cedilla"): (0, -4), ("e", "Cedilla"): (0, -10),
                 # ė ż: the dot 90 further left (it stood right of the
                 # letter, 2026-11-09, chosen from 30 60 90); the Bold Italic
                 # keeps its own (make_bold ITALIC_ANCHOR_NUDGE)
-                ("e", "Dotaccent"): (-90, 0), ("z", "Dotaccent"): (-90, 0)}
+                ("e", "Dotaccent"): (-90, 0), ("z", "Dotaccent"): (-90, 0),
+                # ɛ, the alias of the Italic's ε: the Regular's Latin anchors
+                # (drawn on c, 2026-12-06; make_italic.missing_anchors)
+                # brought over its ε's own, the top ones onto its GreekTop
+                # (566 at 980), Bottom onto its DotBelow (396 at -20), along
+                # the slant
+                **{("uni025B", n): (-48, 0) for n in ("Top", "Acute", "Grave", "Dotaccent")},
+                ("uni025B", "Bottom"): (34, 0)}
 
 # the breathings and accents set before a Greek capital (Ἀ Ἔ Ὦ ...), and
 # the composite measured for each capital
