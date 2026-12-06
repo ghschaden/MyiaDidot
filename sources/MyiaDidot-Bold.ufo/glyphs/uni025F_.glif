@@ -23,18 +23,18 @@
 			<point x="207" y="-574"/>
 			<point x="207" y="-474"/>
 			<point x="207" y="-325" type="curve" smooth="yes"/>
-			<point x="207" y="414" type="line"/>
-			<point x="51" y="414" type="line"/>
-			<point x="51" y="470" type="line"/>
-			<point x="207" y="470" type="line"/>
+			<point x="207" y="410" type="line"/>
+			<point x="76" y="410" type="line"/>
+			<point x="76" y="474" type="line"/>
+			<point x="207" y="474" type="line"/>
 			<point x="207" y="829" type="line"/>
 			<point x="66" y="829" type="line"/>
 			<point x="66" y="883" type="line"/>
 			<point x="467" y="884" type="line"/>
-			<point x="467" y="470" type="line"/>
-			<point x="551" y="470" type="line"/>
-			<point x="551" y="414" type="line"/>
-			<point x="467" y="414" type="line"/>
+			<point x="467" y="474" type="line"/>
+			<point x="596" y="474" type="line"/>
+			<point x="596" y="410" type="line"/>
+			<point x="467" y="410" type="line"/>
 			<point x="467" y="-155" type="line" smooth="yes"/>
 			<point x="467" y="-451"/>
 			<point x="296" y="-628"/>
@@ -47,4 +47,17 @@
 	<anchor name="Top" x="323" y="1000"/>
 	<anchor name="Grave" x="323" y="980"/>
 	<anchor name="Acute" x="323" y="980"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.accepted</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-06</string>
+				<key>glyph</key>
+				<string>962af31ac621</string>
+				<key>review</key>
+				<string>proofs/2026-12/bold-keep-whole-2026-12-06.pdf</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

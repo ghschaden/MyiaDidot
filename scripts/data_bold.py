@@ -29,17 +29,15 @@ SMALL_SUFFIXES = ("superior", "inferior", ".numr", ".dnom", ".sups", ".subs")
 # derived letters their recipe does not make well from the Bold's glyphs
 # (rederive): its cuts, placed for the Regular, leave a stub of the Bold's
 # wider serif or step into the stem; left emboldened whole (reviewed)
+# Gone through again on the final Bold bases (2026-12-06, the designer, on
+# the trial sheet): Ʋ Ɲ made by the Regular's recipe now (their balls round,
+# clean); ʄ ɻ Ƴ by their own (BOLD_RECIPES); ʋ Ʈ drawn. The rest kept whole:
+# by the Regular's recipe ɡ's stem broke, ɥ's notched, ǂ's bars stood off
+# centre, ъ's stem stepped, в's upper loop notched; ƴ ɺ as they are approved.
 BOLD_KEEP_WHOLE = {
     "uni044A.loclBGR": "Bulgarian ъ: a step where the raised arm's stem meets l's",
     "uni0265": "ɥ: a stub of the foot serif at the cut",
     "uni0261": "ɡ: a stub of the ear at the cut",
-    "uni028B": "ʋ: a stub of the foot serif at the cut",
-    "uni01AE": "Ʈ: the hook thin, a step where it meets the stem",
-    "uni01B2": "Ʋ: the hook a thin ring, the stem standing above it",
-    "uni0284": "ʄ: a piece of the bar left at the cut",
-    "uni019D": "Ɲ: the hook thin, a speck of the foot serif left",
-    "uni01B3": "Ƴ: a stub of the arm's serif left apart from the hook",
-    "uni027B": "ɻ: a notch beside the stem at the cut",
     # (Ʝ: its own recipe since 2026-11-29, BOLD_RECIPES)
     "uni01C2": "ǂ: the bars at the Regular's length, 0.85 of its advance",
     "uni01B4": "ƴ: y's arms thinner than the Bold y's under the curl's cut",
@@ -107,6 +105,10 @@ BOLD_REBUILD = {
     "uni025F": "ɟ: bar on Bold dotlessj with rounded ball",
     "uni0289": "ʉ: bar on Bold u with vaulted G2 arch (keeps upper/lower inner stem aligned)",
     "uni029D": "ʝ: its own recipe (BOLD_RECIPES) on Bold j with rounded ball (Regular line clips ball and stops short)",
+    # out of BOLD_KEEP_WHOLE (2026-12-06): their own recipes at the Bold's weight
+    "uni0284": "ʄ: its own recipe (BOLD_RECIPES), the hook on the Bold's ɟ",
+    "uni027B": "ɻ: its own recipe (BOLD_RECIPES), the Bold ɹ's stem run on into a round end",
+    "uni01B3": "Ƴ: its own recipe (BOLD_RECIPES), the curl leaving the Bold Y's arm in line",
 }
 
 # recipes drawn at the Bold's weight (in the Bold Italic, in its upright
@@ -192,6 +194,27 @@ BOLD_RECIPES = {
     # bar weight (64); from the Regular's recipe its right end stood 58 past
     # the bowl, a step
     "ᵽ": ("bar", "p", ("x", None, "all", (120, 110), 64)),
+    # ɟ (2026-12-06): the Regular's bar (70-570, in the Regular's frame
+    # centred on ȷ's stem) stood 156 left and 84 right of the Bold ȷ's stem
+    # (224-486 here); centred on it, as long as emboldened (520), 64 thick
+    "ɟ": ("lines", "uni0237", ("x", 64, [(95, 410, 615, 474)])),
+    # ʄ (2026-12-06): the Regular's hook on the Bold's ɟ, cut a little
+    # lower: at 830 a one-unit sliver of ɟ's top serif stayed beside the stem
+    "ʄ": ("hook", "ɟ", ("x", "up-right", "first", 828, 300, 0)),
+    # ɻ (2026-12-06): ɹ's stem (492-753 here) run on at its full width and
+    # curled right, a round end touching both edges (a ball joined to the
+    # ring left a 6-9 degree step; the designer: "balls have steps")
+    "ɻ": ("attach", "uni0279", ("x", [(492, -10000, 10000, 60)],
+                                [("line", ((622.5, 80), (622.5, -250), 261), (0, 0), (1, 1, 0, 0)),
+                                 ("curl", {"at": ("pt", 622.5, -250, 261), "dir": 270, "turn": "ccw",
+                                           "r": (190, 220), "sweep": 160, "ball": "end", "t": (261, 80)},
+                                  (0, 0), (1, 1, 0, 0))])),
+    # Ƴ (2026-12-06): the Regular's curl leaving the Bold Y's arm along its
+    # slope (61 degrees, the Regular's 63.4 left a 15-degree notch at the
+    # ring's inner join) and a longer lead (30): joins within 3 degrees
+    "Ƴ": ("curl", "Y", ("c", [(960, 1150, 1460, 10000)],
+                        {"at": ("y", 1150, "last"), "dir": 61, "turn": "cw", "r": 200,
+                         "sweep": 140, "ball": None, "lead": 30})),
     # Ʝ (2026-11-29, T12): the Regular's one stroke on the Bold J (in
     # rederive's frame, 19 right of the saved font: stem 455-761):
     # emboldened whole, the loop's counter closed to a slit. The stem running
@@ -270,6 +293,9 @@ BOLD_SIDEBEARINGS = {"t": (0, -40), "uni0433": (0, 34), "uni0454": (0, 30), "uni
                      # ɲ.sc on n.sc (T12): rederive set it within its ink (-66, -38);
                      # the hook clear on the left, n.sc's right side
                      "uni0272.sc": (136, 40),
+                     # ʄ on the Bold's ɟ (2026-12-06): the recipe's advance 56 wider
+                     # than the emboldened letter's (its ball overhanging as before)
+                     "uni0284": (0, -56),
                      # Ʝ ʝ.sc (T12): the loop wider than J's hook, the stem running into it;
                      # ʝ.sc's tail 4 from its advance (with 30 the letter stood 1.22 of
                      # the Regular's, over the width check's 1.19)

@@ -428,9 +428,14 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
       figures' balls, Batch 4, 2026-12-06.)
 - [ ] Left of the core batches (Batch 4 done 2026-12-06, FONTLOG): the
       long tail: wobbles (134) and kinks
-      (78) by family, the 11 letters still emboldened whole
-      (`emboldened-whole-Bold.txt`) each a recipe at the Bold's weight
-      or a recorded decision.
+      (78) by family. The letters emboldened whole done 2026-12-06
+      (FONTLOG): ɟ ʄ ɻ Ƴ own recipes, Ʋ Ɲ the Regular's; the seven left
+      (`emboldened-whole-Bold.txt`: ɡ ɥ ǂ ƴ ɺ, Bulgarian ъ в) kept by the
+      designer's verdict.
+      - Next: ɹ's arm ball into `bold_balls` (the turned r's: ɹ ɺ ɻ ɹ.sc
+        ʴ ...), its step seen on the keep-whole sheet (the designer,
+        2026-12-06: "balls have steps"); Ƴ's 2.8-degree smooth at the
+        curl's inner join (1126,1150) left from the recipe.
       - Dense interior counters (2026-12-05, `specimen.pdf` p. 3): `%` `‰`
         `Æ` `Œ` `æ` `œ` approved as generated on Batch 4's sheet (the rings
         of % keep 0.996 of the Regular's counter); left: `æ.sc` `œ.sc`
