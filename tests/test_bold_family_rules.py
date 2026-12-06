@@ -62,6 +62,26 @@ def test_bold_batch3_cyrillic_balls_round():
             assert 1.0 <= w / h <= top, f"{name}: ball w/h={w / h:.2f}"
 
 
+def test_bold_batch4_capital_and_figure_balls_round():
+    """Batch 4 (2026-12-06): the Cyrillic capitals' balls (were 1.48-1.56
+    wide to high) at 1.17-1.25, the figures' (were 1.23-1.31) at 0.96-1.04,
+    both of 3's balls alike."""
+    bold = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Bold.ufo")
+    expect = {"uni0416": (2, 1.0, 1.30), "uni041A": (1, 1.0, 1.30), "uni041B": (1, 1.0, 1.30),
+              "uni0409": (1, 1.0, 1.30), "uni0426": (1, 1.0, 1.30), "uni0429": (1, 1.0, 1.30),
+              "uni0496": (3, 1.0, 1.30), "uni049A": (2, 1.0, 1.30),
+              "three": (2, 0.90, 1.10), "five": (1, 0.90, 1.10), "six": (1, 0.90, 1.10),
+              "nine": (1, 0.90, 1.10)}
+    for name, (count, low, top) in expect.items():
+        P = bold[name].contours[0].points
+        balls = bold_balls.find_balls(P, max_w=400, max_h=400, min_neck=0.4)  # 3's lower 329 x 334
+        assert len(balls) == count, f"{name}: {len(balls)} balls found, {count} expected"
+        for idxs, _step, _sx, _sy in balls:
+            w = abs(P[idxs[3]].x - P[idxs[1]].x)
+            h = abs(P[idxs[5]].y - P[idxs[2]].y)
+            assert low <= w / h <= top, f"{name}: ball w/h={w / h:.2f}"
+
+
 def test_bold_batch1_serif_gaps_and_lowercase_clean():
     import derive
     import make_bold

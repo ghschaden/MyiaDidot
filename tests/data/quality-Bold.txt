@@ -237,14 +237,6 @@ uni03E1 stroke 1                 # stroke weights against the kind's (scripts/qu
 uni03F3.sc zone 1                # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: top +4 from 1039
 uni03F5 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 859,197 16 degrees
 uni0408 zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
-uni0409 extreme 1                # 2026-10-16 known at the start (quality checks added): 331,106 7 units past
-uni0409 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 334,132 45 degrees; 327,96 50 degrees
-uni0416 extreme 2                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 377,1386 14 units past; 1715,1354 14 units past
-uni0416 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 4 against 0: 377,1363 44 degrees; 381,1328 58 degrees; 1712,1325 58 degrees; 1717,1361 44 degrees
-uni041A extreme 1                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1167,1354 17 units past
-uni041A wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 1164,1325 60 degrees; 1169,1360 44 degrees
-uni041B extreme 1                # 2026-10-16 known at the start (quality checks added): 331,106 7 units past
-uni041B wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 334,132 45 degrees; 327,96 50 degrees
 uni0429 extreme 1                # 2026-10-27 Bold: the rounder way keeps smooth nodes smooth (φ), short edges run on into their curve's weight (ƒ), ψ the rounder way: 2140,223 8 units past
 uni0429 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 2135,121 78 degrees
 uni042F zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
@@ -274,14 +266,10 @@ uni0474 extreme 1                # 2026-10-16 known at the start (quality checks
 uni0474 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 1476,1318 67 degrees; 1480,1357 42 degrees
 uni0475.sc extreme 1             # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1091,976 12 units past
 uni0475.sc wobble 1              # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 1087,955 65 degrees; 1094,983 45 degrees
-uni0496 extreme 2                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 377,1386 14 units past; 1715,1354 14 units past
-uni0496 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 4 against 0: 377,1363 44 degrees; 381,1328 58 degrees; 1712,1325 58 degrees; 1717,1361 44 degrees
 uni0497.sc extreme 1             # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 284,998 5 units past
 uni0497.sc kink 1                # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 1517,38 8.0 degrees
 uni0497.sc smooth 1              # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 304,943 2.5 degrees
 uni0497.sc wobble 1              # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 279,984 53 degrees; 289,955 60 degrees
-uni049A extreme 1                # 2026-10-16 known at the start (quality checks added): 582,-242 7 units past
-uni049A wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 1164,1325 60 degrees; 1169,1360 44 degrees
 uni04A3 smooth 1                 # 2026-11-04 curves into stems faired (stem_handles): the join of ц's tail, its handle shortened to about 10 units, rounds to 2.6 degrees
 uni04B3.sc stroke 1              # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: sc 237 against 273 (0.87, lighter)
 uni04B7 smooth 1                 # 2026-11-04 curves into stems faired (stem_handles): the join of ц's tail, its handle shortened to about 10 units, rounds to 2.6 degrees

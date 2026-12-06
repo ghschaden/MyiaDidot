@@ -26,6 +26,33 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-06 Phase 7: Bold Batch 4 (figures, punctuation, Greek and Cyrillic capitals), their balls round
+  The Bold's figures, basic punctuation, Greek and Cyrillic capitals signed
+  off on `proofs/2026-12/bold-batch4-2026-12-06.pdf` (approved by the
+  designer 2026-12-06). No new drawn marks.
+  - Measured against Old Standard Bold, Bodoni Moda and Libre Bodoni
+    (`scripts/quality/bold_measures.py --range`): the Cyrillic capitals depart
+    from Old Standard as the Latin capitals approved in Batch 2 do (О as O,
+    Н as H, Х as X); the Greek capitals have no reference and stay as
+    generated. One family fault, as in Batch 3: the balls, Ж К's arms, Л Љ's
+    hook, Ц Щ's tail and Җ Қ 1.48-1.56 wide to high, 3 5 6 9's 1.23-1.31
+    against their Regular's 0.85-0.93.
+  - `bold_balls.BALL_GLYPHS` takes Ж К Л Љ Ц Щ Җ Қ and 3 5 6 9; `BALL_LIMITS`
+    lets the rule find the larger Regular balls (Л Љ 271 wide, 5 280 high, 3's
+    lower 272 x 306 with its neck at 0.47 of the width, `min_neck`). Balls now
+    1.17-1.25, the figures' 0.96-1.04, both of 3's alike; outer edges kept.
+  - Followers: the .tf figures, Ң Ҷ (Ц's tail). Shaping: 12204 of 2422321
+    Bold strings differ (digest and golden cases), only the advances of 3 5 6 9 (+9 +4 +2 +2, the
+    optical fit of the rounder balls).
+  - Measured and kept: [ ] looser than ( ) { } on both sides, as in the
+    references; the rings of % keep their counters (0.996 of the Regular's
+    area). Є's (and Э's) swash tail is Theano Didot's own drawing, kept (the
+    designer, 2026-12-06). Approved as generated: the Greek capitals (Υ Ψ's
+    arm wobbles, Ξ's light bars), the rest of the Cyrillic, the punctuation.
+  - Lists: quality-Bold.txt -12 (the extremes and wobbles at the balls of
+    Ж К Л Љ Җ Қ), node-economy Л off 4 -> 3.
+  - Test: tests/test_bold_family_rules.py, the capitals' and figures' balls.
+
 2026-12-06 Phase 7: Bold Batch 3 (Greek and Cyrillic lowercase), the Cyrillic balls round
   The Bold's Greek and Cyrillic lowercase (α-ω ς, а-я, ђ є ѕ і ј љ њ ћ џ)
   signed off on `proofs/2026-12/bold-lc-batch3-2026-12-06.pdf` (approved by

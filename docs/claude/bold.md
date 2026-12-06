@@ -195,6 +195,14 @@ nothing, the upright Bold only; the two share `serif_pairs`. Constants
   h-ligatures, ⱳ ...) changed by the rule and carry it in their
   acceptance.
 
+**Batch 4's balls, 2026-12-06**: bold_balls takes the Cyrillic capitals'
+balls (Ж К Л Љ Ц Щ Җ Қ, 1.48-1.56 wide to high before) and the figures'
+(3's two, 5 6 9's tails, 1.23-1.31). Their Regular balls are larger than
+the lowercase's, so `BALL_LIMITS` gives `find_balls` a wider box per glyph
+(Л Љ 300 wide, 5 300 high, 3 300 x 310) and, for 3's lower ball, a neck at
+0.45 of the width (`min_neck`, 0.5 elsewhere); the defaults stay for the
+glyphs the rule had. 2's ball has another node structure and is left.
+
 **Batch 3's balls, 2026-12-06**: bold_balls takes the Cyrillic balls (ж к
 л љ ц щ, 1.57-1.74 wide to high before) and җ қ. A letter left emboldened
 whole and then joined with its Bold base by `follow_bases` must carry the

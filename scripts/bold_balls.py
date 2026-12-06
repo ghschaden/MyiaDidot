@@ -41,7 +41,20 @@ BALL_GLYPHS = (
     # ц щ's tail) came out 1.57-1.74 wide to high, as the Latin ones did
     "uni0436", "uni043A", "uni043B", "uni0459", "uni0446", "uni0449",
     "uni0497", "uni049B",  # җ қ: emboldened whole, then joined with ж к (follow_bases)
+    # Batch 4 (2026-12-06): the Cyrillic capitals' balls (Ж К's arms, Л Љ's
+    # hook, Ц Щ's tail, Җ Қ as җ қ) 1.48-1.56 wide to high, and the figures'
+    # (3 5 6 9's tails, 3's top) 1.23-1.31 against their Regular's 0.85-0.93
+    "uni0416", "uni041A", "uni041B", "uni0409", "uni0426", "uni0429",
+    "uni0496", "uni049A",
+    "three", "five", "six", "nine",
 )
+
+# The Regular's ball looked for within (width, height, the neck's least
+# share of the width from the outer edge); the capitals' and figures' are
+# larger than the lowercase's (Л Љ 271 wide, 3's lower 272 x 306 with its
+# neck at 0.47, 5 280 high)
+BALL_LIMITS = {"uni041B": (300, 270), "uni0409": (300, 270), "three": (300, 310, 0.45),
+               "five": (260, 300)}
 
 # Share of horizontal emboldening gain (w_pre - w_reg) put into ball width / height
 WIDTH_SHARE = 0.56
@@ -55,7 +68,7 @@ BALL_TARGET = {
 }
 
 
-def find_balls(P, max_w=260, max_h=270):
+def find_balls(P, max_w=260, max_h=270, min_neck=0.5):
     """Find 7-node teardrop ball sequences (outer_arch, outer, tip, inner,
     n1, n2, inner_arch) in contour points P. Returns [(idxs, step, sx, sy)]."""
     n = len(P)
@@ -102,7 +115,7 @@ def find_balls(P, max_w=260, max_h=270):
             if not (0 < (inn.y - tip.y) * sy < h):
                 continue
             sx = 1 if inn.x > out.x else -1
-            if not (0.5 * w <= (n2.x - out.x) * sx <= 1.05 * w):
+            if not (min_neck * w <= (n2.x - out.x) * sx <= 1.05 * w):
                 continue
             if (ia.x - out.x) * sx <= 0:
                 continue
@@ -246,7 +259,7 @@ def finish(font, regular, names=None):
         hit = False
         for bc, rc in zip(bg.contours, rg.contours):
             Pr = rc.points
-            balls = find_balls(Pr)
+            balls = find_balls(Pr, *BALL_LIMITS.get(name, (260, 270)))
             if not balls:
                 continue
             for r_idxs, step, _sx, sy in balls:
