@@ -58,6 +58,10 @@ ChangeLog
     +8 (the bracket of S's top flag: S Ѕ Ṡ Ṣ Ṥ Ṧ Ṩ ₴), glyph-lint-Bold.txt
     +1 (₡ stub), stem-lines-Bold.txt ₡'s two knees, node-economy 7 off
     10 -> 9; all on the followers' sheet.
+  - Bold Italic: its Latin pairs are measured against the Bold
+    (italic_kerning), so F Æ -220 -> -221; N J kept at -32 by an exception
+    (data_bold_italic.ITALIC_BOLD_KERNING): against the fuller J it came to
+    -40, tighter than latin-pairs-BoldItalic.txt allows.
   - Test: tests/test_bold_family_rules.py, the flags within the gain and
     J's ball.
 
@@ -7582,6 +7586,13 @@ From "Phase 8: the Bold Italic" (done 2026-12-06):
       o's counter and outer left half, the stem kept, refitted onto axial
       extremes (20 -> 18 nodes, off extremes 5 -> 1; `scripts/bold_italic_a.py`),
       marked drawn; ⱥ ɒ followed.
+
+From "Phase 7: the Bold's core set finished by hand" (done 2026-12-06):
+- [x] Batch 2: capitals `A-Z` (`C E F G L S T Z` sharing `s`/`z`'s
+      vertical flag bloat, a candidate for a family rule). Done 2026-12-06
+      (ChangeLog, the same day; proofs/2026-12/bold-uc-batch2-2026-12-05.pdf
+      and bold-uc-batch2-followers-2026-12-06.pdf): `scripts/bold_flags.py`
+      in make_bold, J's ball 318 x 302, the rest approved as generated.
 
 Acknowledgements
 ----------------

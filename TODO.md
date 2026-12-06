@@ -422,11 +422,10 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
 
 - [ ] If another correction recurs in a family, it goes into make_bold as a
       rule for that family; what is one letter's stays a hand fix marked
-      drawn. (B1, the serif gaps, is the first such rule; Batch 2 capitals
-      `C E F G L S T Z` share `s`/`z`'s vertical flag bloat and are a candidate
-      for a `bold_terminals` family rule.)
-- [ ] Remaining core batches (Batch 2: capitals `A-Z`; Batch 3: Greek/Cyrillic
-      lowercase; Batch 4: figures, basic punctuation, Greek/Cyrillic capitals);
+      drawn. (So far B1, the serif gaps, and `bold_flags`, the flags at
+      1.3 times the Regular's tip, Batch 2, 2026-12-06.)
+- [ ] Remaining core batches (Batch 3: Greek/Cyrillic lowercase; Batch 4:
+      figures, basic punctuation, Greek/Cyrillic capitals);
       then the long tail: wobbles (134) and kinks
       (78) by family, the 11 letters still emboldened whole
       (`emboldened-whole-Bold.txt`) each a recipe at the Bold's weight
@@ -434,10 +433,18 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
       - Dense interior counters & apertures (2026-12-05, `specimen.pdf` p. 3):
         open pinched counters in `%`/`‰` (ring counter shrunk `296 -> 237` u,
         lower-ring gap `160 -> 95` u vs Regular) and in `Æ`/`Œ`/`æ.sc`/`œ.sc`
-        (`oe.sc` counter `437 -> 365` u, `ae.sc` `270 -> 231` u, with `E`-half
-        vertical flag bloat closing right-side apertures — same family as
-        `bold_terminals`); check punctuation sidebearings (`[]` vs `()`/`{}`)
-        in Batch 4.
+        (`oe.sc` counter `437 -> 365` u, `ae.sc` `270 -> 231` u; their
+        `E`-half flags thinned by `bold_flags` 2026-12-06, the counters
+        not measured again since); check punctuation sidebearings (`[]` vs
+        `()`/`{}`) in Batch 4.
+      - Left of Batch 2 (2026-12-06, FONTLOG): ɮ's ʒ placed by its flag's
+        right edge (`make_bold.lezh_band`), so ɮ follows any change to that
+        flag's weight (33 units wider with `bold_flags`); ₡'s kink and stub
+        and the bracket of S's top flag (curvature runs, S and its forms, ₴)
+        accepted with the rule, to look at again; the Bold Italic's N J
+        held at -32 by an exception while its pairs are measured against
+        the Bold's J (ITALIC_BOLD_KERNING), to go when the Bold Italic is
+        spaced again.
 - [ ] Marked "to review" in FONT-DESIGN.md: the hooks' inner corners
       after stem_handles (J ȷ ɽ ɳ Œ), the middle tildes' weight.
 - [ ] From the Regular's `curl` and `attach` families (2026-11-24): the
