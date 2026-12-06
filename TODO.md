@@ -1,5 +1,9 @@
 # Plan to the 0.900 release and after
 
+Next: phase 7's long tail, the Bold's next family from
+`scripts/quality/families.py --style Bold --names` (the `letter` family
+done 2026-12-06; then the `recipe` attach/hook kinks).
+
 Written 2026-11-10 from an assessment of the four styles (rendered from
 `fonts/otf` of 2026-11-09, measured with fontTools and HarfBuzz). This file
 holds the order of work and the steps; the detailed design backlog stays in
@@ -437,12 +441,14 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
         same day): the Italic's Ψ Υ Ѵ and the Bold Italic's Ψ, drawn, to
         get Ѵ's ball too (the designer: later, in an italic batch); of the
         node tidies (done 2026-12-06, FONTLOG: Hook ẞ 8 ⁸ 3 þ ² ϵ ℵ ξ 𝑙 𝔐 𝔓
-        𝔖, with ¢ made of c and the Bold $'s bars straight) the ripples
-        handle lengths alone do not take out, to redraw: η (399,513), ѳ
-        (738,312), ϑ (1008,598), 𝔭 (284,1130), 𝔐 (299,722), 𝔓's five, 𝑙's
-        foot (720,59 767,94); ©'s wobble is the C's beak and 𝑙's extreme
-        its curl (as the Regular's); з э є's valley, ͙'s corners, ⸎'s
-        stripe end are the check's own.
+        𝔖, with ¢ made of c and the Bold $'s bars straight; the ripples
+        after them redrawn 2026-12-06, FONTLOG: η ѳ ϑ 𝑙, 𝔭 𝔐 𝔓's balls
+        lozenges) ©'s wobble is the C's beak; з э є's valley, ͙'s corners,
+        ⸎'s stripe end are the check's own; 𝔐 𝔓's swellings at their joins
+        (wobbles) kept by the designer.
+      - For the designer: the Regular's 𝔭 𝔐 𝔓 (and the italics' made from
+        it) keep their round balls, which the Bold's gave up for lozenges
+        (2026-12-06): the same in the Regular, or the Bold's alone?
       - The Italic's ¢ (drawn) keeps the diagonal hairline the Regular's
         and the Bold's gave up for a vertical bar (2026-12-06): to the
         designer with the italic batch.
