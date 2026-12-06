@@ -46,6 +46,22 @@ def test_bold_ball_family_is_round_and_clean():
     assert not curvature.jumps(bold["upsilon.sc"])
 
 
+def test_bold_batch3_cyrillic_balls_round():
+    """Batch 3 (2026-12-06): ж к's arms, ц щ's tails round (were 1.57-1.61
+    wide to high); л љ's hook at 1.32 against its Regular's own 1.21."""
+    bold = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Bold.ufo")
+    limits = {"uni0436": 1.25, "uni043A": 1.25, "uni0446": 1.25, "uni0449": 1.25,
+              "uni0497": 1.25, "uni049B": 1.25, "uni043B": 1.40, "uni0459": 1.40}
+    for name, top in limits.items():
+        P = bold[name].contours[0].points
+        balls = bold_balls.find_balls(P, max_w=340, max_h=320)  # л љ 265 wide
+        assert balls, f"{name}: ball landmarks not found"
+        for idxs, _step, _sx, _sy in balls:
+            w = abs(P[idxs[3]].x - P[idxs[1]].x)
+            h = abs(P[idxs[5]].y - P[idxs[2]].y)
+            assert 1.0 <= w / h <= top, f"{name}: ball w/h={w / h:.2f}"
+
+
 def test_bold_batch1_serif_gaps_and_lowercase_clean():
     import derive
     import make_bold

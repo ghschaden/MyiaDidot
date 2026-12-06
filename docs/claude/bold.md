@@ -195,6 +195,11 @@ nothing, the upright Bold only; the two share `serif_pairs`. Constants
   h-ligatures, ⱳ ...) changed by the rule and carry it in their
   acceptance.
 
+**Batch 3's balls, 2026-12-06**: bold_balls takes the Cyrillic balls (ж к
+л љ ц щ, 1.57-1.74 wide to high before) and җ қ. A letter left emboldened
+whole and then joined with its Bold base by `follow_bases` must carry the
+same rule as the base, or the two terminals lie on each other.
+
 **Batch 2's flags, 2026-12-06** (`scripts/bold_flags.py`, beside
 bold_balls in make_bold): a flag's tip, which emboldening by weight gives
 the arm's gain (2.2-2.8 times the Regular's), brought to `GAIN` 1.3 by a

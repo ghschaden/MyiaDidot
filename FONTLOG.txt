@@ -26,6 +26,31 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-06 Phase 7: Bold Batch 3 (Greek and Cyrillic lowercase), the Cyrillic balls round
+  The Bold's Greek and Cyrillic lowercase (α-ω ς, а-я, ђ є ѕ і ј љ њ ћ џ)
+  signed off on `proofs/2026-12/bold-lc-batch3-2026-12-06.pdf` (approved by
+  the designer 2026-12-06). No new drawn marks.
+  - Measured against Old Standard Bold (`scripts/quality/bold_measures.py
+    --range`): the Cyrillic gains as the reference does (median stem 1.59
+    against 1.61, counters 0.83 against 0.81); the Greek (no Greek in Old
+    Standard Bold) within Bodoni Moda's and Libre Bodoni's range. One family
+    fault: the Cyrillic ball terminals (ж к's arms, л љ's hook, ц щ's tail)
+    came out 1.57-1.74 wide to high, as the Latin ones did before bold_balls.
+  - `bold_balls.BALL_GLYPHS` takes ж к л љ ц щ, and җ қ: these two stay
+    emboldened whole and `follow_bases` joins them with the Bold ж к, so
+    their own ball must be the same or the oval and the round one lie on
+    each other (tried first without them: a wobble at the ball, a 5.4-degree
+    kink at қ's foot and a stub on җ's). Balls now 1.16-1.20, л љ 1.32
+    (their Regular's 1.21); outer edges and advances kept.
+  - Followers: Bulgarian ж ц щ, ң ҷ (ц's tail, 16 units deeper with its
+    rounder ball). Shaping: 0 of 2422321 Bold strings differ.
+  - Approved as generated: the Greek (the "stroke lighter" entries of ε ζ ξ
+    ς τ and others are the Regular's design), the rest of the Cyrillic; ц щ
+    keep the Regular's cursive tail (Old Standard: a straight descender).
+  - Lists: quality-Bold.txt -11 (the extremes and wobbles at the balls of
+    ж ж.loclBGR к л љ җ қ), node-economy л off 4 -> 3.
+  - Test: tests/test_bold_family_rules.py, the Cyrillic balls within range.
+
 2026-12-06 Phase 7: Bold Batch 2 (capitals A-Z), the flags at the Regular's weight
   The Bold's capitals signed off on `proofs/2026-12/bold-uc-batch2-2026-12-05.pdf`
   (approved by the designer 2026-12-05); the followers the rule reaches inside

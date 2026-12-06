@@ -37,6 +37,10 @@ BALL_GLYPHS = (
     "y",
     "uni0237",
     "J",
+    # Batch 3 (2026-12-06): the Cyrillic balls (ж к's arms, л љ's hook,
+    # ц щ's tail) came out 1.57-1.74 wide to high, as the Latin ones did
+    "uni0436", "uni043A", "uni043B", "uni0459", "uni0446", "uni0449",
+    "uni0497", "uni049B",  # җ қ: emboldened whole, then joined with ж к (follow_bases)
 )
 
 # Share of horizontal emboldening gain (w_pre - w_reg) put into ball width / height
