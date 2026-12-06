@@ -1,6 +1,5 @@
 # Known glyph_lint.py findings (glyph kind count); fixing one = deleting its line.
 dcaron notch 1                   # reviewed 2026-10-15, leave: emboldening leaves a slit at the join (1059,1413 43 px)
-u1D513 stub 1                    # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1470,1015
 uni0198 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1091,1225
 uni023B stub 4                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 870,1462 ; 871,1462 ; 872,1462
 uni023C.sc stub 1                # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 873,1024

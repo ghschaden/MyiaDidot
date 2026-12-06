@@ -4,37 +4,35 @@
 	<advance width="650"/>
 	<outline>
 		<contour>
-			<point x="589" y="140" type="curve"/>
-			<point x="633" y="128" type="line"/>
-			<point x="641" y="141"/>
-			<point x="660" y="163"/>
+			<point x="612" y="128" type="curve" smooth="yes"/>
+			<point x="639" y="148"/>
+			<point x="668" y="163"/>
 			<point x="702" y="163" type="curve" smooth="yes"/>
-			<point x="752" y="163"/>
-			<point x="783" y="138"/>
-			<point x="778" y="106" type="curve" smooth="yes"/>
-			<point x="777" y="99"/>
-			<point x="764" y="94"/>
-			<point x="763" y="89" type="curve"/>
-			<point x="747" y="79" type="line"/>
-			<point x="741" y="70"/>
-			<point x="725" y="61"/>
-			<point x="717" y="58" type="curve"/>
-			<point x="660" y="19"/>
-			<point x="573" y="-4"/>
+			<point x="734" y="163"/>
+			<point x="779" y="149"/>
+			<point x="779" y="113" type="curve" smooth="yes"/>
+			<point x="779" y="97"/>
+			<point x="769" y="87"/>
+			<point x="752" y="76" type="curve" smooth="yes"/>
+			<point x="700" y="42"/>
+			<point x="572" y="-4"/>
 			<point x="492" y="-4" type="curve" smooth="yes"/>
-			<point x="372" y="-4"/>
-			<point x="198" y="65"/>
+			<point x="367" y="-4"/>
+			<point x="198" y="67"/>
 			<point x="214" y="153" type="curve" smooth="yes"/>
 			<point x="456" y="1440" type="line"/>
 			<point x="316" y="1441" type="line"/>
 			<point x="324" y="1495" type="line"/>
 			<point x="728" y="1496" type="line"/>
 			<point x="477" y="162" type="line" smooth="yes"/>
-			<point x="466" y="105"/>
-			<point x="455" y="52"/>
+			<point x="472" y="136"/>
+			<point x="467" y="109"/>
+			<point x="467" y="93" type="curve" smooth="yes"/>
+			<point x="467" y="74"/>
+			<point x="474" y="52"/>
 			<point x="501" y="52" type="curve" smooth="yes"/>
-			<point x="544" y="52"/>
-			<point x="568" y="84"/>
+			<point x="548" y="52"/>
+			<point x="585" y="108"/>
 		</contour>
 	</outline>
 	<lib>
@@ -46,7 +44,7 @@
 				<key>source</key>
 				<string>fc9002259e61</string>
 				<key>why</key>
-				<string>phase 7 long tail: node tidies (kinks made smooth, crumbs removed, handles in line; proofs/2026-12/bold-node-tidies-2026-12-06.pdf)</string>
+				<string>phase 7 long tail: ripples redrawn (η's descender on the Regular's, ѳ's lower counter, ϑ, 𝑙's step), the Fraktur balls made lozenges and pointed (proofs/2026-12/bold-ripples-final-2026-12-06.pdf)</string>
 			</dict>
 		</dict>
 	</lib>

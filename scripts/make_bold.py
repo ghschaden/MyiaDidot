@@ -2301,7 +2301,13 @@ def main():
                 continue
             dx, dw = kept_delta[b]
             g = font[n]
-            g.width += dw
+            if n in regular and b in regular and regular[n].width == regular[b].width:
+                # as wide as its base in the source, as wide as it here: the
+                # composite may not have been fitted on the base as restored
+                # (spaced to its ink: Bold η, its ball drawn 45 in, 2026-12-06)
+                g.width = font[b].width
+            else:
+                g.width += dw
             if dx:
                 for c in g.components:
                     if c.baseGlyph in marks:

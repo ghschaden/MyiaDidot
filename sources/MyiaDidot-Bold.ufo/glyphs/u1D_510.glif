@@ -55,21 +55,13 @@
 			<point x="570" y="934"/>
 			<point x="568" y="833" type="curve" smooth="yes"/>
 			<point x="569" y="717"/>
-			<point x="450" y="615"/>
-			<point x="360" y="570" type="curve"/>
-			<point x="353" y="537"/>
-			<point x="318" y="505"/>
-			<point x="252" y="505" type="curve" smooth="yes"/>
-			<point x="182" y="505"/>
-			<point x="123" y="543"/>
-			<point x="123" y="589" type="curve" smooth="yes"/>
-			<point x="123" y="635"/>
-			<point x="182" y="672"/>
-			<point x="252" y="672" type="curve" smooth="yes"/>
-			<point x="285" y="672"/>
-			<point x="298" y="658"/>
-			<point x="306" y="650" type="curve"/>
-			<point x="308" y="653"/>
+			<point x="446" y="622"/>
+			<point x="360" y="570" type="curve" smooth="yes"/>
+			<point x="252" y="505" type="line"/>
+			<point x="123" y="589" type="line"/>
+			<point x="252" y="672" type="line"/>
+			<point x="306" y="650" type="line"/>
+			<point x="311" y="670"/>
 			<point x="298" y="725"/>
 			<point x="298" y="740" type="curve" smooth="yes"/>
 			<point x="296" y="816"/>
@@ -100,18 +92,10 @@
 			<point x="1953" y="1273"/>
 			<point x="1956" y="1194"/>
 			<point x="1966" y="1170" type="curve"/>
-			<point x="1966" y="1172"/>
-			<point x="1966" y="1177"/>
-			<point x="1978" y="1177" type="curve" smooth="yes"/>
-			<point x="2043" y="1177"/>
-			<point x="2098" y="1143"/>
-			<point x="2098" y="1101" type="curve" smooth="yes"/>
-			<point x="2098" y="1066"/>
-			<point x="2074" y="1027"/>
-			<point x="2070" y="1027" type="curve"/>
-			<point x="2070" y="1027"/>
-			<point x="2017" y="1024"/>
-			<point x="2017" y="1023" type="curve"/>
+			<point x="2010" y="1182"/>
+			<point x="2070" y="1135"/>
+			<point x="2098" y="1101" type="curve"/>
+			<point x="2043" y="1018" type="line"/>
 			<point x="1851" y="902"/>
 			<point x="1851" y="723"/>
 			<point x="1851" y="495" type="curve" smooth="yes"/>
@@ -120,21 +104,10 @@
 			<point x="1844" y="161"/>
 			<point x="1892" y="131" type="curve"/>
 			<point x="1905" y="152" type="line"/>
-			<point x="1904" y="153"/>
-			<point x="1876" y="184"/>
-			<point x="1876" y="192" type="curve" smooth="yes"/>
-			<point x="1876" y="232"/>
-			<point x="1918" y="264"/>
-			<point x="1983" y="264" type="curve" smooth="yes"/>
-			<point x="2046" y="264"/>
-			<point x="2099" y="232"/>
-			<point x="2099" y="192" type="curve" smooth="yes"/>
-			<point x="2099" y="152"/>
-			<point x="2037" y="121"/>
-			<point x="1983" y="121" type="curve" smooth="yes"/>
-			<point x="1978" y="121"/>
-			<point x="1974" y="122"/>
-			<point x="1974" y="123" type="curve"/>
+			<point x="1876" y="192" type="line"/>
+			<point x="2015" y="246" type="line"/>
+			<point x="2099" y="192" type="line"/>
+			<point x="1974" y="123" type="line"/>
 			<point x="1924" y="73"/>
 			<point x="1902" y="43"/>
 			<point x="1825" y="-23" type="curve"/>
@@ -143,8 +116,7 @@
 			<point x="1549" y="385" type="curve" smooth="yes"/>
 			<point x="1549" y="675"/>
 			<point x="1748" y="933"/>
-			<point x="1909" y="1039" type="curve"/>
-			<point x="1893" y="1054" type="line"/>
+			<point x="1901" y="1047" type="curve"/>
 			<point x="1607" y="1101"/>
 			<point x="1768" y="1356"/>
 			<point x="1600" y="1360" type="curve" smooth="yes"/>
@@ -167,7 +139,7 @@
 				<key>source</key>
 				<string>16b2204ce215</string>
 				<key>why</key>
-				<string>phase 7 long tail: node tidies (kinks made smooth, crumbs removed, handles in line; proofs/2026-12/bold-node-tidies-2026-12-06.pdf)</string>
+				<string>phase 7 long tail: ripples redrawn (η's descender on the Regular's, ѳ's lower counter, ϑ, 𝑙's step), the Fraktur balls made lozenges and pointed (proofs/2026-12/bold-ripples-final-2026-12-06.pdf)</string>
 			</dict>
 		</dict>
 	</lib>

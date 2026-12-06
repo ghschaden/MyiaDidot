@@ -26,6 +26,43 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-06 Phase 7's long tail: the Bold's ripples redrawn; the Fraktur balls made lozenges
+  The ripples the node tidies left (handle lengths alone did not take them
+  out), each by hand on the designer's notes, marked drawn:
+  - η: the descender is the Regular's, its right edge moved (1048 at the
+    top, 1029 at the waist, 1050 at the ball) and the bottom and left edge
+    widened 1.45 about it: the stroke no longer thins to 44 under the arch
+    (now 62-67) and swells on the right only below (the ball's right side
+    1096 -> 1051, its width 307 -> 302); the stem's bump at 397,500 and the
+    ear hook's S gone.
+  - ѳ: the lower counter's right side the upper's mirror, one curve into
+    the bar's end (768,425 -> 745,425, under the upper end).
+  - ϑ: redrawn on clean nodes (28 -> 23); the stem's right side leaves the
+    bar's corner one way.
+  - 𝑙: the step on the foot's inner curve gone (589,140 -> 633,128), the
+    tip's cut end one smooth undercurve, as full as before.
+  - 𝔭 𝔐 𝔓: their round balls lozenges through the balls' own extremes
+    (straight sides, corners at top, outer point and bottom; 𝔐's lower right
+    one's top at 2015,246 so its short side is no step; 𝔓's top right a
+    wedge); 𝔐's right element's knob a point, the two-corner cuts where it
+    meets its stroke a single point each side. 𝔓's stub at 1470,1015 went
+    with its ball. The swellings at the joins (the wobbles) kept.
+  make_bold's kept_delta: a composite as wide as its base in the source
+  style is set as wide as the drawn base (it had taken +dw on a width fitted
+  to the generated base: η's 23 composites came out 1267 against η's 1222,
+  its ball drawn 45 in); the Bold Italic's ǻ with it 1166 -> 1165, as a and å.
+  No other glyph moves.
+  Sheets `proofs/2026-12/bold-ripples-2026-12-06.pdf` (the first redraw),
+  `bold-ripples-2-2026-12-06.pdf`, `bold-fraktur-knobs-2026-12-06.pdf`,
+  `bold-fraktur-lozenges-2026-12-06.pdf` and
+  `bold-ripples-final-2026-12-06.pdf`, approved by the designer 2026-12-06.
+  quality-Bold -8 (η ϑ 𝑙 𝔭 ѳ), glyph-lint-Bold -1 (𝔓's stub),
+  node-economy-Bold: η off 7 -> 6. strokes.py reads ϑ at 170 now (0.65; it
+  was 200): the outline is within 4 units of the old, the stem 86-108 as
+  before, so a sample taken elsewhere on the new nodes, not a lighter
+  letter. Left: the Regular's 𝔭 𝔐 𝔓 (and the italics' made from it) keep
+  their round balls.
+
 2026-12-06 Phase 7's long tail: the Bold's node tidies; ¢ made of c with a vertical bar; the Bold $'s bars straight
   - The Bold's node tidies (the `letter` family's kinks, smooths, crumbs
     and ripples of 1-8 degrees), each by hand, marked drawn: Hook ẞ 8 ⁸ 3
