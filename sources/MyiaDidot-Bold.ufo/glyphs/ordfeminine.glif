@@ -70,8 +70,21 @@
 			<point x="457" y="1195"/>
 			<point x="411" y="1164"/>
 			<point x="356" y="1150" type="curve" smooth="yes"/>
-			<point x="304" y="1138"/>
+			<point x="322" y="1142"/>
 			<point x="322" y="1099"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-06</string>
+				<key>source</key>
+				<string>66a9202e6e8a</string>
+				<key>why</key>
+				<string>phase 7 long tail: the bowl's inner top handle shortened along its tangent to the stem (322,1142; was 304,1138, past the stem: a bulge)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

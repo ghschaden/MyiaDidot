@@ -38,6 +38,9 @@ PASSES = (
     Pass("oldstyle_figures", "finish", ALL,
          ("final lining figures", "reviewed oldstyle GLIFs"), ("oldstyle figures", "zerooldstyle.zero")),
     Pass("stem_handles", "finish", ("Bold",), ("rounded outlines",), ("curves into stems",)),
+    # phase 7's long tail (2026-12-06): no quarter's handle past its other
+    # node (Ѵ's loop, ƒ's notch, the horn's lip: the emboldening's, 71 glyphs)
+    Pass("quarter_handles", "finish", ("Bold",), ("curves into stems",), ("quarters' handles",)),
     Pass("r_hook", "finish_shoulders", ITALIC, ("final italic r family",), ("r family shoulders",)),
     Pass("r_hook", "finish_turned_r_top", BI, ("r family shoulders", "final l"), ("uni027A",)),
     Pass("r_hook", "finish", ITALIC, ("final same-style r",), ("uni027D",)),

@@ -134,3 +134,22 @@ def test_bold_batch2_flags_at_regular_weight():
     w = abs(P[idxs[3]].x - P[idxs[1]].x)
     h = abs(P[idxs[5]].y - P[idxs[2]].y)
     assert abs(w - 318) <= 3 and abs(h - 302) <= 3, f"J ball {w}x{h}"
+
+
+def test_bold_quarters_keep_their_handles_inside():
+    """Phase 7's long tail (2026-12-06, quarter_handles): no quarter's handle
+    past its other node in the Bold (109 in 71 glyphs before: Ѵ's loop, ƒ's
+    notch, the horns' lip, л.sc's beak); drawn glyphs are read by hand."""
+    import quarter_handles
+
+    bold = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Bold.ufo")
+    found = {g.name: quarter_handles.faults(g) for g in bold
+             if "org.myiadidot.drawn" not in g.lib and quarter_handles.faults(g)}
+    assert not found, found
+    regular = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Regular.ufo")
+    wobbling = {name for name, *_ in checks.wobbles(bold, regular)}
+    assert not {"florin", "horn", "Horn"} & wobbling
+    # idempotent but for the drawn glyphs, which the pass leaves to style_write
+    assert quarter_handles.fair(deepcopy(bold)) == [n for n in sorted(bold.keys())
+                                                     if "org.myiadidot.drawn" in bold[n].lib
+                                                     and quarter_handles.faults(bold[n])]

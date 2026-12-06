@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-06 Phase 7's long tail: the Bold's quarters keep their handles inside
+  The Bold's own `letter` findings (44 lines) sorted on a sheet: most of the
+  visible ones were one fault of the emboldening. On a quarter (a curve from
+  a vertical tangent to a horizontal one: a ball's side to its top, a
+  shoulder) a handle reached past the other node, so the curve bulged past
+  it and turned back: Ѵ's loop where the ball meets the arm, ƒ's notch at its
+  lower ball, the horns' lip, л.sc's beak. 109 such quarters in 71 Bold
+  glyphs, 3 in the Regular (2-3 units). New finishing pass
+  `quarter_handles` (Bold, after `stem_handles`): the handle shortened along
+  its own tangent to the box's edge, nothing else moved; a handle the box
+  would shrink onto its own node (an inflection: psi.sc, л.sc) is left.
+  Hand mends, marked drawn: ª (the bowl's inner top handle, a bulge) and the
+  Cedilla (its inner curve's squashed handles, an S-wiggle). 73 Bold glyphs
+  changed, 28 accepted ones accepted again on the sheet
+  `proofs/2026-12/bold-quarter-handles-2026-12-06.pdf` (approved by the
+  designer 2026-12-06). Shaping unchanged; quality-Bold -13 (Ѵ ƒ ˀ horn Horn
+  ª Cedilla ʀ ʲ ѵ.sc), curvature-Bold -3 (ʙ в ꞵ.sc). Test: `test_bold_quarters_keep_their_handles_inside`.
+  - The general form (every curve of one bend inside its tangents'
+    triangle) tried and left: 998 segments in the Bold, 104 in the
+    Regular's own drawing.
+  - From the sheet, the designer: Ψ and Υ to have Ѵ's ball; ϑ thin in the
+    middle (its right stroke 62 under the bar against 91-95 around it); υ
+    rounder. The rounder emboldening tried on ϑ and υ: hardly a change.
+
 2026-12-06 Phase 7: the Bold ɺ's ball round, as ɹ's
   The step the designer saw ("balls have steps") was ɺ's, not ɹ's: the Bold ɹ
   is the Bold r turned and ɻ is built on it, so both had r's round ball. ɺ,
