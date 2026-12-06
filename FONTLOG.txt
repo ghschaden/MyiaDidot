@@ -26,6 +26,40 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-06 Phase 7's long tail: the Bold's node tidies; ¢ made of c with a vertical bar; the Bold $'s bars straight
+  - The Bold's node tidies (the `letter` family's kinks, smooths, crumbs
+    and ripples of 1-8 degrees), each by hand, marked drawn: Hook ẞ 8 ⁸ 3
+    𝑙 𝔐 𝔓 made smooth where a corner turned 1.3-7.9 degrees or a smooth
+    node's handle stood off its line; ξ (7 units at the top), ℵ (22 at the
+    foot), 𝔖 (6) and 𝑙 (1, a line) rid of their crumbs, the curve refitted
+    within 2 units; þ's counter sides without their S (the corner handles
+    reached past the side's middle: the emboldening moved it in by 86, the
+    handles by 61; shortened along their tangents, the stem's weight kept);
+    ϵ's tip without its bump, ²'s diagonal without its 4-degree ripple (a
+    handle 0.7), 𝑙's foot with the Regular's handles. ℵ accepted again.
+  - ¢ (Regular, the Bold following) made of c by a recipe (derive.py:
+    slash 'level', a stroke cut level at both ends; a last {"advance":
+    glyph} sets the letter centred in that glyph's advance): c and a
+    vertical bar 60 wide (as $'s), -200 to 1100, at 0.58 of the ink (Charis
+    and Libertinus agree on a vertical bar, at 0.53-0.63; the diagonal
+    hairline from -550 to 1434 was Theano's), on $'s advance. Drawn whole
+    until now, the Bold's ¢ kept the old emboldened c after the Bold c was
+    drawn (Batch 1); now on the drawn Bold c (BOLD_REBUILD), its bar at the
+    Bold's hairlines (the level stroke scaled by derive.STROKE_KEY: 69), its
+    advance the Bold $'s (1259 -> 1279: 3054 Bold strings, ¢'s advance
+    alone). The Bold Italic's ¢ (from the Italic's drawn one, diagonal)
+    given a heavier bar by hand (66 -> 77 across), marked drawn.
+  - The Bold $: its bars widened into wedges where they leave the S
+    (emboldened whole: 425 and 856 against the bars' 469 and 812); the
+    twelve joins moved onto the bars' lines along the S's own tangents,
+    the bars straight as the Regular's. Marked drawn.
+  Sheet `proofs/2026-12/bold-node-tidies-2026-12-06.pdf`, approved by the
+  designer 2026-12-06. quality-Bold -19, stem-lines-Bold -2 (¢),
+  stem-lines-BoldItalic -3 (¢); node-economy-Bold: ξ off 3 -> 4 (the
+  smoothed join). Left (TODO): the ripples of η ѳ ϑ 𝔭 𝔐 𝔓 and 𝑙's foot,
+  which handle lengths alone do not take out; the Italic's drawn ¢ keeps
+  its diagonal.
+
 2026-12-06 Ψ and Υ with Ѵ's ball; the Bold's ŧ ϑ υ mended
   From the designer's notes on the quarter-handles sheet.
   - Ψ Υ (Regular, the Bold following): Ѵ's ball, which curls under into a

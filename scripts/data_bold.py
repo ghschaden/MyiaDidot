@@ -47,6 +47,7 @@ BOLD_KEEP_WHOLE = {
 # ... and those made again though they differ from the emboldened letter
 # more than rederive allows: the difference is the point (reviewed)
 BOLD_REBUILD = {
+    "cent": "¢: the hairline on the drawn Bold c (2026-12-06); emboldened whole it kept the old c",
     "uni20BE": "₾: its own recipe (BOLD_RECIPES); emboldened whole, the bars thickened where they left the arm",
     "uni0290": "ʐ: the foot at the Bold's weight; emboldened whole it was much too fat",
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",

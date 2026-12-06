@@ -38,8 +38,8 @@
 			<point x="544" y="741"/>
 			<point x="544" y="821" type="curve" smooth="yes"/>
 			<point x="544" y="898"/>
-			<point x="480" y="939"/>
-			<point x="363" y="984" type="curve"/>
+			<point x="474" y="925"/>
+			<point x="363" y="984" type="curve" smooth="yes"/>
 			<point x="314" y="1010" type="line"/>
 			<point x="266" y="982"/>
 			<point x="216" y="897"/>
@@ -47,8 +47,8 @@
 		<contour>
 			<point x="211" y="1285" type="curve" smooth="yes"/>
 			<point x="211" y="1212"/>
-			<point x="270" y="1176"/>
-			<point x="350" y="1146" type="curve"/>
+			<point x="273" y="1183"/>
+			<point x="350" y="1146" type="curve" smooth="yes"/>
 			<point x="429" y="1108" type="line"/>
 			<point x="462" y="1128"/>
 			<point x="515" y="1210"/>
@@ -60,4 +60,17 @@
 			<point x="211" y="1359"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-06</string>
+				<key>source</key>
+				<string>7c1e3225c419</string>
+				<key>why</key>
+				<string>phase 7 long tail: node tidies (kinks made smooth, crumbs removed, handles in line; proofs/2026-12/bold-node-tidies-2026-12-06.pdf)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

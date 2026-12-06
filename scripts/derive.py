@@ -18,7 +18,9 @@ or an earlier recipe's character):
               stems the ink crosses at that height, stretching OVER past
               them but not past the letter's ink (ħ, Đ, Ŧ have 168/220)
     slash     a diagonal stroke merged in: corner to corner like Ø (Ⱥ ȼ),
-              or short through one stem like ł (ƛ)
+              or short through one stem like ł (ƛ), or cut level at both
+              ends ('level', ¢'s vertical bar, at the style's hairlines);
+              a last {"advance": glyph} centres the letter in that advance
     midtilde  a tilde across the letter at mid height (ɫ ᵬ)
     unserif   the outer arm of the last stem's top serif cut away, the
               stem's right edge run up to the top: the base of Ư (U.horn),
@@ -268,9 +270,26 @@ def slash_shape(font, source, band, arg):
     (x0 + fx1*w, y1) in the ink box, like Ø, a heavier style's own
     thickness if given (the Bold Italic's Ⱦ ⱦ.sc); or ('short', y, length,
     angle, which): a stroke of that length centred on a stem at height y,
-    like ł."""
+    like ł; or ('level', fx0, y0, fx1, y1, thickness): as 'box', both ends
+    cut level at y0 and y1 (¢'s stroke through the whole body)."""
     t = SLASH[band]
     rec = RecordingPen()
+    if arg[0] == "level":
+        _, fx0, y0, fx1, y1, t = arg
+        # a hairline at the style's weight (the Bold's ¢ heavier than the
+        # Regular's, as its hairlines; make_bold sets the scale)
+        t *= font.lib.get(STROKE_KEY, (1, 1))[1]
+        x0, _, x1, _ = ink_bounds(font, source)
+        w = x1 - x0
+        c0, c1 = x0 + fx0 * w, x0 + fx1 * w
+        hw = t / 2 * math.hypot(c1 - c0, y1 - y0) / (y1 - y0)  # half its level width
+        # winding as stroke draws it: left side up, right side down
+        rec.moveTo((c0 - hw, y0))
+        rec.lineTo((c1 - hw, y1))
+        rec.lineTo((c1 + hw, y1))
+        rec.lineTo((c0 + hw, y0))
+        rec.closePath()
+        return rec
     if arg[0] == "box":
         _, fx0, y0, fx1, y1, *own = arg
         t = own[0] if own else t
@@ -2541,8 +2560,18 @@ def build(font, ch, op, source, band, name=None):
     elif op in SHAPES:
         g.width = w
         sband, *rest = band
+        # a last {"advance": glyph}: set in that glyph's advance, centred
+        # (¢ on $'s, as the currency signs)
+        opts = rest.pop() if rest and isinstance(rest[-1], dict) else {}
         draw_merged(font, src, g, SHAPES[op](font, source, sband, tuple(rest)))
-        for a in src.anchors:
+        dx = 0
+        if "advance" in opts:
+            g.width = font[opts["advance"]].width
+            dx = round((g.width - w) / 2)
+            for c in g.contours:
+                for pt in c.points:
+                    pt.x += dx
+        for a in () if opts else src.anchors:  # a sign set so takes no marks
             g.appendAnchor({"name": a.name, "x": a.x, "y": a.y})
     elif op == "tail":
         sband, mode = band

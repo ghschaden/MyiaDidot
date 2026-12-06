@@ -5,13 +5,10 @@
 	<outline>
 		<contour>
 			<point x="32" y="1488" type="curve" smooth="yes"/>
-			<point x="32" y="1578"/>
-			<point x="154" y="1622"/>
-			<point x="229" y="1622" type="curve" smooth="yes"/>
-			<point x="230" y="1622"/>
-			<point x="232" y="1623"/>
-			<point x="236" y="1623" type="curve"/>
-			<point x="258" y="1628"/>
+			<point x="32" y="1585"/>
+			<point x="171" y="1616"/>
+			<point x="236" y="1623" type="curve" smooth="yes"/>
+			<point x="258" y="1626"/>
 			<point x="317" y="1639"/>
 			<point x="365" y="1599" type="curve"/>
 			<point x="317" y="1531"/>
@@ -107,4 +104,17 @@
 		</contour>
 	</outline>
 	<anchor name="DotBelow" x="301" y="-20"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-06</string>
+				<key>source</key>
+				<string>447652ed4fe6</string>
+				<key>why</key>
+				<string>phase 7 long tail: node tidies (kinks made smooth, crumbs removed, handles in line; proofs/2026-12/bold-node-tidies-2026-12-06.pdf)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

@@ -435,10 +435,17 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
       - Left of the `letter` family (quarter handles done 2026-12-06,
         FONTLOG; its sheet's three, Ψ Υ with Ѵ's ball, ϑ υ ŧ, done the
         same day): the Italic's Ψ Υ Ѵ and the Bold Italic's Ψ, drawn, to
-        get Ѵ's ball too (the designer: later, in an italic batch); the
-        node tidies of 1-8 degrees
-        (Hook ẞ 8 ⁸ ϑ þ ² η ϵ ѳ ¢ © ℵ ξ 𝑙 𝔐 𝔓 𝔖 𝔭); з э є's valley, ͙'s
-        corners, ⸎'s stripe end are the check's own.
+        get Ѵ's ball too (the designer: later, in an italic batch); of the
+        node tidies (done 2026-12-06, FONTLOG: Hook ẞ 8 ⁸ 3 þ ² ϵ ℵ ξ 𝑙 𝔐 𝔓
+        𝔖, with ¢ made of c and the Bold $'s bars straight) the ripples
+        handle lengths alone do not take out, to redraw: η (399,513), ѳ
+        (738,312), ϑ (1008,598), 𝔭 (284,1130), 𝔐 (299,722), 𝔓's five, 𝑙's
+        foot (720,59 767,94); ©'s wobble is the C's beak and 𝑙's extreme
+        its curl (as the Regular's); з э є's valley, ͙'s corners, ⸎'s
+        stripe end are the check's own.
+      - The Italic's ¢ (drawn) keeps the diagonal hairline the Regular's
+        and the Bold's gave up for a vertical bar (2026-12-06): to the
+        designer with the italic batch.
       - Left of the turned r's ball (ɺ's done 2026-12-06, FONTLOG): Ƴ's
         2.8-degree smooth at the curl's inner join (1126,1150): `dir`
         does not reach the curl's first handle and `edges` makes a corner

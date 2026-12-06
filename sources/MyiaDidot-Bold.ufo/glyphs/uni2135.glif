@@ -68,11 +68,8 @@
 			<point x="1192" y="161"/>
 			<point x="1129" y="0"/>
 			<point x="1017" y="0" type="curve" smooth="yes"/>
-			<point x="984" y="0"/>
-			<point x="978" y="5"/>
-			<point x="980" y="22" type="curve"/>
-			<point x="979" y="33"/>
-			<point x="982" y="58"/>
+			<point x="964" y="0"/>
+			<point x="981" y="14"/>
 			<point x="983" y="105" type="curve" smooth="yes"/>
 			<point x="984" y="152"/>
 			<point x="927" y="233"/>
@@ -113,11 +110,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-10-25</string>
+				<string>2026-12-06</string>
 				<key>glyph</key>
-				<string>d2f9deac3308</string>
+				<string>9020e65529cc</string>
 				<key>review</key>
-				<string>docs/2026-10/upright-aleph-production-2026-10-25.md</string>
+				<string>proofs/2026-12/bold-node-tidies-2026-12-06.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-06</string>
+				<key>source</key>
+				<string>3220b8ccde1c</string>
+				<key>why</key>
+				<string>phase 7 long tail: node tidies (kinks made smooth, crumbs removed, handles in line; proofs/2026-12/bold-node-tidies-2026-12-06.pdf)</string>
 			</dict>
 		</dict>
 	</lib>

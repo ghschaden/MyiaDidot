@@ -61,7 +61,7 @@
 			<point x="1041" y="1291"/>
 			<point x="1041" y="1120" type="curve" smooth="yes"/>
 			<point x="1041" y="941"/>
-			<point x="848" y="813"/>
+			<point x="850" y="808"/>
 			<point x="761" y="782" type="curve" smooth="yes"/>
 			<point x="730" y="773" type="line"/>
 			<point x="910" y="744"/>
@@ -74,4 +74,17 @@
 			<point x="84" y="91"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-06</string>
+				<key>source</key>
+				<string>93f609092e68</string>
+				<key>why</key>
+				<string>phase 7 long tail: node tidies (kinks made smooth, crumbs removed, handles in line; proofs/2026-12/bold-node-tidies-2026-12-06.pdf)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

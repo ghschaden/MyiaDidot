@@ -163,6 +163,11 @@ RECIPES = [
     ("ⱥ", "slash", "a", ("x", "box", 0.1, -80, 0.9, 980)),
     ("Ȼ", "slash", "C", ("c", "box", 0.25, -120, 0.8, 1580)),
     ("ȼ", "slash", "c", ("x", "box", 0.2, -100, 0.8, 1000)),
+    # ¢: c and a vertical bar (60, as $'s; at 0.58 of the ink, as Charis and
+    # Libertinus, 0.53-0.63), on $'s advance
+    # (2026-12-06; drawn whole until then, the Bold's ¢ kept the old
+    # emboldened c when the Bold c was drawn)
+    ("¢", "slash", "c", ("x", "level", 0.58, -200, 0.58, 1100, 60, {"advance": "dollar"})),  # the bar heavier in the Bold by its hairlines
     ("Ⱦ", "slash", "T", ("c", "box", 0.25, -80, 0.791, 1560)),
     ("ⱦ", "slash", "t", ("x", "box", 0.05, -80, 0.95, 960)),
     ("ƛ", "slash", "lambda", ("x", "short", 1150, 560, 30, "first")),

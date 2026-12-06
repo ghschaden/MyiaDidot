@@ -18,9 +18,9 @@
 			<point x="1161" y="672"/>
 			<point x="1161" y="844" type="curve" smooth="yes"/>
 			<point x="1161" y="1175"/>
-			<point x="1197" y="1358"/>
-			<point x="1057" y="1360" type="curve"/>
-			<point x="938" y="1359"/>
+			<point x="1197" y="1360"/>
+			<point x="1057" y="1360" type="curve" smooth="yes"/>
+			<point x="938" y="1360"/>
 			<point x="930" y="1248"/>
 			<point x="895" y="1158" type="curve"/>
 			<point x="914" y="1087"/>
@@ -42,9 +42,9 @@
 			<point x="602" y="625"/>
 			<point x="602" y="831" type="curve" smooth="yes"/>
 			<point x="602" y="992"/>
-			<point x="645" y="1391"/>
-			<point x="440" y="1395" type="curve"/>
-			<point x="342" y="1394"/>
+			<point x="645" y="1394"/>
+			<point x="440" y="1395" type="curve" smooth="yes"/>
+			<point x="342" y="1395"/>
 			<point x="338" y="1319"/>
 			<point x="337" y="1234" type="curve" smooth="yes"/>
 			<point x="339" y="1144"/>
@@ -158,4 +158,17 @@
 			<point x="1350" y="321"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-06</string>
+				<key>source</key>
+				<string>16b2204ce215</string>
+				<key>why</key>
+				<string>phase 7 long tail: node tidies (kinks made smooth, crumbs removed, handles in line; proofs/2026-12/bold-node-tidies-2026-12-06.pdf)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>
