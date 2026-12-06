@@ -424,20 +424,23 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
       rule for that family; what is one letter's stays a hand fix marked
       drawn. (So far B1, the serif gaps, and `bold_flags`, the flags at
       1.3 times the Regular's tip, Batch 2, 2026-12-06; the Cyrillic balls in
-      `bold_balls`, Batch 3, 2026-12-06.)
-- [ ] Remaining core batch (Batch 4: figures, basic punctuation,
-      Greek/Cyrillic capitals; Batch 3 done 2026-12-06, FONTLOG);
-      then the long tail: wobbles (134) and kinks
+      `bold_balls`, Batch 3, 2026-12-06; the Cyrillic capitals' and the
+      figures' balls, Batch 4, 2026-12-06.)
+- [ ] Left of the core batches (Batch 4 done 2026-12-06, FONTLOG): the
+      long tail: wobbles (134) and kinks
       (78) by family, the 11 letters still emboldened whole
       (`emboldened-whole-Bold.txt`) each a recipe at the Bold's weight
       or a recorded decision.
-      - Dense interior counters & apertures (2026-12-05, `specimen.pdf` p. 3):
-        open pinched counters in `%`/`‰` (ring counter shrunk `296 -> 237` u,
-        lower-ring gap `160 -> 95` u vs Regular) and in `Æ`/`Œ`/`æ.sc`/`œ.sc`
-        (`oe.sc` counter `437 -> 365` u, `ae.sc` `270 -> 231` u; their
-        `E`-half flags thinned by `bold_flags` 2026-12-06, the counters
-        not measured again since); check punctuation sidebearings (`[]` vs
-        `()`/`{}`) in Batch 4.
+      - Dense interior counters (2026-12-05, `specimen.pdf` p. 3): `%` `‰`
+        `Æ` `Œ` `æ` `œ` approved as generated on Batch 4's sheet (the rings
+        of % keep 0.996 of the Regular's counter); left: `æ.sc` `œ.sc`
+        (`oe.sc` counter `437 -> 365` u, `ae.sc` `270 -> 231` u before
+        `bold_flags` thinned their `E`-half flags, not measured since).
+      - Left of Batch 4 (2026-12-06, FONTLOG): 2's ball (another node
+        structure, not found by `bold_balls`) left as emboldened, not
+        measured against 3 5 6 9's rounded ones; Υ Ψ's arm wobbles, Ξ's light bars,
+        Щ's tail extreme approved as generated, to look at with the long
+        tail.
       - Left of Batch 2 (2026-12-06, FONTLOG): ɮ's ʒ placed by its flag's
         right edge (`make_bold.lezh_band`), so ɮ follows any change to that
         flag's weight (33 units wider with `bold_flags`); ₡'s kink and stub
