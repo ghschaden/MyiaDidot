@@ -1131,7 +1131,7 @@ ITALIC_BOLD_KERNING = {
     ("i", "f"): 75,
     ("G", "r"): 90,  # 121 -> 90: loose against the references on both measures (Größe), 2026-11-14
     ("a", "f"): 66,
-    ("v", "a"): 50,
+    ("v", "a"): 55,  # 50 -> 55, 2026-12-06: the a's bowl on o, fuller at its upper left (share 0.855 -> 0.87, refs 0.865-1.152)
     ("u", "f"): 92,
     ("R", "e"): 39,
     ("f", "t"): -30,  # -66 -> -30, 2026-11-14

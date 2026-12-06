@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-06 Bold Italic: a's bowl built on the Bold Italic o; the stem kept
+  Drew the Bold Italic's a as the designer asked the same day (approved on
+  `proofs/2026-12/bi-a-2026-12-06.pdf`, page 1; its followers on pages 2-3):
+  - Before: the counter pinched to a point at its lower left (extreme at
+    278,117 under a 365,31 bottom), an extra node at its upper left
+    (462,751); 5 nodes off extremes.
+  - Now (`scripts/bold_italic_a.py`, a record, run once): o's counter as it
+    is and o's outer left half from its top (623,884) round to its bottom
+    (422,-15); the stem, flag, exit and crotch (658,186) kept, two new
+    joins (the top shoulder into the stem's notch at 802,752, the crotch
+    down to o's bottom). The approved outline then refitted onto axial
+    extremes without o's two extra nodes, within 3.4 units of it: 20 -> 18
+    nodes, off extremes 5 -> 1 (858,166, the kept stem's). Advance 1165 as
+    before; 0 lint and quality findings. Marked drawn (64 in the style).
+  - Followers by `make generate STYLES=BoldItalic`: ⱥ and ɒ take the new
+    bowl, ǻ +1 and ⱥ -1 in advance, kern2.a pairs by 1-3 units; acceptances
+    of a ɑ ɒ ⱥ renewed; node-economy-BoldItalic.txt `a off 5 -> off 1`;
+    ITALIC_BOLD_KERNING v a 50 -> 55 (the fuller bowl had set va 0.01
+    tighter than the reference italics); stem-lines-BoldItalic.txt
+    + `bend uni0252 284,632`, a's listed stem bend in its turned follower
+    (hidden at HEAD by a duplicate node; listed with the designer's
+    consent); shaping golden and digest accepted (7395 of 2422321 strings,
+    advances and kerning only, 0 sequence changes).
+
 2026-12-06 Regular: Ɛ (U+0190) redrawn with Didot stress; the Bold follows
   Drew the Regular's capital open E onto clean nodes
   (`proofs/2026-12/open-e-2026-12-06.pdf`, candidate B approved by the
