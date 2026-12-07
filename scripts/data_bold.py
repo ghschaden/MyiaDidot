@@ -236,6 +236,11 @@ BOLD_RECIPES = {
 # proofs/2026-11/bold-hook-neck-stem-2026-11-24.pdf: 1100 of 1050-1150.
 BOLD_STRAIGHT_HOOK = {"Ɓ": 1100, "Ɗ": 1100, "Ƥ": 1100, "Ɦ": 1100}
 
+# Lowercase letters rebuilt from the Bold's stem and f's hook (ƙ ɓ ɗ ɦ): the
+# hook's first handle sat 10 units off the stem's line (a 3-4 degree kink);
+# set on the line, the join smooth (make_bold.smooth_hook_join).
+BOLD_HOOK_JOIN = ("ƙ", "ɓ", "ɗ", "ɦ")
+
 # Reviewed weight-aware choices: the rounder emboldening can lighten or
 # dent a body, and a local contour repair must not switch its construction.
 BOLD_BY_WEIGHT = {}  # Ɛ's entries here and below retired 2026-12-06 (Ɛ redrawn in the Regular)

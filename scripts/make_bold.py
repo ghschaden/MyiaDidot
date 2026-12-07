@@ -61,6 +61,7 @@ from data_bold import (
     BOLD_CUT_GREEK,
     BOLD_FIGURE_CUT,
     BOLD_FIT_AS_IS,
+    BOLD_HOOK_JOIN,
     BOLD_KEEP_WHOLE,
     BOLD_KERNING,
     BOLD_REBUILD,
@@ -1481,6 +1482,25 @@ def straight_hook_stem(glyph, top):
     return False
 
 
+def smooth_hook_join(glyph):
+    """The stem's vertical edge ending at a line point whose next off-curve
+    (the hook's first handle) leans a few units off the line: the handle set
+    on the line, the point smooth (data_bold.BOLD_HOOK_JOIN). Returns the
+    number of joins mended."""
+    done = 0
+    for c in glyph.contours:
+        pts = c.points
+        n = len(pts)
+        for i, p in enumerate(pts):
+            prev, h1, h2 = pts[i - 1], pts[(i + 1) % n], pts[(i + 2) % n]
+            if (p.type == "line" and h1.type is None and h2.type is None
+                    and prev.x == p.x and prev.y < p.y and h1.y > p.y and 0 < abs(h1.x - p.x) <= 12):
+                h1.x = p.x
+                p.smooth = True
+                done += 1
+    return done
+
+
 FRAME_KEY = "org.myiadidot.frameOf"
 
 
@@ -1526,6 +1546,8 @@ def finish_recipe(up, new, ch, name, op, tmp, italic):
             small_cap_stems(up, new)
     elif ch in BOLD_STRAIGHT_HOOK:
         straight_hook_stem(new, BOLD_STRAIGHT_HOOK[ch])
+    if not italic and ch in BOLD_HOOK_JOIN:
+        smooth_hook_join(new)
     drop_specks(new)
     fill_pinholes(new, up[name], up)
     if op == "midtilde" and not italic:
