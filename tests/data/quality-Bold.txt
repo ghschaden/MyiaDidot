@@ -25,7 +25,6 @@ ff.short wobble 1                # 2026-11-14 the short fs (calt before a mark f
 ffi kink 2                       # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1239,884 2.6 degrees; 1261,883 2.7 degrees
 fi kink 2                        # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 636,884 2.6 degrees; 658,883 2.7 degrees
 fiveoldstyle stroke 1            # accepted Roman old-style set: modest Bold weight increase preserves figure contrast; lc 218 against 261 (0.83, lighter)
-florin stroke 1                  # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 227 against 261 (0.87, lighter)
 florin zone 1                    # 2026-10-16 known at the start (quality checks added): top -8 from 1496
 fouroldstyle wobble 1            # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 225,483 4 degrees
 fraction width 1                 # 2026-10-16 known at the start (quality checks added): 1.45 of the Regular's, usually 1.09
@@ -60,7 +59,6 @@ quotereversed width 1            # 2026-10-16 known at the start (quality checks
 quoteright width 1               # 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
 quotesingle width 1              # 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
 rho stroke 1                     # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 215 against 261 (0.82, lighter)
-rhosymbolgreek stroke 1          # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 197 against 261 (0.75, lighter)
 s stroke 1                       # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 214 against 261 (0.82, lighter)
 s.sc stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 223 against 273 (0.82, lighter)
 s.sc wobble 1                    # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 702,1015 123 degrees

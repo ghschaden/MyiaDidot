@@ -28,20 +28,15 @@
 			<point x="251" y="357"/>
 			<point x="206" y="347"/>
 			<point x="146" y="314" type="curve"/>
-			<point x="145" y="307"/>
-			<point x="162" y="292"/>
-			<point x="161" y="283" type="curve" smooth="yes"/>
+			<point x="157" y="266" type="line"/>
 			<point x="156" y="242"/>
 			<point x="149" y="213"/>
 			<point x="82" y="213" type="curve" smooth="yes"/>
 			<point x="26" y="213"/>
 			<point x="-2" y="228"/>
 			<point x="-2" y="249" type="curve" smooth="yes"/>
-			<point x="-2" y="250"/>
-			<point x="11" y="251"/>
-			<point x="11" y="253" type="curve" smooth="yes"/>
-			<point x="11" y="285"/>
-			<point x="68" y="320"/>
+			<point x="-2" y="288"/>
+			<point x="62" y="318"/>
 			<point x="99" y="336" type="curve"/>
 			<point x="218" y="858" type="line"/>
 			<point x="291" y="869" type="line"/>
@@ -78,11 +73,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-06</string>
+				<string>2026-12-08</string>
 				<key>glyph</key>
-				<string>bfe81d1fc12c</string>
+				<string>b826beaa24ba</string>
 				<key>review</key>
-				<string>proofs/2026-12/bold-quarter-handles-2026-12-06.pdf</string>
+				<string>proofs/2026-12/bold-parent-letter-stroke-2-2026-12-08.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>caec2be3c8d0</string>
+				<key>why</key>
+				<string>Phase 7 parent letter stroke (designer, 2026-12-08): δ bowl heavier and hook flag lighter; old-style 5 foot knee and beak cleaned; ƒ stem straight through the crossbar</string>
 			</dict>
 			<key>org.myiadidot.oldstyleBoldFinished</key>
 			<true/>

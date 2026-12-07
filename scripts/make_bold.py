@@ -72,6 +72,7 @@ from data_bold import (
     BOLD_ROUNDER,
     BOLD_SIDEBEARINGS,
     BOLD_STRAIGHT_HOOK,
+    BOLD_WEIGHT_RANGE,
     KX,
     LINING_FIGURES,  # noqa: F401  (re-exported from data_bold)
     MARK_AX,
@@ -1992,7 +1993,8 @@ def main():
                         unstroked.append(name)
                     # short edges running on into a curve weighed as it in
                     # the Bold (ƒ)
-                    return bridge(rezone(embolden_by_weight(w, AX * sc, AY, THIN * sc, THICK * sc,
+                    thin, thick = (THIN, THICK) if italic else BOLD_WEIGHT_RANGE.get(name, (THIN, THICK))
+                    return bridge(rezone(embolden_by_weight(w, AX * sc, AY, thin * sc, thick * sc,
                                                             runs_on=not italic,
                                                             keep_bends=bends),
                                          AY))
@@ -2003,11 +2005,12 @@ def main():
                 # second ball run into the first stem, which smooth_joins.hook_ball
                 # redraws; ffi f_f_j went the rounder way on it once the stroker's
                 # input kept its curves whole, 2026-12-02, and their hooks broke)
-                def _rounder(w, sc=sc):
+                def _rounder(w, sc=sc, name=g.name):
                     # smooth nodes kept smooth in the Bold (φ); the Bold
                     # Italic's rounder letters not yet reviewed so
-                    return rezone(embolden_simple(w, AX * sc, AY, weighted=True, keep_smooth=not italic, thin=THIN * sc,
-                                                  thick=THICK * sc), AY)
+                    thin, thick = (THIN, THICK) if italic else BOLD_WEIGHT_RANGE.get(name, (THIN, THICK))
+                    return rezone(embolden_simple(w, AX * sc, AY, weighted=True, keep_smooth=not italic, thin=thin * sc,
+                                                  thick=thick * sc), AY)
 
                 if not italic and g.name not in rounder_ones:
                     # Try serif parting / gap keeping on embolden_by_weight first so narrow

@@ -1,21 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni2136" format="2">
 	<unicode hex="2136"/>
-	<advance width="1353"/>
+	<advance width="1383"/>
 	<outline>
 		<contour>
 			<point x="116" y="1162" type="line"/>
 			<point x="116" y="1410" type="line"/>
-			<point x="1066" y="1410" type="line"/>
-			<point x="1066" y="157" type="line"/>
+			<point x="1101" y="1410" type="line"/>
+			<point x="1101" y="157" type="line"/>
 			<point x="1319" y="157" type="line"/>
 			<point x="1319" y="0" type="line"/>
 			<point x="64" y="0" type="line"/>
 			<point x="64" y="157" type="line"/>
-			<point x="962" y="157" type="line"/>
-			<point x="962" y="1252" type="line"/>
-			<point x="231" y="1252" type="line"/>
-			<point x="231" y="1162" type="line"/>
+			<point x="927" y="157" type="line"/>
+			<point x="927" y="1252" type="line"/>
+			<point x="273" y="1252" type="line"/>
+			<point x="273" y="1162" type="line"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.accepted</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>glyph</key>
+				<string>ee32f5d1c661</string>
+				<key>review</key>
+				<string>proofs/2026-12/bold-parent-letter-stroke-2-2026-12-08.pdf</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

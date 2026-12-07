@@ -16,6 +16,16 @@ AX, AY = 90, 8  # stems 164 -> 254 (lowercase), 208 -> 298 (capitals); hairlines
 # the thicker, all of it from THICK on (derive.embolden_by_weight)
 THIN, THICK = 60, 160
 
+# letters whose thin main stroke reads too light in the Bold (the designer,
+# 2026-12-08, on proofs/2026-12/bold-parent-letter-stroke-2026-12-07.pdf:
+# ς ϲ τ ϛ ϝ ϟ ϡ ℶ ζ ϱ): the range THIN..THICK of their own, so a stroke
+# of 60-100 units gains weight across too (upright Bold only; 0..90 gives
+# them 0.5-0.7 of the lowercase stem against 0.3-0.5 before)
+BOLD_WEIGHT_RANGE = {
+    **{n: (0, 60) for n in ("sigma1", "sigmalunatesymbolgreek", "tau", "uni03DB", "uni03DD", "uni2136", "zeta", "rhosymbolgreek")},
+    "florin": (50, 100),
+}
+
 # Ʌ: V turned, but for its thin leg's inner edge by the foot, drawn straight
 # as Λ's in both italics (turned_v.py, 2026-11-12: up to 60 units over 230
 # of its height)

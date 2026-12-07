@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-08 The Bold's `parent letter stroke` lines judged
+  The lines were the Greek-lighter verdict (the designer, on
+  proofs/2026-12/bold-parent-letter-stroke-2026-12-07.pdf and, after
+  three rounds, proofs/2026-12/bold-parent-letter-stroke-2-2026-12-08.pdf).
+  ς ϲ τ ϛ ϝ ℶ ζ ϱ: a weight range of their own in the upright Bold
+  (data_bold.BOLD_WEIGHT_RANGE, 0 to 60; make_bold reads it for the Bold
+  only), so strokes of 60 to 100 units gain weight across: 0.56 to 0.76 of
+  the lowercase stem, where they had 0.32 to 0.59. ϟ ϡ as they were.
+  ƒ: the stem 28 units thicker by hand, the stem's edges straight through
+  the crossbar (flare and step gone), the tail ball and hook nodes tidied;
+  drawn. ϱ: drawn, the stem a straight line into the bowl, as ρ's.
+  Old-style 5: the knee at the foot and the foot's beak redrawn; drawn.
+  δ: tried on the Bold o, a heavier range and a lighter flag; the designer
+  had it back as generated (unchanged). Kerning of the Bold (and the Bold
+  Italic, which reads it) moved with the heavier letters.
+
 2026-12-07 The Bold's last `parent` smooth and kink lines judged
   Ɣ Ɩ ɩ.sc Ɽ estimated hook: approved as the Regular draws them (the
   designer; proofs/2026-12/bold-parent-kept-smooth-2026-12-07.pdf).
