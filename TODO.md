@@ -2,8 +2,8 @@
 
 Next: phase 7's long tail, the Bold's next family from
 `scripts/quality/families.py --style Bold --names` (the `letter` family
-done 2026-12-06; the hook kinks ƙ ɓ ɗ ɦ done 2026-12-07; Ɽ's and the
-`recipe` attach kinks next).
+done 2026-12-06; the hook kinks and ɕ ʑ ₺ Ɽ done 2026-12-07; the
+`recipe` attach kinks ɸ Ϗ and the Bulgarian locl forms next).
 
 Written 2026-11-10 from an assessment of the four styles (rendered from
 `fonts/otf` of 2026-11-09, measured with fontTools and HarfBuzz). This file

@@ -27,12 +27,25 @@
 			<point x="800" y="32"/>
 			<point x="1000" y="255"/>
 			<point x="1000" y="710" type="curve"/>
-			<point x="1041" y="715" type="line"/>
-			<point x="1293" y="715" type="line"/>
+			<point x="1041" y="710" type="line"/>
+			<point x="1293" y="710" type="line"/>
 			<point x="1334" y="710" type="line"/>
 			<point x="1334" y="245"/>
 			<point x="958" y="-28"/>
 			<point x="573" y="-28" type="curve" smooth="yes"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-07</string>
+				<key>source</key>
+				<string>14f7f83e732f</string>
+				<key>why</key>
+				<string>kink mended by hand: bar edge flat at 710 (₺), tail handle vertical at the stem (Ɽ)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

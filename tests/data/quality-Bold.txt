@@ -129,7 +129,6 @@ uni0249.sc wobble 1              # contour direction: the wobble check reads eac
 uni0249.sc zone 1                # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: top +4 from 1039
 uni024C zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 uni0251.sc step 2                # 2026-10-27 step check added (checks.py step): a candidate to review: 757,988 52 units aside; 776,2 34 units aside
-uni0255 kink 1                   # Bold ʑ ɕ, Bold Italic ʑ ɕ: own recipes at the bold weight (make_bold.py BOLD_RECIPES, ITALIC_BOLD_RECIPES), loops open, the base cut at the tail: 566,160 5.3 degrees
 uni025A wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 939,567 22 degrees; 942,602 11 degrees
 uni025C stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 176 against 261 (0.67, lighter)
 uni025D step 1                   # reviewed 2026-11-04: ɝ's hook join, drawn so in the Regular: 714,619 37 units aside
@@ -163,7 +162,6 @@ uni0289.sc zone 1                # 2026-10-16 known at the start (quality checks
 uni028B kink 1                   # 2026-10-16 known at the start (quality checks added): 1031,63 4.2 degrees
 uni028B zone 1                   # 2026-10-16 known at the start (quality checks added): top +6 from 884
 uni028C.sc zone 1                # 2026-10-16 known at the start (quality checks added): bottom -3 from 0
-uni0291 kink 1                   # 2026-10-16 known at the start (quality checks added): 445,202 6.6 degrees
 uni0292 kink 3                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 651,537 5.9 degrees; 334,-132 3.2 degrees; 298,-221 5.1 degrees
 uni0292.sc kink 3                # 2026-12-03: Bold self-crossing contours resolved (make_bold.uncross, proofs/2026-12/bold-uncross-2026-12-03.pdf): 707,551 7.0 degrees; 459,151 2.8 degrees; 304,-23 5.7 degrees
 uni0298 zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -28 from 0
@@ -243,7 +241,6 @@ uni2071 width 1                  # 2026-10-16 known at the start (quality checks
 uni207F wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 353,1033 4 degrees
 uni20A1 kink 3                   # Bold Batch 2: bold_flags (flags at 1.3x the Regular's tip) and its followers, approved 2026-12-06: 1136,88 5.5 degrees; 1407,446 1.4 degrees; 785,-17 3.4 degrees
 uni20A1 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 0: 1235,202 10 degrees; 1233,199 13 degrees; 1000,1458 16 degrees
-uni20BA kink 2                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1041,715 7.0 degrees; 1293,715 7.0 degrees
 uni20BF kink 1                   # Bold derived letters made of their Bold base (make_bold.py follow_bases): 1159,1369 4.3 degrees
 uni20BF step 5                   # 2026-10-27 step check added (checks.py step): a candidate to review: 965,91 36 units aside; 674,59 68 units aside; 674,127 41 units aside; 633,1292 41 units aside; 924,1292 62 units aside
 uni20BF wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 1163,1367 4 degrees
@@ -258,7 +255,6 @@ uni2205 wobble 1                 # 2026-11-24 wobble check read the same either 
 uni22EE width 1                  # 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
 uni25B8 width 1                  # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1.20 of the Regular's, usually 1.08
 uni25C2 width 1                  # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1.20 of the Regular's, usually 1.08
-uni2C64 kink 1                   # 2026-10-16 known at the start (quality checks added): 284,59 5.7 degrees
 uni2C65.sc step 2                # 2026-10-27 step check added (checks.py step): a candidate to review: 209,0 45 units aside; 441,52 68 units aside
 uni2C66 kink 1                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 524,75 2.1 degrees
 uni2C66.sc stem 1                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: at 261 292 against t.sc's 273

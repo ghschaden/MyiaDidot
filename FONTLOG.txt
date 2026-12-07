@@ -26,6 +26,17 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-07 The Bold's loop chords (ɕ ʑ) and two hand mends (₺ Ɽ)
+  Phase 7, the `recipe attach kink` family of the Bold. ɕ ʑ: the loop's
+  counter had a straight chord 5 degrees off the vertical between the
+  ring's end and its inner arc; make_bold.round_loop_chord makes it one
+  curve, vertical above and tangent to the arc below (data_bold.
+  BOLD_LOOP_CHORD). ₺ Ɽ: made by emboldening the Regular whole, so no
+  recipe reaches them; mended by hand and marked drawn (₺ the bar's
+  lower edge flat at 710, Ɽ the tail handle vertical at the stem). Four
+  kink lines of quality-Bold.txt deleted. Left: ɸ Ϗ, the two Bulgarian
+  locl forms, the attach wobbles.
+
 2026-12-07 The Bold's hook joins (ƙ ɓ ɗ ɦ)
   Phase 7, the `recipe hook kink` family of the Bold: the rebuilt f-top
   hook left its stem 5 degrees off the vertical (control 10 units

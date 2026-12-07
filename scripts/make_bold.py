@@ -64,6 +64,7 @@ from data_bold import (
     BOLD_HOOK_JOIN,
     BOLD_KEEP_WHOLE,
     BOLD_KERNING,
+    BOLD_LOOP_CHORD,
     BOLD_REBUILD,
     BOLD_RECIPES,
     BOLD_REFERENCE_BY_WEIGHT,
@@ -1501,6 +1502,38 @@ def smooth_hook_join(glyph):
     return done
 
 
+def round_loop_chord(glyph):
+    """The loop's counter (ɕ ʑ): the ring's end leaves its inner edge
+    vertical (a curve end with a vertical handle above) and a straight chord
+    runs down to where the ring's inner arc resumes, 5 degrees off the
+    vertical: the chord made one curve, vertical at the top, tangent to the
+    arc below (data_bold.BOLD_LOOP_CHORD). Returns the number mended."""
+    done = 0
+    for c in glyph.contours:
+        pts = c.points
+        n = len(pts)
+        for i, b in enumerate(pts):
+            a, h1, h2 = pts[i - 1], pts[(i + 1) % n], pts[(i + 2) % n]
+            hv = pts[i - 2]
+            if not (b.type == "line" and a.type == "curve" and h1.type is None and h2.type is None
+                    and hv.type is None and hv.x == a.x and hv.y > a.y > b.y
+                    and 0 < abs(b.x - a.x) <= 12):
+                continue
+            dx, dy = h1.x - b.x, h1.y - b.y  # the arc's direction below the chord's end
+            dl = (dx * dx + dy * dy) ** 0.5
+            q = 0.2 * (a.y - b.y)
+            p1 = (a.x, round(a.y - 0.4 * (a.y - b.y)))
+            p2 = (round(b.x - q * dx / dl), round(b.y - q * dy / dl))
+            at = n if i == 0 else i  # (the contour's last segment closes on point 0)
+            c.points[at:at] = [type(b)(p1[0], p1[1]), type(b)(p2[0], p2[1])]
+            b.type = "curve"
+            b.smooth = True
+            a.smooth = True
+            done += 1
+            break
+    return done
+
+
 FRAME_KEY = "org.myiadidot.frameOf"
 
 
@@ -1548,6 +1581,8 @@ def finish_recipe(up, new, ch, name, op, tmp, italic):
         straight_hook_stem(new, BOLD_STRAIGHT_HOOK[ch])
     if not italic and ch in BOLD_HOOK_JOIN:
         smooth_hook_join(new)
+    if not italic and ch in BOLD_LOOP_CHORD:
+        round_loop_chord(new)
     drop_specks(new)
     fill_pinholes(new, up[name], up)
     if op == "midtilde" and not italic:

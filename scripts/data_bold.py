@@ -241,6 +241,11 @@ BOLD_STRAIGHT_HOOK = {"Ɓ": 1100, "Ɗ": 1100, "Ƥ": 1100, "Ɦ": 1100}
 # set on the line, the join smooth (make_bold.smooth_hook_join).
 BOLD_HOOK_JOIN = ("ƙ", "ɓ", "ɗ", "ɦ")
 
+# ɕ ʑ: the loop's counter has a straight chord, 5 degrees off the vertical,
+# between the ring's end and its inner arc (a kink of 5.3 degrees at the
+# end): made one curve (make_bold.round_loop_chord).
+BOLD_LOOP_CHORD = ("ɕ", "ʑ")
+
 # Reviewed weight-aware choices: the rounder emboldening can lighten or
 # dent a body, and a local contour repair must not switch its construction.
 BOLD_BY_WEIGHT = {}  # Ɛ's entries here and below retired 2026-12-06 (Ɛ redrawn in the Regular)
