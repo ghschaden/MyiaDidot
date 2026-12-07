@@ -58,10 +58,8 @@ six smooth 1                     # 2026-10-16 known at the start (quality checks
 tau stroke 1                     # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 80 against 164 (0.49, lighter)
 thetasymbolgreek smooth 1        # 2026-10-16 known at the start (quality checks added): 1036,700 2.0 degrees
 thetasymbolgreek stroke 1        # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 110 against 164 (0.67, lighter)
-thorn.sc zone 1                  # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 threeoldstyle stroke 1           # 2026-10-26 lower bowl lightened to o's weight (192 at its widest, y 0-260; o 184); the sampled rows (20-60 % of x-height) catch only the descending bowl's top: lc 138 against 164 (0.84, lighter)
 two stroke 1                     # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 153 against 208 (0.74, lighter)
-u.sc zone 1                      # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 u1D459 kink 1                    # 2026-10-16 known at the start (quality checks added): 227,150 5.6 degrees
 u1D459 step 1                    # 2026-10-27 step check added (checks.py step): a candidate to review: 561,132 38 units aside
 u1D459 zone 1                    # 2026-10-16 known at the start (quality checks added): bottom -4 from 0
@@ -114,15 +112,12 @@ uni0269.sc kink 1                # small caps' overshoot 20 over the zone (2026-
 uni0269.sc smooth 1              # 2026-10-16 known at the start (quality checks added): 464,175 2.5 degrees
 uni0269.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 135 against 176 (0.77, lighter)
 uni026E kink 1                   # 2026-11-24 the Regular's attach family mended (scripts/regular_attach.py): 828,540 1.0 degrees
-uni026F.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 uni0276 smooth 1                 # 2026-11-09 ɶ ᴅ at the x-height from oe.sc d.sc (derive enlarge), accepted with the letters: docs/2026-11/ipa-oe-d-smallcaps-review-2026-11-09.md: 623,-7 2.3 degrees
 uni027D.sc kink 2                # 2026-10-16 known at the start (quality checks added): 207,48 5.1 degrees; 588,-132 3.5 degrees
 uni027E base 1                   # reviewed 2026-11-04: ɾ a fishhook (r's stem and slab under f's hook, the stem above cut away; Italic stem made as heavy as r's), ᵳ from it: 54% of r kept (attach)
 uni0288.sc kink 2                # 2026-11-27: shown once the zero segment that hid it was mended (degenerate.py); for the glyph's own pass: 881,-132 3.5 degrees; 500,48 5.1 degrees
-uni0289.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 uni028A kink 1                   # 2026-10-16 known at the start (quality checks added): 158,730 5.0 degrees
 uni028B zone 1                   # 2026-10-16 known at the start (quality checks added): top +6 from 884
-uni028C.sc zone 1                # 2026-10-16 known at the start (quality checks added): bottom -3 from 0
 uni0292 kink 3                   # 2026-10-16 known at the start (quality checks added): 576,540 1.0 degrees; 282,-133 3.9 degrees; 240,-225 4.8 degrees
 uni0292.sc kink 2                # 2026-10-16 known at the start (quality checks added): 381,148 2.9 degrees; 258,-27 4.8 degrees
 uni0298 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 207 against 182 (1.14, darker)
@@ -147,8 +142,6 @@ uni0408 zone 1                   # 2026-10-16 known at the start (quality checks
 uni042F zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -16 from 0
 uni0436.sc smooth 2              # 2026-10-16 known at the start (quality checks added): 248,944 2.8 degrees; 1307,944 2.8 degrees
 uni0437.sc smooth 1              # 2026-10-16 known at the start (quality checks added): 229,156 4.7 degrees
-uni0443.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
-uni0444.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 uni0449.sc smooth 2              # 2026-10-16 known at the start (quality checks added): 1124,-248 4.0 degrees; 1233,-119 6.3 degrees
 uni044D stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 226 against 182 (1.24, darker)
 uni044D.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 222 against 196 (1.13, darker)
@@ -179,9 +172,6 @@ uniA78C stroke 1                 # stroke weights against the kind's (scripts/qu
 uniA78C.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 105 against 176 (0.60, lighter)
 uniA7CB kink 2                   # 2026-10-16 known at the start (quality checks added): 722,-28 2.4 degrees; 321,1276 2.2 degrees
 uniA7CB smooth 1                 # 2026-10-16 known at the start (quality checks added): 1144,1392 2.7 degrees
-uogonek.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
-v.sc zone 1                      # 2026-10-16 known at the start (quality checks added): top +3 from 1040
-w.sc zone 1                      # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 x.sc stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 155 against 176 (0.88, lighter)
 xi stroke 1                      # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 62 against 164 (0.38, lighter)
 xi.sc stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 57 against 176 (0.33, lighter)

@@ -26,6 +26,16 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-07 The Regular's small-cap serif tops: u v w þ у ф ų ɯ ʉ ʌ
+  The flat serifs of these small caps stood 3 units over the small-cap height
+  (1043 against 1040, the `zone top +3 from 1040` lines known since
+  2026-10-16): tops lowered to 1040, stem ends to 996 (the serif 44 thick as
+  in x.sc and h.sc); ɯ ʉ ʌ and u.sc.horn, derived and reviewed, set by hand
+  the same. The Bold follows in `make generate` (Italic and Bold Italic
+  unchanged); ten lines of quality.txt and eight of quality-Bold.txt gone,
+  the ten glyphs re-accepted in the Bold. Left: the round overshoots
+  (germandbls.sc ȷ.sc ј.sc ϳ.sc ʝ.sc, +4 to +12) and ⱦ.sc (+7).
+
 2026-12-07 The Bold's `recipe step` and `recipe stroke` lines: reviewed, ɝ ᶶ ₿ mended
   Phase 7, the Bold's next family. Reviewed by the designer on sheets and
   found fine, their lines reworded to "reviewed": the click bars ǀ ǁ ǂ (a

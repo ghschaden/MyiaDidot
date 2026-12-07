@@ -3,7 +3,7 @@
 Next: phase 7's long tail, the Bold's next family from
 `scripts/quality/families.py --style Bold --names` (the `letter` family
 done 2026-12-06; the hook kinks and ɕ ʑ ₺ Ɽ done 2026-12-07; the
-`recipe` attach kinks ɸ Ϗ and the Bulgarian locl forms and the `recipe kink` Ezh letters ʒ ɮ ɤ done 2026-12-07; the `recipe step` and `recipe stroke` lines reviewed and ɝ ᶶ ₿ mended 2026-12-07; next the `parent` families, `letter stroke` and `smallcap zone` first).
+`recipe` attach kinks ɸ Ϗ and the Bulgarian locl forms and the `recipe kink` Ezh letters ʒ ɮ ɤ done 2026-12-07; the `recipe step` and `recipe stroke` lines reviewed and ɝ ᶶ ₿ mended 2026-12-07; the `parent smallcap zone` flat serif tops done 2026-12-07 in the Regular; next the `parent` families: `letter stroke` is the Greek-lighter verdict, the designer's, and waits on a text sheet).
 
 Written 2026-11-10 from an assessment of the four styles (rendered from
 `fonts/otf` of 2026-11-09, measured with fontTools and HarfBuzz). This file
