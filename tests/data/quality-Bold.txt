@@ -117,8 +117,8 @@ uni023C.sc smooth 1              # 2026-10-28: whole arcs faired in the Bold Ita
 uni023C.sc wobble 1              # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 1 against 0: 713,1058 5 degrees
 uni023E kink 1                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 993,1264 2.6 degrees
 uni0248 zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
-uni0249.sc smooth 1              # 2026-10-27 Bold: the rounder way keeps smooth nodes smooth (φ), short edges run on into their curve's weight (ƒ), ψ the rounder way: 286,110 2.7 degrees
-uni0249.sc wobble 1              # contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 1 against 0: 264,61 17 degrees
+uni0249.sc kink 1                # 2026-12-07 ɉ.sc derived again from the Bold j.sc and the bar (drawn mark released, the designer): 328,249 1.5 degrees, at the bar's join, under the visible
+uni0249.sc wobble 1              # 2026-12-07 derived again from j.sc (the drawn mark released); the wobble check reads the contour in its direction: 243,237 3 degrees
 uni0249.sc zone 1                # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: top +4 from 1039
 uni024C zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 uni0251.sc step 2                # 2026-10-27 step check added (checks.py step): a candidate to review: 757,988 52 units aside; 776,2 34 units aside
