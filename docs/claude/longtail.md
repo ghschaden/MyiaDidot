@@ -366,6 +366,7 @@ clusters with five lines and more:
 | `parent smallcap zone` (Bold 7 lines, 2026-12-07) | 7 | j.sc ȷ.sc ɉ.sc ʝ.sc ϳ.sc ј.sc ß.sc ⱦ.sc: overshoots of 3 to 12 units over the small-cap height; the designer: all to the zone, done in the Regular and the drawn Bold j.sc |
 | `parent smallcap kink` and `smooth` (Bold 6 + 5 lines, 2026-12-07) | 11 | Ƹ.sc ɣ.sc ɤ.sc ʈ.sc ß.sc ϗ.sc: small bends of 1.6 to 8 degrees at joins and ball ends, the Regular's drawing, approved (the designer, 2026-12-07). ʒ.sc's middle node made smooth as ʒ's; ж.sc җ.sc top balls redrawn round with a clean pocket tip; all three drawn |
 | `parent smallcap step` (Bold 2 lines, 2026-12-07) | 2 | ɑ.sc ⱥ.sc: the Regular's joins, approved (the designer); ⱥ.sc's slash end cut back to its own edge, no lump fused with leg and serif, drawn |
+| `parent recipe`, `kept` and `letter` smooth and kink (Bold 8 lines, 2026-12-07) | 8 | ℮ hook Ɣ Ɩ ɩ.sc Ɽ: bends of 1.7 to 5.2 degrees, the Regular's drawing, approved (the designer). ʒ.sc's middle (a lozenge of four small nodes on the right, a tab on the left) made one element as ʒ's, and its tail node smooth; ƹ.sc made again |
 | Bold `width` | 27 | punctuation and small signs (. , ! ' ‘ ’ ʼ ː ′) narrower than the Bold's usual gain: one decision |
 | Regular `stroke Latin lc lighter` | 13 | ǀ ǁ ǂ ʔ ʕ ʡ ʢ and g ƒ: the click and glottal letters' thin strokes |
 | `stroke other lc` / `uc lighter` | 6 + 4 | the old-style 3 5 7 8 and the lining 1 2 4 7 (with ℓ ℶ): with phase 4's review |
