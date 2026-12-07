@@ -1441,9 +1441,9 @@
 		<key>Psi</key>
 		<dict>
 			<key>ordfeminine</key>
-			<integer>6</integer>
+			<integer>2</integer>
 			<key>zerosuperior</key>
-			<integer>8</integer>
+			<integer>4</integer>
 		</dict>
 		<key>R</key>
 		<dict>
@@ -1483,74 +1483,58 @@
 			<key>uni1E97</key>
 			<integer>100</integer>
 		</dict>
-		<key>Upsilon</key>
-		<dict>
-			<key>ordfeminine</key>
-			<integer>16</integer>
-			<key>zerosuperior</key>
-			<integer>34</integer>
-		</dict>
-		<key>Upsilondieresis</key>
-		<dict>
-			<key>ordfeminine</key>
-			<integer>16</integer>
-			<key>zerosuperior</key>
-			<integer>34</integer>
-		</dict>
 		<key>Upsilontonos</key>
 		<dict>
 			<key>iotadieresis</key>
 			<integer>120</integer>
 			<key>iotadieresistonos</key>
-			<integer>176</integer>
+			<integer>134</integer>
 			<key>lambda</key>
-			<integer>60</integer>
-			<key>ninesuperior</key>
-			<integer>18</integer>
+			<integer>48</integer>
 			<key>ordfeminine</key>
-			<integer>34</integer>
-			<key>theta</key>
-			<integer>50</integer>
+			<integer>4</integer>
 			<key>uni03DF</key>
-			<integer>116</integer>
+			<integer>126</integer>
 			<key>uni03E1</key>
-			<integer>188</integer>
+			<integer>232</integer>
 			<key>uni1F12</key>
-			<integer>-81</integer>
+			<integer>-41</integer>
 			<key>uni1F13</key>
-			<integer>-27</integer>
+			<integer>-17</integer>
 			<key>uni1F14</key>
-			<integer>-159</integer>
+			<integer>-163</integer>
 			<key>uni1F15</key>
 			<integer>-107</integer>
 			<key>uni1F32</key>
-			<integer>124</integer>
+			<integer>162</integer>
 			<key>uni1F33</key>
-			<integer>178</integer>
+			<integer>186</integer>
 			<key>uni1F34</key>
-			<integer>46</integer>
+			<integer>42</integer>
 			<key>uni1F35</key>
 			<integer>96</integer>
+			<key>uni1F36</key>
+			<integer>44</integer>
+			<key>uni1F37</key>
+			<integer>44</integer>
 			<key>uni1F42</key>
-			<integer>-140</integer>
+			<integer>-100</integer>
 			<key>uni1F43</key>
-			<integer>-86</integer>
+			<integer>-76</integer>
 			<key>uni1FD0</key>
-			<integer>76</integer>
+			<integer>110</integer>
 			<key>uni1FD1</key>
-			<integer>144</integer>
+			<integer>124</integer>
 			<key>uni1FD2</key>
-			<integer>186</integer>
-			<key>uni1FD6</key>
-			<integer>126</integer>
-			<key>uni1FD7</key>
 			<integer>144</integer>
+			<key>uni1FD6</key>
+			<integer>120</integer>
+			<key>uni1FD7</key>
+			<integer>138</integer>
 			<key>xi</key>
-			<integer>50</integer>
-			<key>zerosuperior</key>
-			<integer>54</integer>
+			<integer>86</integer>
 			<key>zeta</key>
-			<integer>114</integer>
+			<integer>106</integer>
 		</dict>
 		<key>Y</key>
 		<dict>
@@ -3484,11 +3468,11 @@
 		<key>psi.sc</key>
 		<dict>
 			<key>colon</key>
-			<integer>14</integer>
+			<integer>8</integer>
 			<key>semicolon</key>
-			<integer>16</integer>
+			<integer>8</integer>
 			<key>zerosuperior</key>
-			<integer>24</integer>
+			<integer>18</integer>
 		</dict>
 		<key>public.kern1.A</key>
 		<dict>
@@ -4736,13 +4720,13 @@
 		<key>public.kern1.Psi</key>
 		<dict>
 			<key>Alphatonos</key>
-			<integer>188</integer>
+			<integer>184</integer>
 			<key>iotadieresis</key>
-			<integer>114</integer>
+			<integer>110</integer>
 			<key>iotadieresistonos</key>
-			<integer>148</integer>
+			<integer>142</integer>
 			<key>lambda</key>
-			<integer>42</integer>
+			<integer>38</integer>
 			<key>public.kern2.Alpha</key>
 			<integer>-241</integer>
 			<key>public.kern2.Lambda</key>
@@ -4758,75 +4742,79 @@
 			<key>public.kern2.omicron</key>
 			<integer>-137</integer>
 			<key>uni03DF</key>
-			<integer>116</integer>
+			<integer>114</integer>
 			<key>uni03E1</key>
-			<integer>200</integer>
+			<integer>208</integer>
 			<key>uni1F08</key>
-			<integer>130</integer>
+			<integer>141</integer>
 			<key>uni1F09</key>
-			<integer>188</integer>
+			<integer>187</integer>
 			<key>uni1F0A</key>
-			<integer>349</integer>
+			<integer>353</integer>
 			<key>uni1F0B</key>
-			<integer>388</integer>
+			<integer>386</integer>
 			<key>uni1F0C</key>
-			<integer>215</integer>
+			<integer>225</integer>
 			<key>uni1F0D</key>
-			<integer>297</integer>
+			<integer>294</integer>
 			<key>uni1F0E</key>
-			<integer>198</integer>
+			<integer>222</integer>
 			<key>uni1F0F</key>
-			<integer>198</integer>
+			<integer>222</integer>
 			<key>uni1F12</key>
-			<integer>-70</integer>
+			<integer>-64</integer>
 			<key>uni1F13</key>
-			<integer>-30</integer>
+			<integer>-32</integer>
 			<key>uni1F15</key>
-			<integer>-116</integer>
+			<integer>-118</integer>
 			<key>uni1F32</key>
-			<integer>134</integer>
+			<integer>140</integer>
 			<key>uni1F33</key>
-			<integer>174</integer>
+			<integer>172</integer>
 			<key>uni1F34</key>
-			<integer>6</integer>
+			<integer>16</integer>
 			<key>uni1F35</key>
-			<integer>88</integer>
+			<integer>86</integer>
+			<key>uni1F36</key>
+			<integer>8</integer>
+			<key>uni1F37</key>
+			<integer>8</integer>
 			<key>uni1F42</key>
-			<integer>-129</integer>
+			<integer>-123</integer>
 			<key>uni1F43</key>
-			<integer>-89</integer>
+			<integer>-91</integer>
 			<key>uni1F88</key>
-			<integer>130</integer>
+			<integer>141</integer>
 			<key>uni1F89</key>
-			<integer>188</integer>
+			<integer>187</integer>
 			<key>uni1F8A</key>
-			<integer>349</integer>
+			<integer>353</integer>
 			<key>uni1F8B</key>
-			<integer>388</integer>
+			<integer>386</integer>
 			<key>uni1F8C</key>
-			<integer>215</integer>
+			<integer>225</integer>
 			<key>uni1F8D</key>
-			<integer>297</integer>
+			<integer>294</integer>
 			<key>uni1F8E</key>
-			<integer>198</integer>
+			<integer>222</integer>
 			<key>uni1F8F</key>
-			<integer>198</integer>
+			<integer>222</integer>
 			<key>uni1FBA</key>
-			<integer>137</integer>
+			<integer>147</integer>
 			<key>uni1FD0</key>
-			<integer>84</integer>
+			<integer>88</integer>
 			<key>uni1FD1</key>
-			<integer>122</integer>
+			<integer>118</integer>
 			<key>uni1FD2</key>
-			<integer>158</integer>
+			<integer>152</integer>
 			<key>uni1FD6</key>
-			<integer>116</integer>
-			<key>uni1FD7</key>
 			<integer>112</integer>
+			<key>uni1FD7</key>
+			<integer>116</integer>
 			<key>xi</key>
-			<integer>60</integer>
+			<integer>64</integer>
 			<key>zeta</key>
-			<integer>102</integer>
+			<integer>98</integer>
 		</dict>
 		<key>public.kern1.Psi.sc</key>
 		<dict>
@@ -5287,15 +5275,15 @@
 		<key>public.kern1.Upsilon</key>
 		<dict>
 			<key>Alphatonos</key>
-			<integer>254</integer>
+			<integer>177</integer>
 			<key>Omicrontonos</key>
-			<integer>234</integer>
+			<integer>157</integer>
 			<key>iotadieresis</key>
-			<integer>100</integer>
+			<integer>102</integer>
 			<key>iotadieresistonos</key>
-			<integer>158</integer>
+			<integer>116</integer>
 			<key>lambda</key>
-			<integer>40</integer>
+			<integer>30</integer>
 			<key>public.kern2.Alpha</key>
 			<integer>-183</integer>
 			<key>public.kern2.Deltagreek</key>
@@ -5322,92 +5310,94 @@
 			<integer>-150</integer>
 			<key>public.kern2.psi</key>
 			<integer>-129</integer>
-			<key>theta</key>
-			<integer>30</integer>
-			<key>uni0263</key>
-			<integer>-134</integer>
 			<key>uni03DF</key>
-			<integer>96</integer>
+			<integer>106</integer>
 			<key>uni03E1</key>
-			<integer>168</integer>
+			<integer>212</integer>
 			<key>uni1F08</key>
-			<integer>174</integer>
+			<integer>166</integer>
 			<key>uni1F09</key>
-			<integer>190</integer>
+			<integer>203</integer>
 			<key>uni1F0A</key>
-			<integer>338</integer>
+			<integer>375</integer>
 			<key>uni1F0B</key>
-			<integer>390</integer>
+			<integer>401</integer>
 			<key>uni1F0C</key>
-			<integer>251</integer>
+			<integer>250</integer>
 			<key>uni1F0D</key>
-			<integer>303</integer>
+			<integer>306</integer>
 			<key>uni1F0E</key>
-			<integer>188</integer>
+			<integer>258</integer>
 			<key>uni1F0F</key>
-			<integer>200</integer>
+			<integer>258</integer>
 			<key>uni1F12</key>
-			<integer>-99</integer>
+			<integer>-61</integer>
 			<key>uni1F13</key>
-			<integer>-45</integer>
+			<integer>-37</integer>
 			<key>uni1F15</key>
 			<integer>-127</integer>
 			<key>uni1F32</key>
-			<integer>104</integer>
+			<integer>144</integer>
 			<key>uni1F33</key>
-			<integer>158</integer>
+			<integer>168</integer>
 			<key>uni1F34</key>
-			<integer>26</integer>
+			<integer>22</integer>
 			<key>uni1F35</key>
 			<integer>78</integer>
+			<key>uni1F36</key>
+			<integer>24</integer>
+			<key>uni1F37</key>
+			<integer>24</integer>
+			<key>uni1F42</key>
+			<integer>-120</integer>
 			<key>uni1F43</key>
-			<integer>-104</integer>
+			<integer>-96</integer>
 			<key>uni1F48</key>
-			<integer>131</integer>
+			<integer>123</integer>
 			<key>uni1F49</key>
-			<integer>147</integer>
+			<integer>160</integer>
 			<key>uni1F4A</key>
-			<integer>294</integer>
+			<integer>331</integer>
 			<key>uni1F4B</key>
-			<integer>346</integer>
+			<integer>357</integer>
 			<key>uni1F4C</key>
-			<integer>211</integer>
+			<integer>210</integer>
 			<key>uni1F4D</key>
-			<integer>263</integer>
+			<integer>266</integer>
 			<key>uni1F88</key>
-			<integer>174</integer>
+			<integer>166</integer>
 			<key>uni1F89</key>
-			<integer>190</integer>
+			<integer>203</integer>
 			<key>uni1F8A</key>
-			<integer>338</integer>
+			<integer>375</integer>
 			<key>uni1F8B</key>
-			<integer>390</integer>
+			<integer>401</integer>
 			<key>uni1F8C</key>
-			<integer>251</integer>
+			<integer>250</integer>
 			<key>uni1F8D</key>
-			<integer>303</integer>
+			<integer>306</integer>
 			<key>uni1F8E</key>
-			<integer>188</integer>
+			<integer>258</integer>
 			<key>uni1F8F</key>
-			<integer>200</integer>
+			<integer>258</integer>
 			<key>uni1FBA</key>
-			<integer>126</integer>
+			<integer>175</integer>
 			<key>uni1FD0</key>
-			<integer>56</integer>
+			<integer>90</integer>
 			<key>uni1FD1</key>
-			<integer>126</integer>
-			<key>uni1FD2</key>
-			<integer>168</integer>
-			<key>uni1FD6</key>
 			<integer>106</integer>
+			<key>uni1FD2</key>
+			<integer>126</integer>
+			<key>uni1FD6</key>
+			<integer>102</integer>
 			<key>uni1FD7</key>
-			<integer>124</integer>
+			<integer>118</integer>
 			<key>uni1FF8</key>
-			<integer>113</integer>
+			<integer>162</integer>
 			<key>xi</key>
-			<integer>32</integer>
+			<integer>66</integer>
 			<key>zeta</key>
-			<integer>96</integer>
+			<integer>88</integer>
 		</dict>
 		<key>public.kern1.Upsilon.sc</key>
 		<dict>
@@ -7637,7 +7627,7 @@
 			<key>fl</key>
 			<integer>22</integer>
 			<key>psi.sc</key>
-			<integer>34</integer>
+			<integer>36</integer>
 			<key>uni01AD.sc</key>
 			<integer>16</integer>
 			<key>uni0233.sc</key>
@@ -7649,7 +7639,7 @@
 			<key>uni03DF.sc</key>
 			<integer>10</integer>
 			<key>uni0475.sc</key>
-			<integer>14</integer>
+			<integer>12</integer>
 			<key>uni04AF.sc</key>
 			<integer>14</integer>
 			<key>uni04B1.sc</key>
@@ -12133,222 +12123,214 @@
 		<key>uni1F59</key>
 		<dict>
 			<key>iotadieresis</key>
-			<integer>118</integer>
+			<integer>120</integer>
 			<key>iotadieresistonos</key>
-			<integer>176</integer>
+			<integer>134</integer>
 			<key>lambda</key>
-			<integer>58</integer>
-			<key>ninesuperior</key>
-			<integer>18</integer>
-			<key>ordfeminine</key>
-			<integer>34</integer>
-			<key>theta</key>
 			<integer>48</integer>
+			<key>ordfeminine</key>
+			<integer>4</integer>
 			<key>uni03DF</key>
-			<integer>114</integer>
+			<integer>126</integer>
 			<key>uni03E1</key>
-			<integer>186</integer>
+			<integer>232</integer>
 			<key>uni1F12</key>
-			<integer>-81</integer>
+			<integer>-41</integer>
 			<key>uni1F13</key>
-			<integer>-27</integer>
+			<integer>-17</integer>
 			<key>uni1F14</key>
-			<integer>-159</integer>
+			<integer>-163</integer>
 			<key>uni1F15</key>
-			<integer>-109</integer>
+			<integer>-107</integer>
 			<key>uni1F32</key>
-			<integer>122</integer>
+			<integer>162</integer>
 			<key>uni1F33</key>
-			<integer>176</integer>
+			<integer>186</integer>
 			<key>uni1F34</key>
-			<integer>44</integer>
+			<integer>42</integer>
 			<key>uni1F35</key>
 			<integer>96</integer>
+			<key>uni1F36</key>
+			<integer>44</integer>
+			<key>uni1F37</key>
+			<integer>44</integer>
 			<key>uni1F42</key>
-			<integer>-140</integer>
+			<integer>-100</integer>
 			<key>uni1F43</key>
-			<integer>-86</integer>
+			<integer>-76</integer>
 			<key>uni1FD0</key>
-			<integer>74</integer>
+			<integer>110</integer>
 			<key>uni1FD1</key>
-			<integer>144</integer>
-			<key>uni1FD2</key>
-			<integer>186</integer>
-			<key>uni1FD6</key>
 			<integer>124</integer>
+			<key>uni1FD2</key>
+			<integer>144</integer>
+			<key>uni1FD6</key>
+			<integer>120</integer>
 			<key>uni1FD7</key>
-			<integer>142</integer>
+			<integer>138</integer>
 			<key>xi</key>
-			<integer>50</integer>
-			<key>zerosuperior</key>
-			<integer>52</integer>
+			<integer>86</integer>
 			<key>zeta</key>
-			<integer>114</integer>
+			<integer>106</integer>
 		</dict>
 		<key>uni1F5B</key>
 		<dict>
 			<key>iotadieresis</key>
-			<integer>118</integer>
+			<integer>120</integer>
 			<key>iotadieresistonos</key>
-			<integer>176</integer>
+			<integer>134</integer>
 			<key>lambda</key>
-			<integer>58</integer>
-			<key>ninesuperior</key>
-			<integer>18</integer>
-			<key>ordfeminine</key>
-			<integer>34</integer>
-			<key>theta</key>
 			<integer>48</integer>
+			<key>ordfeminine</key>
+			<integer>4</integer>
 			<key>uni03DF</key>
-			<integer>114</integer>
+			<integer>126</integer>
 			<key>uni03E1</key>
-			<integer>186</integer>
+			<integer>232</integer>
 			<key>uni1F12</key>
-			<integer>-81</integer>
+			<integer>-41</integer>
 			<key>uni1F13</key>
-			<integer>-27</integer>
+			<integer>-17</integer>
 			<key>uni1F14</key>
-			<integer>-159</integer>
+			<integer>-163</integer>
 			<key>uni1F15</key>
-			<integer>-109</integer>
+			<integer>-107</integer>
 			<key>uni1F32</key>
-			<integer>122</integer>
+			<integer>162</integer>
 			<key>uni1F33</key>
-			<integer>176</integer>
+			<integer>186</integer>
 			<key>uni1F34</key>
-			<integer>44</integer>
+			<integer>42</integer>
 			<key>uni1F35</key>
 			<integer>96</integer>
+			<key>uni1F36</key>
+			<integer>44</integer>
+			<key>uni1F37</key>
+			<integer>44</integer>
 			<key>uni1F42</key>
-			<integer>-140</integer>
+			<integer>-100</integer>
 			<key>uni1F43</key>
-			<integer>-86</integer>
+			<integer>-76</integer>
 			<key>uni1FD0</key>
-			<integer>74</integer>
+			<integer>110</integer>
 			<key>uni1FD1</key>
-			<integer>144</integer>
-			<key>uni1FD2</key>
-			<integer>186</integer>
-			<key>uni1FD6</key>
 			<integer>124</integer>
+			<key>uni1FD2</key>
+			<integer>144</integer>
+			<key>uni1FD6</key>
+			<integer>120</integer>
 			<key>uni1FD7</key>
-			<integer>142</integer>
+			<integer>138</integer>
 			<key>xi</key>
-			<integer>50</integer>
-			<key>zerosuperior</key>
-			<integer>52</integer>
+			<integer>86</integer>
 			<key>zeta</key>
-			<integer>114</integer>
+			<integer>106</integer>
 		</dict>
 		<key>uni1F5D</key>
 		<dict>
 			<key>iotadieresis</key>
 			<integer>120</integer>
 			<key>iotadieresistonos</key>
-			<integer>176</integer>
+			<integer>134</integer>
 			<key>lambda</key>
-			<integer>60</integer>
-			<key>ninesuperior</key>
-			<integer>18</integer>
+			<integer>48</integer>
 			<key>ordfeminine</key>
-			<integer>34</integer>
-			<key>theta</key>
-			<integer>50</integer>
+			<integer>4</integer>
 			<key>uni03DF</key>
-			<integer>116</integer>
+			<integer>126</integer>
 			<key>uni03E1</key>
-			<integer>188</integer>
+			<integer>232</integer>
 			<key>uni1F12</key>
-			<integer>-81</integer>
+			<integer>-41</integer>
 			<key>uni1F13</key>
-			<integer>-27</integer>
+			<integer>-17</integer>
 			<key>uni1F14</key>
-			<integer>-159</integer>
+			<integer>-163</integer>
 			<key>uni1F15</key>
 			<integer>-107</integer>
 			<key>uni1F32</key>
-			<integer>124</integer>
+			<integer>162</integer>
 			<key>uni1F33</key>
-			<integer>178</integer>
+			<integer>186</integer>
 			<key>uni1F34</key>
-			<integer>46</integer>
+			<integer>42</integer>
 			<key>uni1F35</key>
 			<integer>96</integer>
+			<key>uni1F36</key>
+			<integer>44</integer>
+			<key>uni1F37</key>
+			<integer>44</integer>
 			<key>uni1F42</key>
-			<integer>-140</integer>
+			<integer>-100</integer>
 			<key>uni1F43</key>
-			<integer>-86</integer>
+			<integer>-76</integer>
 			<key>uni1FD0</key>
-			<integer>76</integer>
+			<integer>110</integer>
 			<key>uni1FD1</key>
-			<integer>144</integer>
+			<integer>124</integer>
 			<key>uni1FD2</key>
-			<integer>186</integer>
-			<key>uni1FD6</key>
-			<integer>126</integer>
-			<key>uni1FD7</key>
 			<integer>144</integer>
+			<key>uni1FD6</key>
+			<integer>120</integer>
+			<key>uni1FD7</key>
+			<integer>138</integer>
 			<key>xi</key>
-			<integer>50</integer>
-			<key>zerosuperior</key>
-			<integer>54</integer>
+			<integer>86</integer>
 			<key>zeta</key>
-			<integer>114</integer>
+			<integer>106</integer>
 		</dict>
 		<key>uni1F5F</key>
 		<dict>
 			<key>iotadieresis</key>
 			<integer>120</integer>
 			<key>iotadieresistonos</key>
-			<integer>176</integer>
+			<integer>134</integer>
 			<key>lambda</key>
-			<integer>60</integer>
-			<key>ninesuperior</key>
-			<integer>18</integer>
+			<integer>48</integer>
 			<key>ordfeminine</key>
-			<integer>34</integer>
-			<key>theta</key>
-			<integer>50</integer>
+			<integer>4</integer>
 			<key>uni03DF</key>
-			<integer>116</integer>
+			<integer>126</integer>
 			<key>uni03E1</key>
-			<integer>188</integer>
+			<integer>232</integer>
 			<key>uni1F12</key>
-			<integer>-81</integer>
+			<integer>-41</integer>
 			<key>uni1F13</key>
-			<integer>-27</integer>
+			<integer>-17</integer>
 			<key>uni1F14</key>
-			<integer>-159</integer>
+			<integer>-163</integer>
 			<key>uni1F15</key>
 			<integer>-107</integer>
 			<key>uni1F32</key>
-			<integer>124</integer>
+			<integer>162</integer>
 			<key>uni1F33</key>
-			<integer>178</integer>
+			<integer>186</integer>
 			<key>uni1F34</key>
-			<integer>46</integer>
+			<integer>42</integer>
 			<key>uni1F35</key>
 			<integer>96</integer>
+			<key>uni1F36</key>
+			<integer>44</integer>
+			<key>uni1F37</key>
+			<integer>44</integer>
 			<key>uni1F42</key>
-			<integer>-140</integer>
+			<integer>-100</integer>
 			<key>uni1F43</key>
-			<integer>-86</integer>
+			<integer>-76</integer>
 			<key>uni1FD0</key>
-			<integer>76</integer>
+			<integer>110</integer>
 			<key>uni1FD1</key>
-			<integer>144</integer>
+			<integer>124</integer>
 			<key>uni1FD2</key>
-			<integer>186</integer>
-			<key>uni1FD6</key>
-			<integer>126</integer>
-			<key>uni1FD7</key>
 			<integer>144</integer>
+			<key>uni1FD6</key>
+			<integer>120</integer>
+			<key>uni1FD7</key>
+			<integer>138</integer>
 			<key>xi</key>
-			<integer>50</integer>
-			<key>zerosuperior</key>
-			<integer>54</integer>
+			<integer>86</integer>
 			<key>zeta</key>
-			<integer>114</integer>
+			<integer>106</integer>
 		</dict>
 		<key>uni1F74</key>
 		<dict>
@@ -12448,74 +12430,58 @@
 			<key>parenright</key>
 			<integer>28</integer>
 		</dict>
-		<key>uni1FE8</key>
-		<dict>
-			<key>ordfeminine</key>
-			<integer>16</integer>
-			<key>zerosuperior</key>
-			<integer>34</integer>
-		</dict>
-		<key>uni1FE9</key>
-		<dict>
-			<key>ordfeminine</key>
-			<integer>16</integer>
-			<key>zerosuperior</key>
-			<integer>34</integer>
-		</dict>
 		<key>uni1FEA</key>
 		<dict>
 			<key>iotadieresis</key>
-			<integer>118</integer>
+			<integer>120</integer>
 			<key>iotadieresistonos</key>
-			<integer>176</integer>
+			<integer>134</integer>
 			<key>lambda</key>
-			<integer>58</integer>
-			<key>ninesuperior</key>
-			<integer>18</integer>
-			<key>ordfeminine</key>
-			<integer>34</integer>
-			<key>theta</key>
 			<integer>48</integer>
+			<key>ordfeminine</key>
+			<integer>4</integer>
 			<key>uni03DF</key>
-			<integer>114</integer>
+			<integer>126</integer>
 			<key>uni03E1</key>
-			<integer>186</integer>
+			<integer>232</integer>
 			<key>uni1F12</key>
-			<integer>-81</integer>
+			<integer>-41</integer>
 			<key>uni1F13</key>
-			<integer>-27</integer>
+			<integer>-17</integer>
 			<key>uni1F14</key>
-			<integer>-159</integer>
+			<integer>-163</integer>
 			<key>uni1F15</key>
-			<integer>-109</integer>
+			<integer>-107</integer>
 			<key>uni1F32</key>
-			<integer>122</integer>
+			<integer>162</integer>
 			<key>uni1F33</key>
-			<integer>176</integer>
+			<integer>186</integer>
 			<key>uni1F34</key>
-			<integer>44</integer>
+			<integer>42</integer>
 			<key>uni1F35</key>
 			<integer>96</integer>
+			<key>uni1F36</key>
+			<integer>44</integer>
+			<key>uni1F37</key>
+			<integer>44</integer>
 			<key>uni1F42</key>
-			<integer>-140</integer>
+			<integer>-100</integer>
 			<key>uni1F43</key>
-			<integer>-86</integer>
+			<integer>-76</integer>
 			<key>uni1FD0</key>
-			<integer>74</integer>
+			<integer>110</integer>
 			<key>uni1FD1</key>
-			<integer>144</integer>
-			<key>uni1FD2</key>
-			<integer>186</integer>
-			<key>uni1FD6</key>
 			<integer>124</integer>
+			<key>uni1FD2</key>
+			<integer>144</integer>
+			<key>uni1FD6</key>
+			<integer>120</integer>
 			<key>uni1FD7</key>
-			<integer>142</integer>
+			<integer>138</integer>
 			<key>xi</key>
-			<integer>50</integer>
-			<key>zerosuperior</key>
-			<integer>52</integer>
+			<integer>86</integer>
 			<key>zeta</key>
-			<integer>114</integer>
+			<integer>106</integer>
 		</dict>
 		<key>uni2C63</key>
 		<dict>
@@ -13059,7 +13025,7 @@
 			<key>public.kern2.Lambda</key>
 			<integer>-331</integer>
 			<key>public.kern2.Psi</key>
-			<integer>-236</integer>
+			<integer>-237</integer>
 			<key>public.kern2.Sigma</key>
 			<integer>-402</integer>
 			<key>public.kern2.Tau</key>
@@ -13090,20 +13056,20 @@
 		<key>upsilon.sc</key>
 		<dict>
 			<key>colon</key>
-			<integer>10</integer>
+			<integer>4</integer>
 			<key>semicolon</key>
-			<integer>12</integer>
+			<integer>6</integer>
 			<key>zerosuperior</key>
-			<integer>12</integer>
+			<integer>20</integer>
 		</dict>
 		<key>upsilondieresis.sc</key>
 		<dict>
 			<key>colon</key>
-			<integer>10</integer>
+			<integer>4</integer>
 			<key>semicolon</key>
-			<integer>12</integer>
+			<integer>6</integer>
 			<key>zerosuperior</key>
-			<integer>12</integer>
+			<integer>20</integer>
 		</dict>
 		<key>uring.sc</key>
 		<dict>

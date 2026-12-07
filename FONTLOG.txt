@@ -26,6 +26,50 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-07 Fraktur lozenges and spikes in the Regular; the italics' Ѵ Ψ Υ with Ѵ's ball
+  On the designer's verdicts of 2026-12-06 and 2026-12-07:
+  - 𝔭 𝔐 𝔓 (Regular): the round balls made lozenges, as the Bold's; the
+    right lozenge of 𝔐 and 𝔓 (Regular and the drawn Bold) one flowing
+    spike: the arm's outer curve sweeps into a single tip and the other
+    side curves from it into the stem (the two other corners gone). 𝔓's
+    smooth at 284,730 (2.8 degrees) mended on the way. The italics' 𝔭
+    follow the Regular's.
+  - The Italic's Ѵ Ψ Υ: the right arm's curl ends in the Regular Ѵ's ball
+    (right arms only; marked drawn); Υ 116 narrower (1310 -> 1194) and its
+    composites with it; the node where the ball met the curl (Ψ 1772,1284,
+    Υ 1209,1312) taken out, the two curves one within 0.5 units (node
+    economy). The Bold Italic's follow; their small caps' drafts kept
+    through that (KEEP_DRAFTS=1, the shape unchanged).
+  - The small caps ψ υ ѵ, made from them: υ.sc and ѵ.sc drafts kept raw
+    (fontforge_inputs.KEEP_RAW: the fit flattened the new ball to a point
+    and kinked its neck). The Italic's ψ.sc: 16 near-smooth nodes made
+    smooth (drawn); ѵ.sc: its curl and ball the Italic Ѵ's at the small
+    caps' scale (FontForge had stretched the ball to 330 across into the
+    hairline, a knee where it went in), top on the overshoot, advance 1089
+    with the capital's overhang (drawn). The Bold Italic's ψ.sc by hand
+    (drawn): the stroke's serif ends moved in 45 from both arms, its stem
+    joins filleted at their brackets (stem_joins had taken the whole left
+    arm, see below); υ.sc's neck one way (drawn); ѵ.sc stroked from the
+    Italic's, its stem's join into the serif mended by stem_joins.mend by
+    hand (the passes leave a letter stroked from a drawn one; drawn).
+  - ¢ (Italic, Bold Italic): the trial of the Regular's recipe on the
+    Italic's c was declined ("worse"); the drawn ¢ stays.
+  Found: sc_feet.fillets(near=...) tests the far end of the line after a
+  curve run too, so stem_joins aimed at a stem's top end also took the run
+  below the stem's edge as a bracket (ψ.sc's left arm in the Bold Italic):
+  in TODO, not mended in the shared code here.
+  Sheets `proofs/2026-12/lozenges-cent-italic-balls-2026-12-07.pdf`,
+  `fraktur-spike-2026-12-07.pdf`, `smallcap-balls-bolditalic-2026-12-07.pdf`
+  and `izhitsa-sc-ball-2026-12-07.pdf`, approved by the designer
+  2026-12-07; ψ.sc υ.sc ѵ.sc accepted again in both italics. quality -2
+  (𝔓 in the Regular, ψ.sc kink in the Italic); glyph-lint -4 (stubs:
+  ѵ.sc in the Bold Italic, υ.sc in the Italic, 𝔐 𝔓 in the Regular);
+  stem-lines-Italic -1 (ѵ.sc's knee), ψ.sc's two offsets 1 unit lower
+  (518,330 -> 518,329, 718,330 -> 718,329: the same, re-keyed);
+  node-economy-BoldItalic Ψ off 5 -> 4. Shaping: the italics' Υ Ψ Ѵ and
+  the three small caps by their new advances (Italic 34307 strings, Bold
+  Italic 37413; marks over Υ +116 against its advance, so in place).
+
 2026-12-06 Phase 7's long tail: the Bold's ripples redrawn; the Fraktur balls made lozenges
   The ripples the node tidies left (handle lengths alone did not take them
   out), each by hand on the designer's notes, marked drawn:

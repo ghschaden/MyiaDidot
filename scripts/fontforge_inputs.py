@@ -45,6 +45,12 @@ FITTED_LAYER = "fitted"
 KEEP_RAW = {
     "psi.sc": "the Bold Italic's stroke closes the fitted arm onto the stem's top serif "
               "(a counter made a hole, the arm lost; 2026-11-23)",
+    # the right arm's curl ending in the Regular Ѵ's ball (2026-12-06): the
+    # fit flattened the ball to a point (ѵ.sc) or pressed it flat below
+    # with a kink at its neck (υ.sc), and the Bold Italic stroked a
+    # lemon-shaped ball and crumbs at the neck from them (2026-12-07)
+    "uni0475.sc": "the fit flattens the curl's ball to a point (2026-12-07)",
+    "upsilon.sc": "the fit flattens the curl's ball and kinks its neck (2026-12-07)",
 }
 # a run that may only read the drafts store: a draft it lacks ends the run
 # instead of FontForge writing it (scratch_out.prepare no longer sets it: a

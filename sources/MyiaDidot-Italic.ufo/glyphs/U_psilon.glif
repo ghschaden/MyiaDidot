@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="Upsilon" format="2">
 	<unicode hex="03A5"/>
-	<advance width="1310"/>
+	<advance width="1194"/>
 	<outline>
 		<contour>
 			<point x="127" y="791" type="line"/>
@@ -15,20 +15,22 @@
 			<point x="916" y="1214"/>
 			<point x="1032" y="1462"/>
 			<point x="1228" y="1462" type="curve" smooth="yes"/>
-			<point x="1386" y="1462"/>
-			<point x="1493" y="1341"/>
-			<point x="1493" y="1155" type="curve" smooth="yes"/>
-			<point x="1493" y="1067"/>
-			<point x="1468" y="897"/>
-			<point x="1259" y="744" type="curve"/>
-			<point x="1235" y="768" type="line"/>
-			<point x="1331" y="842"/>
-			<point x="1366" y="955"/>
-			<point x="1366" y="1071" type="curve" smooth="yes"/>
-			<point x="1366" y="1296"/>
-			<point x="1228" y="1335"/>
-			<point x="1154" y="1335" type="curve" smooth="yes"/>
-			<point x="981" y="1335"/>
+			<point x="1339" y="1462"/>
+			<point x="1377" y="1381"/>
+			<point x="1377" y="1297" type="curve" smooth="yes"/>
+			<point x="1377" y="1197"/>
+			<point x="1330" y="1122"/>
+			<point x="1247" y="1122" type="curve" smooth="yes"/>
+			<point x="1202" y="1122"/>
+			<point x="1158" y="1150"/>
+			<point x="1158" y="1217" type="curve" smooth="yes"/>
+			<point x="1158" y="1327"/>
+			<point x="1245" y="1298"/>
+			<point x="1245" y="1362" type="curve" smooth="yes"/>
+			<point x="1245" y="1382"/>
+			<point x="1230" y="1395"/>
+			<point x="1205" y="1395" type="curve" smooth="yes"/>
+			<point x="1030" y="1395"/>
 			<point x="900" y="1074"/>
 			<point x="837" y="843" type="curve" smooth="yes"/>
 			<point x="637" y="114" type="line" smooth="yes"/>
@@ -64,11 +66,11 @@
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-18</string>
+				<string>2026-12-07</string>
 				<key>source</key>
-				<string>104d5eba0431</string>
+				<string>aeb9e7840e38</string>
 				<key>why</key>
-				<string>redrawn onto clean nodes, proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+				<string>the right arm's curl ends in the Regular Ѵ's ball, mapped onto the curl's box (Υ's at 0.823 of Ѵ's, its advance -116 with the ink); the designer, 2026-12-06; the node where the ball met the curl taken out, the two curves refitted as one within 0.5 units (node economy, 2026-12-07)</string>
 			</dict>
 			<key>org.myiadidot.greekCapShift</key>
 			<integer>17</integer>
