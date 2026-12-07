@@ -100,8 +100,7 @@ uni01AE kink 1                   # 2026-11-08 approved local drawing; fewer exis
 uni01B3 smooth 1                 # 2026-12-06 Bold keep-whole batch: ɟ ʄ ɻ Ƴ own recipes, Ʋ Ɲ by the Regular's: 1126,1150 2.8 degrees
 uni01B4.sc extreme 1             # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1054,863 10 units past
 uni01B4.sc wobble 1              # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1 against 0: 1282,800 3 degrees
-uni01B9.sc kink 3                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 340,551 7.0 degrees; 588,151 2.8 degrees; 743,-23 5.7 degrees
-uni01B9.sc wobble 1              # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 0: 668,49 4 degrees; 672,47 5 degrees; 493,471 3 degrees
+uni01B9.sc kink 2                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 340,551 7.0 degrees; 588,151 2.8 degrees; 743,-23 5.7 degrees
 uni01C0 stroke 1                 # reviewed 2026-12-07 by the designer: the click is a plain bar like | (159, Regular 108), not a lowercase stem; lc 159 against 261 is the kind's, not a fault
 uni01C1 stroke 1                 # reviewed 2026-12-07 by the designer: as ǀ
 uni01C2 stroke 1                 # reviewed 2026-12-07 by the designer: as ǀ
@@ -142,7 +141,7 @@ uni0282 wobble 1                 # 2026-10-27 wobble check added (checks.py wobb
 uni0288.sc kink 1                # 2026-12-04 Phase 7 Bold family rules (proofs/2026-12/bold-family-rules-2026-12-04.pdf): count lowered after vaulted G2 arches and round ball terminals: 487,56 6.3 degrees
 uni028B kink 1                   # 2026-10-16 known at the start (quality checks added): 1031,63 4.2 degrees
 uni028B zone 1                   # 2026-10-16 known at the start (quality checks added): top +6 from 884
-uni0292.sc kink 3                # 2026-12-03: Bold self-crossing contours resolved (make_bold.uncross, proofs/2026-12/bold-uncross-2026-12-03.pdf): 707,551 7.0 degrees; 459,151 2.8 degrees; 304,-23 5.7 degrees
+uni0292.sc kink 2                # 2026-12-03: Bold self-crossing contours resolved (make_bold.uncross, proofs/2026-12/bold-uncross-2026-12-03.pdf): 707,551 7.0 degrees; 459,151 2.8 degrees; 304,-23 5.7 degrees
 uni0298 zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -28 from 0
 uni029B step 1                   # reviewed 2026-12-07 by the designer, fine as it is: 2026-11-08 ʛ at the x-height, made from ɠ.sc as ɢ from g.sc: ɢ's own findings (G's spur, curl slant): 708,301 62 units aside
 uni02B0 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 347,1033 4 degrees
@@ -173,9 +172,6 @@ uni0408 zone 1                   # 2026-10-16 known at the start (quality checks
 uni0429 extreme 1                # 2026-10-27 Bold: the rounder way keeps smooth nodes smooth (φ), short edges run on into their curve's weight (ƒ), ψ the rounder way: 2140,223 8 units past
 uni0429 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 2135,121 78 degrees
 uni042F zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
-uni0436.sc extreme 1             # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 284,998 5 units past
-uni0436.sc smooth 1              # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 304,943 2.5 degrees
-uni0436.sc wobble 1              # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 279,984 53 degrees; 289,955 60 degrees
 uni0437 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 257,848 119 degrees
 uni0437.sc kink 1                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 267,155 4.5 degrees
 uni043A.sc extreme 1             # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 935,987 5 units past
@@ -189,10 +185,7 @@ uni0454 wobble 1                 # 2026-10-27 wobble check added (checks.py wobb
 uni0459.sc extreme 1             # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 281,86 12 units past
 uni0473.sc wobble 1              # 2026-11-24 wobble check read the same either way (each contour clockwise, lobes round the contour): a candidate to review: 1 against 0: 368,643 8 degrees
 uni0474 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 1476,1318 67 degrees; 1480,1357 42 degrees
-uni0497.sc extreme 1             # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 284,998 5 units past
 uni0497.sc kink 1                # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 1517,38 8.0 degrees
-uni0497.sc smooth 1              # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 304,943 2.5 degrees
-uni0497.sc wobble 1              # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 279,984 53 degrees; 289,955 60 degrees
 uni04A3 smooth 1                 # 2026-11-04 curves into stems faired (stem_handles): the join of ц's tail, its handle shortened to about 10 units, rounds to 2.6 degrees
 uni04B3.sc stroke 1              # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: sc 237 against 273 (0.87, lighter)
 uni04B7 smooth 1                 # 2026-11-04 curves into stems faired (stem_handles): the join of ц's tail, its handle shortened to about 10 units, rounds to 2.6 degrees

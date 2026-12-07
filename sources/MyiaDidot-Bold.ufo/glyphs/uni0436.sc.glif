@@ -20,17 +20,11 @@
 			<point x="410" y="939"/>
 			<point x="360" y="998"/>
 			<point x="284" y="998" type="curve" smooth="yes"/>
-			<point x="264" y="998"/>
-			<point x="269" y="993"/>
-			<point x="275" y="987" type="curve" smooth="yes"/>
-			<point x="278" y="984"/>
-			<point x="282" y="980"/>
-			<point x="282" y="976" type="curve" smooth="yes"/>
-			<point x="282" y="963"/>
-			<point x="284" y="954"/>
-			<point x="304" y="943" type="curve" smooth="yes"/>
-			<point x="332" y="926"/>
-			<point x="358" y="916"/>
+			<point x="268" y="998"/>
+			<point x="258" y="990"/>
+			<point x="258" y="976" type="curve" smooth="yes"/>
+			<point x="258" y="952"/>
+			<point x="358" y="930"/>
 			<point x="358" y="886" type="curve" smooth="yes"/>
 			<point x="358" y="835"/>
 			<point x="284" y="814"/>
@@ -71,17 +65,11 @@
 			<point x="1384" y="814"/>
 			<point x="1309" y="835"/>
 			<point x="1309" y="886" type="curve" smooth="yes"/>
-			<point x="1309" y="916"/>
-			<point x="1335" y="926"/>
-			<point x="1363" y="943" type="curve" smooth="yes"/>
-			<point x="1382" y="954"/>
-			<point x="1384" y="963"/>
-			<point x="1384" y="976" type="curve" smooth="yes"/>
-			<point x="1384" y="980"/>
-			<point x="1388" y="984"/>
-			<point x="1392" y="988" type="curve" smooth="yes"/>
-			<point x="1398" y="994"/>
-			<point x="1402" y="998"/>
+			<point x="1309" y="930"/>
+			<point x="1409" y="952"/>
+			<point x="1409" y="976" type="curve" smooth="yes"/>
+			<point x="1409" y="990"/>
+			<point x="1399" y="998"/>
 			<point x="1383" y="998" type="curve" smooth="yes"/>
 			<point x="1307" y="998"/>
 			<point x="1257" y="939"/>
@@ -139,11 +127,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-02</string>
+				<string>2026-12-07</string>
 				<key>glyph</key>
-				<string>ca579499b69e</string>
+				<string>2e4fd6f1e968</string>
 				<key>review</key>
-				<string>proofs/2026-12/unsplit-everywhere-2026-12-02.pdf</string>
+				<string>proofs/2026-12/bold-parent-smallcap-kink-2026-12-07.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-07</string>
+				<key>source</key>
+				<string>67d7a32166a8</string>
+				<key>why</key>
+				<string>Phase 7 parent smallcap kink: ʒ.sc middle node smooth as ʒ's; ж.sc җ.sc top balls redrawn round with a clean pocket tip</string>
 			</dict>
 		</dict>
 	</lib>
