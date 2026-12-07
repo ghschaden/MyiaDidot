@@ -151,7 +151,6 @@ uni026E wobble 1                 # 2026-11-24 wobble check read the same either 
 uni026F.sc wobble 1              # contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 1 against 0: 844,123 5 degrees
 uni026F.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 uni0272.sc wobble 1              # contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 2 against 0: 155,-166 5 degrees; 153,-175 6 d
-uni0278 kink 2                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 742,573 2.8 degrees; 742,311 2.8 degrees
 uni027B width 1                  # 2026-12-06 Bold keep-whole batch: ɟ ʄ ɻ Ƴ own recipes, Ʋ Ɲ by the Regular's: 1.21 of the Regular's, usually 1.08
 uni027E base 1                   # reviewed 2026-11-04: ɾ a fishhook (r's stem and slab under f's hook, the stem above cut away; Italic stem made as heavy as r's), ᵳ from it: 52% of r kept (attach)
 uni0281 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 712,301 4 degrees
@@ -181,7 +180,6 @@ uni02E1 width 1                  # 2026-10-16 known at the start (quality checks
 uni0359 kink 4                   # 2026-10-16 known at the start (quality checks added): -510,-244 5.2 degrees; -370,-244 5.2 degrees; -370,-420 5.2 degrees; -510,-420 5.2 degrees
 uni0374 width 1                  # 2026-10-16 known at the start (quality checks added): 1.25 of the Regular's, usually 1.09
 uni037F zone 1                   # accepted case counterpart additions: bottom -18 from 0
-uni03CF kink 2                   # 2026-12-04 Phase 7 Bold family rules (proofs/2026-12/bold-family-rules-2026-12-04.pdf): count lowered after vaulted G2 arches and round ball terminals: 963,802 4.3 degrees; 702,615 2.3 degrees
 uni03D7.sc kink 1                # 2026-11-24 the Regular's attach family mended (scripts/regular_attach.py): 884,386 2.1 degrees
 uni03D7.sc smooth 1              # 2026-11-24 the Regular's attach family mended (scripts/regular_attach.py): 997,-286 2.1 degrees
 uni03D7.sc wobble 1              # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 4 against 0: 919,-246 23 degrees; 932,-271 22 degrees; 979,-294 168 degrees; 1013,-230 3 degrees
@@ -197,8 +195,6 @@ uni0408 zone 1                   # 2026-10-16 known at the start (quality checks
 uni0429 extreme 1                # 2026-10-27 Bold: the rounder way keeps smooth nodes smooth (φ), short edges run on into their curve's weight (ƒ), ψ the rounder way: 2140,223 8 units past
 uni0429 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 2135,121 78 degrees
 uni042F zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
-uni0432.loclBGR wobble 1         # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 198,1304 12 degrees
-uni0436.loclBGR kink 1           # 2026-10-26 specks of a cut dropped before rederive judges: 649,700 1.5 degrees
 uni0436.sc extreme 1             # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 284,998 5 units past
 uni0436.sc smooth 1              # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 304,943 2.5 degrees
 uni0436.sc wobble 1              # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 279,984 53 degrees; 289,955 60 degrees
@@ -212,7 +208,6 @@ uni043C.sc zone 1                # baseline: bottom -7 from 1
 uni0443.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 uni0444.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 uni0449.sc kink 2                # 2026-10-16 known at the start (quality checks added): 1182,-248 4.2 degrees; 1321,-111 6.2 degrees
-uni044A.loclBGR kink 1           # Bulgarian locl: в г ж ъ ь ю (drafts): joints of the drafted Bulgarian letters, for review: 641,1166 1.3 degrees
 uni044D wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 292,843 99 degrees
 uni0454 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 816,843 99 degrees
 uni0458.sc zone 1                # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: top +4 from 1039
