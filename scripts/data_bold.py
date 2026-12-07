@@ -48,6 +48,7 @@ BOLD_KEEP_WHOLE = {
 # more than rederive allows: the difference is the point (reviewed)
 BOLD_REBUILD = {
     "cent": "¢: the hairline on the drawn Bold c (2026-12-06); emboldened whole it kept the old c",
+    "uni20BF": "₿: its own recipe (BOLD_RECIPES); emboldened whole, the left ticks ran through the counter",
     "uni20BE": "₾: its own recipe (BOLD_RECIPES); emboldened whole, the bars thickened where they left the arm",
     "uni0290": "ʐ: the foot at the Bold's weight; emboldened whole it was much too fat",
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",
@@ -199,6 +200,13 @@ BOLD_RECIPES = {
     # centred on ȷ's stem) stood 156 left and 84 right of the Bold ȷ's stem
     # (224-486 here); centred on it, as long as emboldened (520), 64 thick
     "ɟ": ("lines", "uni0237", ("x", 64, [(95, 410, 615, 474)])),
+    # ₿ (2026-12-07, the designer: "funky strokes, should be straight"): the
+    # four ticks as straight bars 64 wide on the Bold B, at the Regular's
+    # offsets from its stem (504 -> 594 here: 34 and 274 past the edge), ending
+    # where the Regular's do against the B's hairline bars; emboldened whole
+    # the left ticks ran through the counter
+    "₿": ("lines", "B", ("c", 64, [(628, 1300, 692, 1634), (868, 1300, 932, 1634),
+                                   (628, -200, 692, 128), (868, -200, 932, 128)])),
     # ʄ (2026-12-06): the Regular's hook on the Bold's ɟ, cut a little
     # lower: at 830 a one-unit sliver of ɟ's top serif stayed beside the stem
     "ʄ": ("hook", "ɟ", ("x", "up-right", "first", 828, 300, 0)),

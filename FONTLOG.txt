@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-07 The Bold's `recipe step` and `recipe stroke` lines: reviewed, ɝ ᶶ ₿ mended
+  Phase 7, the Bold's next family. Reviewed by the designer on sheets and
+  found fine, their lines reworded to "reviewed": the click bars ǀ ǁ ǂ (a
+  plain bar like |, 159 against the Regular's 108, not a lowercase stem),
+  the serif corners of ʷ ʸ ᶤ, the steps of ɢ ʛ ₿ Ɑ-like (uni0262 uni029B
+  uni2C6D), the weights of ǥ ᵵ Ɣ. Mended: ɝ, the hook's lower edge one
+  smooth curve into the stem in the Regular (scripts/regular_rhotic_join.py:
+  the 34-unit ledge at 666,625 gone), the Bold follows in make generate;
+  ₿ in the Bold, its own recipe (BOLD_RECIPES, BOLD_REBUILD): four straight
+  ticks 64 wide at the Regular's offsets from the stem, where emboldened
+  whole the left ticks ran through the counter (the advance 1484 -> 1479, the
+  Bold B's and the Regular's offset: shaping baselines of the Bold updated,
+  3054 strings, only that width); ᶶ in the Bold by hand,
+  marked drawn: the counter a clean U (upright sides, round bottom), the
+  stem's lower left edge upright. Lines deleted: ɝ's step (Regular and
+  Bold), ₿'s kink, wobble and lint stub; ₿'s step line is now 6 for 5
+  (the ticks' own ends, reviewed), a growth of one. Left: ᶶ's counter to
+  be judged on the final sheet; ɝ's stroke line (its text says 186, the
+  Bold ɜ measures 126 as well); ᶶ's step line (reviewed) stays;
+  the small-cap followers.
+
 2026-12-07 The Bold's Ezh letters (Ʒ Ƹ ƹ ʒ ɮ), ɤ and Ꟍ, mended by hand
   Phase 7, the `recipe kink` family of the Bold; all seven marked drawn.
   Handles through the node on 3 to 6 degree kinks (ɤ Ꟍ and the tails),
