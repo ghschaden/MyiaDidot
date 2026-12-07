@@ -446,12 +446,6 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
         lozenges) ©'s wobble is the C's beak; з э є's valley, ͙'s corners,
         ⸎'s stripe end are the check's own; 𝔐 𝔓's swellings at their joins
         (wobbles) kept by the designer.
-      - For the designer: the Regular's 𝔭 𝔐 𝔓 (and the italics' made from
-        it) keep their round balls, which the Bold's gave up for lozenges
-        (2026-12-06): the same in the Regular, or the Bold's alone?
-      - The Italic's ¢ (drawn) keeps the diagonal hairline the Regular's
-        and the Bold's gave up for a vertical bar (2026-12-06): to the
-        designer with the italic batch.
       - Left of the turned r's ball (ɺ's done 2026-12-06, FONTLOG): Ƴ's
         2.8-degree smooth at the curl's inner join (1126,1150): `dir`
         does not reach the curl's first handle and `edges` makes a corner
@@ -491,6 +485,14 @@ Phase 5 is through (2026-11-16), so hand fixes go on here; a glyph marked
 drawn does not follow the Italic, so drawn.stale is read after every
 change to an Italic base.
 
+- [ ] sc_feet.fillets(near=...) matches a run when the point is within r of
+      its ends or of the far end of the line after it (`close`: range(j - 1,
+      m + 1)); stem_joins aims it at a stem's end, so at a stem's top end it
+      also takes the run below the stem's edge as a bracket: in the Bold
+      Italic's ψ.sc that run was the whole left arm (2026-12-07, FONTLOG;
+      ψ.sc mended by hand meanwhile). Mend `close` to the bracket's own ends
+      (range(j - 1, m)), then make generate and sweep (make reproduce, make
+      regress) for the glyphs whose joins move.
 - [ ] Left of the T bracket mend (2026-12-02, FONTLOG): the style's
       curvature joins, 236 at 208 places since the rounding tolerance,
       sorted 2026-12-02 (the strongest 60 by eye; the rest by ratio only:
