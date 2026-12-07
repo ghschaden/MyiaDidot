@@ -116,7 +116,7 @@ uni0248 zone 1                   # 2026-10-16 known at the start (quality checks
 uni0249.sc kink 1                # 2026-12-07 ɉ.sc derived again from the Bold j.sc and the bar (drawn mark released, the designer): 328,249 1.5 degrees, at the bar's join, under the visible
 uni0249.sc wobble 1              # 2026-12-07 derived again from j.sc (the drawn mark released); the wobble check reads the contour in its direction: 243,237 3 degrees
 uni024C zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
-uni0251.sc step 2                # 2026-10-27 step check added (checks.py step): a candidate to review: 757,988 52 units aside; 776,2 34 units aside
+uni0251.sc step 2                # 2026-12-07 parent step, the Regular's construction, approved (the designer): 757,988 52 units aside; 776,2 34 units aside
 uni025A wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 939,567 22 degrees; 942,602 11 degrees
 uni025C stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 176 against 261 (0.67, lighter)
 uni025D stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 186 against 261 (0.71, lighter)
@@ -216,7 +216,7 @@ uni2205 wobble 1                 # 2026-11-24 wobble check read the same either 
 uni22EE width 1                  # 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
 uni25B8 width 1                  # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1.20 of the Regular's, usually 1.08
 uni25C2 width 1                  # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1.20 of the Regular's, usually 1.08
-uni2C65.sc step 2                # 2026-10-27 step check added (checks.py step): a candidate to review: 209,0 45 units aside; 441,52 68 units aside
+uni2C65.sc step 2                # 2026-12-07 parent step, the Regular's construction, approved (the designer); slash end mended, drawn: 373,52 54 units aside; 217,-58 67 units aside
 uni2C66 kink 1                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 524,75 2.1 degrees
 uni2C66.sc stem 1                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: at 261 292 against t.sc's 273
 uni2C6D step 1                   # reviewed 2026-12-07 by the designer, fine as it is: 2026-10-27 step check added (checks.py step): a candidate to review: 1066,1 45 units aside

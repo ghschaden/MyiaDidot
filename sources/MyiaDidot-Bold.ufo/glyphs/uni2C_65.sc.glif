@@ -26,8 +26,8 @@
 			<point x="427" y="0" type="line"/>
 			<point x="342" y="0" type="line"/>
 			<point x="282" y="-98" type="line"/>
-			<point x="191" y="-41" type="line"/>
-			<point x="209" y="0" type="line"/>
+			<point x="217" y="-58" type="line"/>
+			<point x="251" y="0" type="line"/>
 		</contour>
 		<contour>
 			<point x="389" y="417" type="line"/>
@@ -59,14 +59,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-20</string>
+				<string>2026-12-07</string>
 				<key>glyph</key>
-				<string>784937e11756</string>
+				<string>f5aa7c9b353f</string>
 				<key>review</key>
-				<string>proofs/2026-11/smallcap-overshoot-Bold-2026-11-20.pdf</string>
+				<string>proofs/2026-12/bold-parent-smallcap-step-2026-12-07.pdf</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-07</string>
+				<key>source</key>
+				<string>950f11126d55</string>
+				<key>why</key>
+				<string>slash's lower end cut back to the slash's own edge, no lump fusing with the leg and serif (the designer)</string>
+			</dict>
 		</dict>
 	</lib>
 </glyph>
