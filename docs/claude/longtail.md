@@ -362,6 +362,7 @@ clusters with five lines and more:
 | Italic `zone top +23 from 884` | 6 | ɐ ɒ ɥ ɯ ɰ ʍ: turned letters, their hooks now on top: designed by construction |
 | `parent letter zone` (Bold 11 lines, 2026-12-07) | 11 | J R Я Ј Ϳ κ ϰ ν ø φ ƒ: hooked feet, exit strokes and overshoots drawn past the flat baseline or x-height, as o's round bottom (-16); the reference is flat, the letters are right. ƒ's hook top at 1488 against f's 1512 kept as drawn (the designer, 2026-12-07) |
 | `parent kept zone` (Bold 9 lines, 2026-12-07) | 9 | j.sc ℓ ɭ 𝔐 𝔓 Ɩ ʋ ẞ ɉ.sc: overshoots of hooks, flourishes and rounds, kept (the designer, 2026-12-07). ɉ.sc was made a plain J (the Bold j.sc) and a bar again: drawn mark released, the generator makes it |
+| `parent smallcap stroke` and `parent kept stroke` (Bold 8 + 8 lines, 2026-12-07) | 16 | δ.sc σ.sc ϟ.sc ξ.sc s.sc ɩ.sc Ꞓ.sc x.sc ҳ.sc ℵ.sc and g ϑ ξ Ɩ Ϟ 𝔖: strokes lighter (0.50 to 0.87 of the kind's) or darker (𝔖 1.14, ℵ.sc 1.22) than the reference stem, as the Regular's drawing (Greek, hooked and flourished letters); all approved on `proofs/2026-12/bold-parent-stroke-2026-12-07.pdf` (the designer, 2026-12-07) |
 | Bold `width` | 27 | punctuation and small signs (. , ! ' ‘ ’ ʼ ː ′) narrower than the Bold's usual gain: one decision |
 | Regular `stroke Latin lc lighter` | 13 | ǀ ǁ ǂ ʔ ʕ ʡ ʢ and g ƒ: the click and glottal letters' thin strokes |
 | `stroke other lc` / `uc lighter` | 6 + 4 | the old-style 3 5 7 8 and the lining 1 2 4 7 (with ℓ ℶ): with phase 4's review |
