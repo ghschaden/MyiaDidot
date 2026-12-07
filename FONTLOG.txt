@@ -26,6 +26,17 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-07 The small caps' tops put on the zone: j.sc ȷ.sc ɉ.sc ʝ.sc ϳ.sc ј.sc ß.sc ⱦ.sc
+  The designer judged the Bold's `parent smallcap zone` lines: all to the
+  alignment zone. Regular: j.sc and its derived ɉ.sc ʝ.sc (ȷ.sc ϳ.sc ј.sc
+  are components) flat serif top 1043 -> 1040, stem ends 998 -> 996, as u v
+  w; ß.sc round top 1051 -> 1040 with its inner counter top 1012 -> 1001;
+  ⱦ.sc one serif point 1047 -> 1040. Bold: the drawn j.sc lowered by 3 the
+  same (mark renewed); ɉ.sc ʝ.sc ß.sc ⱦ.sc follow in make generate (ɉ.sc is
+  the Bold j.sc and the bar). Eight lines of quality.txt and of
+  quality-Bold.txt gone, five Bold glyphs re-accepted, shaping digest
+  unchanged. Sheet proofs/2026-12/small-cap-tops-zone-2026-12-07.pdf.
+
 2026-12-07 The Bold's parent kept zone lines judged; ɉ.sc made again
   The nine lines (j.sc ℓ ɭ 𝔐 𝔓 Ɩ ʋ ẞ ɉ.sc) are overshoots of hooks and
   rounds, kept (the designer). The Bold ɉ.sc, drawn by hand in 2026-11, is
