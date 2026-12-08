@@ -1,12 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni02D1" format="2">
 	<unicode hex="02D1"/>
-	<advance width="520"/>
+	<advance width="570"/>
 	<outline>
 		<contour>
-			<point x="113" y="884" type="line"/>
-			<point x="407" y="884" type="line"/>
-			<point x="260" y="575" type="line"/>
+			<point x="120" y="884" type="line"/>
+			<point x="470" y="884" type="line"/>
+			<point x="295" y="539" type="line"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>9b5b5dfc5060</string>
+				<key>why</key>
+				<string>width verdict 2026-12-08: thicker/wider by the designer on the text sheet, scripted</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

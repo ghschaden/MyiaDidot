@@ -1,17 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni02D0" format="2">
 	<unicode hex="02D0"/>
-	<advance width="542"/>
+	<advance width="574"/>
 	<outline>
 		<contour>
 			<point x="124" y="0" type="line"/>
-			<point x="271" y="309" type="line"/>
-			<point x="418" y="0" type="line"/>
+			<point x="287" y="309" type="line"/>
+			<point x="450" y="0" type="line"/>
 		</contour>
 		<contour>
 			<point x="124" y="884" type="line"/>
-			<point x="418" y="884" type="line"/>
-			<point x="271" y="575" type="line"/>
+			<point x="450" y="884" type="line"/>
+			<point x="287" y="575" type="line"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>9c9361d282b3</string>
+				<key>why</key>
+				<string>width verdict 2026-12-08: thicker/wider by the designer on the text sheet, scripted</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

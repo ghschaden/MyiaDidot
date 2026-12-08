@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="omicron_macroncmb" format="2">
-	<advance width="940"/>
+	<advance width="904"/>
 	<outline>
-		<component base="macron.grek" xOffset="30"/>
+		<component base="macron.grek" xOffset="12"/>
 		<component base="omicron" xOffset="17"/>
 	</outline>
-	<anchor name="DotBelow" x="470" y="-20"/>
+	<anchor name="DotBelow" x="452" y="-20"/>
 </glyph>
