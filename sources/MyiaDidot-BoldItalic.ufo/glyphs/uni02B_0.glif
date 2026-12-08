@@ -32,15 +32,13 @@
 			<point x="741" y="848"/>
 			<point x="738" y="840" type="curve" smooth="yes"/>
 			<point x="659" y="664" type="line" smooth="yes"/>
-			<point x="648" y="639"/>
-			<point x="646" y="632"/>
-			<point x="643" y="627" type="curve"/>
-			<point x="640" y="619"/>
-			<point x="632" y="600"/>
-			<point x="632" y="578" type="curve" smooth="yes"/>
-			<point x="632" y="563"/>
-			<point x="632" y="563"/>
-			<point x="634" y="563" type="curve" smooth="yes"/>
+			<point x="627" y="593" type="line" smooth="yes"/>
+			<point x="624" y="586"/>
+			<point x="625" y="578"/>
+			<point x="629" y="572" type="curve" smooth="yes"/>
+			<point x="633" y="566"/>
+			<point x="640" y="562"/>
+			<point x="647" y="562" type="curve" smooth="yes"/>
 			<point x="677" y="563"/>
 			<point x="743" y="706"/>
 			<point x="765" y="762" type="curve"/>
@@ -72,14 +70,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-03</string>
+				<string>2026-12-08</string>
 				<key>glyph</key>
-				<string>f889ce508bb4</string>
+				<string>d3d447b354bb</string>
 				<key>review</key>
-				<string>proofs/2026-12/cross-cleanup-2026-12-03.pdf</string>
+				<string>proofs/2026-12/bolditalic-recipe-family-2026-12-08.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>f4b42e7750d7</string>
+				<key>why</key>
+				<string>rounder (designer 2026-12-08, Bold Italic recipe family): uni0253 the outer left where the stem enters the bowl, a kink (curves of 3 and 15 units, handles reversed) refitted as one curve into the stem's line; uni0281 the inner top of the top-right curl, a pointed notch (corner at 1127,946) refitted as one round top; uniA7B2 the loop's counter redone as four smooth nodes at its extremes (a flat and a node mid-curve gone); uni02B0 and uni1D58 the bottom of the notch before the last stroke, a 10-unit tight corner with reversed handles, one arc of radius 22 and 16 (h and u keep theirs)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>

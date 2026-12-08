@@ -38,11 +38,7 @@
 			<point x="1331" y="1354" type="curve" smooth="yes"/>
 			<point x="1212" y="1354" type="line"/>
 			<point x="1230" y="1434" type="line"/>
-			<point x="1602" y="1434" type="line"/>
-			<point x="1540" y="1207" type="line"/>
-			<point x="1531" y="1188"/>
-			<point x="1524" y="1172"/>
-			<point x="1521" y="1159" type="curve" smooth="yes"/>
+			<point x="1596" y="1434" type="line"/>
 			<point x="1316" y="403" type="line" smooth="yes"/>
 			<point x="1234" y="100"/>
 			<point x="1063" y="-27"/>
@@ -60,14 +56,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-19</string>
+				<string>2026-12-08</string>
 				<key>glyph</key>
-				<string>4df9b586dae5</string>
+				<string>32484c8ca9ca</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-long-c-bold-italic-2026-11-19.pdf</string>
+				<string>proofs/2026-12/bolditalic-recipe-family-2026-12-08.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>2b754219147a</string>
+				<key>why</key>
+				<string>Bold Italic: the stroked outer edge straight into the top serif, as the Italic's mended horn (bend of 2.2 degrees taken out)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>

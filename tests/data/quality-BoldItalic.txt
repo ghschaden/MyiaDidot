@@ -19,7 +19,6 @@ S slant 1                        # 2026-10-21 Italic reweighted and tightened: 1
 Sigma stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 177 against 307 (0.58, lighter)
 Tbar step 1                      # 2026-10-28: whole arcs faired in the Bold Italic (fair_arcs); round_smoothly moves both handles: 747,1352 4 units aside
 Theta stroke 1                   # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 544 against 304 (1.79, darker)
-U.horn smooth 1                  # 2026-11-12: the Italic's capitals A-Z redrawn onto clean nodes and what follows them: 1521,1159 2.2 degrees
 V stroke 1                       # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 261 against 292 (0.89, lighter)
 W stroke 1                       # 2026-11-12: the Italic's capitals A-Z redrawn onto clean nodes and what follows them: uc 263 against 293 (0.90, lighter)
 Xi stroke 1                      # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 169 against 307 (0.55, lighter)
@@ -194,8 +193,6 @@ uni0269 zone 1                   # 2026-10-16 Bold Italic: first generated (make
 uni0269.sc zone 1                # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-BoldItalic); a few units of extreme moved, neighbours kept: top -8 from 1040
 uni026B kink 1                   # the stroker's input cuts joined (CUT_ERR, crossed handles refused) on top of unsplit; p and w.sc drawn; accepted on sheets proofs/2026-12/bi-stroker-cuts-unsplit-2026-12-03.pdf, bi-p-wsc-hand-2026-12-
 uni026D extreme 1                # 2026-11-27 Bold Italic retroflex tails on their measured stems (recipe_bands.Tail): 510,57 5 units past
-uni026E kink 1                   # 2026-11-26 step C's stems in the recipes: ɮ ɭ ʈ ƃ on their bases' stem edges, ɮ's ʒ 13 right; the Bold Italic's ɭ ʈ on their own recipe with ɽ's curl: 401,513 1.2 degrees
-uni026E smooth 1                 # 2026-11-26 step C's stems in the recipes: ɮ ɭ ʈ ƃ on their bases' stem edges, ɮ's ʒ 13 right; the Bold Italic's ɭ ʈ on their own recipe with ɽ's curl: 595,879 2.4 degrees
 uni026F slant 1                  # Bold Italic entry strokes kept turning one way (stroke_bold.one_way); ɯ ᵯ ɰ to smooth further: 18.4 degrees, not 15.2
 uni026F zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +23 from 884
 uni026F.sc wobble 1              # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 1614,896 32 degrees
@@ -207,7 +204,6 @@ uni0272 slant 1                  # 2026-10-16 Bold Italic: first generated (make
 uni0272 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0272.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 143 against 282 (0.51, lighter)
 uni0274 stroke 1                 # 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: lc 144 against 269 (0.53, lighter)
-uni0274 wobble 1                 # Phase 8: round small caps (o.sc q.sc oslash.sc oogonek.sc) widened and omega.sc rebuilt (proofs/2026-12/sc-rounds-omega-2026-12-04.pdf): 4 against 2: 328,90 14 degrees; 329,94 11 degrees; 331,107 11 d
 uni0276 zone 1                   # 2026-11-09 ɶ ᴅ at the x-height from oe.sc d.sc (derive enlarge), accepted with the letters: docs/2026-11/ipa-oe-d-smallcaps-review-2026-11-09.md: top +20 from 884
 uni0278 base 1                   # approved 2026-10-25: bowl 5% wider with equal inner/outer expansion, smoothed counters; 45% exact/covered overlap with unexpanded o
 uni0278 style 1                  # approved 2026-10-25: o plus lighter through-stem and wider counters; whole silhouette closer to roman phi (0.72) than o (0.46)
@@ -216,7 +212,6 @@ uni027E step 1                   # 2026-11-22 phase 6 step D, third batch: the c
 uni0280 smooth 1                 # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 566,790 2.1 degrees
 uni0280 wobble 1                 # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 6 against 0: 805,143 15 degrees; 802,118 27 degrees; 963,170 6 degrees; 961,156 5 degrees; 620,236 4 degrees;
 uni0281 stroke 1                 # 2026-10-21 Italic reweighted and tightened: lc 307 against 273 (1.12, darker)
-uni0281 wobble 1                 # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0282 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 184 against 279 (0.66, lighter)
 uni0283 kink 2                   # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 257,895 1.4 degrees; 263,915 2.2 degrees
 uni0288 extreme 1                # 2026-11-27 Bold Italic retroflex tails on their measured stems (recipe_bands.Tail): 504,57 5 units past
@@ -396,7 +391,6 @@ uni2C73.sc zone 1                # 2026-10-16 Bold Italic: first generated (make
 uniA78C stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 201 against 279 (0.72, lighter)
 uniA78C.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 226 against 273 (0.83, lighter)
 uniA7AA kink 1                   # g.sc made from G, ɦ.sc from Ɦ (Italic) and its own curl on h.sc (Bold Italic), Bold Italic Ɦ as its Ɓ: 782,1290 1.3 degrees
-uniA7B2 smooth 1                 # 2026-11-30 family 4 (recipe_bands.Run, RunOn): run-on stems read their bases; sheet approved by the designer, proofs/2026-11/runon-stems-measured-2026-11-30.pdf: 447,72 2.3 degrees
 uniA7B5.sc kink 1                # 2026-11-30 family 4 (recipe_bands.Run, RunOn): run-on stems read their bases; sheet approved by the designer, proofs/2026-11/runon-stems-measured-2026-11-30.pdf: 82,87 2.8 degrees
 uniA7B5.sc step 2                # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 267,-288 63 units aside; -81,-288 64 units aside
 uniA7B6 extreme 1                # 2026-12-01 reweight batch 2 (scripts/reweight.py): Regular Σ Ɩ ϟ Ϟ heavier, G Ɠ ω ϖ ϡ lighter, Italic q β ω 2 З Э lighter, to the references' range (proofs/2026-12/weight-trial-batch2-2026-12-01.pdf,

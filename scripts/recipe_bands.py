@@ -249,7 +249,12 @@ class Lezh:
     stroke; ʒ, its entry stroke cut, `back` left of the stem's right edge,
     its top bar run on to the stem; two lines fill the notch where ʒ's
     diagonal meets its bowl (ʒ's own coordinates, moved with it). The
-    copied stem edges went stale when step C reweighted l (2026-11-26)."""
+    copied stem edges went stale when step C reweighted l (2026-11-26).
+    2026-12-08 (the Italic's and Bold Italic's bar looked strange): the box
+    filling the bar is ʒ's own bar's height (721 to 884, it was 720 to 880,
+    a dent in each edge where the wave took over) and runs to where the
+    wave's top is level (92: its peak); the wave's flag (its underside dipped 11 below the
+    box) is cut at 330 above 640, so the bar's edges run flat into the wave."""
 
     back: float
     base: str = "l"
@@ -264,9 +269,10 @@ class Lezh:
         line = lambda p0, p1, t: ("line", (p0, p1, t), (0, 0), (1, 1, 0, 0))  # noqa: E731
         return ("x", [(-BIG, -BIG, BIG, 250), (x1, -BIG, BIG, 600)],  # l's exit stroke too
                 [("rect", (x0, 0, x1, 260), (0, 0), (1, 1, 0, 0)),
-                 (self.piece, (250, 0, BIG, BIG), (0, 0), (1, 1, dx, 0)),
+                 (self.piece, (250, 0, BIG, 640), (0, 0), (1, 1, dx, 0)),
+                 (self.piece, (330, 640, BIG, BIG), (0, 0), (1, 1, dx, 0)),
                  (self.piece, (-BIG, -BIG, BIG, 0), (0, 0), (1, 1, dx, 0)),
-                 ("rect", (280, 720, 250 + dx + 20, 880), (0, 0), (1, 1, 0, 0)),
+                 ("rect", (280, 721, 250 + dx + 92, 884), (0, 0), (1, 1, 0, 0)),
                  line((393 + dx, 307), (452 + dx, 300), 14),
                  line((390 + dx, 300), (430 + dx, 300), 10)],
                 950 + dx)

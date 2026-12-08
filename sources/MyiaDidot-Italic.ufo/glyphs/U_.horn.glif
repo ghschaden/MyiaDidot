@@ -38,11 +38,7 @@
 			<point x="1271" y="1365" type="curve" smooth="yes"/>
 			<point x="1176" y="1365" type="line"/>
 			<point x="1192" y="1434" type="line"/>
-			<point x="1514" y="1434" type="line"/>
-			<point x="1457" y="1227" type="line"/>
-			<point x="1447" y="1205"/>
-			<point x="1440" y="1182"/>
-			<point x="1435" y="1163" type="curve" smooth="yes"/>
+			<point x="1509" y="1434" type="line"/>
 			<point x="1229" y="403" type="line" smooth="yes"/>
 			<point x="1154" y="127"/>
 			<point x="996" y="-27"/>
@@ -60,16 +56,25 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-19</string>
+				<string>2026-12-08</string>
 				<key>glyph</key>
-				<string>e8873ff2e71b</string>
+				<string>2b754219147a</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+				<string>proofs/2026-12/bolditalic-recipe-family-2026-12-08.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>259ed2c20df8</string>
+				<key>why</key>
+				<string>stem's outer edge straight into the top serif: the bracket's flare the cut left (a 4-5 degree bend) taken out</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
-			<string>derived</string>
+			<string>drawn</string>
 		</dict>
 	</lib>
 </glyph>

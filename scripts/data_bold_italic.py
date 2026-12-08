@@ -793,7 +793,10 @@ ITALIC_BOLD_RECIPES = {
     # Italic's, upright (the copied lean 3 on an upright leg); its ring
     # starts where the line ends (lead 0: their edges touched, a sliver)
     "Қ": ("attach", "uni041A", Tail("uni041A", 250, 250, ((-157, -BIG, BIG, 200), (213, -BIG, BIG, 450)),
-                                    pick=1, frame="c", lean=5, r=(195, 170), th=60, **BI_DESC)),
+                                    pick=1, frame="c", lean=5, r=(195, 170), th=60,
+                                    # the ball's top 58 under the serif as the Italic's (2026-12-08,
+                                    # the designer: it touched the stem's serif): start lower
+                                    **{**BI_DESC, "start": -205})),
     "Җ": ("attach", "uni0416", Tail("uni0416", 200, 200, ((-169, -BIG, BIG, 200), (236, -BIG, BIG, 450)),
                                     pick=3, frame="c", lean=5, r=(205, 175), th=60, sweep=155,
                                     **{**BI_DESC, "ball": 134, "normal": "parametric"})),

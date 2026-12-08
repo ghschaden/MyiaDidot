@@ -758,8 +758,11 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # (their balls growing with them; 2026-11-08)
                   # Ƙ's dir 48, not 51: the arm's own angle in the upright
                   # frame, it broke into the curl by 7.8 degrees (2026-11-22)
-                  "Ƙ": ("curl", "K", ("c", [(850, 1250, BIG, BIG)],
-                                      {"at": ("y", 1250, "last"), "dir": 48, "turn": "cw", "r": (140, 120),
+                  # 2026-12-08: cut at 1210, not 1250 (the arm's edge turns up into
+                  # the serif from 1241: a step of 20 degrees where the curl began),
+                  # (the Bold Italic cuts at 1130)
+                  "Ƙ": ("curl", "K", ("c", [(850, 1210, BIG, BIG)],
+                                      {"at": ("y", 1210, "last"), "dir": 48, "turn": "cw", "r": (140, 120),
                                        "sweep": 210, "ball": None, "t": (89, 45)})),
                   "Ʋ": ("curl", "U", ("c", [(930, 1200, BIG, BIG)],
                                       {"at": ("y", 1200, "last"), "dir": 90, "turn": "ccw", "r": (175, 150),

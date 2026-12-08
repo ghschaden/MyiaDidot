@@ -21,12 +21,9 @@
 			<point x="235" y="-15"/>
 			<point x="93" y="91"/>
 			<point x="93" y="272" type="curve" smooth="yes"/>
-			<point x="93" y="296"/>
-			<point x="95" y="293"/>
-			<point x="91" y="334" type="curve"/>
-			<point x="90" y="346"/>
-			<point x="89" y="353"/>
-			<point x="92" y="360" type="curve"/>
+			<point x="93" y="325"/>
+			<point x="97" y="379"/>
+			<point x="111" y="430" type="curve" smooth="yes"/>
 			<point x="259" y="988" type="line"/>
 			<point x="339" y="1215"/>
 			<point x="528" y="1512"/>
@@ -84,14 +81,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-03</string>
+				<string>2026-12-08</string>
 				<key>glyph</key>
-				<string>65552c8ab80d</string>
+				<string>9eaa1bf002b7</string>
 				<key>review</key>
-				<string>proofs/2026-12/cross-cleanup-2026-12-03.pdf</string>
+				<string>proofs/2026-12/bolditalic-recipe-family-2026-12-08.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>622a507b0397</string>
+				<key>why</key>
+				<string>rounder (designer 2026-12-08, Bold Italic recipe family): uni0253 the outer left where the stem enters the bowl, a kink (curves of 3 and 15 units, handles reversed) refitted as one curve into the stem's line; uni0281 the inner top of the top-right curl, a pointed notch (corner at 1127,946) refitted as one round top; uniA7B2 the loop's counter redone as four smooth nodes at its extremes (a flat and a node mid-curve gone); uni02B0 and uni1D58 the bottom of the notch before the last stroke, a 10-unit tight corner with reversed handles, one arc of radius 22 and 16 (h and u keep theirs)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>

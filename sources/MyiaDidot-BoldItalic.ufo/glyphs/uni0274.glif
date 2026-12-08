@@ -42,15 +42,9 @@
 			<point x="336" y="151" type="line" smooth="yes"/>
 			<point x="334" y="143"/>
 			<point x="332" y="121"/>
-			<point x="331" y="115" type="curve"/>
-			<point x="331" y="107"/>
-			<point x="330" y="98"/>
-			<point x="328" y="90" type="curve"/>
-			<point x="328" y="88"/>
-			<point x="327" y="86"/>
-			<point x="327" y="84" type="curve"/>
-			<point x="323" y="64"/>
-			<point x="320" y="48"/>
+			<point x="331" y="100" type="curve" smooth="yes"/>
+			<point x="330" y="76"/>
+			<point x="337" y="48"/>
 			<point x="353" y="48" type="curve" smooth="yes"/>
 			<point x="453" y="48" type="line"/>
 			<point x="443" y="-4" type="line"/>
@@ -68,14 +62,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-04</string>
+				<string>2026-12-08</string>
 				<key>glyph</key>
-				<string>653b0bce1918</string>
+				<string>e68f6871c604</string>
 				<key>review</key>
-				<string>proofs/2026-12/sc-rounds-omega-2026-12-04.pdf</string>
+				<string>proofs/2026-12/bolditalic-recipe-family-2026-12-08.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>aba312e4a156</string>
+				<key>why</key>
+				<string>ɴ: the foot bracket of the left stem straightened (the enlarge's stem fit left 4 wobbles; n.sc's bracket)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>
