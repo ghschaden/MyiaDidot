@@ -486,6 +486,20 @@ def bar_join(font, end, letter, dx, bar):
     left = min(p.x for p in pts)
     top = max(p.y for p in pts if p.x == left)
     low = min(p.y for p in pts if p.x == left)
+    # the serif's top may rise a unit along its length (ı: 883 to 884):
+    # the bridge then runs level at the highest, to where the serif reaches
+    # it, so the top is one line and no 1-unit slope kinks at its ends
+    high = max(p.y for p in pts if p.y <= bar[3] + 20)
+    if high > top:
+        right = min(p.x for p in pts if p.y == high)
+        top = high
+        rec = RecordingPen()
+        rec.moveTo((end - 20, bar[1]))
+        rec.lineTo((end - 20, bar[3]))
+        rec.lineTo((right + dx, high))
+        rec.lineTo((right + dx, low))
+        rec.closePath()
+        return to_path(None, rec=rec)
     rec = RecordingPen()
     rec.moveTo((end - 20, bar[1]))
     rec.lineTo((end - 20, bar[3]))
@@ -556,6 +570,9 @@ def finish_f(font):
     # f.short spaced as its f (optical_fit gave it its own: 3 units
     # narrower, 2 to the left), ff.short as ff
     if "f.short" in font:
+        # made of the Bold's own f by short_hook, not emboldened from the
+        # Regular's f.short: the emboldened neck wobbled (3 and 12 degrees)
+        put_short(font, "f.short", "f")
         g = font["f.short"]
         dx = font["f"].getBounds(font).xMin - g.getBounds(font).xMin
         g.move((dx, 0))
@@ -618,7 +635,14 @@ def short_hook(font, name, s=SHORT_HOOK):
             x, y = p.x, p.y
             if hook(p):
                 x = right + (p.x - right) * s
-                y = top - hair if abs(p.y - inner) <= 2 else top - (top - p.y) * s
+                if abs(p.y - inner) <= 2:
+                    y = top - hair
+                elif p.y < inner:
+                    # below the held hairline: scaled about it, or the neck's
+                    # points (the Bold's, hair thin against the hook) pass it
+                    y = top - hair - (inner - p.y) * s
+                else:
+                    y = top - (top - p.y) * s
             cc.append((round(x), round(y), p.type, p.smooth))
         out.append(cc)
     return out

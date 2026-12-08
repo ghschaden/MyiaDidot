@@ -73,7 +73,7 @@ EXTRA = [
 # them. To be completed as the single-glyph tier finds them.
 PASS_GROUPS = [
     ("sc_feet.finish", {"m.sc", "v.sc", "w.sc", "k.sc", "x.sc"}),
-    ("draft_ligatures.finish_f", re.compile(r"(f|f_.+|longs_.+|ff|fi|fl|fj|ffi|ffl|ffj|dotlessi|uni0237)")),
+    ("draft_ligatures.finish_f", re.compile(r"(f|f_.+|f\.short|ff\.short|longs_.+|ff|fi|fl|fj|ffi|ffl|ffj|dotlessi|uni0237)")),
 ]
 
 

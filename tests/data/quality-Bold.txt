@@ -17,12 +17,6 @@ eightoldstyle stroke 1           # stroke weights against the kind's (scripts/qu
 eng.sc wobble 1                  # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 751,-238 7 degrees; 740,-262 19 degrees
 epsilon stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 176 against 261 (0.67, lighter)
 estimated smooth 2               # 2026-10-16 known at the start (quality checks added): 152,743 2.3 degrees; 1673,743 2.3 degrees
-f.short wobble 1                 # 2026-11-14 the short fs (calt before a mark f's hook meets; f.short emboldened as f, ff.short the f beside it): the f's neck wobble, as listed for f, inherited: 2 against 0: 560,1398 3 degrees; 565,1411 12 degrees
-f_f_j kink 2                     # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1240,884 2.6 degrees; 1262,883 2.7 degrees
-f_j kink 2                       # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 636,884 2.5 degrees; 659,883 2.6 degrees
-ff.short wobble 1                # 2026-11-14 the short fs (calt before a mark f's hook meets; f.short emboldened as f, ff.short the f beside it): the f's neck wobble, as listed for f and fi, inherited: 4 against 0: 1164,1398 3 degrees; 1169,1411 12 degrees; 663,1369 18 degrees; 666,1392 16 degrees
-ffi kink 2                       # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1239,884 2.6 degrees; 1261,883 2.7 degrees
-fi kink 2                        # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 636,884 2.6 degrees; 658,883 2.7 degrees
 fiveoldstyle stroke 1            # accepted Roman old-style set: modest Bold weight increase preserves figure contrast; lc 218 against 261 (0.83, lighter)
 florin zone 1                    # 2026-10-16 known at the start (quality checks added): top -8 from 1496
 fraction width 1                 # 2026-10-16 known at the start (quality checks added): 1.45 of the Regular's, usually 1.09

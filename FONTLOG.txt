@@ -26,6 +26,17 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-08 The Bold's `ligature` family mended (6 lines, all fallen)
+  fi f_j ffi f_f_j: the bridge from the f's crossbar into the serif of ı ȷ
+  sloped a unit (884 to 883 and back) and kinked 2.6 degrees at both ends;
+  `draft_ligatures.bar_join` now runs it level at the serif's highest
+  point. f.short ff.short: the emboldened neck of the Regular's short f
+  wobbled (3 and 12 degrees); they are now made from the Bold's own f by
+  `short_hook`, whose scaling below the held hairline is now about it (the
+  neck's points crossed it). The short f's hook is wider, so kern_clear
+  loosened f.short before ẗ ǐ by 16 to 24 units. The Bold Italic's 7 and the
+  Regular's 4 `ligature` lines remain. Six lines of quality-Bold.txt deleted.
+
 2026-12-08 The Bold's rest of `recipe` judged (first 19 glyphs); Ƙ Ƴ and Ƭ mended
   The 22 lines on 20 glyphs put on a sheet, the Bold with arrows at the
   spots beside the Regular, the references and text rows
