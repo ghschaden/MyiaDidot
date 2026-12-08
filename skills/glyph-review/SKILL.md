@@ -54,6 +54,12 @@ before-source extraction and check selection. For example:
   --out build/glyph-review/r-family/current.svg
 ```
 
+Never present overlapping glyphs (the designer, 2026-12-08): old and new,
+or Regular and Bold, go in separate cells wide enough for the widest glyph,
+scaled to fit, never one over the other and never cells that run into each
+other. When weight, colour or spacing must be judged, add text: the glyph in
+running words at text sizes (10 to 18 pt), since big outlines cannot show it.
+
 Open the rendered artifact with the available image/browser tools. Inspect
 counters, joins, terminals, tangents, extrema, alignment, apparent weight and
 spacing in words, plus clipping and labels in the proof itself. If visual
