@@ -368,6 +368,7 @@ clusters with five lines and more:
 | `parent smallcap step` (Bold 2 lines, 2026-12-07) | 2 | ɑ.sc ⱥ.sc: the Regular's joins, approved (the designer); ⱥ.sc's slash end cut back to its own edge, no lump fused with leg and serif, drawn |
 | `parent recipe`, `kept` and `letter` smooth and kink (Bold 8 lines, 2026-12-07) | 8 | ℮ hook Ɣ Ɩ ɩ.sc Ɽ: bends of 1.7 to 5.2 degrees, the Regular's drawing, approved (the designer). ʒ.sc's middle (a lozenge of four small nodes on the right, a tab on the left) made one element as ʒ's, and its tail node smooth; ƹ.sc made again |
 | `parent letter stroke` (Bold 24 lines, 2026-12-08) | 24 | Greek-lighter, the designer's verdict on text sheets: ς ϲ τ ϛ ϝ ℶ ζ ϱ heavier through `BOLD_WEIGHT_RANGE` (0 to 60: strokes of 60 to 100 units gain weight across), ƒ thickened by hand, ϱ drawn straight, old-style 5's knee redrawn; δ kept as generated; the rest (Σ Ξ ι π ϟ ϡ figures) approved as they are |
+| `parent recipe` zone, smooth, wobble (Bold 8 lines, 2026-12-08) | 8 | Ɣ Ɉ Ɍ ʘ zone and Ɣ Ⱳ smooth approved as the Regular draws them (the designer); ʸ pocket under the ball redrawn clean, drawn; ɞ to be redrawn |
 | Bold `width` | 27 | punctuation and small signs (. , ! ' ‘ ’ ʼ ː ′) narrower than the Bold's usual gain: one decision |
 | Regular `stroke Latin lc lighter` | 13 | ǀ ǁ ǂ ʔ ʕ ʡ ʢ and g ƒ: the click and glottal letters' thin strokes |
 | `stroke other lc` / `uc lighter` | 6 + 4 | the old-style 3 5 7 8 and the lining 1 2 4 7 (with ℓ ℶ): with phase 4's review |
