@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-08 The Bold's `verdict` lines judged; ⱦ.sc and t.sc mended
+  Approved as drawn (the designer, on proofs/2026-12/bold-verdict-recipe-
+  2026-12-08.pdf, -recipe-width-, -smallcap-zone-, -letter-accent-,
+  -kept-stroke-): Ⱥ ƥ ɠ ⋮ (stem, zone, width); ɻ ʲ ˡ ᵋ ᶤ ⁱ (width); m.sc v.sc
+  w.sc (zone); Ǿ ẗ (accent); 8 s θ (stroke); z.sc (stroke). ⱦ.sc: the
+  slash now runs 70 units past the small-cap T's top (recipe 1110, level
+  cut, in the Regular, the Bold and the Bold Italic; the Italic follows
+  the Regular); the Bold has its own recipe (scripts/data_bold.py, slash
+  22 units further left, thickness 79), the foot serif's tip no longer
+  kinks the slash's lower end. The Bold Italic's t.sc: the fold at the
+  stem's top left made one rounded corner, the left arm's underside one
+  sweep into the serif as the Italic's, the right arm's inside curve
+  squarer (curvature check against the Italic clean); drawn. ƭ.sc ʈ.sc
+  and ⱦ.sc follow it; ʈ.sc's 7-unit nick on the hook's outer edge merged
+  into its long curve (drawn), its advance 1128 for 1129. Lists shrunk:
+  curvature-BoldItalic (13 t.sc family lines), stem-lines-BoldItalic (2),
+  quality-Italic (ⱦ.sc zone). Sheet: proofs/2026-12/bold-t-stroke-sc-2026-12-08.pdf
+  (accepted again from it).
+
 2026-12-08 The Bold's `parent recipe` zone, smooth and wobble lines judged
   Ɣ Ɉ Ɍ ʘ (zone: hook, bar and round overshoots) and Ɣ Ⱳ (smooth, 2.4 and
   2.8 degrees) approved as the Regular draws them (the designer, on

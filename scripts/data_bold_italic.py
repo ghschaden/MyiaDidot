@@ -524,7 +524,7 @@ ITALIC_BOLD_RECIPES = {
     # ends crossed t.sc's bracket and c.sc's terminal where they bend, a
     # sliver and a knot of nodes; further out they pass through clean
     # (ⱦ.sc at 0.80/0.85 a pinhole under the bar, at 1.0 the bar's corner cut)
-    "ⱦ.sc": ("slash", "t.sc", ("s", "box", 0.10, -120, 0.95, 1040, 83)),
+    "ⱦ.sc": ("slash", "t.sc", ("s", "box", 0.10, -120, 0.95, 1110, 83)),
     "ȼ.sc": ("slash", "c.sc", ("s", "box", 0.25, -90, 0.82, 1130)),
     # ⱦ: emboldened whole its slash kept the Regular's thickness, too light
     # (55): a quarter heavier, as Ⱦ ⱦ.sc's, where the Italic's runs (chosen

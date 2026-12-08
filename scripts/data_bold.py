@@ -111,6 +111,7 @@ BOLD_REBUILD = {
     # proofs/2026-12/bold-family-rules-2026-12-04.pdf): follow_bases would
     # union old emboldened outlines with the rounded balls / lifted stem
     "uni023C": "ȼ: slash on Bold c with rounded ball",
+    "uni2C66.sc": "ⱦ.sc: its own recipe (BOLD_RECIPES); emboldened whole, the slash kinked at the foot serif's tip",
     "uni0248": "Ɉ: bar on Bold J with rounded ball",
     "uni0249": "ɉ: bar on Bold j with rounded ball",
     "uni024D": "ɍ: bar on Bold r with rounded ball and vaulted G2 arch",
@@ -128,6 +129,9 @@ BOLD_REBUILD = {
 # loop's counter closes, its turn too tight for a stroke twice as heavy):
 # used as given, nothing scaled
 BOLD_RECIPES = {
+    # ⱦ.sc: the Regular's slash (top 1110, beyond the T) 22 units further left, so the foot
+    # serif's tip lies inside the slash's edge and does not kink it (the designer, 2026-12-08)
+    "ⱦ.sc": ("slash", "t.sc", ("s", "box", 0.23, -60, 0.75, 1110, 79)),
     # ǥ: bar on drawn Bold g (2026-12-04) with Bold overhang (75, 85) clearing its step and short-bar review note
     "ǥ": ("bar", "g", ("x", -340, "all", (75, 85))),
     # ʝ: Bold hairline diagonal (59 u) on Bold j with rounded ball (2026-12-04), matching Bold overhang

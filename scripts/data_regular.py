@@ -656,7 +656,7 @@ RECIPES = [
     ("ꟈ.sc", "bar", "d.sc", ("s", None, "first")),
     ("ⱥ.sc", "slash", "a.sc", ("s", "box", 0.2, -60, 0.85, 1100)),
     ("ȼ.sc", "slash", "c.sc", ("s", "box", 0.25, -90, 0.8, 1130)),
-    ("ⱦ.sc", "slash", "t.sc", ("s", "box", 0.25, -60, 0.75, 1040)),
+    ("ⱦ.sc", "slash", "t.sc", ("s", "box", 0.25, -60, 0.75, 1110, 66)),
     ("ɫ.sc", "midtilde", "l.sc", ("s", None, "first")),
     # ʀ.sc: the small-cap Ʀ (c2sc), r.sc lowered as Ʀ is R, in proportion
     ("ʀ.sc", "lower", "r.sc", ("s", 145)),
