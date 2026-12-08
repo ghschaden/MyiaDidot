@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-08 The Regular's and Bold's florin made upright, and the Regular's stem as heavy as the f's
+  Both were slanted 14-15 degrees like the Italic's (the upright references:
+  Charis and Gentium 0, Libertinus 6), and the Regular's stem was 69 per
+  mille em against the f's 80 (quality list: "florin stroke", 0.83 of the
+  kind). The Regular ƒ is now f's own top (hook, crossbar, 164-unit stem)
+  over a vertical stem and the old tail, advance 1064 to 800; the Bold
+  follows it (advance 1155 to 878) with the lower ball's inner edge and
+  notch redrawn round by hand and marked drawn. The Italic and Bold Italic
+  ƒ stay as drawn (stem at the italic angle, 15.2). The two fixed quality
+  entries ("florin stroke 1", "florin zone 1") leave tests/data/quality.txt;
+  the Regular's and Bold's kerning of ƒ was derived anew, which would have
+  moved the Italic's ƒg kern -186 to -200 (0.014 past the references'
+  range): ITALIC_KERNING keeps -186, so the Italic is unchanged; the Bold
+  Italic's goes -164 to -208. Shaping digests accepted: 3124 strings in the
+  Regular and Bold, 9 (ƒ before g) in the Bold Italic, none in the Italic,
+  every one containing ƒ. Left: Ƒ and ƒ.sc in
+  the Regular are separate drawings, not yet checked against the new ƒ.
+  Sheet: proofs/2026-12/florin-upright-2026-12-08.pdf.
+
 2026-12-08 The Italic's weight accepted as it is (the designer)
   The Italic stays about 5 % lighter than the Regular; `make_italic.py`
   WEIGHT is not raised, so nothing reaches the drawn letters. Phase 9's
