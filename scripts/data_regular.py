@@ -57,9 +57,14 @@ RECIPES = [
     ("ɣ", "alias", "gamma", None),
     # ɸ: not the open Greek φ of this font, but o with a stem through it
     # (as in Charis): the top serif of l, the foot of q's descender
+    # 2026-12-08: the serifs the same on both sides of the stem: l's top flag
+    # (142 long) mirrored onto the right, q's foot arms (206 and 142 long)
+    # both made 174, the left arm scaled and mirrored (stem centres 302, 848)
     ("ɸ", "attach", "o", ("x", [], [("rect", (438, -560, 602, 1400), (0, 0), (1, 1, 0, 0)),
                                      ("l", (-BIG, 1300, BIG, BIG), (0, 0), (1, 1, 218, 0)),
-                                     ("q", (-BIG, -BIG, BIG, -540), (0, 0), (1, 1, -328, 0))])),
+                                     ("l", (-BIG, 1300, BIG, BIG), (302, 0), (-1, 1, 520, 0)),
+                                     ("q", (-BIG, -BIG, 848, -540), (848, 0), (0.8447, 1, 520, 0)),
+                                     ("q", (-BIG, -BIG, 848, -540), (848, 0), (-0.8447, 1, 520, 0))])),
     ("ɩ", "alias", "iota", None),
     ("ꞵ", "alias", "beta", None),
     ("ꭓ", "alias", "chi", None),

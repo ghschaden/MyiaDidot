@@ -522,6 +522,28 @@ def shifted(path, dx, dy=0):
     return to_path(None, rec=rec)
 
 
+def phi_arms(font, name, box, lo, hi, dy=0):
+    """The arms of a stem's serif (l's top, q's foot: the ink of name between
+    the heights box, probed just inside it) beside a bar from lo to hi, the
+    same on both sides: the left arm (or both, averaged) moved to the bar's
+    left edge and mirrored on the right."""
+    probe = box[0] - 60 if box[0] > 0 else box[1] + 60
+    sa, sb = stems_at(font, name, probe)[0]
+    ink = path_op(to_path(font, font[name]), rect_path(-BIG, box[0], BIG, box[1]), "INTERSECTION")
+    left = path_op(ink, rect_path(-BIG, -BIG, sa + 2, BIG), "INTERSECTION")
+    right = path_op(ink, rect_path(sb - 2, -BIG, BIG, BIG), "INTERSECTION")
+    length = sa - left.bounds[0]
+    if list(right.contours):
+        length = (length + right.bounds[2] - sb) / 2
+    k = length / (sa - left.bounds[0])
+    rec = RecordingPen()
+    left.draw(TransformPen(rec, (k, 0, 0, 1, lo - sa * k, dy)))
+    out = to_path(None, rec=rec)
+    rec = RecordingPen()
+    left.draw(TransformPen(rec, (-k, 0, 0, 1, hi + sa * k, dy)))
+    return path_op(out, to_path(None, rec=rec), "UNION")
+
+
 def foot_top(font, name, stem):
     """Height of the foot serif under a stem (x0, x1): the lowest y where the
     ink there is no wider than the stem."""

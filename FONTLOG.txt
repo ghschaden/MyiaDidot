@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-08 The Bold Italic's `verdict` family judged; ɸ's serifs made symmetric
+  23 lines on 22 glyphs put on a sheet (proofs/2026-12/bi-verdict-2026-12-08.pdf,
+  now with each line's figure and the glyph's drawn bottom and top:
+  quality/cluster_sheet.py --family); the designer approved all as drawn but
+  ɸ, which should have serifs at both ends of its stem. ɸ in all four styles:
+  l's top flag mirrored onto the right of the bar, q's foot arms made one
+  length (the average of 206 and 142 in the Regular) and mirrored, the bar
+  running up to l's top. Regular: the recipe in data_regular rebuilt (the
+  mirrored and scaled "l" and "q" pieces; the draft mark dropped). Bold: the
+  drawn mark of 2026-12-07 released, rebuilt from the Regular, the two bowl
+  handles at the stem cut aligned again (3.1 degrees), drawn. Italic:
+  make_italic's `stem` branch for ɸ (q's foot sits at -461 there, which the
+  first try missed). Bold Italic: phi_drawing.finish, the arms only (the bar
+  is 0.8 of l's stem), q's foot cut at its flat top (-404, so the pass
+  alone gives what the whole run gives) and a one-unit stub of the shear's
+  rounding dropped.
+  derive.phi_arms makes the arms for both italics. Proof:
+  proofs/2026-12/phi-serifs-all-2026-12-08.pdf.
+
 2026-12-08 The Bold Italic's `recipe` family judged; 12 glyphs mended
   48 lines on 40 glyphs put on a sheet (proofs/2026-12/bolditalic-recipe-family-2026-12-08.pdf);
   the designer approved all but U.horn (both styles), ɮ (both), Қ, Ʝ, ɴ, ʁ,

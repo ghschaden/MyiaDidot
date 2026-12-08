@@ -1484,11 +1484,14 @@ def derive_stage(font, regular, late=False, kept=()):
                 w = derive.stems_at(up, "l", XH / 2)[0]
                 cx, half = (ink[0] + ink[2]) / 2, (w[1] - w[0]) / 2
                 out = derive.path_op(derive.to_path(up, up[source]),
-                                     derive.rect_path(cx - half, -560, cx + half, 1400), "UNION")
+                                     derive.rect_path(cx - half, -560, cx + half, 1495 if ch == "ɸ" else 1400), "UNION")
                 g = up[name]
                 g.clearContours()
                 g.clearComponents()
                 g.clearAnchors()
+                if ch == "ɸ":  # the stem's top serif of l and the foot of q's descender, as the Regular's
+                    for src, box, dy in (("l", (1300, 2000), 0), ("q", (-2000, -412), -560 - ink_bounds(up, "q")[1])):
+                        out = derive.path_op(out, derive.phi_arms(up, src, box, cx - half, cx + half, dy), "UNION")
                 draw_path(up, up[source], g, out)
                 g.width = up[source].width
                 for a in up[source].anchors:

@@ -26,6 +26,7 @@ import argparse
 import collections
 import html
 import math
+import re
 import subprocess
 import sys
 import tempfile
@@ -183,11 +184,22 @@ def leads(key, rows):
     return ["n", "o"], None
 
 
+MEASURE = re.compile(r"(?:[a-z]+ -?\d+ against \d+ \([^)]*\)|(?:top|bottom) [+-]?\d+ from -?\d+|"
+                     r"-?[\d.]+ degrees(?:, not [\d.]+)?|\d+% of \w+ kept[^;:]*|\d+% exact[^;:]*)")
+
+
+def measure(reason):
+    """the number a line carries, wherever its reason puts it, and the rest as a short note"""
+    m = MEASURE.search(reason)
+    if m:
+        return m.group(0), reason[:m.start()].rstrip(" :,;") or reason[m.end():].lstrip(" :,;")
+    return "(no figure in the line)", reason
+
+
 def page(style, key, rows, font, refs, angle):
     names = [r["glyph"] for r in rows]
     marks = {"parent": "^", "base": "*"}
-    labels = {r["glyph"]: (short(r["glyph"]) + marks.get(r["family"], ""),
-                           r["reason"].rsplit(": ", 1)[-1]) for r in rows}
+    labels = {r["glyph"]: (short(r["glyph"]) + marks.get(r["family"], ""),) + measure(r["reason"]) for r in rows}
     lead, across = leads(key, rows)
     parts, y = [], 0
     kind = key.split()[0]
@@ -254,18 +266,25 @@ def page(style, key, rows, font, refs, angle):
                     parts.append(f'<text x="{x + 50}" y="{base - 300}" font-size="160" '
                                  'font-family="sans-serif" fill="#bbb">none</text>')
                 if mine and not is_lead:
-                    name, detail = labels[n]
-                    parts.append(f'<text x="{x}" y="{base + 620}" font-size="150" font-family="sans-serif">'
-                                 f'{html.escape(name)}</text>')
-                    for k, chunk in enumerate(wrap(detail, 22)[:3]):
-                        parts.append(f'<text x="{x}" y="{base + 800 + 150 * k}" font-size="115" '
+                    name, fig, note = labels[n]
+                    if n in font:
+                        ext = bounds(font[n].draw, 1, font)
+                        if ext:
+                            fig = (f"{fig}; " if not fig.startswith("(no") else "") + f"drawn: bottom {ext[1]:.0f}, top {ext[3]:.0f}"
+                    parts.append(f'<text x="{x}" y="{base + 620}" font-size="170" font-family="sans-serif" '
+                                 f'font-weight="bold">{html.escape(name)}</text>')
+                    for k, chunk in enumerate(wrap(fig, 20)[:3]):
+                        parts.append(f'<text x="{x}" y="{base + 830 + 170 * k}" font-size="150" '
+                                     f'font-family="sans-serif" fill="#a00">{html.escape(chunk)}</text>')
+                    for k, chunk in enumerate(wrap(note, 26)[:4]):
+                        parts.append(f'<text x="{x}" y="{base + 1400 + 130 * k}" font-size="105" '
                                      f'font-family="sans-serif" fill="#555">{html.escape(chunk)}</text>')
             end = line[-1][2] + width[line[-1][0]]
             if zone_y:
                 for v in zone_y:
                     parts.append(f'<line x1="0" y1="{base - v:.0f}" x2="{end:.0f}" y2="{base - v:.0f}" '
                                  'stroke="#c33" stroke-width="7"/>')
-            y += LINE_H + (LABEL_H * 4 if mine else 0)
+            y += LINE_H + (LABEL_H * 6 if mine else 0)
         y += 200
     return parts, y
 
@@ -274,6 +293,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--style", default="Regular", choices=list(REFS))
     ap.add_argument("--min", type=int, default=3, help="clusters of at least this many lines")
+    ap.add_argument("--family", help="only lines of this family (e.g. verdict)")
     ap.add_argument("out")
     args = ap.parse_args()
     font = ufoLib2.Font.open(ROOT / f"sources/MyiaDidot-{args.style}.ufo")
@@ -281,7 +301,7 @@ def main():
             for p in [next((q for e in (".ttf", ".otf") for q in [ROOT / "build/refs" / (n + e)] if q.exists()), None)] if p]
     said = collections.defaultdict(list)
     for r in sort():
-        if r["style"] == args.style and r["kind"] in DESIGN:
+        if r["style"] == args.style and r["kind"] in DESIGN and (not args.family or r["family"] == args.family):
             for key in clusters(r):
                 said[key].append(r)
     chosen = sorted(((k, v) for k, v in said.items() if len(v) >= args.min), key=lambda kv: -len(kv[1]))
