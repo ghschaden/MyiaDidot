@@ -111,6 +111,8 @@ BOLD_REBUILD = {
     # proofs/2026-12/bold-family-rules-2026-12-04.pdf): follow_bases would
     # union old emboldened outlines with the rounded balls / lifted stem
     "uni023C": "ȼ: slash on Bold c with rounded ball",
+    "uni023B": "Ȼ: its own recipe (BOLD_RECIPES): one straight slash over the Bold C (the designer, 2026-12-08)",
+    "uni023C.sc": "ȼ.sc: its own recipe (BOLD_RECIPES): one straight slash over the Bold c.sc (the designer, 2026-12-08)",
     "uni2C66.sc": "ⱦ.sc: its own recipe (BOLD_RECIPES); emboldened whole, the slash kinked at the foot serif's tip",
     "uni0248": "Ɉ: bar on Bold J with rounded ball",
     "uni0249": "ɉ: bar on Bold j with rounded ball",
@@ -129,6 +131,11 @@ BOLD_REBUILD = {
 # loop's counter closes, its turn too tight for a stroke twice as heavy):
 # used as given, nothing scaled
 BOLD_RECIPES = {
+    # Ȼ ȼ.sc: the Regular's slash (data_regular) over the Bold's own C and c.sc, one straight stroke at the
+    # Bold's weight (the follow-the-base and emboldened-whole builds left its edges in pieces of different
+    # angles, 2026-12-08, the designer)
+    "Ȼ": ("slash", "C", ("c", "box", 0.25, -120, 0.8, 1580, 82)),
+    "ȼ.sc": ("slash", "c.sc", ("s", "box", 0.25, -90, 0.8, 1130, 79)),
     # ⱦ.sc: the Regular's slash (top 1110, beyond the T) 22 units further left, so the foot
     # serif's tip lies inside the slash's edge and does not kink it (the designer, 2026-12-08)
     "ⱦ.sc": ("slash", "t.sc", ("s", "box", 0.23, -60, 0.75, 1110, 79)),

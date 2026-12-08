@@ -26,6 +26,24 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-08 The Bold's `base` family judged; ʂ, C, c.sc, Ȼ and ȼ.sc mended
+  The 11 lines on 10 glyphs put on a sheet, each beside its base with
+  reference Bolds and text rows (proofs/2026-12/bold-base-family-2026-12-08.pdf).
+  Approved as they are: ɜ ɝ ɞ (ɞ waits for its redesign), µ.sc (kept as
+  m.sc's copy, the designer), m.sc's zone, ⱳ.sc, ǿ.sc, ⋮. Mended: ʂ's ball
+  (a 4-node step made one smooth node, marked drawn); the beaks of the Bold C
+  and c.sc (the low point's handle 9 units long, a nub; given the Regular's
+  proportions, marked drawn; Ɔ ɔ.sc ƈ.sc follow; ₡ ₾ too, each then needing a node
+  touch, ₾'s four-node join cluster at 868,59 made one node and ₡'s smooth
+  node at 504,90 put in line, both marked drawn); Ȼ and ȼ.sc now their own
+  recipes (data_bold.BOLD_RECIPES): the Bold's C and c.sc with one straight
+  slash (82 and 79 thick), where the emboldened slash had edges of several
+  angles. Before and after: proofs/2026-12/bold-base-mends-2026-12-08.pdf.
+  Bold shaping baselines accepted (3124 strings: Ȼ's advance 1549 to 1547 and
+  the marks after it; 3 golden cases, ƈ.sc 1059 to 1060); five accepted
+  glyphs accepted anew; 7 lines of the quality, lint and stem-line lists
+  deleted (Ȼ ȼ.sc ₡).
+
 2026-12-08 The Bold's `kept` lines judged; 4 and Fraktur M and P mended
   16 lines on 13 drawn glyphs put on a sheet, Regular beside Bold with
   text rows (proofs/2026-12/bold-kept-family-2026-12-08.pdf); the

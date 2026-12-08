@@ -64,10 +64,7 @@
 			<point x="268" y="-389"/>
 			<point x="286" y="-389" type="curve" smooth="yes"/>
 			<point x="303" y="-389"/>
-			<point x="317" y="-355"/>
-			<point x="330" y="-313" type="curve"/>
-			<point x="340" y="-315"/>
-			<point x="340" y="-313"/>
+			<point x="340" y="-350"/>
 			<point x="340" y="-312" type="curve" smooth="yes"/>
 			<point x="340" y="-261"/>
 			<point x="382" y="-219"/>
@@ -101,14 +98,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-04</string>
+				<string>2026-12-08</string>
 				<key>glyph</key>
-				<string>b0739758dba7</string>
+				<string>952862feaa3c</string>
 				<key>review</key>
-				<string>proofs/2026-12/bold-pilot-2026-12-04.pdf</string>
+				<string>proofs/2026-12/bold-base-mends-2026-12-08.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>06a223769cd9</string>
+				<key>why</key>
+				<string>Bold base family (designer, 2026-12-08): the ball's left step (4 nodes, 330,-313 to 340,-312) made one smooth node at 340,-312 with a vertical handle</string>
+			</dict>
 		</dict>
 	</lib>
 </glyph>

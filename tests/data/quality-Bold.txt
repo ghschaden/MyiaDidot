@@ -99,11 +99,6 @@ uni01C1 stroke 1                 # reviewed 2026-12-07 by the designer: as ǀ
 uni01C2 stroke 1                 # reviewed 2026-12-07 by the designer: as ǀ
 uni01E5 stroke 1                 # reviewed 2026-12-07 by the designer, fine as it is (stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 218 against 261 (0.83, lighter)
 uni023A stem 1                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: at 731 365 against A's 343
-uni023B smooth 1                 # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 191,373 2.5 degrees
-uni023B wobble 1                 # Bold Batch 2: bold_flags (flags at 1.3x the Regular's tip) and its followers, approved 2026-12-06: 1 against 0: 1183,1250 6 degrees
-uni023C.sc kink 1                # Bold derived letters made of their Bold base (make_bold.py follow_bases): 170,207 4.6 degrees
-uni023C.sc smooth 1              # 2026-10-28: whole arcs faired in the Bold Italic (fair_arcs); round_smoothly moves both handles: 365,409 2.9 degrees
-uni023C.sc wobble 1              # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Bold); a few units of extreme moved, neighbours kept: 1 against 0: 713,1058 5 degrees
 uni023E kink 1                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 993,1264 2.6 degrees
 uni0248 zone 1                   # reviewed 2026-12-08 by the designer, as the Regular draws it: 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 uni0249.sc kink 1                # 2026-12-07 ɉ.sc derived again from the Bold j.sc and the bar (drawn mark released, the designer): 328,249 1.5 degrees, at the bar's join, under the visible
