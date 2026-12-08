@@ -415,9 +415,9 @@ RECIPES = [
     # Ƭ: the bar cut where the curl leaves it (cut at 420, the curl from 440
     # had the bar's corner stand 1.6 units under the ring's inner edge, a
     # 30-degree kink once faired: "the right transition uneven")
-    ("Ƭ", "curl", "T", ("c", [(-BIG, 600, 420, BIG)],
-                        {"at": ("x", 420), "dir": 180, "turn": "ccw", "r": 150,
-                         "sweep": 150, "ball": None})),
+    ("Ƭ", "curl", "T", ("c", [(-BIG, 600, 420, BIG), (420, 1250, 560, 1382)],
+                        {"at": ("pt", 420, 1408, 52), "dir": 180, "turn": "ccw", "r": (150, 150),
+                         "sweep": 150, "ball": None, "t": (100, 52), "lead": 0})),
     ("ⱳ", "curl", "w", ("x", [(1150, 700, BIG, BIG)],
                         {"at": ("y", 700, "last"), "dir": 71, "turn": "cw", "r": 160,
                          "sweep": 140, "ball": None})),

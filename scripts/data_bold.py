@@ -111,6 +111,7 @@ BOLD_REBUILD = {
     # proofs/2026-12/bold-family-rules-2026-12-04.pdf): follow_bases would
     # union old emboldened outlines with the rounded balls / lifted stem
     "uni023C": "ȼ: slash on Bold c with rounded ball",
+    "uni0198": "Ƙ: its own recipe (BOLD_RECIPES); emboldened whole, the ring stood a step out of the arm's top side",
     "uni023B": "Ȼ: its own recipe (BOLD_RECIPES): one straight slash over the Bold C (the designer, 2026-12-08)",
     "uni023C.sc": "ȼ.sc: its own recipe (BOLD_RECIPES): one straight slash over the Bold c.sc (the designer, 2026-12-08)",
     "uni2C66.sc": "ⱦ.sc: its own recipe (BOLD_RECIPES); emboldened whole, the slash kinked at the foot serif's tip",
@@ -243,8 +244,15 @@ BOLD_RECIPES = {
     # slope (61 degrees, the Regular's 63.4 left a 15-degree notch at the
     # ring's inner join) and a longer lead (30): joins within 3 degrees
     "Ƴ": ("curl", "Y", ("c", [(960, 1150, 1460, 10000)],
-                        {"at": ("y", 1150, "last"), "dir": 61, "turn": "cw", "r": 200,
-                         "sweep": 140, "ball": None, "lead": 30})),
+                        {"at": ("y", 1150, "last"), "dir": 60.5, "turn": "cw", "r": 200,
+                         "sweep": 140, "ball": None, "lead": 5})),
+    # Ƙ (2026-12-08): the Regular's curl on the Bold K's arm, leaving it at 46 degrees (the arm's edges run at
+    # 49.7) and a lead of 15, found on the turns at the join (4 degrees at most); emboldened whole, the ring
+    # stood a step out of the arm's top side (the designer) and Ƴ's, with a lead of 30, a knee on its lower
+    # side: lead 6 at 60 degrees now (turns 3 degrees at most)
+    "Ƙ": ("curl", "K", ("c", [(900, 1250, 10000, 10000), (800, 1360, 10000, 10000)],
+                        {"at": ("y", 1250, "last"), "dir": 46, "turn": "cw", "r": 170,
+                         "sweep": 150, "ball": None, "lead": 15})),
     # Ʝ (2026-11-29, T12): the Regular's one stroke on the Bold J (in
     # rederive's frame, 19 right of the saved font: stem 455-761):
     # emboldened whole, the loop's counter closed to a slit. The stem running
