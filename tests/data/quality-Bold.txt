@@ -1,16 +1,15 @@
 # Known scripts/quality/checks.py findings (glyph kind count); fixing one = deleting its line.
-.notdef extreme 1                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 653,738 6 units past
+.notdef extreme 1                # 2026-12-08 approved (the designer); contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 653,738 6 units past
 J zone 1                         # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 Oslashacute accent 1             # Private Use code points removed (53: old-style figures, capital accents, Greek letters with marks), reached by features and components; old-style figures named one.osf in the compiled fonts (the perso
 R zone 1                         # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 S stroke 1                       # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 249 against 306 (0.82, lighter)
 Sigma stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 267 against 306 (0.87, lighter)
-Upsilon wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 1269,1156 9 degrees; 1174,1274 14 degrees
 Xi stroke 1                      # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 151 against 306 (0.49, lighter)
 anoteleia width 1                # 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
 caroncommaaccent width 1         # 2026-10-16 known at the start (quality checks added): 1.32 of the Regular's, usually 1.09
 comma width 1                    # 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
-copyright wobble 1               # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 0: 1126,1163 106 degrees; 1071,421 3 degrees; 1129,323 105 degrees
+copyright wobble 1               # 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 0: 1126,1163 106 degrees; 1071,421 3 degrees; 1129,323 105 degrees
 delta stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 202 against 261 (0.77, lighter)
 delta.sc stroke 1                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: sc 221 against 273 (0.81, lighter)
 eight stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 250 against 306 (0.82, lighter)
@@ -147,7 +146,7 @@ uni02CC width 1                  # 2026-10-16 known at the start (quality checks
 uni02D0 width 1                  # 2026-10-16 known at the start (quality checks added): 1.26 of the Regular's, usually 1.09
 uni02D1 width 1                  # 2026-10-16 known at the start (quality checks added): 1.26 of the Regular's, usually 1.09
 uni02E1 width 1                  # 2026-10-16 known at the start (quality checks added): 1.29 of the Regular's, usually 1.09
-uni0359 kink 4                   # 2026-10-16 known at the start (quality checks added): -510,-244 5.2 degrees; -370,-244 5.2 degrees; -370,-420 5.2 degrees; -510,-420 5.2 degrees
+uni0359 kink 4                   # 2026-12-08 approved (the designer); 2026-10-16 known at the start (quality checks added): -510,-244 5.2 degrees; -370,-244 5.2 degrees; -370,-420 5.2 degrees; -510,-420 5.2 degrees
 uni0374 width 1                  # 2026-10-16 known at the start (quality checks added): 1.25 of the Regular's, usually 1.09
 uni037F zone 1                   # accepted case counterpart additions: bottom -18 from 0
 uni03D7.sc kink 1                # 2026-11-24 the Regular's attach family mended (scripts/regular_attach.py): 884,386 2.1 degrees
@@ -161,17 +160,17 @@ uni03DF stroke 1                 # stroke weights against the kind's (scripts/qu
 uni03DF.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 172 against 273 (0.63, lighter)
 uni03E1 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 198 against 261 (0.76, lighter)
 uni0408 zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
-uni0429 extreme 1                # 2026-10-27 Bold: the rounder way keeps smooth nodes smooth (φ), short edges run on into their curve's weight (ƒ), ψ the rounder way: 2140,223 8 units past
-uni0429 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 2135,121 78 degrees
+uni0429 extreme 1                # 2026-12-08 approved (the designer); 2026-10-27 Bold: the rounder way keeps smooth nodes smooth (φ), short edges run on into their curve's weight (ƒ), ψ the rounder way: 2140,223 8 units past
+uni0429 wobble 1                 # 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 2135,121 78 degrees
 uni042F zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
-uni0437 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 257,848 119 degrees
+uni0437 wobble 1                 # 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 257,848 119 degrees
 uni0437.sc kink 1                # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 267,155 4.5 degrees
 uni043C.sc zone 1                # baseline: bottom -7 from 1
 uni0449.sc kink 2                # 2026-10-16 known at the start (quality checks added): 1182,-248 4.2 degrees; 1321,-111 6.2 degrees
-uni044D wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 292,843 99 degrees
-uni0454 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 816,843 99 degrees
+uni044D wobble 1                 # 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 292,843 99 degrees
+uni0454 wobble 1                 # 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 816,843 99 degrees
 uni0473.sc wobble 1              # 2026-11-24 wobble check read the same either way (each contour clockwise, lobes round the contour): a candidate to review: 1 against 0: 368,643 8 degrees
-uni0474 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 1476,1318 67 degrees; 1480,1357 42 degrees
+uni0474 wobble 1                 # 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 1476,1318 67 degrees; 1480,1357 42 degrees
 uni0497.sc kink 1                # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 1517,38 8.0 degrees
 uni04A3 smooth 1                 # 2026-11-04 curves into stems faired (stem_handles): the join of ц's tail, its handle shortened to about 10 units, rounds to 2.6 degrees
 uni04B3.sc stroke 1              # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: sc 237 against 273 (0.87, lighter)
@@ -211,7 +210,6 @@ uni2C72 smooth 1                 # reviewed 2026-12-08 by the designer, as the R
 uni2C73 kink 1                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1318,700 3.2 degrees
 uni2C73 smooth 1                 # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1671,715 2.1 degrees
 uni2C73.sc smooth 1              # 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 1894,937 2.2 degrees
-uni2E0E wobble 1                 # 2026-11-24 wobble check read the same either way (each contour clockwise, lobes round the contour): a candidate to review: 1 against 0: 422,1206 53 degrees
 uniA78C stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 201 against 261 (0.77, lighter)
 uniA78C.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 194 against 273 (0.71, lighter)
 upsilon.sc wobble 1              # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 0: 952,825 7 degrees; 869,905 38 degrees; 315,847 4 degrees
