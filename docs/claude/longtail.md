@@ -372,6 +372,7 @@ clusters with five lines and more:
 | `verdict recipe` stem, zone, width (Bold 4 lines, 2026-12-08) | 4 | Ⱥ ƥ ɠ ⋮: Ⱥ's stem at the slash 365 against A's 343, ƥ ɠ hook tops 25 over 1496 (as J R ƒ), ⋮ 1.21 of the Regular's width (follows the period): all approved as drawn (the designer, 2026-12-08), `proofs/2026-12/bold-verdict-recipe-2026-12-08.pdf` |
 | `verdict recipe width` (Bold 6 lines, 2026-12-08) | 6 | ɻ ʲ ˡ ᵋ ᶤ ⁱ: 1.21 to 1.30 of the Regular's width against the usual 1.08 to 1.09, small letters with serifs and hooks gain more; all approved as drawn (the designer, 2026-12-08), `proofs/2026-12/bold-verdict-recipe-width-2026-12-08.pdf` |
 | `verdict smallcap zone` (Bold 3 lines, 2026-12-08) | 3 | m.sc v.sc w.sc: v.sc w.sc 3 over the small-cap height, m.sc 7 under the baseline; approved as drawn (the designer, 2026-12-08), `proofs/2026-12/bold-verdict-smallcap-zone-2026-12-08.pdf` |
+| `verdict letter accent` (Bold 2 lines, 2026-12-08) | 2 | Ǿ ẗ: ẗ's diaeresis on t's lower top (gap 155 against 214, as the Regular's), Ǿ's line a note on removed private-use code points; approved as drawn (the designer, 2026-12-08), `proofs/2026-12/bold-verdict-letter-accent-2026-12-08.pdf` |
 | Bold `width` | 27 | punctuation and small signs (. , ! ' ‘ ’ ʼ ː ′) narrower than the Bold's usual gain: one decision |
 | Regular `stroke Latin lc lighter` | 13 | ǀ ǁ ǂ ʔ ʕ ʡ ʢ and g ƒ: the click and glottal letters' thin strokes |
 | `stroke other lc` / `uc lighter` | 6 + 4 | the old-style 3 5 7 8 and the lining 1 2 4 7 (with ℓ ℶ): with phase 4's review |
