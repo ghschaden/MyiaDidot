@@ -26,6 +26,13 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-08 The Italic's weight accepted as it is (the designer)
+  The Italic stays about 5 % lighter than the Regular; `make_italic.py`
+  WEIGHT is not raised, so nothing reaches the drawn letters. Phase 9's
+  first step (the Italic's colour alone) is closed by this decision; the
+  printed text pages after phase 8 still read the four styles' colour for
+  faults. No UFO or generator changes.
+
 2026-12-08 The Bold Italic's `verdict` family judged; ɸ's serifs made symmetric
   23 lines on 22 glyphs put on a sheet (proofs/2026-12/bi-verdict-2026-12-08.pdf,
   now with each line's figure and the glyph's drawn bottom and top:

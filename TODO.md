@@ -577,20 +577,14 @@ change to an Italic base.
 
 Model: Sonnet and the agents; the reading is the designer's.
 
-- [ ] The Italic's colour alone, a small printed sample of Regular and
-      Italic paragraphs at 9-12 pt (from `proofs/textpages.tex`): accept
-      the Italic about 5 % lighter or raise `make_italic.py` WEIGHT a step.
-      Decided 2026-11-22 to come before phase 5, so that phase 5 redrew on
-      the final weight; phase 5 had gone first (2026-11-10 to 11-16), so a
-      raise now has to reach the redrawn, drawn letters too: how, decided
-      with it.
 - [ ] Along phases 6-8: `make qa`, `make udhr` and the screen checks
       below rerun now and then, new findings only (no reading).
 - [ ] After phase 8, once: printed text pages (`proofs/textpages.tex`) at 9, 10, 11, 12 pt in
       the four styles, mixed roman/italic/bold paragraphs, in German,
       French, Greek, Russian, Vietnamese; read for colour between styles
-      (the Italic about 5 % lighter than the Regular: accept or raise
-      `make_italic.py` WEIGHT a step, on this evidence only).
+      (the Italic's weight is settled: accepted as is, 2026-12-08, the
+      designer; `make_italic.py` WEIGHT stays; this read is for the
+      other pairs and for faults).
 - [ ] Screen: `scripts/quality/smallsize.py` and hint_zones at 9-16 px
       on Windows (ClearType/DirectWrite) and FreeType; the remaining
       `hint-zones*.txt` entries have verdicts, so only new findings count.
