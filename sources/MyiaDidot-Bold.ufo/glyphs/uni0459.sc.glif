@@ -10,18 +10,12 @@
 			<point x="264" y="254"/>
 			<point x="325" y="216"/>
 			<point x="325" y="177" type="curve" smooth="yes"/>
-			<point x="325" y="151"/>
-			<point x="308" y="140"/>
-			<point x="289" y="121" type="curve" smooth="yes"/>
-			<point x="280" y="112"/>
-			<point x="281" y="96"/>
-			<point x="281" y="86" type="curve" smooth="yes"/>
-			<point x="281" y="81"/>
-			<point x="270" y="77"/>
-			<point x="263" y="73" type="curve" smooth="yes"/>
-			<point x="254" y="70"/>
-			<point x="248" y="67"/>
-			<point x="266" y="67" type="curve" smooth="yes"/>
+			<point x="325" y="147"/>
+			<point x="283" y="107"/>
+			<point x="257" y="92" type="curve" smooth="yes"/>
+			<point x="250" y="88"/>
+			<point x="240" y="67"/>
+			<point x="250" y="67" type="curve" smooth="yes"/>
 			<point x="324" y="67"/>
 			<point x="402" y="209"/>
 			<point x="426" y="325" type="curve" smooth="yes"/>
@@ -77,11 +71,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-03</string>
+				<string>2026-12-08</string>
 				<key>glyph</key>
-				<string>db4f4cc32774</string>
+				<string>698301ae6c29</string>
 				<key>review</key>
-				<string>proofs/2026-12/cross-cleanup-2026-12-03.pdf</string>
+				<string>proofs/2026-12/bold-smallcap-family-mends-2026-12-08.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>6b2b7dd38208</string>
+				<key>why</key>
+				<string>Bold smallcap family judged: ball pockets and the j.sc bar mended by hand (the designer)</string>
 			</dict>
 		</dict>
 	</lib>

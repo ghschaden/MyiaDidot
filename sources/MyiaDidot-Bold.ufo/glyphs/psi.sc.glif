@@ -35,16 +35,13 @@
 			<point x="1477" y="880"/>
 			<point x="1401" y="829"/>
 			<point x="1316" y="829" type="curve" smooth="yes"/>
-			<point x="1302" y="829"/>
-			<point x="1256" y="829"/>
-			<point x="1221" y="840" type="curve"/>
-			<point x="1245" y="885"/>
-			<point x="1224" y="872"/>
-			<point x="1224" y="905" type="curve" smooth="yes"/>
-			<point x="1224" y="923"/>
-			<point x="1240" y="937"/>
-			<point x="1232" y="937" type="curve" smooth="yes"/>
-			<point x="1216" y="937"/>
+			<point x="1270" y="829"/>
+			<point x="1224" y="850"/>
+			<point x="1224" y="895" type="curve" smooth="yes"/>
+			<point x="1224" y="920"/>
+			<point x="1222" y="946"/>
+			<point x="1208" y="946" type="curve" smooth="yes"/>
+			<point x="1194" y="946"/>
 			<point x="1175" y="860"/>
 			<point x="1170" y="728" type="curve" smooth="yes"/>
 			<point x="1162" y="519"/>
@@ -78,11 +75,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-20</string>
+				<string>2026-12-08</string>
 				<key>glyph</key>
-				<string>4e3a07b26d0e</string>
+				<string>e273d355e39a</string>
 				<key>review</key>
-				<string>proofs/2026-11/smallcap-overshoot-Bold-2026-11-20.pdf</string>
+				<string>proofs/2026-12/bold-smallcap-family-mends-2026-12-08.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>0ed907121e56</string>
+				<key>why</key>
+				<string>Bold smallcap family judged: ball pockets and the j.sc bar mended by hand (the designer)</string>
 			</dict>
 		</dict>
 	</lib>
