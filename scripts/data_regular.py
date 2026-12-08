@@ -110,7 +110,7 @@ RECIPES = [
     ("Ɔ", "mirror", "C", None),
     ("Ǝ", "mirror", "E", None),
     ("ɘ", "mirror", "e", None),
-    ("ɜ", "mirror", "epsilon", None),
+    ("ɜ", "mirror", "ɛ", None),
     # glottal stops and clicks
     # ʔ: the ?'s head on ı's stem and foot serif (derive.glottal_stem;
     # was the ? without its dot, 2026-11-24, on Old Standard's ?): the
@@ -486,13 +486,17 @@ RECIPES = [
     # Ʀ (yr): R's bowl and leg lowered on its full stem, the leg ending
     # below the baseline (as Charis and Libertinus draw it)
     ("Ʀ", "lower", "R", ("c", 200)),
-    # ɞ: ɜ without its terminals, closed on the left by a drawn C at the
-    # weight of ɜ's strokes, from its top stroke round to its bottom one,
-    # its inside meeting ɜ's middle point
-    ("ɞ", "attach", "ɜ", ("x", [(-BIG, 600, 400, BIG), (-BIG, -BIG, 400, 300)],
-                          [("curl", {"at": ("pt", 400, 824.5, 145), "dir": 180, "turn": "ccw",
-                                     "r": (226, 378.75), "sweep": 180, "ball": 70,
-                                     "t": (180, 145)}, (0, 0), (1, 1, 0, 0))])),
+    # ɞ: ɜ without its terminals (its arm kept), closed on the left by the
+    # left half of o, as wide as the designer chose (2026-12-08: o's half
+    # stretched 1.12, ɞ 1.02 of o; the references draw it 0.90 to 0.98 of
+    # their o), but moved, not stretched (a stretch made the stem 12 per
+    # cent darker): o's apexes (x 520) at 349, flat strips of the hairlines'
+    # own height to ɜ's apexes (top 372, bottom 360: between its outer and
+    # inner extremes, 368 and 376, 368 and 353), no kink at the joins
+    ("ɞ", "attach", "ɜ", ("x", [(-BIG, 520, 372, BIG), (-BIG, -BIG, 360, 400)],
+                          [("o", (-BIG, -BIG, 520, BIG), (520, 0), (1, 1, 349, 0)),
+                           ("rect", (348, 852, 373, 900), (0, 0), (1, 1, 0, 0)),
+                           ("rect", (348, -16, 361, 32), (0, 0), (1, 1, 0, 0))])),
     ("Ꞵ", "descend", "B", ("c", "p", "first")),
     ("ɤ", "enlarge", "gamma", ("o", "o", -16, 900)),
     ("Ɤ", "enlarge", "ɤ", ("o", "O")),
@@ -757,6 +761,8 @@ SPACING = {
     "ɚ": (0, -110), "ʂ": (-55, 0), "ʃ": (-145, -140), "ʒ": (145, 0), "ƴ": (0, 160),
     "Ɓ": (340, 0), "Ɗ": (340, 0), "Ƥ": (340, 0), "Ɦ": (340, 0), "Ƭ": (-235, 0), "Ƈ": (0, -125), "ƈ.sc": (0, -85), "Ƙ": (0, -105),
     "Ʀ": (0, -85), "Ʋ": (0, -80),
+    # ɞ: o's half out left of ɜ's advance, room made for it (lsb -95 -> 76)
+    "ɞ": (171, 0),
     # ɉ's bar out right as in Charis and Libertinus, ᵽ's across the bowl
     # standing out right as in Charis and Noto, Ɲ's hook grown left
     # (the designer, 2026-11-27, T12): room for both

@@ -26,6 +26,47 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-08 ɛ's arm shortened, ɜ made from ɛ, ɞ redesigned in all four styles
+  The designer, with candidates on sheets and the references (Charis,
+  Libertinus) beside. ɛ (Regular): the middle arm now ends at x 530, cut
+  off, 37 thick (was a long wedge to 660); the bowl's inside handle at its
+  node lengthened (102 to 130, at most 6 units of movement) and the arm's top
+  edge leaves it with the curvature the bowl arrives with (0.0019 each side:
+  there was a step, radius 330 against 650); recorded in
+  scripts/regular_open_e_arm.py. Greek ε is not changed; the Italic's ɛ stays
+  its alias. ɜ now mirrors ɛ (data_regular: advance 772 to 848), so ɝ ɞ ᵋ
+  ɛ.sc follow.
+  ɞ, Regular and Bold: o's left half, moved (not stretched: a stretch made
+  the stem 12 per cent darker) so its apexes meet ɜ's, with flat strips of
+  the hairline's own height between (ɜ's apexes lie at 368..376, the
+  Regular's first cut at 400 had put kinks of 3 to 6 degrees on the joins);
+  ɞ is 1.02 of o wide (the references 0.90 to 0.98) and its sidebearings o's
+  (advance 772 to 1019 in the Regular). The Bold's top cut at 421, between
+  the apexes' ranges, leaves no kink. A stem 1.11 darker than the kind's
+  (182 against 164) is o's own stem joined to ɜ's: accepted as drawn,
+  tests/data/quality.txt.
+  ɞ, Italic: the Italic's ɜ leans more than its o (apexes 356 against 203
+  apart), so no two parts met: o's left half scaled 1.12 sideways and sheared
+  by the missing lean onto ɜ's apexes, ɜ's arm scaled 0.8, the outline fitted
+  by redraw.py (18 nodes, gate: candidate), the lower-left curves outside and
+  inside and the 3 o'clock knee on the inside drawn by hand as one curve
+  each; marked drawn. ɞ is 1.10 of o wide (Libertinus Italic 1.16, Charis
+  0.99). The Bold Italic's own earlier drawing (an approved local one) was
+  released: it is now made from the Italic's by the stroker, and its three
+  entries in data_bold_italic.py gone.
+  Bold: the hand fixes of ᵋ (a handle behind its start on the arm's top edge,
+  a 3-unit bump node on its underside) and ɝ (three micro-curves with a 22
+  degree bend at the hook's root made one curve), both drawn. Exception lists
+  shrunk by 13 lines (curvature-Bold 3, glyph-lint-Italic 1, quality-Bold 5,
+  quality-BoldItalic 1, quality-Italic 1, quality 2 of ɞ) and one added
+  (quality.txt, ɞ's stroke, above). Shaping baselines accepted: 6308
+  strings of 2422321 (ɜ 772 to 848 and ɞ 772 to 1019, 3125 each, and
+  the marks over them); accepted glyphs ɛ ɛ.sc ᵋ (Bold), ɛ (Regular), ɜ ɝ ɞ
+  (Italic, Bold Italic) accepted anew.
+  Before and after, four styles: proofs/2026-12/open-e-ae-redesign-2026-12-08.pdf.
+  The Bold kerning pair Ʉ + c went from -14 to -61: the guard, clamped by the
+  old ɞ, is no longer.
+
 2026-12-08 The Bold's `ligature` family mended (6 lines, all fallen)
   fi f_j ffi f_f_j: the bridge from the f's crossbar into the serif of ı ȷ
   sloped a unit (884 to 883 and back) and kinked 2.6 degrees at both ends;

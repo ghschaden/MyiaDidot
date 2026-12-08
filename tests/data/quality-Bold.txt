@@ -98,11 +98,6 @@ uni0249.sc wobble 1              # 2026-12-07 derived again from j.sc (the drawn
 uni024C zone 1                   # reviewed 2026-12-08 by the designer, as the Regular draws it: 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 uni0251.sc step 2                # 2026-12-07 parent step, the Regular's construction, approved (the designer): 757,988 52 units aside; 776,2 34 units aside
 uni025A wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 939,567 22 degrees; 942,602 11 degrees
-uni025C stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 176 against 261 (0.67, lighter)
-uni025D stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 186 against 261 (0.71, lighter)
-uni025E base 1                   # derived-glyph checks added (scripts/quality/derived.py): 43% of uni025C kept (attach)
-uni025E stroke 1                 # Bold ɞ: own recipe at the Bold's weight (make_bold.py BOLD_RECIPES), counters open, advance that of ɜ as in the Regular: lc 225 against 261 (0.86, lighter)
-uni025E wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 0: 378,-9 5 degrees; 381,742 23 degrees; 386,742 5 degrees
 uni0260 zone 1                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: top -25 from 1496
 uni0262 step 1                   # reviewed 2026-12-07 by the designer, fine as it is: 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: 706,301 62 units aside
 uni0262 wobble 1                 # 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: 2 against 0: 792,839 95 degrees; 821,41 94 degrees

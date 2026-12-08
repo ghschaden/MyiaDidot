@@ -182,12 +182,15 @@ BOLD_RECIPES = {
                                      "sweep": 270, "ball": 60, "t": (150, 60), "lead": 35},
                             (0, 0), (1, 1, 0, 0)),
                            ("line", ((510, 200), (510, -330), 150), (0, 0), (1, 1, 0, 0))])),
-    # ɞ: the Regular's, its bowl met to the Bold ɜ's top stroke (821, 156
-    # thick at x=400), wider and lighter than o's stem so both counters stay open
-    "ɞ": ("attach", "ɜ", ("x", [(-10000, 600, 400, 10000), (-10000, -10000, 400, 300)],
-                          [("curl", {"at": ("pt", 400, 821, 156), "dir": 180, "turn": "ccw",
-                                     "r": (250, 375.5), "sweep": 180, "ball": 70, "t": (230, 156)},
-                            (0, 0), (1, 1, 0, 0))])),
+    # ɞ: the Regular's (2026-12-08), the Bold o's left half moved, not
+    # stretched, its apexes (x 581) at 405 so that ɞ is 1.02 of o as the
+    # Regular's, flat strips of the hairlines' height (56) to the Bold ɜ's
+    # apexes (top 421, bottom 416: at its outer extreme 424 and a little before the inner 432, which leaves no kink; the bottom between its extremes,
+    # 424 and 432, 424 and 408), no kink at the joins
+    "ɞ": ("attach", "ɜ", ("x", [(-10000, 520, 421, 10000), (-10000, -10000, 416, 400)],
+                          [("o", (-10000, -10000, 581, 10000), (581, 0), (1, 1, 405, 0)),
+                           ("rect", (404, 844, 422, 900), (0, 0), (1, 1, 0, 0)),
+                           ("rect", (404, -16, 417, 40), (0, 0), (1, 1, 0, 0))])),
     # ɾ: the Regular's, the Bold r's stem under the Bold f's hook, placed
     # by their own stems and tops (by the Regular's numbers f's stem stood
     # off r's; emboldened whole, its stem's right edge wobbled under r's

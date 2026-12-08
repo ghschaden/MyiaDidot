@@ -182,7 +182,6 @@ ITALIC_BOLD_REBUILD = {
     "uni0290": "ʐ: its own recipe (ITALIC_BOLD_RECIPES); emboldened, the hook's counter closed",
     "uni0291": "ʑ: its own recipe (ITALIC_BOLD_RECIPES); emboldened, the loop's counter closed",
     "uni0255": "ɕ: its own recipe (ITALIC_BOLD_RECIPES); emboldened, the loop's counter closed",
-    "uni025E": "ɞ: its own recipe (ITALIC_BOLD_RECIPES); emboldened, the junction swelled and the counters closed",
     "uni04B2": "Ҳ: the tail on the Bold Italic's X; the Italic's tail emboldened, a kink where it meets the serif",
     "uni0273": "ɳ: its own recipe (ITALIC_BOLD_RECIPES); emboldened, the descender too light, the leg pinched",
     # ɻ: kept whole until 2026-11-26 (a step on the stem's right side at the
@@ -892,12 +891,6 @@ ITALIC_BOLD_RECIPES = {
     # ɕ: the Italic's, its loop and tail at the Bold Italic's weight, c cut
     # at the tail, the loop alone the bottom (as ʑ)
     "ɕ": ("attach", "c", Stroke("c", 600, loop_c, across=True, pick=0, frame="x")),
-    # ɞ: the Italic's (ɜ closed by the left half of o), joined at x=440,
-    # where o's and ɜ's strokes meet at one height; the half 80 further left
-    # than there, so o's stem, twice as heavy, leaves the counters open (its
-    # side bearing given back in ITALIC_SIDEBEARINGS)
-    "ɞ": ("attach", "ɜ", ("x", [(-10000, 600, 440, 10000), (-10000, -10000, 440, 300)],
-                          [("o", (-10000, -10000, 560, 10000), (0, 0), (1, 1, -100, 0))])),
 }
 ITALIC_BOLD_KEEP_WHOLE = {
     "uni019D": "Ɲ: crumbs of the foot serif at the cut",
@@ -1007,7 +1000,7 @@ BOLD_ITALIC_CUT = BOLD_CUT - ITALIC_LOOSER
 ITALIC_CAPITAL_ROUNDS = {"O": (41, 41), "Q": (41, 41), "C": (41, 23), "G": (41, 32),
                          "D": (0, 41), "B": (0, 36), "P": (0, 46), "S": (36, 32)}
 # the Bold Italic's own (from the Italic)
-ITALIC_SIDEBEARINGS = {"uni025E": (100, 0),  # ɞ: its bowl widened leftward (ITALIC_BOLD_RECIPES)
+ITALIC_SIDEBEARINGS = {
                        # Ж/ж contour finishing moves the optical fit's rounded
                        # Bulgarian ж origin one unit left; retain its reviewed
                        # ink/anchor position and advance.
