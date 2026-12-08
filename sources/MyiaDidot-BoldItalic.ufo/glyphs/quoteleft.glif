@@ -12,16 +12,13 @@
 			<point x="575" y="1375"/>
 			<point x="445" y="1277"/>
 			<point x="445" y="1157" type="curve" smooth="yes"/>
-			<point x="445" y="1131"/>
-			<point x="450" y="1099"/>
-			<point x="470" y="1074" type="curve" smooth="yes"/>
-			<point x="482" y="1059"/>
-			<point x="477" y="1058"/>
+			<point x="445" y="1108"/>
+			<point x="474" y="1058"/>
 			<point x="502" y="1058" type="curve" smooth="yes"/>
 			<point x="585" y="1058"/>
 			<point x="657" y="1010"/>
 			<point x="657" y="932" type="curve" smooth="yes"/>
-			<point x="658" y="826"/>
+			<point x="657" y="826"/>
 			<point x="518" y="797"/>
 			<point x="468" y="797" type="curve" smooth="yes"/>
 			<point x="385" y="797"/>
@@ -30,6 +27,15 @@
 	</outline>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>8a8d14ddb62e</string>
+				<key>why</key>
+				<string>Bold Italic letter family judged: wobbles, extremes and edges mended by hand (Xi bar brackets, symmetric cross, split stripes, section from the Italic outline offset)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>

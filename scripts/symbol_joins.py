@@ -48,6 +48,8 @@ def trademark(font):
     """Fair the weighted T shoulders and parallelize M's two outer stems."""
     if font.info.styleName != "Bold Italic":
         return
+    if "org.myiadidot.drawn" in font["trademark"].lib:
+        return      # drawn by hand (2026-12-08): the repair below is for the stroked one
     # Whole-unit coordinates after the normal generated-style writer.
     changes = {
         # M: right edge of left hairline already follows the italic angle.

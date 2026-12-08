@@ -4,50 +4,59 @@
 	<advance width="1336"/>
 	<outline>
 		<contour>
-			<point x="1203" y="514" type="curve" smooth="yes"/>
-			<point x="1213" y="231"/>
-			<point x="969" y="0"/>
-			<point x="668" y="0" type="curve" smooth="yes"/>
-			<point x="371" y="0"/>
-			<point x="128" y="230"/>
-			<point x="120" y="512" type="curve" smooth="yes"/>
-			<point x="110" y="796"/>
-			<point x="355" y="1028"/>
-			<point x="656" y="1028" type="curve" smooth="yes"/>
-			<point x="953" y="1028"/>
-			<point x="1196" y="797"/>
+			<point x="1204" y="514" type="curve" smooth="yes"/>
+			<point x="1204" y="230"/>
+			<point x="961" y="0"/>
+			<point x="662" y="0" type="curve" smooth="yes"/>
+			<point x="363" y="0"/>
+			<point x="120" y="230"/>
+			<point x="120" y="514" type="curve" smooth="yes"/>
+			<point x="120" y="798"/>
+			<point x="363" y="1028"/>
+			<point x="662" y="1028" type="curve" smooth="yes"/>
+			<point x="961" y="1028"/>
+			<point x="1204" y="798"/>
 		</contour>
 		<contour>
-			<point x="1116" y="512" type="curve" smooth="yes"/>
-			<point x="1118" y="753"/>
-			<point x="909" y="948"/>
-			<point x="655" y="948" type="curve" smooth="yes"/>
-			<point x="401" y="948"/>
-			<point x="199" y="754"/>
-			<point x="208" y="514" type="curve" smooth="yes"/>
-			<point x="206" y="274"/>
-			<point x="415" y="79"/>
-			<point x="669" y="79" type="curve" smooth="yes"/>
-			<point x="922" y="79"/>
-			<point x="1125" y="272"/>
+			<point x="1118" y="514" type="curve" smooth="yes"/>
+			<point x="1118" y="755"/>
+			<point x="914" y="950"/>
+			<point x="662" y="950" type="curve" smooth="yes"/>
+			<point x="410" y="950"/>
+			<point x="206" y="755"/>
+			<point x="206" y="514" type="curve" smooth="yes"/>
+			<point x="206" y="273"/>
+			<point x="410" y="78"/>
+			<point x="662" y="78" type="curve" smooth="yes"/>
+			<point x="914" y="78"/>
+			<point x="1118" y="273"/>
 		</contour>
 		<contour>
-			<point x="324" y="256" type="line"/>
-			<point x="562" y="512" type="line"/>
-			<point x="328" y="769" type="line"/>
-			<point x="389" y="828" type="line"/>
-			<point x="662" y="571" type="line"/>
-			<point x="920" y="828" type="line"/>
-			<point x="999" y="771" type="line"/>
-			<point x="762" y="514" type="line"/>
-			<point x="995" y="257" type="line"/>
-			<point x="935" y="199" type="line"/>
-			<point x="661" y="456" type="line"/>
-			<point x="403" y="199" type="line"/>
+			<point x="338" y="251" type="line"/>
+			<point x="601" y="514" type="line"/>
+			<point x="338" y="777" type="line"/>
+			<point x="399" y="838" type="line"/>
+			<point x="662" y="575" type="line"/>
+			<point x="925" y="838" type="line"/>
+			<point x="986" y="777" type="line"/>
+			<point x="723" y="514" type="line"/>
+			<point x="986" y="251" type="line"/>
+			<point x="925" y="190" type="line"/>
+			<point x="662" y="453" type="line"/>
+			<point x="399" y="190" type="line"/>
 		</contour>
 	</outline>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-08</string>
+				<key>source</key>
+				<string>e243a7fbd8e2</string>
+				<key>why</key>
+				<string>Bold Italic letter family judged: wobbles, extremes and edges mended by hand (Xi bar brackets, symmetric cross, split stripes, section from the Italic outline offset)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>roman</string>
 		</dict>
