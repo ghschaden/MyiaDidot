@@ -26,6 +26,16 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-09 sc_feet.fillets(near=...): `close` mended to the bracket's own ends
+  `close` took range(j - 1, m + 1), so a fillet aimed at a stem's end also
+  matched the run below the stem's edge (the Bold Italic's ψ.sc lost its
+  whole left arm to it, 2026-12-07). Now range(j - 1, m). make generate:
+  26 Bold Italic glyphs (bracketright e.sc eogonek.sc f.sc gamma.sc i.sc
+  iogonek.sc l.sc pi.sc thorn.sc b.sc uni01DD.sc uni026A uni029F uni03DD.sc
+  uni0414 uni0426 uni0429 uni0431.sc uni0438.sc uni0446.sc uni0448.sc
+  uni0449.sc uni044C.sc uni045F.sc uni046A uni0491.sc) and the Italic's b.sc
+  moved by small nudges at the serif brackets; seen on a before/after sheet and approved by the designer.
+
 2026-12-09 The Bold Italic's `parent recipe slant` lines judged; 15 lines on 15 glyphs, the designer's notes mended
   The 15 lines (Ƈ Ɠ Ɣ ƴ ƹ Ǥ Ȼ ɢ ɦ ɯ ɲ ʋ ʛ ү ұ) approved as drawn, on
   proofs/2026-12/bolditalic-parent-recipe-slant-2026-12-09.pdf. The designer's

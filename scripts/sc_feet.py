@@ -70,7 +70,7 @@ def fillets(glyph, near=None, reach=0, stroke=None):
 
     def close(seq, j, m):
         x, y, r = near
-        return any(math.dist((seq[k % len(seq)].x, seq[k % len(seq)].y), (x, y)) < r for k in range(j - 1, m + 1))
+        return any(math.dist((seq[k % len(seq)].x, seq[k % len(seq)].y), (x, y)) < r for k in range(j - 1, m))
 
     for contour in glyph.contours:
         P = contour.points
