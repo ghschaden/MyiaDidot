@@ -80,7 +80,9 @@ ROMAN_GLYPHS = {"a.ipa"}
 # top: ℓ, a script letter, leaned twice the Regular's when sloped again
 # (24.4 degrees to the Regular's 10.3; the references' italic ℓ 1.9 to 15.8,
 # Charis and Noto Serif the same as their roman's; 2026-12-03)
-SLOPED_IN_ROMAN = {0x2113: 0}
+# 𝑙 (U+1D459, 10.2 degrees in the Regular) takes a third of the slant on top:
+# 15.2 degrees in all, level with l (it measured 24.3, 2026-12-09)
+SLOPED_IN_ROMAN = {0x2113: 0, 0x1D459: 0.33}
 
 LETTERS = {"₨": "Rs"}  # signs that are letters side by side
 # ... closer by this much, joined: R's leg runs out into the ball of s

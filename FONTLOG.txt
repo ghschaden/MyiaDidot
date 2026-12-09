@@ -26,6 +26,41 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-09 The Bold Italic's `parent letter slant` lines judged; 𝑙 mended
+  26 lines on 26 glyphs put on a sheet
+  (proofs/2026-12/bolditalic-parent-letter-slant-2026-12-09.pdf); the
+  designer approved all but 𝑙 (U+1D459), which leaned 24.3 degrees in the
+  Italic and 24.7 in the Bold Italic against 15.2: the Regular's 𝑙 is already
+  sloped (10.2 degrees) and make_italic sheared it by the full slant on top, as
+  it did ℓ until 2026-12-03. data_italic.SLOPED_IN_ROMAN gives it a third of
+  the slant on top (0x1D459: 0.33): 15.1 degrees in the Italic, level with l.
+  The Regular's foot handle at 227,150 sits 5.5 degrees off the stem, which
+  the shear carried as a kink finding in the Italic; its handle moved along
+  the stem by hand (190,64 to 182,66) and the glyph marked drawn
+  (scripts/drawn.py). The Italic's and Bold Italic's quality lists lost 𝑙's
+  slant lines and the Bold Italic's wobble line. The Bold Italic's 𝑙 gained a 5.5-unit
+  bend where the stem's right edge runs into the foot: its two handles there
+  set along the stem by hand and marked drawn (the old bend line at 406,165
+  went from tests/data/stem-lines-BoldItalic.txt). Shaping: the Italic's
+  the Italic: kerning of four pairs of 𝑙 (! : ; ]); the Bold Italic's 𝑙 advance 665 to 667 and the kerning of five
+  pairs of 𝑙 (! ; ] ª ⁰), 3124 strings, accepted. Left of
+  the `parent` family: `letter zone` onwards.
+
+2026-12-09 The Bold Italic's `parent letter stroke` lines judged; five glyphs mended
+  34 lines on 34 glyphs put on a sheet
+  (proofs/2026-12/bolditalic-parent-letter-stroke-2026-12-09.pdf); the
+  designer approved all but these (all marked drawn where the style is
+  generated): tbar's two bars centred on the stem in all four styles (the
+  bars' ends moved left, 21 and 22 units in the Regular and Bold, 44 and 38
+  in the Italic, as t's of 2026-11-20; the Bold Italic follows the Italic);
+  the Regular's and Bold's 𝔖 given the pen's tips for its round ends, like the
+  other Fraktur (the Bold made again from the Regular, its node tidy of
+  2026-12-06 lost with the balls); the Bold Italic's 𝔭 lost the knee where the
+  bowl's top edge meets the stem (three nodes of a notch removed); the Bold
+  Italic's ϟ lost the outcrop at its middle-left tip (one curve into the
+  stem's edge). The Regular's quality list lost 𝔖's kink line. Left of the
+  `parent` family: `letter slant` onwards.
+
 2026-12-09 Ƒ and ƒ.sc hooks checked against the upright ƒ: kept as they are
   Both come from the `hook` recipe (data_regular.py) and drop straight into a
   J-like curl with a plain teardrop ball, where ƒ's tail sweeps and ends in
