@@ -8,6 +8,7 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 import math
 
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS
+from data_italic import run_j_loop_low
 from data_regular import lari
 from recipe_bands import BIG, Graft, Lines, Run, RunOn, Stroke, Tail
 
@@ -251,6 +252,7 @@ CURL_ARM = {"r": (215, 195), "sweep": 190, "ball": 122}
 CURL_LOW = {"r": (185, 165), "sweep": 190, "ball": 90}
 # the Cyrillic descenders' Tail (Қ Җ җ ң, below): turning left from -150,
 # the ball half the stroke, on the curl's parametric angle
+BI_J_LOOP = (190, 165)
 BI_DESC = {"turn": "cw", "start": -150, "ball_of": 0.5, "normal": False}
 
 
@@ -547,7 +549,9 @@ ITALIC_BOLD_RECIPES = {
     # Bold Italic's wider stem the Italic's end (580,-110) stood out only a
     # few units past the stem ("it kind of sticks out, but not very
     # saliently", 2026-11-26); as heavy as emboldened
-    "ʝ": ("attach", "j", ("x", [], [("line", ((-20, -400), (660, -71), 50 + AY), (0, 0), (1, 1, 0, 0))])),
+    # (2026-12-09, the designer: as the capital) the Italic's new ʝ: j's stem at
+    # its full width into Ʝ's loop below the baseline, the stroke across it
+    "ʝ": ("attach", "j", Run("j", -4, lambda l, r, t: run_j_loop_low(l, r, t, BI_J_LOOP), frame="c")),
     # ʝ.sc: likewise (the designer, 2026-11-30: "the final stroke after
     # the hook should be longer"): emboldened from the Italic's draft, the
     # widened stem left its tail 10 units out (Ʝ's 58); its square end run

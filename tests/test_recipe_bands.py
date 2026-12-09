@@ -205,6 +205,7 @@ def test_graft_on_its_stem(italic, bold_italic, style, ch):
 # the run-on, the left edge's expected move in (its recipe's taper there)
 RUNS = {("Italic", "Ꞵ"): (400, -100, 21 * 210 / 590), ("Italic", "Ʝ"): (800, 380, 0),
         ("Italic", "ƃ"): (1100, 1430, 0), ("Italic", "ʄ"): (300, 900, 0),
+        ("Italic", "ʝ"): (300, -74, 0), ("BoldItalic", "ʝ"): (300, -74, 0),  # (Ʝ's loop 454 lower; 2026-12-09)
         ("BoldItalic", "Ꞵ"): (400, -100, 0), ("BoldItalic", "Ʝ"): (800, 380, 0),  # (Ʝ emboldened whole)
         ("BoldItalic", "ƃ"): (1200, 1430, 0)}  # (ƃ from the Italic's recipe; its ʄ is drawn)
 

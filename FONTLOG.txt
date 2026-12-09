@@ -26,6 +26,29 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-09 The Bold Italic's `parent recipe stroke` lines judged; ʝ made as Ʝ in all four styles, Bold Italic җ mended, 18 approved
+  20 lines on 20 glyphs put on a sheet
+  (proofs/2026-12/bolditalic-parent-recipe-stroke-2026-12-09.pdf, made with
+  scripts/pair_sheet.py), each against its Italic parent. Approved as they
+  are: all but ʝ and җ. ʝ (the designer: like the capitals with a loop
+  below): j's stem at its full width runs into Ʝ's loop under the baseline,
+  the stroke crossing it, in the Regular (data_regular, derive --redraft),
+  the Italic (data_italic.run_j_loop_low), the Bold (data_bold) and the Bold
+  Italic (its own loop radii BI_J_LOOP 190, 165: with the Italic's the
+  counter's left wall had an inflection and a 15-degree wobble). Advances
+  now 524, 604, 698, 567 (were 571, 582, 631, 630 in the order Regular,
+  Italic, Bold, Bold Italic as read by the golden cases). The Italic's
+  counter had a knee on its right wall (the loop's inner edge meeting the
+  stem's leaning edge in a 29-degree corner): redrawn by hand as one smooth
+  curve, marked drawn. Bold Italic җ: a 3-unit hairline spike cut into the
+  right leg's edge at its foot (1075,-140 to 903,-155) removed by hand,
+  marked drawn (lead=0 in the recipe removed it but shrank the whole tail).
+  Shaping: 3124 strings differ per style, all by ʝ's advance; in the Bold 7
+  more, ḇ before a j-like letter 21 wider (the kerning classes recomputed).
+  The Bold's ʝ width, 1.33 of the Regular's (its stroke leaves 325 right of
+  the stem as Ʝ's does, the Regular's 206), is accepted in quality-Bold.
+  Left: the `parent kept stroke` lines.
+
 2026-12-09 The Bold Italic's `parent recipe zone` lines judged; ʊ mended, 12 approved as drawn
   13 lines on 13 glyphs put on a sheet
   (proofs/2026-12/bolditalic-parent-recipe-zone-2026-12-09.pdf, made with the

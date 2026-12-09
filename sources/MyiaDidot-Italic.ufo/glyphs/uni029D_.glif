@@ -1,20 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni029D" format="2">
 	<unicode hex="029D"/>
-	<advance width="582"/>
+	<advance width="604"/>
 	<outline>
 		<contour>
-			<point x="-213" y="-316" type="curve" smooth="yes"/>
-			<point x="-213" y="-239"/>
-			<point x="-152" y="-184"/>
-			<point x="-89" y="-184" type="curve" smooth="yes"/>
-			<point x="-54" y="-184"/>
-			<point x="-9" y="-203"/>
-			<point x="-9" y="-260" type="curve"/>
-			<point x="170" y="-183" type="line"/>
-			<point x="182" y="-130"/>
-			<point x="190" y="-79"/>
-			<point x="201" y="-41" type="curve" smooth="yes"/>
+			<point x="211" y="-4" type="line"/>
 			<point x="383" y="616" type="line" smooth="yes"/>
 			<point x="396" y="663"/>
 			<point x="411" y="718"/>
@@ -35,24 +25,23 @@
 			<point x="543" y="702"/>
 			<point x="531" y="629"/>
 			<point x="521" y="593" type="curve" smooth="yes"/>
-			<point x="331" y="-89" type="line" smooth="yes"/>
-			<point x="328" y="-100"/>
-			<point x="326" y="-108"/>
-			<point x="322" y="-118" type="curve"/>
-			<point x="408" y="-81" type="line"/>
-			<point x="420" y="-139" type="line"/>
-			<point x="292" y="-193" type="line"/>
-			<point x="226" y="-335"/>
-			<point x="106" y="-481"/>
-			<point x="-42" y="-481" type="curve" smooth="yes"/>
-			<point x="-114" y="-481"/>
-			<point x="-164" y="-445"/>
-			<point x="-190" y="-399" type="curve"/>
-			<point x="-259" y="-429" type="line"/>
-			<point x="-271" y="-371" type="line"/>
-			<point x="-210" y="-346" type="line"/>
-			<point x="-212" y="-336"/>
-			<point x="-213" y="-327"/>
+			<point x="355" y="-4" type="line"/>
+			<point x="288" y="-249" type="line"/>
+			<point x="369" y="-410" type="line"/>
+			<point x="318" y="-448" type="line"/>
+			<point x="245" y="-366" type="line"/>
+			<point x="196" y="-433"/>
+			<point x="95" y="-482"/>
+			<point x="-10" y="-482" type="curve" smooth="yes"/>
+			<point x="-140" y="-482"/>
+			<point x="-225" y="-407"/>
+			<point x="-200" y="-315" type="curve" smooth="yes"/>
+			<point x="-175" y="-223"/>
+			<point x="-49" y="-148"/>
+			<point x="81" y="-148" type="curve" smooth="yes"/>
+			<point x="113" y="-148"/>
+			<point x="142" y="-153"/>
+			<point x="168" y="-161" type="curve"/>
 		</contour>
 		<contour>
 			<point x="419" y="1358" type="curve" smooth="yes"/>
@@ -69,16 +58,24 @@
 			<point x="401" y="1292"/>
 		</contour>
 		<contour>
-			<point x="-79" y="-352" type="line"/>
-			<point x="-85" y="-359"/>
-			<point x="-88" y="-368"/>
-			<point x="-88" y="-380" type="curve" smooth="yes"/>
-			<point x="-88" y="-429"/>
-			<point x="-55" y="-434"/>
-			<point x="-30" y="-434" type="curve" smooth="yes"/>
-			<point x="73" y="-434"/>
-			<point x="122" y="-350"/>
-			<point x="152" y="-253" type="curve"/>
+			<point x="126" y="-315" type="curve" smooth="yes"/>
+			<point x="130" y="-300"/>
+			<point x="132" y="-290"/>
+			<point x="132" y="-275" type="curve" smooth="yes"/>
+			<point x="132" y="-228"/>
+			<point x="108" y="-194"/>
+			<point x="68" y="-194" type="curve" smooth="yes"/>
+			<point x="18" y="-194"/>
+			<point x="-37" y="-248"/>
+			<point x="-56" y="-315" type="curve" smooth="yes"/>
+			<point x="-60" y="-329"/>
+			<point x="-61" y="-343"/>
+			<point x="-61" y="-356" type="curve" smooth="yes"/>
+			<point x="-61" y="-403"/>
+			<point x="-37" y="-436"/>
+			<point x="2" y="-436" type="curve" smooth="yes"/>
+			<point x="52" y="-436"/>
+			<point x="108" y="-382"/>
 		</contour>
 	</outline>
 	<lib>
@@ -86,16 +83,25 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-02</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>ccb7658f9dd2</string>
+				<string>591861bc378b</string>
 				<key>review</key>
-				<string>proofs/2026-12/unsplit-everywhere-2026-12-02.pdf</string>
+				<string>proofs/2026-12/jota-loop-four-styles-2026-12-09.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>646523244cda</string>
+				<key>why</key>
+				<string>the counter's right wall: a 29-degree knee where the loop's inner edge meets the stem's leaning edge, made one smooth curve by hand</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
-			<string>derived</string>
+			<string>drawn</string>
 		</dict>
 	</lib>
 </glyph>

@@ -447,7 +447,15 @@ RECIPES = [
     ("Ϗ", "attach", "K", ("c", [(850, -BIG, BIG, 200)],
                           [("uni0237", (-BIG, -BIG, BIG, 300), (320, -150),
                             (216 / 164, 216 / 164, 1159.5, 200, 35.6))], 1598)),
-    ("ʝ", "attach", "j", ("x", [], [("line", ((-40, -520), (560, -170), 50), (0, 0), (1, 1, 0, 0))])),
+    # ʝ (2026-12-09, the designer: as the capital): Ʝ's loop drawn on j's stem
+    # (238-402 in this frame), 600 lower (its bottom where j's hook ended,
+    # -28 -> -628): the stem at its full width into the loop, the stroke
+    # across it
+    ("ʝ", "attach", "j", ("c", [(-BIG, -BIG, BIG, -180)],
+                          [("rect", (238, -450, 402, -120), (0, 0), (1, 1, 0, 0)),
+                           ("curl", {"at": ("pt", 320, -439, 164), "dir": 270, "turn": "cw", "r": (189, 167),
+                                     "sweep": 320, "ball": "end", "t": (164, 44)}, (0, 0), (1, 1, 0, 0)),
+                           ("poly", [(229, -377), (323, -287), (526, -549), (480, -593)], (0, 0), (1, 1, 0, 0))])),
     # Ʝ (2026-11-27, T12, the designer, as Charis and Noto): one stroke, J's
     # stem running down into a loop on its left (curling down, up the left,
     # over the top) and on down to the right as a straight stroke crossing

@@ -143,7 +143,14 @@ BOLD_RECIPES = {
     # ǥ: bar on drawn Bold g (2026-12-04) with Bold overhang (75, 85) clearing its step and short-bar review note
     "ǥ": ("bar", "g", ("x", -340, "all", (75, 85))),
     # ʝ: Bold hairline diagonal (59 u) on Bold j with rounded ball (2026-12-04), matching Bold overhang
-    "ʝ": ("attach", "j", ("x", [], [("line", ((-40, -540), (600, -175), 59), (0, 0), (1, 1, 0, 0))])),
+    # (2026-12-09, the designer: as the capital) Ʝ's loop on the Bold j's stem
+    # (226-486 in rederive's frame, 19 right of the saved font), 600 lower than the capital's: the stem at its
+    # full width into the loop, the stroke across it
+    "ʝ": ("attach", "j", ("c", [(-10000, -10000, 10000, -180)],
+                          [("rect", (226, -429, 486, -160), (0, 0), (1, 1, 0, 0)),
+                           ("curl", {"at": ("pt", 356, -429, 260), "dir": 270, "turn": "cw", "r": (208, 169),
+                                     "sweep": 312, "ball": "end", "t": (260, 60), "lead": 0}, (0, 0), (1, 1, 0, 0)),
+                           ("poly", [(231, -380), (343, -226), (681, -532), (625, -610)], (0, 0), (1, 1, 0, 0))])),
     # ʂ: on drawn Bold s (2026-12-04), cut box top lowered 360 -> 330 below s's spine to avoid a corner stub
     "ʂ": ("attach", "s", ("x", [(-10000, -10000, 420, 330)], [
         ("curl", {"at": ("pt", 420, 8, 56), "dir": 180, "turn": "ccw", "r": (200, 100), "sweep": 90, "ball": 40, "t": (214, 56)}, (0, 0), (1, 1, 0, 0)),

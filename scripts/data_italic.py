@@ -224,6 +224,19 @@ def run_j_loop(l, r, t):
              ("poly", [(l + 11, 193), (l + 93, 271), (l + 268, 44), (l + 228, 6)], (0, 0), (1, 1, 0, 0))])
 
 
+def run_j_loop_low(l, r, t, radii=(163, 144)):
+    """ʝ: Ʝ's loop under j's stem, the whole of run_j_loop's drawing 454 lower
+    (its bottom where j's hook ends, -27 -> -481): the stem at its full
+    width into the loop, the stroke across it ending where the hook did"""
+    dy = -454
+    return ([(-10000, -10000, 10000, 450 + dy)],
+            [("rect", (l, 139 + dy, r, 450 + dy), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", (l + r) / 2, 139 + dy, t), "dir": 270, "turn": "cw",
+                       "r": radii, "sweep": 324, "ball": "end", "t": (t, 36), "lead": 0}, (0, 0), (1, 1, 0, 0)),
+             ("poly", [(l + 11, 193 + dy), (l + 93, 271 + dy), (l + 268, 44 + dy), (l + 228, 6 + dy)],
+              (0, 0), (1, 1, 0, 0))])
+
+
 def run_dotless_j_hook(l, r, t):
     """ʄ: ɟ's stem (its entry stroke cut away) rising and curling over
     like f's, its bar centred on the stem (the stem's edges as copied)"""
@@ -742,7 +755,9 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # (36 stood 46, a step on both edges, the designer)
                   "ʂ": ("attach", "s", Stroke("s", 435, hook_s, across=True, pick=0, frame="x")),
                   # the stroke across the tail higher, where the tail is
-                  "ʝ": ("attach", "j", ("x", [], [("line", ((-20, -400), (580, -110), 50), (0, 0), (1, 1, 0, 0))])),
+                  # ʝ (2026-12-09, the designer: as the capital): j's stem at its full
+                  # width into Ʝ's loop below the baseline, the stroke across it
+                  "ʝ": ("attach", "j", Run("j", -4, run_j_loop_low, frame="c")),
                   # l on a straight stem to the baseline, Old Standard's ʒ beside
                   # it (as the Regular's): its entry stroke cut, its top bar
                   # run on to the stem, its diagonal and bowl clear of it

@@ -86,6 +86,7 @@ from data_bold import (
 )
 from data_bold_italic import (
     BI_DESC,  # noqa: F401  (the descenders' Tail bands, read through ITALIC_BOLD_RECIPES)
+    BI_J_LOOP,  # noqa: F401  (ʝ's loop radii, read through ITALIC_BOLD_RECIPES)
     BOLD_ITALIC_CUT,
     BOLD_ITALIC_CUT_GREEK,
     BOLD_ITALIC_FIGURE_SIDES,  # noqa: F401  (read by space_figures.py)
