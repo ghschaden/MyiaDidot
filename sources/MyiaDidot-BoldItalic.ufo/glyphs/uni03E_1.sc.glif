@@ -3,10 +3,10 @@
 	<advance width="1127"/>
 	<outline>
 		<contour>
-			<point x="108" y="374" type="line"/>
-			<point x="651" y="740" type="line"/>
-			<point x="591" y="847"/>
-			<point x="530" y="934"/>
+			<point x="110" y="378" type="line"/>
+			<point x="648" y="746" type="line"/>
+			<point x="589" y="850"/>
+			<point x="527" y="934"/>
 			<point x="382" y="934" type="curve" smooth="yes"/>
 			<point x="359" y="934"/>
 			<point x="278" y="932"/>
@@ -23,7 +23,7 @@
 			<point x="148" y="805" type="curve" smooth="yes"/>
 			<point x="148" y="841"/>
 			<point x="152" y="862"/>
-			<point x="152" y="865" type="curve" smooth="yes"/>
+			<point x="152" y="865" type="curve"/>
 			<point x="178" y="1025"/>
 			<point x="341" y="1061"/>
 			<point x="471" y="1061" type="curve" smooth="yes"/>
@@ -54,20 +54,19 @@
 			<point x="571" y="52"/>
 			<point x="583" y="38"/>
 			<point x="649" y="38" type="curve" smooth="yes"/>
-			<point x="748" y="38"/>
-			<point x="812" y="94"/>
-			<point x="828" y="190" type="curve" smooth="yes"/>
-			<point x="834" y="227"/>
-			<point x="810" y="282"/>
-			<point x="810" y="324" type="curve" smooth="yes"/>
-			<point x="810" y="397"/>
-			<point x="798" y="471"/>
-			<point x="774" y="533" type="curve"/>
-			<point x="252" y="191" type="line"/>
-			<point x="203" y="252" type="line"/>
-			<point x="713" y="603" type="line"/>
-			<point x="681" y="684" type="line"/>
-			<point x="152" y="322" type="line"/>
+			<point x="745" y="38"/>
+			<point x="824" y="138"/>
+			<point x="824" y="260" type="curve" smooth="yes"/>
+			<point x="824" y="328"/>
+			<point x="789" y="435"/>
+			<point x="748" y="534" type="curve"/>
+			<point x="241" y="186" type="line"/>
+			<point x="200" y="246" type="line"/>
+			<point x="720" y="601" type="line"/>
+			<point x="706" y="631"/>
+			<point x="693" y="658"/>
+			<point x="681" y="682" type="curve"/>
+			<point x="150" y="318" type="line"/>
 		</contour>
 	</outline>
 	<lib>
@@ -75,11 +74,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-23</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>b01800ea84f8</string>
+				<string>628cda5902a7</string>
 				<key>review</key>
-				<string>docs/claude/longtail.md</string>
+				<string>proofs/2026-12/bolditalic-smallcap-family-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>6500a2b857c4</string>
+				<key>why</key>
+				<string>ϡ.sc: the C part's inner curve one clean curve, two identical slashes added after; ϗ.sc: the foot's right serif the left one reflected; smallcap-family review</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

@@ -37,19 +37,18 @@
 			<point x="418" y="244" type="curve"/>
 		</contour>
 		<contour>
-			<point x="399" y="179" type="curve" smooth="yes"/>
-			<point x="391" y="179"/>
-			<point x="359" y="115"/>
-			<point x="356" y="103" type="curve"/>
-			<point x="355" y="95"/>
-			<point x="345" y="27"/>
-			<point x="357" y="27" type="curve" smooth="yes"/>
-			<point x="370" y="27"/>
-			<point x="397" y="94"/>
-			<point x="400" y="103" type="curve" smooth="yes"/>
-			<point x="404" y="117" type="line"/>
-			<point x="406" y="123"/>
-			<point x="407" y="179"/>
+			<point x="421" y="80"/>
+			<point x="421" y="129" type="curve" smooth="yes"/>
+			<point x="421" y="158"/>
+			<point x="410" y="178"/>
+			<point x="394" y="178" type="curve" smooth="yes"/>
+			<point x="367" y="178"/>
+			<point x="339" y="128"/>
+			<point x="339" y="79" type="curve" smooth="yes"/>
+			<point x="339" y="50"/>
+			<point x="350" y="30"/>
+			<point x="366" y="30" type="curve" smooth="yes"/>
+			<point x="393" y="30"/>
 		</contour>
 	</outline>
 	<anchor name="Top" x="762" y="1156"/>
@@ -64,11 +63,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-02</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>0da1d38fe148</string>
+				<string>f96771a12273</string>
 				<key>review</key>
-				<string>proofs/2026-12/unsplit-everywhere-2026-12-02.pdf</string>
+				<string>proofs/2026-12/bolditalic-smallcap-family-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>72bb3ad94bca</string>
+				<key>why</key>
+				<string>ϲ.sc's and ϡ.sc's inner curves redrawn round (ϡ's two slashes one weight), ʝ.sc's slit an oval, ϗ.sc's tail bump removed; smallcap-family review</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

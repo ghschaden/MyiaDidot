@@ -3,6 +3,33 @@
 	<advance width="1203"/>
 	<outline>
 		<contour>
+			<point x="636" y="-279" type="line" smooth="yes"/>
+			<point x="629" y="-285"/>
+			<point x="613" y="-295"/>
+			<point x="611" y="-302" type="curve" smooth="yes"/>
+			<point x="608" y="-311"/>
+			<point x="617" y="-326"/>
+			<point x="620" y="-331" type="curve" smooth="yes"/>
+			<point x="635" y="-352" type="line"/>
+			<point x="576" y="-410" type="line"/>
+			<point x="386" y="-175" type="line"/>
+			<point x="465" y="-128" type="line"/>
+			<point x="481" y="-148" type="line" smooth="yes"/>
+			<point x="485" y="-153"/>
+			<point x="497" y="-165"/>
+			<point x="506" y="-165" type="curve" smooth="yes"/>
+			<point x="514" y="-165"/>
+			<point x="528" y="-152"/>
+			<point x="535" y="-147" type="curve" smooth="yes"/>
+			<point x="782" y="47" type="line"/>
+			<point x="554" y="516" type="line"/>
+			<point x="491" y="471" type="line"/>
+			<point x="388" y="106" type="line" smooth="yes"/>
+			<point x="381" y="81"/>
+			<point x="400" y="69"/>
+			<point x="412" y="69" type="curve" smooth="yes"/>
+			<point x="502" y="69" type="line"/>
+			<point x="481" y="0" type="line"/>
 			<point x="-59" y="0" type="line"/>
 			<point x="-38" y="69" type="line"/>
 			<point x="46" y="69" type="line" smooth="yes"/>
@@ -47,33 +74,6 @@
 			<point x="1056" y="877" type="curve" smooth="yes"/>
 			<point x="733" y="630" type="line"/>
 			<point x="1036" y="21" type="line"/>
-			<point x="650" y="-273" type="line"/>
-			<point x="638" y="-271"/>
-			<point x="626" y="-280"/>
-			<point x="626" y="-289" type="curve"/>
-			<point x="624" y="-297"/>
-			<point x="617" y="-315"/>
-			<point x="620" y="-320" type="curve"/>
-			<point x="649" y="-361" type="line"/>
-			<point x="576" y="-410" type="line"/>
-			<point x="386" y="-175" type="line"/>
-			<point x="465" y="-128" type="line"/>
-			<point x="481" y="-148" type="line" smooth="yes"/>
-			<point x="485" y="-153"/>
-			<point x="497" y="-165"/>
-			<point x="506" y="-165" type="curve" smooth="yes"/>
-			<point x="514" y="-165"/>
-			<point x="528" y="-152"/>
-			<point x="535" y="-147" type="curve" smooth="yes"/>
-			<point x="782" y="47" type="line"/>
-			<point x="554" y="516" type="line"/>
-			<point x="491" y="471" type="line"/>
-			<point x="388" y="106" type="line" smooth="yes"/>
-			<point x="381" y="81"/>
-			<point x="400" y="69"/>
-			<point x="412" y="69" type="curve" smooth="yes"/>
-			<point x="502" y="69" type="line"/>
-			<point x="481" y="0" type="line"/>
 		</contour>
 	</outline>
 	<anchor name="Top" x="756" y="1156"/>
@@ -89,11 +89,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-03</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>dec3e938b944</string>
+				<string>61995affe8b2</string>
 				<key>review</key>
-				<string>proofs/2026-12/bi-accepted-moved-2026-12-03.pdf</string>
+				<string>proofs/2026-12/bolditalic-smallcap-family-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>c2251d69beb4</string>
+				<key>why</key>
+				<string>ϡ.sc: the C part's inner curve one clean curve, two identical slashes added after; ϗ.sc: the foot's right serif the left one reflected; smallcap-family review</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>
