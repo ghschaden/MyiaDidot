@@ -39,10 +39,7 @@
 			<point x="497" y="1119" type="line"/>
 			<point x="488" y="1041"/>
 			<point x="611" y="855"/>
-			<point x="639" y="855" type="curve" smooth="yes"/>
-			<point x="643" y="855"/>
-			<point x="645" y="859"/>
-			<point x="645" y="867" type="curve"/>
+			<point x="645" y="867" type="curve" smooth="yes"/>
 			<point x="695" y="885"/>
 			<point x="933" y="1001"/>
 			<point x="960" y="1001" type="curve" smooth="yes"/>
@@ -96,6 +93,15 @@
 	</outline>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>26383923abe8</string>
+				<key>why</key>
+				<string>parent letter stroke review (the designer, 2026-12-09): the knee where the bowl's top edge meets the stem mended (three nodes of a notch removed)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>sloped roman</string>
 		</dict>
