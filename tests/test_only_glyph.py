@@ -24,7 +24,8 @@ def shape(font, glyph):
 
 
 @pytest.mark.skipif(not FRAME.exists(), reason="no frame dump (one full make_bold run)")
-@pytest.mark.parametrize("ch", ["Ƈ", "Ɠ"])
+# Ɠ left out 2026-12-09: its neck was thickened by hand (drawn), so the recipe no longer makes it
+@pytest.mark.parametrize("ch", ["Ƈ"])
 def test_matches_saved(ch):
     import only_glyph
 

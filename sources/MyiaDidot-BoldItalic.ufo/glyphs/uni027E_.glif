@@ -5,7 +5,8 @@
 	<outline>
 		<contour>
 			<point x="353" y="57" type="line"/>
-			<point x="351" y="0" type="line"/>
+			<point x="408" y="57" type="line"/>
+			<point x="396" y="0" type="line"/>
 			<point x="-6" y="0" type="line"/>
 			<point x="11" y="57" type="line"/>
 			<point x="63" y="57" type="line"/>
@@ -47,14 +48,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-26</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>e15598d84ef8</string>
+				<string>7e54ec94b58c</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-step-a-followers-2026-11-26.pdf</string>
+				<string>proofs/2026-12/bolditalic-parent-step-mends-2026-12-09.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>8fd66547bcd4</string>
+				<key>why</key>
+				<string>right foot serif added (designer, 2026-12-09): flat top 55 wide, as the Italic's</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>

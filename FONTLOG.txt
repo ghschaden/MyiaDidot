@@ -26,6 +26,17 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-09 The Bold Italic's `parent` step, kink, style, extreme and smooth lines judged; ɾ ᵳ ₹ mended
+  The 9 glyphs (ɾ ᵳ ₹ Ɑ ƙ ʃ € ɸ ℵ) on
+  proofs/2026-12/bolditalic-parent-step-kink-2026-12-09.pdf; Ɑ ƙ ʃ € ɸ ℵ
+  approved as drawn. The designer's notes mended, after-sheet
+  proofs/2026-12/bolditalic-parent-step-mends-2026-12-09.pdf: ɾ (Bold Italic)
+  got its right foot serif, flat top 55 wide as the left one, by hand and
+  marked drawn; ᵳ follows it. ₹: the spike of the leg's top above the bowl's
+  lower bar cut off in the Regular (the leg now ends flat at the bar's top),
+  so the leg is one shape with the bowl in all four styles. tests/test_only_glyph.py:
+  Ɠ left out (its neck was thickened by hand, so the recipe no longer makes it).
+
 2026-12-09 sc_feet.fillets(near=...): `close` mended to the bracket's own ends
   `close` took range(j - 1, m + 1), so a fillet aimed at a stem's end also
   matched the run below the stem's edge (the Bold Italic's ψ.sc lost its
