@@ -26,6 +26,23 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-09 The Bold Italic's `parent letter zone` lines judged; л м љ mended
+  23 lines on 23 glyphs put on a sheet
+  (proofs/2026-12/bolditalic-parent-letter-zone-2026-12-09.pdf); the
+  designer approved all but three, whose stems were not smooth: л (U+043B) and
+  м (U+043C) on the left edge of the right stem, љ (U+0459) towards the top of
+  the main stem. In л and м the edge jogged out and back above the bowl (the
+  bowl's left extreme sat left of the stem's line, so no one-way curve could
+  join them): the bowl's extreme node was set lower (л 559,150; м 872,100) and
+  the edge made one cubic into the straight stem. In љ the stem's right edge
+  had an S-bend and a small hook at the top: one curve turning one way, with a
+  node at its widest point (718,786). The three marked drawn
+  (scripts/drawn.py); nothing is built from them. Review sheet
+  proofs/2026-12/bolditalic-parent-letter-zone-mends-2026-12-09.pdf. The
+  Bold Italic's quality list loses nothing (the zone lines stay as approved);
+  checks.py lost љ's extreme and two of its wobble lines. Left: л's top hook
+  at 719,771 (28 degrees), not flagged.
+
 2026-12-09 The Bold Italic's `parent letter slant` lines judged; 𝑙 mended
   26 lines on 26 glyphs put on a sheet
   (proofs/2026-12/bolditalic-parent-letter-slant-2026-12-09.pdf); the

@@ -47,12 +47,12 @@
 			<point x="595" y="331"/>
 			<point x="609" y="381" type="curve" smooth="yes"/>
 			<point x="709" y="738" type="line" smooth="yes"/>
-			<point x="713" y="753"/>
-			<point x="731" y="770"/>
-			<point x="731" y="786" type="curve" smooth="yes"/>
-			<point x="731" y="806"/>
-			<point x="740" y="806"/>
-			<point x="711" y="806" type="curve" smooth="yes"/>
+			<point x="713" y="752"/>
+			<point x="718" y="772"/>
+			<point x="718" y="786" type="curve" smooth="yes"/>
+			<point x="718" y="798"/>
+			<point x="715" y="806"/>
+			<point x="706" y="806" type="curve" smooth="yes"/>
 			<point x="656" y="806"/>
 			<point x="620" y="797"/>
 			<point x="600" y="739" type="curve" smooth="yes"/>
@@ -93,11 +93,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-03</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>d50f9d27ddab</string>
+				<string>8387abdc88e0</string>
 				<key>review</key>
-				<string>proofs/2026-12/bi-accepted-moved-2026-12-03.pdf</string>
+				<string>proofs/2026-12/bolditalic-parent-letter-zone-mends-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>bb7cbd1a780a</string>
+				<key>why</key>
+				<string>left edge of the right stem (043B, 043C) and the stem's top bend (0459) refitted as one-way curves, proofs/2026-12/bolditalic-parent-letter-zone-2026-12-09.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>

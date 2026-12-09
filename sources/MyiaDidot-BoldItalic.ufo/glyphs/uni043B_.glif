@@ -48,13 +48,10 @@
 			<point x="903" y="-15"/>
 			<point x="730" y="-15" type="curve" smooth="yes"/>
 			<point x="661" y="-15"/>
-			<point x="559" y="24"/>
-			<point x="559" y="200" type="curve" smooth="yes"/>
-			<point x="559" y="241"/>
-			<point x="564" y="254"/>
-			<point x="571" y="269" type="curve" smooth="yes"/>
-			<point x="574" y="275"/>
-			<point x="577" y="281"/>
+			<point x="559" y="30"/>
+			<point x="559" y="150" type="curve" smooth="yes"/>
+			<point x="559" y="205"/>
+			<point x="564" y="234"/>
 			<point x="580" y="292" type="curve" smooth="yes"/>
 			<point x="704" y="738" type="line" smooth="yes"/>
 			<point x="708" y="753"/>
@@ -79,11 +76,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-03</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>029b2ba39b40</string>
+				<string>1e9f6ce212a7</string>
 				<key>review</key>
-				<string>proofs/2026-12/bi-accepted-moved-2026-12-03.pdf</string>
+				<string>proofs/2026-12/bolditalic-parent-letter-zone-mends-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>6630a7f2af1b</string>
+				<key>why</key>
+				<string>left edge of the right stem (043B, 043C) and the stem's top bend (0459) refitted as one-way curves, proofs/2026-12/bolditalic-parent-letter-zone-2026-12-09.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
