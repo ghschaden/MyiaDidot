@@ -137,7 +137,6 @@ uni0253.sc kink 2                # 2026-11-10: Italic n a e o s g redrawn onto c
 uni0254.sc slant 1               # italic small caps derived after the italic small caps, not from the Regular's (make_italic.py); derived checks: stem guard 25, no style test for twin: 19.8 degrees, not 15.2
 uni025F stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 157 against 183 (0.86, lighter)
 uni0260.sc slant 1               # 2026-10-16 known at the start (quality checks added): 11.0 degrees, not 15.2
-uni0260.sc smooth 1              # 2026-12-03: self-crossing contours resolved (proofs/2026-12/cross-cleanup-2026-12-03.pdf): 275,279 3.8 degrees
 uni0262 kink 1                   # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Italic); a few units of extreme moved, neighbours kept: 701,66 6.4 degrees
 uni0262 slant 1                  # 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: 9.8 degrees, not 15.2
 uni0262 smooth 1                 # Phase 8: round small caps (o.sc q.sc oslash.sc oogonek.sc) widened and omega.sc rebuilt (proofs/2026-12/sc-rounds-omega-2026-12-04.pdf): 658,820 2.3 degrees
@@ -291,9 +290,7 @@ v slant 1                        # 2026-10-16 known at the start (quality checks
 v.sc stroke 1                    # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Italic); a few units of extreme moved, neighbours kept: sc 174 against 194 (0.90, lighter)
 v.sc zone 1                      # 2026-10-16 known at the start (quality checks added): top +4 from 1040
 w slant 1                        # 2026-10-16 known at the start (quality checks added): 19.7 degrees, not 15.2
-w.sc extreme 2                   # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 453,923 6 units past; 936,923 6 units past
 w.sc slant 1                     # uncrossed W (two narrowed Vs) and lighter a: the narrowed V's thick diagonal (5 degrees) read as a stem; W's joins: 5.6 degrees, not 15.2
-w.sc smooth 1                    # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 1217,903 2.7 degrees
 w.sc stroke 1                    # 2026-11-05 italic small caps at their capitals' weight (make_italic.as_capitals; Bold Italic rounds' side white, x.sc fillets): reviewed on the sheet: sc 174 against 194 (0.90, lighter)
 w.sc zone 1                      # 2026-10-16 known at the start (quality checks added): top +4 from 1040
 x.sc kink 2                      # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 266,165 3.2 degrees; 1006,894 3.4 degrees

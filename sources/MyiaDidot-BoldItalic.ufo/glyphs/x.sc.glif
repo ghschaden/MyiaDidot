@@ -27,12 +27,13 @@
 			<point x="635" y="886" type="curve" smooth="yes"/>
 			<point x="743" y="637" type="line"/>
 			<point x="909" y="824" type="line" smooth="yes"/>
-			<point x="933" y="852"/>
-			<point x="945" y="878"/>
-			<point x="945" y="899" type="curve" smooth="yes"/>
-			<point x="945" y="936"/>
-			<point x="911" y="960"/>
-			<point x="848" y="960" type="curve" smooth="yes"/>
+			<point x="968" y="890" type="line" smooth="yes"/>
+			<point x="974" y="896"/>
+			<point x="977" y="909"/>
+			<point x="977" y="922" type="curve" smooth="yes"/>
+			<point x="977" y="941"/>
+			<point x="970" y="960"/>
+			<point x="955" y="960" type="curve" smooth="yes"/>
 			<point x="765" y="960" type="line"/>
 			<point x="802" y="1040" type="line"/>
 			<point x="1362" y="1040" type="line"/>
@@ -81,11 +82,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-01</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>62f6c10be697</string>
+				<string>bd949065fcbd</string>
 				<key>review</key>
-				<string>proofs/2026-12/italic-x-sc-foot-2026-12-01.pdf</string>
+				<string>proofs/2026-12/bolditalic-parent-recipe-slant-mends-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>4a0e2542de2b</string>
+				<key>why</key>
+				<string>parent recipe slant batch 2026-12-09: 𝑙 foot knee, ℓ's wedge at the loop crossing, Ɠ's neck thickened, ʛ and ɠ.sc counters from ɢ's clean curves, v.sc y.sc x.sc w.sc arm belly into one bracket, у.sc serif ends alike (approved)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

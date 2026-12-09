@@ -26,6 +26,35 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-09 The Bold Italic's `parent recipe slant` lines judged; 15 lines on 15 glyphs, the designer's notes mended
+  The 15 lines (Ƈ Ɠ Ɣ ƴ ƹ Ǥ Ȼ ɢ ɦ ɯ ɲ ʋ ʛ ү ұ) approved as drawn, on
+  proofs/2026-12/bolditalic-parent-recipe-slant-2026-12-09.pdf. The designer's
+  notes on the sheet mended by hand and marked drawn (scripts/drawn.py), sheets
+  proofs/2026-12/bolditalic-parent-recipe-slant-mends-2026-12-09.pdf and
+  ...-fixes-2026-12-09.pdf; all approved but 𝑙 (below):
+  - у.sc (both italics): the top serifs' ends lean alike (19/67 Italic, 22/76 Bold
+    Italic, as и.sc; the tops are 37 to 44 units shorter, the undersides stay); the
+    Italic's right arm one straight line into one bracket (it bumped).
+  - w.sc v.sc y.sc x.sc (both italics): the arm's left edge straight into one tight
+    bracket (it swelled); bracket end nodes smooth; Italic w.sc's stroke edges lost
+    6 backward micro handles.
+  - ℓ (Bold Italic): the wedge where the loop meets the stem removed (4 points); the
+    junction is a corner, as in the Italic.
+  - Ɠ (Bold Italic): the stroke into the hook thickened locally (61-64 to 67-73).
+  - ʛ, ɠ.sc (both italics): the counters set to ɢ's clean curves (they wobbled 6 to
+    12 units).
+  - ұ.sc (Bold Italic): four handles moved 1 to 3 units, marked drawn (it is stroked
+    from the Italic's, not from y.sc).
+  - ʌ.sc (both italics): made again as v.sc's exact turn (x' = 1149.4 - x in the Italic,
+    1246.24 - x in the Bold Italic; y' = 1040 - y), since it still carried v.sc's old arm;
+    marked drawn (the generator would turn the Regular's v.sc).
+  - Quality, glyph-lint and stem-line lists lost 10 lines (Italic 7, Bold Italic 3);
+    11 + 7 accepted stamps renewed; shaping unchanged (2,422,321 strings, none differ);
+    kerning of the zerosuperior pairs of у.sc ў.sc ӯ.sc dropped.
+  - 𝑙's foot: the mend tried (the foot's inner curve) left a step, worse than before;
+    taken back, the foot stays as at HEAD and goes on TODO.md.
+  - Put aside: φ.sc ф.sc ө.sc ӽ.sc in the Bold Italic (lumpy counters, tiny segments).
+
 2026-12-09 The designer's notes on the Italic and Bold Italic small caps and the N/U/M family mended
   Mended by hand through scripts and marked drawn (scripts/drawn.py), in the Italic and the
   Bold Italic unless said otherwise; sheet proofs/2026-12/family-mends-2026-12-09.pdf

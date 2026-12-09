@@ -71,9 +71,9 @@
 			<point x="1531" y="799" type="line"/>
 			<point x="1450" y="799" type="line"/>
 			<point x="1466" y="1203"/>
-			<point x="1331" y="1314"/>
-			<point x="1160" y="1367" type="curve" smooth="yes"/>
-			<point x="1100" y="1386"/>
+			<point x="1331" y="1296"/>
+			<point x="1160" y="1356" type="curve" smooth="yes"/>
+			<point x="1100" y="1377"/>
 			<point x="1037" y="1396"/>
 			<point x="976" y="1396" type="curve" smooth="yes"/>
 			<point x="926" y="1396"/>
@@ -109,14 +109,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-02</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>923309a2b128</string>
+				<string>fc73a5fe3446</string>
 				<key>review</key>
-				<string>proofs/2026-12/bi-G-followers-guarani-2026-12-02.pdf</string>
+				<string>proofs/2026-12/bolditalic-parent-recipe-slant-mends-2026-12-09.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>a30706756838</string>
+				<key>why</key>
+				<string>parent recipe slant batch 2026-12-09: 𝑙 foot knee, ℓ's wedge at the loop crossing, Ɠ's neck thickened, ʛ and ɠ.sc counters from ɢ's clean curves, v.sc y.sc x.sc w.sc arm belly into one bracket, у.sc serif ends alike (approved)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>

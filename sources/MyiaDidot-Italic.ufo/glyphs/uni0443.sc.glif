@@ -28,30 +28,21 @@
 			<point x="340" y="980"/>
 			<point x="295" y="980" type="curve" smooth="yes"/>
 			<point x="176" y="980" type="line"/>
-			<point x="202" y="1047" type="line"/>
-			<point x="756" y="1047" type="line"/>
+			<point x="195" y="1047" type="line"/>
+			<point x="719" y="1047" type="line"/>
 			<point x="700" y="980" type="line"/>
 			<point x="596" y="980" type="line" smooth="yes"/>
-			<point x="551" y="980"/>
-			<point x="580" y="976"/>
-			<point x="574" y="952" type="curve" smooth="yes"/>
-			<point x="572" y="947"/>
-			<point x="574" y="936"/>
+			<point x="574" y="980"/>
+			<point x="573" y="948"/>
 			<point x="580" y="908" type="curve" smooth="yes"/>
 			<point x="679" y="359" type="line"/>
-			<point x="950" y="789" type="line" smooth="yes"/>
-			<point x="965" y="812"/>
-			<point x="975" y="834"/>
-			<point x="983" y="860" type="curve" smooth="yes"/>
-			<point x="987" y="873"/>
-			<point x="968" y="890"/>
-			<point x="968" y="906" type="curve" smooth="yes"/>
-			<point x="968" y="943"/>
-			<point x="980" y="980"/>
-			<point x="912" y="980" type="curve" smooth="yes"/>
+			<point x="1028" y="913" type="line" smooth="yes"/>
+			<point x="1038" y="929"/>
+			<point x="1025" y="980"/>
+			<point x="1000" y="980" type="curve" smooth="yes"/>
 			<point x="785" y="980" type="line"/>
-			<point x="811" y="1047" type="line"/>
-			<point x="1336" y="1047" type="line"/>
+			<point x="804" y="1047" type="line"/>
+			<point x="1299" y="1047" type="line"/>
 			<point x="1280" y="980" type="line"/>
 			<point x="1193" y="980" type="line" smooth="yes"/>
 			<point x="1132" y="980"/>
@@ -80,14 +71,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-23</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>ea90239e03b6</string>
+				<string>d55a081075a5</string>
 				<key>review</key>
-				<string>docs/claude/longtail.md</string>
+				<string>proofs/2026-12/bolditalic-parent-recipe-slant-mends-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>651997800dda</string>
+				<key>why</key>
+				<string>parent recipe slant batch 2026-12-09: 𝑙 foot knee removed; the small caps' arm bumps and belly mended into a straight line and one bracket, у.sc's serif ends leaning alike (approved), ʛ and ɠ.sc counters from ɢ's clean curves</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
-			<string>small cap draft</string>
+			<string>drawn</string>
 			<key>org.myiadidot.smallcapDraft</key>
 			<true/>
 		</dict>
