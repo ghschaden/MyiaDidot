@@ -77,8 +77,6 @@ tau stroke 1                     # stroke weights against the kind's (scripts/qu
 tbar stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 151 against 183 (0.82, lighter)
 theta stroke 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 theta zone 1                     # 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: bottom +7 from -23
-theta.sc kink 2                  # 2026-11-06 approved counter repair removes one inner kink; two existing outer joins remain: 93,345 5.8 degrees; 1015,652 5.7 degrees
-theta.sc smooth 1                # 2026-11-05 italic small caps at their capitals' weight (make_italic.as_capitals; Bold Italic rounds' side white, x.sc fillets): reviewed on the sheet: 747,345 2.6 degrees
 thorn stroke 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 three stroke 1                   # 2026-10-21 Italic reweighted and tightened: uc 251 against 197 (1.27, darker)
 trademark extreme 1              # 2026-10-26 curves split at the extremes a slant moves (derive.with_extremes): 789,1339 5 units past
@@ -165,7 +163,6 @@ uni0283 kink 2                   # 2026-11-22 phase 6 step D, the Italic's recip
 uni0284 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 157 against 183 (0.86, lighter)
 uni0289.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 uni028A zone 1                   # 2026-10-16 known at the start (quality checks added): top -21 from 884
-uni028A.sc kink 1                # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 213,645 6.5 degrees
 uni028B slant 1                  # 2026-10-16 known at the start (quality checks added): 20.0 degrees, not 15.2
 uni028B.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +4 from 1040
 uni028C zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +18 from 884

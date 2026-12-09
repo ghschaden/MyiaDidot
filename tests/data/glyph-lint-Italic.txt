@@ -1,5 +1,4 @@
 # Known glyph_lint.py findings (glyph kind count); fixing one = deleting its line.
-Hook stub 1                      # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 910,1828
 f_f_t stub 1                     # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 1197,101
 f_t stub 1                       # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 702,101
 longs_longs_t stub 1             # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1197,101

@@ -3,54 +3,66 @@
 	<advance width="1074"/>
 	<outline>
 		<contour>
-			<point x="93" y="345" type="curve"/>
-			<point x="55" y="741"/>
-			<point x="417" y="1060"/>
-			<point x="674" y="1060" type="curve" smooth="yes"/>
-			<point x="857" y="1060"/>
-			<point x="1016" y="880"/>
-			<point x="1015" y="652" type="curve"/>
-			<point x="1052" y="265"/>
-			<point x="688" y="-20"/>
-			<point x="433" y="-20" type="curve" smooth="yes"/>
-			<point x="251" y="-20"/>
-			<point x="92" y="139"/>
+			<point x="74" y="349" type="curve" smooth="yes"/>
+			<point x="73" y="648"/>
+			<point x="257" y="905"/>
+			<point x="430" y="1010" type="curve" smooth="yes"/>
+			<point x="495" y="1049"/>
+			<point x="560" y="1060"/>
+			<point x="652" y="1060" type="curve" smooth="yes"/>
+			<point x="794" y="1060"/>
+			<point x="951" y="1026"/>
+			<point x="1008" y="809" type="curve" smooth="yes"/>
+			<point x="1023" y="754"/>
+			<point x="1030" y="706"/>
+			<point x="1030" y="650" type="curve" smooth="yes"/>
+			<point x="1031" y="323"/>
+			<point x="814" y="100"/>
+			<point x="673" y="27" type="curve" smooth="yes"/>
+			<point x="599" y="-12"/>
+			<point x="522" y="-20"/>
+			<point x="449" y="-20" type="curve" smooth="yes"/>
+			<point x="329" y="-20"/>
+			<point x="156" y="4"/>
+			<point x="96" y="204" type="curve" smooth="yes"/>
+			<point x="81" y="257"/>
+			<point x="74" y="301"/>
 		</contour>
 		<contour>
-			<point x="293" y="274" type="curve" smooth="yes"/>
-			<point x="293" y="111"/>
-			<point x="328" y="28"/>
-			<point x="446" y="28" type="curve" smooth="yes"/>
-			<point x="634" y="28"/>
-			<point x="708" y="221"/>
-			<point x="756" y="351" type="curve" smooth="yes"/>
-			<point x="774" y="396"/>
-			<point x="787" y="442"/>
-			<point x="796" y="486" type="curve"/>
-			<point x="307" y="486" type="line"/>
-			<point x="292" y="396"/>
-			<point x="293" y="320"/>
-			<point x="293" y="284" type="curve" smooth="yes"/>
-			<point x="293" y="280"/>
-			<point x="293" y="277"/>
+			<point x="267" y="273" type="curve" smooth="yes"/>
+			<point x="267" y="269"/>
+			<point x="267" y="265"/>
+			<point x="267" y="260" type="curve" smooth="yes"/>
+			<point x="267" y="130"/>
+			<point x="267" y="29"/>
+			<point x="462" y="29" type="curve" smooth="yes"/>
+			<point x="536" y="29"/>
+			<point x="595" y="43"/>
+			<point x="648" y="87" type="curve" smooth="yes"/>
+			<point x="733" y="156"/>
+			<point x="792" y="304"/>
+			<point x="820" y="486" type="curve"/>
+			<point x="281" y="486" type="line"/>
+			<point x="271" y="415"/>
+			<point x="267" y="342"/>
 		</contour>
 		<contour>
-			<point x="806" y="548" type="line"/>
-			<point x="816" y="624"/>
-			<point x="815" y="688"/>
-			<point x="815" y="724" type="curve" smooth="yes"/>
-			<point x="815" y="728"/>
-			<point x="815" y="732"/>
-			<point x="815" y="736" type="curve" smooth="yes"/>
-			<point x="814" y="916"/>
-			<point x="779" y="1008"/>
-			<point x="662" y="1008" type="curve" smooth="yes"/>
-			<point x="475" y="1008"/>
-			<point x="400" y="794"/>
-			<point x="352" y="650" type="curve" smooth="yes"/>
-			<point x="339" y="616"/>
-			<point x="328" y="581"/>
-			<point x="320" y="548" type="curve"/>
+			<point x="828" y="548" type="line"/>
+			<point x="834" y="609"/>
+			<point x="837" y="672"/>
+			<point x="837" y="738" type="curve" smooth="yes"/>
+			<point x="837" y="742"/>
+			<point x="837" y="746"/>
+			<point x="837" y="750" type="curve" smooth="yes"/>
+			<point x="837" y="878"/>
+			<point x="838" y="1008"/>
+			<point x="641" y="1008" type="curve" smooth="yes"/>
+			<point x="562" y="1008"/>
+			<point x="508" y="990"/>
+			<point x="455" y="940" type="curve" smooth="yes"/>
+			<point x="375" y="864"/>
+			<point x="319" y="714"/>
+			<point x="290" y="548" type="curve"/>
 		</contour>
 	</outline>
 	<lib>
@@ -58,20 +70,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-20</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>b3079bdcd9f3</string>
+				<string>b8557e2d5c19</string>
 				<key>review</key>
-				<string>proofs/2026-11/smallcap-overshoot-Italic-2026-11-20.pdf</string>
+				<string>proofs/2026-12/theta-sc-o-squeezed-2026-12-09.pdf</string>
 			</dict>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>before 2026-11-13</string>
+				<string>2026-12-09</string>
 				<key>source</key>
-				<string>c28e369ba1c8</string>
+				<string>7df5956b1b23</string>
 				<key>why</key>
-				<string>marked drawn in italicSource before T6</string>
+				<string>made from o.sc squeezed to the old width, with the bar at the draft's height (scripts/theta_sc_from_o.py; designer 2026-12-09)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
