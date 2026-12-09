@@ -4,13 +4,15 @@
 	<advance width="1603"/>
 	<outline>
 		<contour>
+			<point x="484" y="-34"/>
+			<point x="225" y="68"/>
 			<point x="224" y="354" type="curve" smooth="yes"/>
 			<point x="224" y="370"/>
 			<point x="224" y="388"/>
 			<point x="229" y="408" type="curve" smooth="yes"/>
 			<point x="233" y="424"/>
 			<point x="236" y="441"/>
-			<point x="241" y="461" type="curve" smooth="yes"/>
+			<point x="241" y="461" type="curve"/>
 			<point x="460" y="1297" type="line" smooth="yes"/>
 			<point x="470" y="1335"/>
 			<point x="459" y="1355"/>
@@ -33,21 +35,18 @@
 			<point x="964" y="35"/>
 			<point x="1151" y="195"/>
 			<point x="1202" y="385" type="curve" smooth="yes"/>
-			<point x="1413" y="1164" type="line" smooth="yes"/>
-			<point x="1416" y="1175"/>
-			<point x="1415" y="1218"/>
-			<point x="1415" y="1231" type="curve" smooth="yes"/>
-			<point x="1415" y="1286"/>
-			<point x="1396" y="1354"/>
+			<point x="1427" y="1214" type="line" smooth="yes"/>
+			<point x="1439" y="1258"/>
+			<point x="1405" y="1354"/>
 			<point x="1331" y="1354" type="curve" smooth="yes"/>
 			<point x="1212" y="1354" type="line"/>
 			<point x="1230" y="1434" type="line"/>
 			<point x="1827" y="1434" type="line"/>
 			<point x="1809" y="1354" type="line"/>
 			<point x="1690" y="1354" type="line" smooth="yes"/>
-			<point x="1615" y="1354"/>
-			<point x="1536" y="1214"/>
-			<point x="1521" y="1159" type="curve" smooth="yes"/>
+			<point x="1626" y="1354"/>
+			<point x="1551" y="1269"/>
+			<point x="1541" y="1232" type="curve" smooth="yes"/>
 			<point x="1316" y="403" type="line" smooth="yes"/>
 			<point x="1247" y="150"/>
 			<point x="1144" y="32"/>
@@ -60,7 +59,7 @@
 			<point x="725" y="-328" type="curve" smooth="yes"/>
 			<point x="744" y="-328"/>
 			<point x="750" y="-320"/>
-			<point x="760" y="-311" type="curve" smooth="yes"/>
+			<point x="760" y="-311" type="curve"/>
 			<point x="765" y="-306"/>
 			<point x="801" y="-275"/>
 			<point x="856" y="-275" type="curve" smooth="yes"/>
@@ -76,13 +75,20 @@
 			<point x="508" y="-207"/>
 			<point x="642" y="-103"/>
 			<point x="756" y="-35" type="curve"/>
-			<point x="484" y="-34"/>
-			<point x="225" y="68"/>
 		</contour>
 	</outline>
 	<anchor name="TopCap" x="1187" y="1580"/>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>2a56846e7275</string>
+				<key>why</key>
+				<string>stem tops of the N, U, Ŋ, Ɲ family: both brackets one smooth curve from the slanted edge, no vertical neck (the designer 2026-12-09) (Bold Italic)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>Old Standard</string>
 		</dict>

@@ -7,11 +7,8 @@
 			<point x="30" y="60" type="line"/>
 			<point x="721" y="972" type="line"/>
 			<point x="521" y="972" type="line" smooth="yes"/>
-			<point x="428" y="972"/>
-			<point x="374" y="929"/>
-			<point x="307" y="855" type="curve"/>
-			<point x="208" y="769"/>
-			<point x="192" y="674"/>
+			<point x="356" y="972"/>
+			<point x="192" y="822"/>
 			<point x="192" y="672" type="curve"/>
 			<point x="143" y="672" type="line"/>
 			<point x="274" y="1040" type="line"/>
@@ -41,14 +38,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-23</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>a1835ab7824a</string>
+				<string>95550241f1af</string>
 				<key>review</key>
-				<string>docs/claude/longtail.md</string>
+				<string>proofs/2026-12/family-mends-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>21c5fc463e9d</string>
+				<key>why</key>
+				<string>top-left bracket one even round curve, foot left cut off as before (the designer 2026-12-09)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
-			<string>small cap draft</string>
+			<string>drawn</string>
 			<key>org.myiadidot.smallcapDraft</key>
 			<true/>
 		</dict>

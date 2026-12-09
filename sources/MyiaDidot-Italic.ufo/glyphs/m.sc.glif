@@ -6,9 +6,9 @@
 			<point x="-70" y="0" type="line"/>
 			<point x="-51" y="62" type="line"/>
 			<point x="22" y="62" type="line" smooth="yes"/>
-			<point x="105" y="62"/>
-			<point x="141" y="153"/>
-			<point x="151" y="189" type="curve" smooth="yes"/>
+			<point x="75" y="62"/>
+			<point x="139" y="142"/>
+			<point x="148" y="176" type="curve" smooth="yes"/>
 			<point x="347" y="931" type="line" smooth="yes"/>
 			<point x="351" y="946"/>
 			<point x="358" y="972"/>
@@ -42,12 +42,9 @@
 			<point x="491" y="-12" type="line"/>
 			<point x="452" y="972" type="line"/>
 			<point x="437" y="972" type="line"/>
-			<point x="228" y="189" type="line" smooth="yes"/>
-			<point x="223" y="171"/>
-			<point x="222" y="153"/>
-			<point x="222" y="138" type="curve" smooth="yes"/>
-			<point x="222" y="93"/>
-			<point x="244" y="62"/>
+			<point x="225" y="176" type="line" smooth="yes"/>
+			<point x="216" y="142"/>
+			<point x="243" y="62"/>
 			<point x="303" y="62" type="curve" smooth="yes"/>
 			<point x="384" y="62" type="line"/>
 			<point x="366" y="0" type="line"/>
@@ -65,14 +62,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-23</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>a3d2b7a17b46</string>
+				<string>2070b7eb9475</string>
 				<key>review</key>
-				<string>docs/claude/longtail.md</string>
+				<string>proofs/2026-12/family-mends-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>ea1a7889503c</string>
+				<key>why</key>
+				<string>stem feet of the N, M, K family: both brackets one smooth curve, no vertical neck, balanced (the designer 2026-12-09)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
-			<string>small cap draft</string>
+			<string>drawn</string>
 			<key>org.myiadidot.smallcapDraft</key>
 			<true/>
 		</dict>

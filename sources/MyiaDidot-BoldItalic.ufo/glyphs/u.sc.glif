@@ -3,8 +3,10 @@
 	<advance width="1233"/>
 	<outline>
 		<contour>
+			<point x="112" y="280"/>
+			<point x="117" y="302"/>
 			<point x="123" y="326" type="curve" smooth="yes"/>
-			<point x="279" y="930" type="line" smooth="yes"/>
+			<point x="279" y="930" type="line"/>
 			<point x="286" y="956"/>
 			<point x="285" y="972"/>
 			<point x="255" y="972" type="curve" smooth="yes"/>
@@ -26,21 +28,18 @@
 			<point x="730" y="36"/>
 			<point x="851" y="140"/>
 			<point x="889" y="283" type="curve" smooth="yes"/>
-			<point x="1038" y="835" type="line" smooth="yes"/>
-			<point x="1042" y="850"/>
-			<point x="1037" y="861"/>
-			<point x="1037" y="876" type="curve" smooth="yes"/>
-			<point x="1037" y="916"/>
-			<point x="1032" y="971"/>
+			<point x="1048" y="874" type="line" smooth="yes"/>
+			<point x="1056" y="904"/>
+			<point x="1033" y="971"/>
 			<point x="982" y="971" type="curve" smooth="yes"/>
 			<point x="880" y="971" type="line"/>
 			<point x="900" y="1047" type="line"/>
 			<point x="1383" y="1047" type="line"/>
 			<point x="1361" y="970" type="line"/>
 			<point x="1262" y="970" type="line" smooth="yes"/>
-			<point x="1212" y="970"/>
-			<point x="1153" y="862"/>
-			<point x="1144" y="830" type="curve" smooth="yes"/>
+			<point x="1218" y="970"/>
+			<point x="1166" y="912"/>
+			<point x="1159" y="886" type="curve" smooth="yes"/>
 			<point x="997" y="284" type="line" smooth="yes"/>
 			<point x="933" y="47"/>
 			<point x="778" y="-20"/>
@@ -48,8 +47,6 @@
 			<point x="356" y="-20"/>
 			<point x="113" y="37"/>
 			<point x="112" y="255" type="curve" smooth="yes"/>
-			<point x="112" y="280"/>
-			<point x="117" y="302"/>
 		</contour>
 	</outline>
 	<anchor name="Top" x="820" y="1156"/>
@@ -65,11 +62,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-23</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>34d7ecbbbe66</string>
+				<string>b2109ca28a34</string>
 				<key>review</key>
-				<string>docs/claude/longtail.md</string>
+				<string>proofs/2026-12/family-mends-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>85f97ca9154b</string>
+				<key>why</key>
+				<string>stem tops of the N, U, Ŋ, Ɲ family: both brackets one smooth curve from the slanted edge, no vertical neck (the designer 2026-12-09) (Bold Italic)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

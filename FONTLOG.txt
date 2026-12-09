@@ -26,6 +26,33 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-09 The designer's notes on the Italic and Bold Italic small caps and the N/U/M family mended
+  Mended by hand through scripts and marked drawn (scripts/drawn.py), in the Italic and the
+  Bold Italic unless said otherwise; sheet proofs/2026-12/family-mends-2026-12-09.pdf
+  (old = HEAD, new beside it) and proofs/2026-12/z-sc-redo-2026-12-09.pdf:
+  - ƹ.sc ʒ.sc: the lower bowl's counter refitted as two elliptical quadrants (it had a
+    flat bottom and a vertical wall); the capitals Ʒ Ƹ already were round.
+  - ⱳ.sc (Bold Italic): the last upstroke into the curl kept one width, 52 to 57 (it ran
+    56, 69, 41); the Italic's (37) and Ⱳ do not swell and stay.
+  - ꞌ (A78C.sc, Bold Italic): the head rebuilt with straight tapering sides on the
+    stem's own lines and a round top, nodes at its extremes; the sides no longer bulge.
+  - z.sc: the top-left bracket one even round curve (tension 0.5) in place of two
+    curves with a straight middle; the serif's foot stays cut off flat, as before.
+  - Stem tops and feet: the brackets of a thin stem were one tall curve running vertical
+    before the serif next to a small hook; each now one smooth curve from the slanted
+    edge (handles kept within 4 units of the edge's line, nodes smooth). Tops: Ŋ N U Ų
+    Ɯ Ɲ Ʉ ₦ and ŋ.sc u.sc ɯ.sc ɲ.sc ʉ.sc ų.sc, with n.sc and ɴ. Feet: N M Ŋ ₦ and m.sc
+    ŋ.sc n.sc ɴ (the Bold Italic ɴ's 106 against 40 made even). Glyphs built from
+    them (ʋ.sc қ.sc k.sc Ʋ ...) follow, and so do 1 to 4 units of advance and kerning
+    (Ʋ Ǌ ǋ, N-A-U pairs; shaping baselines accepted, 11,786 strings, Bold Italic).
+  - л (Bold Italic): a control point overshooting at the stem's top bend removed.
+  Baselines moved with it: stem-lines (76 lines in the Italic, 23 in the Bold Italic
+  rewritten, 9 + 17 gone, 1 + 6 new by coordinates), quality and node economy (K M U's
+  surplus 8, 8, 7 are now 7, 7, 6), emboldened-whole (Ɲ gone).
+  Tried and taken back: K Ƙ ₭ feet, as their small caps (k.sc қ.sc) got crowded nodes.
+  Not mended: the single-sided brackets (K's arm top), Z and Ζ, which have the same
+  flat top-left foot as z.sc had, and the flat bottom-right tips of Z and z.sc.
+
 2026-12-09 The Bold Italic's `parent smallcap stroke` lines judged; all 15 approved as drawn
   15 lines on 15 glyphs (ŋ.sc λ.sc σ.sc ƹ.sc ɂ.sc ɑ.sc ɲ.sc ʒ.sc ϟ.sc ⱳ.sc ꞌ.sc v.sc x.sc ξ.sc z.sc)
   put on a sheet (proofs/2026-12/bolditalic-parent-smallcap-stroke-2026-12-09.pdf,

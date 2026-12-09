@@ -52,17 +52,11 @@
 			<point x="107" y="-123"/>
 			<point x="224" y="-135"/>
 			<point x="303" y="-135" type="curve" smooth="yes"/>
-			<point x="436" y="-135"/>
-			<point x="527" y="-114"/>
-			<point x="561" y="29" type="curve" smooth="yes"/>
-			<point x="569" y="62"/>
-			<point x="572" y="92"/>
-			<point x="572" y="117" type="curve" smooth="yes"/>
-			<point x="572" y="151"/>
-			<point x="567" y="177"/>
-			<point x="566" y="195" type="curve" smooth="yes"/>
-			<point x="561" y="267"/>
-			<point x="599" y="333"/>
+			<point x="453" y="-135"/>
+			<point x="574" y="-30"/>
+			<point x="574" y="100" type="curve" smooth="yes"/>
+			<point x="574" y="229"/>
+			<point x="538" y="333"/>
 			<point x="493" y="333" type="curve" smooth="yes"/>
 			<point x="438" y="333"/>
 			<point x="375" y="315"/>
@@ -83,11 +77,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-03</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>a0e16bdbbd94</string>
+				<string>c28455552480</string>
 				<key>review</key>
-				<string>proofs/2026-12/cross-cleanup-2026-12-03.pdf</string>
+				<string>proofs/2026-12/family-mends-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>00cd334a49e2</string>
+				<key>why</key>
+				<string>lower bowl's counter refitted as two elliptical quadrants, rounder (the designer 2026-12-09) (Bold Italic)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

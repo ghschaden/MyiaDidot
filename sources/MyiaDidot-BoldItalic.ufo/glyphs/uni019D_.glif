@@ -11,10 +11,8 @@
 			<point x="-2" y="-325" type="curve" smooth="yes"/>
 			<point x="-123" y="-325"/>
 			<point x="-187" y="-158"/>
-			<point x="-182" y="-54" type="curve" smooth="yes"/>
-			<point x="-182" y="-51"/>
-			<point x="-181" y="-46"/>
-			<point x="-180" y="-43" type="curve" smooth="yes"/>
+			<point x="-182" y="-54" type="curve"/>
+			<point x="-180" y="-43" type="line"/>
 			<point x="-165" y="23"/>
 			<point x="-61" y="57"/>
 			<point x="-8" y="57" type="curve" smooth="yes"/>
@@ -29,9 +27,9 @@
 			<point x="29" y="-211" type="curve" smooth="yes"/>
 			<point x="109" y="-211"/>
 			<point x="208" y="17"/>
-			<point x="223" y="74" type="curve" smooth="yes"/>
+			<point x="223" y="74" type="curve"/>
 			<point x="285" y="301" type="line"/>
-			<point x="551" y="1297" type="line" smooth="yes"/>
+			<point x="551" y="1297" type="line"/>
 			<point x="560" y="1333"/>
 			<point x="549" y="1355"/>
 			<point x="512" y="1355" type="curve" smooth="yes"/>
@@ -39,21 +37,18 @@
 			<point x="349" y="1434" type="line"/>
 			<point x="781" y="1434" type="line"/>
 			<point x="1196" y="335" type="line"/>
-			<point x="1419" y="1159" type="line" smooth="yes"/>
-			<point x="1423" y="1173"/>
-			<point x="1424" y="1213"/>
-			<point x="1424" y="1229" type="curve" smooth="yes"/>
-			<point x="1424" y="1287"/>
-			<point x="1407" y="1354"/>
+			<point x="1434" y="1215" type="line" smooth="yes"/>
+			<point x="1445" y="1256"/>
+			<point x="1412" y="1354"/>
 			<point x="1339" y="1354" type="curve" smooth="yes"/>
 			<point x="1220" y="1354" type="line"/>
 			<point x="1238" y="1434" type="line"/>
 			<point x="1836" y="1434" type="line"/>
 			<point x="1818" y="1354" type="line"/>
 			<point x="1697" y="1354" type="line" smooth="yes"/>
-			<point x="1612" y="1354"/>
-			<point x="1552" y="1215"/>
-			<point x="1537" y="1159" type="curve" smooth="yes"/>
+			<point x="1638" y="1354"/>
+			<point x="1568" y="1274"/>
+			<point x="1559" y="1241" type="curve" smooth="yes"/>
 			<point x="1216" y="-27" type="line"/>
 			<point x="1073" y="-27" type="line"/>
 			<point x="626" y="1126" type="line"/>
@@ -67,14 +62,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-30</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>ab09d4787c05</string>
+				<string>000f6f19fc06</string>
 				<key>review</key>
-				<string>proofs/2026-11/hooks-measured-2026-11-30.pdf</string>
+				<string>proofs/2026-12/family-mends-2026-12-09.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>8c2f67914683</string>
+				<key>why</key>
+				<string>stem tops of the N, U, Ŋ, Ɲ family: both brackets one smooth curve from the slanted edge, no vertical neck (the designer 2026-12-09) (Bold Italic)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>

@@ -7,10 +7,10 @@
 			<point x="-63" y="0" type="line"/>
 			<point x="-45" y="71" type="line"/>
 			<point x="74" y="71" type="line" smooth="yes"/>
-			<point x="148" y="71"/>
-			<point x="225" y="186"/>
-			<point x="241" y="246" type="curve" smooth="yes"/>
-			<point x="522" y="1303" type="line" smooth="yes"/>
+			<point x="141" y="71"/>
+			<point x="220" y="165"/>
+			<point x="230" y="203" type="curve" smooth="yes"/>
+			<point x="522" y="1303" type="line"/>
 			<point x="529" y="1328"/>
 			<point x="527" y="1355"/>
 			<point x="498" y="1355" type="curve" smooth="yes"/>
@@ -24,7 +24,7 @@
 			<point x="1838" y="1355" type="line" smooth="yes"/>
 			<point x="1798" y="1355"/>
 			<point x="1780" y="1336"/>
-			<point x="1769" y="1297" type="curve" smooth="yes"/>
+			<point x="1769" y="1297" type="curve"/>
 			<point x="1455" y="121" type="line" smooth="yes"/>
 			<point x="1445" y="83"/>
 			<point x="1463" y="69"/>
@@ -36,17 +36,14 @@
 			<point x="1108" y="69" type="line" smooth="yes"/>
 			<point x="1143" y="69"/>
 			<point x="1167" y="85"/>
-			<point x="1177" y="121" type="curve" smooth="yes"/>
+			<point x="1177" y="121" type="curve"/>
 			<point x="1485" y="1278" type="line"/>
 			<point x="762" y="-15" type="line"/>
 			<point x="657" y="-15" type="line"/>
 			<point x="639" y="1311" type="line"/>
-			<point x="353" y="246" type="line" smooth="yes"/>
-			<point x="350" y="234"/>
-			<point x="349" y="197"/>
-			<point x="349" y="188" type="curve" smooth="yes"/>
-			<point x="350" y="131"/>
-			<point x="365" y="71"/>
+			<point x="342" y="203" type="line" smooth="yes"/>
+			<point x="331" y="162"/>
+			<point x="363" y="71"/>
 			<point x="432" y="71" type="curve" smooth="yes"/>
 			<point x="551" y="71" type="line"/>
 			<point x="533" y="0" type="line"/>
@@ -57,6 +54,15 @@
 	<anchor name="TopCap" x="1175" y="1580"/>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>e66a1ac82b1a</string>
+				<key>why</key>
+				<string>stem feet of the N, M, K family: both brackets one smooth curve, no vertical neck, balanced (the designer 2026-12-09) (Bold Italic)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>

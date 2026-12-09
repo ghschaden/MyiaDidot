@@ -7,11 +7,8 @@
 			<point x="-18" y="43" type="line"/>
 			<point x="698" y="960" type="line"/>
 			<point x="551" y="960" type="line" smooth="yes"/>
-			<point x="467" y="960"/>
-			<point x="429" y="892"/>
-			<point x="365" y="849" type="curve" smooth="yes"/>
-			<point x="313" y="814"/>
-			<point x="233" y="722"/>
+			<point x="392" y="960"/>
+			<point x="232" y="812"/>
 			<point x="232" y="664" type="curve"/>
 			<point x="127" y="664" type="line"/>
 			<point x="262" y="1040" type="line"/>
@@ -41,11 +38,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-25</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>e06cb5520503</string>
+				<string>8dba15b17dfd</string>
 				<key>review</key>
-				<string>proofs/2026-11/bolditalic-line-edges-moved-2026-11-25.pdf</string>
+				<string>proofs/2026-12/family-mends-2026-12-09.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>f7e23d7e6d67</string>
+				<key>why</key>
+				<string>top-left bracket one even round curve, foot left cut off as before (the designer 2026-12-09) (Bold Italic)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

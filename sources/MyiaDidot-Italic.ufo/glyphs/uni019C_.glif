@@ -4,6 +4,8 @@
 	<advance width="2330"/>
 	<outline>
 		<contour>
+			<point x="464" y="-27"/>
+			<point x="241" y="73"/>
 			<point x="241" y="341" type="curve" smooth="yes"/>
 			<point x="241" y="387"/>
 			<point x="248" y="419"/>
@@ -48,10 +50,8 @@
 			<point x="1510" y="1365"/>
 			<point x="1493" y="1355"/>
 			<point x="1482" y="1336" type="curve"/>
-			<point x="1438" y="1173" type="line" smooth="yes"/>
-			<point x="1437" y="1170"/>
-			<point x="1436" y="1166"/>
-			<point x="1435" y="1163" type="curve" smooth="yes"/>
+			<point x="1438" y="1173" type="line"/>
+			<point x="1435" y="1163" type="line"/>
 			<point x="1391" y="1000" type="line"/>
 			<point x="1236" y="409" type="line" smooth="yes"/>
 			<point x="1225" y="367"/>
@@ -63,21 +63,18 @@
 			<point x="1751" y="27"/>
 			<point x="1901" y="173"/>
 			<point x="1958" y="384" type="curve" smooth="yes"/>
-			<point x="2170" y="1168" type="line" smooth="yes"/>
-			<point x="2177" y="1194"/>
-			<point x="2182" y="1232"/>
-			<point x="2182" y="1258" type="curve" smooth="yes"/>
-			<point x="2181" y="1322"/>
-			<point x="2149" y="1365"/>
+			<point x="2183" y="1216" type="line" smooth="yes"/>
+			<point x="2195" y="1260"/>
+			<point x="2159" y="1365"/>
 			<point x="2081" y="1365" type="curve" smooth="yes"/>
 			<point x="1986" y="1365" type="line"/>
 			<point x="2003" y="1434" type="line"/>
 			<point x="2537" y="1434" type="line"/>
 			<point x="2521" y="1365" type="line"/>
 			<point x="2426" y="1365" type="line" smooth="yes"/>
-			<point x="2324" y="1365"/>
-			<point x="2268" y="1248"/>
-			<point x="2245" y="1163" type="curve" smooth="yes"/>
+			<point x="2357" y="1365"/>
+			<point x="2275" y="1273"/>
+			<point x="2264" y="1232" type="curve" smooth="yes"/>
 			<point x="2039" y="403" type="line" smooth="yes"/>
 			<point x="1964" y="127"/>
 			<point x="1807" y="-27"/>
@@ -88,8 +85,6 @@
 			<point x="1015" y="33"/>
 			<point x="885" y="-27"/>
 			<point x="701" y="-27" type="curve" smooth="yes"/>
-			<point x="464" y="-27"/>
-			<point x="241" y="73"/>
 		</contour>
 	</outline>
 	<lib>
@@ -97,16 +92,25 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-22</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>aaaa74c18f6c</string>
+				<string>e23c97df8a7f</string>
 				<key>review</key>
-				<string>proofs/2026-11/recipe-singles-2026-11-22.pdf</string>
+				<string>proofs/2026-12/family-mends-2026-12-09.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>7fac05de5ac5</string>
+				<key>why</key>
+				<string>stem tops of the N, U, Ŋ, Ɲ family: both brackets one smooth curve from the slanted edge, no vertical neck (the designer 2026-12-09)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
-			<string>derived</string>
+			<string>drawn</string>
 		</dict>
 	</lib>
 </glyph>

@@ -6,11 +6,11 @@
 		<contour>
 			<point x="-46" y="-4" type="line"/>
 			<point x="-36" y="48" type="line"/>
-			<point x="0" y="48" type="line" smooth="yes"/>
-			<point x="59" y="48"/>
-			<point x="119" y="94"/>
-			<point x="134" y="151" type="curve" smooth="yes"/>
-			<point x="306" y="795" type="line" smooth="yes"/>
+			<point x="42" y="48" type="line" smooth="yes"/>
+			<point x="78" y="48"/>
+			<point x="128" y="128"/>
+			<point x="137" y="162" type="curve" smooth="yes"/>
+			<point x="306" y="795" type="line"/>
 			<point x="311" y="813"/>
 			<point x="300" y="827"/>
 			<point x="281" y="827" type="curve" smooth="yes"/>
@@ -18,34 +18,25 @@
 			<point x="181" y="884" type="line"/>
 			<point x="549" y="884" type="line"/>
 			<point x="720" y="213" type="line"/>
-			<point x="826" y="710" type="line"/>
-			<point x="828" y="717"/>
-			<point x="832" y="742"/>
-			<point x="832" y="751" type="curve"/>
-			<point x="831" y="760"/>
-			<point x="833" y="768"/>
-			<point x="835" y="777" type="curve"/>
-			<point x="839" y="802"/>
-			<point x="843" y="826"/>
-			<point x="809" y="826" type="curve" smooth="yes"/>
+			<point x="829" y="726" type="line" smooth="yes"/>
+			<point x="835" y="754"/>
+			<point x="808" y="826"/>
+			<point x="756" y="826" type="curve" smooth="yes"/>
 			<point x="711" y="826" type="line"/>
 			<point x="715" y="884" type="line"/>
 			<point x="1206" y="884" type="line"/>
 			<point x="1201" y="826" type="line"/>
-			<point x="1173" y="826" type="line" smooth="yes"/>
-			<point x="1111" y="826"/>
-			<point x="1047" y="777"/>
-			<point x="1031" y="717" type="curve" smooth="yes"/>
+			<point x="1131" y="826" type="line" smooth="yes"/>
+			<point x="1092" y="826"/>
+			<point x="1041" y="756"/>
+			<point x="1033" y="726" type="curve" smooth="yes"/>
 			<point x="831" y="-21" type="line"/>
 			<point x="643" y="-21" type="line"/>
 			<point x="452" y="681" type="line"/>
-			<point x="336" y="151" type="line" smooth="yes"/>
-			<point x="334" y="143"/>
-			<point x="332" y="121"/>
-			<point x="331" y="100" type="curve" smooth="yes"/>
-			<point x="330" y="76"/>
-			<point x="337" y="48"/>
-			<point x="353" y="48" type="curve" smooth="yes"/>
+			<point x="339" y="162" type="line" smooth="yes"/>
+			<point x="332" y="130"/>
+			<point x="351" y="48"/>
+			<point x="395" y="48" type="curve" smooth="yes"/>
 			<point x="453" y="48" type="line"/>
 			<point x="443" y="-4" type="line"/>
 		</contour>
@@ -62,22 +53,22 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-08</string>
+				<string>2026-12-09</string>
 				<key>glyph</key>
-				<string>e68f6871c604</string>
+				<string>62f64e3affc8</string>
 				<key>review</key>
-				<string>proofs/2026-12/bolditalic-recipe-family-2026-12-08.pdf</string>
+				<string>proofs/2026-12/family-mends-2026-12-09.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-08</string>
+				<string>2026-12-09</string>
 				<key>source</key>
-				<string>aba312e4a156</string>
+				<string>1a6238bdbea6</string>
 				<key>why</key>
-				<string>ɴ: the foot bracket of the left stem straightened (the enlarge's stem fit left 4 wobbles; n.sc's bracket)</string>
+				<string>stem feet of the N, M, K family: both brackets one smooth curve, no vertical neck, balanced (the designer 2026-12-09) (Bold Italic)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>

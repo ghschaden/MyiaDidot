@@ -27,7 +27,6 @@ delta.sc stroke 1                # 2026-11-08 italic Λ Δ λ.sc δ.sc sheared t
 dollar smooth 1                  # 2026-10-21 Italic reweighted and tightened: 762,535 2.3 degrees
 dotlessi slant 1                 # 2026-10-16 known at the start (quality checks added): 23.5 degrees, not 15.2
 eightoldstyle stroke 1           # approved 2026-10-25 old-style redesign: retained fine figure contrast after reduced proportions; see docs/2026-10/italic-oldstyle-redesign-2026-10-25.md: lc 137 against 167 (0.82, lighter)
-eng.sc smooth 1                  # Italic saved with smooth rounding (make_italic ROUND_PLAIN keeps the rest plain): 710,-123 2.7 degrees
 eng.sc stroke 1                  # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 131 against 184 (0.71, lighter)
 eogonek.sc smooth 1              # Italic weighted as its letters are taken, derived letters built from weighted bases: drafts redrawn, nodes rounded anew: 327,931 2.4 degrees
 estimated smooth 1               # 2026-10-26 curves split at the extremes a slant moves (derive.with_extremes): 1605,746 2.5 degrees
@@ -165,7 +164,6 @@ uni0281 stroke 1                 # 2026-10-21 Italic reweighted and tightened: l
 uni0282 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 123 against 183 (0.68, lighter)
 uni0283 kink 2                   # 2026-11-22 phase 6 step D, the Italic's recipe singles: fair_joins on the arriving tangent (ɧ ɳ), ʃ's tail band, ƴ's corner, ₮'s bars centred, в's handle, ɬ Ɬ extremes split, relevel of ɧ Ɯ ƹ ʊ ˁ ɬ: 2
 uni0284 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 157 against 183 (0.86, lighter)
-uni0289.sc smooth 1              # Italic saved with smooth rounding (make_italic ROUND_PLAIN keeps the rest plain): 996,839 2.6 degrees
 uni0289.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +3 from 1040
 uni028A zone 1                   # 2026-10-16 known at the start (quality checks added): top -21 from 884
 uni028A.sc kink 1                # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 213,645 6.5 degrees
@@ -306,7 +304,6 @@ xi.sc smooth 1                   # Italic saved with smooth rounding (make_itali
 xi.sc stroke 1                   # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 68 against 184 (0.37, lighter)
 y slant 1                        # 2026-10-16 known at the start (quality checks added): 18.0 degrees, not 15.2
 z stroke 1                       # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 64 against 183 (0.35, lighter)
-z.sc kink 1                      # 2026-10-21 Italic reweighted and tightened: 272,853 7.0 degrees
 z.sc slant 1                     # 2026-10-16 known at the start (quality checks added): 18.3 degrees, not 15.2
 z.sc stroke 1                    # 2026-10-21 Italic reweighted and tightened: sc 154 against 197 (0.78, lighter)
 zero stroke 1                    # 2026-10-21 Italic reweighted and tightened: uc 226 against 197 (1.14, darker)

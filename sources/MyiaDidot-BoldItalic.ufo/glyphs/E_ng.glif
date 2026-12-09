@@ -7,9 +7,9 @@
 			<point x="-49" y="0" type="line"/>
 			<point x="-31" y="71" type="line"/>
 			<point x="88" y="71" type="line" smooth="yes"/>
-			<point x="166" y="71"/>
-			<point x="235" y="184"/>
-			<point x="251" y="246" type="curve" smooth="yes"/>
+			<point x="152" y="71"/>
+			<point x="229" y="162"/>
+			<point x="240" y="203" type="curve" smooth="yes"/>
 			<point x="531" y="1297" type="line" smooth="yes"/>
 			<point x="541" y="1334"/>
 			<point x="530" y="1355"/>
@@ -18,21 +18,18 @@
 			<point x="330" y="1434" type="line"/>
 			<point x="762" y="1434" type="line"/>
 			<point x="1177" y="335" type="line"/>
-			<point x="1400" y="1159" type="line" smooth="yes"/>
-			<point x="1404" y="1173"/>
-			<point x="1405" y="1213"/>
-			<point x="1405" y="1229" type="curve" smooth="yes"/>
-			<point x="1405" y="1286"/>
-			<point x="1388" y="1354"/>
+			<point x="1415" y="1215" type="line" smooth="yes"/>
+			<point x="1426" y="1256"/>
+			<point x="1393" y="1354"/>
 			<point x="1320" y="1354" type="curve" smooth="yes"/>
 			<point x="1201" y="1354" type="line"/>
 			<point x="1219" y="1434" type="line"/>
 			<point x="1817" y="1434" type="line"/>
 			<point x="1798" y="1353" type="line"/>
 			<point x="1678" y="1353" type="line" smooth="yes"/>
-			<point x="1598" y="1353"/>
-			<point x="1531" y="1213"/>
-			<point x="1517" y="1159" type="curve" smooth="yes"/>
+			<point x="1619" y="1353"/>
+			<point x="1548" y="1272"/>
+			<point x="1539" y="1239" type="curve" smooth="yes"/>
 			<point x="1157" y="-172" type="line" smooth="yes"/>
 			<point x="1117" y="-320"/>
 			<point x="1015" y="-467"/>
@@ -54,14 +51,11 @@
 			<point x="850" y="-386" type="curve" smooth="yes"/>
 			<point x="960" y="-386"/>
 			<point x="1011" y="-262"/>
-			<point x="1035" y="-176" type="curve" smooth="yes"/>
+			<point x="1035" y="-176" type="curve"/>
 			<point x="1064" y="-67" type="line"/>
 			<point x="607" y="1126" type="line"/>
-			<point x="368" y="246" type="line" smooth="yes"/>
-			<point x="364" y="232"/>
-			<point x="364" y="195"/>
-			<point x="364" y="186" type="curve" smooth="yes"/>
-			<point x="364" y="127"/>
+			<point x="356" y="202" type="line" smooth="yes"/>
+			<point x="345" y="162"/>
 			<point x="377" y="70"/>
 			<point x="446" y="70" type="curve" smooth="yes"/>
 			<point x="565" y="70" type="line"/>
@@ -70,6 +64,15 @@
 	</outline>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-09</string>
+				<key>source</key>
+				<string>6c2f33593426</string>
+				<key>why</key>
+				<string>stem feet of the N, M, K family: both brackets one smooth curve, no vertical neck, balanced (the designer 2026-12-09) (Bold Italic)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>
