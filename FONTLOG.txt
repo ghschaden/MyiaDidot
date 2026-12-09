@@ -90,6 +90,14 @@ ChangeLog
   quality-BoldItalic (U.horn, ɮ, ɴ, ʁ, Ʝ), stem-lines (U.horn, ɴ, ᵘ, ɮ's
   entry made 2.1), glyph-lint (ɴ, ƙ.sc) shortened; accepted anew.
 
+2026-12-09 The Bold Italic's `base` family looked at; ɯ.sc mended
+  25 lines on 23 glyphs put on a sheet (proofs/2026-12/bolditalic-base-family-2026-12-09.pdf);
+  the designer approved all but ɯ.sc (wobble in the right stem's bracket at
+  the top, 1629,835 to 1573,971: now the stem's own slant carried up and one
+  fillet into the serif; marked drawn, accepted anew, its quality line
+  deleted) and ж.sc / җ.sc (the left top arm drawn unsteadily). Four redraws
+  of that arm were rejected and reverted; left in TODO.md.
+
 2026-12-08 The Bold Italic's own `letter` lines judged; 10 letters mended
   61 lines on 48 glyphs put on a sheet (proofs/2026-12/bolditalic-letter-family-2026-12-08.pdf);
   the designer approved all but J, Ξ, ‘ ‛ (wobbles), §, в's Bulgarian form,
