@@ -26,6 +26,21 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-10 The Bold Italic's class kerning against G measured, kept, closed
+  Left of the capital rounds' step: G shares C's left class
+  (public.kern2.C), whose pairs are measured on C, so C's narrowing moved
+  A K N before G 7-8 units with G unchanged; G narrowed since.
+  - Measured (italic_kerning's white and share, the Bold Italic against the
+    Bold): with G as the class's glyph the rule asks 7-10 units tighter
+    than with C for every left class (A -68/-60, K -58/-48, N -73/-66, U V
+    W X Y alike); G's shares 0.008 looser than C's.
+  - The same offset unkerned (H I E D n o before C G O): G's left white 2
+    units tighter than C's in the Bold, 4-5 looser in the Bold Italic, so
+    it is G's shape, not the class kerning; 6-10 units of 2048, about the
+    rule's DROP (8).
+  - The designer: kept as it is, no change. (Were it wanted: G's left
+    sidebearing about 6 units less in ITALIC_CAPITAL_ROUNDS, Bold Italic.)
+
 2026-12-10 The curvature jumps at the Bold Italic's extremes measured, not seen, closed
   Left of the capital rounds' step: the stroker's curvature jumps at the
   inner extremes of letters other than S (S faired by hand the same day).
@@ -8709,6 +8724,9 @@ From "Phase 8: the Bold Italic", the capital rounds' width (done 2026-12-10):
       proofs/2026-12/bi-extremes-g2-trial-2026-12-10.pdf): measured
       (`curvature.extremes`, lists curvature-extremes-*.txt), two stroker
       routes tried and not taken, the jumps not seen by the designer.
+- [x] The round capitals' class kerning against G (A K N before G moved
+      7-8 units). Closed 2026-12-10 (ChangeLog, the same day): G's pairs
+      6-10 units looser than C's, from G's shape, kept as they are.
 
 Acknowledgements
 ----------------
