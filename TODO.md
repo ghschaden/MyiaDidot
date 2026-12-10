@@ -550,21 +550,12 @@ change to an Italic base.
         left. Left: join thinning, ball size, width gain (the capital
         rounds' advance, bold.md item 4) by the same per-letter reading
         before any stroker parameter.
-      - Capital rounds' width, tried 2026-12-10 and taken back (O Q C S
-        gain 1.12-1.13 of the Italic's advance against the references'
-        0.98-1.07; their counters wider than the references'): a table
-        ITALIC_BOLD_NARROWER scaling the stroker's input across (O 0.96,
-        trial sheet proofs/2026-12/bi-O-narrower-trial-2026-12-10.pdf,
-        approved for O; advance 1715 -> 1650, counter -4 %, o.sc
-        unchanged) works for O Q C S in make_bold's three KX places, but
-        (a) the strokes thin 3 % with the input (H-relative median 305 ->
-        296; ITALIC_BOLD_HEAVIER 1.09 restores O's sides at 308/306, 1.045
-        flags more capitals), (b) G is drawn (not reached), S breaks ₴ (its
-        bars and mirror offset are in S's old frame), C leaves ₡ a step at
-        1327,479 and a 12-unit crumb at its lower terminal, (c) Ө and ʘ
-        come out darker (350 and 338 against 301/277) with any narrowing,
-        (d) ƙ.sc ƴ.sc ʋ.sc advance +6 (their spacing reads the rounds).
-        Each follower of O C S needs its own mend; not a one-table change.
+      - Capital rounds' width: O Q Ө ʘ Ø done 2026-12-10 (FONTLOG,
+        ITALIC_BOLD_NARROWER). Left: C (the narrowed C leaves ₡ a step at
+        1327,479 and a 12-unit crumb at its lower terminal), S (₴'s bars
+        and mirror offset are in S's old frame: re-frame as ʋ's), G (drawn:
+        by hand, with Ɠ's spur recipe), then their followers; their gain
+        1.12 against the references' 0.98-1.07.
 - [ ] Core set finished by hand to the gate (against the Italic's node
       counts), batches as in phase 5, at 72 and 144 pt beside the Italic.
       - Bold Italic `e` review (2026-12-04, `drawn = None`, compared

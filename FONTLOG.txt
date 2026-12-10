@@ -26,6 +26,40 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-10 The Bold Italic's capital rounds O Q (and Ө ʘ Ø) narrowed; C S G left
+  Phase 8's carry-over, capital rounds' advance gain (bold.md item 4): O Q
+  gained 1.13 of the Italic's advance against the references' 0.98-1.07
+  with counters wider than theirs, so the letter was wide, not the weight.
+  - ITALIC_BOLD_NARROWER (data_bold_italic, read by make_bold at the three
+    places the widening KX is applied, and by tx/attach_point for anchors and
+    the accents hung on the letter): the stroker's input across scaled by this
+    much of KX; O 0.96, Q 0.958 (0.96 left Q an off-extreme node on its tail
+    contour, 10 against the baseline 9), Ө ʘ Ø 0.965 (they are emboldened
+    whole from the Italic's input; at O's factor follow_bases unioned them
+    with the narrowed O and left a 3-unit crumb, a 27 degree wobble, and
+    Ө 45 units heavier). O 1715 to 1658, Q 1713 to 1654, Ө 1633 to 1576, ʘ
+    1628 to 1572, Ø 1618 to 1601; gain 1.133 to 1.094; counters -4 %.
+  - Weight kept: the input scaled across thins the strokes 3 %, so O and Q
+    take ITALIC_BOLD_HEAVIER 1.0842 (stem 304.87, the committed 304.89; the
+    capital median stays 305) without the hairline gain (ITALIC_BOLD_HAIR_KEPT).
+  - Followers: Ö Ò ... composites follow; ƙ.sc ƴ.sc ʋ.sc are enlarged from
+    Ʋ Ƙ Ƴ with O's strokes and move a unit (13-26 points): a kink and wobble
+    on ƙ.sc and a knee on ƴ.sc by smooth_joins.JOINS (811,818 946,774 and
+    661,906), their old kink/knee entries gone from the lists.
+  - Lists: O off 10 to 9; ƙ.sc kink 2, ƴ.sc kink 1, Ө wobble 1 and ƴ.sc
+    knee gone; Q_u's stem-line bends moved 57 left; accepted marks of Q_u Ө
+    ʘ ƙ.sc ƴ.sc ʋ.sc (sheet proofs/2026-12/bi-capital-rounds-narrower-2026-12-10.pdf);
+    golden and digest (154,084 strings: advances, marks, the kerning of pairs
+    with O, no glyph name changed). Not yet seen by the designer on a
+    text sheet beyond the O trial (approved 2026-12-10).
+  - ƴ.sc (the designer's note on the sheet, hand mend, marked drawn): a white
+    hairline ran into the curl's ball, a wedge of 1-3 units from the ring's
+    end at 1206,793 back to 1172,791 (in the committed glyph too); its tip
+    node and two handles dropped, the white ending at the ring's side as a
+    corner. No new finding (lint 41, curvature and stem lines as before).
+  - Left: C (₡ gets a step and a 12-unit crumb at its lower terminal), S (₴'s
+    bars and mirror offset are in S's old frame), G (drawn).
+
 2026-12-10 The Bold Italic's arch counters measured per letter; u's counter opened 31 units
   Phase 8's first carry-over (docs/claude/bold.md, "How this carries"):
   the family median of 0.76 (references 0.895, 0.875) was not a family

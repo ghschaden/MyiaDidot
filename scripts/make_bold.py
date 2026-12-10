@@ -105,6 +105,7 @@ from data_bold_italic import (
     ITALIC_BOLD_KEEP_WHOLE,
     ITALIC_BOLD_KERNING,
     ITALIC_BOLD_KNEES,
+    ITALIC_BOLD_NARROWER,
     ITALIC_BOLD_REBUILD,
     ITALIC_BOLD_REBUILD_OPS,
     ITALIC_BOLD_RECIPES,
@@ -905,10 +906,11 @@ def rec_bounds(rec):
     return p.bounds if p.contours else None
 
 
-def tx(x, y):
+def tx(x, y, k=1.0):
     """Where an x at height y lands in the Bold: in the upright frame scaled
-    across by KX and moved AX / 2 right."""
-    return (x - y * SLANT) * KX + AX / 2 + y * SLANT
+    across by KX (times k, a letter's own narrower: ITALIC_BOLD_NARROWER)
+    and moved AX / 2 right."""
+    return (x - y * SLANT) * KX * k + AX / 2 + y * SLANT
 
 
 def tx_offset(dx, dy):
@@ -916,12 +918,13 @@ def tx_offset(dx, dy):
     return (dx - dy * SLANT) * KX + dy * SLANT
 
 
-def attach_point(font, mark, bases, centre):
+def attach_point(font, mark, bases, centre, narrower=None):
     """Where a mark component attaches, in the Regular's composite and in the
     Bold's: the anchor of the base component nearest to the mark's ink, or
     failing that the mark's own attachment point (centre)."""
     from smallcaps import ink_bounds
 
+    narrower = narrower or {}
     ink = ink_bounds(font, mark.baseGlyph)
     mdx, mdy = mark.transformation[4], mark.transformation[5]
 
@@ -942,7 +945,7 @@ def attach_point(font, mark, bases, centre):
                 # in the Bold: the base's anchor and its offset, rounded as
                 # they are written, so the mark lands exactly where mark
                 # positioning puts it
-                best = (d, ax, round(tx(a.x, a.y)) + round(tx_offset(bdx, bdy)))
+                best = (d, ax, round(tx(a.x, a.y, narrower.get(base, 1.0))) + round(tx_offset(bdx, bdy)))
     return best[1:] if best else moved(mdx + centre[mark.baseGlyph], my)
 
 
@@ -1851,6 +1854,7 @@ def main():
         part_ff(font)
     nudge, extra = (ITALIC_ANCHOR_NUDGE, ITALIC_SIDEBEARINGS) if italic else (ANCHOR_NUDGE, BOLD_SIDEBEARINGS)
     by_weight = ITALIC_BOLD_BY_WEIGHT if italic else BOLD_BY_WEIGHT
+    narrower = ITALIC_BOLD_NARROWER if italic else {}  # the widening KX less, per letter
     rounder_ones = ITALIC_BOLD_ROUNDER if italic else BOLD_ROUNDER
     fit_as_is = ITALIC_BOLD_FIT_AS_IS if italic else BOLD_FIT_AS_IS
     up, down = (1, 0, -SLANT, 1, 0, 0), (1, 0, SLANT, 1, 0, 0)  # deslant, slant again
@@ -1924,7 +1928,7 @@ def main():
         for g in font:
             if g.contours and g.name not in marks and g.name not in ITALIC_BOLD_BY_POINTS:
                 wide = RecordingPen()
-                contours_only(g).replay(TransformPen(TransformPen(wide, (KX, 0, 0, 1, 0, 0)), up))
+                contours_only(g).replay(TransformPen(TransformPen(wide, (KX * narrower.get(g.name, 1.0), 0, 0, 1, 0, 0)), up))
                 jobs.append(strokes_job(g.name, wide, small_scale if g.name in small else 1.0))
         # those stroked before with the same outline, arguments and code
         # come from the cache (stroke_cache: 9 of make generate's 11 minutes)
@@ -1976,7 +1980,7 @@ def main():
                 redraw(g, sloped)
             else:
                 wide = RecordingPen()
-                rec.replay(TransformPen(TransformPen(wide, (KX, 0, 0, 1, 0, 0)), up))
+                rec.replay(TransformPen(TransformPen(wide, (KX * narrower.get(g.name, 1.0), 0, 0, 1, 0, 0)), up))
                 # thick strokes AX heavier in any direction, hairlines AY
                 # (a node moved by the weight of the stroke it is on)
                 # a letter or figure made small, as at its scale (ᵃ, ⁰, ª)
@@ -2128,13 +2132,16 @@ def main():
                 if c.baseGlyph in marks:
                     # the mark moves as the point it hangs on moves: the
                     # anchor of the base letter it sits on (nearest to it)
-                    x, x_bold = attach_point(regular, c, bases, centre)
+                    x, x_bold = attach_point(regular, c, bases, centre, narrower)
                     dx = dx + x_bold - x
                 else:
                     dx = tx_offset(dx, dy)
                 c.transformation = (xx, xy, yx, yy, round(dx), dy)
+            # a composite of a narrowed letter (Ο О of O): its anchors as the letter's
+            own_narrower = narrower.get(g.name) or next(
+                (narrower[c.baseGlyph] for c in g.components if c.baseGlyph in narrower), 1.0)
             for a in g.anchors:
-                a.x = round(tx(a.x, a.y)) + nudge.get((g.name, a.name), 0)
+                a.x = round(tx(a.x, a.y, own_narrower)) + nudge.get((g.name, a.name), 0)
             room = [(b, dx) for b, dx, _ in bases if dx]
             if len(bases) == 1 and room and g.width == regular[room[0][0]].width + room[0][1]:
                 # a capital given room on its left for its accent (Ἤ; less
@@ -2143,7 +2150,7 @@ def main():
                 b, dx = room[0]
                 g.width = round(regular[b].width * KX + AX) + round(dx * KX)
             elif g.width:
-                g.width = round(g.width * KX + AX)
+                g.width = round(g.width * KX * narrower.get(g.name, 1.0) + AX)
 
     # the side space emboldening by weight did not take (composites and
     # aliases carried along, their marks with them); a composite of one

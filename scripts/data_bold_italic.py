@@ -42,6 +42,7 @@ ITALIC_BOLD_HEAVIER = {"z": 1.15,
                        # beside o.sc 313 and d.sc 311, removing g.sc's darker
                        # stroke finding)
                        "o.sc": 1.04, "q.sc": 1.04,
+                       "O": 1.0842, "Q": 1.0842,
                        "x.sc": 1.6, "z.sc": 1.32}
 # Bold Italic derived letters by strokes not joined to their base after
 # (follow_bases): the same Italic strokes give the same base, the join
@@ -92,7 +93,7 @@ ITALIC_BOLD_BY_POINTS = {
 }
 # heavier by ITALIC_BOLD_HEAVIER in their thick strokes only: x.sc's hairlines
 # as much heavier swelled, a knee where each runs into its serif
-ITALIC_BOLD_HAIR_KEPT = {"x.sc"}
+ITALIC_BOLD_HAIR_KEPT = {"x.sc", "O", "Q"}  # O Q: the stem gain of ITALIC_BOLD_HEAVIER without its hairline gain (the capital rounds narrowed, 2026-12-10)
 
 # Bold Italic recipes made again whole from the Bold Italic's final bases,
 # every letter they make: the modifier letters (ʰ ʷ ʸ ᵘ ⁿ ⁱ ᶤ ᶶ ...),
@@ -1006,6 +1007,7 @@ BOLD_ITALIC_CUT = BOLD_CUT - ITALIC_LOOSER
 # Added to the strokes' own and passed on to what is made of them (Ö Ç С)
 ITALIC_CAPITAL_ROUNDS = {"O": (41, 41), "Q": (41, 41), "C": (41, 23), "G": (41, 32),
                          "D": (0, 41), "B": (0, 36), "P": (0, 46), "S": (36, 32)}
+ITALIC_BOLD_NARROWER = {"O": 0.96, "Q": 0.958, "uni04E8": 0.965, "uni0298": 0.965, "Oslash": 0.965}
 # the Bold Italic's own (from the Italic)
 ITALIC_SIDEBEARINGS = {
                        # Ж/ж contour finishing moves the optical fit's rounded

@@ -48,6 +48,10 @@ JOINS = {
     "uni028B": [(778, 889), (919, 168)],
     # m kept drawn at adv 1745 (2026-12-04), inner arch 1 already smooth at 808,598
     "uni0442": [(770, 598)],
+    # ƙ.sc ƴ.sc: made from Ƙ Ƴ by enlarge() with O's stems, which moved a unit once the capital
+    # rounds were narrowed (ITALIC_BOLD_NARROWER, 2026-12-10): a kink, a wobble and a knee of 3-5 degrees
+    "uni0199.sc": [(811, 818), (946, 774)],
+    "uni01B4.sc": [(661, 906)],
     # ɯ (turned m): shifted +37 / +72 with widened m (adv 1745, 2026-12-04; were 900,286 and 1354,194)
     "uni026F": [(937, 286), (1426, 194)],  # (the second: the one-way foot, below)
     # Җ: the ball's joins with the ring 17 right since its descender reads
