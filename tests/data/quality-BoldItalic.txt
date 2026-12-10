@@ -344,8 +344,6 @@ uni1E9E stroke 1                 # 2026-10-28: Bold Italic emboldened by strokes
 uni2042 kink 2                   # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 297,861 3.0 degrees; 817,861 3.0 degrees
 uni2071 wobble 1                 # 2026-11-05 Bold Italic counters from the Italic (o o.sc O 0, slashed; recipe scale and hinting zones moved with o): reviewed: 2 against 0: 346,959 11 degrees; 348,961 3 degrees
 uni207F wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 0: 667,603 10 degrees; 666,1015 16 degrees; 338,972 28 degrees
-uni20A1 smooth 3                 # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
-uni20A1 wobble 1                 # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni20A9 wobble 1                 # W's serifs kept 0.75 of V's gap apart (ITALIC_W_SERIF_GAP; 2026-11-03): 1 against 0: 1699,1277 6 degrees
 uni20B1 kink 2                   # 2026-11-10: Italic n a e o s g redrawn onto clean nodes and what follows them; stems run straight into their serifs (stem_joins); bowls redone as two curves (bowl_counters); approved on the sheets of
 uni20B1 smooth 2                 # 2026-11-12: the Italic's capitals A-Z redrawn onto clean nodes and what follows them: 1086,779 2.4 degrees; 1199,1004 2.5 degrees

@@ -26,6 +26,58 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-10 The Bold Italic's C and S narrowed and weighted, S's curves faired, Ƈ's hook and ₡ ₴ made again; G left
+  Phase 8's carry-over, the capital rounds' advance gain, continued: C 1605 and
+  S 1339 were 84 and 61 units wider than the wider reference's (Bodoni Moda,
+  Libre Bodoni), their gain 1.12 against 0.98-1.07. Measured per letter first:
+  e l g (gain 1.10-1.18) are inside the references' absolute widths (the
+  Italic's e l g are narrower than theirs), left alone; join thinning and
+  ball size are inside the range; G left as it is (the designer, 2026-12-10).
+  - ITALIC_BOLD_NARROWER: C 0.95 (1605 to 1537), S 0.97 (1339 to 1310).
+    Weight kept and raised by ITALIC_BOLD_HEAVIER: S 1.12 with its hairlines
+    kept (stroke 268 to 284), C 1.24 (stroke 306 to 320 against O 305, G 312; ink area per
+    advance against O 0.763 to 0.813, the Italic's 0.80, the references'
+    0.74-0.81). C looked light beside l a u in "Claude" (the designer): its
+    thick stroke was already O's and its hairlines O's (63-84 against
+    65-86), the lack was colour in the open letter.
+  - S faired by hand, marked drawn (2026-12-10): the stroker leaves
+    curvature jumps the Italic does not have at the inner and outer extremes
+    (inner top 123 to 256 committed, 108 to 233 once narrowed, the Italic's
+    210 and 211). Nine smooth nodes refitted by their two handles to one
+    curvature (nodes and tangents kept, at most x1.4): all within 8 % now
+    (inner top 189 and 189, outer top 332 and 332); the node at 1189,415 kept
+    its handles exactly vertical (1 unit off made `S off`, node economy).
+  - ₡ added to ITALIC_BOLD_REBUILD (emboldened whole it kept the old, wider C);
+    its slashes moved 185 left and 265 apart (were 47 and 300; the right one
+    at 80, not 75 or 85: 75 left a 1.6-unit stem offset at the bottom arc): the right one
+    clears the top beak (the designer's note; at 45 and 115 left it still
+    touched it and the generator refused the rebuild, a crumb).
+  - ₴: its recipe re-framed on S (mirror offset 1329 to 1309, bars' right
+    ends 20 in, advance 1467 to 1447); the lower bar raised 16 (520 to 536):
+    at 520 and 530 it cut a 14-unit piece of S's spur curve (a stub, then a
+    5 degree wobble), clean at 536 and 545.
+  - Ƈ's hook (the designer: thin toward the hook): its rising stroke and the
+    curl's start drawn at 53, under the style's thin stroke (60); now 66, and
+    the beak's remnant (a straight wedge beside the neck on the narrower
+    C) cut away 70 left of the stroke, from 1305 (1290 left a sliver, 1320 a
+    ledge). The stroke leans 12 units less over its 210 (LEAN: the terminal's
+    right edge is steeper than the upright stroke, an 8-unit drift, stem
+    lines 'bend uni0187'), Ƈ's advance 1616 to 1604. Ɠ stays as committed
+    (drawn; its recipe unchanged).
+  - Followers made again: Ç Ć Č Ĉ Ċ Ś Š Ş Ŝ Ș Ḉ Ṡ Ṣ Ṥ Ṧ Ṩ Ƈ Ȼ ₡ ₴ ₵ ₾ С Ѕ; their
+    accepted marks renewed for C Ƈ Ȼ ₡ ₴ ₵ ₾ (sheet
+    proofs/2026-12/bi-rounds-CSG-2026-12-10.pdf, text lines at 10-18 pt
+    beside the committed). Lists: 0 new, 15 gone (₡'s stem-line offsets and
+    smooth/wobble/stub, ₴'s curvature run, S off 3 to 2, Ƈ's bend);
+    ₴'s wobble gone with the bar.
+  - Shaping report: 77740 strings differ (the C S family's advances and
+    kerning); 432 of them are A K N Δ and others before G, moved 7-8 units
+    (2 on 99) through the round capitals' class kerning, G itself unchanged.
+  - Left: the round capitals' class kerning read again against G (7-8 units
+    on A K N before G since C's change); G (advance 1756, gain 1.12; drawn:
+    by hand, with Ɠ's spur recipe) if it is taken in hand later; hook necks
+    of Ɠ (301 against 332 committed at y=1300, hand-thickened once).
+
 2026-12-10 The Bold Italic's capital rounds O Q (and Ө ʘ Ø) narrowed; C S G left
   Phase 8's carry-over, capital rounds' advance gain (bold.md item 4): O Q
   gained 1.13 of the Italic's advance against the references' 0.98-1.07

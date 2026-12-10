@@ -42,7 +42,7 @@ ITALIC_BOLD_HEAVIER = {"z": 1.15,
                        # beside o.sc 313 and d.sc 311, removing g.sc's darker
                        # stroke finding)
                        "o.sc": 1.04, "q.sc": 1.04,
-                       "O": 1.0842, "Q": 1.0842,
+                       "O": 1.0842, "Q": 1.0842, "C": 1.24, "S": 1.12,
                        "x.sc": 1.6, "z.sc": 1.32}
 # Bold Italic derived letters by strokes not joined to their base after
 # (follow_bases): the same Italic strokes give the same base, the join
@@ -93,7 +93,7 @@ ITALIC_BOLD_BY_POINTS = {
 }
 # heavier by ITALIC_BOLD_HEAVIER in their thick strokes only: x.sc's hairlines
 # as much heavier swelled, a knee where each runs into its serif
-ITALIC_BOLD_HAIR_KEPT = {"x.sc", "O", "Q"}  # O Q: the stem gain of ITALIC_BOLD_HEAVIER without its hairline gain (the capital rounds narrowed, 2026-12-10)
+ITALIC_BOLD_HAIR_KEPT = {"x.sc", "O", "Q", "S"}  # O Q: the stem gain of ITALIC_BOLD_HEAVIER without its hairline gain (the capital rounds narrowed, 2026-12-10)
 
 # Bold Italic recipes made again whole from the Bold Italic's final bases,
 # every letter they make: the modifier letters (ʰ ʷ ʸ ᵘ ⁿ ⁱ ᶤ ᶶ ...),
@@ -230,6 +230,7 @@ ITALIC_BOLD_REBUILD = {
     # whole (₵ the rounder way), ₵'s line bent 15 units and C's back got a
     # bump; ₿'s stubs grew into the stem's bracket and the bars
     "uni20B5": "₵: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the line bent and C's back bumped",
+    "uni20A1": "₡: its own recipe (ITALIC_BOLD_RECIPES), its slashes on the Bold Italic's C (2026-12-10: emboldened whole it kept the old, wider C once C was narrowed)",
     "uni20BF": "₿: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the stubs ran into the stem and the bars",
     # ₲ (2026-12-02): emboldened whole, the Italic's gap of 40 closed and
     # the line ran into G's crossbar
@@ -303,7 +304,7 @@ def colon_slashes(l, r):
     on a middle of 733; made of the Italic's numbers on this wider C they
     strayed from the ₡ emboldened whole, step B, 2026-11-18)"""
     m = round((l + r) / 2)
-    return 98, [((m - 47, -150), (m + 293, 1610)), ((m + 253, -150), (m + 593, 1610))]
+    return 98, [((m - 185, -150), (m + 155, 1610)), ((m + 80, -150), (m + 420, 1610))]
 
 
 def tenge_line(l, r):
@@ -362,13 +363,15 @@ def hook_h_stem_top_sc(l, r, t):
 def spur_terminal(l, r, t):
     """Ƈ (Ɠ: spur_terminal_right; recipe_bands.Stroke, family 5, 2026-11-30): the stroke rising
     from the terminal (read at 1320), 5 right of its centre, from 1290,
-    within the terminal's ink, the cut 10 left of it (copied: 1305 and 1347
-    on terminals of 1244-1356 and 1278-1406)"""
+    within the terminal's ink, the cut 70 left of it from 1305 (the beak's remnant
+    beside the neck; copied: 1305 and 1347 on terminals of 1244-1356 and 1278-1406)"""
     x = round((l + r) / 2 + 5)
-    return ([(x - 10, 1320, 10000, 10000)],
-            [("line", ((x, 1290), (x, 1500), 53), (0, 0), (1, 1, 0, 0)),
-             ("curl", {"at": ("pt", x, 1500, 53), "dir": 90, "turn": "cw", "r": (165, 150),
-                       "sweep": 200, "ball": 85, "t": (53, 45), "lead": 10}, (0, 0), (1, 1, 0, 0))])
+    # (the stroke leans 12 units less than upright over its 210: the terminal's right edge is
+    # steeper, an 8-unit drift otherwise, 2026-12-10)
+    return ([(x - 70, 1305, 10000, 10000)],
+            [("line", ((x, 1290), (x - 12, 1500), 66), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", x - 12, 1500, 66), "dir": 90, "turn": "cw", "r": (165, 150),
+                       "sweep": 200, "ball": 85, "t": (66, 54), "lead": 10}, (0, 0), (1, 1, 0, 0))])
 
 
 def spur_terminal_right(l, r, t):
@@ -736,9 +739,9 @@ ITALIC_BOLD_RECIPES = {
     # left here, the bars stand out about 140-150 on both sides, 75 thick as
     # emboldened; all moved 57 right and the advance set (1467) for side
     # bearings of about 45 by the bar's thin end and the old 54 on the right
-    "₴": ("attach", "space", ("c", [], [("S", (-10000, -10000, 10000, 10000), (0, 0), (-1, 1, 1329, 0)),
-                                        ("rect", (77, 520, 1317, 595), (0, 0), (1, 1, 0, 0)),
-                                        ("rect", (117, 851, 1282, 926), (0, 0), (1, 1, 0, 0))], 1467)),
+    "₴": ("attach", "space", ("c", [], [("S", (-10000, -10000, 10000, 10000), (0, 0), (-1, 1, 1309, 0)),
+                                        ("rect", (77, 536, 1297, 611), (0, 0), (1, 1, 0, 0)),
+                                        ("rect", (117, 851, 1262, 926), (0, 0), (1, 1, 0, 0))], 1447)),
     "Ꞵ": ("attach", "B", Run("B", 200, run_b_serif, frame="c")),
     "Ɦ": ("curl", "H", Stroke("H", 1280, hook_h_stem_top, pick=0)),
     # ɦ.sc: as Ɦ, drawn on h.sc at the small caps' size (its stem's edges
@@ -1007,7 +1010,7 @@ BOLD_ITALIC_CUT = BOLD_CUT - ITALIC_LOOSER
 # Added to the strokes' own and passed on to what is made of them (Ö Ç С)
 ITALIC_CAPITAL_ROUNDS = {"O": (41, 41), "Q": (41, 41), "C": (41, 23), "G": (41, 32),
                          "D": (0, 41), "B": (0, 36), "P": (0, 46), "S": (36, 32)}
-ITALIC_BOLD_NARROWER = {"O": 0.96, "Q": 0.958, "uni04E8": 0.965, "uni0298": 0.965, "Oslash": 0.965}
+ITALIC_BOLD_NARROWER = {"C": 0.95, "S": 0.97, "O": 0.96, "Q": 0.958, "uni04E8": 0.965, "uni0298": 0.965, "Oslash": 0.965}
 # the Bold Italic's own (from the Italic)
 ITALIC_SIDEBEARINGS = {
                        # Ж/ж contour finishing moves the optical fit's rounded
