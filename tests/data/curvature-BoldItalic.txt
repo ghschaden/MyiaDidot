@@ -1,11 +1,6 @@
 # Known scripts/quality/curvature.py runs findings (glyph kind count); fixing one = deleting its line.
 AE runs 1                        # 2026-11-27: accepted by the designer from the curvature sheets: +0.98 at 334,318 r 2000/476
 AEacute runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.98 at 334,318 r 2000/476
-G runs 1                         # 2026-11-27: accepted by the designer from the curvature sheets: +0.82 at 1172,1373 r 633/67
-Gbreve runs 1                    # 2026-11-27: accepted by the designer from the curvature sheets: +0.82 at 1172,1373 r 633/67
-Gcircumflex runs 1               # 2026-11-27: accepted by the designer from the curvature sheets: +0.82 at 1172,1373 r 633/67
-Gcommaaccent runs 1              # 2026-11-27: accepted by the designer from the curvature sheets: +0.82 at 1172,1373 r 633/67
-Gdotaccent runs 1                # 2026-11-27: accepted by the designer from the curvature sheets: +0.82 at 1172,1373 r 633/67
 T runs 2                         # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 738,1352 r 79/441 ; -0.79 at 1148,1351 r 208/563
 T_h runs 1                       # 2026-11-27: accepted by the designer from the curvature sheets: -1.01 at 738,1352 r 81/441
 Tau runs 2                       # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 738,1352 r 79/441 ; -0.79 at 1148,1351 r 208/563
@@ -28,15 +23,12 @@ two.tf runs 1                    # 2026-11-27: accepted by the designer from the
 twoinferior runs 1               # 2026-11-27: accepted by the designer from the curvature sheets: +0.97 at 480,255 r 329/50
 twosuperior runs 1               # 2026-11-27: accepted by the designer from the curvature sheets: +0.97 at 468,1383 r 329/50
 twothirds runs 1                 # 2026-11-27: accepted by the designer from the curvature sheets: +0.96 at 468,1383 r 329/50
-uni0193 runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.83 at 1130,1373 r 637/67
 uni0199.sc runs 1                # 2026-11-27: accepted by the designer from the curvature sheets: -0.77 at 1108,583 r 100/284
 uni01AC runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: -0.79 at 1159,1351 r 208/563
 uni01AE runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 742,1352 r 78/441 ; -0.76 at 1152,1351 r 208/563
 uni01B4 runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: -0.72 at 1380,685 r 181/294
 uni01E2 runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.98 at 334,318 r 2000/476
 uni01E3.sc runs 1                # 2026-11-27: accepted by the designer from the curvature sheets: +1.89 at 431,492 r 2000/348
-uni01E6 runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.82 at 1172,1373 r 633/67
-uni01F4 runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.82 at 1172,1373 r 633/67
 uni021A runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 738,1352 r 79/441 ; -0.79 at 1148,1351 r 208/563
 uni023E runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 738,1352 r 78/441
 uni0242 runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.74 at 494,684 r 387/162
@@ -54,7 +46,6 @@ uni0452.sc runs 1                # 2026-11-27: accepted by the designer from the
 uni04B3 runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.16 at 203,80 r 43/687 ; -0.96 at 276,126 r 125/496
 uni1D05 runs 1                   # Phase 8: round small caps (o.sc q.sc oslash.sc oogonek.sc) widened and omega.sc rebuilt (proofs/2026-12/sc-rounds-omega-2026-12-04.pdf): -2.02 at 404,62 r 54/1122
 uni1DBF runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: -0.85 at 640,1278 r 55/250
-uni1E20 runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.82 at 1172,1373 r 633/67
 uni1E6A runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 738,1352 r 79/441 ; -0.79 at 1148,1351 r 208/563
 uni1E6C runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 738,1352 r 79/441 ; -0.79 at 1148,1351 r 208/563
 uni1E6E runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 738,1352 r 79/441 ; -0.79 at 1148,1351 r 208/563

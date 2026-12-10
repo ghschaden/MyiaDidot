@@ -6,7 +6,6 @@ Eng stroke 1                     # stroke weights against the kind's (scripts/qu
 Eng wobble 1                     # 2026-11-27: shown once the zero segment that hid it was mended (degenerate.py); for the glyph's own pass: 2 against 0: 843,-374 13 degrees; 852,-340 36 degrees
 Euro step 4                      # 2026-11-03: crotches meet where the strokes cross (stroke_bold Strokes.crossing; & root 0.7; ξ split fit); reviewed in proofs (γ & ξ ү q.sc), new findings proofed: 129,619 38 units aside
 G slant 1                        # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 11.4 degrees, not 15.2
-G smooth 1                       # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 Hook kink 1                      # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 778,1791 6.1 degrees
 Horn extreme 1                   # horns heavier, Ư on its own base (U.horn), horns fitted to their base: 690,389 6 units past
 M zone 1                         # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): bottom -23 from 0
@@ -115,7 +114,6 @@ uni0187 slant 1                  # 2026-10-16 Bold Italic: first generated (make
 uni0188.sc slant 1               # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 10.4 degrees, not 15.2
 uni0190 slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 11.7 degrees, not 15.2
 uni0193 slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 11.6 degrees, not 15.2
-uni0193 wobble 1                 # 2026-12-02 (the designer): where the spur's inner edge meets the stroke, G v2's straighter upper spur (proofs/2026-12/bi-G-followers-guarani-2026-12-02.pdf): 2 against 0: 1571,1440 10 degrees; 1575,1449 8 degrees
 uni0194 slant 1                  # 2026-11-12: Italic Greek and Cyrillic lowercase redrawn onto clean nodes (redraw.md), accepted by the designer on proofs/2026-11/bold-italic-cyrillic-followers-2026-11-12.pdf: 12.6 degrees, not 15.2
 uni0194 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 170 against 307 (0.55, lighter)
 uni0194 zone 1                   # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +10 from 1434

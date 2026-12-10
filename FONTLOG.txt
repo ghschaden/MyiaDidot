@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-10 The Bold Italic's G narrowed, Ɠ remade from it
+  Phase 8's carry-over, the capital rounds' advance gain, ends with G (the
+  designer took it up again after leaving it at C S's entry). G 1756 to
+  1688 (gain 1.12 to 1.073, the references' 0.98-1.07): "G" 0.96 in
+  ITALIC_BOLD_NARROWER, and G's `drawn` mark of 2026-12-02 (the beak's
+  handle refit) released: the regenerated G has no beak fault and the
+  2.2 degree smooth line at 1283,111 is gone; lint clean.
+  - Ɠ's `drawn` mark released too (the designer: remade from the new base):
+    1759 to 1700, its wobble and the `base` line gone; the hand-thickened
+    hook neck of the old Ɠ is not kept. Ɠ's own kerning pairs moved 8 units
+    (39 pairs, kerning.plist).
+  - Followers made again: Ĝ Ğ Ġ Ģ Ǧ Ǵ Ḡ Ǥ ₲. Accepted marks renewed for G Ɠ Ǥ ₲
+    (sheets proofs/2026-12/bi-G-narrowed-followers-2026-12-10.pdf and
+    bi-Gbar-remade-2026-12-10.pdf).
+  - Shaping report: 34191 strings differ, all of them G, its followers or Ɠ
+    (advance, mark offsets after G, Ɠ's pairs); no other letter moved.
+  - Left: the round capitals' class kerning read again against G (no pair
+    against G changed by this; A K N before G moved 7-8 units with C's
+    change); the stroker's curvature jumps at the inner extremes of other
+    letters (no check for it in scripts/quality).
+
 2026-12-10 The Bold Italic's C and S narrowed and weighted, S's curves faired, Ƈ's hook and ₡ ₴ made again; G left
   Phase 8's carry-over, the capital rounds' advance gain, continued: C 1605 and
   S 1339 were 84 and 61 units wider than the wider reference's (Bodoni Moda,

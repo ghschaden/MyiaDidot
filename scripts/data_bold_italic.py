@@ -1010,7 +1010,7 @@ BOLD_ITALIC_CUT = BOLD_CUT - ITALIC_LOOSER
 # Added to the strokes' own and passed on to what is made of them (Ö Ç С)
 ITALIC_CAPITAL_ROUNDS = {"O": (41, 41), "Q": (41, 41), "C": (41, 23), "G": (41, 32),
                          "D": (0, 41), "B": (0, 36), "P": (0, 46), "S": (36, 32)}
-ITALIC_BOLD_NARROWER = {"C": 0.95, "S": 0.97, "O": 0.96, "Q": 0.958, "uni04E8": 0.965, "uni0298": 0.965, "Oslash": 0.965}
+ITALIC_BOLD_NARROWER = {"G": 0.96, "C": 0.95, "S": 0.97, "O": 0.96, "Q": 0.958, "uni04E8": 0.965, "uni0298": 0.965, "Oslash": 0.965}
 # the Bold Italic's own (from the Italic)
 ITALIC_SIDEBEARINGS = {
                        # Ж/ж contour finishing moves the optical fit's rounded
