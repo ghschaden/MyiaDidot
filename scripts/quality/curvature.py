@@ -365,6 +365,67 @@ def jumps(glyph):
     return out
 
 
+EXTREME = 1.5  # curvature ratio across a smooth extreme node reported (jumps reads 3 and over)
+AXIS = 4  # degrees: a join whose tangent stands this near level or upright is an extreme
+EXTREME_NEAR = 150  # units: the source's extreme counted as the same place
+
+
+def extremes(glyph):
+    """[(x, y, ratio, radius_before, radius_after)] the smooth joins at an
+    extreme (tangent level or upright) whose curvature differs across the
+    node by EXTREME or more, and would still with every handle moved by the
+    rounding. The stroker's fault of 2026-12-10: S's inner top 123 to 256
+    (2.1x), under the 3x of `jumps`, where the Italic has none"""
+    out = []
+    for x, y, before, after in _join_points(glyph):
+        kb, ka = end_curvature(*before), end_curvature(*after)
+        if kb is None or ka is None:
+            continue
+        kb = -kb
+        if kb * ka <= 0:
+            continue
+        tx, ty = _sub(after[1], (x, y))
+        a = math.degrees(math.atan2(ty, tx)) % 90
+        if min(a, 90 - a) > AXIS:
+            continue
+        lo, hi = sorted((abs(kb), abs(ka)))
+        ratio = hi / lo if lo > 1e-9 else math.inf
+        rb, ra = _k_range(*before), _k_range(*after)
+        if rb is None or ra is None:
+            continue
+        (_, h1), (l2, _) = sorted((rb, ra), key=lambda r: r[1])
+        if l2 < EXTREME * h1:
+            continue
+        out.append((x, y, ratio, 1 / abs(kb), 1 / abs(ka)))
+    return out
+
+
+def extreme_finds(glyph, source_glyph):
+    """the extremes of glyph that its source glyph has no such near"""
+    sx = glyph.width / source_glyph.width if source_glyph.width else 1
+    theirs = extremes(source_glyph)
+    out = []
+    for e in extremes(glyph):
+        near = [s[2] for s in theirs if math.dist((e[0], e[1]), (s[0] * sx, s[1])) < EXTREME_NEAR]
+        if max(near, default=1.0) < e[2] / EXTREME:
+            out.append(e)
+    return out
+
+
+def extreme_keys(font, source):
+    """{"glyph extremes count": where}: the baselines
+    tests/data/curvature-extremes-BoldItalic.txt and -Bold.txt list"""
+    keys = {}
+    for g in font:
+        if g.name not in source or not g.contours:
+            continue
+        got = sorted(extreme_finds(g, source[g.name]), key=lambda e: -e[2])
+        if got:
+            keys[f"{g.name} extremes {len(got)}"] = " ; ".join(
+                f"{e[2]:.1f}x at {e[0]:.0f},{e[1]:.0f} r {e[3]:.0f}|{e[4]:.0f}" for e in got)
+    return keys
+
+
 FLAT = 3.0  # a curve this much flatter inside than at both its ends: a flat spot
 SAMPLES = 16
 MIN_LENGTH = 60  # units: a shorter curve's flat spot does not show
@@ -534,6 +595,13 @@ def main():
     print(f"{style} joins and flats{' of its own' if source is not None else ''}: {len(found_points)} glyphs")
     for name, got in sorted(found_points.items(), key=lambda kv: -max(j[2] for j in kv[1])):
         print(f"   {name:14}", "  ".join(f"{x:.0f},{y:.0f}: {r:.1f}x" for x, y, r, *_ in sorted(got, key=lambda j: -j[2])[:4]))
+    if source is not None:
+        ext = extreme_keys(font, source)
+        print(f"{style} extremes whose curvature jumps across the node, the {SOURCE[style]} has none: "
+              f"{sum(len(v.split(' ; ')) for v in ext.values())} in {len(ext)} glyphs")
+        for k, v in sorted(ext.items(), key=lambda kv: -float(kv[1].split("x")[0])):
+            if not a.glyphs or k.split()[0] in a.glyphs:
+                print(f"   {k.split()[0]:14}", v.split(" ; ")[0], f"(+{v.count(' ; ')})" if " ; " in v else "")
     if a.sheet:
         if source is None:
             ap.error("--sheet reads runs, which need a generated style")

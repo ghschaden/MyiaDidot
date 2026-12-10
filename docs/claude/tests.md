@@ -110,7 +110,12 @@ Moved from CLAUDE.md (its ground rules apply).
   whose radius leaves its trend against the Regular's or the Italic's,
   per glyph against `curvature-Bold.txt` and `curvature-BoldItalic.txt`
   (all accepted from the sheets 2026-11-27; regenerate with
-  `update_test_data.py --curvature`); about 20 s.
+  `update_test_data.py --curvature`); about 20 s. In the same test file,
+  extremes whose curvature jumps across the node (1.5x and more, where
+  the source has none near: `curvature.extremes`, 2026-12-10) against
+  `curvature-extremes-Bold.txt` and `-BoldItalic.txt` (the findings as
+  found, open: the stroker's fit cannot meet both curvatures within
+  G2_ERR at an extreme; written by the same `--curvature`).
 - Forms against the references (`tests/test_reference_sides.py`,
   `scripts/quality/reference_sides.py`, T12): on drawn shapes, a hook
   grown the other side than every reference's is found, the same side

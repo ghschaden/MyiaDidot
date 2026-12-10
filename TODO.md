@@ -556,8 +556,17 @@ change to an Italic base.
         references' absolute widths); G done too (1756 to 1688, Ɠ remade from
         it, 2026-12-10, FONTLOG). Left of it: the round capitals' class
         kerning against G (A K N before G moved 7-8 units), and phase 8's
-        stroker's curvature jumps at inner extremes (S faired by hand;
-        other letters not measured: `scripts/quality` has no check for it).
+        stroker's curvature jumps at inner extremes (S faired by hand).
+        Measured 2026-12-10 (`curvature.extremes`, lists
+        tests/data/curvature-extremes-*.txt: Bold Italic 307 glyphs, Bold
+        333): the fit meets the two curvatures at an extreme only by
+        moving a curve more than G2_ERR; fair_arcs refuses s's and c's
+        arcs whole (17, 8 units over LIMIT). Tried on 90 glyphs, nothing
+        committed: G2_ERR 6 at extremes only, 155 to 105 findings, most
+        glyphs moved about 9 units; both handles matched to one
+        curvature, 155 to 28, but 7-22 units (a 6.7, c 17, two 22). Next:
+        a sheet (a c s e two three m D: Italic | today | G2_ERR 6) for
+        the designer whether the jumps show at all.
 - [ ] Core set finished by hand to the gate (against the Italic's node
       counts), batches as in phase 5, at 72 and 144 pt beside the Italic.
       - Bold Italic `e` review (2026-12-04, `drawn = None`, compared

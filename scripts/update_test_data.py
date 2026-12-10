@@ -197,6 +197,9 @@ def main():
         lists.append(("curvature.txt", "scripts/quality/curvature.py runs",
                       lambda: curvature.run_keys(ufoLib2.Font.open(args.ufo),
                                                  ufoLib2.Font.open(curvature.source_of(args.ufo)))))
+        lists.append(("curvature-extremes.txt", "scripts/quality/curvature.py extremes",
+                      lambda: curvature.extreme_keys(ufoLib2.Font.open(args.ufo),
+                                                     ufoLib2.Font.open(curvature.source_of(args.ufo)))))
     if args.stem_lines:
         import importlib.util
 

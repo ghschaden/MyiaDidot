@@ -100,3 +100,35 @@ def test_curvature_runs(ufo, ufo_path):
     assert not new, ("curvature runs (python scripts/quality/curvature.py UFO --sheet PDF; if intended: "
                      f"update_test_data.py --curvature): {new}")
     assert not stale, f"curvature runs mended, remove from the list: {stale}"
+
+
+def test_a_moderate_jump_at_an_extreme_is_found():
+    """S's inner top (2026-12-10): radius 400 run on into 190 at a level
+    tangent, 2.1x, under the 3x of `jumps`: only `extremes` reads it"""
+    g = joined(((0, 221), (179, 400)), (400, 400), ((510, 400), (600, 290)), (0, 0), (600, 100))
+    assert curvature.jumps(g) == []
+    assert [(x, y) for x, y, *_ in curvature.extremes(g)] == [(400, 400)]
+
+
+def test_the_same_jump_off_an_extreme_is_not_one():
+    g = joined(((0, 221), (179, 330)), (400, 330), ((470, 380), (560, 290)), (0, 0), (600, 100))
+    assert curvature.extremes(g) == []
+
+
+def test_a_jump_the_source_has_too_is_not_found():
+    g = joined(((0, 221), (179, 400)), (400, 400), ((510, 400), (600, 290)), (0, 0), (600, 100))
+    assert curvature.extreme_finds(g, g) == []
+    assert curvature.extreme_finds(g, ring(400))
+
+
+def test_curvature_extremes(ufo, ufo_path):
+    source = curvature.source_of(ufo_path)
+    if source is None:
+        pytest.skip("extremes are read against a source style")
+    listed = read_list(style_data("curvature-extremes.txt", ufo_path).name)
+    found = curvature.extreme_keys(ufo, ufoLib2.Font.open(source))
+    new = {k: v for k, v in found.items() if k not in listed}
+    stale = sorted(set(listed) - set(found))
+    assert not new, ("curvature jumps at extremes (python scripts/quality/curvature.py UFO GLYPH; if intended: "
+                     f"update_test_data.py --curvature): {new}")
+    assert not stale, f"curvature extremes mended, remove from the list: {stale}"
