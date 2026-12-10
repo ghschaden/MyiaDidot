@@ -44,8 +44,9 @@ CRUMB = 12
 JOINS = {
     # ʋ: the ball's join with the ring (was 697,889; 747,889 since the stem
     # tapers into a ring of 175, 2026-12-02: 17 degrees there, crumbs of 9
-    # units before it); the second: the one-way foot, below
-    "uni028B": [(778, 889), (919, 168)],
+    # units before it); its one-way foot (919,168) gone with u redrawn onto
+    # clean nodes (2026-12-10: one curve there, no node to align)
+    "uni028B": [(778, 889)],
     # m kept drawn at adv 1745 (2026-12-04), inner arch 1 already smooth at 808,598
     "uni0442": [(770, 598)],
     # ƙ.sc ƴ.sc: made from Ƙ Ƴ by enlarge() with O's stems, which moved a unit once the capital
@@ -53,7 +54,8 @@ JOINS = {
     "uni0199.sc": [(811, 818), (946, 774)],
     "uni01B4.sc": [(661, 906)],
     # ɯ (turned m): shifted +37 / +72 with widened m (adv 1745, 2026-12-04; were 900,286 and 1354,194)
-    "uni026F": [(937, 286), (1426, 194)],  # (the second: the one-way foot, below)
+    # (its one-way foot, 1426,194, gone with m redrawn onto clean nodes, 2026-12-10)
+    "uni026F": [(937, 286)],
     # Җ: the ball's joins with the ring 17 right since its descender reads
     # Ж's leg (2026-11-29; were 1016,-314 and 926,-237)
     "uni0496": [(1033, -314), (944, -237), (1774, 285), (1447, 268)],
@@ -75,11 +77,10 @@ JOINS = {
     # 2026-11-09): fair_arcs' split or the cleaning leaves a short handle
     # or a crumb at their node, rounded off its course (11-26 degrees;
     # ʋ ɯ's above);
-    # ı's entry, here before, has no corner left
-    "n": [(316, 690)],
+    # ı's entry, here before, has no corner left; nor n's, ᵯ's (316,690) and
+    # ʉ's foot (919,168) since n m u were redrawn onto clean nodes (2026-12-10:
+    # one curve there, no node to align)
     "uni043F": [(316, 690)],
-    "uni1D6F": [(316, 690)],
-    "uni0289": [(919, 168)],
     "uni1D43": [(422, 1046)],
     "uni1DA4": [(387, 615)],
 }

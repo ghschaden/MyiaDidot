@@ -6,60 +6,54 @@
 		<contour>
 			<point x="-13" y="0" type="line"/>
 			<point x="368" y="1392" type="line" smooth="yes"/>
-			<point x="374" y="1416"/>
+			<point x="374" y="1414"/>
 			<point x="360" y="1435"/>
 			<point x="335" y="1435" type="curve" smooth="yes"/>
 			<point x="204" y="1435" type="line"/>
 			<point x="220" y="1495" type="line"/>
 			<point x="663" y="1495" type="line"/>
 			<point x="425" y="615" type="line"/>
-			<point x="479" y="702"/>
+			<point x="491" y="721"/>
 			<point x="526" y="777"/>
 			<point x="624" y="834" type="curve" smooth="yes"/>
-			<point x="708" y="883"/>
-			<point x="768" y="884"/>
+			<point x="682" y="868"/>
+			<point x="731" y="884"/>
 			<point x="783" y="884" type="curve" smooth="yes"/>
-			<point x="916" y="884"/>
-			<point x="965" y="782"/>
+			<point x="936" y="884"/>
+			<point x="966" y="749"/>
 			<point x="966" y="666" type="curve" smooth="yes"/>
-			<point x="966" y="610"/>
-			<point x="954" y="568"/>
-			<point x="949" y="550" type="curve" smooth="yes"/>
-			<point x="943" y="528"/>
-			<point x="936" y="511"/>
+			<point x="966" y="611"/>
+			<point x="953" y="549"/>
 			<point x="930" y="498" type="curve" smooth="yes"/>
 			<point x="803" y="213" type="line" smooth="yes"/>
-			<point x="785" y="173"/>
-			<point x="780" y="162"/>
-			<point x="777" y="154" type="curve" smooth="yes"/>
-			<point x="771" y="140"/>
+			<point x="768" y="135"/>
 			<point x="757" y="108"/>
 			<point x="757" y="72" type="curve" smooth="yes"/>
-			<point x="757" y="46"/>
-			<point x="764" y="42"/>
+			<point x="757" y="49"/>
+			<point x="762" y="42"/>
 			<point x="777" y="42" type="curve" smooth="yes"/>
-			<point x="871" y="42"/>
-			<point x="976" y="291"/>
+			<point x="869" y="42"/>
+			<point x="973" y="283"/>
 			<point x="1003" y="360" type="curve"/>
 			<point x="1054" y="345" type="line"/>
-			<point x="1010" y="222"/>
-			<point x="913" y="-15"/>
+			<point x="1007" y="214"/>
+			<point x="911" y="-15"/>
 			<point x="746" y="-15" type="curve" smooth="yes"/>
-			<point x="638" y="-15"/>
-			<point x="563" y="83"/>
+			<point x="634" y="-15"/>
+			<point x="562" y="90"/>
 			<point x="562" y="198" type="curve" smooth="yes"/>
-			<point x="562" y="240"/>
-			<point x="572" y="308"/>
+			<point x="562" y="246"/>
+			<point x="576" y="317"/>
 			<point x="596" y="362" type="curve" smooth="yes"/>
 			<point x="724" y="648" type="line" smooth="yes"/>
-			<point x="754" y="716"/>
-			<point x="769" y="755"/>
+			<point x="768" y="747"/>
+			<point x="769" y="766"/>
 			<point x="769" y="794" type="curve" smooth="yes"/>
-			<point x="769" y="809"/>
+			<point x="769" y="816"/>
 			<point x="769" y="820"/>
 			<point x="752" y="820" type="curve" smooth="yes"/>
-			<point x="495" y="820"/>
-			<point x="349" y="304"/>
+			<point x="519" y="820"/>
+			<point x="388" y="421"/>
 			<point x="293" y="131" type="curve" smooth="yes"/>
 			<point x="250" y="0" type="line"/>
 		</contour>
@@ -75,28 +69,35 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-03</string>
+				<string>2026-12-10</string>
 				<key>glyph</key>
-				<string>1dd377769cba</string>
+				<string>49d51c02aeed</string>
 				<key>review</key>
-				<string>proofs/2026-12/cross-cleanup-2026-12-03.pdf</string>
+				<string>proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-10</string>
+				<key>source</key>
+				<string>1ddcf482e69c</string>
+				<key>why</key>
+				<string>redrawn onto clean nodes, proofs/2026-12/bi-core-lc1-2026-12-10.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-18</string>
+				<string>2026-12-10</string>
 				<key>from</key>
-				<string>cc4bd99be405</string>
-				<key>harmonise</key>
-				<string>long</string>
+				<string>1dd377769cba</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+				<string>proofs/2026-12/bi-core-lc1-2026-12-10.pdf</string>
 				<key>source</key>
 				<string>Old Standard</string>
 				<key>tol</key>
-				<real>3.92</real>
+				<integer>2</integer>
 			</dict>
 		</dict>
 	</lib>

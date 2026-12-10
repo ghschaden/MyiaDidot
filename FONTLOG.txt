@@ -26,6 +26,44 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-10 The Bold Italic's lowercase redrawn onto clean nodes (phase 8, the core set by hand, batch 1)
+  The method of phase 5 (scripts/redraw.py, docs/claude/redraw.md) on the
+  Bold Italic, the Italic as the node-count yardstick: the shape kept, the
+  nodes rebuilt. 25 letters, a-z without e (drawn 2026-12-05) and i j
+  (composites), with ı ȷ; installed and marked drawn.
+  - Pilot n o a s g c (proofs/2026-12/bi-core-pilot-2026-12-10.pdf), the
+    designer taking the smoother fits for n o g (their own tolerance, 3.1
+    3.6 2.5: o now 8 nodes, the stroker's bumps at its bottom gone); batch
+    b d f h k l m p q r t u v w x y z ı ȷ (proofs/2026-12/bi-core-lc1-
+    2026-12-10.pdf), all approved. Spec scripts/data/redraw-BoldItalic.json
+    (b's stem extreme kept, an extra node in f's ear, l's top a line).
+  - Off-structure nodes (node_economy) 108 -> 21 in these letters, n's
+    surplus gone; the worst curvature jumps at joins down (y 1.94 -> 0.34,
+    l 1.74 -> 0.18, r 1.56 -> 0.37); z gains two nodes at its diagonal's
+    inflections (approved on the sheet).
+  - Followers (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, the
+    designer: approved but ɳ): n and o are the style's measures, so 119
+    glyphs moved a unit (advances +-1-2, 7 900 -> 899); ⁿ's crotch 45 deeper,
+    its advance +9; ᶻ ʷ reshaped; у's DotBelow on y's (954 -> 1000); 54
+    kerning pairs. ɳ: the knee at 716,366 where n's straight leg met the
+    descender's curve, mended by hand (its inner edge one curve from
+    596,-113 to 842,646), marked drawn. Stem lines
+    (proofs/2026-12/bi-core-lc1-stemlines-2026-12-10.pdf, approved but
+    ⱦ): bends where the h-ligatures' right leg runs into its foot (4.4
+    degrees at 498, as n's listed one), ɦ's hook, ⱥ, ʲ, ⁿ, ɠ, ұ, 1's
+    serif; ⱦ's slash longer at its top (the designer: data_bold_italic,
+    box 0.80/960 -> 0.84/1030, the same angle), its offset gone with it.
+  - Generators: r_hook.finish_turned_r_top reads l's top as a short line
+    into the bracket too (ɺ takes the redrawn l's top); five smooth_joins
+    entries dropped whose nodes the redraw took away (n's, ᵯ's entry at
+    316,690, ʉ's and ʋ's foot at 919,168, ɯ's at 1426,194: one curve
+    there now).
+  - Lists: quality 6 new, 7 gone (ƈ's hook stroke read as a stem at 25
+    degrees, ɻ Q_u wobbles, ɠ smooth, ˡ ү); lint 3 new, 7 gone (ɨ ᵰ stubs,
+    ᵍ notch); curvature at extremes 34 new, 49 gone (not seen, as
+    decided the same day); stem lines 17 new, 26 gone; 111 accepted
+    glyphs accepted anew.
+
 2026-12-10 The Bold Italic's class kerning against G measured, kept, closed
   Left of the capital rounds' step: G shares C's left class
   (public.kern2.C), whose pairs are measured on C, so C's narrowing moved

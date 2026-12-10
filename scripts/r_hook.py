@@ -62,14 +62,22 @@ def finish_turned_r_top(font):
     if font.info.styleName != "Bold Italic" or "uni027A" not in font:
         return
     lp = font["l"].contours[0].points
-    # the stem's end: a line point whose next point is a handle, below the serif
+    # the stem's end: a line point below the serif whose next point is a
+    # handle, or a short line (60 units at most) on into the bracket (l
+    # redrawn onto clean nodes, 2026-12-10: 363,1388 to 372,1423)
+    def short_line(i):
+        q, r = lp[i], lp[(i + 1) % len(lp)]
+        return r.type == "line" and r.y > q.y and abs(r.x - q.x) + (r.y - q.y) <= 60
+
     starts = [i for i, p in enumerate(lp) if p.type == "line" and 1300 <= p.y <= 1420
-              and lp[(i + 1) % len(lp)].type is None]
+              and (lp[(i + 1) % len(lp)].type is None or short_line(i))]
     if len(starts) != 1:
         raise ValueError("l's top bracket landmarks changed; review ɺ's top")
     s = starts[0]
-    # the bracket runs to the next line point (one curve, or two since step C)
-    e = next((j for j in range(s + 1, len(lp)) if lp[j].type == "line"), None)
+    # the bracket runs to the next line point (one curve, or two since step C),
+    # after the short line where there is one
+    first = s + 2 if short_line(s) else s + 1
+    e = next((j for j in range(first, len(lp)) if lp[j].type == "line"), None)
     if e is None or not lp[e - 1].type:
         raise ValueError("l's top bracket landmarks changed; review ɺ's top")
     bracket = lp[s + 1:e]  # the handles and curve ends up to the serif's underside

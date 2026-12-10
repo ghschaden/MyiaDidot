@@ -538,7 +538,9 @@ ITALIC_BOLD_RECIPES = {
     # into the bar's corner (a 55-unit step: the same at 0.88-0.92) and the
     # counter it makes with the stem was a pinhole (2400, MIN_PIECE 3000); at
     # 0.80 the tip leaves the bar's top clear of its end; the top stays 960
-    "ⱦ": ("slash", "t", ("x", "box", 0.05, -80, 0.80, 960, 69)),
+    # top end longer (the designer, 2026-12-10): 0.84, 1030, the same angle,
+    # about 70 units further past the bar
+    "ⱦ": ("slash", "t", ("x", "box", 0.05, -80, 0.84, 1030, 69)),
     # ƭ: the hook cut at 1100, not the Regular's 900: at 900 the Bold Italic t's
     # cut leaves a notch (394,1218) and a pinhole, at 1000 it takes the crossbar
     "ƭ": ("hook", "t", ("x", "up-right", "first", 1100, 300, 0)),

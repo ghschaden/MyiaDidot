@@ -59,7 +59,10 @@ WIDTHS = {"uni019C": (2446, 2414), "y": (1070, 1069), "uni028E": (1070, 1069), "
           # it on the Italic (its x, k, т moved the same way); м a unit narrower;
           # и 5 wider and ш 6 wider than before, as the Italic's и ш (made whole
           # by the generator, not drawn)
-          "uni043C": (1393, 1392), "uni0438": (1188, 1193)}
+          "uni043C": (1393, 1392), "uni0438": (1188, 1193),
+          # the Bold Italic's lowercase redrawn onto clean nodes (2026-12-10):
+          # n and o, the style's measures, moved a few tenths, 7 a unit narrower
+          "sevenoldstyle": (900, 899)}
 # side bearings moved (left, right): Ɯ's right 4 wider, as U's in the Bold
 # Italic's optical fit after the capitals' redraw (U -224 -> -219)
 BEARINGS = {"u": (3, 2), "uni019C": (0, 4), "uni0446": (2, -3), "uni0449": (2, 0), "uni045F": (2, 4),
@@ -94,8 +97,9 @@ FINDINGS = {"uni019C": [("kink", 1212, 1355)],
             # stroked from the Italic 7 wound clockwise (2026-11-24, winding.orient):
             # the diagonal's outside bent 5-7 degrees, not seen at 1:1; accepted with
             # proofs/2026-11/bi-restroked-2026-11-24.pdf (the wobble check reads a
-            # contour in its direction: HEAD's 7 read backwards had two of its own)
-            "sevenoldstyle": [("wobble", 920, 529), ("wobble", 895, 501)]}
+            # contour in its direction: HEAD's 7 read backwards had two of its own;
+            # a unit left with 7 a unit narrower, 2026-12-10, WIDTHS)
+            "sevenoldstyle": [("wobble", 919, 529), ("wobble", 894, 501)]}
 
 
 def p(x, y):

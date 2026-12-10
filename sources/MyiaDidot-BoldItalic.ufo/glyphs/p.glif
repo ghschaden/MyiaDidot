@@ -8,60 +8,60 @@
 			<point x="-135" y="-398" type="line"/>
 			<point x="-37" y="-398" type="line" smooth="yes"/>
 			<point x="-15" y="-398"/>
-			<point x="7" y="-381"/>
+			<point x="7" y="-382"/>
 			<point x="13" y="-360" type="curve" smooth="yes"/>
 			<point x="329" y="790" type="line" smooth="yes"/>
-			<point x="332" y="802"/>
-			<point x="326" y="810"/>
+			<point x="332" y="801"/>
+			<point x="329" y="810"/>
 			<point x="317" y="810" type="curve" smooth="yes"/>
-			<point x="230" y="810"/>
-			<point x="129" y="565"/>
+			<point x="232" y="810"/>
+			<point x="132" y="573"/>
 			<point x="107" y="501" type="curve"/>
 			<point x="54" y="516" type="line"/>
-			<point x="104" y="651"/>
-			<point x="186" y="884"/>
+			<point x="109" y="664"/>
+			<point x="191" y="884"/>
 			<point x="372" y="884" type="curve" smooth="yes"/>
-			<point x="466" y="884"/>
-			<point x="532" y="824"/>
+			<point x="468" y="884"/>
+			<point x="532" y="822"/>
 			<point x="532" y="742" type="curve" smooth="yes"/>
-			<point x="532" y="718"/>
-			<point x="524" y="696"/>
+			<point x="532" y="719"/>
+			<point x="527" y="703"/>
 			<point x="517" y="680" type="curve"/>
-			<point x="591" y="799"/>
-			<point x="691" y="884"/>
+			<point x="596" y="807"/>
+			<point x="686" y="884"/>
 			<point x="825" y="884" type="curve" smooth="yes"/>
-			<point x="1020" y="884"/>
-			<point x="1128" y="785"/>
-			<point x="1128" y="596" type="curve" smooth="yes"/>
-			<point x="1129" y="315"/>
-			<point x="924" y="-15"/>
+			<point x="1012" y="884"/>
+			<point x="1128" y="795"/>
+			<point x="1128" y="594" type="curve" smooth="yes"/>
+			<point x="1128" y="327"/>
+			<point x="932" y="-15"/>
 			<point x="586" y="-15" type="curve" smooth="yes"/>
 			<point x="484" y="-15"/>
 			<point x="429" y="15"/>
 			<point x="387" y="80" type="curve"/>
 			<point x="276" y="-355" type="line" smooth="yes"/>
-			<point x="270" y="-380"/>
-			<point x="287" y="-398"/>
+			<point x="270" y="-379"/>
+			<point x="286" y="-398"/>
 			<point x="311" y="-398" type="curve" smooth="yes"/>
 			<point x="549" y="-398" type="line"/>
 			<point x="536" y="-462" type="line"/>
 		</contour>
 		<contour>
 			<point x="448" y="146" type="curve" smooth="yes"/>
-			<point x="449" y="42"/>
-			<point x="556" y="31"/>
+			<point x="448" y="46"/>
+			<point x="552" y="31"/>
 			<point x="582" y="31" type="curve" smooth="yes"/>
 			<point x="775" y="31"/>
 			<point x="879" y="624"/>
 			<point x="879" y="749" type="curve" smooth="yes"/>
-			<point x="879" y="823"/>
-			<point x="842" y="829"/>
+			<point x="879" y="821"/>
+			<point x="844" y="829"/>
 			<point x="812" y="829" type="curve" smooth="yes"/>
-			<point x="726" y="829"/>
-			<point x="663" y="774"/>
+			<point x="728" y="829"/>
+			<point x="665" y="776"/>
 			<point x="647" y="757" type="curve" smooth="yes"/>
-			<point x="563" y="669"/>
-			<point x="448" y="254"/>
+			<point x="562" y="667"/>
+			<point x="448" y="251"/>
 		</contour>
 	</outline>
 	<anchor name="DotBelow" x="583" y="-20"/>
@@ -74,33 +74,31 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-04</string>
+				<string>2026-12-10</string>
 				<key>glyph</key>
-				<string>967f644ca9ce</string>
+				<string>7248ae278350</string>
 				<key>review</key>
-				<string>proofs/2026-12/bi-drawn-audit-2026-12-04.pdf</string>
+				<string>proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf</string>
 			</dict>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-04</string>
+				<string>2026-12-10</string>
 				<key>source</key>
 				<string>f77cc3f454c2</string>
 				<key>why</key>
-				<string>kept 2026-12-03 straight left stem; top-right stem shoulder rounded with right extreme (532,742) matching n/m; proofs/2026-12/bi-drawn-audit-2026-12-04.pdf</string>
+				<string>redrawn onto clean nodes, proofs/2026-12/bi-core-lc1-2026-12-10.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-18</string>
+				<string>2026-12-10</string>
 				<key>from</key>
-				<string>4cbcceab1697</string>
-				<key>harmonise</key>
-				<string>long</string>
+				<string>967f644ca9ce</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+				<string>proofs/2026-12/bi-core-lc1-2026-12-10.pdf</string>
 				<key>source</key>
 				<string>Old Standard</string>
 				<key>tol</key>

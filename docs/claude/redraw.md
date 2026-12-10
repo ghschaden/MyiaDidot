@@ -1000,6 +1000,39 @@ Italic glyphs accepted anew, the shaping baselines accepted (no glyph
 sequence changed in either style, advances and kerning by 10 units at
 most).
 
+## The Bold Italic's own redraw (phase 8, from 2026-12-10)
+
+The same tool on the Bold Italic's stroked outlines, the Italic as the
+counterpart (`--regular sources/MyiaDidot-Italic.ufo`), the spec
+`scripts/data/redraw-BoldItalic.json`; `--install` marks the glyph drawn
+(org.myiadidot.drawn), so it no longer follows the Italic or the stroker.
+The lowercase first (FONTLOG 2026-12-10).
+
+- **The stroker's bumps.** Where its one cubic per source curve misses
+  the stroked edge (o's bottom, g's bowl, n's shoulder), the fit at 2
+  units keeps an extra node at the old one, 2-3.5 units off one curve.
+  The designer took a tolerance of the glyph's own that lets one curve
+  smooth the bump (o 3.6, n 3.1, g 2.5): set in the spec, shown beside
+  the plain fit on the sheet ("smoother"), never without the sheet.
+- **Spec fixes for the gate**: a stem's extreme under BULGE whose loss
+  moves the bounds (b: `bulge`); an ear one curve cannot hold (f:
+  `extra`); a short curve bent back at a serif's bracket (l: `line`).
+- **Generators that name nodes.** The Bold Italic's finishing passes
+  find some glyphs' nodes by position, and a redraw that removes or
+  reshapes the node stops `make generate`: `smooth_joins.JOINS` (five
+  entries went: n ᵯ 316,690, ʉ ʋ 919,168, ɯ 1426,194, the stroker's
+  short handles there gone with n u m redrawn) and r_hook's landmarks
+  (l's top bracket for ɺ). Before the install of a batch, grep these
+  tables for the letters and for what is built on them; probe JOINS with
+  `make_bold.py --only` and `align` caught (n itself cannot go through
+  `--only`: read it in the source).
+- **What followed** (the lowercase): n and o are the style's measures,
+  so about 120 glyphs move a unit and accepted ones are accepted anew;
+  the superscripts are the letter made small (ⁿ's crotch 45 deeper, its
+  advance +9); a derived letter can gain a knee where a straight edge of
+  the redrawn base meets its own piece (ɳ: n's leg line into the
+  descender's curve, mended by hand as one curve).
+
 ## Open
 
 - **The Bold Italic's bowls with the triangle.** `bowl_counters.py` fits

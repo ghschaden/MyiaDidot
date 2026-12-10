@@ -23,23 +23,19 @@ Upsilon off 1                    # baseline: 645,843
 X off 2                          # baseline: 1044,75; 1078,156
 Y off 2                          # baseline: 1190,1134; 1205,1337
 Z off 4                          # baseline: 459,1190; 587,1300; 909,99; 1015,167
-a off 1                          # baseline: 858,166
 alpha off 7                      # baseline: 41,273; 315,258; 708,804; 818,653; 989,526; 1125,703; 1162,777
 ampersand off 7                  # baseline: 105,264; 412,200; 465,523; 1327,831; 1355,771; 1427,774; 1648,750
 asterisk off 9                   # baseline: 509,888; 597,1151; 604,788; 653,715; 840,958; 847,1226; 897,1150; 908,787; 997,888
 at off 7                         # baseline: 190,710; 343,637; 494,547; 819,839; 1241,456; 1570,772; 1723,718
-b off 5                          # baseline: 91,334; 92,272; 606,9; 646,242; 768,740
+b off 2                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 606,9; 646,242
 beta off 3                       # baseline: 184,638; 321,724; 1031,394
 braceleft off 4                  # baseline: 325,159; 496,28; 605,309; 640,1272
 braceleft surplus 7              # baseline: 22 vs 15 (+7)
 braceright off 4                 # baseline: 375,-206; 506,272; 522,1017; 693,875
 braceright surplus 6             # baseline: 21 vs 15 (+6)
-c off 4                          # baseline: 59,324; 315,203; 366,486; 841,673
 comma off 1                      # baseline: 118,157
-d off 1                          # baseline: 40,259
 delta off 4                      # baseline: 37,326; 310,238; 648,574; 922,540
 dollar off 7                     # baseline: 93,275; 261,220; 328,958; 509,1038; 894,337; 1144,386; 1308,1087
-dotlessi off 5                   # baseline: 155,199; 164,285; 345,709; 548,575; 558,666
 eight off 6                      # baseline: 80,320; 316,552; 532,958; 747,385; 1014,370; 1028,761
 eightoldstyle off 11             # baseline: 150,295; 316,558; 359,498; 434,1137; 545,927; 565,846; 763,340; 778,249; 857,69; 1003,338; 1009,685
 epsilon off 4                    # baseline: 161,660; 297,200; 638,723; 854,695
@@ -60,51 +56,45 @@ fiveoldstyle off 8               # baseline: 119,-191; 172,286; 278,199; 312,-86
 fl off 7                         # baseline: -39,-132; 324,1113; 392,1237; 583,271; 803,128; 830,194; 918,1504
 four off 1                       # baseline: 966,1175
 fouroldstyle off 2               # baseline: 646,640; 871,699
-g off 7                          # baseline: 44,260; 189,-313; 294,164; 407,621; 510,97; 565,-27; 717,660
+g off 1                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 521,-151
 gamma off 4                      # baseline: 554,638; 800,769; 822,467; 1108,764
-h off 5                          # baseline: 562,198; 624,834; 777,154; 949,550; 966,666
+h off 1                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 624,834
 iota off 2                       # baseline: 52,223; 279,166
-k off 4                          # baseline: 630,733; 694,728; 706,212; 995,733
+k off 1                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 630,733
 kappa off 8                      # baseline: 54,85; 377,105; 491,468; 583,148; 715,793; 734,460; 756,512; 796,545
-l off 3                          # baseline: 66,278; 287,133; 313,197
 lambda off 1                     # baseline: 612,500
-m off 8                          # baseline: 319,690; 605,714; 1019,403; 1126,713; 1155,666; 1209,285; 1388,709; 1591,564
+m off 3                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 851,739; 1126,713; 1155,666
 mugreek off 2                    # baseline: 355,186; 824,167
-n off 9                          # baseline: 319,700; 500,406; 609,716; 637,669; 681,200; 689,283; 871,711; 896,159; 1070,558
-n surplus 6                      # baseline: 33 vs 27 (+6)
+n off 1                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 637,669
 nine off 5                       # baseline: 162,190; 231,831; 345,104; 865,809; 1203,900
 nineoldstyle off 15              # baseline: 130,-196; 185,378; 217,-330; 268,-245; 287,-290; 309,-217; 343,759; 398,346; 411,-105; 467,676; 737,-54; 811,381; 859,636; 888,-104; 1083,472
 nu off 7                         # baseline: 231,285; 303,764; 564,630; 676,204; 760,672; 768,427; 1056,767
-o off 7                          # baseline: 60,337; 261,8; 308,205; 499,49; 728,656; 784,855; 979,525
 omega off 4                      # baseline: 53,293; 576,356; 1159,652; 1401,568
 omicron off 2                    # baseline: 36,335; 912,525
-p off 3                          # baseline: 448,146; 647,757; 1128,596
+p off 1                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 647,757
 parenleft off 2                  # baseline: 182,197; 306,189
 parenright off 2                 # baseline: 568,841; 691,834
 percent off 6                    # baseline: 497,875; 914,1214; 1018,216; 1484,1370; 1611,457; 1680,426
 phi off 7                        # baseline: 54,358; 305,210; 608,377; 681,-323; 872,358; 1247,633; 1338,617
 pi off 5                         # baseline: 40,66; 95,604; 179,168; 621,226; 848,168
 psi off 11                       # baseline: 176,273; 342,789; 427,187; 466,-251; 562,660; 645,-404; 690,865; 842,575; 872,655; 1120,460; 1329,700
-q off 2                          # baseline: 45,263; 715,700
 quoteright off 1                 # baseline: 534,1190
 quotesingle off 2                # baseline: 401,1365; 597,1352
-r off 3                          # baseline: 319,690; 796,635; 956,750
 rho off 9                        # baseline: 61,-55; 129,92; 320,158; 386,-407; 407,-164; 419,608; 601,257; 701,711; 948,525
-s off 4                          # baseline: 389,696; 548,158; 774,264; 901,656
 seven off 5                      # baseline: 221,194; 280,300; 578,112; 999,948; 1037,1231
 sevenoldstyle off 10             # baseline: 149,-255; 507,-240; 552,21; 563,633; 795,786; 886,803; 912,519; 923,532; 932,745; 1086,773
 sigma off 4                      # baseline: 47,316; 328,234; 715,551; 969,465
 sigma1 off 4                     # baseline: 67,243; 194,407; 719,69; 884,647
 six off 5                        # baseline: 124,427; 377,218; 430,512; 808,561; 1064,490
 sixoldstyle off 13               # baseline: 215,389; 402,951; 460,213; 507,464; 589,900; 781,183; 852,957; 934,110; 970,1068; 981,1166; 1054,1205; 1093,456; 1150,1057
-t off 2                          # baseline: 59,200; 273,120
 tau off 2                        # baseline: 276,225; 501,167
 theta off 4                      # baseline: 84,463; 113,764; 317,685; 927,803
 three off 4                      # baseline: 361,683; 466,322; 757,594; 1058,425
 threeoldstyle off 8              # baseline: 212,615; 359,693; 443,245; 490,-197; 677,-290; 688,457; 726,686; 991,572
 two off 2                        # baseline: 115,261; 1183,1008
 twooldstyle off 5                # baseline: 103,62; 308,84; 400,214; 647,676; 914,650
-u off 7                          # baseline: 171,301; 340,679; 551,573; 561,664; 612,257; 718,491; 888,162
+u off 2                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 340,679; 641,257
+uni0237 off 1                    # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 169,-149
 uni0411 off 1                    # baseline: 1291,428
 uni0414 off 4                    # baseline: 238,173; 403,218; 673,1204; 754,1134
 uni0416 off 8                    # baseline: 74,171; 238,286; 558,282; 631,546; 1438,227; 1466,669; 1506,476; 1762,1060
@@ -148,12 +138,11 @@ uni044D off 3                    # baseline: 9,186; 597,722; 841,523
 uni044E off 3                    # baseline: 531,594; 546,329; 1422,525
 uni044F off 9                    # baseline: -18,136; 194,96; 226,611; 262,181; 315,131; 601,373; 611,186; 624,268; 834,172
 upsilon off 4                    # baseline: 246,494; 562,658; 779,129; 1042,706
-v off 8                          # baseline: 163,277; 339,695; 368,151; 548,574; 558,667; 784,646; 836,623; 853,550
-w off 8                          # baseline: 167,288; 344,700; 561,661; 661,188; 883,148; 1288,647; 1341,619; 1461,700
-x off 4                          # baseline: -2,126; 224,96; 859,663; 976,819
+v off 1                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 789,645
+w off 1                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1290,647
 xi off 5                         # baseline: 62,160; 202,678; 275,846; 802,666; 880,-11
-y off 3                          # baseline: 164,286; 341,684; 617,-363
-z off 3                          # baseline: 11,54; 414,504; 486,381
+y off 1                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 342,685
+z off 5                          # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 374,342; 414,504; 486,381; 494,530; 658,35
 zero off 6                       # baseline: 144,513; 416,280; 548,855; 844,460; 976,1049; 1250,808
 zerooldstyle off 6               # baseline: 187,316; 435,188; 523,551; 641,299; 729,672; 978,512
 zeta off 2                       # baseline: 227,690; 762,915
