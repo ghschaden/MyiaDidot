@@ -1,334 +1,334 @@
 # Known scripts/quality/curvature.py extremes findings (glyph kind count); fixing one = deleting its line.
-Aogonek extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1278,-396 r 175|96 ; 1.7x at 1174,-270 r 176|306
-B extremes 1                     # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 1033,404 r 1699|2915
-C extremes 2                     # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 869,1462 r 639|1119 ; 1.6x at 869,-28 r 1073|665
-Cedilla extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 365,-179 r 44|79
-Eng extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 6.3x at 969,-418 r 24|152
-Eogonek extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1093,-396 r 175|96 ; 1.7x at 989,-270 r 180|306
-Euro extremes 2                  # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 1083,91 r 582|1120 ; 1.7x at 1083,1368 r 975|579
-G extremes 3                     # 2026-12-10: open, the stroker's (extremes measure added): 8.7x at 1247,1393 r 210|24 ; 2.3x at 1288,68 r 28|67 ; 1.8x at 858,1462 r 642|1136
-Hook extremes 1                  # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 291,1791 r 24|54
-Iogonek extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 556,-396 r 169|96 ; 1.7x at 452,-270 r 180|300
-OE extremes 2                    # 2026-12-10: open, the stroker's (extremes measure added): 2.0x at 869,32 r 634|324 ; 1.9x at 869,1402 r 318|602
-Oogonek extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 906,-396 r 175|96
-Psi extremes 4                   # 2026-12-10: open, the stroker's (extremes measure added): 37.8x at 1459,1016 r 623|23561 ; 18.1x at 313,1142 r 12758|705 ; 3.9x at 1682,1396 r 25|100 ; 1.6x at 1909,1315 r 110|180
-Q_u extremes 2                   # 2026-12-10: open, the stroker's (extremes measure added): 3.3x at 2135,-317 r 608|2028 ; 2.0x at 1069,-356 r 1136|2234
-R extremes 1                     # 2026-12-10: open, the stroker's (extremes measure added): 5.1x at 1406,52 r 336|1728
-S extremes 1                     # 2026-12-10: open, the stroker's (extremes measure added): 6.4x at 967,1401 r 31|5
-Uogonek extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 924,-396 r 175|93
-Upsilon extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.3x at 1211,1396 r 54|123
-a extremes 1                     # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 445,844 r 240|424
-alpha extremes 1                 # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 446,900 r 364|214
-ampersand extremes 4             # 2026-12-10: open, the stroker's (extremes measure added): 10.0x at 975,1294 r 51|506 ; 5.5x at 1520,55 r 185|1014 ; 3.5x at 801,89 r 614|173 ; 1.7x at 423,470 r 339|579
-aogonek extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 703,-259 r 160|272 ; 1.6x at 455,900 r 356|587
-aogonek.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 866,-185 r 87|193
-at extremes 3                    # 2026-12-10: open, the stroker's (extremes measure added): 2.3x at 1289,59 r 125|286 ; 1.7x at 773,45 r 105|176 ; 1.7x at 454,289 r 317|529
-beta extremes 1                  # 2026-12-10: open, the stroker's (extremes measure added): 3.1x at 780,499 r 682|217
-braceleft extremes 2             # 2026-12-10: open, the stroker's (extremes measure added): 2.7x at 437,730 r 702|261 ; 2.7x at 437,245 r 261|702
-braceright extremes 4            # 2026-12-10: open, the stroker's (extremes measure added): 2.7x at 446,730 r 261|702 ; 2.7x at 446,245 r 702|261 ; 1.8x at 535,1205 r 328|579 ; 1.8x at 535,-229 r 579|328
-c extremes 2                     # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 666,602 r 79|173 ; 1.9x at 908,657 r 86|159
-c.sc extremes 2                  # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 651,-20 r 938|509 ; 1.8x at 651,1060 r 487|882
-c_t extremes 2                   # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 668,602 r 79|173 ; 1.9x at 910,657 r 86|159
-caroncommaaccent extremes 1      # 2026-12-10: open, the stroker's (extremes measure added): 5.0x at 290,1288 r 228|45
-cedilla extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 6.8x at 396,-430 r 411|60 ; 2.7x at 365,-146 r 37|100
-cent extremes 2                  # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 815,602 r 79|173 ; 1.8x at 1057,657 r 87|159
-cyrBreve extremes 2              # 2026-12-10: open, the stroker's (extremes measure added): 16.7x at 215,1814 r 84|5 ; 16.7x at 665,1814 r 5|84
-delta extremes 1                 # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 730,545 r 290|170
-dollar extremes 3                # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 292,1128 r 313|126 ; 2.4x at 1050,352 r 325|135 ; 1.7x at 423,379 r 54|92
-eight extremes 2                 # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 276,335 r 300|525 ; 1.6x at 1125,422 r 203|315
-eightoldstyle extremes 1         # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 688,992 r 189|362
-eightsuperior extremes 3         # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 216,831 r 131|291 ; 2.0x at 696,892 r 85|174 ; 1.9x at 515,1268 r 95|183
-eng extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 51.7x at 632,-502 r 26|1323
-eng.sc extremes 3                # 2026-12-10: open, the stroker's (extremes measure added): 9.3x at 719,-297 r 10|96 ; 2.7x at 764,-204 r 41|15 ; 1.7x at 754,-386 r 437|259
-eogonek.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 2.1x at 755,-185 r 86|179
-epsilon extremes 4               # 2026-12-10: open, the stroker's (extremes measure added): 5.0x at 222,599 r 81|16 ; 4.4x at 461,149 r 269|1175 ; 2.3x at 207,317 r 46|109 ; 2.2x at 172,630 r 672|303
-eta extremes 2                   # 2026-12-10: open, the stroker's (extremes measure added): 6.1x at 404,560 r 307|1875 ; 4.9x at 281,780 r 50|10
-eth extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 541,900 r 423|193
-f extremes 1                     # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 914,1328 r 128|237
-f.short extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 731,1379 r 77|141
-f_b extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 621,1456 r 288|161
-f_f_b extremes 1                 # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1225,1456 r 288|161
-f_f_h extremes 1                 # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1225,1456 r 288|161
-f_f_j extremes 1                 # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 1334,-574 r 182|74
-f_f_k extremes 1                 # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1225,1456 r 288|161
-f_f_t extremes 1                 # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1225,1456 r 288|161
-f_h extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 621,1456 r 288|161
-f_j extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 730,-574 r 182|74
-f_k extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 621,1456 r 288|161
-f_t extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 621,1456 r 288|161
-ff extremes 1                    # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 1518,1328 r 128|237
-ff.short extremes 1              # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1335,1379 r 77|141
-ffl extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1225,1456 r 288|161
-five extremes 2                  # 2026-12-10: open, the stroker's (extremes measure added): 18.8x at 765,424 r 1320|24865 ; 1.9x at 559,1308 r 217|116
-fiveoldstyle extremes 3          # 2026-12-10: open, the stroker's (extremes measure added): 8.0x at 387,649 r 622|78 ; 7.6x at 471,780 r 35|264 ; 1.6x at 915,55 r 192|299
-fivesuperior extremes 1          # 2026-12-10: open, the stroker's (extremes measure added): 15.0x at 222,737 r 24|361
-fl extremes 1                    # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 621,1456 r 288|161
-florin extremes 1                # 2026-12-10: open, the stroker's (extremes measure added): 2.7x at 726,1456 r 59|158
-florin.sc extremes 1             # 2026-12-10: open, the stroker's (extremes measure added): 2.6x at 121,-443 r 193|74
-fouroldstyle extremes 1          # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 659,824 r 8|4
-g extremes 1                     # 2026-12-10: open, the stroker's (extremes measure added): 2.7x at 816,-268 r 648|242
-g.sc extremes 1                  # 2026-12-10: open, the stroker's (extremes measure added): 6.3x at 955,1004 r 132|21
-gamma extremes 1                 # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 33,722 r 259|154
-germandbls extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 2.7x at 754,1232 r 1109|2982
-germandbls.sc extremes 1         # 2026-12-10: open, the stroker's (extremes measure added): 2.1x at 672,-14 r 423|202
-infinity extremes 2              # 2026-12-10: open, the stroker's (extremes measure added): 1.6x at 475,811 r 236|144 ; 1.6x at 1548,269 r 230|144
-integral extremes 2              # 2026-12-10: open, the stroker's (extremes measure added): 139.5x at 362,-370 r 67|0 ; 139.5x at 952,1390 r 67|0
-iogonek.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 431,-270 r 190|105 ; 1.7x at 345,-185 r 105|174
-iota extremes 1                  # 2026-12-10: open, the stroker's (extremes measure added): 2.0x at 433,797 r 77|157
-j.sc extremes 1                  # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 187,247 r 112|198
-kappa extremes 2                 # 2026-12-10: open, the stroker's (extremes measure added): 4.8x at 953,180 r 99|21 ; 1.8x at 97,801 r 42|76
-lambda extremes 1                # 2026-12-10: open, the stroker's (extremes measure added): 18.4x at 310,1308 r 900|49
-longs extremes 1                 # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 917,1328 r 128|237
-longs_b extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 621,1456 r 288|161
-longs_h extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 621,1456 r 288|161
-longs_j extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 730,-574 r 182|74
-longs_k extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 621,1456 r 288|161
-longs_l extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 621,1456 r 288|161
-longs_longs extremes 1           # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 1518,1328 r 128|237
-longs_longs_b extremes 1         # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1225,1456 r 288|161
-longs_longs_h extremes 1         # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1225,1456 r 288|161
-longs_longs_j extremes 1         # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 1334,-574 r 182|74
-longs_longs_k extremes 1         # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1225,1456 r 288|161
-longs_longs_l extremes 1         # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1225,1456 r 288|161
-longs_longs_t extremes 1         # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1225,1456 r 288|161
-longs_t extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 621,1456 r 288|161
-m extremes 1                     # 2026-12-10: open, the stroker's (extremes measure added): 2.4x at 1223,821 r 300|125
-mugreek extremes 4               # 2026-12-10: open, the stroker's (extremes measure added): 9.5x at 216,8 r 65|618 ; 7.1x at 1079,175 r 297|42 ; 2.1x at 100,-348 r 1559|753 ; 1.7x at 431,778 r 210|363
-nine extremes 3                  # 2026-12-10: open, the stroker's (extremes measure added): 5.6x at 370,103 r 144|26 ; 2.0x at 540,40 r 609|301 ; 1.7x at 173,224 r 128|216
-nineoldstyle extremes 5          # 2026-12-10: open, the stroker's (extremes measure added): 26.0x at 267,-274 r 45|1176 ; 5.9x at 742,510 r 703|4140 ; 4.0x at 331,429 r 1370|5547 ; 1.9x at 55,-187 r 78|147 ; 1.9x at 343,-126 r 36|68
-ninesuperior extremes 4          # 2026-12-10: open, the stroker's (extremes measure added): 24.3x at 487,1209 r 285|6936 ; 4.7x at 224,720 r 15|74 ; 2.3x at 98,760 r 57|132 ; 1.6x at 384,1418 r 201|124
-nu extremes 1                    # 2026-12-10: open, the stroker's (extremes measure added): 1.6x at 33,812 r 83|50
-oe.sc extremes 2                 # 2026-12-10: open, the stroker's (extremes measure added): 2.7x at 660,28 r 482|177 ; 2.6x at 660,1012 r 173|456
-ogonek extremes 1                # 2026-12-10: open, the stroker's (extremes measure added): 1.6x at 171,-327 r 201|324
-omega extremes 1                 # 2026-12-10: open, the stroker's (extremes measure added): 4.4x at 853,463 r 726|164
-ordfeminine extremes 2           # 2026-12-10: open, the stroker's (extremes measure added): 5.4x at 379,964 r 270|50 ; 1.7x at 380,1446 r 231|394
-partialdiff extremes 3           # 2026-12-10: open, the stroker's (extremes measure added): 67.6x at 875,1075 r 248|16744 ; 4.5x at 356,272 r 1293|5852 ; 2.9x at 1081,1032 r 476|1360
-phi extremes 2                   # 2026-12-10: open, the stroker's (extremes measure added): 21.0x at 464,908 r 293|14 ; 5.3x at 1079,527 r 400|2112
-phisymbolgreek extremes 2        # 2026-12-10: open, the stroker's (extremes measure added): 6.2x at 777,737 r 386|62 ; 5.6x at 437,147 r 382|68
-pi extremes 4                    # 2026-12-10: open, the stroker's (extremes measure added): 6.6x at 1153,186 r 43|283 ; 2.7x at 941,192 r 32|86 ; 2.1x at 852,336 r 435|205 ; 1.8x at 63,555 r 38|67
-pisymbolgreek extremes 4         # 2026-12-10: open, the stroker's (extremes measure added): 4.0x at 1030,418 r 493|122 ; 2.5x at 1356,432 r 431|172 ; 2.2x at 469,331 r 266|578 ; 1.6x at 259,358 r 452|284
-psi extremes 6                   # 2026-12-10: open, the stroker's (extremes measure added): 5.8x at 260,497 r 68|396 ; 4.8x at 864,1434 r 126|609 ; 3.8x at 69,713 r 689|179 ; 2.8x at 493,1434 r 338|119 ; 2.1x at 537,-500 r 75|160 ; 2.
-psi.sc extremes 2                # 2026-12-10: open, the stroker's (extremes measure added): 30.5x at 1114,741 r 315|9592 ; 20.5x at 215,819 r 5908|288
-questiondown extremes 1          # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 336,-169 r 859|1664
-quoteleft extremes 1             # 2026-12-10: open, the stroker's (extremes measure added): 18.5x at 239,1146 r 361|19
-quotereversed extremes 1         # 2026-12-10: open, the stroker's (extremes measure added): 18.5x at 239,1219 r 19|361
-quoteright extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 18.5x at 391,1219 r 361|19
-r extremes 1                     # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 640,836 r 44|112
-registered extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 4.0x at 1254,284 r 900|224
-rho extremes 2                   # 2026-12-10: open, the stroker's (extremes measure added): 6.2x at 148,-32 r 931|5751 ; 2.4x at 200,57 r 54|131
-s extremes 1                     # 2026-12-10: open, the stroker's (extremes measure added): 2.0x at 94,658 r 444|222
-s.sc extremes 3                  # 2026-12-10: open, the stroker's (extremes measure added): 24.2x at 276,48 r 5|130 ; 2.3x at 719,1012 r 34|15 ; 1.7x at 764,223 r 366|217
-s_p extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 4.5x at 594,854 r 20|91
-s_t extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 5.3x at 594,854 r 17|91
-section extremes 5               # 2026-12-10: open, the stroker's (extremes measure added): 27.7x at 286,692 r 3|70 ; 8.1x at 927,392 r 697|5677 ; 3.5x at 768,1278 r 73|257 ; 1.8x at 221,634 r 608|1109 ; 1.8x at 367,-359 r 107|193
-seven extremes 3                 # 2026-12-10: open, the stroker's (extremes measure added): 32.7x at 929,1377 r 60|1957 ; 5.2x at 289,1220 r 185|36 ; 2.1x at 250,62 r 53|114
-sigma extremes 1                 # 2026-12-10: open, the stroker's (extremes measure added): 2.7x at 479,696 r 55|150
-sigma1 extremes 2                # 2026-12-10: open, the stroker's (extremes measure added): 2.8x at 562,671 r 182|504 ; 2.1x at 676,-97 r 309|147
-sigmalunatesymbolgreek extremes 2 # 2026-12-10: open, the stroker's (extremes measure added): 7.9x at 400,761 r 424|54 ; 4.7x at 528,172 r 363|1697
-six extremes 2                   # 2026-12-10: open, the stroker's (extremes measure added): 2.0x at 692,1394 r 591|298 ; 1.6x at 1060,1208 r 130|208
-sixoldstyle extremes 4           # 2026-12-10: open, the stroker's (extremes measure added): 6.7x at 359,372 r 844|5668 ; 4.9x at 734,452 r 1505|7396 ; 2.2x at 722,1007 r 41|92 ; 2.0x at 995,1068 r 79|157
-sixsuperior extremes 3           # 2026-12-10: open, the stroker's (extremes measure added): 19.2x at 271,887 r 285|5468 ; 5.7x at 534,1377 r 14|81 ; 2.4x at 660,1337 r 57|135
-sterling extremes 2              # 2026-12-10: open, the stroker's (extremes measure added): 21.9x at 611,349 r 24|528 ; 5.8x at 1211,296 r 72|421
-tau extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 2.8x at 897,197 r 120|334
-thetasymbolgreek extremes 1      # 2026-12-10: open, the stroker's (extremes measure added): 5.3x at 193,202 r 279|52
-three extremes 3                 # 2026-12-10: open, the stroker's (extremes measure added): 2.0x at 239,163 r 74|36 ; 1.6x at 541,40 r 691|420 ; 1.6x at 169,1159 r 188|116
-threeoldstyle extremes 3         # 2026-12-10: open, the stroker's (extremes measure added): 10.9x at 189,-177 r 19|204 ; 1.8x at 434,-329 r 858|466 ; 1.8x at 127,324 r 16|29
-threesuperior extremes 2         # 2026-12-10: open, the stroker's (extremes measure added): 18.0x at 216,754 r 4|66 ; 4.5x at 480,888 r 1717|7803
-two extremes 1                   # 2026-12-10: open, the stroker's (extremes measure added): 3.5x at 171,1023 r 421|122
-twooldstyle extremes 2           # 2026-12-10: open, the stroker's (extremes measure added): 2.9x at 612,618 r 725|2091 ; 1.9x at 150,627 r 174|91
-twosuperior extremes 2           # 2026-12-10: open, the stroker's (extremes measure added): 2.8x at 321,1202 r 44|121 ; 1.6x at 93,1218 r 486|296
-u1D510 extremes 2                # 2026-12-10: open, the stroker's (extremes measure added): 11.7x at 337,1234 r 3490|297 ; 1.7x at 1549,385 r 1055|634
-u1D513 extremes 2                # 2026-12-10: open, the stroker's (extremes measure added): 5.0x at 1272,248 r 1354|270 ; 3.0x at 311,1234 r 814|268
-u1D516 extremes 1                # 2026-12-10: open, the stroker's (extremes measure added): 2.4x at 574,760 r 460|195
-u1D52D extremes 2                # 2026-12-10: open, the stroker's (extremes measure added): 51.2x at 263,757 r 36085|705 ; 2.2x at 143,1053 r 208|95
-uni0181 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 83,1246 r 276|148 ; 1.7x at 1373,404 r 1699|2915
-uni0186 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 678,1462 r 1119|639 ; 1.6x at 678,-28 r 665|1073
-uni0187 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 30.0x at 1258,41 r 6|182 ; 1.6x at 869,-28 r 1073|665
-uni0188.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 651,-20 r 938|509
-uni018A extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 3,1246 r 276|148
-uni0190 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 9.5x at 1069,41 r 19|182 ; 3.9x at 997,1393 r 256|66
-uni0191 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 203,-564 r 217|85
-uni0193 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 3.9x at 1298,68 r 13|52
-uni0194 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.9x at 112,1204 r 570|197
-uni0196 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.6x at 316,172 r 38|62
-uni0199 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 911,1328 r 127|237
-uni01A4 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 3,1246 r 276|148
-uni01A5 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 896,1269 r 153|282
-uni01A5.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 66,900 r 164|99
-uni01A6 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 5.2x at 1406,-148 r 330|1728
-uni01AD extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.7x at 581,1452 r 216|80
-uni01AE extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 54.0x at 1140,-233 r 1951|36
-uni01B4 extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 11.4x at 497,-26 r 811|71 ; 2.6x at 1029,705 r 58|22 ; 2.6x at 234,-418 r 38|97
-uni01B7 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.6x at 1068,254 r 1244|785
-uni01B8 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.6x at 388,254 r 785|1244
-uni01B9 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 7.0x at 498,427 r 312|45
-uni01B9.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 9.6x at 476,471 r 1519|159 ; 2.9x at 295,187 r 628|1812
-uni01E4 extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 8.7x at 1247,1393 r 210|24 ; 2.3x at 1288,68 r 28|67 ; 1.8x at 858,1462 r 642|1136
-uni01E5.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 6.3x at 955,1004 r 132|21
-uni0237 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 137,-574 r 182|74
-uni023C extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 666,602 r 79|173 ; 1.8x at 908,657 r 87|159
-uni023C.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 651,-20 r 938|510
-uni0242 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 212,584 r 121|309 ; 1.9x at 358,654 r 21|40
-uni0242.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 2.8x at 476,833 r 771|2162 ; 1.8x at 222,719 r 153|283
-uni0249 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 137,-574 r 182|74
-uni024C extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 5.1x at 1406,52 r 336|1728
-uni024D extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 640,836 r 44|112
-uni0250 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 588,40 r 240|424
-uni0251.sc extremes 4            # 2026-12-10: open, the stroker's (extremes measure added): 5.3x at 646,1012 r 495|94 ; 5.0x at 646,7 r 103|513 ; 2.3x at 646,56 r 505|222 ; 2.0x at 646,962 r 235|474
-uni0253 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 911,1328 r 127|237
-uni0253.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at -289,869 r 245|132 ; 1.6x at 21,1003 r 170|274
-uni0254 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 316,282 r 79|173 ; 1.9x at 74,227 r 86|159
-uni0254.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 498,-20 r 509|938 ; 1.8x at 498,1060 r 882|487
-uni0255 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 666,602 r 79|173 ; 1.9x at 908,657 r 86|159
-uni0256 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.6x at 1084,-363 r 71|182
-uni0257 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1477,1328 r 127|233
-uni0257.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at -289,869 r 245|132 ; 1.6x at 21,1003 r 170|274
-uni025A extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 3.6x at 1023,552 r 74|21
-uni025B extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.6x at 101,678 r 82|129
-uni025B.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 20.7x at 757,908 r 26|529 ; 2.0x at 713,763 r 44|88
-uni025C extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.6x at 824,678 r 129|82
-uni025D extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 3.9x at 839,592 r 74|19
-uni025E extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.6x at 995,678 r 131|82
-uni025F extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 137,-574 r 182|74
-uni0260 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1469,1269 r 155|287
-uni0264 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 2.1x at 633,95 r 167|78 ; 2.0x at 60,802 r 120|59
-uni0266 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 911,1328 r 127|237
-uni0266.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 66,900 r 164|99
-uni0267 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 721,-574 r 182|73 ; 1.9x at 911,1328 r 127|237
-uni0269.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 398,940 r 104|187
-uni026D extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.6x at 518,-366 r 71|182
-uni026E extremes 6               # 2026-12-10: open, the stroker's (extremes measure added): 7.0x at 818,427 r 45|312 ; 3.5x at 612,-305 r 7|24 ; 2.9x at 785,-379 r 396|134 ; 2.2x at 372,-150 r 185|83 ; 1.8x at 959,53 r 2000|1085 ; 1.6
-uni026F.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 639,29 r 785|472
-uni0271 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 1281,-574 r 182|73 ; 2.4x at 1223,821 r 300|125
-uni0272 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.6x at 75,-574 r 187|71
-uni0273 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.6x at 1127,-366 r 71|187
-uni0276 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 4.5x at 570,35 r 398|89 ; 4.2x at 570,849 r 89|372
-uni0279 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 288,48 r 44|112
-uni027B extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 288,48 r 44|112
-uni027D extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 2.6x at 459,-366 r 71|187 ; 2.5x at 575,836 r 44|112
-uni027D.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 542,-303 r 78|199
-uni027E extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 912,716 r 129|241
-uni0283 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 2.6x at 148,-574 r 187|71 ; 1.9x at 935,1328 r 129|241
-uni0284 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 137,-574 r 182|74 ; 1.8x at 924,1255 r 127|232
-uni0288 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 524,-366 r 71|182
-uni0288.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 834,-303 r 78|199
-uni028B extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 520,704 r 76|135 ; 1.7x at 705,890 r 141|234
-uni028E extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 3.2x at 571,932 r 241|75 ; 2.9x at 902,1412 r 108|38 ; 2.2x at 830,1450 r 252|114
-uni0292 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 7.0x at 655,427 r 45|312
-uni0292.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 9.6x at 571,471 r 159|1519 ; 2.9x at 752,187 r 1812|628
-uni0294 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 682,1152 r 854|1560
-uni0295 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 332,1152 r 1560|854
-uni029B extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 3.9x at 571,829 r 1488|385
-uni02A1 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 682,1152 r 854|1560
-uni02A2 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 332,1152 r 1560|854
-uni02B8 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 16.5x at 300,637 r 768|47
-uni02BD extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 16.2x at 186,1289 r 17|271
-uni03D7 extremes 4               # 2026-12-10: open, the stroker's (extremes measure added): 20.5x at 1122,-43 r 10379|507 ; 7.1x at 903,180 r 99|14 ; 3.4x at 1072,-43 r 291|85 ; 1.8x at 47,801 r 42|76
-uni03D7.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 3.1x at 1166,-141 r 465|149
-uni03DA extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 578,1286 r 1025|565
-uni03DB extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.1x at 676,-97 r 309|147
-uni03DB.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 2.6x at 432,910 r 1194|456
-uni03DF extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 21.3x at 798,215 r 2646|124
-uni03E0 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1350,-26 r 628|352 ; 1.7x at 1403,137 r 518|303
-uni03E1.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 2.0x at 990,-20 r 494|247 ; 1.8x at 1027,111 r 444|247
-uni03F5 extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 8.3x at 635,536 r 35|294 ; 7.5x at 635,386 r 306|41 ; 1.8x at 579,95 r 304|550
-uni0404 extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 8.0x at 1225,1393 r 86|11 ; 2.0x at 588,785 r 268|131 ; 1.7x at 1187,639 r 94|161
-uni0409 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 7.8x at 1741,517 r 2130|16562 ; 6.9x at 328,78 r 265|38
-uni040A extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 7.8x at 1901,517 r 2130|16562
-uni0416 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 1796,1108 r 227|133
-uni0417 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 13.6x at 342,1392 r 10|131 ; 1.7x at 896,1090 r 837|1442
-uni041B extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 6.9x at 328,78 r 265|38
-uni0423 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 3.5x at 531,-424 r 97|337
-uni0424 extremes 8               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 661,1068 r 175|335 ; 1.9x at 661,36 r 338|180 ; 1.9x at 1222,1068 r 335|181 ; 1.8x at 1222,36 r 186|338 ; 1.8x at 1262,-28 r 589|328 ;
-uni0426 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 1557,-126 r 129|74
-uni0429 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 5.1x at 1053,-265 r 12|62 ; 1.7x at 2338,-126 r 295|177
-uni042A extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 7.8x at 1447,517 r 2130|16562
-uni042B extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 11.2x at 1077,517 r 2209|24843
-uni042C extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 11.5x at 1085,517 r 2169|24843
-uni042D extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 8.0x at 462,1393 r 11|86 ; 2.0x at 1099,785 r 131|268
-uni042F extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 5.1x at 195,52 r 1728|336
-uni0431 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.6x at 56,571 r 667|1098
-uni0431.loclSRB extremes 1       # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 406,1475 r 231|414
-uni0431.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 2.7x at 651,534 r 545|204 ; 1.7x at 695,586 r 369|639
-uni0432 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.6x at 1008,243 r 129|202
-uni0432.loclBGR extremes 3       # 2026-12-10: open, the stroker's (extremes measure added): 4.0x at 865,442 r 4374|1094 ; 1.6x at 450,442 r 708|1131 ; 1.6x at 550,1500 r 306|488
-uni0433.loclBGR extremes 1       # 2026-12-10: open, the stroker's (extremes measure added): 2.0x at 765,658 r 222|444
-uni0436 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 5.0x at 1321,831 r 48|10 ; 4.8x at 250,831 r 9|42
-uni0436.loclBGR extremes 2       # 2026-12-10: open, the stroker's (extremes measure added): 5.0x at 1321,831 r 48|10 ; 4.8x at 250,831 r 9|42
-uni0436.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 358,886 r 29|53 ; 1.8x at 1309,886 r 52|29
-uni0437 extremes 4               # 2026-12-10: open, the stroker's (extremes measure added): 4.5x at 607,684 r 1220|5512 ; 4.4x at 463,444 r 430|98 ; 3.3x at 220,121 r 11|38 ; 1.8x at 367,247 r 47|84
-uni0437.sc extremes 3            # 2026-12-10: open, the stroker's (extremes measure added): 4.9x at 262,1005 r 25|121 ; 2.0x at 653,790 r 888|1801 ; 1.9x at 493,1010 r 414|213
-uni043A extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 4.2x at 900,831 r 34|8
-uni043A.sc extremes 3            # 2026-12-10: open, the stroker's (extremes measure added): 41.1x at 924,998 r 4|179 ; 6.1x at 1088,35 r 207|1262 ; 2.5x at 995,-20 r 1890|764
-uni043B extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 24.6x at 215,72 r 180|7
-uni043B.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 8.2x at 250,67 r 7|59
-uni0444 extremes 8               # 2026-12-10: open, the stroker's (extremes measure added): 2.7x at 455,903 r 323|120 ; 2.7x at 985,900 r 120|323 ; 2.7x at 985,-26 r 323|120 ; 2.7x at 455,-23 r 120|323 ; 2.3x at 940,34 r 84|188 ; 2.2x
-uni0444.sc extremes 8            # 2026-12-10: open, the stroker's (extremes measure added): 2.7x at 471,825 r 456|171 ; 2.7x at 979,825 r 171|456 ; 2.7x at 979,-25 r 456|171 ; 2.5x at 471,-25 r 180|456 ; 1.8x at 941,32 r 118|217 ; 1.8
-uni0446.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 2.1x at 1181,-83 r 75|37
-uni0449.sc extremes 3            # 2026-12-10: open, the stroker's (extremes measure added): 13.2x at 831,-194 r 150|11 ; 2.3x at 1046,-73 r 320|743 ; 2.2x at 1748,-83 r 82|37
-uni044D extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 701,470 r 88|193 ; 2.0x at 175,65 r 294|148 ; 1.8x at 618,571 r 296|169
-uni044D.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 3.0x at 343,1006 r 30|91 ; 2.5x at 803,561 r 84|211
-uni0454 extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 410,470 r 198|88 ; 2.0x at 936,65 r 148|294 ; 1.8x at 493,571 r 164|296
-uni0454.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 2.4x at 915,1006 r 83|34 ; 2.3x at 457,561 r 206|88
-uni0459 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 24.6x at 215,72 r 180|7
-uni0459.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 8.1x at 250,67 r 7|58
-uni045B extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.3x at 667,542 r 515|222
-uni0463.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 2.6x at 871,534 r 554|211 ; 1.8x at 915,586 r 364|657
-uni0473 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.6x at 629,359 r 66|174
-uni0474 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 13.9x at 1469,1383 r 12|160
-uni0475 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 5.6x at 971,825 r 22|121 ; 1.8x at 1139,771 r 78|141
-uni0475.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 22.3x at 1086,998 r 6|134
-uni0496 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 1796,1108 r 227|133
-uni0497 extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 5.0x at 1321,831 r 48|10 ; 4.8x at 250,831 r 9|42 ; 4.8x at 1570,-106 r 941|196
-uni0497.sc extremes 2            # 2026-12-10: open, the stroker's (extremes measure added): 2.2x at 1444,-20 r 363|785 ; 1.8x at 358,886 r 29|53
-uni049B extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 4.6x at 1164,-106 r 908|196 ; 4.2x at 900,831 r 34|8
-uni049B.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 2.1x at 1258,-83 r 77|37
-uni04A2 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1546,-126 r 131|75
-uni04A3.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 2.1x at 1174,-83 r 77|37
-uni04B2 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1675,-126 r 131|75
-uni04B3.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 2.1x at 1202,-83 r 77|37
-uni04B6 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1470,-126 r 131|75
-uni04B7.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 2.1x at 1120,-83 r 77|37
-uni1D43 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 304,1158 r 197|334
-uni1D4B extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 25.8x at 385,1077 r 5|127
-uni1D53 extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 10.7x at 250,725 r 14|147 ; 2.3x at 270,802 r 26|59 ; 1.6x at 293,680 r 81|134
-uni1D6E extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 914,1328 r 128|237
-uni1D6F extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.4x at 1223,821 r 300|125
-uni1D72 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.5x at 640,836 r 44|112
-uni1D73 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 912,716 r 129|241
-uni1D74 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 2.0x at 94,658 r 451|222
-uni1E9E extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 855,-17 r 481|252
-uni1FBF extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 451,1264 r 214|357
-uni1FC0 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 3.9x at 667,1146 r 46|182 ; 3.9x at 215,1300 r 46|182
-uni1FCD extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 4.6x at 93,1286 r 210|45
-uni1FCE extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 347,1240 r 262|484
-uni20A8 extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 5.3x at 2193,854 r 17|91 ; 5.1x at 1446,52 r 336|1728 ; 1.8x at 1699,662 r 377|212
-uni20B2 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 8.7x at 1292,1393 r 210|24 ; 2.3x at 1333,68 r 28|67
-uni20B4 extremes 4               # 2026-12-10: open, the stroker's (extremes measure added): 8.1x at 398,1401 r 4|31 ; 3.4x at 1168,1045 r 399|118 ; 3.0x at 343,313 r 194|591 ; 1.6x at 950,1157 r 224|357
-uni20B5 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 22.5x at 1301,1393 r 169|8 ; 22.5x at 1301,41 r 8|169
-uni20BF extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 1052,404 r 1707|2915
-uni2116 extremes 4               # 2026-12-10: open, the stroker's (extremes measure added): 2.1x at 293,126 r 176|360 ; 2.0x at 1699,1307 r 185|360 ; 1.7x at 361,-16 r 425|249 ; 1.7x at 1631,1450 r 420|249
-uni2135 extremes 6               # 2026-12-10: open, the stroker's (extremes measure added): 64.7x at 235,1081 r 42|2750 ; 13.2x at 983,105 r 745|56 ; 13.0x at 1024,804 r 9|122 ; 2.7x at 1027,1434 r 87|234 ; 2.6x at 1017,0 r 117|301 ; 
-uni2135.sc extremes 6            # 2026-12-10: open, the stroker's (extremes measure added): 63.8x at 235,823 r 26|1680 ; 24.0x at 983,59 r 827|34 ; 13.2x at 1024,606 r 12|159 ; 2.7x at 1017,-23 r 149|408 ; 2.7x at 1027,1099 r 111|296 
-uni24D0 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 4.7x at 868,344 r 323|68 ; 1.7x at 874,997 r 266|455
-uni2C64 extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 5.1x at 1406,52 r 342|1728 ; 2.5x at 676,-356 r 88|223
-uni2C65 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 445,844 r 240|424
-uni2C6D extremes 4               # 2026-12-10: open, the stroker's (extremes measure added): 4.3x at 869,10 r 164|711 ; 4.3x at 869,1396 r 685|159 ; 2.0x at 869,65 r 684|344 ; 1.9x at 869,1339 r 344|653
-uni2E08 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 17.3x at 655,1414 r 3468|201
-uni2E09 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 17.3x at 655,1414 r 3468|201
-uni2E0A extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 18.2x at 426,1414 r 196|3571
-uni2E0E extremes 2               # 2026-12-10: open, the stroker's (extremes measure added): 3.3x at 779,-346 r 103|32 ; 3.3x at 799,1742 r 103|32
-uni2E14 extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 32.6x at 245,440 r 340|11094 ; 3.8x at 380,444 r 205|54 ; 3.8x at 673,165 r 84|316
-uni2E15 extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 32.7x at 1176,1006 r 347|11354 ; 3.7x at 1040,1002 r 205|55 ; 3.6x at 747,1284 r 85|302
-uniA7AA extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.9x at 83,1246 r 276|148
-uniA7B4 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 1031,404 r 1699|2915
-uniA7B5.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 1.8x at 1002,783 r 251|143
-uniA7B6 extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 4.4x at 1076,752 r 1951|447
-uniA7B7.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 4.3x at 898,547 r 1010|236
-uniA7CB extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 31.5x at 379,1268 r 284|9
-uogonek extremes 1               # 2026-12-10: open, the stroker's (extremes measure added): 1.7x at 856,-259 r 156|272
-upsilon extremes 3               # 2026-12-10: open, the stroker's (extremes measure added): 7.0x at 164,346 r 361|2522 ; 4.9x at 344,754 r 162|33 ; 3.5x at 927,480 r 183|640
-upsilon.sc extremes 1            # 2026-12-10: open, the stroker's (extremes measure added): 3.3x at 861,950 r 187|57
-xi extremes 3                    # 2026-12-10: open, the stroker's (extremes measure added): 4.1x at 307,1474 r 844|205 ; 3.5x at 129,327 r 1092|308 ; 1.8x at 166,1008 r 230|413
-y extremes 3                     # 2026-12-10: open, the stroker's (extremes measure added): 3.2x at 502,-48 r 241|75 ; 2.9x at 171,-528 r 108|38 ; 2.2x at 243,-566 r 252|114
-zeta extremes 5                  # 2026-12-10: open, the stroker's (extremes measure added): 5.5x at 417,1244 r 138|25 ; 4.2x at 732,-187 r 216|51 ; 3.8x at 431,151 r 132|504 ; 2.6x at 666,0 r 236|612 ; 1.9x at 306,1397 r 656|344
+Aogonek extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1278,-396 r 175|96 ; 1.7x at 1174,-270 r 176|306
+B extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 1033,404 r 1699|2915
+C extremes 2                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 869,1462 r 639|1119 ; 1.6x at 869,-28 r 1073|665
+Cedilla extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 365,-179 r 44|79
+Eng extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.3x at 969,-418 r 24|152
+Eogonek extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1093,-396 r 175|96 ; 1.7x at 989,-270 r 180|306
+Euro extremes 2                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 1083,91 r 582|1120 ; 1.7x at 1083,1368 r 975|579
+G extremes 3                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.7x at 1247,1393 r 210|24 ; 2.3x at 1288,68 r 28|67 ; 1.8x at 858,1462 r 642|1136
+Hook extremes 1                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 291,1791 r 24|54
+Iogonek extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 556,-396 r 169|96 ; 1.7x at 452,-270 r 180|300
+OE extremes 2                    # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 869,32 r 634|324 ; 1.9x at 869,1402 r 318|602
+Oogonek extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 906,-396 r 175|96
+Psi extremes 4                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 37.8x at 1459,1016 r 623|23561 ; 18.1x at 313,1142 r 12758|705 ; 3.9x at 1682,1396 r 25|100 ; 1.6x at 1909,1315 r 110|180
+Q_u extremes 2                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.3x at 2135,-317 r 608|2028 ; 2.0x at 1069,-356 r 1136|2234
+R extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.1x at 1406,52 r 336|1728
+S extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.4x at 967,1401 r 31|5
+Uogonek extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 924,-396 r 175|93
+Upsilon extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.3x at 1211,1396 r 54|123
+a extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 445,844 r 240|424
+alpha extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 446,900 r 364|214
+ampersand extremes 4             # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 10.0x at 975,1294 r 51|506 ; 5.5x at 1520,55 r 185|1014 ; 3.5x at 801,89 r 614|173 ; 1.7x at 423,470 r 339|579
+aogonek extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 703,-259 r 160|272 ; 1.6x at 455,900 r 356|587
+aogonek.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 866,-185 r 87|193
+at extremes 3                    # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.3x at 1289,59 r 125|286 ; 1.7x at 773,45 r 105|176 ; 1.7x at 454,289 r 317|529
+beta extremes 1                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.1x at 780,499 r 682|217
+braceleft extremes 2             # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 437,730 r 702|261 ; 2.7x at 437,245 r 261|702
+braceright extremes 4            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 446,730 r 261|702 ; 2.7x at 446,245 r 702|261 ; 1.8x at 535,1205 r 328|579 ; 1.8x at 535,-229 r 579|328
+c extremes 2                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 666,602 r 79|173 ; 1.9x at 908,657 r 86|159
+c.sc extremes 2                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 651,-20 r 938|509 ; 1.8x at 651,1060 r 487|882
+c_t extremes 2                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 668,602 r 79|173 ; 1.9x at 910,657 r 86|159
+caroncommaaccent extremes 1      # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.0x at 290,1288 r 228|45
+cedilla extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.8x at 396,-430 r 411|60 ; 2.7x at 365,-146 r 37|100
+cent extremes 2                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 815,602 r 79|173 ; 1.8x at 1057,657 r 87|159
+cyrBreve extremes 2              # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 16.7x at 215,1814 r 84|5 ; 16.7x at 665,1814 r 5|84
+delta extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 730,545 r 290|170
+dollar extremes 3                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 292,1128 r 313|126 ; 2.4x at 1050,352 r 325|135 ; 1.7x at 423,379 r 54|92
+eight extremes 2                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 276,335 r 300|525 ; 1.6x at 1125,422 r 203|315
+eightoldstyle extremes 1         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 688,992 r 189|362
+eightsuperior extremes 3         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 216,831 r 131|291 ; 2.0x at 696,892 r 85|174 ; 1.9x at 515,1268 r 95|183
+eng extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 51.7x at 632,-502 r 26|1323
+eng.sc extremes 3                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 9.3x at 719,-297 r 10|96 ; 2.7x at 764,-204 r 41|15 ; 1.7x at 754,-386 r 437|259
+eogonek.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 755,-185 r 86|179
+epsilon extremes 4               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.0x at 222,599 r 81|16 ; 4.4x at 461,149 r 269|1175 ; 2.3x at 207,317 r 46|109 ; 2.2x at 172,630 r 672|303
+eta extremes 2                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.1x at 404,560 r 307|1875 ; 4.9x at 281,780 r 50|10
+eth extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 541,900 r 423|193
+f extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 914,1328 r 128|237
+f.short extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 731,1379 r 77|141
+f_b extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 621,1456 r 288|161
+f_f_b extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1225,1456 r 288|161
+f_f_h extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1225,1456 r 288|161
+f_f_j extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 1334,-574 r 182|74
+f_f_k extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1225,1456 r 288|161
+f_f_t extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1225,1456 r 288|161
+f_h extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 621,1456 r 288|161
+f_j extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 730,-574 r 182|74
+f_k extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 621,1456 r 288|161
+f_t extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 621,1456 r 288|161
+ff extremes 1                    # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 1518,1328 r 128|237
+ff.short extremes 1              # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1335,1379 r 77|141
+ffl extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1225,1456 r 288|161
+five extremes 2                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 18.8x at 765,424 r 1320|24865 ; 1.9x at 559,1308 r 217|116
+fiveoldstyle extremes 3          # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.0x at 387,649 r 622|78 ; 7.6x at 471,780 r 35|264 ; 1.6x at 915,55 r 192|299
+fivesuperior extremes 1          # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 15.0x at 222,737 r 24|361
+fl extremes 1                    # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 621,1456 r 288|161
+florin extremes 1                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 726,1456 r 59|158
+florin.sc extremes 1             # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 121,-443 r 193|74
+fouroldstyle extremes 1          # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 659,824 r 8|4
+g extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 816,-268 r 648|242
+g.sc extremes 1                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.3x at 955,1004 r 132|21
+gamma extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 33,722 r 259|154
+germandbls extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 754,1232 r 1109|2982
+germandbls.sc extremes 1         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 672,-14 r 423|202
+infinity extremes 2              # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 475,811 r 236|144 ; 1.6x at 1548,269 r 230|144
+integral extremes 2              # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 139.5x at 362,-370 r 67|0 ; 139.5x at 952,1390 r 67|0
+iogonek.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 431,-270 r 190|105 ; 1.7x at 345,-185 r 105|174
+iota extremes 1                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 433,797 r 77|157
+j.sc extremes 1                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 187,247 r 112|198
+kappa extremes 2                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.8x at 953,180 r 99|21 ; 1.8x at 97,801 r 42|76
+lambda extremes 1                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 18.4x at 310,1308 r 900|49
+longs extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 917,1328 r 128|237
+longs_b extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 621,1456 r 288|161
+longs_h extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 621,1456 r 288|161
+longs_j extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 730,-574 r 182|74
+longs_k extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 621,1456 r 288|161
+longs_l extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 621,1456 r 288|161
+longs_longs extremes 1           # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 1518,1328 r 128|237
+longs_longs_b extremes 1         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1225,1456 r 288|161
+longs_longs_h extremes 1         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1225,1456 r 288|161
+longs_longs_j extremes 1         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 1334,-574 r 182|74
+longs_longs_k extremes 1         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1225,1456 r 288|161
+longs_longs_l extremes 1         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1225,1456 r 288|161
+longs_longs_t extremes 1         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1225,1456 r 288|161
+longs_t extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 621,1456 r 288|161
+m extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.4x at 1223,821 r 300|125
+mugreek extremes 4               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 9.5x at 216,8 r 65|618 ; 7.1x at 1079,175 r 297|42 ; 2.1x at 100,-348 r 1559|753 ; 1.7x at 431,778 r 210|363
+nine extremes 3                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.6x at 370,103 r 144|26 ; 2.0x at 540,40 r 609|301 ; 1.7x at 173,224 r 128|216
+nineoldstyle extremes 5          # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 26.0x at 267,-274 r 45|1176 ; 5.9x at 742,510 r 703|4140 ; 4.0x at 331,429 r 1370|5547 ; 1.9x at 55,-187 r 78|147 ; 1.9x at 343,-126 r 36|68
+ninesuperior extremes 4          # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 24.3x at 487,1209 r 285|6936 ; 4.7x at 224,720 r 15|74 ; 2.3x at 98,760 r 57|132 ; 1.6x at 384,1418 r 201|124
+nu extremes 1                    # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 33,812 r 83|50
+oe.sc extremes 2                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 660,28 r 482|177 ; 2.6x at 660,1012 r 173|456
+ogonek extremes 1                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 171,-327 r 201|324
+omega extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.4x at 853,463 r 726|164
+ordfeminine extremes 2           # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.4x at 379,964 r 270|50 ; 1.7x at 380,1446 r 231|394
+partialdiff extremes 3           # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 67.6x at 875,1075 r 248|16744 ; 4.5x at 356,272 r 1293|5852 ; 2.9x at 1081,1032 r 476|1360
+phi extremes 2                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 21.0x at 464,908 r 293|14 ; 5.3x at 1079,527 r 400|2112
+phisymbolgreek extremes 2        # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.2x at 777,737 r 386|62 ; 5.6x at 437,147 r 382|68
+pi extremes 4                    # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.6x at 1153,186 r 43|283 ; 2.7x at 941,192 r 32|86 ; 2.1x at 852,336 r 435|205 ; 1.8x at 63,555 r 38|67
+pisymbolgreek extremes 4         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.0x at 1030,418 r 493|122 ; 2.5x at 1356,432 r 431|172 ; 2.2x at 469,331 r 266|578 ; 1.6x at 259,358 r 452|284
+psi extremes 6                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.8x at 260,497 r 68|396 ; 4.8x at 864,1434 r 126|609 ; 3.8x at 69,713 r 689|179 ; 2.8x at 493,1434 r 338|119 ; 2.1x at 537,-500 r 75|160 ; 2.
+psi.sc extremes 2                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 30.5x at 1114,741 r 315|9592 ; 20.5x at 215,819 r 5908|288
+questiondown extremes 1          # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 336,-169 r 859|1664
+quoteleft extremes 1             # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 18.5x at 239,1146 r 361|19
+quotereversed extremes 1         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 18.5x at 239,1219 r 19|361
+quoteright extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 18.5x at 391,1219 r 361|19
+r extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 640,836 r 44|112
+registered extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.0x at 1254,284 r 900|224
+rho extremes 2                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.2x at 148,-32 r 931|5751 ; 2.4x at 200,57 r 54|131
+s extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 94,658 r 444|222
+s.sc extremes 3                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 24.2x at 276,48 r 5|130 ; 2.3x at 719,1012 r 34|15 ; 1.7x at 764,223 r 366|217
+s_p extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.5x at 594,854 r 20|91
+s_t extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.3x at 594,854 r 17|91
+section extremes 5               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 27.7x at 286,692 r 3|70 ; 8.1x at 927,392 r 697|5677 ; 3.5x at 768,1278 r 73|257 ; 1.8x at 221,634 r 608|1109 ; 1.8x at 367,-359 r 107|193
+seven extremes 3                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 32.7x at 929,1377 r 60|1957 ; 5.2x at 289,1220 r 185|36 ; 2.1x at 250,62 r 53|114
+sigma extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 479,696 r 55|150
+sigma1 extremes 2                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.8x at 562,671 r 182|504 ; 2.1x at 676,-97 r 309|147
+sigmalunatesymbolgreek extremes 2 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.9x at 400,761 r 424|54 ; 4.7x at 528,172 r 363|1697
+six extremes 2                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 692,1394 r 591|298 ; 1.6x at 1060,1208 r 130|208
+sixoldstyle extremes 4           # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.7x at 359,372 r 844|5668 ; 4.9x at 734,452 r 1505|7396 ; 2.2x at 722,1007 r 41|92 ; 2.0x at 995,1068 r 79|157
+sixsuperior extremes 3           # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 19.2x at 271,887 r 285|5468 ; 5.7x at 534,1377 r 14|81 ; 2.4x at 660,1337 r 57|135
+sterling extremes 2              # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 21.9x at 611,349 r 24|528 ; 5.8x at 1211,296 r 72|421
+tau extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.8x at 897,197 r 120|334
+thetasymbolgreek extremes 1      # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.3x at 193,202 r 279|52
+three extremes 3                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 239,163 r 74|36 ; 1.6x at 541,40 r 691|420 ; 1.6x at 169,1159 r 188|116
+threeoldstyle extremes 3         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 10.9x at 189,-177 r 19|204 ; 1.8x at 434,-329 r 858|466 ; 1.8x at 127,324 r 16|29
+threesuperior extremes 2         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 18.0x at 216,754 r 4|66 ; 4.5x at 480,888 r 1717|7803
+two extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.5x at 171,1023 r 421|122
+twooldstyle extremes 2           # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.9x at 612,618 r 725|2091 ; 1.9x at 150,627 r 174|91
+twosuperior extremes 2           # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.8x at 321,1202 r 44|121 ; 1.6x at 93,1218 r 486|296
+u1D510 extremes 2                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 11.7x at 337,1234 r 3490|297 ; 1.7x at 1549,385 r 1055|634
+u1D513 extremes 2                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.0x at 1272,248 r 1354|270 ; 3.0x at 311,1234 r 814|268
+u1D516 extremes 1                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.4x at 574,760 r 460|195
+u1D52D extremes 2                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 51.2x at 263,757 r 36085|705 ; 2.2x at 143,1053 r 208|95
+uni0181 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 83,1246 r 276|148 ; 1.7x at 1373,404 r 1699|2915
+uni0186 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 678,1462 r 1119|639 ; 1.6x at 678,-28 r 665|1073
+uni0187 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 30.0x at 1258,41 r 6|182 ; 1.6x at 869,-28 r 1073|665
+uni0188.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 651,-20 r 938|509
+uni018A extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 3,1246 r 276|148
+uni0190 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 9.5x at 1069,41 r 19|182 ; 3.9x at 997,1393 r 256|66
+uni0191 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 203,-564 r 217|85
+uni0193 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.9x at 1298,68 r 13|52
+uni0194 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.9x at 112,1204 r 570|197
+uni0196 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 316,172 r 38|62
+uni0199 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 911,1328 r 127|237
+uni01A4 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 3,1246 r 276|148
+uni01A5 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 896,1269 r 153|282
+uni01A5.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 66,900 r 164|99
+uni01A6 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.2x at 1406,-148 r 330|1728
+uni01AD extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 581,1452 r 216|80
+uni01AE extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 54.0x at 1140,-233 r 1951|36
+uni01B4 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 11.4x at 497,-26 r 811|71 ; 2.6x at 1029,705 r 58|22 ; 2.6x at 234,-418 r 38|97
+uni01B7 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1068,254 r 1244|785
+uni01B8 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 388,254 r 785|1244
+uni01B9 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.0x at 498,427 r 312|45
+uni01B9.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 9.6x at 476,471 r 1519|159 ; 2.9x at 295,187 r 628|1812
+uni01E4 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.7x at 1247,1393 r 210|24 ; 2.3x at 1288,68 r 28|67 ; 1.8x at 858,1462 r 642|1136
+uni01E5.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.3x at 955,1004 r 132|21
+uni0237 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 137,-574 r 182|74
+uni023C extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 666,602 r 79|173 ; 1.8x at 908,657 r 87|159
+uni023C.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 651,-20 r 938|510
+uni0242 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 212,584 r 121|309 ; 1.9x at 358,654 r 21|40
+uni0242.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.8x at 476,833 r 771|2162 ; 1.8x at 222,719 r 153|283
+uni0249 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 137,-574 r 182|74
+uni024C extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.1x at 1406,52 r 336|1728
+uni024D extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 640,836 r 44|112
+uni0250 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 588,40 r 240|424
+uni0251.sc extremes 4            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.3x at 646,1012 r 495|94 ; 5.0x at 646,7 r 103|513 ; 2.3x at 646,56 r 505|222 ; 2.0x at 646,962 r 235|474
+uni0253 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 911,1328 r 127|237
+uni0253.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at -289,869 r 245|132 ; 1.6x at 21,1003 r 170|274
+uni0254 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 316,282 r 79|173 ; 1.9x at 74,227 r 86|159
+uni0254.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 498,-20 r 509|938 ; 1.8x at 498,1060 r 882|487
+uni0255 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 666,602 r 79|173 ; 1.9x at 908,657 r 86|159
+uni0256 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 1084,-363 r 71|182
+uni0257 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1477,1328 r 127|233
+uni0257.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at -289,869 r 245|132 ; 1.6x at 21,1003 r 170|274
+uni025A extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.6x at 1023,552 r 74|21
+uni025B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 101,678 r 82|129
+uni025B.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 20.7x at 757,908 r 26|529 ; 2.0x at 713,763 r 44|88
+uni025C extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 824,678 r 129|82
+uni025D extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.9x at 839,592 r 74|19
+uni025E extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 995,678 r 131|82
+uni025F extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 137,-574 r 182|74
+uni0260 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1469,1269 r 155|287
+uni0264 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 633,95 r 167|78 ; 2.0x at 60,802 r 120|59
+uni0266 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 911,1328 r 127|237
+uni0266.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 66,900 r 164|99
+uni0267 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 721,-574 r 182|73 ; 1.9x at 911,1328 r 127|237
+uni0269.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 398,940 r 104|187
+uni026D extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 518,-366 r 71|182
+uni026E extremes 6               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.0x at 818,427 r 45|312 ; 3.5x at 612,-305 r 7|24 ; 2.9x at 785,-379 r 396|134 ; 2.2x at 372,-150 r 185|83 ; 1.8x at 959,53 r 2000|1085 ; 1.6
+uni026F.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 639,29 r 785|472
+uni0271 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 1281,-574 r 182|73 ; 2.4x at 1223,821 r 300|125
+uni0272 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 75,-574 r 187|71
+uni0273 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 1127,-366 r 71|187
+uni0276 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.5x at 570,35 r 398|89 ; 4.2x at 570,849 r 89|372
+uni0279 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 288,48 r 44|112
+uni027B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 288,48 r 44|112
+uni027D extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 459,-366 r 71|187 ; 2.5x at 575,836 r 44|112
+uni027D.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 542,-303 r 78|199
+uni027E extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 912,716 r 129|241
+uni0283 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 148,-574 r 187|71 ; 1.9x at 935,1328 r 129|241
+uni0284 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 137,-574 r 182|74 ; 1.8x at 924,1255 r 127|232
+uni0288 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 524,-366 r 71|182
+uni0288.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 834,-303 r 78|199
+uni028B extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 520,704 r 76|135 ; 1.7x at 705,890 r 141|234
+uni028E extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.2x at 571,932 r 241|75 ; 2.9x at 902,1412 r 108|38 ; 2.2x at 830,1450 r 252|114
+uni0292 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.0x at 655,427 r 45|312
+uni0292.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 9.6x at 571,471 r 159|1519 ; 2.9x at 752,187 r 1812|628
+uni0294 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 682,1152 r 854|1560
+uni0295 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 332,1152 r 1560|854
+uni029B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.9x at 571,829 r 1488|385
+uni02A1 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 682,1152 r 854|1560
+uni02A2 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 332,1152 r 1560|854
+uni02B8 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 16.5x at 300,637 r 768|47
+uni02BD extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 16.2x at 186,1289 r 17|271
+uni03D7 extremes 4               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 20.5x at 1122,-43 r 10379|507 ; 7.1x at 903,180 r 99|14 ; 3.4x at 1072,-43 r 291|85 ; 1.8x at 47,801 r 42|76
+uni03D7.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.1x at 1166,-141 r 465|149
+uni03DA extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 578,1286 r 1025|565
+uni03DB extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 676,-97 r 309|147
+uni03DB.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 432,910 r 1194|456
+uni03DF extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 21.3x at 798,215 r 2646|124
+uni03E0 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1350,-26 r 628|352 ; 1.7x at 1403,137 r 518|303
+uni03E1.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 990,-20 r 494|247 ; 1.8x at 1027,111 r 444|247
+uni03F5 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.3x at 635,536 r 35|294 ; 7.5x at 635,386 r 306|41 ; 1.8x at 579,95 r 304|550
+uni0404 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.0x at 1225,1393 r 86|11 ; 2.0x at 588,785 r 268|131 ; 1.7x at 1187,639 r 94|161
+uni0409 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.8x at 1741,517 r 2130|16562 ; 6.9x at 328,78 r 265|38
+uni040A extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.8x at 1901,517 r 2130|16562
+uni0416 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 1796,1108 r 227|133
+uni0417 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 13.6x at 342,1392 r 10|131 ; 1.7x at 896,1090 r 837|1442
+uni041B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.9x at 328,78 r 265|38
+uni0423 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.5x at 531,-424 r 97|337
+uni0424 extremes 8               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 661,1068 r 175|335 ; 1.9x at 661,36 r 338|180 ; 1.9x at 1222,1068 r 335|181 ; 1.8x at 1222,36 r 186|338 ; 1.8x at 1262,-28 r 589|328 ;
+uni0426 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 1557,-126 r 129|74
+uni0429 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.1x at 1053,-265 r 12|62 ; 1.7x at 2338,-126 r 295|177
+uni042A extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.8x at 1447,517 r 2130|16562
+uni042B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 11.2x at 1077,517 r 2209|24843
+uni042C extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 11.5x at 1085,517 r 2169|24843
+uni042D extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.0x at 462,1393 r 11|86 ; 2.0x at 1099,785 r 131|268
+uni042F extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.1x at 195,52 r 1728|336
+uni0431 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 56,571 r 667|1098
+uni0431.loclSRB extremes 1       # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 406,1475 r 231|414
+uni0431.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 651,534 r 545|204 ; 1.7x at 695,586 r 369|639
+uni0432 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1008,243 r 129|202
+uni0432.loclBGR extremes 3       # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.0x at 865,442 r 4374|1094 ; 1.6x at 450,442 r 708|1131 ; 1.6x at 550,1500 r 306|488
+uni0433.loclBGR extremes 1       # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 765,658 r 222|444
+uni0436 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.0x at 1321,831 r 48|10 ; 4.8x at 250,831 r 9|42
+uni0436.loclBGR extremes 2       # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.0x at 1321,831 r 48|10 ; 4.8x at 250,831 r 9|42
+uni0436.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 358,886 r 29|53 ; 1.8x at 1309,886 r 52|29
+uni0437 extremes 4               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.5x at 607,684 r 1220|5512 ; 4.4x at 463,444 r 430|98 ; 3.3x at 220,121 r 11|38 ; 1.8x at 367,247 r 47|84
+uni0437.sc extremes 3            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.9x at 262,1005 r 25|121 ; 2.0x at 653,790 r 888|1801 ; 1.9x at 493,1010 r 414|213
+uni043A extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.2x at 900,831 r 34|8
+uni043A.sc extremes 3            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 41.1x at 924,998 r 4|179 ; 6.1x at 1088,35 r 207|1262 ; 2.5x at 995,-20 r 1890|764
+uni043B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 24.6x at 215,72 r 180|7
+uni043B.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.2x at 250,67 r 7|59
+uni0444 extremes 8               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 455,903 r 323|120 ; 2.7x at 985,900 r 120|323 ; 2.7x at 985,-26 r 323|120 ; 2.7x at 455,-23 r 120|323 ; 2.3x at 940,34 r 84|188 ; 2.2x
+uni0444.sc extremes 8            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 471,825 r 456|171 ; 2.7x at 979,825 r 171|456 ; 2.7x at 979,-25 r 456|171 ; 2.5x at 471,-25 r 180|456 ; 1.8x at 941,32 r 118|217 ; 1.8
+uni0446.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 1181,-83 r 75|37
+uni0449.sc extremes 3            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 13.2x at 831,-194 r 150|11 ; 2.3x at 1046,-73 r 320|743 ; 2.2x at 1748,-83 r 82|37
+uni044D extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 701,470 r 88|193 ; 2.0x at 175,65 r 294|148 ; 1.8x at 618,571 r 296|169
+uni044D.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.0x at 343,1006 r 30|91 ; 2.5x at 803,561 r 84|211
+uni0454 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 410,470 r 198|88 ; 2.0x at 936,65 r 148|294 ; 1.8x at 493,571 r 164|296
+uni0454.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.4x at 915,1006 r 83|34 ; 2.3x at 457,561 r 206|88
+uni0459 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 24.6x at 215,72 r 180|7
+uni0459.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.1x at 250,67 r 7|58
+uni045B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.3x at 667,542 r 515|222
+uni0463.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 871,534 r 554|211 ; 1.8x at 915,586 r 364|657
+uni0473 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 629,359 r 66|174
+uni0474 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 13.9x at 1469,1383 r 12|160
+uni0475 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.6x at 971,825 r 22|121 ; 1.8x at 1139,771 r 78|141
+uni0475.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 22.3x at 1086,998 r 6|134
+uni0496 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 1796,1108 r 227|133
+uni0497 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.0x at 1321,831 r 48|10 ; 4.8x at 250,831 r 9|42 ; 4.8x at 1570,-106 r 941|196
+uni0497.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 1444,-20 r 363|785 ; 1.8x at 358,886 r 29|53
+uni049B extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.6x at 1164,-106 r 908|196 ; 4.2x at 900,831 r 34|8
+uni049B.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 1258,-83 r 77|37
+uni04A2 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1546,-126 r 131|75
+uni04A3.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 1174,-83 r 77|37
+uni04B2 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1675,-126 r 131|75
+uni04B3.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 1202,-83 r 77|37
+uni04B6 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1470,-126 r 131|75
+uni04B7.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 1120,-83 r 77|37
+uni1D43 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 304,1158 r 197|334
+uni1D4B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 25.8x at 385,1077 r 5|127
+uni1D53 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 10.7x at 250,725 r 14|147 ; 2.3x at 270,802 r 26|59 ; 1.6x at 293,680 r 81|134
+uni1D6E extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 914,1328 r 128|237
+uni1D6F extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.4x at 1223,821 r 300|125
+uni1D72 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 640,836 r 44|112
+uni1D73 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 912,716 r 129|241
+uni1D74 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 94,658 r 451|222
+uni1E9E extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 855,-17 r 481|252
+uni1FBF extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 451,1264 r 214|357
+uni1FC0 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.9x at 667,1146 r 46|182 ; 3.9x at 215,1300 r 46|182
+uni1FCD extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.6x at 93,1286 r 210|45
+uni1FCE extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 347,1240 r 262|484
+uni20A8 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.3x at 2193,854 r 17|91 ; 5.1x at 1446,52 r 336|1728 ; 1.8x at 1699,662 r 377|212
+uni20B2 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.7x at 1292,1393 r 210|24 ; 2.3x at 1333,68 r 28|67
+uni20B4 extremes 4               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.1x at 398,1401 r 4|31 ; 3.4x at 1168,1045 r 399|118 ; 3.0x at 343,313 r 194|591 ; 1.6x at 950,1157 r 224|357
+uni20B5 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 22.5x at 1301,1393 r 169|8 ; 22.5x at 1301,41 r 8|169
+uni20BF extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 1052,404 r 1707|2915
+uni2116 extremes 4               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 293,126 r 176|360 ; 2.0x at 1699,1307 r 185|360 ; 1.7x at 361,-16 r 425|249 ; 1.7x at 1631,1450 r 420|249
+uni2135 extremes 6               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 64.7x at 235,1081 r 42|2750 ; 13.2x at 983,105 r 745|56 ; 13.0x at 1024,804 r 9|122 ; 2.7x at 1027,1434 r 87|234 ; 2.6x at 1017,0 r 117|301 ; 
+uni2135.sc extremes 6            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 63.8x at 235,823 r 26|1680 ; 24.0x at 983,59 r 827|34 ; 13.2x at 1024,606 r 12|159 ; 2.7x at 1017,-23 r 149|408 ; 2.7x at 1027,1099 r 111|296 
+uni24D0 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.7x at 868,344 r 323|68 ; 1.7x at 874,997 r 266|455
+uni2C64 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.1x at 1406,52 r 342|1728 ; 2.5x at 676,-356 r 88|223
+uni2C65 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 445,844 r 240|424
+uni2C6D extremes 4               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.3x at 869,10 r 164|711 ; 4.3x at 869,1396 r 685|159 ; 2.0x at 869,65 r 684|344 ; 1.9x at 869,1339 r 344|653
+uni2E08 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 17.3x at 655,1414 r 3468|201
+uni2E09 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 17.3x at 655,1414 r 3468|201
+uni2E0A extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 18.2x at 426,1414 r 196|3571
+uni2E0E extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.3x at 779,-346 r 103|32 ; 3.3x at 799,1742 r 103|32
+uni2E14 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 32.6x at 245,440 r 340|11094 ; 3.8x at 380,444 r 205|54 ; 3.8x at 673,165 r 84|316
+uni2E15 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 32.7x at 1176,1006 r 347|11354 ; 3.7x at 1040,1002 r 205|55 ; 3.6x at 747,1284 r 85|302
+uniA7AA extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 83,1246 r 276|148
+uniA7B4 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 1031,404 r 1699|2915
+uniA7B5.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1002,783 r 251|143
+uniA7B6 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.4x at 1076,752 r 1951|447
+uniA7B7.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.3x at 898,547 r 1010|236
+uniA7CB extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 31.5x at 379,1268 r 284|9
+uogonek extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 856,-259 r 156|272
+upsilon extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.0x at 164,346 r 361|2522 ; 4.9x at 344,754 r 162|33 ; 3.5x at 927,480 r 183|640
+upsilon.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.3x at 861,950 r 187|57
+xi extremes 3                    # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.1x at 307,1474 r 844|205 ; 3.5x at 129,327 r 1092|308 ; 1.8x at 166,1008 r 230|413
+y extremes 3                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.2x at 502,-48 r 241|75 ; 2.9x at 171,-528 r 108|38 ; 2.2x at 243,-566 r 252|114
+zeta extremes 5                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.5x at 417,1244 r 138|25 ; 4.2x at 732,-187 r 216|51 ; 3.8x at 431,151 r 132|504 ; 2.6x at 666,0 r 236|612 ; 1.9x at 306,1397 r 656|344
