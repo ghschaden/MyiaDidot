@@ -45,7 +45,7 @@ JOINS = {
     # ʋ: the ball's join with the ring (was 697,889; 747,889 since the stem
     # tapers into a ring of 175, 2026-12-02: 17 degrees there, crumbs of 9
     # units before it); the second: the one-way foot, below
-    "uni028B": [(747, 889), (888, 168)],
+    "uni028B": [(778, 889), (919, 168)],
     # m kept drawn at adv 1745 (2026-12-04), inner arch 1 already smooth at 808,598
     "uni0442": [(770, 598)],
     # ɯ (turned m): shifted +37 / +72 with widened m (adv 1745, 2026-12-04; were 900,286 and 1354,194)
@@ -75,7 +75,7 @@ JOINS = {
     "n": [(316, 690)],
     "uni043F": [(316, 690)],
     "uni1D6F": [(316, 690)],
-    "uni0289": [(888, 168)],
+    "uni0289": [(919, 168)],
     "uni1D43": [(422, 1046)],
     "uni1DA4": [(387, 615)],
 }

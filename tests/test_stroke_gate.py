@@ -54,7 +54,7 @@ WIDTHS = {"uni019C": (2446, 2414), "y": (1070, 1069), "uni028E": (1070, 1069), "
           # agree); sevenoldstyle a unit narrower then (n's stem 1.5 thinner, not
           # traced), its width again once stroked from the Italic 7 wound
           # clockwise (2026-11-24, winding.orient)
-          "u": (1188, 1192),
+          "u": (1188, 1223),
           # step C (2026-11-19): the drawn u a unit narrower where the run spaces
           # it on the Italic (its x, k, т moved the same way); м a unit narrower;
           # и 5 wider and ш 6 wider than before, as the Italic's и ш (made whole
@@ -70,7 +70,11 @@ BEARINGS = {"u": (3, 2), "uni019C": (0, 4), "uni0446": (2, -3), "uni0449": (2, 0
 OVERSHOOT = {"u": 8, "uni043C": 8, "uni019C": 8, "uni0448": 8, "uni0438": 8}
 _ANCHOR_NAMES = ("Top", "Bottom", "DotBelow", "Grave", "Acute", "Horn", "Dotaccent", "Ogonek", "Hook")
 ANCHORS = {"y": {**{a: (-1, 0) for a in _ANCHOR_NAMES}, "DotBelow": (-14, 0)},
-           "u": {a: (2, 0) for a in _ANCHOR_NAMES},  # -1 (2026-11-11), +3 (step B)
+           # -1 (2026-11-11), +3 (step B); 2026-12-10 its counter opened 31
+           # (warp_across.py u 31 400 572): the anchors over the ramp 5 further
+           # right than before, those at the bottom (under the whole letter) and
+           # the horn's with the stem
+           "u": {**{a: (7, 0) for a in _ANCHOR_NAMES}, "Bottom": (31, 0), "DotBelow": (31, 0), "Horn": (33, 0)},
            # ų widened with u (step D, 2026-11-19): its anchors 7 or 8 right
            "uogonek": {"Top": (8, 0), "Dotaccent": (7, 0), "Grave": (7, 0), "Acute": (7, 0)},
            "uni01B4": {"DotBelow": (521, 0)}, "uni0438": {**{a: (2, 0) for a in _ANCHOR_NAMES}, "DotBelow": (4, 0)}}

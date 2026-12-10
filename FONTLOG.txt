@@ -26,6 +26,39 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-10 The Bold Italic's arch counters measured per letter; u's counter opened 31 units
+  Phase 8's first carry-over (docs/claude/bold.md, "How this carries"):
+  the family median of 0.76 (references 0.895, 0.875) was not a family
+  fault. Per letter, Bold Italic over Italic, the widest counter: n 0.79, m
+  0.82, h 0.77, b 0.79, d 0.84, p 0.79, q 0.84, g 0.82 against Bodoni Moda
+  0.70-0.76 and Libre Bodoni 0.80-0.94, inside the range; outside it u 0.66
+  and t 0.74. A trial of n across x1.05 gave stems +5 %, counter +4 %:
+  widening cannot open a counter, so the stroker is left alone.
+  - u (hand mend, marked drawn again): scripts/warp_across.py u 31 400 572
+    moves the right stem and exit 31 right and stretches the bowl between,
+    the stems unchanged (274/275), the advance 1192 to 1223 as n's; the
+    counter 200 to 230 (gain 0.66 to 0.76, bold_measures --italic). The
+    ramp starts at 400, not 372: from 372 it rounded nodes at the left
+    stem's inner edge and left ʋ a one-unit stub at 552,573.
+  - Followers: ʋ's recipe (stem edge 905.5 to 936.5, its cut 399 to 395 and
+    the taper's start 400 to 396: the cut's rounding left a 1.3 degree kink
+    on a 30-unit line, 0.5 at 395), smooth_joins (ʋ 747,889 and 888,168 to
+    778,889 and 919,168; ʉ 888,168 to 919,168) moved with the stem; ú ũ ʉ
+    Q_u ư ǖ ṳ ... and the small caps' u follow u.
+  - Tests declared: test_stroke_gate's u (advance 1223; anchors Top and the
+    accents +7, Bottom and DotBelow +31, Horn +33 from the stroker's), the
+    stem-lines bend of u and Q_u moved 31 (same 10.9 degrees), the accepted
+    marks of Q_u u ʉ ʋ and the Serbian ц/т forms (sheet
+    proofs/2026-12/bi-u-counter-2026-12-10.pdf), the Bold Italic golden and
+    digest (98,976 strings, advances +31 and the marks on them).
+  - t left: its counter is the gap to the exit hook, and its advance gain
+    (1.10) is already above the references' (1.06, 1.07).
+  - Checked: make reproduce passes; glyph_lint 41 findings as at HEAD; the
+    Bold Italic shaping differs in positions only (98,976 strings, 97,918 of
+    them with a u-family glyph; the rest marks on those bases, and two
+    kern_clear changes: Ƙữ 6 to 0, fȕ -29 to -38). Not yet seen by the
+    designer on a text sheet.
+
 2026-12-10 The Bold Italic's `parent marks` zone/accent and `kept weight` lines judged; the long tail is through
   Mu mu ɩ М i j (marks) and k (kept weight): all approved as drawn, the
   numbers equal the Italic's, which carries the same findings. Reviewed on

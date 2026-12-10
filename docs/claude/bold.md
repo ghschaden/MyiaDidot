@@ -282,6 +282,14 @@ its faults lie the other way. Against Bodoni Moda and Libre Bodoni
    fault: the arches need about 30 more across (n's advance 580 > about
    610) or the weight taken from the inside. Bowls (-4 %) and rounds
    (-3 %) are close to the range.
+   *Rechecked 2026-12-10* (per letter, `bold-measures-italic.json`, widest
+   counter, Bold over Italic): n 0.79, m 0.82, h 0.77, b 0.79, d 0.84, p
+   0.79, q 0.84, g 0.82 against Bodoni Moda 0.70-0.76 and Libre Bodoni
+   0.80-0.94: inside the range. Outside it: u 0.66 (references 0.74, 0.90),
+   t 0.74 (0.87, 1.00). The family median's 0.76 was not a family fault; a
+   widening trial (n across x1.05) gave the stems +5 % and the counter +4 %,
+   so widening cannot open a counter. The fault is u's and t's: a recipe
+   each, not stroker machinery.
 2. **B1 does not carry**: the italic has no serifs facing each other; its
    apertures against the counter are above the range (+19 %).
 3. **B2 carries with the sign turned**: the upright's question is whether

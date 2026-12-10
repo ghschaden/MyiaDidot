@@ -766,9 +766,9 @@ ITALIC_BOLD_RECIPES = {
     # shoulder; from 340 it ran into the crotch). Rings of 160 170 180-205
     # left a 2-unit crumb where the ball meets the ring's top (stub).
     # Sheet: proofs/2026-12/bi-v-hook-taper-2026-12-02.pdf
-    "ʋ": ("attach", "u", ("x", [(700, 399, BIG, BIG)],
-                          [("taper", (400, 860, (905.5, 175, 700), "both", (0, -1), -30), (0, 0), (1, 1, 0, 0)),
-                           ("curl", {"at": ("pt", 905.5, 700, 175), "dir": 90, "turn": "ccw", **CURL_LOW,
+    "ʋ": ("attach", "u", ("x", [(700, 395, BIG, BIG)],
+                          [("taper", (396, 860, (936.5, 175, 700), "both", (0, -1), -30), (0, 0), (1, 1, 0, 0)),
+                           ("curl", {"at": ("pt", 936.5, 700, 175), "dir": 90, "turn": "ccw", **CURL_LOW,
                                      "sweep": 105, "ball": 95, "t": (175, 62), "normal": "parametric"},
                             (0, 0), (1, 1, 0, 0))])),
     # ⱳ: the Italic's, on the Bold Italic's arm, cut below where it flares
