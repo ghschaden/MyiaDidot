@@ -87,7 +87,6 @@ ITALIC_BOLD_JOINS = {"ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 24
 # Bold Italic letters still emboldened by weight: a repair after matches
 # that outline's points (to redo on the stroked outline)
 ITALIC_BOLD_BY_POINTS = {
-    "dollar": "dollar_drawing.py's waist and ball entrances",
     "uni2135": "ℵ: aleph.py's return and join repairs",
     "trademark": "™: symbol_joins.py's shoulder and stem repair",
 }

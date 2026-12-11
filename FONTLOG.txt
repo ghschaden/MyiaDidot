@@ -26,6 +26,53 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-11 The Bold Italic's figures, punctuation and f-ligatures redrawn onto clean nodes (phase 8, the core set by hand, batch 3)
+  The 39 glyphs listed by node_economy.py across lining figures (0 2 3 4 5 6
+  7 8 9), old-style figures (0.osf 2.osf 3.osf 4.osf 5.osf 6.osf 7.osf
+  8.osf 9.osf), basic punctuation (, ! ¡ ( ) { } ' ’ & @ $ % *), and the
+  core f-ligatures (ff fi fl ffi ffl f_j f_f_j) redrawn with
+  scripts/redraw.py against the Italic's counts, installed and marked drawn
+  (proofs/2026-12/bi-core-figs-2026-12-11.pdf, bi-core-punc-flig-2026-12-11.pdf).
+  - Gate spec entries in scripts/data/redraw-BoldItalic.json: ff (extra
+    midpoint 1200,1181 on the second f's ear, matching f's 582,1210), ffi
+    (short i-foot bracket 1461,214 as a line, matching l).
+  - Smoother-tolerance options shown on proofs/2026-12/bi-core-figs-punc-
+    smoother-2026-12-11.pdf: the designer took all eight — nine (2.8, 15
+    nodes, 0 off), zerooldstyle (2.5, 8 nodes, 0 off), fouroldstyle (2.3,
+    24 nodes, 0 off, jump 0.00), fiveoldstyle (2.7, 27 nodes, 2 off),
+    sixoldstyle (2.7, 16 nodes, 1 off), eightoldstyle (2.4, 18 nodes,
+    0 off), nineoldstyle (2.8, 16 nodes, 0 off), and f_f_j (2.2, 64 nodes,
+    jump 1.26 -> 1.00). Recorded in scripts/data/redraw-BoldItalic.json.
+  - Exclamation marks (! ¡; proofs/2026-12/bi-core-exclam-gap-2026-12-11.pdf,
+    bi-core-exclam-dot-2026-12-11.pdf): emboldening had grown the dot to
+    period height (303 u) while leaving the stroke tip in place, squeezing
+    the gap to 26/40 u and pulling the dot off the italic axis (~18 degrees).
+    Opened both gaps symmetrically to 100 u (tip width trimmed 97/98 -> 86 u,
+    smooth joins collinear, 0 construction findings) and shifted the dot
+    +20 u right on ! / -20 u left on ¡ (uni01C3 follows: advance 583 -> 629,
+    35 u narrower than !'s 664, matching Italic's 32 u difference).
+  - T7 retirement: with Bold Italic $ drawn and accepted, retired the Bold
+    Italic-only repair passes scripts/dollar_bars.py and
+    scripts/dollar_drawing.py, their entries in scripts/finalization.py and
+    ITALIC_BOLD_BY_POINTS (scripts/data_bold_italic.py), and their tests
+    (tests/test_dollar_bars.py, tests/test_dollar_drawing.py).
+  - Followers (proofs/2026-12/bi-core-figs-punc-followers-2026-12-11.pdf):
+    italic_ligatures.py spliced longs onto f-ligatures at cut=1000, 58 u
+    above where Bold Italic longs's straight left stem ends (y=942),
+    creating a 10-degree corner at (278,1000) against redrawn fl's
+    straighter arch; lowered Bold Italic's splice to cut=920 (inside the
+    straight stem band 861..942), clearing all 14 256,942 18-degree bends
+    and all 5 543,1000 bends across the 15 longs_* ligatures (0 construction
+    findings). ff.short caret_1 synced 448 -> 552 to match ff.
+  - Off-structure nodes (node_economy) 232 -> 62 in these 39 glyphs, all 4
+    surplus entries (braceleft, braceright, ffi, ffl) cleared to 0.
+  - Lists: quality 3 new, 11 gone (392 -> 384); glyph-lint unchanged (19);
+    node-economy 19 new, 39 gone (137 -> 117); curvature 4 new, 2 gone
+    (59 -> 61); curvature-extremes 15 new, 28 gone (279 -> 266); stem-lines
+    12 new, 59 gone (462 -> 415); 41 accepted glyphs accepted anew; shaping
+    baselines accepted (0 sequence changes across 2,422,321 strings; 34,347
+    position/advance updates).
+
 2026-12-11 The Bold Italic's Latin capitals redrawn onto clean nodes (phase 8, the core set by hand, batch 2)
   The 17 Latin capitals listed by node_economy.py (B C D E F G J K L O Q R T
   U X Y Z; A H I M N P S V W already clean with 0 off-structure nodes, S

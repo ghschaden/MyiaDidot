@@ -353,7 +353,11 @@ def make(font):
             stem_pairs = stems_at(up, base, 700)[:count]
             stems = []
             for i, (a, b) in enumerate(stem_pairs):
-                cut = 1000
+                # cut in the straight stem band above the crossbar (861) and
+                # below longs's left shoulder bend (942 in Bold Italic): cutting
+                # at 1000 spliced longs's un-redrawn shoulder curve onto redrawn
+                # fl's straighter arch at a 10-degree corner (2026-12-11)
+                cut = 920 if font.info.styleName == "Bold Italic" else 1000
                 ca, cb = stems_at(up, base, cut)[i]
                 la, lb = stems_at(up, "longs", cut)[0]
                 dx = (ca + cb - la - lb) / 2
