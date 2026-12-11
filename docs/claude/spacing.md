@@ -333,16 +333,22 @@ lowercase. A letter with fewer partners off is pairs.
   (W c a u, 2026-11-14), and it stays out of the reference lists.
 - Greek, Cyrillic and small caps: their own tools, as before.
 
-**For Opus, to build** (none of it exists):
+**Built (2026-12-11):**
 
-- `quality/pairs.py`: its list kept, the gap replaced by `Built.share`
-  with the verdict of step 4, `off` printed; for pairs without a share,
-  the clearance. `make pairs` then says what test_latin_pairs says.
-- A per-letter table for "spacing or pair" (letter, side, case of the
-  partners, how many measured, how many off each way, the median).
-- tests/data/latin-pairs-Regular.txt and -Bold.txt, and
-  test_latin_pairs over the uprights: today's outside pairs listed with
-  phase 2's reasons, lists that only shrink.
+- `quality/pairs.py`: its list kept (plus `--corpus` for Astra's 15-language UD
+  corpus), the gap replaced by `Built.share` with the verdict of step 4, `off`
+  and suggested kerning printed; for pairs without a share, `Built.clearance`.
+  `make pairs` and `pair_summary.py` read the new measure.
+- Per-letter "spacing or pair" table in `quality/pairs.py` (letter, side, case
+  of the partners, how many measured, how many off each way, median `off`,
+  suggested sidebearing delta when `>= 6` and `>= 2/3` off the same way).
+- `tests/data/latin-pairs.txt` (Regular) and `latin-pairs-Bold.txt` (alongside
+  `-Italic.txt` and `-BoldItalic.txt`), and `test_latin_pairs` over all four
+  styles, widened with `alike_outliers` (`> 0.05` off their group model).
+- `scripts/quality/corpus_audit.py`: connects Astra's 15-language UD corpus
+  inventories (`MyiaDidot-shapes/build/kerning-corpus/inventories/`) to
+  `Built.share` / `Built.clearance`, ranking pairs by per-language occurrence
+  share × optical deviation (`impact`).
 - (Done 2026-11-15: the confirmations, `scripts/quality/pair_measures.py
   STYLE [--pairs "Rv Tu ..."]`; run it again on a family before setting
   it, since it reads the built fonts.)
@@ -446,15 +452,21 @@ d e o in c's left-side one, n in i's).
    the eye's finds, not a search: after the italics' t (if the designer
    counts it an ascender: open), f's hook is the short f's.
 
-**For Opus, to build:**
+**Built (2026-12-11):**
 
 - `scripts/kern_set.py UFO TABLE` (6), on the Regular; the Bold and the
   italics follow by their generators.
-- tests/test_kerning_groups.py: the invariant of 5 in every style, with
-  today's nine (five pairs over the styles) in `tests/data/kern-accent-STYLE.txt` (lists that only
-  shrink); no exception tighter than its group's value but those of
-  hand tables, each with its date (2).
-- test_latin_pairs: the members of 4 measured (the side distance from
-  the UFO, cached), entered by the widening rule.
-- kern_clear's table of families and collisions.py reading it (8).
-- The floor of 5 in `italic_kerning.compute`, after the sheet.
+- `tests/test_kerning_groups.py`: the invariant of 5 in every style, with
+  today's pre-existing violations in `tests/data/kern-accent*.txt` (lists that
+  only shrink); no member exception tighter than its group's value outside
+  documented hand tables (`BOLD_KERNING`, `ITALIC_KERNING`,
+  `ITALIC_BOLD_KERNING`) and Catalan `l.sc periodcentered` (2).
+- `test_latin_pairs`: deduplicated `alike_outliers` (`> 0.05` off their group
+  model) measured in all four styles, entered by the widening rule.
+- `kern_clear.FAMILIES`: single table of clearance families read by both
+  `kern_clear.measured()`/`clear()` and `quality/collisions.py` (8).
+
+**Still pending designer sheet:**
+
+- The floor of 5 in `italic_kerning.compute`, after the designer has seen
+  `T à` beside `T a` (and `T è`, `A è`, `W à`) on a proof sheet.

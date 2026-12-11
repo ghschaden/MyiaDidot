@@ -116,6 +116,18 @@ def test_lists_named_as_the_styles():
     assert {p.name for p in DATA.glob("collisions*.txt")} <= names
 
 
+def test_kern_clear_families_table_shared():
+    """spacing.md point 8: kern_clear.FAMILIES is read by both clear() and collisions.py."""
+    names = [name for name, *_ in kern_clear.FAMILIES]
+    assert names == ["pairs", "signs", "ascenders", "accents", "short_f"]
+    font = ufoLib2.Font.open(REGULAR)
+    assert collisions.swept_pairs(font) == collisions.swept_pairs(font, family="signs")
+    asc_found, asc_n = collisions.sweep_family(font, family="ascenders")
+    assert asc_n > 0
+    bad = {(a, b) for a, b, _, _ in asc_found}
+    assert not (set(ASCENDER_PAIRS) & bad)
+
+
 # Capitals before ascenders (kern_clear.ascender_entries, Üb on the
 # pangram page, 2026-11-13): the top serifs keep ASCENDER_CLEAR every way
 ASCENDER_PAIRS = [("U", "b"), ("Udieresis", "b"), ("Udieresis", "l"), ("N", "l"), ("H", "h"),

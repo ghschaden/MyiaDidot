@@ -217,9 +217,12 @@ class Built:
         import uharfbuzz as hb
         from fontTools.ttLib import TTFont
 
+        self.path = Path(path)
+        self.name = self.path.stem
         self.tt = TTFont(path)
         self.scale = 2048 / self.tt["head"].unitsPerEm
         self._gs = self.tt.getGlyphSet()
+        self._order = self.tt.getGlyphOrder()
         self.cmap = self.tt.getBestCmap()
         self.hb = hb.Font(hb.Face(hb.Blob.from_file_path(path)))
         self.info = self._Info()
@@ -227,6 +230,9 @@ class Built:
         top = prof[self.cmap[ord("x")]][1]
         self.info.xHeight = float(YS[np.isfinite(top)].max())
         self.prof = prof
+        self._rhythm_white = {}
+        self._rhythm_ink = {}
+        self._ink_cache = {}
 
     def __getitem__(self, name):
         return self._Glyph(self._gs[name], self.scale)
@@ -237,76 +243,218 @@ class Built:
     def keys(self):  # a glyph set, for DecomposingRecordingPen
         return self._gs.keys()
 
+    def _shape_pair(self, text, kern=True):
+        """(glyph_a, glyph_b, dx_2048) for a 2-char pair with liga off, or None."""
+        import uharfbuzz as hb
+
+        if len(text) != 2 or any(ord(c) not in self.cmap for c in text):
+            return None
+        buf = hb.Buffer()
+        buf.add_str(text)
+        buf.guess_segment_properties()
+        hb.shape(self.hb, buf, {"kern": kern, "liga": False})
+        if len(buf.glyph_infos) != 2:
+            return None
+        a, b = (self._order[i.codepoint] for i in buf.glyph_infos)
+        pos = buf.glyph_positions
+        dx = (pos[0].x_advance + pos[1].x_offset) * self.scale
+        return a, b, dx
+
+    def pair_white(self, text, kern=True):
+        """White of a 2-char pair (kerned or unkerned), or None if no facing rows."""
+        shaped = self._shape_pair(text, kern=kern)
+        if shaped is None:
+            return None
+        a, b, dx = shaped
+        w = white(self, self.prof, a, b)
+        if w is None:
+            return None
+        return w + dx - self[a].width
+
+    def rhythm_white(self, cases):
+        """Plain rhythm white (n n, H H, H n, n H) for a (case_a, case_b) pair."""
+        if cases not in self._rhythm_white:
+            self._rhythm_white[cases] = self.pair_white("".join(RHYTHM[cases]), kern=True)
+        return self._rhythm_white[cases]
+
+    @staticmethod
+    def pair_cases(text):
+        return tuple("lower" if unicodedata.category(c) == "Ll" else "upper" for c in text)
+
     def share(self, text):
         """The pair's white as set (kerning on), over its plain rhythm;
         None where the font lacks a letter or the two do not face."""
-        import uharfbuzz as hb
-
-        def set_white(pair):
-            if any(ord(c) not in self.cmap for c in pair):
-                return None
-            buf = hb.Buffer()
-            buf.add_str(pair)
-            buf.guess_segment_properties()
-            hb.shape(self.hb, buf, {"kern": True, "liga": False})
-            order = self.tt.getGlyphOrder()
-            if len(buf.glyph_infos) != 2:
-                return None
-            a, b = (order[i.codepoint] for i in buf.glyph_infos)
-            w = white(self, self.prof, a, b)
-            if w is None:
-                return None
-            pos = buf.glyph_positions
-            return w + (pos[0].x_advance + pos[1].x_offset) * self.scale - self[a].width
-
-        cases = tuple("lower" if unicodedata.category(c) == "Ll" else "upper" for c in text)
-        w, r = set_white(text), set_white("".join(RHYTHM[cases]))
+        w = self.pair_white(text, kern=True)
+        r = self.rhythm_white(self.pair_cases(text))
         return None if w is None or not r else w / r
+
+    def _ink(self, name):
+        """(pathops.Path, sampled_points) for a glyph at 2048 UPM."""
+        if name not in self._ink_cache:
+            import pathops
+            from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
+            from kern_clear import points
+
+            rec = DecomposingRecordingPen(self)
+            self[name].draw(rec)
+            p = pathops.Path()
+            rec.replay(p.getPen())
+            out = RecordingPen()
+            p.draw(out)
+            self._ink_cache[name] = (p, points(out.value))
+        return self._ink_cache[name]
+
+    def ink_distance(self, text, kern=True):
+        """Nearest ink-to-ink distance every way (0 where overlapping, None if missing)."""
+        import pathops
+        from kern_clear import SAMPLE
+
+        shaped = self._shape_pair(text, kern=kern)
+        if shaped is None:
+            return None
+        a, b, dx = shaped
+        (pa, qa), (pb, qb) = self._ink(a), self._ink(b)
+        if not len(qa) or not len(qb):
+            return None
+        qb_s = qb + (dx, 0.0)
+        d = qa[:, None, :] - qb_s[None, :, :]
+        w = float(np.sqrt((d * d).sum(-1)).min())
+        if w < 2 * SAMPLE and abs(pathops.op(pa, pb.transform(1, 0, 0, 1, dx, 0),
+                                             pathops.PathOp.INTERSECTION).area) > 1:
+            return 0.0
+        return w
+
+    def clearance(self, text):
+        """Nearest ink-to-ink distance over the same of the cases' plain rhythm
+        (spacing.md: fallback ONLY where share() is None, < MIN_ROWS facing rows)."""
+        cases = self.pair_cases(text)
+        if cases not in self._rhythm_ink:
+            self._rhythm_ink[cases] = self.ink_distance("".join(RHYTHM[cases]), kern=True)
+        r = self._rhythm_ink[cases]
+        d = self.ink_distance(text, kern=True)
+        return None if d is None or not r else d / r
 
 
 UPRIGHT = {"Italic": "Regular", "BoldItalic": "Bold"}
+ALL_STYLES = ("Regular", "Italic", "Bold", "BoldItalic")
 REFERENCES = ("BodoniModa-11-{}.ttf", "LibreBodoni-{}.ttf", "EBGaramond-{}.ttf",
               "LibertinusSerif-{}.otf", "CharisSIL-{}.ttf")
+CL_PREFIXES = ("LibertinusSerif-", "CharisSIL-")
+ALIKE_TOL = 0.05  # spacing.md point 4: side distance from group model over rhythm
 
 
 def references(style):
-    """The five reference italics the rule was counted against (spacing.md)."""
+    """The five reference fonts for STYLE (spacing.md)."""
     paths = [ROOT / "build" / "refs" / n.format(style) for n in REFERENCES]
     if missing := [p.name for p in paths if not p.exists()]:
         raise FileNotFoundError("references missing (scripts/quality/fetch_refs.py): " + ", ".join(missing))
     return paths
 
 
-def latin_pairs(upright):
+def alike_outliers(font, tol=ALIKE_TOL):
+    """[(group, member, side, model, dist)] for Latin kerning-group members
+    whose unkerned white beside n (lower) or H (upper) differs from their
+    group model's by more than tol of that rhythm (spacing.md point 4).
+    Pure single-base accented composites whose non-model base is in the same
+    group with the same side distance (within tol) are represented by that base."""
+    prof = Profiles(font)
+    r_nn = white(font, prof, "n", "n")
+    r_HH = white(font, prof, "H", "H")
+    out = []
+    for gname, members in sorted(font.groups.items()):
+        if not gname.startswith(("public.kern1.", "public.kern2.")):
+            continue
+        side = 1 if gname.startswith("public.kern1.") else 2
+        model = representative(font, gname)
+        if model is None or kind(font, model) is None:
+            continue
+        partner = "n" if kind(font, model) == "lower" else "H"
+        rhy = r_nn if partner == "n" else r_HH
+        wm = white(font, prof, model, partner) if side == 1 else white(font, prof, partner, model)
+        if wm is None or not rhy:
+            continue
+        mset = set(members)
+        whites = {}
+        for m in members:
+            if m in font and kind(font, m) is not None:
+                whites[m] = white(font, prof, m, partner) if side == 1 else white(font, prof, partner, m)
+        for m in members:
+            if m == model or whites.get(m) is None:
+                continue
+            d = (whites[m] - wm) / rhy
+            if abs(d) <= tol:
+                continue
+            g = font[m]
+            if not g.contours and g.components:
+                bases = [c.baseGlyph for c in g.components if c.baseGlyph in mset and c.baseGlyph != model]
+                if len(bases) == 1 and whites.get(bases[0]) is not None:
+                    if abs(whites[m] - whites[bases[0]]) / rhy <= tol:
+                        continue
+            out.append((gname, m, side, model, round(d, 3)))
+    return out
+
+
+def latin_pairs(upright, include_alike=False, alike_font=None):
     """The upright's kerned Latin pairs as text (each key's name-giving
-    glyphs), the set the rule is applied to."""
+    glyphs), the set the rule is applied to. When include_alike is True
+    (spacing.md point 4), also include group pairs with any member > 0.05
+    off its model in alike_font (defaults to upright) substituted in."""
     out = set()
+    by_group = {}
+    if include_alike:
+        af = alike_font or upright
+        for gname, m, side, _, _ in alike_outliers(af):
+            by_group.setdefault((side, gname), []).append(m)
     for left, right in upright_kerning(upright):
         a, b = representative(upright, left), representative(upright, right)
         if a is None or b is None or None in (kind(upright, a), kind(upright, b)):
             continue
-        ua, ub = upright[a].unicodes, upright[b].unicodes
-        if ua and ub:
-            out.add(chr(ua[0]) + chr(ub[0]))
+        la = [a] + by_group.get((1, left), [])
+        rb = [b] + by_group.get((2, right), [])
+        for ga in la:
+            if ga not in upright or not upright[ga].unicodes:
+                continue
+            for gb in rb:
+                if gb not in upright or not upright[gb].unicodes:
+                    continue
+                if ga != a and gb != b:
+                    continue  # substitute one side at a time against the partner's model
+                out.add(chr(upright[ga].unicodes[0]) + chr(upright[gb].unicodes[0]))
     return sorted(out)
 
 
-def outside(style, otf, upright=None):
-    """{pair: off} for the Latin pairs whose share (white as set over the
-    rhythm, kerning on) in the built italic lies outside the references'
+def cl_agrees(myia_val, ref_map, off):
+    """True when both Libertinus and Charis set the pair and lie on the
+    references' side of Myia (spacing.md step 4: reference-font rule)."""
+    cl = [v for name, v in ref_map.items() if name.startswith(CL_PREFIXES)]
+    if len(cl) < 2:
+        return False
+    return all(v > myia_val for v in cl) if off < 0 else all(v < myia_val for v in cl)
+
+
+def outside(style, otf, upright=None, pairs=None, include_alike=False, cl_agree=False):
+    """{pair: off} for Latin pairs whose share (white as set over the
+    rhythm, kerning on) in the built font lies outside the references'
     range: off the distance past it, + too loose, - too tight. Pairs that
     fewer than three references set are not judged."""
-    upright = upright or ufoLib2.Font.open(ROOT / "sources" / f"MyiaDidot-{UPRIGHT[style]}.ufo")
+    base_style = UPRIGHT.get(style, style)
+    upright = upright or ufoLib2.Font.open(ROOT / "sources" / f"MyiaDidot-{base_style}.ufo")
+    alike_font = None
+    if include_alike:
+        alike_font = ufoLib2.Font.open(ROOT / "sources" / f"MyiaDidot-{style}.ufo") if style in UPRIGHT else upright
+    pair_list = pairs if pairs is not None else latin_pairs(upright, include_alike=include_alike,
+                                                            alike_font=alike_font)
     refs = [Built(str(p)) for p in references(style)]
     myia = Built(str(otf))
     found = {}
-    for text in latin_pairs(upright):
+    for text in pair_list:
         s = myia.share(text)
-        got = [x for x in (f.share(text) for f in refs) if x is not None]
+        got = {f.name: x for f in refs if (x := f.share(text)) is not None}
         if s is None or len(got) < 3:
             continue
-        off = s - max(got) if s > max(got) else s - min(got) if s < min(got) else 0
-        if off:
+        vals = list(got.values())
+        off = s - max(vals) if s > max(vals) else s - min(vals) if s < min(vals) else 0
+        if off and (not cl_agree or cl_agrees(s, got, off)):
             found[text] = round(off, 3)
     return found
 

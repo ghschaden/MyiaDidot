@@ -312,7 +312,7 @@ def main():
             from test_latin_pairs import latin_findings
 
             pair_lists.append(("latin", "latin-pairs.txt", latin_findings,
-                               "The italics' Latin pairs outside the reference italics' range"))
+                               "Latin pairs outside the references' range"))
         for flag, name, findings, what in pair_lists:
             path = style_data(name, args.ufo)
             listed = read_list(path.name)

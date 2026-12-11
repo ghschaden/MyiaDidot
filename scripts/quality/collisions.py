@@ -47,19 +47,49 @@ MARGIN = 2 * kern_coverage.STEP
 sets = kern_clear.sets
 
 
-def swept_pairs(font, s=None):
-    """The glyph pairs swept, (left, right), in a set."""
-    s = s or sets(font)
-    words = s["LETTERS"] + s["FIGURES"]
-    pairs = {(a, c) for a in words for c in s["CLOSERS"] + s["SUPERIORS"]}
-    pairs |= {(o, b) for o in s["OPENERS"] for b in words}
-    for c in s["CLOSERS"]:
-        if c + ".case" in font:
-            pairs |= {(a, c + ".case") for a in s["CAPITALS"]}
-    for o in s["OPENERS"]:
-        if o + ".case" in font:
-            pairs |= {(o + ".case", b) for b in s["CAPITALS"]}
-    return pairs
+def family_spec(name):
+    """Look up (name, entries_fn, clear_spec, measure) in kern_clear.FAMILIES."""
+    for spec in kern_clear.FAMILIES:
+        if spec[0] == name:
+            return spec
+    raise KeyError(f"unknown kern_clear family: {name!r}")
+
+
+def swept_pairs(font, s=None, family="signs"):
+    """The glyph pairs swept for a kern_clear.FAMILIES entry (default: 'signs').
+    Reads the family's entries_fn directly from kern_clear.FAMILIES
+    (docs/claude/spacing.md, point 8)."""
+    _name, fn, _clear_spec, _measure = family_spec(family)
+    out = set()
+    for left, right in fn(font):
+        if left in font.groups or right in font.groups:
+            for a in kern_clear.members(font, left):
+                for b in kern_clear.members(font, right):
+                    out.add((a, b))
+        elif left in font and right in font:
+            out.add((left, right))
+    return out
+
+
+def sweep_family(font, family="signs", exact=False):
+    """Sweep any family from kern_clear.FAMILIES using its declared measure
+    ('across' or 'above') and clearance. Returns ([(a, b, kern, white)], n_swept)."""
+    _name, _fn, clear_spec, measure = family_spec(family)
+    pairs = swept_pairs(font, family=family)
+    if measure == "across":
+        return sweep(font, exact=exact, pairs=pairs)
+    _, entry = kern_clear.kern_lookup(font)
+    ink = kern_clear.Ink(font)
+    found = []
+    for a, b in pairs:
+        e = entry(a, b)
+        kern = font.kerning[e] if e else 0
+        c = clear_spec(a, b) if callable(clear_spec) else clear_spec
+        w = ink.white_above(a, b, kern, clear=c)
+        if w is not None and w < c - kern_clear.SAMPLE:
+            found.append((a, b, kern, round(w)))
+    found.sort(key=lambda f: (f[3], f[0], f[1]))
+    return found, len(pairs)
 
 
 def white(ink, a, b, kern, clear=kern_clear.CLEAR):
@@ -194,14 +224,25 @@ def sheet(font, found, out, show):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("ufo")
+    ap.add_argument("--family", default="signs",
+                    help="kern_clear.FAMILIES name, or 'all' (default: signs)")
     ap.add_argument("--out", help="the list, also printed")
     ap.add_argument("--sheet", help="a PDF of the pairs, by sign")
     ap.add_argument("--show", type=int, default=40, help="pairs drawn a sign (default 40)")
     ap.add_argument("--exact", action="store_true", help="intersect every pair, no row filter (slow)")
     args = ap.parse_args()
     font = ufoLib2.Font.open(args.ufo)
-    pairs = swept_pairs(font)
-    found, n = sweep(font, exact=args.exact, pairs=pairs)
+    if args.family == "all":
+        found, pairs, n = [], set(), 0
+        for name, *_ in kern_clear.FAMILIES:
+            f_fam, n_fam = sweep_family(font, family=name, exact=args.exact)
+            found.extend(f_fam)
+            pairs |= swept_pairs(font, family=name)
+            n += n_fam
+        found.sort(key=lambda f: (f[3], f[0], f[1]))
+    else:
+        pairs = swept_pairs(font, family=args.family)
+        found, n = sweep_family(font, family=args.family, exact=args.exact)
     out = lines(font, found, pairs)
     print("\n".join(out))
     if args.out:

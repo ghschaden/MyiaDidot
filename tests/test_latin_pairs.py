@@ -1,16 +1,17 @@
-"""Latin pairs in the italics: none outside the reference italics' range.
+"""Latin pairs in all four styles: none outside the references' range.
 
-The upright's kerned Latin pairs, set in the built Italic (Bold Italic)
-with kerning, their white over the style's own rhythm (n n, H H, H n, n H:
-scripts/italic_kerning.py, share), against the same in Bodoni Moda, Libre
-Bodoni, EB Garamond, Libertinus and Charis (docs/claude/spacing.md, "The
-italics' Latin kerning"). Each style's known ones are in
-data/latin-pairs-Italic.txt and latin-pairs-BoldItalic.txt, "pair  # off N:
+The upright's kerned Latin pairs (plus group members > 0.05 off their
+model: italic_kerning.alike_outliers, docs/claude/spacing.md point 4), set
+in the built font with kerning, their white over the style's own rhythm
+(n n, H H, H n, n H: scripts/italic_kerning.py, share), against the same in
+Bodoni Moda, Libre Bodoni, EB Garamond, Libertinus and Charis
+(docs/claude/spacing.md, "One measure for Latin kerning"). Each style's
+known ones are in data/latin-pairs.txt, latin-pairs-Italic.txt,
+latin-pairs-Bold.txt, and latin-pairs-BoldItalic.txt, "pair  # off N:
 reason", N past the range in shares of the rhythm (+ loose, - tight). A new
 pair fails, a listed one that is fixed fails (delete its line), and so does
-one gone further off than listed (by more than SLACK). The upright styles'
-pairs are their own reviews' (pairs.py), not tested here. Needs the
-references (build/refs/, scripts/quality/fetch_refs.py); skipped without.
+one gone further off than listed (by more than SLACK). Needs the references
+(build/refs/, scripts/quality/fetch_refs.py); skipped without.
 After an intended change: scripts/update_test_data.py --latin --ufo UFO.
 """
 
@@ -28,21 +29,19 @@ SLACK = 0.03
 
 
 def latin_findings(ufo_path, otf):
-    """{pair: off}; {} for an upright style; None without the references."""
+    """{pair: off}; None without the references."""
     import italic_kerning
 
     style = Path(ufo_path).stem.split("-", 1)[-1]
-    if style not in italic_kerning.UPRIGHT:
+    if style not in italic_kerning.ALL_STYLES:
         return {}
     try:
-        return italic_kerning.outside(style, otf)
+        return italic_kerning.outside(style, otf, include_alike=True)
     except FileNotFoundError:
         return None
 
 
 def test_latin_pairs(otf_path, ufo_path):
-    if Path(ufo_path).stem.split("-", 1)[-1] not in ("Italic", "BoldItalic"):
-        pytest.skip("the italics' test")
     found = latin_findings(ufo_path, otf_path)
     if found is None:
         if os.environ.get("MYIA_REQUIRE_REFERENCES") == "1":
@@ -56,7 +55,7 @@ def test_latin_pairs(otf_path, ufo_path):
         m = re.match(r"off (-?[+\d.]+)", why)
         if p in found and m and abs(found[p]) > abs(float(m[1])) + SLACK:
             worse[p] = f"{m[1]} -> {found[p]}"
-    assert not new, ("Latin pairs outside the reference italics' range (scripts/italic_kerning.py; "
+    assert not new, ("Latin pairs outside the references' range (scripts/italic_kerning.py; "
                      f"if intended: update_test_data.py --latin): {new}")
     assert not worse, f"Latin pairs further off than listed: {worse}"
     assert not fixed, f"Latin pairs now in range, remove from the list: {fixed}"

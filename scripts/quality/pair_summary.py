@@ -33,7 +33,7 @@ def listed(name, style):
 def latin(style):
     out = subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "quality" / "pairs.py"), style],
                          capture_output=True, text=True, check=False, cwd=ROOT)
-    m = re.search(r"outside the references' range by more than [\d.]+ n-gaps: (\d+):(.*)", out.stdout)
+    m = re.search(r"outside references' range: \d+ \((\d+) with Libertinus\+Charis agreement\):(.*)", out.stdout)
     if not m:
         return None, (out.stderr.strip().splitlines() or ["no output"])[-1]
     return int(m[1]), m[2].split()

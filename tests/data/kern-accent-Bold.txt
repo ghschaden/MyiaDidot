@@ -1,0 +1,5 @@
+# Accented right-side kerning groups tighter than their base group (docs/claude/spacing.md, point 5).
+# Format: left_key base_group acc_group  # base vs acc: reason
+# Fixing one = deleting its line.
+public.kern1.v public.kern2.c public.kern2.egrave  # -52 vs -83: measured since 2026-12-11 (from Regular v è by KX, spacing.md point 5)
+public.kern1.y public.kern2.c public.kern2.egrave  # -52 vs -83: measured since 2026-12-11 (from Regular y è by KX, spacing.md point 5)

@@ -121,3 +121,26 @@ def test_apply_sets_drops_and_skips():
     assert K.apply(u, i, skip={("v", "o")}) == (1, 1)
     assert i.kerning[("o", "v")] == 0
     assert i.kerning[("n", "o")] == -50 and i.kerning[("quote", "n")] == -40 and i.kerning[("v", "o")] == -7
+
+
+def test_alike_outliers_flags_distant_members():
+    f = family(side=100)
+    # W in V's left group, with a narrower left bearing (50 vs 100 -> -50 / 200 = -0.25)
+    box(f, "V", 100, 700, 800, top=1400, code="V")
+    box(f, "W", 50, 700, 800, top=1400, code="W")
+    f.groups["public.kern2.V"] = ["V", "W"]
+    out = K.alike_outliers(f)
+    assert any(g == "public.kern2.V" and m == "W" and d < -0.05 for g, m, _, _, d in out)
+
+
+def test_spacing_or_pair_flags_sidebearing_bias():
+    from pairs import spacing_or_pair
+
+    # 'g' right side tight before 6 of 7 lowercase partners -> flagged [SPACING]
+    rows = [
+        {"pair": "g" + ch, "measure": "share", "off": -0.10, "rhythm": 300.0}
+        for ch in "aeioun"
+    ] + [{"pair": "gr", "measure": "share", "off": 0.0, "rhythm": 300.0}]
+    sop = spacing_or_pair(rows)
+    g_right = [r for r in sop if r["letter"] == "g" and r["side"] == "right" and r["partner_case"] == "lower"]
+    assert len(g_right) == 1 and g_right[0]["flagged"] and g_right[0]["delta"] == 30

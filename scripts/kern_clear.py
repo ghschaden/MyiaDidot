@@ -203,20 +203,23 @@ def sets(font):
     }
 
 
-def entries(font):
-    """PAIRS and the glyph pairs of a sign and a letter or figure: every
-    opening sign before one, every closing sign and superior after one, and the case
-    forms beside the capitals (reviewed 2026-11-13). Each glyph pair its
-    own entry, so that one member's overhang does not loosen its group;
-    kern_clear adds one only where the inks come nearer than clearance()."""
+def sign_entries(font):
+    """The glyph pairs of a sign and a letter or figure: every opening sign
+    before one, every closing sign and superior after one, and the case forms
+    beside the capitals (reviewed 2026-11-13). Each glyph pair its own entry,
+    so that one member's overhang does not loosen its group."""
     s = sets(font)
     words = s["LETTERS"] + s["FIGURES"]
-    out = list(PAIRS)
-    out += [(o, b) for o in s["OPENERS"] for b in words]
+    out = [(o, b) for o in s["OPENERS"] for b in words]
     out += [(a, c) for a in words for c in s["CLOSERS"] + s["SUPERIORS"]]
     out += [(o + ".case", b) for o in s["OPENERS"] if o + ".case" in font for b in s["CAPITALS"]]
     out += [(a, c + ".case") for c in s["CLOSERS"] if c + ".case" in font for a in s["CAPITALS"]]
     return list(dict.fromkeys(out))
+
+
+def entries(font):
+    """PAIRS and sign_entries() (kept as one list for callers expecting both)."""
+    return list(dict.fromkeys(list(PAIRS) + sign_entries(font)))
 
 
 def script(c):
@@ -514,17 +517,29 @@ def undo(font):
             font.kerning[pair] = was
 
 
+# Single authoritative table of clearance families (docs/claude/spacing.md, point 8),
+# read by both kern_clear.clear() and scripts/quality/collisions.py:
+#   (name, entries_fn, clear_spec, measure)
+# where measure is "across" (Ink.touch with clearance(a, b)) or "above"
+# (Ink.white_above with fixed clearance).
+FAMILIES = (
+    ("pairs", lambda font: list(PAIRS), clearance, "across"),
+    ("signs", sign_entries, clearance, "across"),
+    ("ascenders", ascender_entries, ASCENDER_CLEAR, "above"),
+    ("accents", accent_entries, ACCENT_CLEAR, "above"),
+    ("short_f", short_f_entries, ACCENT_CLEAR, "above"),
+)
+
+
 def measured(font):
-    """(left, right, above) for the entries clear() measures with Ink: those
-    measured across (above None), then the capitals before the ascenders
-    every way above the x-height, and the capitals before the marked
-    lowercase (accent_entries) and the short fs before their letters; an
-    entry in two is measured twice, after its first value. The guard's
-    exceptions are not among them (guard(), with Profiles)."""
-    todo = [(left, right, None) for left, right in entries(font)]
-    todo += [(left, right, ASCENDER_CLEAR) for left, right in ascender_entries(font)]
-    todo += [(left, right, ACCENT_CLEAR) for left, right in accent_entries(font)]
-    todo += [(left, right, ACCENT_CLEAR) for left, right in short_f_entries(font)]
+    """(left, right, above) for every entry in FAMILIES that clear() measures
+    with Ink: across (above=None) first, then the families measured every way
+    above the x-height; an entry in two is measured twice, after its first
+    value. The guard's exceptions are not among them (guard(), with Profiles)."""
+    todo = []
+    for _name, fn, clear_spec, measure in FAMILIES:
+        above = None if measure == "across" else clear_spec
+        todo += [(left, right, above) for left, right in fn(font)]
     return todo
 
 
