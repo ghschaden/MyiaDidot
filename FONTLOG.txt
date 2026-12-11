@@ -26,6 +26,36 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-11 Italic and Bold Italic f and f-ligatures upper-stem alignment across the crossbar
+  Aligned the upper stem edges above y = 861 onto the exact lower-stem lines
+  across all 8 drawn f/f-ligature glyphs (f, fi, fl, ff, ffi, ffl, f_j, f_f_j)
+  in both Italic and Bold Italic (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf),
+  removing the +16..18.5 u left-edge and +5..8 u right-edge rightward jog and
+  ~11 u stem pinch above the crossbar (dL/dR now 0.0 +/- 0.4 u across all 24
+  stems; Bold Italic upper-stem taper matches Bold within 1-2% from y = 750
+  to 1300; advances, arch peaks, and ball terminals unchanged).
+  - Followers & recipes: lowered scripts/italic_ligatures.py's longs_* splice
+    to cut = 920 in both italics (removing all 6 Italic y = 1000 stubs);
+    probed f's crossbar at y = 870 in scripts/derive.py's hook_path so italic
+    f-hook derivations use floor = 865 (crossbar ends at 861 vs upright 884,
+    keeping ɠ on the ascender zone in both italics with zero change to
+    Regular/Bold); added ƭ to ITALIC_JOINS_SPLIT in scripts/data_italic.py
+    to fair its y = 900 splice cleanly; extended used_bases in
+    scripts/make_bold.py to include drawn italic f/f-ligature/longs bases so
+    italic_ligatures.make reads their saved width/LSB before write() restores
+    kept (keeping longs_j at f_j's exact width 1147).
+  - Lists & baselines: stem-lines Italic 34 gone / 1 new (all 24 f/f-ligature
+    crossbar offsets and all 8 longs_longs* y = 946 bends gone), stem-lines
+    Bold Italic 14 gone / 7 new (all 8 longs_longs* bends gone; 3 pre-existing
+    t-stem offsets in f_t/f_f_t/uni01AD unmasked now that Italic's larger
+    f-stem offset is gone); quality Italic 1 new / 0 gone, Bold Italic 1 new /
+    3 gone; curvature Bold Italic runs 1 new / 0 gone, extremes 2 new / 2 gone;
+    glyph-lint, node-economy, drawn, redraw, italic-ligatures, and stroke-gate
+    clean; 17 Italic and 20 Bold Italic accepted glyphs re-accepted; shaping
+    baselines accepted (0 sequence changes across 2,422,321 strings in each
+    italic; 12,495 Italic and 12,489 Bold Italic advance/position updates from
+    derived hook letters).
+
 2026-12-11 The Bold Italic's figures, punctuation and f-ligatures redrawn onto clean nodes (phase 8, the core set by hand, batch 3)
   The 39 glyphs listed by node_economy.py across lining figures (0 2 3 4 5 6
   7 8 9), old-style figures (0.osf 2.osf 3.osf 4.osf 5.osf 6.osf 7.osf

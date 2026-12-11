@@ -1812,8 +1812,12 @@ def hook_path(font, source, band, kind, pick, cut, left, right, cuts=()):
         # start the hook where f's stem is still straight (below 1000)
         cut = min(cut, HOOK_TOP[band] - (hend - 1000) * k)
         reach = HOOK_TOP[band] - cut
-        # never below 900: f's crossbar ends at 884 (the hook is then shorter)
-        s0, s1 = max(hend - reach / k, 900), BIG
+        # never below f's crossbar top (884 upright -> 900; 861 italic -> 865;
+        # probe at 870 because italic hooks run in the upright frame where
+        # italicAngle is 0)
+        at_870 = stems_at(font, hsrc, 870)
+        floor = 865 if len(at_870) == 1 and at_870[0][1] - at_870[0][0] < 1.3 * (hs[1] - hs[0]) else 900
+        s0, s1 = max(hend - reach / k, floor), BIG
     else:
         reach = cut - (HOOK_BOTTOM_RETROFLEX if kind == "down-right" else HOOK_BOTTOM)[band]
         s0, s1 = -BIG, hend + reach / k

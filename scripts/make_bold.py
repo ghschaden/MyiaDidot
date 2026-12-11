@@ -2359,6 +2359,11 @@ def main():
                     dep_base[g.name] = dep_base[non_marks[0]]
                     grown = True
         used_bases = {b for n, b in dep_base.items() if n != b}
+        if italic:
+            # drawn f/f-ligature/longs bases read by italic_ligatures.make inside
+            # finalize() must already stand at their saved width/LSB before write()
+            # restores kept afterwards, so derived ligatures (e.g. longs_j) match
+            used_bases |= set(kept_delta) & {"f", "fi", "fl", "ff", "ffi", "ffl", "f_j", "f_f_j", "longs"}
         for name in used_bases:
             dx, dw = kept_delta[name]
             if dx:
