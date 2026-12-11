@@ -85,6 +85,7 @@ from data_italic import (
     ITALIC_RUNS,
     ITALIC_SC_RECIPES,
     ITALIC_SIDEBEARINGS,
+    ITALIC_SLANT_COMPOSITES,
     ITALIC_SMOOTH_CURVES,
     ITALIC_STANDS_AS,
     ITALIC_UNKERNED,
@@ -2192,6 +2193,46 @@ def stand_as(font, table=ITALIC_STANDS_AS):
     return shifts
 
 
+def slant_composites(font, table=ITALIC_SLANT_COMPOSITES):
+    """Shears vertically offset punctuation and inferior/denominator composites
+    along the italic slant (Option B, 2026-12-11). Runs before alias width
+    sync, case_forms, and kern_clear."""
+    moved = []
+    for name, spec in table.items():
+        if name not in font:
+            continue
+        g = font[name]
+        if not g.components:
+            continue
+        kind = spec[0]
+        if kind == "stack":
+            _, shift_x, extra_w = spec
+            for c in g.components:
+                xx, xy, yx, yy, dx, dy = c.transformation
+                c.transformation = (xx, xy, yx, yy, dx + shift_x + (round(dy * SLANT) if dy > 0 else 0), dy)
+            g.width += extra_w
+        elif kind == "mid":
+            _, factor = spec
+            for c in g.components:
+                xx, xy, yx, yy, dx, dy = c.transformation
+                c.transformation = (xx, xy, yx, yy, dx + round(dy * SLANT * factor), dy)
+        elif kind == "dots":
+            _, w_factor = spec
+            max_dy = max(c.transformation[5] for c in g.components)
+            for c in g.components:
+                xx, xy, yx, yy, dx, dy = c.transformation
+                c.transformation = (xx, xy, yx, yy, dx + round(dy * SLANT), dy)
+            g.width += round(max_dy * SLANT * w_factor)
+        elif kind == "lower":
+            _, factor = spec
+            for c in g.components:
+                xx, xy, yx, yy, dx, dy = c.transformation
+                if dy < 0:
+                    c.transformation = (xx, xy, yx, yy, dx + round(dy * SLANT * factor), dy)
+        moved.append(name)
+    return moved
+
+
 def main():
     derive.SMOOTH_SUPERIORS = True  # the Italic's superiors rounded smoothly (derive.draw_path)
     ap = argparse.ArgumentParser()
@@ -2538,6 +2579,7 @@ def main():
     # them again each run: г.loclSRB -80 a run)
     restore_kept()
     stand_as(font)  # the low quotes where the comma stands (on the final bearings)
+    slant_composites(font)  # vertical punctuation & inferiors along the slant (2026-12-11)
     # an alias a recipe made (Serbian д of g) follows its letter's final width,
     # as derive.py's do in the Regular
     for g in font:

@@ -1181,6 +1181,30 @@ ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
 # bearing is that sign's, the advance kept (the Bold Italic follows:
 # make_bold's tx_offset)
 ITALIC_STANDS_AS = {"quotesinglbase": "comma", "quotedblbase": "comma"}
+# vertically offset punctuation & inferior/denominator composites that kept the
+# Regular's 0-degree offsets (approved 2026-12-11, Option B at 15.2 deg,
+# proofs/2026-12/italic-vertical-composites-2026-12-11.pdf):
+# - ("stack", shift_x, extra_w): bottom stays near baseline shifted shift_x,
+#   upper component leans right by dy*SLANT, advance widens by extra_w;
+# - ("mid", factor): centered dot shifted right by dy*SLANT*factor;
+# - ("dots", w_factor): multi-dot signs sheared by dy*SLANT, advance widened by
+#   max_dy*SLANT*w_factor;
+# - ("lower", factor): lowered superior figures (inferiors, .dnom) shifted left
+#   by dy*SLANT*factor (0.72 centers H₂O / x₁₂ cleanly).
+# Bold Italic follows automatically via make_bold.tx_offset; divide & plusminus
+# stay upright (0.0 deg) to match upright plus & minus.
+ITALIC_SLANT_COMPOSITES = {
+    "colon": ("stack", -20, 45),
+    "semicolon": ("stack", -20, 45),
+    "uni037E": ("stack", -20, 45),
+    "periodcentered": ("mid", 0.55),
+    **{n: ("dots", 0.55) for n in (
+        "uni2056", "uni2058", "uni2059", "uni205A", "uni205B", "uni205D", "uni205E"
+    )},
+    **{f"{d}{sfx}": ("lower", 0.72)
+       for d in ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+       for sfx in ("inferior", ".dnom")},
+}
 # the vertical caron of a SPECIAL composite (no anchor, so the rules cannot
 # follow its letter): letter, the caron's offset from the right edge of the
 # letter's ink and the composite's advance beyond that edge, as Old Standard's

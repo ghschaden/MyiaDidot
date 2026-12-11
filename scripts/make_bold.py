@@ -913,6 +913,9 @@ def tx(x, y, k=1.0):
     return (x - y * SLANT) * KX * k + AX / 2 + y * SLANT
 
 
+UPRIGHT_COMPOSITES = {"divide", "plusminus"}
+
+
 def tx_offset(dx, dy):
     """A component offset in the Bold: scaled across in the upright frame."""
     return (dx - dy * SLANT) * KX + dy * SLANT
@@ -2135,7 +2138,7 @@ def main():
                     x, x_bold = attach_point(regular, c, bases, centre, narrower)
                     dx = dx + x_bold - x
                 else:
-                    dx = tx_offset(dx, dy)
+                    dx = dx * KX if g.name in UPRIGHT_COMPOSITES else tx_offset(dx, dy)
                 c.transformation = (xx, xy, yx, yy, round(dx), dy)
             # a composite of a narrowed letter (Ο О of O): its anchors as the letter's
             own_narrower = narrower.get(g.name) or next(

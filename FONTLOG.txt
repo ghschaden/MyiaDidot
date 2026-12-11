@@ -26,6 +26,36 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-11 Bold Italic pre-spacing Batch A and Italic/Bold Italic vertical composites (Option B)
+  - Italic & Bold Italic vertical composites (`TODO.md` 36-composite sheet;
+    proofs/2026-12/italic-vertical-composites-2026-12-11.pdf): designer
+    approved Option B (15.2 deg full italic slant). Added
+    `ITALIC_SLANT_COMPOSITES` / `slant_composites()` in `scripts/data_italic.py`
+    and `scripts/make_italic.py` so `: ; ; ꞉ ·` and dot punctuation `⁖–⁞` lean
+    along `SLANT` (matching `!` and stems; `colon`/`semicolon`/`uni037E`
+    shifted `-20 u` with `+45 u` advance, `periodcentered` shifted `+74 u`),
+    and inferiors/denominators (`₀–₉`, `0–9.dnom`) shift left `0.72×` along
+    `SLANT` (`H₂O`, `x₁₂` centered cleanly; `⅐` kept in place). Added
+    `UPRIGHT_COMPOSITES = {"divide", "plusminus"}` in `scripts/make_bold.py`
+    so `÷` and `±` stay strictly upright (`0.0°`, matching upright `+` and `−`)
+    without `tx_offset`'s `-7 u` backward drift.
+  - Bold Italic pre-spacing Batch A (11 glyphs; approved on
+    proofs/2026-12/bi-prespacing-batchA-2026-12-11.pdf): opened tight counters
+    in `ae.sc` (`w: 1569 -> 1649`), `oe.sc` (`w: 1672 -> 1740`), `percent`
+    (`w: 1847 -> 1871`, upper-ring top crimp smoothed), and `perthousand`
+    (`w: 2589 -> 2657`, lower-ring gap opened `82 -> 124 u`); rebuilt
+    `asterisk` (`32` nodes, symmetric Didone teardrop petals, open hub,
+    removing `9` wobbles) and `uni2042` (`⁂`, 3 crisp non-colliding asterisks,
+    removing `5` stubs and `2` kinks); trimmed C3 long-downstroke stragglers
+    `uni019A` (`ƚ`, `274 -> 252 u`), `uni01AD` (`ƭ`, `274 -> 253 u`, removed
+    stale `JOINS` entry in `scripts/smooth_joins.py`), and `uni026E` (`ɮ`,
+    `275 -> 253 u`); removed zero-length handle on `uni0446` (`ц`) and
+    rebuilt `uni019B` (`ƛ`) cleanly from redrawn Bold Italic `λ` (`2` stubs ->
+    `0`). All 11 glyphs marked `org.myiadidot.drawn` and accepted (plus
+    `uni0446.loclBGR`). Regenerated Italic & Bold Italic, updated Bold Italic
+    quality/lint/curvature/stem-lines/node-economy baselines and Italic/Bold
+    Italic shaping snapshots.
+
 2026-12-11 Bold Italic ж.sc and җ.sc left-top arm redrawn (B1)
   Resolved the remaining Bold Italic `base`-family item from 2026-12-09:
   ж.sc (uni0436.sc) left-top arm redrawn onto a clean 2-node sweeping S

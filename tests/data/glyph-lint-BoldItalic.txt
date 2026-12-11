@@ -1,6 +1,5 @@
 # Known glyph_lint.py findings (glyph kind count); fixing one = deleting its line.
 scedilla step 1                  # 2026-12-01 reweight (scripts/reweight.py): Regular α ρ φ ψ thick strokes to the references' range, Italic s 6 a; what follows in the bolds (Bold ψ wobble, Bold Italic s_p s_t wobbles from the stroker
-uni019B stub 2                   # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 uni01B4.sc stub 1                # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 908,797
 uni023A notch 1                  # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 453,287 75 px
 uni025A stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1031,459
@@ -14,7 +13,6 @@ uni0359 stub 1                   # derive.unsplit everywhere (2026-12-02, proofs
 uni04B7 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 186,-164
 uni1D4D notch 1                  # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 506,590 38 px
 uni1D70 stub 1                   # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 492,529
-uni2042 stub 5                   # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 286,723 ; 322,756 ; 928,712 ; 628,1135 ; 408,712
 uni20B1 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1453,1286
 uni2C64 stub 1                   # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 184,121
 uni2C65.sc notch 1               # accepted 2026-10-26: tapered lower counter where slash crosses A foot, 269,164 31 px; docs/2026-10/remaining-bold-italic-lint-review-2026-10-24.md

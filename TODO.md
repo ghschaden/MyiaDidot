@@ -92,11 +92,19 @@ alongside, each when the phase that needs it comes up.
 
 ### Alongside the phases
 
-- [ ] One sheet of the 36 italic composites whose parts keep the
+- [x] One sheet of the 36 italic composites whose parts keep the
       Regular's vertical offsets (`: ;`, `÷ ±`, inferiors, denominators)
       for the designer (`docs/claude/collisions.md`, its last section);
       nothing moves without it. The low quotes `„ ‚`, found with them,
       are done (2026-11-16: `ITALIC_STANDS_AS`, FONTLOG).
+      - **Done (2026-12-11):** Designer approved Option B (`15.2°` full italic
+        slant) on `proofs/2026-12/italic-vertical-composites-2026-12-11.pdf`:
+        implemented `ITALIC_SLANT_COMPOSITES` / `slant_composites()` in
+        `scripts/data_italic.py` & `scripts/make_italic.py` (`: ; ; ꞉ ·`,
+        `⁖–⁞` along `SLANT`, inferiors and `.dnom` shifted left `0.72×`,
+        `⅐` kept in place; Bold Italic follows via `tx_offset`, with
+        `UPRIGHT_COMPOSITES = {"divide", "plusminus"}` in `scripts/make_bold.py`
+        keeping `÷` and `±` strictly `0.0°` upright to match `+` and `−`).
 - [ ] T7. The repair scripts retired as their glyphs are drawn: about
       25 scripts patch single generated glyphs at fixed points
       (`dollar_bars` `dollar_drawing` `j_bar` `l_belt` `t_slash`
@@ -537,8 +545,9 @@ change to an Italic base.
       - 36 places a near-straight curve running into a turn (radius 3000
         and more on one side): no fault, the ratio means nothing there.
 
-- [ ] s_p's outline moved with the t-bar commit (c461b1de, advance +1):
-      looked at when the Bold Italic's ligatures are next.
+- [x] s_p's outline moved with the t-bar commit (c461b1de, advance +1):
+      verified clean on 2026-12-11 (stems 277/277 match `p`, G2 arch clean,
+      0 lint, 0 reversals).
 - [ ] What the Bold decided in phase 7 carried over as measures, not
       outlines: counter and aperture gain, join thinning, ball size,
       width gain, set as the stroking's parameters or family rules where
@@ -608,12 +617,18 @@ change to an Italic base.
 - [ ] Its own spacing after the letters are final: sides by
       derived_spacing.py and evenness.py, then phase 3's kerning for
       this style again.
-      - Punctuation sidebearings & dense counters (2026-12-05, `specimen.pdf`
-        p. 3): `{}` sits `+71` u wider inside than Italic (`braceleft` rsb
-        `-65`, `braceright` lsb `+17` vs `-103`/`-16`), `!¿` nearly collides
-        at the bottom while `¿¡` and `§¶` sit loose and `¶†‡` pack tightly;
-        also open tight counters in `æ.sc`/`œ.sc` and `%`/`‰` (lower-ring
-        gap `126 -> 82` u vs Italic).
+      - Punctuation sidebearings (2026-12-05, `specimen.pdf` p. 3): `{}` sits
+        `+71` u wider inside than Italic (`braceleft` rsb `-65`, `braceright`
+        lsb `+17` vs `-103`/`-16`), `!¿` nearly collides at the bottom while
+        `¿¡` and `§¶` sit loose and `¶†‡` pack tightly.
+      - Dense counters & pre-spacing Batch A (done 2026-12-11, FONTLOG,
+        `proofs/2026-12/bi-prespacing-batchA-2026-12-11.pdf`): opened counters
+        in `ae.sc` (+80 u), `oe.sc` (+68 u), `%` (+24 u) and `‰` (lower-ring
+        gap `82 -> 124 u`, +68 u); rebuilt `*` (32 nodes, symmetric Didone
+        teardrops) and `⁂` (3 non-colliding asterisks, `5 stubs -> 0`); trimmed
+        C3 long-stem stragglers `ƚ` (`uni019A`), `ƭ` (`uni01AD`), `ɮ`
+        (`uni026E`) `-22 u` to `252–253 u`; cleaned `ц` (`uni0446`) and `ƛ`
+        (`uni019B`, `2 stubs -> 0`).
 - [ ] Open from FONT-DESIGN.md if still there after regeneration: ⱳ.sc's
       kinks at the curl; ᵘ ⁿ's 32-degree corner; 𝑙 to smooth; the 8
       letters emboldened whole; the step candidates (₿ ǥ ɉ bar ends, ₡ ₹

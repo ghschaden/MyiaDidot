@@ -69,8 +69,8 @@ JOINS = {
     # there (2026-11-09, its slash drawn at this weight)
     # was (278, 167): the rebuilt ⱦ and ƭ (2026-11-20) have it at (294, 164);
     # ⱦ's gone since the stroker joins its input's cuts (2026-12-03: one
-    # curve from the slash to the stem, nothing to align)
-    "uni01AD": [(294, 164)],
+    # curve from the slash to the stem, nothing to align); ƭ (uni01AD) trimmed
+    # -22 u and aligned in place (2026-12-11, pre-spacing Batch A)
     # ʢ: the bar merged onto ʕ (ITALIC_BOLD_REBUILD, 2026-11-24) rounds ʕ's
     # 2-unit handle at the head's inner turn anew, its node no longer
     # smooth: the short curve after it bends back (a wobble, 17 degrees)
