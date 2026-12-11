@@ -265,18 +265,16 @@ docs/claude/quality.md has both rules with what enforces them.
 
 Model: Opus for the comparison and family faults, Sonnet for the lists.
 
-- [ ] Left of the Bold Italic's `base` family (looked at 2026-12-09; sheet
+- [x] Left of the Bold Italic's `base` family (looked at 2026-12-09; sheet
       `proofs/2026-12/bolditalic-base-family-2026-12-09.pdf`): ɯ.sc's wobble
-      mended (the right stem's bracket, marked drawn, uncommitted); ж.sc and
-      җ.sc (U+0436, U+0497): the left top arm drawn unsteadily (the arm's
-      right edge has a mid node and tiny segments at about 608,700; its left
-      edge meets the bar at a hard point, 571,533). Four redraws on 2026-12-09
-      were all rejected by the designer: straight and thick, then abrupt, then
-      a bowl-edge S that was "worse"; abandoned, reverted to HEAD. Aim: the
-      arm should flow out of the bar and stem like the right arm does (outer
-      edge sweeping in shallow, one S), and be slimmer than now. Perhaps a
-      redraw from the Italic's ж.sc (cleaner), or mirror the right arm's
-      nodes. The other 20 `base` lines were approved as they are.
+      mended (2026-12-09); ж.sc and җ.sc (U+0436, U+0497) left-top arm redrawn
+      on 2026-12-11 (candidate B1, `proofs/2026-12/bi-zhe-sc-trial-2026-12-11.pdf`
+      and `proofs/2026-12/bi-zhe-sc-weight-2026-12-11.pdf`): clean 2-node
+      sweeping S (108–111 u matching the right arm's weight) out of a shallow
+      crotch (595,529) into the bar (756,564), inner ball double-node merged,
+      and җ.sc rebuilt cleanly from ж.sc (183 pts, 0 stubs, 0 reversals; both
+      marked drawn and accepted). The other 20 `base` lines were approved as
+      they are.
 - [ ] Left of the Bold Italic's `bar` family (done 2026-11-26, FONTLOG):
       ꟈ's 11-degree wobble (the union cuts d's curve into three 20-40
       unit curves, longer than smooth_curves merges); ү's 2.4-degree

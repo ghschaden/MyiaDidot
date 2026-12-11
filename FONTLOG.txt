@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-11 Bold Italic ж.sc and җ.sc left-top arm redrawn (B1)
+  Resolved the remaining Bold Italic `base`-family item from 2026-12-09:
+  ж.sc (uni0436.sc) left-top arm redrawn onto a clean 2-node sweeping S
+  matching the right arm's visual weight (108–111 u across y=650–880 vs
+  right arm 98–113 u), scooping shallowly out of the crotch (595,529) and
+  sweeping into the crossbar at (756,564), with the inner ball double-node
+  merged (171 pts, 0 reversals, 0 left-arm curvature extremes). Chosen by the
+  designer as candidate B1 from two trial rounds
+  (proofs/2026-12/bi-zhe-sc-trial-2026-12-11.pdf,
+  proofs/2026-12/bi-zhe-sc-weight-2026-12-11.pdf). җ.sc (uni0497.sc) rebuilt
+  cleanly from ж.sc with its descender tail spliced directly (183 pts, down
+  from 374 pts / 13 stubs / 12 reversals). Both glyphs marked drawn and
+  re-accepted; make generate STYLES=BoldItalic, make normalize, and
+  scripts/sync_check.py clean (only those 2 .glif files changed). Removed
+  uni0436.sc and uni0497.sc wobbles from quality-BoldItalic.txt, uni0497.sc
+  stub 13 from glyph-lint-BoldItalic.txt, uni0436.sc extremes 1 from
+  curvature-extremes-BoldItalic.txt, and 3 uni0497.sc knees from
+  stem-lines-BoldItalic.txt.
+
 2026-12-11 Bold Italic entries/exits settled at text size and long downstrokes trimmed (phase 8)
   Entries and exits on the clean Bold Italic core letters reviewed at 9–18 pt
   against Bodoni Moda 11 BI, Libre Bodoni BI, and Myia Bold/Italic
