@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-11 Pre-spacing Batch C optional cleanup and FONT-DESIGN.md sign-off
+  - Designer-approved on proofs/2026-12/batchC-optional-cleanup-2026-12-11.pdf:
+    * Bold Italic `ⱳ.sc` (`uni2C73.sc`, `drawn=True`): removed redundant
+      `1.4°` kink node at `(1215, 720)` and clustered nodes on the thin right
+      diagonal, aligning handles smoothly into the curl (`0` lint/construction).
+    * Bold Italic `ⁿ` (`uni207F`, `drawn=True`): fixed the 2-unit backward
+      off-curve rounding wobble (`4°`) on the exit hook at `(699, 578)`,
+      matching already-clean drawn `ᵘ` (`uni1D58`; `0` lint/construction/wobbles).
+    * Bold `ɡ` (`uni0261`, `drawn=True`) + follower `ɠ` (`uni0260`): replaced
+      the 7 stacked micro-nodes (`stub 1` at `162, -209`) on the bottom
+      teardrop left edge with a single smooth vertical extremum, clearing
+      `stub 1` on both `ɡ` and `ɠ` and dropping `uni0261` from
+      `BOLD_KEEP_WHOLE` / `emboldened-whole-Bold.txt`.
+    * Middle-tilde union stubs (`scripts/derive.py::_flatten_corner_stubs`):
+      flattened short (`<16 u`) collinear corner-to-corner cubics left by
+      boolean union in `midtilde` (aligning nearly-collinear outgoing handles),
+      clearing `stub` findings on `Bold ᵯ` (`2 -> 0`), `Italic ᵯ` (`1 -> 0`),
+      and `BoldItalic ᵰ` (`1 -> 0`) with zero regressions (`BoldItalic ᵴ`
+      `0/0`).
+  - Signed off as clean without edits (Page 2): Bold hooks (`J ȷ ɽ ɳ Œ`),
+    Bold middle tildes (`ᵬ–ᵳ`, `128 u` matching Bold Italic `134 u`), and the
+    remaining 7 emboldened-whole letters (`Bold ƴ ǂ ɥ ɺ`, `BoldItalic ʔ ɂ
+    ю.loclBGR`).
+
 2026-12-11 Pre-spacing Batch B cross-style fixes (FONT-DESIGN.md / 2026-11-09 verdicts)
   - Designer-approved on proofs/2026-12/batchB-cross-style-2026-12-11.pdf:
     * `𝑙` (`u1D459`, Regular, Italic, Bold Italic): replaced the stepped bottom

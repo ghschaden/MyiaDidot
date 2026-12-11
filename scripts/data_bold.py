@@ -47,7 +47,7 @@ SMALL_SUFFIXES = ("superior", "inferior", ".numr", ".dnom", ".sups", ".subs")
 BOLD_KEEP_WHOLE = {
     "uni044A.loclBGR": "Bulgarian ъ: a step where the raised arm's stem meets l's",
     "uni0265": "ɥ: a stub of the foot serif at the cut",
-    "uni0261": "ɡ: a stub of the ear at the cut",
+    # (ɡ: bottom teardrop stub cleaned by hand, drawn 2026-12-11)
     # (Ʝ: its own recipe since 2026-11-29, BOLD_RECIPES)
     "uni01C2": "ǂ: the bars at the Regular's length, 0.85 of its advance",
     "uni01B4": "ƴ: y's arms thinner than the Bold y's under the curl's cut",

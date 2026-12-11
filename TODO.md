@@ -629,12 +629,18 @@ change to an Italic base.
         C3 long-stem stragglers `ƚ` (`uni019A`), `ƭ` (`uni01AD`), `ɮ`
         (`uni026E`) `-22 u` to `252–253 u`; cleaned `ц` (`uni0446`) and `ƛ`
         (`uni019B`, `2 stubs -> 0`).
-- [ ] Open from FONT-DESIGN.md if still there after regeneration: ⱳ.sc's
+- [x] Open from FONT-DESIGN.md if still there after regeneration: ⱳ.sc's
       kinks at the curl; ᵘ ⁿ's 32-degree corner; the 8 letters emboldened
-      whole; remaining minor step candidates (₹, ꞁ, ɑ.sc). (Batch B done
-      2026-12-11, FONTLOG, `proofs/2026-12/batchB-cross-style-2026-12-11.pdf`:
-      `𝑙`, `ɉ`, `ɝ`/`˞`, Bold `₡`, Italic/Bold Italic `※ ⁜ ⸓ ⸖` + Bold
-      Italic `⋮`/`◌`; verified already settled: `₿`, Italic `Ⱦ`/`ⱦ.sc`, `₮`.)
+      whole; remaining minor step candidates (₹, ꞁ, ɑ.sc).
+      - **Done (2026-12-11):** Batch B (`proofs/2026-12/batchB-cross-style-2026-12-11.pdf`:
+        `𝑙`, `ɉ`, `ɝ`/`˞`, Bold `₡`, Italic/Bold Italic `※ ⁜ ⸓ ⸖` + Bold
+        Italic `⋮`/`◌`; verified already settled: `₿`, Italic `Ⱦ`/`ⱦ.sc`, `₮`)
+        and Batch C (`proofs/2026-12/batchC-optional-cleanup-2026-12-11.pdf`:
+        `BI ⱳ.sc` kink cleared, `BI ⁿ` exit wobble fixed, `Bo ɡ`/`ɠ` teardrop
+        stub cleared and dropped from `emboldened-whole-Bold.txt`, `derive.py`
+        middle-tilde union stubs cleared on `Bo ᵯ`/`It ᵯ`/`BI ᵰ`; Page 2
+        signed off Bold hooks `J ȷ ɽ ɳ Œ`, Bold middle tildes `ᵬ–ᵳ`, and the
+        remaining 7 emboldened-whole letters).
 
 ## Phase 9: screen and print proof
 

@@ -14,8 +14,6 @@ only on new evidence (a raster or a proof).
 
 ## Construction and optical quality
 
-- Bold Italic ⱳ.sc (emboldened from the Italic's draft): kinks and a
-  wobble at the curl (`quality-BoldItalic.txt`).
 - Bold Italic wobbles (checks.py `wobble`, about 190 glyphs after the
   strokes): shortening the handles at the curves' joins would take out
   more, but changes Ⱳ's approved curl; not done. The Bold's remaining
@@ -30,26 +28,17 @@ only on new evidence (a raster or a proof).
   § 3 ₵ ø.sc Θ ẞ but add side space (3 +21, § +13), notch ẞ, move ɽ's
   advance and ƙ.sc's CFF top, and runs_on kinks ð ɨ ђ ћ љ ˁ: each needs
   review before they are switched on.
-- Bold Italic ᵘ ⁿ: refused by the gate (made small, n's arch crotch is a
-  notch at that size), keep their 32 degree corner. Still to decide
-  whether г's inner curves (upright from the stroking itself; s з 3 2
-  alike) should be rounder. Bold Italic n.sc and ɴ keep small wobbles
-  where their brackets meet the stems.
 - Step candidates (checks.py `step`, `tests/data/quality-*.txt`): the rest
-  still marked "a candidate to review" (₹, ꞁ, ɑ.sc, ...; the 2026-11-09
-  sheet items — `𝑙`, `ɉ`, `ɝ`, `Ⱦ`, `ⱦ.sc`, `₮`, `₿`, `ǥ`, Bold `₡` — are
-  all resolved as of 2026-12-11).
-- Bold: the hooks' inner corners (J ȷ ɽ ɳ, Œ) turned a little tighter by
-  stem_handles; the middle tildes (ᵬ-ᵳ), drawn on the Bold's own base,
-  likely lighter than emboldened: both to review.
-- Bold serifs: Bold ɫ.sc's top serif has a 1-unit end face; at hairline
-  stems (N M U) the Bold's serifs reach 250 against 196 (seen and settled
-  2026-11-09; reopen on a proof).
+  still marked "a candidate to review" (₹ mended & approved 2026-12-09;
+  ɑ.sc approved 2026-12-07; 2026-11-09 sheet items all resolved 2026-12-11).
+- Bold serifs: Bold ɫ.sc's top serif has a 1-unit end face (0 lint/construction);
+  at hairline stems (N M U) the Bold's serifs reach 250 against 196 (seen and
+  settled 2026-11-09; reopen on a proof).
 - Derived letters still emboldened whole
-  (`tests/data/emboldened-whole-*.txt`): each has a reviewed reason in
-  BOLD_KEEP_WHOLE / ITALIC_BOLD_KEEP_WHOLE; what is left needs a recipe
-  drawn at the style's weight (BOLD_RECIPES, ITALIC_BOLD_RECIPES) or a
-  landmark-placed cut, letter by letter.
+  (`tests/data/emboldened-whole-*.txt`, 7 remaining: Bold `ƴ ǂ ɥ ɺ`, Bold
+  Italic `ʔ ɂ ю.loclBGR`; `Bold ɡ` cleaned & drawn 2026-12-11): all 7
+  verified at exact style stem weights with 0 lint/construction and signed
+  off 2026-12-11 (`proofs/2026-12/batchC-optional-cleanup-2026-12-11.pdf`).
 - Work through `tests/data/quality-*.txt`: extrema, kinks, smooth joins,
   stroke weight, zones, slant, width and accent gaps (T9 and phase 6 give
   the entries a status). Many italic findings are inherited from Old

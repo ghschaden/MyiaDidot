@@ -439,6 +439,45 @@ def orientation(rec):
     return best > 0
 
 
+def _flatten_corner_stubs(glyph, max_len=16.0, max_dev=0.5):
+    """Replace short (<16 u) nearly-collinear cubics between two corners left
+    by boolean union of a warped middle tilde with exact lineTo segments."""
+    from degenerate import mend
+
+    mend(glyph)
+    for c in glyph.contours:
+        pts = list(c.points)
+        n = len(pts)
+        to_remove = set()
+        for i, p in enumerate(pts):
+            if p.type == "curve" and not p.smooth:
+                p1, p2, p0 = pts[(i - 2) % n], pts[(i - 1) % n], pts[(i - 3) % n]
+                if p1.type is None and p2.type is None and p0.type is not None and not p0.smooth:
+                    dx, dy = p.x - p0.x, p.y - p0.y
+                    L = math.hypot(dx, dy)
+                    if 0 < L < max_len:
+                        d1 = abs((p1.x - p0.x) * dy - (p1.y - p0.y) * dx) / L
+                        d2 = abs((p2.x - p0.x) * dy - (p2.y - p0.y) * dx) / L
+                        if max(d1, d2) <= max_dev:
+                            p.type = "line"
+                            to_remove.add((i - 2) % n)
+                            to_remove.add((i - 1) % n)
+                            # If the outgoing handle already nearly continues p0->p,
+                            # align it so subsequent smooth-marking stays exact.
+                            nxt = pts[(i + 1) % n]
+                            if nxt.type is None:
+                                ndx, ndy = nxt.x - p.x, nxt.y - p.y
+                                nL = math.hypot(ndx, ndy)
+                                if nL > 1:
+                                    ang = abs(math.degrees(math.atan2(dx * ndy - dy * ndx, dx * ndx + dy * ndy)))
+                                    if ang <= 5.0:
+                                        nxt.x = round(p.x + nL * dx / L)
+                                        nxt.y = round(p.y + nL * dy / L)
+                                        p.smooth = True
+        if to_remove:
+            c.points = [pt for idx, pt in enumerate(pts) if idx not in to_remove]
+
+
 def draw_merged(font, src, dst, extra):
     out = merged(font, src, extra)
     rec = DecomposingRecordingPen(font)
@@ -2590,6 +2629,8 @@ def build(font, ch, op, source, band, name=None):
         # (¢ on $'s, as the currency signs)
         opts = rest.pop() if rest and isinstance(rest[-1], dict) else {}
         draw_merged(font, src, g, SHAPES[op](font, source, sband, tuple(rest)))
+        if op == "midtilde":
+            _flatten_corner_stubs(g)
         dx = 0
         if "advance" in opts:
             g.width = font[opts["advance"]].width
