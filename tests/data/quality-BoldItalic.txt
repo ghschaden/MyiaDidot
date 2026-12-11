@@ -111,9 +111,11 @@ uni0196 zone 1                   # 2026-11-19, phase 6 step C: the Italic's over
 uni0198 kink 1                   # 2026-11-12: the hooks of Ƙ Ƴ (version C) and Ʋ (version D), chosen on proofs/2026-11/bold-italic-hook-arms-2026-11-12.pdf: 1283,1111 3.8 degrees
 uni0199 kink 1                   # 2026-10-21 Italic reweighted and tightened: 273,983 7.5 degrees
 uni0199.sc kink 1                # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 944,775 2.2 degrees
+uni019A stem 1                   # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): at 740 274 against l's 252
 uni019B kink 1                   # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 uni019C kink 1                   # 2026-10-29: Ɯ the twin of the Bold Italic's U (ITALIC_BOLD_REBUILD), the copy's bracket a unit under the first's serif where the union joins them; reviewed, taken as is: 1227,1355 1.9 degrees
 uni019D stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 190 against 307 (0.62, lighter)
+uni01AD stem 1                   # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): at 680 274 against t's 253
 uni01B4 slant 1                  # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 17.9 degrees, not 15.2
 uni01B4 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni01B7 stroke 1                 # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 360 against 304 (1.19, darker)
@@ -162,12 +164,11 @@ uni0266.sc kink 1                # g.sc made from G, ɦ.sc from Ɦ (Italic) and
 uni0267 base 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0267 kink 1                   # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 288,1000 4.6 degrees
 uni0267 smooth 1                 # 2026-10-28: leftover pieces of the stroked Bold Italic merged (stroke_bold), fairing without libm (fair_arcs): 721,683 2.3 degrees
-uni0267 stem 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0267 wobble 1                 # G2 refit in stroke_bold (curvature-continuous joins, curves move up to 3 units): 2 against 0: 275,-333 14 degrees; 271,-335 7 degrees
 uni0268 smooth 1                 # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0269 zone 1                   # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top -24 from 884
 uni0269.sc zone 1                # small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-BoldItalic); a few units of extreme moved, neighbours kept: top -8 from 1040
-uni026D extreme 1                # 2026-11-27 Bold Italic retroflex tails on their measured stems (recipe_bands.Tail): 510,57 5 units past
+uni026E stem 1                   # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): at 1118 275 against l's 253
 uni026F slant 1                  # Bold Italic entry strokes kept turning one way (stroke_bold.one_way); ɯ ᵯ ɰ to smooth further: 18.4 degrees, not 15.2
 uni026F zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +23 from 884
 uni026F.sc zone 1                # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +3 from 1040
@@ -189,7 +190,6 @@ uni0280 wobble 1                 # phase 6, longtail family 3: the Italic's smal
 uni0281 stroke 1                 # 2026-10-21 Italic reweighted and tightened: lc 307 against 273 (1.12, darker)
 uni0282 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 184 against 279 (0.66, lighter)
 uni0283 kink 2                   # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 257,895 1.4 degrees; 263,915 2.2 degrees
-uni0288 extreme 1                # 2026-11-27 Bold Italic retroflex tails on their measured stems (recipe_bands.Tail): 504,57 5 units past
 uni0288.sc kink 1                # 2026-11-27 Bold Italic retroflex tails on their measured stems (recipe_bands.Tail): 786,-221 4.7 degrees
 uni0289 slant 1                  # the Italic's b-z redrawn, f's hook, followers (2026-11-11): 19.0 degrees, not 15.2
 uni0289.sc zone 1                # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +3 from 1040

@@ -26,6 +26,28 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-11 Bold Italic entries/exits settled at text size and long downstrokes trimmed (phase 8)
+  Entries and exits on the clean Bold Italic core letters reviewed at 9–18 pt
+  against Bodoni Moda 11 BI, Libre Bodoni BI, and Myia Bold/Italic
+  (proofs/2026-12/bi-exits-entries-2026-12-11.pdf): hook weights (42–55 u,
+  0.17–0.21 of stem, 0.81–1.05x o-top) sit squarely between the two Didone
+  references and are kept as drawn. On the same review the designer noted that
+  long downstrokes (l, t, h, and alongside them k, f, d) read heavier than
+  n/m/i/b (268–286 u vs 254 u) and selected candidate C3 from the before/after
+  trials (proofs/2026-12/bi-lth-thin-trial-2026-12-11.pdf,
+  proofs/2026-12/bi-longstems-trial-2026-12-11.pdf): -22 u stem trim on l, t
+  (outer exit eased -6 u), h, k, f, longs, and the 7 drawn f-ligatures (ff, fi,
+  fl, ffi, ffl, f_j, f_f_j), plus -12 u on d's right stem/ascender, bringing
+  all long downstrokes into a uniform 246–258 u band (b, p, q, j untouched;
+  longs marked drawn so all longs_* ligatures splice seamlessly at y=920).
+  79 regenerated followers (f_*, longs_*, t_h, c_t, s_t, t_t, T_h, accented
+  and IPA forms) rebuilt via make generate STYLES=BoldItalic, normalized, and
+  checked visually (proofs/2026-12/bi-longstems-followers-2026-12-11.pdf);
+  36 changed accepted glyphs re-accepted; BoldItalic baselines updated
+  (stem-lines 51 shifted 1:1, quality 3 IPA stem diffs, curvature-extremes +1
+  benign uni0266 2.2x; shaping digest 81ba7e4d9e22d55d91fcbc78f41d14616e7622aee84f2455ebbd02289edcc1ac,
+  0 sequence changes).
+
 2026-12-11 The Bold Italic's Greek and Cyrillic redrawn onto clean nodes (phase 8, the core set by hand, batch 4 — completes core set)
   The 70 Greek and Cyrillic glyphs listed by node_economy.py (7 Greek capitals
   Λ Ω Φ Ψ Σ Θ Υ, 24 Greek lowercase α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ ς σ τ υ
