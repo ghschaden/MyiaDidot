@@ -670,10 +670,9 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # baseline, above the hook, as in DejaVu (the roman's
                   # height crossed the tail, easy to miss)
                   "ǥ": ("bar", "g", ("x", -130, "all", (200, 70))),
-                  # ɉ: the bar centred on the stem, its length as before
-                  # (derive's bar stops at the ink, j's stem on the right:
-                  # 169 left, 14 right; "not centred", 2026-11-05)
-                  "ɉ": ("bar", "j", ("x", None, "all", (92, 92))),
+                  # ɉ: the bar centred on the stem, widened to match T12 Regular/Bold
+                  # (was 92 a side before T12 lengthened Regular ɉ to 190, 2026-12-11)
+                  "ɉ": ("bar", "j", ("x", None, "all", (150, 150))),
                   # ɟ: the bar centred on dotless j's stem (the Regular's
                   # fixed-x lines stood 281 left and 75 right on the Italic's ȷ;
                   # centred here, 178 each side, 56 thick; 2026-12-04)
@@ -724,8 +723,10 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   "ǂ": ("attach", "_clickbar", ("x", [(-BIG, -BIG, BIG, 0)],
                                                 [("rect", (56, 560, 456, 612), (0, 0), (1, 1, 0, 0)),
                                                  ("rect", (56, 820, 456, 872), (0, 0), (1, 1, 0, 0))], 512)),
-                  # the rhotic hook rising from the bowl's right side (at that height)
-                  "ɚ": ("rhotic", "ə", 500), "ɝ": ("rhotic", "ɜ", 690),
+                  # the rhotic hook rising from the bowl's right side (at that height;
+                  # ɝ lowered 690 -> 605 on 2026-12-11 so it emerges from the upper-right
+                  # cheek instead of floating off the top)
+                  "ɚ": ("rhotic", "ə", 500), "ɝ": ("rhotic", "ɜ", 605),
                   # the italic ? (its stroke curls at the foot) turning down
                   # into a stem (ITALIC_GLOTTAL): ʕ ʡ ʢ follow
                   "ʔ": ("glottal", "question", None),

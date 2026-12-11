@@ -14,8 +14,6 @@ only on new evidence (a raster or a proof).
 
 ## Construction and optical quality
 
-- Italic ※ ⁜ ⸓ ⸖: their dots still differ within a glyph (216 x 201-219),
-  and take the accent dot (248), not the period's (256).
 - Bold Italic ⱳ.sc (emboldened from the Italic's draft): kinks and a
   wobble at the curl (`quality-BoldItalic.txt`).
 - Bold Italic wobbles (checks.py `wobble`, about 190 glyphs after the
@@ -38,14 +36,9 @@ only on new evidence (a raster or a proof).
   alike) should be rounder. Bold Italic n.sc and ɴ keep small wobbles
   where their brackets meet the stems.
 - Step candidates (checks.py `step`, `tests/data/quality-*.txt`): the rest
-  still marked "a candidate to review" (₿ ǥ ɉ bar ends, ₡ ₹ ₮, ꞁ ɑ.sc
-  ⱦ.sc ...). From the sheets of 2026-11-09, whose fixes are not recorded
-  as done: Regular 𝑙 (U+1D459) to smooth; ɉ's bar too short on the right;
-  ɝ's hook badly attached; Italic Ⱦ not flat on top; ₮'s bars too short on
-  the right, off centre; ⱦ.sc a step on top. Bold: ɉ's bar off centre; 𝑙
-  to smooth; ₿'s bars unequal (ǥ's bar fixed 2026-12-04 in `BOLD_RECIPES`). Bold Italic: 𝑙 to
-  smooth. (𝑙: draft_letterlike.py italic_l.) Check each against the
-  current glyph before drawing.
+  still marked "a candidate to review" (₹, ꞁ, ɑ.sc, ...; the 2026-11-09
+  sheet items — `𝑙`, `ɉ`, `ɝ`, `Ⱦ`, `ⱦ.sc`, `₮`, `₿`, `ǥ`, Bold `₡` — are
+  all resolved as of 2026-12-11).
 - Bold: the hooks' inner corners (J ȷ ɽ ɳ, Œ) turned a little tighter by
   stem_handles; the middle tildes (ᵬ-ᵳ), drawn on the Bold's own base,
   likely lighter than emboldened: both to review.

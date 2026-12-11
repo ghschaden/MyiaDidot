@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni025A" format="2">
 	<unicode hex="025A"/>
-	<advance width="973"/>
+	<advance width="972"/>
 	<outline>
 		<contour>
 			<point x="61" y="148" type="curve" smooth="yes"/>
@@ -27,29 +27,25 @@
 			<point x="842" y="630"/>
 			<point x="882" y="643"/>
 			<point x="918" y="643" type="curve" smooth="yes"/>
-			<point x="993" y="643"/>
+			<point x="992" y="643"/>
 			<point x="1041" y="592"/>
 			<point x="1041" y="522" type="curve" smooth="yes"/>
 			<point x="1041" y="506"/>
-			<point x="1038" y="488"/>
-			<point x="1034" y="471" type="curve"/>
-			<point x="1033" y="464" type="line"/>
-			<point x="1033" y="463"/>
-			<point x="1032" y="460"/>
-			<point x="1031" y="459" type="curve"/>
-			<point x="1023" y="432"/>
+			<point x="1039" y="488"/>
+			<point x="1034" y="471" type="curve" smooth="yes"/>
+			<point x="1024" y="437"/>
 			<point x="987" y="406"/>
 			<point x="952" y="406" type="curve" smooth="yes"/>
-			<point x="915" y="406"/>
-			<point x="894" y="430"/>
+			<point x="916" y="406"/>
+			<point x="893" y="430"/>
 			<point x="901" y="460" type="curve" smooth="yes"/>
-			<point x="906" y="483"/>
-			<point x="947" y="512"/>
-			<point x="949" y="512" type="curve"/>
+			<point x="907" y="483"/>
+			<point x="947" y="511"/>
+			<point x="950" y="512" type="curve"/>
 			<point x="948" y="545"/>
 			<point x="936" y="579"/>
 			<point x="901" y="579" type="curve" smooth="yes"/>
-			<point x="873" y="579"/>
+			<point x="874" y="579"/>
 			<point x="841" y="558"/>
 			<point x="815" y="520" type="curve"/>
 			<point x="807" y="252"/>
@@ -84,11 +80,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-19</string>
+				<string>2026-12-11</string>
 				<key>glyph</key>
-				<string>c3aa5f47f6d3</string>
+				<string>cf4791551d5d</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-long-c-bold-italic-2026-11-19.pdf</string>
+				<string>Batch B cross-style fixes approved (proofs/2026-12/batchB-cross-style-2026-12-11.pdf)</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

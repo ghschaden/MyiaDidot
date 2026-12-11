@@ -83,11 +83,11 @@
 			<point x="550" y="888"/>
 			<point x="614" y="868" type="curve" smooth="yes"/>
 			<point x="689" y="846"/>
-			<point x="751" y="812"/>
-			<point x="788" y="769" type="curve"/>
-			<point x="796" y="771"/>
-			<point x="804" y="773"/>
-			<point x="810" y="773" type="curve" smooth="yes"/>
+			<point x="758" y="808"/>
+			<point x="790" y="774" type="curve"/>
+			<point x="798" y="775"/>
+			<point x="805" y="775"/>
+			<point x="812" y="774" type="curve" smooth="yes"/>
 			<point x="891" y="773"/>
 			<point x="982" y="697"/>
 			<point x="982" y="603" type="curve"/>
@@ -121,11 +121,11 @@
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-08</string>
+				<string>2026-12-11</string>
 				<key>source</key>
 				<string>6c3c074223d5</string>
 				<key>why</key>
-				<string>hand fix after the ɛ redesign (2026-12-08): ᵋ's arm top edge had a handle behind its start and its underside a 3-unit bump node; ɝ's short stretch at the hook's root was three micro-curves with a 22 degree bend, made one curve</string>
+				<string>Batch B: softened pinched upper hook join at (790,774)</string>
 			</dict>
 		</dict>
 	</lib>

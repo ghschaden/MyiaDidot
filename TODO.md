@@ -630,10 +630,11 @@ change to an Italic base.
         (`uni026E`) `-22 u` to `252–253 u`; cleaned `ц` (`uni0446`) and `ƛ`
         (`uni019B`, `2 stubs -> 0`).
 - [ ] Open from FONT-DESIGN.md if still there after regeneration: ⱳ.sc's
-      kinks at the curl; ᵘ ⁿ's 32-degree corner; 𝑙 to smooth; the 8
-      letters emboldened whole; the step candidates (₿ ǥ ɉ bar ends, ₡ ₹
-      ₮, ꞁ ɑ.sc ⱦ.sc) and the 2026-11-09 verdicts not yet carried out
-      (ɉ's bar, ɝ's hook, Italic Ⱦ's top, ₮'s bars, Bold ǥ ₿).
+      kinks at the curl; ᵘ ⁿ's 32-degree corner; the 8 letters emboldened
+      whole; remaining minor step candidates (₹, ꞁ, ɑ.sc). (Batch B done
+      2026-12-11, FONTLOG, `proofs/2026-12/batchB-cross-style-2026-12-11.pdf`:
+      `𝑙`, `ɉ`, `ɝ`/`˞`, Bold `₡`, Italic/Bold Italic `※ ⁜ ⸓ ⸖` + Bold
+      Italic `⋮`/`◌`; verified already settled: `₿`, Italic `Ⱦ`/`ⱦ.sc`, `₮`.)
 
 ## Phase 9: screen and print proof
 

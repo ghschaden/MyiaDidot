@@ -89,8 +89,6 @@ twooldstyle wobble 1             # contour direction: the wobble check reads eac
 u slant 1                        # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 20.0 degrees, not 15.2
 u.sc zone 1                      # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040
 u.sc.horn wobble 1               # 2026-11-24 wobble check read the same either way (each contour clockwise, lobes round the contour): a candidate to review: 1 against 0: 113,242 5 degrees
-u1D459 step 1                    # 2026-10-27 step check added (checks.py step): a candidate to review: 510,140 44 units aside
-u1D459 zone 1                    # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): bottom +19 from -23
 u1D510 extreme 1                 # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 u1D510 wobble 1                  # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 5 against 1: 1840,96 37 degrees; 1858,69 159 degrees; 807,83 136 degrees; 231,83 137 degrees; 377,102
 u1D513 smooth 1                  # the Italic's redraw of 2026-11-16 (phase 5's batches, family 2); new lines in the Bold Italic are the stroker's on the new nodes, for phase 8: 1122,1121 3.3 degrees
@@ -146,7 +144,6 @@ uni0251.sc zone 1                # 2026-10-16 Bold Italic: first generated (make
 uni0252 zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +23 from 884
 uni0253 kink 1                   # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 290,997 5.9 degrees
 uni0254.sc slant 1               # italic small caps derived after the italic small caps, not from the Regular's (make_italic.py); derived checks: stem guard 25, no style test for twin: 20.9 degrees, not 15.2
-uni025A wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 1034,462 10 degrees; 512,369 5 degrees
 uni025F stroke 1                 # 2026-12-04 Bold Italic stale drawn audit (proofs/2026-12/bi-drawn-audit-2026-12-04.pdf): lc 242 against 269 (0.90, lighter)
 uni0260 smooth 6                 # 2026-12-11 Italic & Bold Italic f / f-ligatures upper-stem alignment (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf): 73,-156 2.8 degrees; 611,267 2.3 degrees; 710,601 2.8 degrees; 423,660 2.0 deg
 uni0260 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 5 against 0: 181,-323 7 degrees; 174,-329 3 degrees; 159,-344 48 degrees; 145,-373 4 degrees; 506,-61

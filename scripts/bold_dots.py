@@ -90,9 +90,16 @@ def _round_dots(glyph, source, slope, xheight):
         return False
     if not all(ROUND[0] < (b[2] - b[0]) / (b[3] - b[1]) < ROUND[1] for _, b in want):
         return False
+    ks = [math.sqrt(_area(c) / _area(s)) for (c, _), (s, _) in zip(have, want)]
+    # Equal source dots (※ ⁜ ⸓ ⸖ ⋮ ◌) should stay equal when emboldened:
+    # slight per-dot area drift from stroking/shearing (up to 16 u in Bold Italic)
+    # is removed by sharing their mean scale.
+    s_areas = [_area(s) for s, _ in want]
+    if len(ks) > 1 and max(s_areas) / min(s_areas) <= 1.02 and max(ks) / min(ks) > 1.015:
+        mean_k = sum(ks) / len(ks)
+        ks = [mean_k] * len(ks)
     made = []
-    for (c, b), (s, sb) in zip(have, want):
-        k = math.sqrt(_area(c) / _area(s))
+    for ((c, b), (s, sb)), k in zip(zip(have, want), ks):
         if glyph.name in TALLEST:
             k = min(k, TALLEST[glyph.name] / (sb[3] - sb[1]))
         cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2

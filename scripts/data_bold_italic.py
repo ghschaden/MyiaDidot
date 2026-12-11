@@ -553,9 +553,9 @@ ITALIC_BOLD_RECIPES = {
     # cut leaves a notch (394,1218) and a pinhole, at 1000 it takes the crossbar
     "ƭ": ("hook", "t", ("x", "up-right", "first", 1100, 300, 0)),
     # ɉ: the bar on the Bold Italic's j (ITALIC_BOLD_REBUILD), centred as
-    # the Italic's, as heavy as emboldened (the Italic's 56 and AY, as ʉ's;
-    # at the stroke scale it came to 56); j_bar.py then sets its arms
-    "ɉ": ("bar", "j", ("x", None, "all", (92, 92), 56 + AY)),
+    # the Italic's, widened to match T12 Regular/Bold (2026-12-11);
+    # j_bar.py then sets its arms to RATIO * thickness (150 a side)
+    "ɉ": ("bar", "j", ("x", None, "all", (150, 150), 56 + AY)),
     # ɟ: the bar centred on the Bold Italic's dotless j (ITALIC_BOLD_REBUILD,
     # 2026-12-04: 158 each side, 64 thick as ᵽ's; proofs/2026-12/bi-drawn-audit-2026-12-04.pdf)
     "ɟ": ("bar", "uni0237", ("x", 442, "all", (158, 158), 64)),

@@ -96,6 +96,7 @@ uni0249.sc wobble 1              # 2026-12-07 derived again from j.sc (the drawn
 uni024C zone 1                   # reviewed 2026-12-08 by the designer, as the Regular draws it: 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 uni0251.sc step 2                # 2026-12-07 parent step, the Regular's construction, approved (the designer): 757,988 52 units aside; 776,2 34 units aside
 uni025A wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 939,567 22 degrees; 942,602 11 degrees
+uni025D wobble 1                 # Pre-spacing Batch B cross-style fixes (proofs/2026-12/batchB-cross-style-2026-12-11.pdf): 1 against 0: 808,774 4 degrees
 uni0260 zone 1                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: top -25 from 1496
 uni0262 step 1                   # reviewed 2026-12-07 by the designer, fine as it is: 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: 706,301 62 units aside
 uni0262 wobble 1                 # 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: 2 against 0: 792,839 95 degrees; 821,41 94 degrees
@@ -169,8 +170,6 @@ uni1E9E zone 2                   # 2026-10-16 known at the start (quality checks
 uni2032 width 1                  # 2026-10-16 known at the start (quality checks added): 1.23 of the Regular's, usually 1.09
 uni2071 width 1                  # 2026-10-16 known at the start (quality checks added): 1.29 of the Regular's, usually 1.09
 uni207F wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 353,1033 4 degrees
-uni20A1 kink 3                   # Bold Batch 2: bold_flags (flags at 1.3x the Regular's tip) and its followers, approved 2026-12-06: 1136,88 5.5 degrees; 1407,446 1.4 degrees; 785,-17 3.4 degrees
-uni20A1 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 0: 1235,202 10 degrees; 1233,199 13 degrees; 1000,1458 16 degrees
 uni20BF step 6                   # reviewed 2026-12-07 by the designer: the ticks meet the B's hairline bars as in the Regular, straight bars 64 wide (BOLD_RECIPES): 628,59 69 units aside; 692,128 69 units aside; 868,65 63 units aside; 932,128 43 units aside; 932,1340 40 units aside; 868,1300 66 units aside
 uni2113 extreme 1                # 2026-10-26 curves split at the extremes a slant moves (derive.with_extremes): 463,152 15 units past (560,667 gone 2026-12-09)
 uni2113 smooth 1                 # joins the rounding to whole units broke kept smooth (make_bold.round_smoothly); bracket ends run on along their strokes: 677,55 2.1 degrees

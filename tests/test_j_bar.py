@@ -6,7 +6,7 @@ import pathops
 import ufoLib2
 from conftest import ROOT
 from glyph_lint import INK_KINDS, ink, lint
-from j_bar import finish
+from j_bar import RATIO, finish
 
 
 def arms(glyph):
@@ -25,8 +25,8 @@ def test_j_bar_extension():
     glyph = font["uni0249"]
     expected = deepcopy(glyph)
     thickness = 474 - 410
-    # both arms 1.25 of the bar's thickness past the stem, at its top and bottom
-    assert arms(glyph) == [(round(1.25 * thickness),) * 2] * 2
+    # both arms RATIO of the bar's thickness past the stem, at its top and bottom
+    assert arms(glyph) == [(round(RATIO * thickness),) * 2] * 2
     # cut back to the stem's corners and lengthened again: only the four
     # terminal corners move, the ink only grows
     points = glyph.contours[0].points

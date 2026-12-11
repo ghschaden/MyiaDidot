@@ -26,6 +26,35 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-11 Pre-spacing Batch B cross-style fixes (FONT-DESIGN.md / 2026-11-09 verdicts)
+  - Designer-approved on proofs/2026-12/batchB-cross-style-2026-12-11.pdf:
+    * `𝑙` (`u1D459`, Regular, Italic, Bold Italic): replaced the stepped bottom
+      `curl(..., ball=52)` hook in `scripts/draft_letterlike.py::italic_l` and
+      UFO sources with a smooth all-curve Didot teardrop hook matching Bold
+      (approved 2026-12-06); narrowed Bold Italic stem `272 -> 252 u` (`w: 667 -> 647`,
+      matching C3 `l`), clearing `step`, `zone`, and `3.6x` curvature-extreme
+      findings.
+    * `ɉ` (`uni0249`, Italic & Bold Italic): widened bar arms from `92 u` to
+      `150 u` per side in `scripts/data_italic.py`, `scripts/data_bold_italic.py`,
+      and `scripts/j_bar.py` (`RATIO = 2.35`, harmonizing with Regular & Bold
+      `190 u`; updated `tests/test_j_bar.py` to import `RATIO`).
+    * `ɝ` (`uni025D`) & `˞` (`uni02DE`, Bold, Italic, Bold Italic): lowered
+      Italic/Bold Italic `ɝ` rhotic hook attachment (`690 -> 605` in
+      `scripts/data_italic.py`), softened Bold `ɝ` upper hook join, and removed
+      the 5-unit `stub` crumb on Bold Italic `uni02DE` (clearing `stub` lint on
+      `uni02DE`, `uni025A`, and `uni025D`).
+    * `₡` (`uni20A1`, Bold): added to `BOLD_REBUILD` / `BOLD_RECIPES` in
+      `scripts/data_bold.py` and released its stale `drawn` lock so it generates
+      cleanly from Bold `C` (clearing `stub 2, kink 3, wobble 1, offset 4.7`).
+    * `※ ⁜ ⸓ ⸖` (`uni203B`, `uni205C`, `uni2E13`, `uni2E16`, Italic & Bold
+      Italic) plus Bold Italic `⋮` (`uni22EE`) and `◌` (`uni25CC`): unified
+      Italic dots to uniform `248×248` circles matching Regular, and added
+      shared-scale equalization for equal-area source dots in
+      `scripts/bold_dots.py` to eliminate 10–16 u per-dot drift in Bold Italic
+      (Regular & Bold `⁜` sidebearings explicitly left unchanged).
+  - Verified already settled and left unchanged: `₿`, Italic `Ⱦ`/`ⱦ.sc`, `₮`,
+    Bold Italic `ю.loclBGR`, and Bold Italic `ϡ.sc`.
+
 2026-12-11 Bold Italic pre-spacing Batch A and Italic/Bold Italic vertical composites (Option B)
   - Italic & Bold Italic vertical composites (`TODO.md` 36-composite sheet;
     proofs/2026-12/italic-vertical-composites-2026-12-11.pdf): designer

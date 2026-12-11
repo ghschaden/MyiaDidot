@@ -84,12 +84,26 @@ def script_l(font):
 
 
 def italic_l(font):
-    a, b = 220, 384  # the stem of l
-    top = path_op(to_path(font, font["l"]), rect_path(-BIG, 150, BIG, BIG), "INTERSECTION")
-    hook = curl(font, "space", [], at=("pt", (a + b) / 2, 160, b - a), dir=270, turn="ccw",
-                r=(170, 140), sweep=150, ball=52, t=(b - a, 48))
-    # the ball of the hook overhangs the advance, as italic letters do
-    return transformed(union(top, hook), (1, 0, SLANT, 1, 0, 0)), 620
+    """l's top serif and stem with a smooth all-curve Didot teardrop hook
+    (no curl ball-union step), slanted by SLANT."""
+    # Top serif from l (pre-respace stem 220..384, sheared by SLANT)
+    rec = RecordingPen()
+    rec.moveTo((542, 129))
+    rec.curveTo((568, 153), (584, 170), (602, 170))
+    rec.curveTo((636, 170), (663, 149), (663, 116))
+    rec.curveTo((663, 98), (657, 93), (643, 80))
+    rec.curveTo((602, 43), (522, -4), (439, -4))
+    rec.curveTo((336, -4), (208, 70), (224, 160))
+    rec.lineTo((461, 1448))
+    rec.lineTo((319, 1448))
+    rec.lineTo((327, 1496))
+    rec.lineTo((633, 1496))
+    rec.lineTo((393, 166))
+    rec.curveTo((388, 136), (385, 119), (385, 94))
+    rec.curveTo((385, 75), (399, 48), (415, 48))
+    rec.curveTo((473, 48), (516, 105), (542, 129))
+    rec.closePath()
+    return to_path(None, rec=rec), 580
 
 
 def estimated(font):

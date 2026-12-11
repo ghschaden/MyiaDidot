@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni025D" format="2">
 	<unicode hex="025D"/>
-	<advance width="1058"/>
+	<advance width="1015"/>
 	<outline>
 		<contour>
 			<point x="727" y="211" type="curve" smooth="yes"/>
@@ -63,41 +63,37 @@
 			<point x="235" y="828"/>
 			<point x="466" y="884"/>
 			<point x="575" y="884" type="curve" smooth="yes"/>
-			<point x="648" y="884"/>
-			<point x="781" y="860"/>
-			<point x="834" y="794" type="curve"/>
-			<point x="869" y="819"/>
-			<point x="911" y="833"/>
-			<point x="950" y="833" type="curve" smooth="yes"/>
-			<point x="1024" y="833"/>
-			<point x="1072" y="782"/>
-			<point x="1072" y="712" type="curve" smooth="yes"/>
-			<point x="1072" y="696"/>
-			<point x="1071" y="678"/>
-			<point x="1066" y="661" type="curve"/>
-			<point x="1066" y="654" type="line"/>
-			<point x="1065" y="653"/>
-			<point x="1064" y="650"/>
-			<point x="1062" y="649" type="curve"/>
-			<point x="1056" y="622"/>
-			<point x="1019" y="596"/>
-			<point x="984" y="596" type="curve" smooth="yes"/>
-			<point x="948" y="596"/>
-			<point x="925" y="620"/>
-			<point x="933" y="650" type="curve" smooth="yes"/>
-			<point x="939" y="673"/>
-			<point x="980" y="702"/>
-			<point x="982" y="702" type="curve"/>
-			<point x="980" y="735"/>
-			<point x="968" y="769"/>
-			<point x="933" y="769" type="curve" smooth="yes"/>
-			<point x="909" y="769"/>
-			<point x="880" y="753"/>
-			<point x="856" y="723" type="curve"/>
-			<point x="855" y="704"/>
-			<point x="850" y="683"/>
-			<point x="838" y="661" type="curve" smooth="yes"/>
-			<point x="790" y="573"/>
+			<point x="663" y="884"/>
+			<point x="840" y="848"/>
+			<point x="856" y="745" type="curve"/>
+			<point x="867" y="747"/>
+			<point x="878" y="748"/>
+			<point x="889" y="748" type="curve" smooth="yes"/>
+			<point x="963" y="748"/>
+			<point x="1012" y="697"/>
+			<point x="1012" y="627" type="curve" smooth="yes"/>
+			<point x="1012" y="611"/>
+			<point x="1010" y="593"/>
+			<point x="1005" y="576" type="curve" smooth="yes"/>
+			<point x="995" y="542"/>
+			<point x="959" y="511"/>
+			<point x="924" y="511" type="curve" smooth="yes"/>
+			<point x="888" y="511"/>
+			<point x="863" y="534"/>
+			<point x="872" y="565" type="curve" smooth="yes"/>
+			<point x="879" y="589"/>
+			<point x="918" y="616"/>
+			<point x="922" y="617" type="curve"/>
+			<point x="920" y="650"/>
+			<point x="908" y="684"/>
+			<point x="873" y="684" type="curve" smooth="yes"/>
+			<point x="864" y="684"/>
+			<point x="854" y="682"/>
+			<point x="845" y="678" type="curve"/>
+			<point x="842" y="672"/>
+			<point x="840" y="667"/>
+			<point x="838" y="661" type="curve"/>
+			<point x="790" y="574"/>
 			<point x="672" y="493"/>
 			<point x="579" y="463" type="curve"/>
 			<point x="652" y="434"/>
@@ -107,12 +103,12 @@
 			<point x="742" y="239"/>
 		</contour>
 	</outline>
-	<anchor name="Top" x="523" y="1000"/>
-	<anchor name="Acute" x="518" y="980"/>
-	<anchor name="Grave" x="518" y="980"/>
-	<anchor name="Dotaccent" x="528" y="1020"/>
-	<anchor name="Bottom" x="233" y="0"/>
-	<anchor name="DotBelow" x="227" y="-20"/>
+	<anchor name="Top" x="513" y="1000"/>
+	<anchor name="Acute" x="507" y="980"/>
+	<anchor name="Grave" x="507" y="980"/>
+	<anchor name="Dotaccent" x="518" y="1020"/>
+	<anchor name="Bottom" x="223" y="0"/>
+	<anchor name="DotBelow" x="217" y="-20"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
@@ -120,9 +116,9 @@
 				<key>date</key>
 				<string>2026-12-11</string>
 				<key>glyph</key>
-				<string>240b606fd242</string>
+				<string>4b1c508be92e</string>
 				<key>review</key>
-				<string>2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-che-, -gk-cyr-followers-, approved by the designer)</string>
+				<string>Batch B cross-style fixes approved (proofs/2026-12/batchB-cross-style-2026-12-11.pdf)</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

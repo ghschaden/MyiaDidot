@@ -59,6 +59,7 @@ BOLD_KEEP_WHOLE = {
 BOLD_REBUILD = {
     "cent": "¢: the hairline on the drawn Bold c (2026-12-06); emboldened whole it kept the old c",
     "uni20BF": "₿: its own recipe (BOLD_RECIPES); emboldened whole, the left ticks ran through the counter",
+    "uni20A1": "₡: its own recipe (BOLD_RECIPES), straight slashes on the Bold C (emboldened whole left stubs, kinks, and wobbles)",
     "uni20BE": "₾: its own recipe (BOLD_RECIPES); emboldened whole, the bars thickened where they left the arm",
     "uni0290": "ʐ: the foot at the Bold's weight; emboldened whole it was much too fat",
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",
@@ -239,6 +240,9 @@ BOLD_RECIPES = {
     # the left ticks ran through the counter
     "₿": ("lines", "B", ("c", 64, [(628, 1300, 692, 1634), (868, 1300, 932, 1634),
                                    (628, -200, 692, 128), (868, -200, 932, 128)])),
+    # ₡ (2026-12-11): two straight 90-unit slashes on the Bold C (matching Bold ₵/₲),
+    # replacing the emboldened-whole glyph's stubs, kinks, and wobbles
+    "₡": ("lines", "C", ("c", 90, [((560, -150), (900, 1610)), ((870, -150), (1210, 1610))])),
     # ʄ (2026-12-06): the Regular's hook on the Bold's ɟ, cut a little
     # lower: at 830 a one-unit sliver of ɟ's top serif stayed beside the stem
     "ʄ": ("hook", "ɟ", ("x", "up-right", "first", 828, 300, 0)),
