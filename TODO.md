@@ -1,6 +1,6 @@
 # Plan to the 0.900 release and after
 
-Next: phase 8 step 3's remainder (2026-12-10: C S G done, the curvature jumps at extremes and the class kerning against G closed; the core set by hand: lowercase 2026-12-10, Latin capitals 2026-12-11, figures + punctuation/f-ligatures 2026-12-11, Italic & Bold Italic `f`/`f`-ligatures upper-stem alignment 2026-12-11, FONTLOG; next Greek and Cyrillic by `node_economy.py`'s list); phase 7's long tail, the Bold's next family from
+Next: phase 8 step 3's remainder (2026-12-10: C S G done, the curvature jumps at extremes and the class kerning against G closed; the core set by hand is complete: lowercase 2026-12-10, Latin capitals 2026-12-11, figures + punctuation/f-ligatures 2026-12-11, Italic & Bold Italic `f`/`f`-ligatures upper-stem alignment 2026-12-11, Greek + Cyrillic 2026-12-11, FONTLOG; next: Bold Italic exits and entries at text size, then Bold Italic spacing and kerning); phase 7's long tail, the Bold's next family from
 `scripts/quality/families.py --style Bold --names` (the `letter` family
 done 2026-12-06; the hook kinks and ɕ ʑ ₺ Ɽ done 2026-12-07; the
 `recipe` attach kinks ɸ Ϗ and the Bulgarian locl forms and the `recipe kink` Ezh letters ʒ ɮ ɤ done 2026-12-07; the `recipe step` and `recipe stroke` lines reviewed and ɝ ᶶ ₿ mended 2026-12-07; the `parent smallcap zone` flat serif tops done 2026-12-07 in the Regular; the `parent letter zone` lines judged 2026-12-07, all verdicts, ƒ kept; the `parent kept zone` lines judged 2026-12-07, ɉ.sc made again from j.sc and the bar; the `parent smallcap stroke` and `kept stroke` lines judged 2026-12-07, all approved; the `parent smallcap zone` lines (j.sc ȷ.sc ɉ.sc ʝ.sc ϳ.sc ј.sc ß.sc ⱦ.sc) put on the zone 2026-12-07; the `parent smallcap kink` and `smooth` lines judged and mended 2026-12-07; the `parent smallcap step` lines judged 2026-12-07 (ⱥ.sc's slash end mended); the `parent recipe`/`kept`/`letter` smooth and kink lines judged 2026-12-07 (approved; ʒ.sc's middle made one element and its tail node smooth); the `parent letter stroke` lines judged 2026-12-08; the `parent recipe` zone/smooth/wobble lines judged 2026-12-08, ʸ's pocket mended; the `verdict recipe` stem/zone/width lines Ⱥ ƥ ɠ ⋮ approved 2026-12-08; the `verdict recipe width` modifier letters ɻ ʲ ˡ ᵋ ᶤ ⁱ approved 2026-12-08; the `verdict smallcap zone` m.sc v.sc w.sc approved 2026-12-08; the `verdict letter accent` Ǿ ẗ approved 2026-12-08; the `verdict kept stroke` 8 s θ approved 2026-12-08; the `verdict smallcap stem` and `stroke` ⱦ.sc z.sc done 2026-12-08 (ⱦ.sc's slash, t.sc's arms in the Bold Italic); the `verdict letter stroke` S ε ν ο φ ϕ ψ ρ ϙ approved 2026-12-08; the `verdict letter width` lines judged 2026-12-08 (π ο ˌ ː ˑ ′ mended); the Bold's own `smallcap` lines judged 2026-12-08 (ψ.sc ɉ.sc к.sc л.sc љ.sc mended); the Bold's `kept` lines judged 2026-12-08 (4 𝔐 𝔓 mended, the rest approved as drawn); the Bold's own `letter` lines judged 2026-12-08 (Υ ⸎ mended); the Bold's `base` lines judged 2026-12-08 (ʂ C c.sc Ȼ ȼ.sc mended); the Bold's `recipe` lines judged 2026-12-08 (Ƙ Ƴ and the Regular's Ƭ mended, the rest approved as drawn); the Bold is through; next the Bold Italic's long tail from `families.py --style BoldItalic` (`smallcap` judged 2026-12-09, ϲ.sc ʝ.sc ϗ.sc ϡ.sc mended, the rest approved; ϡ.sc's extreme at 649,38 left; its own `letter` and `recipe` families judged 2026-12-08, 42b2e64e6; `verdict` judged 2026-12-08, ɸ's serifs made symmetric in all four styles; `ligature` judged 2026-12-09, all 12 lines approved as drawn; `kept` judged 2026-12-09, all 14 lines approved as drawn; `marks` judged 2026-12-09, all 8 lines approved as drawn; the `parent` lines still open (`base` and `smallcap` judged 2026-12-09, see above; `parent letter stroke` judged 2026-12-09, tbar 𝔖 𝔭 ϟ mended; `parent letter slant` judged 2026-12-09, 𝑙 mended; `parent letter zone` judged 2026-12-09, л м љ mended; `parent smallcap zone` judged 2026-12-09, all 21 lines approved as drawn; `parent recipe zone` judged 2026-12-09, ʊ mended, the rest approved as drawn; `parent recipe stroke` judged 2026-12-09, ʝ made as Ʝ in all four styles and the Bold Italic's җ cracked leg mended, the rest approved, `parent kept stroke`, `parent smallcap stroke` and `parent ligature stroke` judged 2026-12-09, all approved, which ends the `parent` stroke lines; `parent kept zone` judged 2026-12-09, all 16 approved as drawn, next `parent letter`/`recipe` remaining kinds; left: л's top hook at 719,771, 28 degrees, not flagged; Bold Italic φ.sc ф.sc ө.sc mended 2026-12-10 (ӽ.sc is not in the Bold Italic), Қ ᵘ ᶶ too; Җ has Қ's jog at 944,-237 (not flagged) and the Italic's Қ too; 𝑙's foot in both italics has a step (designer 2026-12-09, one mend tried and taken back); `parent recipe slant` judged 2026-12-09; `parent` step, kink, style, extreme, smooth judged 2026-12-09, ɾ ᵳ ₹ mended; `parent kept`/`smallcap` slant, `marks` and `smallcap` kink, smooth, step judged 2026-12-09, ℓ in three styles, the hook marks, ʊ.sc and θ.sc mended (θ.sc now o.sc squeezed with a bar in both italics); `parent marks` zone/accent (Mu mu ɩ М i j) and `parent kept weight` (k) judged 2026-12-10 on `pair_sheet.py` sheets, all approved as drawn (the designer: M's all good): the numbers equal the Italic's, which carries the same findings; the Bold Italic's `parent` lines are through, as are its other families, so the Bold Italic's long tail is judged in full; before, what `families.py --style BoldItalic --family parent` still lists)) (`verdict`, `smallcap`, `kept`, `letter` and `base` are done, and `recipe` too, ɞ redesigned 2026-12-08 in all four styles (ɛ's arm shortened, ɜ from ɛ); `ligature` done 2026-12-08 in the Bold)).
@@ -118,7 +118,7 @@ alongside, each when the phase that needs it comes up.
       | ~~r_hook.fair_bold_stem~~ (retired 2026-12-04, superseded by `stem_handles` vaulted G2 arch fairing) | — | B | r ɽ | test_r_hook | - |
       | bold_dots.finish | make_bold | B BI | dots of i/j kinds | - | - |
       | y_dot.y_dot_anchor | make_italic, make_bold | It BI | y | test_y_dot | y It (skipped) |
-      | cyrillic_signs.redraw | make_italic, make_bold | It BI | ь ы ъ ь.loclBGR ъ.loclBGR | test_cyrillic_signs | - |
+      | cyrillic_signs.redraw | make_italic, make_bold | It BI | ь ы ъ ь.loclBGR ъ.loclBGR | test_cyrillic_signs | ь ы ъ BI (skipped) |
       | italic_i.install | make_italic | It | I | test_italic_i | - |
       | cedilla | FP | It B BI | Cedilla | test_cedilla | - |
       | t_slash | FP | BI | Ⱦ | test_t_slash | - |
@@ -557,18 +557,16 @@ change to an Italic base.
         it, 2026-12-10, FONTLOG). (The stroker's curvature jumps at inner
         extremes and the class kerning against G: closed 2026-12-10,
         FONTLOG.)
-- [ ] Core set finished by hand to the gate (against the Italic's node
+- [x] Core set finished by hand to the gate (against the Italic's node
       counts), batches as in phase 5, at 72 and 144 pt beside the Italic.
       - Lowercase done 2026-12-10, Latin capitals done 2026-12-11, figures
-        and punctuation/f-ligatures done 2026-12-11 (FONTLOG; redraw.py on
-        the Bold Italic, spec scripts/data/redraw-BoldItalic.json; `exclam`/
-        `exclamdown` dot gap opened to 100 u and dot shifted +20/-20 u;
-        `longs_*` splice lowered to `cut=920`; `dollar_bars`/`dollar_drawing`
-        retired per T7). Left: Greek and Cyrillic of
-        `build/quality/node-economy-BoldItalic.txt` (`node_economy.py
-        sources/MyiaDidot-BoldItalic.ufo`), batches of about 20; after each
-        install, grep the generators' tables of node positions
-        (smooth_joins.JOINS, r_hook's landmarks) for the letters redrawn.
+        and punctuation/f-ligatures done 2026-12-11, Greek and Cyrillic
+        (all 70 glyphs: 31 Greek + 39 Cyrillic) done 2026-12-11 (FONTLOG;
+        `redraw.py` on the Bold Italic, spec `scripts/data/redraw-BoldItalic.json`;
+        `phi` left-loop gap opened 0.5 -> 60 u; `uni0447` (`ч`) right stem
+        straightened collinear with upper stem at constant 239 u width;
+        `smooth_joins.JOINS` updated for `uni0442`, `uni043F`, `uni0496`;
+        `uni0446`/`uni0449` added to `REDRAWN` in `tests/test_stroke_gate.py`).
       - Done 2026-12-11 (FONTLOG, `proofs/2026-12/italic-f-stem-align-2026-12-11.pdf`):
         Italic and Bold Italic `f` and `f`-ligatures upper-stem alignment across
         the crossbar (`y = 861`).

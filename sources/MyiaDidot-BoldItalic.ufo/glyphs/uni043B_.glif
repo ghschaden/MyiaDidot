@@ -5,70 +5,67 @@
 	<outline>
 		<contour>
 			<point x="-24" y="141" type="curve" smooth="yes"/>
-			<point x="-24" y="223"/>
-			<point x="59" y="298"/>
+			<point x="-24" y="222"/>
+			<point x="57" y="298"/>
 			<point x="158" y="298" type="curve" smooth="yes"/>
-			<point x="223" y="298"/>
-			<point x="270" y="265"/>
+			<point x="236" y="298"/>
+			<point x="270" y="253"/>
 			<point x="270" y="210" type="curve" smooth="yes"/>
-			<point x="270" y="129"/>
-			<point x="165" y="135"/>
+			<point x="270" y="135"/>
+			<point x="165" y="127"/>
 			<point x="165" y="56" type="curve" smooth="yes"/>
 			<point x="165" y="34"/>
-			<point x="181" y="31"/>
+			<point x="186" y="31"/>
 			<point x="198" y="31" type="curve" smooth="yes"/>
-			<point x="286" y="31"/>
-			<point x="352" y="219"/>
+			<point x="281" y="31"/>
+			<point x="342" y="192"/>
 			<point x="372" y="281" type="curve" smooth="yes"/>
 			<point x="529" y="751" type="line" smooth="yes"/>
 			<point x="532" y="760"/>
 			<point x="535" y="778"/>
 			<point x="535" y="787" type="curve" smooth="yes"/>
-			<point x="535" y="804"/>
-			<point x="523" y="807"/>
+			<point x="535" y="805"/>
+			<point x="522" y="807"/>
 			<point x="507" y="807" type="curve" smooth="yes"/>
 			<point x="388" y="807" type="line"/>
 			<point x="404" y="861" type="line"/>
 			<point x="982" y="861" type="line"/>
 			<point x="811" y="270" type="line" smooth="yes"/>
-			<point x="801" y="235"/>
-			<point x="791" y="197"/>
-			<point x="782" y="167" type="curve" smooth="yes"/>
-			<point x="776" y="147"/>
-			<point x="768" y="114"/>
+			<point x="771" y="132"/>
+			<point x="768" y="116"/>
 			<point x="768" y="74" type="curve" smooth="yes"/>
-			<point x="768" y="55"/>
-			<point x="770" y="51"/>
+			<point x="768" y="57"/>
+			<point x="769" y="51"/>
 			<point x="782" y="51" type="curve" smooth="yes"/>
-			<point x="868" y="51"/>
-			<point x="960" y="299"/>
+			<point x="866" y="51"/>
+			<point x="956" y="288"/>
 			<point x="982" y="360" type="curve"/>
 			<point x="1034" y="345" type="line"/>
-			<point x="988" y="220"/>
-			<point x="903" y="-15"/>
+			<point x="985" y="212"/>
+			<point x="900" y="-15"/>
 			<point x="730" y="-15" type="curve" smooth="yes"/>
-			<point x="661" y="-15"/>
-			<point x="559" y="30"/>
+			<point x="649" y="-15"/>
+			<point x="559" y="37"/>
 			<point x="559" y="150" type="curve" smooth="yes"/>
-			<point x="559" y="205"/>
-			<point x="564" y="234"/>
+			<point x="559" y="188"/>
+			<point x="569" y="252"/>
 			<point x="580" y="292" type="curve" smooth="yes"/>
 			<point x="704" y="738" type="line" smooth="yes"/>
-			<point x="707" y="750"/>
-			<point x="710" y="762"/>
+			<point x="709" y="756"/>
+			<point x="710" y="760"/>
 			<point x="710" y="776" type="curve" smooth="yes"/>
-			<point x="710" y="794"/>
-			<point x="705" y="807"/>
+			<point x="710" y="790"/>
+			<point x="710" y="807"/>
 			<point x="695" y="807" type="curve" smooth="yes"/>
-			<point x="655" y="807"/>
-			<point x="621" y="802"/>
+			<point x="653" y="807"/>
+			<point x="620" y="799"/>
 			<point x="600" y="739" type="curve" smooth="yes"/>
 			<point x="438" y="253" type="line" smooth="yes"/>
-			<point x="401" y="140"/>
-			<point x="344" y="-15"/>
+			<point x="404" y="151"/>
+			<point x="348" y="-15"/>
 			<point x="197" y="-15" type="curve" smooth="yes"/>
-			<point x="110" y="-15"/>
-			<point x="-24" y="39"/>
+			<point x="112" y="-15"/>
+			<point x="-24" y="37"/>
 		</contour>
 	</outline>
 	<lib>
@@ -76,33 +73,31 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-09</string>
+				<string>2026-12-11</string>
 				<key>glyph</key>
-				<string>c73fb27a9cf2</string>
+				<string>037c08c5854b</string>
 				<key>review</key>
-				<string>proofs/2026-12/family-mends-2026-12-09.pdf</string>
+				<string>2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-che-, -gk-cyr-followers-, approved by the designer)</string>
 			</dict>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-09</string>
+				<string>2026-12-11</string>
 				<key>source</key>
 				<string>6630a7f2af1b</string>
 				<key>why</key>
-				<string>right stem's top bend: control point overshoot removed, one clean curve (the designer 2026-12-09)</string>
+				<string>redrawn onto clean nodes, proofs/2026-12/bi-core-cyrillic-2026-12-11.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-18</string>
+				<string>2026-12-11</string>
 				<key>from</key>
-				<string>505a1d66282a</string>
-				<key>harmonise</key>
-				<string>long</string>
+				<string>c73fb27a9cf2</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+				<string>proofs/2026-12/bi-core-cyrillic-2026-12-11.pdf</string>
 				<key>source</key>
 				<string>Old Standard</string>
 				<key>tol</key>

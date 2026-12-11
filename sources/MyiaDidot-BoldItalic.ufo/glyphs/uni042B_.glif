@@ -8,26 +8,26 @@
 			<point x="0" y="69" type="line"/>
 			<point x="114" y="69" type="line" smooth="yes"/>
 			<point x="149" y="69"/>
-			<point x="174" y="83"/>
+			<point x="175" y="85"/>
 			<point x="184" y="119" type="curve" smooth="yes"/>
 			<point x="498" y="1297" type="line" smooth="yes"/>
-			<point x="508" y="1336"/>
-			<point x="498" y="1355"/>
+			<point x="508" y="1334"/>
+			<point x="499" y="1355"/>
 			<point x="458" y="1355" type="curve" smooth="yes"/>
 			<point x="334" y="1355" type="line"/>
 			<point x="351" y="1434" type="line"/>
 			<point x="997" y="1434" type="line"/>
 			<point x="980" y="1355" type="line"/>
 			<point x="856" y="1355" type="line" smooth="yes"/>
-			<point x="816" y="1355"/>
-			<point x="795" y="1337"/>
+			<point x="815" y="1355"/>
+			<point x="795" y="1336"/>
 			<point x="785" y="1297" type="curve" smooth="yes"/>
 			<point x="650" y="767" type="line"/>
 			<point x="917" y="767" type="line" smooth="yes"/>
-			<point x="1149" y="767"/>
-			<point x="1326" y="693"/>
+			<point x="1135" y="767"/>
+			<point x="1327" y="695"/>
 			<point x="1327" y="445" type="curve" smooth="yes"/>
-			<point x="1327" y="150"/>
+			<point x="1327" y="146"/>
 			<point x="994" y="0"/>
 			<point x="741" y="0" type="curve" smooth="yes"/>
 		</contour>
@@ -35,8 +35,8 @@
 			<point x="1104" y="0" type="line"/>
 			<point x="1122" y="69" type="line"/>
 			<point x="1249" y="69" type="line" smooth="yes"/>
-			<point x="1284" y="69"/>
-			<point x="1308" y="85"/>
+			<point x="1285" y="69"/>
+			<point x="1309" y="87"/>
 			<point x="1318" y="121" type="curve" smooth="yes"/>
 			<point x="1632" y="1298" type="line" smooth="yes"/>
 			<point x="1642" y="1335"/>
@@ -47,27 +47,27 @@
 			<point x="2129" y="1434" type="line"/>
 			<point x="2112" y="1355" type="line"/>
 			<point x="1987" y="1355" type="line" smooth="yes"/>
-			<point x="1946" y="1355"/>
-			<point x="1928" y="1336"/>
+			<point x="1945" y="1355"/>
+			<point x="1928" y="1335"/>
 			<point x="1918" y="1297" type="curve" smooth="yes"/>
 			<point x="1603" y="121" type="line" smooth="yes"/>
-			<point x="1594" y="85"/>
-			<point x="1607" y="69"/>
+			<point x="1593" y="84"/>
+			<point x="1608" y="69"/>
 			<point x="1644" y="69" type="curve" smooth="yes"/>
 			<point x="1768" y="69" type="line"/>
 			<point x="1750" y="0" type="line"/>
 		</contour>
 		<contour>
 			<point x="473" y="121" type="line" smooth="yes"/>
-			<point x="463" y="85"/>
+			<point x="463" y="84"/>
 			<point x="476" y="70"/>
 			<point x="513" y="70" type="curve" smooth="yes"/>
 			<point x="726" y="70" type="line" smooth="yes"/>
-			<point x="910" y="70"/>
-			<point x="1036" y="277"/>
+			<point x="897" y="70"/>
+			<point x="1036" y="258"/>
 			<point x="1036" y="441" type="curve" smooth="yes"/>
-			<point x="1036" y="559"/>
-			<point x="1010" y="694"/>
+			<point x="1036" y="540"/>
+			<point x="1016" y="694"/>
 			<point x="864" y="694" type="curve" smooth="yes"/>
 			<point x="627" y="694" type="line"/>
 		</contour>
@@ -77,16 +77,25 @@
 	<anchor name="TopCap" x="1264" y="1580"/>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-11</string>
+				<key>source</key>
+				<string>a887fd7ea4e0</string>
+				<key>why</key>
+				<string>redrawn onto clean nodes, proofs/2026-12/bi-core-cyrillic-2026-12-11.pdf</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-16</string>
+				<string>2026-12-11</string>
 				<key>from</key>
-				<string>252b62e475fa</string>
+				<string>7f16e3608c10</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-redraw-capitals-2026-11-16.pdf</string>
+				<string>proofs/2026-12/bi-core-cyrillic-2026-12-11.pdf</string>
 				<key>source</key>
 				<string>Old Standard</string>
 				<key>tol</key>

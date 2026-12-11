@@ -11,11 +11,19 @@
   "fiveoldstyle": {"tol": 2.7},
   "fouroldstyle": {"tol": 2.3},
   "g": {"tol": 2.5},
+  "kappa": {"corner": [[756, 512]]},
   "l": {"line": [[363, 1388]]},
   "n": {"tol": 3.1},
   "nine": {"tol": 2.8},
   "nineoldstyle": {"tol": 2.8},
   "o": {"tol": 3.6},
+  "phi": {"extra": [[460, -238]]},
   "sixoldstyle": {"tol": 2.7},
-  "zerooldstyle": {"tol": 2.5}
+  "uni041B": {"tol": 3.4},
+  "uni042F": {"tol": 2.2},
+  "uni0434": {"tol": 2.3},
+  "uni043F": {"tol": 2.2},
+  "uni0444": {"extra": [[413, -256], [1051, 1168]]},
+  "zerooldstyle": {"tol": 2.5},
+  "zeta": {"tol": 2.4}
 }

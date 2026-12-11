@@ -26,6 +26,49 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-11 The Bold Italic's Greek and Cyrillic redrawn onto clean nodes (phase 8, the core set by hand, batch 4 — completes core set)
+  The 70 Greek and Cyrillic glyphs listed by node_economy.py (7 Greek capitals
+  Λ Ω Φ Ψ Σ Θ Υ, 24 Greek lowercase α β γ δ ε ζ η θ ι κ λ μ ν ξ ο π ρ ς σ τ υ
+  φ ψ ω, 15 Cyrillic capitals Б Д Ж З К Л У Ф Ч Ъ Ы Ь Э Ю Я, 24 Cyrillic
+  lowercase б в г д ж з и к л м н п т ф ц ч ш щ ъ ы ь э ю я — including the 5
+  previously hand-mended glyphs ν З л м ф, whose shapes are preserved) redrawn
+  with scripts/redraw.py, installed and marked drawn (proofs/2026-12/
+  bi-core-greek-2026-12-11.pdf, bi-core-cyrillic-2026-12-11.pdf,
+  bi-core-gk-cyr-smoother-2026-12-11.pdf, bi-core-phi-che-2026-12-11.pdf,
+  bi-core-gk-cyr-followers-2026-12-11.pdf; org.myiadidot.greekCapShift kept on
+  Ω and Υ).
+  - Gate specs & smoother tolerances in scripts/data/redraw-BoldItalic.json:
+    structure specs for kappa (corner 756,512 matching Italic), phi (extra
+    460,-238), uni0444 (extra 413,-256 and 1051,1168); smoother tolerances for
+    zeta (2.4), uni041B (3.4), uni042F (2.2), uni0434 (2.3), uni043F (2.2).
+  - Designer mends (proofs/2026-12/bi-core-phi-che-2026-12-11.pdf):
+    - phi (φ): pulled left loop's right terminal back along the arch
+      (751,735 / 691,701 -> 724,791 / 668,740) and restored rising stroke
+      upper-left handle (772,884), opening the touching 0.5 u (before 2.2 u)
+      gap to 60 u (Italic 41 u) with 0 curvature/lint/stem-lines findings.
+    - uni0447 (ч): straightened the lower-left edge of the right stem
+      collinear with the upper stem (794,861 -> 736,657 and 654,369 ->
+      631,288, constant 239 u width parallel to right edge 1033,861 ->
+      865,270) curving smoothly into the foot (608,150 -> 781,-15), removing
+      the pinch below the middle element and the leftward bulge (25 -> 22
+      nodes, 0 off-extremes, 0 lint/curvature findings).
+  - Generators & tests: retired drawn uni0442 and uni043F from
+    scripts/smooth_joins.py JOINS and updated uni0496's shifted Ж join
+    1774,285 -> 1774,297; skipped drawn signs in scripts/cyrillic_signs.py
+    and tests/test_cyrillic_signs.py (T7: BI ъ ы ь now drawn, loclBGR and
+    Italic still generated); added uni0446 and uni0449 to REDRAWN in
+    tests/test_stroke_gate.py (their declared extreme findings vanished).
+  - Followers, lists & baselines: redraw_sweep.py showed 13 non-redrawn
+    followers moving 1.4-4.2 u (only uni02E0 > 4 u at 4.2 u, visually clean on
+    the followers sheet); off-structure nodes in these 70 glyphs dropped
+    305 -> 97 (3 -> 0 surplus); quality 2 new / 13 gone, node-economy 38 new /
+    67 gone, curvature runs 0 new / 4 gone, curvature-extremes 17 new / 37
+    gone, stem-lines 8 new / 11 gone, glyph-lint 1 new (uni019B 1 u extreme
+    stubs from derive.py barred lambda) / 0 gone; 37 accepted glyphs
+    re-accepted; shaping baselines accepted (0 sequence changes, 0 offset
+    changes, 6,309 advance-only updates with max delta 4 u across 2,422,321
+    strings).
+
 2026-12-11 Italic and Bold Italic f and f-ligatures upper-stem alignment across the crossbar
   Aligned the upper stem edges above y = 861 onto the exact lower-stem lines
   across all 8 drawn f/f-ligature glyphs (f, fi, fl, ff, ffi, ffl, f_j, f_f_j)

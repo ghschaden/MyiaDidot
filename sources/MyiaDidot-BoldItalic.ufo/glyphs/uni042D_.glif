@@ -5,56 +5,56 @@
 	<outline>
 		<contour>
 			<point x="88" y="311" type="curve" smooth="yes"/>
-			<point x="88" y="418"/>
-			<point x="181" y="530"/>
+			<point x="88" y="436"/>
+			<point x="197" y="530"/>
 			<point x="302" y="530" type="curve" smooth="yes"/>
-			<point x="403" y="530"/>
-			<point x="446" y="453"/>
-			<point x="446" y="389" type="curve" smooth="yes"/>
-			<point x="447" y="305"/>
-			<point x="372" y="253"/>
-			<point x="289" y="253" type="curve" smooth="yes"/>
-			<point x="246" y="253"/>
-			<point x="223" y="267"/>
+			<point x="389" y="530"/>
+			<point x="446" y="466"/>
+			<point x="446" y="387" type="curve" smooth="yes"/>
+			<point x="446" y="319"/>
+			<point x="394" y="247"/>
+			<point x="270" y="254" type="curve" smooth="yes"/>
+			<point x="245" y="255"/>
+			<point x="223" y="255"/>
 			<point x="223" y="205" type="curve" smooth="yes"/>
-			<point x="224" y="86"/>
-			<point x="371" y="35"/>
+			<point x="223" y="74"/>
+			<point x="386" y="35"/>
 			<point x="484" y="35" type="curve" smooth="yes"/>
-			<point x="808" y="35"/>
-			<point x="954" y="460"/>
+			<point x="801" y="35"/>
+			<point x="951" y="442"/>
 			<point x="1000" y="699" type="curve"/>
 			<point x="396" y="699" type="line"/>
 			<point x="415" y="770" type="line"/>
 			<point x="1017" y="770" type="line"/>
-			<point x="1032" y="868"/>
-			<point x="1068" y="952"/>
+			<point x="1033" y="872"/>
+			<point x="1068" y="951"/>
 			<point x="1068" y="1057" type="curve" smooth="yes"/>
-			<point x="1068" y="1194"/>
-			<point x="1008" y="1396"/>
+			<point x="1068" y="1185"/>
+			<point x="1017" y="1396"/>
 			<point x="836" y="1396" type="curve" smooth="yes"/>
-			<point x="605" y="1396"/>
-			<point x="361" y="1088"/>
+			<point x="613" y="1396"/>
+			<point x="365" y="1098"/>
 			<point x="288" y="891" type="curve"/>
 			<point x="243" y="891" type="line"/>
 			<point x="400" y="1450" type="line"/>
 			<point x="446" y="1450" type="line"/>
-			<point x="441" y="1428"/>
-			<point x="436" y="1405"/>
-			<point x="436" y="1384" type="curve" smooth="yes"/>
-			<point x="436" y="1367"/>
-			<point x="430" y="1342"/>
+			<point x="437" y="1411"/>
+			<point x="435" y="1391"/>
+			<point x="435" y="1363" type="curve" smooth="yes"/>
+			<point x="435" y="1351"/>
+			<point x="436" y="1342"/>
 			<point x="450" y="1342" type="curve" smooth="yes"/>
-			<point x="553" y="1342"/>
-			<point x="702" y="1462"/>
+			<point x="567" y="1342"/>
+			<point x="684" y="1462"/>
 			<point x="854" y="1462" type="curve" smooth="yes"/>
-			<point x="1201" y="1462"/>
-			<point x="1298" y="1178"/>
-			<point x="1298" y="876" type="curve" smooth="yes"/>
-			<point x="1299" y="420"/>
-			<point x="1001" y="-27"/>
+			<point x="1208" y="1462"/>
+			<point x="1298" y="1153"/>
+			<point x="1298" y="874" type="curve" smooth="yes"/>
+			<point x="1298" y="393"/>
+			<point x="981" y="-27"/>
 			<point x="470" y="-27" type="curve" smooth="yes"/>
-			<point x="277" y="-27"/>
-			<point x="88" y="119"/>
+			<point x="222" y="-27"/>
+			<point x="88" y="168"/>
 		</contour>
 	</outline>
 	<anchor name="DotBelow" x="487" y="-20"/>
@@ -62,18 +62,25 @@
 	<anchor name="TopCap" x="881" y="1580"/>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-11</string>
+				<key>source</key>
+				<string>4ab8040e3065</string>
+				<key>why</key>
+				<string>redrawn onto clean nodes, proofs/2026-12/bi-core-cyrillic-2026-12-11.pdf</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-18</string>
+				<string>2026-12-11</string>
 				<key>from</key>
-				<string>54619aefc7b7</string>
-				<key>harmonise</key>
-				<string>long</string>
+				<string>e8d72b209266</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+				<string>proofs/2026-12/bi-core-cyrillic-2026-12-11.pdf</string>
 				<key>source</key>
 				<string>Old Standard</string>
 				<key>tol</key>

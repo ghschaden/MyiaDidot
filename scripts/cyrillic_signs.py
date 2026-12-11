@@ -17,6 +17,7 @@ from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from derive import with_extremes
+from drawn import is_drawn
 from finalization import absent
 
 NAMES = ('uni044C', 'uni044B', 'uni044A', 'uni044C.loclBGR', 'uni044A.loclBGR')
@@ -120,8 +121,9 @@ def redraw(font):
     b = 1 if font.info.openTypeOS2WeightClass >= 600 else 0
     slant = math.tan(math.radians(-font.info.italicAngle))
     kinds = ('soft', 'yeru', 'hard', 'bgr_soft', 'bgr_hard')
+    changed = []
     for name, kind, metrics in zip(NAMES, kinds, METRICS[b], strict=True):
-        if absent(font, name):  # (--only: what is not read is not made)
+        if absent(font, name) or is_drawn(font[name]):  # (--only / drawn kept)
             continue
         g = font[name]
         g.width, top, acute, dot, bottom, below = metrics
@@ -140,7 +142,8 @@ def redraw(font):
         g.lib['org.myiadidot.italicSource'] = 'cyrillic sign drawing'
         g.lib.pop('org.myiadidot.builtFrom', None)
         font.lib.get('org.myiadidot.emboldenedWhole', {}).pop(name, None)
-    return list(NAMES)
+        changed.append(name)
+    return changed
 
 
 def main():

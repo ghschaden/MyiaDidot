@@ -7,11 +7,11 @@
 			<point x="-20" y="0" type="line"/>
 			<point x="556" y="975" type="line"/>
 			<point x="582" y="1039" type="line" smooth="yes"/>
-			<point x="589" y="1056"/>
-			<point x="591" y="1074"/>
-			<point x="591" y="1092" type="curve" smooth="yes"/>
-			<point x="591" y="1098"/>
-			<point x="590" y="1104"/>
+			<point x="590" y="1057"/>
+			<point x="591" y="1075"/>
+			<point x="591" y="1094" type="curve" smooth="yes"/>
+			<point x="591" y="1100"/>
+			<point x="590" y="1105"/>
 			<point x="589" y="1111" type="curve"/>
 			<point x="283" y="967" type="line"/>
 			<point x="260" y="1030" type="line"/>
@@ -19,41 +19,59 @@
 			<point x="545" y="1222"/>
 			<point x="514" y="1303"/>
 			<point x="452" y="1303" type="curve" smooth="yes"/>
-			<point x="449" y="1303" type="line"/>
-			<point x="370" y="1297"/>
-			<point x="296" y="1150"/>
+			<point x="448" y="1303"/>
+			<point x="443" y="1302"/>
+			<point x="439" y="1301" type="curve" smooth="yes"/>
+			<point x="364" y="1286"/>
+			<point x="296" y="1148"/>
 			<point x="280" y="1088" type="curve"/>
 			<point x="235" y="1118" type="line"/>
 			<point x="271" y="1279"/>
 			<point x="311" y="1512"/>
-			<point x="539" y="1512" type="curve" smooth="yes"/>
-			<point x="540" y="1512" type="line" smooth="yes"/>
-			<point x="663" y="1512"/>
-			<point x="693" y="1443"/>
-			<point x="700" y="1386" type="curve"/>
-			<point x="705" y="1363"/>
-			<point x="706" y="1337"/>
+			<point x="539" y="1512" type="curve"/>
+			<point x="539" y="1512"/>
+			<point x="540" y="1512"/>
+			<point x="540" y="1512" type="curve"/>
+			<point x="662" y="1512"/>
+			<point x="692" y="1445"/>
+			<point x="700" y="1389" type="curve"/>
+			<point x="705" y="1365"/>
+			<point x="706" y="1338"/>
 			<point x="706" y="1309" type="curve" smooth="yes"/>
 			<point x="706" y="1290"/>
 			<point x="705" y="1268"/>
 			<point x="705" y="1247" type="curve"/>
 			<point x="865" y="1323" type="line"/>
 			<point x="888" y="1255" type="line"/>
-			<point x="695" y="1162" type="line"/>
+			<point x="694" y="1162" type="line"/>
 			<point x="677" y="940"/>
-			<point x="636" y="706"/>
-			<point x="637" y="500" type="curve" smooth="yes"/>
-			<point x="637" y="410"/>
-			<point x="661" y="166"/>
-			<point x="758" y="165" type="curve"/>
-			<point x="826" y="166"/>
+			<point x="636" y="695"/>
+			<point x="636" y="500" type="curve" smooth="yes"/>
+			<point x="636" y="469"/>
+			<point x="639" y="418"/>
+			<point x="647" y="364" type="curve" smooth="yes"/>
+			<point x="662" y="267"/>
+			<point x="695" y="165"/>
+			<point x="758" y="165" type="curve" smooth="yes"/>
+			<point x="825" y="165"/>
 			<point x="893" y="282"/>
 			<point x="911" y="331" type="curve"/>
 			<point x="966" y="309" type="line"/>
-			<point x="934" y="172"/>
-			<point x="915" y="-15"/>
-			<point x="718" y="-15" type="curve" smooth="yes"/>
-			<point x="717" y="-15" type="line" smooth="yes"/>
+			<point x="960" y="282"/>
+			<point x="954" y="257"/>
+			<point x="948" y="234" type="curve" smooth="yes"/>
+			<point x="938" y="190"/>
+			<point x="927" y="145"/>
+			<point x="908" y="106" type="curve" smooth="yes"/>
+			<point x="893" y="73"/>
+			<point x="876" y="48"/>
+			<point x="851" y="28" type="curve" smooth="yes"/>
+			<point x="815" y="-2"/>
+			<point x="771" y="-15"/>
+			<point x="718" y="-15" type="curve"/>
+			<point x="718" y="-15"/>
+			<point x="717" y="-15"/>
+			<point x="717" y="-15" type="curve"/>
 			<point x="548" y="-15"/>
 			<point x="545" y="122"/>
 			<point x="544" y="193" type="curve" smooth="yes"/>
@@ -69,11 +87,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-04</string>
+				<string>2026-12-11</string>
 				<key>glyph</key>
-				<string>920640de86ac</string>
+				<string>bb7bccbe00bd</string>
 				<key>review</key>
-				<string>proofs/2026-12/bi-drawn-audit-2026-12-04.pdf</string>
+				<string>2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-che-, -gk-cyr-followers-, approved by the designer)</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

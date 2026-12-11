@@ -283,10 +283,11 @@ def found(glyph):
 # two; 2026-10-29), ʲ made small from the Bold Italic's j
 # (data_bold_italic.ITALIC_BOLD_REBUILD_OPS, 2026-11-02: 11 narrower),
 # ʎ the Regular's turned y sloped, not the italic y turned (T12, the
-# designer 2026-11-29: KEPT_SLOPED, 15 wider), sevenoldstyle redrawn onto
-# clean nodes (phase 8 batch 3, 2026-12-11, marked drawn): not held to
+# designer 2026-11-29: KEPT_SLOPED, 15 wider), sevenoldstyle (phase 8
+# batch 3, 2026-12-11) and uni0446/uni0449 (ц/щ, phase 8 batch 4,
+# 2026-12-11) redrawn onto clean nodes and marked drawn: not held to
 # what they were
-REDRAWN = {"uni028B", "uni02B2", "uni028E", "sevenoldstyle"}
+REDRAWN = {"uni028B", "uni02B2", "uni028E", "sevenoldstyle", "uni0446", "uni0449"}
 
 
 @pytest.mark.parametrize("name", [n for n in BLENDED + list(FIXED) if n not in REDRAWN])

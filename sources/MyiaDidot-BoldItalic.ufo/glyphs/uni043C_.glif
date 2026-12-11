@@ -6,19 +6,19 @@
 		<contour>
 			<point x="-24" y="141" type="curve" smooth="yes"/>
 			<point x="-24" y="220"/>
-			<point x="58" y="298"/>
+			<point x="60" y="298"/>
 			<point x="158" y="298" type="curve" smooth="yes"/>
-			<point x="223" y="298"/>
-			<point x="270" y="265"/>
+			<point x="230" y="298"/>
+			<point x="270" y="256"/>
 			<point x="270" y="210" type="curve" smooth="yes"/>
-			<point x="270" y="130"/>
-			<point x="165" y="134"/>
+			<point x="270" y="136"/>
+			<point x="165" y="124"/>
 			<point x="165" y="57" type="curve" smooth="yes"/>
-			<point x="165" y="34"/>
-			<point x="181" y="31"/>
+			<point x="165" y="42"/>
+			<point x="170" y="31"/>
 			<point x="198" y="31" type="curve" smooth="yes"/>
-			<point x="291" y="31"/>
-			<point x="350" y="224"/>
+			<point x="284" y="31"/>
+			<point x="332" y="171"/>
 			<point x="369" y="281" type="curve" smooth="yes"/>
 			<point x="526" y="751" type="line" smooth="yes"/>
 			<point x="531" y="766"/>
@@ -31,38 +31,35 @@
 			<point x="1067" y="861" type="line"/>
 			<point x="1287" y="861" type="line"/>
 			<point x="1119" y="270" type="line" smooth="yes"/>
-			<point x="1109" y="235"/>
-			<point x="1095" y="186"/>
-			<point x="1090" y="167" type="curve" smooth="yes"/>
-			<point x="1085" y="148"/>
-			<point x="1075" y="114"/>
+			<point x="1080" y="133"/>
+			<point x="1075" y="115"/>
 			<point x="1075" y="74" type="curve" smooth="yes"/>
-			<point x="1075" y="56"/>
-			<point x="1077" y="51"/>
+			<point x="1075" y="57"/>
+			<point x="1076" y="51"/>
 			<point x="1089" y="51" type="curve" smooth="yes"/>
-			<point x="1175" y="51"/>
-			<point x="1268" y="299"/>
+			<point x="1173" y="51"/>
+			<point x="1264" y="288"/>
 			<point x="1289" y="360" type="curve"/>
 			<point x="1341" y="345" type="line"/>
-			<point x="1295" y="220"/>
-			<point x="1209" y="-15"/>
+			<point x="1291" y="209"/>
+			<point x="1207" y="-15"/>
 			<point x="1037" y="-15" type="curve" smooth="yes"/>
-			<point x="936" y="-15"/>
-			<point x="872" y="30"/>
+			<point x="970" y="-15"/>
+			<point x="872" y="16"/>
 			<point x="872" y="100" type="curve" smooth="yes"/>
-			<point x="872" y="140"/>
-			<point x="887" y="205"/>
+			<point x="872" y="137"/>
+			<point x="891" y="215"/>
 			<point x="912" y="292" type="curve" smooth="yes"/>
 			<point x="981" y="545" type="line"/>
 			<point x="661" y="-19" type="line"/>
 			<point x="568" y="-19" type="line"/>
 			<point x="558" y="632" type="line"/>
 			<point x="438" y="254" type="line" smooth="yes"/>
-			<point x="401" y="139"/>
-			<point x="348" y="-15"/>
+			<point x="400" y="135"/>
+			<point x="346" y="-15"/>
 			<point x="197" y="-15" type="curve" smooth="yes"/>
-			<point x="103" y="-15"/>
-			<point x="-24" y="44"/>
+			<point x="104" y="-15"/>
+			<point x="-24" y="43"/>
 		</contour>
 	</outline>
 	<lib>
@@ -70,33 +67,31 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-09</string>
+				<string>2026-12-11</string>
 				<key>glyph</key>
-				<string>55227503deda</string>
+				<string>d7575dae9ef2</string>
 				<key>review</key>
-				<string>proofs/2026-12/bolditalic-parent-letter-zone-mends-2026-12-09.pdf</string>
+				<string>2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-che-, -gk-cyr-followers-, approved by the designer)</string>
 			</dict>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-09</string>
+				<string>2026-12-11</string>
 				<key>source</key>
 				<string>57a5d8ba59a9</string>
 				<key>why</key>
-				<string>left edge of the right stem (043B, 043C) and the stem's top bend (0459) refitted as one-way curves, proofs/2026-12/bolditalic-parent-letter-zone-2026-12-09.pdf</string>
+				<string>redrawn onto clean nodes, proofs/2026-12/bi-core-cyrillic-2026-12-11.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.redrawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-18</string>
+				<string>2026-12-11</string>
 				<key>from</key>
-				<string>d8258dcc36d8</string>
-				<key>harmonise</key>
-				<string>long</string>
+				<string>55227503deda</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+				<string>proofs/2026-12/bi-core-cyrillic-2026-12-11.pdf</string>
 				<key>source</key>
 				<string>Old Standard</string>
 				<key>tol</key>

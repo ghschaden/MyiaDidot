@@ -7,36 +7,30 @@
 			<point x="-96" y="0" type="line"/>
 			<point x="-93" y="70" type="line"/>
 			<point x="13" y="70" type="line" smooth="yes"/>
-			<point x="103" y="70"/>
-			<point x="180" y="139"/>
+			<point x="105" y="70"/>
+			<point x="181" y="141"/>
 			<point x="229" y="213" type="curve" smooth="yes"/>
 			<point x="1065" y="1464" type="line"/>
 			<point x="1191" y="1464" type="line"/>
 			<point x="1173" y="121" type="line" smooth="yes"/>
-			<point x="1173" y="86"/>
-			<point x="1191" y="70"/>
+			<point x="1173" y="85"/>
+			<point x="1193" y="70"/>
 			<point x="1227" y="70" type="curve" smooth="yes"/>
 			<point x="1343" y="70" type="line"/>
 			<point x="1343" y="0" type="line"/>
 			<point x="713" y="0" type="line"/>
 			<point x="713" y="69" type="line"/>
 			<point x="840" y="69" type="line" smooth="yes"/>
-			<point x="876" y="69"/>
-			<point x="896" y="85"/>
+			<point x="893" y="69"/>
+			<point x="896" y="104"/>
 			<point x="896" y="121" type="curve" smooth="yes"/>
 			<point x="913" y="979" type="line"/>
 			<point x="430" y="271" type="line" smooth="yes"/>
-			<point x="417" y="252"/>
-			<point x="403" y="232"/>
-			<point x="395" y="207" type="curve" smooth="yes"/>
-			<point x="388" y="185"/>
-			<point x="387" y="164"/>
-			<point x="390" y="147" type="curve" smooth="yes"/>
-			<point x="394" y="123"/>
-			<point x="405" y="103"/>
-			<point x="426" y="89" type="curve" smooth="yes"/>
-			<point x="453" y="71"/>
-			<point x="483" y="71"/>
+			<point x="407" y="237"/>
+			<point x="388" y="208"/>
+			<point x="388" y="166" type="curve" smooth="yes"/>
+			<point x="388" y="95"/>
+			<point x="440" y="71"/>
 			<point x="503" y="71" type="curve" smooth="yes"/>
 			<point x="591" y="71" type="line"/>
 			<point x="588" y="0" type="line"/>
@@ -49,16 +43,38 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-08</string>
+				<string>2026-12-11</string>
 				<key>glyph</key>
-				<string>4e66d1d82cfa</string>
+				<string>b3eca799f359</string>
 				<key>review</key>
-				<string>from a proof beside A V a.sc, leaning as A after the shear (2026-11-08)</string>
+				<string>2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-che-, -gk-cyr-followers-, approved by the designer)</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-11</string>
+				<key>source</key>
+				<string>250fa30c294f</string>
+				<key>why</key>
+				<string>redrawn onto clean nodes, proofs/2026-12/bi-core-greek-2026-12-11.pdf</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
+			<key>org.myiadidot.redrawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-11</string>
+				<key>from</key>
+				<string>4e66d1d82cfa</string>
+				<key>review</key>
+				<string>proofs/2026-12/bi-core-greek-2026-12-11.pdf</string>
+				<key>source</key>
+				<string>derived</string>
+				<key>tol</key>
+				<integer>2</integer>
+			</dict>
 		</dict>
 	</lib>
 </glyph>

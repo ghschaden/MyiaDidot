@@ -47,8 +47,8 @@ JOINS = {
     # units before it); its one-way foot (919,168) gone with u redrawn onto
     # clean nodes (2026-12-10: one curve there, no node to align)
     "uni028B": [(778, 889)],
-    # m kept drawn at adv 1745 (2026-12-04), inner arch 1 already smooth at 808,598
-    "uni0442": [(770, 598)],
+    # m kept drawn at adv 1745 (2026-12-04), inner arch 1 already smooth at 808,598;
+    # т (uni0442) redrawn onto clean nodes (2026-12-11), smooth there too
     # Ƙ / ƙ.sc / ƴ.sc: Ƙ's curl dir matched to K's arm (43.0 deg, 2026-12-11)
     # and its two arm-to-curl line/curve join nodes aligned smoothly
     "uni0198": [(1162, 1145), (1274, 1104)],
@@ -58,8 +58,9 @@ JOINS = {
     # (its one-way foot, 1426,194, gone with m redrawn onto clean nodes, 2026-12-10)
     "uni026F": [(937, 286)],
     # Җ: the ball's joins with the ring 17 right since its descender reads
-    # Ж's leg (2026-11-29; were 1016,-314 and 926,-237)
-    "uni0496": [(1033, -314), (944, -237), (1774, 285), (1447, 268)],
+    # Ж's leg (2026-11-29; were 1016,-314 and 926,-237); 1774,285 -> 1774,297
+    # with Ж (uni0416) redrawn onto clean nodes (2026-12-11)
+    "uni0496": [(1033, -314), (944, -237), (1774, 297), (1447, 268)],
     "u1D510": [(1838, 92)],
     "uni01B4": [(1181, 759), (810, 752)],
     "ordfeminine": [(649, 865)],
@@ -80,8 +81,8 @@ JOINS = {
     # ʋ ɯ's above);
     # ı's entry, here before, has no corner left; nor n's, ᵯ's (316,690) and
     # ʉ's foot (919,168) since n m u were redrawn onto clean nodes (2026-12-10:
-    # one curve there, no node to align)
-    "uni043F": [(316, 690)],
+    # one curve there, no node to align), nor п's (uni043F, 316,690) since п
+    # was redrawn onto clean nodes (2026-12-11)
     "uni1D43": [(422, 1046)],
     "uni1DA4": [(387, 615)],
     # Ɠ: G's top beak curve into the hook (2026-12-11, after G redrawn onto
