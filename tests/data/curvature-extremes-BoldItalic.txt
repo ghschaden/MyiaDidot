@@ -1,19 +1,14 @@
 # Known scripts/quality/curvature.py extremes findings (glyph kind count); fixing one = deleting its line.
-B extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1204,1112 r 618|382
-C extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 182,496 r 1144|685
+C extremes 2                     # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 3.1x at 1020,1462 r 3200|1020 ; 1.6x
 D extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.3x at 1392,974 r 1997|871
 Eng extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.0x at 850,-386 r 49|146
-G extremes 2                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 17.5x at 1486,1313 r 175|10 ; 1.8x at 999,1462 r 633|345
-J extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.5x at 208,112 r 432|79
+G extremes 1                     # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 22.2x at 1486,1313 r 258|12
 K extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.4x at 1282,1315 r 82|35
 OE extremes 3                    # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.6x at 443,338 r 4165|901 ; 4.0x at 630,-27 r 2593|651 ; 2.1x at 957,1462 r 579|1200
 Omegagreek extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 256,747 r 423|717
 Psi extremes 4                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 12.9x at 562,1332 r 75|6 ; 3.1x at 545,689 r 388|124 ; 2.1x at 1763,1173 r 315|152 ; 1.8x at 248,730 r 407|232
-Q extremes 2                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.3x at 1106,-234 r 29|68 ; 2.0x at 1309,1058 r 1913|980
 Q_u extremes 2                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.8x at 1918,-312 r 554|1557 ; 1.8x at 973,-340 r 732|1289
 S extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.6x at 1143,1330 r 40|9
-T extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 732,1352 r 104|203
-T_h extremes 1                   # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.0x at 732,1352 r 104|203
 Theta extremes 2                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 64.4x at 432,484 r 361|23232 ; 7.8x at 1183,922 r 449|3528
 Thorn extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 1100,853 r 386|665
 a.ipa extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 591,900 r 368|756
@@ -121,27 +116,23 @@ u1D459 extremes 1                # 2026-12-10: accepted, not seen (sheet bi-extr
 u1D510 extremes 5                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.5x at 1943,1352 r 20|148 ; 4.9x at 515,628 r 30|145 ; 4.2x at 1837,67 r 14|59 ; 1.8x at 807,1465 r 297|541 ; 1.8x at 72,52 r 15|27
 u1D513 extremes 3                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.8x at 501,628 r 30|145 ; 1.8x at 1057,-28 r 204|374 ; 1.7x at 794,1465 r 303|519
 u1D516 extremes 6                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.1x at 1554,1379 r 615|195 ; 3.0x at 1278,693 r 820|272 ; 2.4x at 1591,684 r 307|730 ; 2.0x at 1447,590 r 291|143 ; 1.9x at 964,1269 r 324|61
-uni0181 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1204,1112 r 618|382
-uni0187 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.1x at 1749,1387 r 21|87 ; 3.7x at 1706,1623 r 144|39 ; 1.7x at 131,496 r 1144|685
+uni0187 extremes 4               # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 4.1x at 1749,1387 r 21|87 ; 3.7x at 
 uni0188.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 363,306 r 1304|2413
 uni0190 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 314,1021 r 216|363
-uni0193 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 17.3x at 1446,1313 r 175|10 ; 1.8x at 959,1462 r 633|345 ; 1.6x at 1784,1673 r 135|218
+uni0193 extremes 1               # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 15.7x at 1446,1313 r 258|16
 uni0196 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.2x at 53,198 r 292|649
 uni0199 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 10.5x at 723,684 r 80|8
-uni0199.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.6x at 659,95 r 35|192
 uni019B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.0x at 637,500 r 1511|506
 uni01A5 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 494,31 r 159|62
 uni01A5.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.9x at 429,1022 r 10|49
 uni01A6 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1079,-339 r 219|397
 uni01AD.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 999,724 r 272|699
-uni01AE extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 736,1352 r 104|203
 uni01B1 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 1600,687 r 428|720
 uni01B9.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 343,40 r 355|174
-uni01E4 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 17.5x at 1446,1313 r 175|10 ; 1.8x at 959,1462 r 633|345
+uni01E4 extremes 1               # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 22.2x at 1446,1313 r 258|12
 uni01E5 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1.7x at 150,-388 r 97|58
 uni01E5.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.3x at 706,1060 r 563|240
 uni023B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 129,496 r 1122|685
-uni023E extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 732,1352 r 104|203
 uni0249.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 207,-20 r 777|402
 uni024D.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.9x at 899,90 r 4|31
 uni0250 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 449,-16 r 368|756
@@ -171,7 +162,7 @@ uni0284 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extr
 uni0288.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 1003,724 r 272|699
 uni028A extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.9x at 994,418 r 144|410
 uni028A.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 312,360 r 308|556
-uni028B.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.0x at 984,970 r 60|180
+uni028B.sc extremes 2            # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 3.0x at 160,259 r 283|852 ; 2.2x at 
 uni0290 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.8x at 478,-27 r 60|411 ; 2.5x at 718,-410 r 71|178
 uni0291 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 230,27 r 75|30
 uni0292.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.6x at 493,333 r 29|252
@@ -263,16 +254,13 @@ uni1FCD extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extr
 uni1FDE extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.1x at 420,1127 r 84|432
 uni2042 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 78,822 r 61|34
 uni2071 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.9x at 400,575 r 2|6
-uni20A1 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 146,496 r 1148|685
 uni20AB extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 607,829 r 183|68
+uni20AD extremes 1               # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 2.0x at 1306,1315 r 81|39
 uni20AE extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 756,1352 r 110|203
 uni20B2 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 17.3x at 1476,1313 r 174|10
 uni20B4 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.6x at 665,1330 r 9|40
 uni20B5 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 162,496 r 1144|685
-uni20B8 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 773,1352 r 104|203
 uni20BC extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 1186,1141 r 4160|1568 ; 2.0x at 1455,970 r 757|1521
-uni20BE extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 131,514 r 1108|668
-uni20BF extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1244,1112 r 618|382
 uni2135 extremes 4               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 13.3x at 924,606 r 12|160 ; 2.8x at 747,-23 r 148|408 ; 2.7x at 1061,1099 r 111|296 ; 1.7x at 412,1099 r 158|274
 uni2205 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.4x at 799,1311 r 691|1634
 uni24D0 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.5x at 867,997 r 156|552
@@ -282,7 +270,6 @@ uni2C73 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extr
 uni2E0E extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.1x at 611,1606 r 96|298 ; 2.5x at 896,-216 r 102|254
 uniA7AD extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.2x at 246,690 r 54|172
 uniA7B2 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 464,28 r 12|31
-uniA7B4 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1204,1112 r 618|382
 uniA7B5.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.7x at 878,778 r 454|2116
 uniA7B7.sc extremes 3            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.4x at 349,259 r 412|1009 ; 1.9x at 1695,682 r 447|861 ; 1.7x at 56,344 r 464|787
 upsilon.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1010,748 r 234|132

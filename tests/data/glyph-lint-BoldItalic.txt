@@ -1,5 +1,4 @@
 # Known glyph_lint.py findings (glyph kind count); fixing one = deleting its line.
-X stub 1                         # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1074,163
 scedilla step 1                  # 2026-12-01 reweight (scripts/reweight.py): Regular α ρ φ ψ thick strokes to the references' range, Italic s 6 a; what follows in the bolds (Bold ψ wobble, Bold Italic s_p s_t wobbles from the stroker
 uni01B4.sc stub 1                # 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 908,797
 uni023A notch 1                  # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 453,287 75 px

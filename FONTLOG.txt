@@ -26,6 +26,48 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-11 The Bold Italic's Latin capitals redrawn onto clean nodes (phase 8, the core set by hand, batch 2)
+  The 17 Latin capitals listed by node_economy.py (B C D E F G J K L O Q R T
+  U X Y Z; A H I M N P S V W already clean with 0 off-structure nodes, S
+  faired by hand 2026-12-10) redrawn with scripts/redraw.py against the
+  Italic's counts, installed and marked drawn (proofs/2026-12/bi-core-caps-
+  2026-12-11.pdf).
+  - Smoother-tolerance options shown on proofs/2026-12/bi-core-caps-smoother-
+    2026-12-11.pdf: the designer took B (tol 2.5, 25 nodes, 0 off), G (2.9,
+    26 nodes, 2 off), and Z (2.2, 14 nodes, 0 off), and kept C at default
+    tol 2.0 (at 2.5 its lower-right curl thinned by 3.5 u). Recorded in
+    scripts/data/redraw-BoldItalic.json.
+  - Off-structure nodes (node_economy) 63 -> 19 in these 17 capitals (B E F
+    J K L T U X Z clear to 0); worst curvature jumps down (E 1.00 -> 0.01,
+    F 1.00 -> 0.07, O 1.00 -> 0.20, Q 1.25 -> 0.42, X 1.00 -> 0.24, Z 0.38
+    -> 0.00); Q's extreme finding and X's stub at 1074,163 gone.
+  - Followers (proofs/2026-12/bi-core-caps-followers-2026-12-11.pdf and
+    -stemlines-2026-12-11.pdf; 0 flagged in redraw_sweep.py, furthest 3.8 u
+    on ₲): ₭ (uni20AD) given its own Lines recipe (kip_bar in
+    data_bold_italic.py, added to ITALIC_BOLD_REBUILD; follow_bases' union
+    against redrawn K had split every serif bracket into non-smooth pieces;
+    advance 1660 -> 1627 matching K); Ɠ (uni0193) top-beak join aligned in
+    smooth_joins.JOINS at 1528,1450 (6-degree micro-wobble gone).
+  - Curls (proofs/2026-12/bi-core-caps-curls-2026-12-11.pdf, approved): the
+    designer spotted arm-to-curl kinks/dents on Ƙ (uni0198, above), ƙ.sc
+    (uni0199.sc, below), and Ƴ (uni01B3, above and below). Their hard-coded
+    curl directions in data_bold_italic.py were 8-9 degrees too steep for
+    Bold Italic's widened diagonal arms (51.6 vs K's 43.0, 68.5 vs Y's 58.9,
+    and Y's cut at 1100 sat 11 u above the straight arm's end at 1089);
+    matched to the arms (Ƙ y=1145 dir=43.0 lead=14, Ƴ y=1088 dir=58.9
+    lead=14; Ƴ advance 1365 -> 1342, wobble gone) and Ƙ/ƙ.sc line-to-curve
+    joins aligned in smooth_joins.JOINS (ƙ.sc curvature run gone).
+  - Ligature T_h: scripts/italic_ligatures.py keep_base sampled 96 points per
+    cubic regardless of span, missing points on redrawn T's 680-unit beak
+    bracket (7.1 u spacing > KEEP_NEAR=3); scaled sample count to chord length
+    (max(96, hypot)) so T_h keeps T's exact beak cubic without splitting it.
+  - Lists: glyph-lint 0 new, 1 gone (X stub 1); quality 3 new, 5 gone
+    (Q extreme 1, Ƴ wobble 1, ʋ.sc kink 1, Ɽ smooth 1 gone); curvature 0
+    new, 1 gone (ƙ.sc runs 1); curvature-extremes 7 new, 20 gone; stem-lines
+    8 new, 6 gone (X's 3 knees gone; Y's 6-degree bracket at 441,1261 with
+    Ƴ and ⅄); node-economy 7 new, 17 gone; 35 accepted glyphs accepted anew;
+    shaping baselines accepted (0 sequence changes; Ƴ -23, ₭ -33, +-1 kerning).
+
 2026-12-10 The Bold Italic's lowercase redrawn onto clean nodes (phase 8, the core set by hand, batch 1)
   The method of phase 5 (scripts/redraw.py, docs/claude/redraw.md) on the
   Bold Italic, the Italic as the node-count yardstick: the shape kept, the

@@ -49,9 +49,10 @@ JOINS = {
     "uni028B": [(778, 889)],
     # m kept drawn at adv 1745 (2026-12-04), inner arch 1 already smooth at 808,598
     "uni0442": [(770, 598)],
-    # ƙ.sc ƴ.sc: made from Ƙ Ƴ by enlarge() with O's stems, which moved a unit once the capital
-    # rounds were narrowed (ITALIC_BOLD_NARROWER, 2026-12-10): a kink, a wobble and a knee of 3-5 degrees
-    "uni0199.sc": [(811, 818), (946, 774)],
+    # Ƙ / ƙ.sc / ƴ.sc: Ƙ's curl dir matched to K's arm (43.0 deg, 2026-12-11)
+    # and its two arm-to-curl line/curve join nodes aligned smoothly
+    "uni0198": [(1162, 1145), (1274, 1104)],
+    "uni0199.sc": [(823, 829), (964, 791)],
     "uni01B4.sc": [(661, 906)],
     # ɯ (turned m): shifted +37 / +72 with widened m (adv 1745, 2026-12-04; were 900,286 and 1354,194)
     # (its one-way foot, 1426,194, gone with m redrawn onto clean nodes, 2026-12-10)
@@ -83,6 +84,10 @@ JOINS = {
     "uni043F": [(316, 690)],
     "uni1D43": [(422, 1046)],
     "uni1DA4": [(387, 615)],
+    # Ɠ: G's top beak curve into the hook (2026-12-11, after G redrawn onto
+    # clean nodes: short incoming handle turned 8 degrees off the hook's start,
+    # leaving a 6-degree micro-wobble at 1524,1442)
+    "uni0193": [(1528, 1450)],
 }
 # the Italic's, the same way (its node made smooth too): ɱ's hook, its
 # inner edge running into m's leg, a zero-length line stacked on the node

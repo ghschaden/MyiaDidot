@@ -188,7 +188,10 @@ def keep_base(glyph, base, dx=0):
             ax, ay = bc.points[bi].x + dx, bc.points[bi].y
             ex, ey = bspan[-1].x + dx, bspan[-1].y
             seg = [(p.x + dx, p.y, p.type, p.smooth) for p in bspan]
-            dense = _sample(_XY(ax, ay), [_XY(x, y) for x, y, _, _ in seg], 96)
+            # at least one sample every ~2 units so a long cubic (e.g. redrawn
+            # T's 680-unit beak bracket) never misses KEEP_NEAR between samples
+            n_dense = max(96, int(math.hypot(ex - ax, ey - ay)))
+            dense = _sample(_XY(ax, ay), [_XY(x, y) for x, y, _, _ in seg], n_dense)
             for contour in glyph.contours:
                 pts = contour.points
                 n = len(pts)

@@ -239,6 +239,7 @@ ITALIC_BOLD_REBUILD = {
     # than the letter: ₸'s 6-7 past T's arm (the rule 14), ₫'s 34 inside
     # đ's bowl (the rule: from its back)
     "uni20B8": "₸: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the line short of the arm's 14",
+    "uni20AD": "₭: its own recipe (ITALIC_BOLD_RECIPES); follow_bases union against redrawn K split K's serif brackets",
     "uni20AB": "₫: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the line inside the bowl",
     # ɭ ʈ (2026-11-26): the stem on l's and t's since step C, the curl ɽ's at
     # that weight; it strays from the Italic's small curl emboldened, so the
@@ -318,6 +319,14 @@ def dong_line(l, r):
     at the baseline, as the Italic's, 76 thick as it came out emboldened
     (emboldened whole it stood 34 inside the bowl and 19 past the foot)"""
     return 76, [(round(l), -332, round(r) + 7, -256)]
+
+
+def kip_bar(l, r):
+    """₭: the horizontal bar across K (read at 714), 75 thick as it came out
+    emboldened, 200 past the left stem and 265 past the right diagonal (matching
+    HEAD's bar endpoints 68..1210 in the unslanted frame; built from Bold Italic
+    K directly so K's redrawn serif brackets are not cut by follow_bases' union)"""
+    return 75, [(round(l) - 200, 677, round(r) + 265, 752)]
 
 
 def bitcoin_stubs(r):
@@ -689,8 +698,8 @@ ITALIC_BOLD_RECIPES = {
     # for 139 where the curl leaves the thin stem (a thickening there), 80
     # on top: at the stem's own thickness its top stood too tight and
     # closed the eye; no lead (on an upright stem a jog of 7 units)
-    "Ƙ": ("curl", "K", ("c", [(870, 1130, 10000, 10000)],  # (at 1150 a step, ƙ.sc's ledges)
-                        {"at": ("y", 1130, "last"), "dir": 51.6, "turn": "cw", **CURL_ARM, "lead": 14})),
+    "Ƙ": ("curl", "K", ("c", [(870, 1145, 10000, 10000)],
+                        {"at": ("y", 1145, "last"), "dir": 43.0, "turn": "cw", **CURL_ARM, "lead": 14})),
     # Ɓ Ɗ Ƥ: the Italic's recipe (the stem rising through the top serif and
     # curling over to the left), the serif cut from 1290 a unit inside the
     # stem's left edge, 290 here (266 once spaced): the Italic's cut at 300
@@ -735,6 +744,7 @@ ITALIC_BOLD_RECIPES = {
     "₡": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), colon_slashes)),
     "₿": ("lines", "B", Lines("B", ((1300, 0, 1),), bitcoin_stubs)),
     "₸": ("lines", "T", Lines("T", ((1425, 0, 0), (1425, -1, 1)), tenge_line)),
+    "₭": ("lines", "K", Lines("K", ((714, 0, 0), (714, -1, 1)), kip_bar)),
     "₫": ("lines", "dcroat", Lines("dcroat", ((None, 0, 0), (20, -1, 1)), dong_line, frame="x")),
     # ₴: Ƨ (the Bold Italic's S mirrored) with its bars standing out on
     # both sides: the S's outer edges at the bars are 158 and 210 on the
@@ -751,8 +761,8 @@ ITALIC_BOLD_RECIPES = {
     "ɦ.sc": ("curl", "h.sc", Stroke("h.sc", 880, hook_h_stem_top_sc, pick=0)),
     "Ʋ": ("curl", "U", ("c", [(950, 1200, 10000, 10000)],
                         {"at": ("y", 1200, "last"), "dir": 90, "turn": "ccw", **CURL_ARM, "t": (100, 80)})),
-    "Ƴ": ("curl", "Y", ("c", [(800, 1100, 10000, 10000)],
-                        {"at": ("y", 1100, "last"), "dir": 68.5, "turn": "cw", **CURL_ARM, "lead": 14})),
+    "Ƴ": ("curl", "Y", ("c", [(800, 1088, 10000, 10000)],
+                        {"at": ("y", 1088, "last"), "dir": 58.9, "turn": "cw", **CURL_ARM, "lead": 14})),
     # ƴ (and ʋ before): the thick right stroke (246, 251) curling over; it ends upright,
     # as thick, so it ends in a round cap touching both its edges ("end";
     # 90 left 60 units of the end's face standing beside it; half the

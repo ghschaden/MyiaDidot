@@ -1,28 +1,18 @@
 # Known scripts/quality/node_economy.py findings (glyph kind count); fixing one = deleting its line.
-B off 3                          # baseline: 1157,94; 1382,414; 1382,1349
-C off 7                          # baseline: 187,508; 488,396; 540,-5; 551,826; 884,1451; 888,1367; 1294,313
-D off 5                          # baseline: 964,10; 1184,62; 1234,1423; 1392,1396; 1690,855
-E off 3                          # baseline: 861,632; 981,849; 1064,173
-F off 2                          # baseline: 859,632; 979,849
-G off 6                          # Bold Italic G narrowed to 1688 and Ɠ remade from it (2026-12-10): G off 7 to 6, Ǥ offset 11.4 to 7.5, G/Ɠ curvature runs, G smooth and Ɠ wobble mended, golden advances: 184,497; 458,9; 476,402; 546,83
-J off 2                          # baseline: -13,230; 398,303
-K off 1                          # baseline: 1591,1319
-L off 1                          # baseline: 1064,173
+C off 3                          # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 868,1451; 880,1367; 1243,314
+D off 2                          # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 1184,62; 1392,1396
+G off 2                          # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 458,9; 1168,1367
 Lambda off 3                     # baseline: 390,147; 395,207; 426,89
-O off 9                          # Bold Italic O narrower (ITALIC_BOLD_NARROWER): O off 10 to 9: 185,491; 221,280; 478,377; 698,1398; 784,1298; 1003,119; 1087,29; 1314,1017; 1571,1117
+O off 6                          # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 221,280; 698,1398; 784,1298; 1003,11
 Omegagreek off 2                 # baseline: 256,747; 552,651
 Phi off 4                        # baseline: 147,602; 351,1024; 1466,379; 1673,788
 Psi off 4                        # baseline: 248,730; 656,1021; 1393,660; 1762,817
-Q off 9                          # baseline: 188,502; 476,245; 494,6; 709,1397; 787,1295; 799,-99; 1352,1022; 1612,1116; 1650,872
-R off 4                          # baseline: 895,171; 973,563; 1230,411; 1317,1347
+Q off 4                          # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 699,1397; 780,1295; 1087,-225; 1570,
+R off 1                          # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 1317,1347
 Sigma off 1                      # baseline: 1298,308
-T off 2                          # baseline: 363,1041; 504,1226
 Theta off 3                      # baseline: 148,501; 432,484; 1464,872
-U off 1                          # baseline: 224,356
 Upsilon off 1                    # baseline: 645,843
-X off 2                          # baseline: 1044,75; 1078,156
-Y off 2                          # baseline: 1190,1134; 1205,1337
-Z off 4                          # baseline: 459,1190; 587,1300; 909,99; 1015,167
+Y off 1                          # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 412,1348
 alpha off 7                      # baseline: 41,273; 315,258; 708,804; 818,653; 989,526; 1125,703; 1162,777
 ampersand off 7                  # baseline: 105,264; 412,200; 465,523; 1327,831; 1355,771; 1427,774; 1648,750
 asterisk off 9                   # baseline: 509,888; 597,1151; 604,788; 653,715; 840,958; 847,1226; 897,1150; 908,787; 997,888
