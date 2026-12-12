@@ -4,7 +4,6 @@ import math
 from copy import deepcopy
 from pathlib import Path
 
-import ufoLib2
 from ufoLib2.objects import Point
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -138,13 +137,13 @@ def _finish_geometry(glyph, region):
 
 
 def finish(font):
-    """Build ɽ from the final r body and the corresponding roman hook.
+    """Build ɽ from the final r body and the unified Didot retroflex hook.
 
-    The Regular/Bold hooks supply the U turn and rounded upright terminal
-    requested for the italics. Calibrate their width to r's actual stem,
-    then shear them by this font's slant; keep the roman depth and hairline
-    thickness. The body follows r exactly. Only outlines are replaced:
-    ɽ keeps its own advance, anchors and glyph metadata.
+    Uses the same continuous left-tapering Didot retroflex hook as ɖ ɳ ɭ ʈ ɻ
+    (depth -402, slimming smoothly down the left edge of r's stem to its
+    turning point, ending in the Didot teardrop ball). The body follows r
+    exactly. Only outlines are replaced: ɽ keeps its own advance, anchors
+    and glyph metadata.
     """
     if font.info.styleName not in ("Italic", "Bold Italic") or "uni027D" not in font:
         return
@@ -155,32 +154,84 @@ def finish(font):
     if len(inner) != 1 or len(outer) != 1 or inner[0] >= outer[0]:
         raise ValueError("r's stem landmarks changed; review the retroflex hook")
     a, b = inner[0], outer[0]
-    roman_style = "Regular" if font.info.styleName == "Italic" else "Bold"
-    roman = ufoLib2.Font.open(ROOT / f"sources/MyiaDidot-{roman_style}.ufo")
-    source = roman["uni027D"].contours[0].points
-    starts = [i for i, p in enumerate(source) if p.type and -125 <= p.y <= -110]
-    # (the Bold's hook joins at 56: cut above its taller foot serif, make_bold.rederive)
-    ends = [i for i, p in enumerate(source) if p.type == "curve" and 40 <= p.y <= 60]
-    if len(starts) != 1 or len(ends) != 1 or starts[0] <= ends[0]:
-        raise ValueError("roman retroflex hook landmarks changed; review the transplant")
-    start, end = starts[0], ends[0]
-    hook = deepcopy(source[start:] + source[:end + 1])
     slope = math.tan(math.radians(-font.info.italicAngle))
-    left, right = source[end].x, source[start].x
-    origin = points[b].x - slope * points[b].y
-    scale = (points[a].x - slope * points[a].y - origin) / (right - left)
-    for p in hook:
-        p.x = round(origin + (p.x - left) * scale + slope * p.y)
-    # Ease the stem into its slanted continuation with the existing
+    l_up = points[b].x - slope * points[b].y
+    r_up = points[a].x - slope * points[a].y
+    sy = 402 / 420
+    # Match r's exact outer-left stem line (points[b] -> points[b + 1]) so the
+    # taper leaves the stem with zero corner or bend.
+    stem_top = points[b + 1]
+    k_l = (stem_top.x - points[b].x) / (stem_top.y - points[b].y)
+    if font.info.styleName == "Italic":
+        x_bot = r_up + 127.0
+        x_h1 = l_up + (x_bot - l_up) * 0.40
+        y_end = round(48 * sy)
+        y_h2 = round(-246 * sy)
+        raw = [
+            (r_up, -119 * sy, "curve", True),
+            (r_up, -268 * sy, None, False),
+            (r_up + 20, -374 * sy, None, False),
+            (r_up + 110, -374 * sy, "curve", True),
+            (r_up + 172, -374 * sy, None, False),
+            (r_up + 196, -333 * sy, None, False),
+            (r_up + 196, -279 * sy, "curve", True),
+            (r_up + 196, -262 * sy, None, False),
+            (r_up + 191, -230 * sy, None, False),
+            (r_up + 186, -208 * sy, "curve", True),
+            (r_up + 181, -187 * sy, None, False),
+            (r_up + 177, -160 * sy, None, False),
+            (r_up + 177, -144 * sy, "curve", True),
+            (r_up + 177, -92 * sy, None, False),
+            (r_up + 210, -69 * sy, None, False),
+            (r_up + 253, -69 * sy, "curve", True),
+            (r_up + 305, -69 * sy, None, False),
+            (r_up + 352, -108 * sy, None, False),
+            (r_up + 352, -195 * sy, "curve", True),
+            (r_up + 352, -332 * sy, None, False),
+            (r_up + 245, -420 * sy, None, False),
+            (x_bot, -420 * sy, "curve", True),
+            (x_h1, -420 * sy, None, False),
+        ]
+    else:
+        x_bot = r_up + 87.0
+        x_h1 = l_up + (x_bot - l_up) * 0.50
+        y_end = round(56 * sy)
+        y_h2 = round(-242 * sy)
+        raw = [
+            (r_up, -115 * sy, "curve", True),
+            (r_up, -265 * sy, None, False),
+            (r_up, -366 * sy, None, False),
+            (r_up + 69, -366 * sy, "curve", True),
+            (r_up + 136, -366 * sy, None, False),
+            (r_up + 162, -330 * sy, None, False),
+            (r_up + 162, -283 * sy, "curve", True),
+            (r_up + 162, -264 * sy, None, False),
+            (r_up + 159, -240 * sy, None, False),
+            (r_up + 149, -203 * sy, "curve", True),
+            (r_up + 139, -166 * sy, None, False),
+            (r_up + 137, -148 * sy, None, False),
+            (r_up + 137, -130 * sy, "curve", True),
+            (r_up + 137, -72 * sy, None, False),
+            (r_up + 180, -46 * sy, None, False),
+            (r_up + 236, -46 * sy, "curve", True),
+            (r_up + 305, -46 * sy, None, False),
+            (r_up + 366, -90 * sy, None, False),
+            (r_up + 366, -188 * sy, "curve", True),
+            (r_up + 366, -329 * sy, None, False),
+            (r_up + 195, -420 * sy, None, False),
+            (x_bot, -420 * sy, "curve", True),
+            (x_h1, -420 * sy, None, False),
+        ]
+    hook = [Point(round(x + slope * y), round(y), ptype, smooth) for x, y, ptype, smooth in raw]
+    hook.append(Point(round(points[b].x + k_l * y_h2), y_h2, None, False))
+    hook.append(Point(round(points[b].x + k_l * y_end), y_end, "curve", True))
+    # Ease the inner stem into its slanted continuation with the existing
     # shoulder tangent, avoiding a new corner at the attachment height.
     node, incoming = points[a], points[a - 1]
     target = hook[0]
     handles = [Point(round(node.x + (node.x - incoming.x) * .35),
                      round(node.y + (node.y - incoming.y) * .35)),
                Point(round(target.x + slope * 80), target.y + 80)]
-    target.type, target.smooth = "curve", True
-    hook[-1].x, hook[-1].y = points[b].x, points[b].y
-    hook[-1].smooth = True
     points[a + 1:b + 1] = handles + hook
     glyph = font["uni027D"]
     glyph.clearContours()

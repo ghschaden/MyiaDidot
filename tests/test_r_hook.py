@@ -41,7 +41,7 @@ def test_r_hook_matches_body_and_preserves_metadata(style):
     assert glyph.anchors == before.anchors
     assert glyph.lib == before.lib
     assert glyph.unicodes == before.unicodes
-    assert min(p.y for c in glyph.contours for p in c.points) == -420
+    assert min(p.y for c in glyph.contours for p in c.points) == -402
     # The entire body above the attachment and its outer stem are the
     # final r's actual points; this also checks propagation of its shoulder.
     body, hook = font["r"].contours[0].points, glyph.contours[0].points

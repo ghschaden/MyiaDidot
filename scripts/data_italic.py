@@ -347,30 +347,35 @@ def hook_y_arm(l, r, l2, r2, t):
               (0, 0), (1, 1, 0, 0))])
 
 
-def retroflex_didot_italic(l, r, t, y_cut=260, cut_l=-100, cut_r=130):
-    """ɖ / ɳ (T12, 2026-12-12): Regular's exact continuous one-way Didot
-    retroflex hook scaled to depth -402 (straight stem down to y=+46, then one
-    strictly convex cubic slimming continuously to its slimmest 44 u right at
-    the bottom turning point y=-402, ending in a Didot teardrop ball)."""
+def retroflex_didot_italic(l, r, t, y_cut=260, cut_l=-100, cut_r=130, depth=402,
+                           sx=1.0, y_exit_lo=-10000, y_exit_hi=450, cut_right=10000):
+    """Retroflex family (2026-12-12): Regular's exact continuous one-way Didot
+    retroflex hook scaled to `depth` (straight stem down to y=+48*sy, then one
+    strictly convex cubic slimming continuously to its slimmest right at the
+    bottom turning point y=-depth, ending in a Didot teardrop ball)."""
     y_top = y_cut + 10
-    sy = 402 / 420
-    x_bot = round(r + 127, 1)
+    sy = depth / 420
+    x_bot = round(r + 127 * sx, 1)
     x_h1 = round(l + (x_bot - l) * 0.40, 1)
     poly = [
         (l, y_top),
         (r, y_top),
         (r, round(-119 * sy, 1)),
-        ((r, round(-268 * sy, 1)), (round(r + 20, 1), round(-374 * sy, 1)), (round(r + 110, 1), round(-374 * sy, 1))),
-        ((round(r + 172, 1), round(-374 * sy, 1)), (round(r + 196, 1), round(-333 * sy, 1)), (round(r + 196, 1), round(-279 * sy, 1))),
-        ((round(r + 196, 1), round(-262 * sy, 1)), (round(r + 191, 1), round(-230 * sy, 1)), (round(r + 186, 1), round(-208 * sy, 1))),
-        ((round(r + 181, 1), round(-187 * sy, 1)), (round(r + 177, 1), round(-160 * sy, 1)), (round(r + 177, 1), round(-144 * sy, 1))),
-        ((round(r + 177, 1), round(-92 * sy, 1)), (round(r + 210, 1), round(-69 * sy, 1)), (round(r + 253, 1), round(-69 * sy, 1))),
-        ((round(r + 305, 1), round(-69 * sy, 1)), (round(r + 352, 1), round(-108 * sy, 1)), (round(r + 352, 1), round(-195 * sy, 1))),
-        ((round(r + 352, 1), round(-332 * sy, 1)), (round(r + 245, 1), round(-420 * sy, 1)), (x_bot, round(-420 * sy, 1))),
+        ((r, round(-268 * sy, 1)), (round(r + 20 * sx, 1), round(-374 * sy, 1)), (round(r + 110 * sx, 1), round(-374 * sy, 1))),
+        ((round(r + 172 * sx, 1), round(-374 * sy, 1)), (round(r + 196 * sx, 1), round(-333 * sy, 1)), (round(r + 196 * sx, 1), round(-279 * sy, 1))),
+        ((round(r + 196 * sx, 1), round(-262 * sy, 1)), (round(r + 191 * sx, 1), round(-230 * sy, 1)), (round(r + 186 * sx, 1), round(-208 * sy, 1))),
+        ((round(r + 181 * sx, 1), round(-187 * sy, 1)), (round(r + 177 * sx, 1), round(-160 * sy, 1)), (round(r + 177 * sx, 1), round(-144 * sy, 1))),
+        ((round(r + 177 * sx, 1), round(-92 * sy, 1)), (round(r + 210 * sx, 1), round(-69 * sy, 1)), (round(r + 253 * sx, 1), round(-69 * sy, 1))),
+        ((round(r + 305 * sx, 1), round(-69 * sy, 1)), (round(r + 352 * sx, 1), round(-108 * sy, 1)), (round(r + 352 * sx, 1), round(-195 * sy, 1))),
+        ((round(r + 352 * sx, 1), round(-332 * sy, 1)), (round(r + 245 * sx, 1), round(-420 * sy, 1)), (x_bot, round(-420 * sy, 1))),
         ((x_h1, round(-420 * sy, 1)), (l, round(-246 * sy, 1)), (l, round(48 * sy, 1))),
     ]
     c_stem = (l + r) / 2
-    cuts = [(c_stem + cut_l, -10000, 10000, y_cut), (c_stem + cut_r, -10000, 10000, 450)]
+    x0 = -10000 if cut_l <= -10000 else c_stem + cut_l
+    x1 = 10000 if cut_right >= 10000 else c_stem + cut_right
+    cuts = [(x0, -10000, x1, y_cut)]
+    if cut_r < 10000:
+        cuts.append((c_stem + cut_r, y_exit_lo, 10000, y_exit_hi))
     return (cuts, [("poly", poly, (0, 0), (1, 1, 0, 0))])
 
 
@@ -876,7 +881,7 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # scale, no ball; it ran 200 below the line into a small hook
                   "Ɲ": ("attach", "N", Stroke("N", 300, hook_n_stem, pick=0)),
                   # (the ball half the stem, flush with the curl's end, as Ɽ's)
-                  "Ʈ": ("attach", "T", Tail("T", 300, 200, ((-BIG, -BIG, BIG, 150),), frame="c", **CAP_TAIL)),
+                  "Ʈ": ("attach", "T", Stroke("T", 200, partial(retroflex_didot_italic, y_cut=150, cut_l=-10000, cut_r=10000, depth=402, sx=1.0), pick=0, frame="c")),
                   # the stem (below its swell, without the exit stroke) going on
                   # below the baseline and curling right, as ɭ ɽ ʈ (the bowl kept
                   # joined)
@@ -886,29 +891,19 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # (an even downstroke instead was tried: heavier than ɭ ɳ,
                   # a larger curl, 74 wider)
                   "ɖ": ("attach", "d", Stroke("d", 260, partial(retroflex_didot_italic, y_cut=260, cut_l=-100, cut_r=130), pick=1, frame="x")),
-                  # (ɭ ʈ: the stem l's and t's, the cut on its right edge; step
-                  # C's copied 140 at 116's ball, 58, 2026-11-26; at 116 the stem
-                  # had stood 25 thinner below 350. Read since 2026-11-29)
-                  "ɭ": ("attach", "l", Tail("l", 400, 350, ((-BIG, -BIG, BIG, 300), (83, -BIG, BIG, 600)),
-                                            r=(175, 100), th=40, start=TAIL_START, sweep=165)),
+                  # ɭ ʈ ɻ Ʈ Ɽ ʈ.sc ɽ.sc (2026-12-12): unified with ɖ / ɳ on the
+                  # continuous left-tapering Didot retroflex hook
+                  "ɭ": ("attach", "l", Stroke("l", 350, partial(retroflex_didot_italic, y_cut=305, cut_l=-10000, cut_r=95, y_exit_hi=600), pick=0, frame="x")),
                   # the tail on the stem (its foot serif cut away), as ɽ's
-                  "Ɽ": ("attach", "R", Tail("R", 300, 160, ((-BIG, -BIG, 407, 120),), frame="c", **CAP_TAIL)),
+                  "Ɽ": ("attach", "R", Stroke("R", 200, partial(retroflex_didot_italic, y_cut=150, cut_l=-10000, cut_r=10000, cut_right=407, depth=402, sx=1.0), pick=0, frame="c")),
                   "ɳ": ("attach", "n", Stroke("n", 260, partial(retroflex_didot_italic, y_cut=260, cut_l=-140, cut_r=140), pick=1, frame="x")),
                   "ɽ": ("attach", "r", Tail("r", 100, 100, (), **LOWER_TAIL)),
                   # ɽ.sc ʈ.sc: the tail on the stem (its foot serif cut away),
-                  # as Ɽ's and Ʈ's at the small caps' size: the hook recipe
-                  # took the Italic's ȷ, a swash, and ran it out along the baseline
-                  "ɽ.sc": ("attach", "r.sc", Tail("r.sc", 150, 150, ((-BIG, -BIG, 380.5, 110),), frame="s", **SC_TAIL)),
-                  "ʈ.sc": ("attach", "t.sc", Tail("t.sc", 150, 150, ((-BIG, -BIG, BIG, 110),), frame="s", **SC_TAIL)),
-                  # ɻ: ɹ's stem run on below the baseline at its own width and
-                  # curled right, both edges straight on from the stem's at the
-                  # cut (273-415 upright; this frame is that plus 136.5, a line
-                  # here 1.173 as thick there): 121, the radii and ball with it.
-                  # Was 110 with the left edge tapered into it (2026-11-25, a step
-                  # on the downstroke); the designer, 2026-11-26: the left edge
-                  # straight, the hook rounder, as the Bold Italic's
-                  "ɻ": ("attach", "uni0279", Tail("uni0279", 250, 250, ((-55.5, -BIG, BIG, 200), (81, 200, BIG, 400)),
-                                                   pick=1, r=(132, 116), th=40, start=TAIL_START)),
+                  # at the small caps' depth (-360, matching Regular & Bold)
+                  "ɽ.sc": ("attach", "r.sc", Stroke("r.sc", 150, partial(retroflex_didot_italic, y_cut=120, cut_l=-10000, cut_r=10000, cut_right=350, depth=360, sx=0.86), pick=0, frame="s")),
+                  "ʈ.sc": ("attach", "t.sc", Stroke("t.sc", 150, partial(retroflex_didot_italic, y_cut=120, cut_l=-10000, cut_r=10000, depth=360, sx=0.86), pick=0, frame="s")),
+                  # ɻ: ɹ's stem run on below the baseline with the unified Didot retroflex hook
+                  "ɻ": ("attach", "uni0279", Stroke("uni0279", 250, partial(retroflex_didot_italic, y_cut=250, cut_l=-80, cut_r=85, y_exit_lo=200, y_exit_hi=450), pick=1, frame="x")),
                   # the last stem or leg running on below the baseline (the
                   # exit stroke cut away) and curling to the left: Tail bands
                   # (recipe_bands, family 2, 2026-11-29), the leg's centre and
@@ -984,7 +979,7 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   "ʋ": ("curl", "u", ("x", [(700, 700, BIG, BIG)],
                                       {"at": ("y", 700, "last"), "dir": 90, "turn": "ccw", "r": (120, 110),
                                        "sweep": 200, "ball": None, "t": (120, 42), "edges": True})),
-                  "ʈ": ("attach", "t", Tail("t", 400, 350, ((-BIG, -BIG, BIG, 300), (83, -BIG, BIG, 600)), **LOWER_TAIL)),
+                  "ʈ": ("attach", "t", Stroke("t", 350, partial(retroflex_didot_italic, y_cut=305, cut_l=-10000, cut_r=95, y_exit_hi=600), pick=0, frame="x")),
                   # the left stem curling over to the left, as on Ɓ; W's right arm to the right
                   "Ɦ": ("curl", "H", Stroke("H", 1280, hook_stem_top_whole, pick=0)),
                   # w's hairline arm (its ball cut away) rising straight to the
@@ -1206,7 +1201,7 @@ ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
                        "uni1D4B": (0, -46),
                        "uni02BC": (-145, 145), "uni02BB": (-130, 130),
                        "uni0260": (0, -380), "uni0282": (-265, 0), "uni0290": (0, -275), "uni0283": (-215, -135),
-                       "uni01AC": (5, 0), "uni027B": (0, -194), "uni04B7": (0, -145), "uni049B": (0, -125),
+                       "uni01AC": (5, 0), "uni027B": (0, -194), "uni0288": (0, -128), "uni04B7": (0, -145), "uni049B": (0, -125),
                        "uni0187": (0, -165), "uni04A3": (0, -145), "uni01B3": (0, -40), "uni01AD": (0, -105),
                        "uni026B": (60, 60),
                        "uni026E": (0, -85), "uni0284": (-130, 0), "uni0198": (0, -180), "uni0273": (0, -130),

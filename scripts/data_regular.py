@@ -274,14 +274,8 @@ RECIPES = [
     ("ɱ", "hook", "m", ("x", "down-left", "last", 48, 160, 160)),
     ("Ƒ", "hook", "F", ("c", "down-left", "first", 52, 200, 200)),
     ("ʈ", "hook", "t", ("x", "down-right", "first", 290, 20, 400)),
-    # Ʈ: the stem thinning below the baseline into a light hook to the right
-    # (as Charis and Libertinus; ȷ's tail scaled to the capital stem is heavy)
-    ("Ʈ", "attach", "T", ("c", [(-BIG, -BIG, BIG, 400)],
-                          [("poly", [(708, 401), (916, 401), ((916, 213), (890, 26), (838, -162)),
-                                     (708, -162)], (0, 0), (1, 1, 0, 0)),
-                           ("curl", {"at": ("pt", 773, -150, 130), "dir": 270, "turn": "ccw",
-                                     "r": (170, 140), "sweep": 170, "ball": None, "t": (130, 44)},
-                            (0, 0), (1, 1, 0, 0))])),
+    # Ʈ (2026-12-12): unified with Ɽ on the Didot retroflex hook
+    ("Ʈ", "hook", "T", ("c", "down-right", "first", 52, 200, 200)),
     ("ɖ", "hook", "d", ("x", "down-right", "last", 48, 0, 200)),
     ("Ɖ", "alias", "Eth", None),
     ("ɭ", "hook", "l", ("x", "down-right", "first", 48, 160, 160)),
@@ -578,14 +572,8 @@ RECIPES = [
     ("ɺ", "attach", "uni0279", ("x", [(330, 700, 820, BIG)],
                                 [("rect", (494, 650, 658, 1400), (0, 0), (1, 1, 0, 0)),
                                  ("r", (-BIG, 700, 390, BIG), (0, 0), (1, 1, 268, 628))])),
-    # ɻ: ɹ's stem runs on below the baseline at its full width and hooks to
-    # the right (the arm stays)
-    # ɻ: its own ball: at its stem's size it fills the tail's counter in the Bold
-    ("ɻ", "attach", "uni0279", ("x", [(494, -BIG, BIG, 60)],
-                                [("line", ((576, 80), (576, -250), 164), (0, 0), (1, 1, 0, 0)),
-                                 ("curl", {"at": ("pt", 576, -250, 164), "dir": 270, "turn": "ccw",
-                                           "r": (140, 120), "sweep": 150, "ball": 66,
-                                           "t": (164, 52)}, (0, 0), (1, 1, 0, 0))])),
+    # ɻ (2026-12-12): unified with ɖ ɳ ɭ ʈ ɽ on the Didot retroflex hook
+    ("ɻ", "hook", "uni0279", ("x", "down-right", "last", 48, 0, 200)),
     # ɾ: r's stem and foot slab under f's hook brought down onto the
     # x-height, f taken from above its crossbar (884) where its stem still
     # runs straight (its curve begins at 954; f's stem 4 right of r's): no
@@ -787,7 +775,7 @@ RECIPES = [
 # a hole in ƴaƴa) but +160, its ball clear of the a (chosen from renders).
 # ɾ: none since it keeps r's foot slab (2026-11-04; -120 for the cut foot).
 SPACING = {
-    "ɗ": (0, -270), "ɖ": (0, -175), "ɭ": (0, -205), "ɳ": (0, -195), "ɠ": (0, -305), "ʐ": (0, -440),
+    "ɗ": (0, -270), "ɖ": (0, -175), "ɭ": (0, -205), "ɳ": (0, -195), "ɻ": (0, -180), "ɠ": (0, -305), "ʐ": (0, -440),
     "ʈ": (0, -130), "ƭ": (0, -140), "ʄ": (0, -195), "ʝ": (0, -110), "ʑ": (0, -125), "ɕ": (0, -75),
     "ɚ": (0, -110), "ʂ": (-55, 0), "ʃ": (-145, -140), "ʒ": (145, 0), "ƴ": (0, 125),
     "Ɓ": (340, 0), "Ɗ": (340, 0), "Ƥ": (340, 0), "Ɦ": (340, 0), "Ƭ": (-235, 0), "Ƈ": (0, -125), "ƈ.sc": (0, -85), "Ƙ": (0, -105),

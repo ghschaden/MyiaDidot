@@ -26,6 +26,33 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-12 Retroflex hook family unification across all four styles
+  - Unified the vertical-stem retroflex hook family across Regular, Bold,
+    Italic, and Bold Italic so every vertical-stem retroflex letter shares the
+    continuous Didot retroflex hook established for ɖ and ɳ in T12:
+    * Italic & Bold Italic (ɭ ʈ ɻ ɽ Ʈ Ɽ ʈ.sc ɽ.sc; approved on
+      proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): generalized
+      retroflex_didot_italic (scripts/data_italic.py) and retroflex_taper_bi
+      (scripts/data_bold_italic.py) and switched Ʈ ɭ Ɽ ɻ ʈ (depth -402) and
+      ʈ.sc ɽ.sc (depth -360, sx=0.86) from Tail to Stroke; updated
+      scripts/r_hook.py:finish so ɽ attaches the unified -402 left-tapering
+      hook tangent to r's outer stem while keeping r's rounded shoulder;
+      added ITALIC_SIDEBEARINGS["uni0288"] = (0, -128) (w=602 Italic / 689
+      Bold Italic); retired stale Bold Italic uni0288.sc drawn override and
+      obsolete ITALIC_BOLD_SMOOTH_CURVES / ITALIC_BOLD_JOINS entries; updated
+      tests/test_r_hook.py for depth -402.
+    * Regular & Bold (Ʈ ɻ; approved on
+      proofs/2026-12/retroflex-family-r2-2026-12-12.pdf): switched Regular Ʈ
+      and ɻ in scripts/data_regular.py from attach curls to standard roman
+      "hook" ops matching Ɽ and ɖ (depth -420; SPACING["ɻ"] = (0, -180)),
+      removed uni027B from BOLD_REBUILD / BOLD_RECIPES in scripts/data_bold.py,
+      and retired stale Bold uni01AE drawn override so Bold rederives both
+      natively.
+    * Cleared pre-existing glyph-lint stubs (Regular ɻ, Bold Italic ɽ.sc Ɽ),
+      Bold ɻ width outlier, Bold Italic ɭ curvature run, and Bold Italic ɻ
+      wobble / ɽ.sc ʈ.sc kinks; refreshed affected baselines and accepted
+      glyph records across Bold, Italic, and Bold Italic.
+
 2026-12-12 T12: Forms against the references (scripts/quality/reference_sides.py)
   - Full four-style triage reviewed on proofs/2026-12/t12-reference-sides-review-2026-12-12.pdf
     and recipe mends approved across five proof rounds (t12-mends-trial, r2, r3,

@@ -4,7 +4,7 @@
 	<advance width="1334"/>
 	<outline>
 		<contour>
-			<point x="496" y="200" type="line"/>
+			<point x="485" y="160" type="line"/>
 			<point x="792" y="1307" type="line" smooth="yes"/>
 			<point x="801" y="1341"/>
 			<point x="796" y="1365"/>
@@ -35,34 +35,40 @@
 			<point x="982" y="1345"/>
 			<point x="972" y="1307" type="curve" smooth="yes"/>
 			<point x="663" y="150" type="line"/>
-			<point x="581" y="-148" type="line" smooth="yes"/>
-			<point x="577" y="-162"/>
-			<point x="575" y="-174"/>
-			<point x="575" y="-185" type="curve" smooth="yes"/>
-			<point x="575" y="-219"/>
-			<point x="590" y="-243"/>
-			<point x="616" y="-243" type="curve" smooth="yes"/>
-			<point x="647" y="-243"/>
-			<point x="682" y="-207"/>
-			<point x="697" y="-160" type="curve"/>
-			<point x="698" y="-158"/>
-			<point x="699" y="-156"/>
-			<point x="699" y="-154" type="curve" smooth="yes"/>
-			<point x="713" y="-104"/>
-			<point x="764" y="-64"/>
-			<point x="814" y="-64" type="curve" smooth="yes"/>
-			<point x="864" y="-64"/>
-			<point x="893" y="-104"/>
-			<point x="879" y="-154" type="curve" smooth="yes"/>
-			<point x="877" y="-161"/>
-			<point x="875" y="-167"/>
-			<point x="872" y="-174" type="curve"/>
-			<point x="833" y="-249"/>
-			<point x="719" y="-307"/>
-			<point x="599" y="-307" type="curve" smooth="yes"/>
-			<point x="466" y="-307"/>
-			<point x="378" y="-237"/>
-			<point x="401" y="-150" type="curve" smooth="yes"/>
+			<point x="591" y="-114" type="line" smooth="yes"/>
+			<point x="574" y="-175"/>
+			<point x="564" y="-228"/>
+			<point x="564" y="-269" type="curve" smooth="yes"/>
+			<point x="564" y="-325"/>
+			<point x="583" y="-358"/>
+			<point x="635" y="-358" type="curve" smooth="yes"/>
+			<point x="697" y="-358"/>
+			<point x="732" y="-319"/>
+			<point x="745" y="-267" type="curve" smooth="yes"/>
+			<point x="749" y="-251"/>
+			<point x="754" y="-220"/>
+			<point x="754" y="-199" type="curve" smooth="yes"/>
+			<point x="754" y="-179"/>
+			<point x="757" y="-153"/>
+			<point x="761" y="-138" type="curve" smooth="yes"/>
+			<point x="775" y="-88"/>
+			<point x="814" y="-66"/>
+			<point x="857" y="-66" type="curve" smooth="yes"/>
+			<point x="898" y="-66"/>
+			<point x="930" y="-89"/>
+			<point x="930" y="-141" type="curve" smooth="yes"/>
+			<point x="930" y="-154"/>
+			<point x="928" y="-169"/>
+			<point x="923" y="-187" type="curve" smooth="yes"/>
+			<point x="887" y="-317"/>
+			<point x="758" y="-402"/>
+			<point x="640" y="-402" type="curve" smooth="yes"/>
+			<point x="503" y="-402"/>
+			<point x="425" y="-310"/>
+			<point x="425" y="-148" type="curve" smooth="yes"/>
+			<point x="425" y="-92"/>
+			<point x="435" y="-27"/>
+			<point x="454" y="46" type="curve" smooth="yes"/>
 		</contour>
 	</outline>
 	<anchor name="DotBelow" x="529" y="-20"/>
@@ -74,11 +80,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-29</string>
+				<string>2026-12-12</string>
 				<key>glyph</key>
-				<string>3d935ceb4951</string>
+				<string>62e253073e2a</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-tails-measured-2026-11-29.pdf</string>
+				<string>proofs/2026-12/retroflex-family-trial-2026-12-12.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

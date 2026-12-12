@@ -126,7 +126,6 @@ BOLD_REBUILD = {
     "uni029D": "ʝ: its own recipe (BOLD_RECIPES) on Bold j with rounded ball (Regular line clips ball and stops short)",
     # out of BOLD_KEEP_WHOLE (2026-12-06): their own recipes at the Bold's weight
     "uni0284": "ʄ: its own recipe (BOLD_RECIPES), the hook on the Bold's ɟ",
-    "uni027B": "ɻ: its own recipe (BOLD_RECIPES), the Bold ɹ's stem run on into a round end",
     "uni01B3": "Ƴ: its own recipe (BOLD_RECIPES), the curl leaving the Bold Y's arm in line",
     "uni0193": "Ɠ: its own recipe (BOLD_RECIPES), rising flush off Bold G's upper-right spur",
     "uni0188": "ƈ: its own recipe (BOLD_RECIPES), rising off Bold c's top arch to match Ɠ",
@@ -296,14 +295,6 @@ BOLD_RECIPES = {
     # ʄ (2026-12-06): the Regular's hook on the Bold's ɟ, cut a little
     # lower: at 830 a one-unit sliver of ɟ's top serif stayed beside the stem
     "ʄ": ("hook", "ɟ", ("x", "up-right", "first", 828, 300, 0)),
-    # ɻ (2026-12-06): ɹ's stem (492-753 here) run on at its full width and
-    # curled right, a round end touching both edges (a ball joined to the
-    # ring left a 6-9 degree step; the designer: "balls have steps")
-    "ɻ": ("attach", "uni0279", ("x", [(492, -10000, 10000, 60)],
-                                [("line", ((622.5, 80), (622.5, -250), 261), (0, 0), (1, 1, 0, 0)),
-                                 ("curl", {"at": ("pt", 622.5, -250, 261), "dir": 270, "turn": "ccw",
-                                           "r": (190, 220), "sweep": 160, "ball": "end", "t": (261, 80)},
-                                  (0, 0), (1, 1, 0, 0))])),
     # Ƴ (T12, 2026-12-12): raised arm cut (y=1340) + circular outward right curl along exact Bold Y slope (62.6 deg)
     "Ƴ": ("curl", "Y", ("c", [(960, 1340, 1520, 10000)],
                         {"at": ("y", 1340, "last"), "dir": 62.6, "turn": "cw", "r": 210,

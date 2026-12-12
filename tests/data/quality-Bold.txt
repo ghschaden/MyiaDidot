@@ -110,7 +110,6 @@ uni0269.sc smooth 1              # 2026-10-16 known at the start (quality checks
 uni0269.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 227 against 273 (0.83, lighter)
 uni026F.sc wobble 1              # contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 1 against 0: 844,123 5 degrees
 uni0272.sc width 1               # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 0.96 of the Regular's, usually 1.08
-uni027B width 1                  # 2026-12-06 Bold keep-whole batch: ɟ ʄ ɻ Ƴ own recipes, Ʋ Ɲ by the Regular's: 1.21 of the Regular's, usually 1.08
 uni027E base 1                   # reviewed 2026-11-04: ɾ a fishhook (r's stem and slab under f's hook, the stem above cut away; Italic stem made as heavy as r's), ᵳ from it: 52% of r kept (attach)
 uni0281 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 712,301 4 degrees
 uni0282 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 214 against 261 (0.82, lighter)

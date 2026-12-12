@@ -1,46 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni0288.sc" format="2">
-	<advance width="1128"/>
+	<advance width="1093"/>
 	<outline>
 		<contour>
-			<point x="608" y="160" type="line"/>
-			<point x="607" y="155" type="line"/>
-			<point x="598" y="120" type="line"/>
-			<point x="537" y="-102" type="line" smooth="yes"/>
-			<point x="527" y="-138"/>
-			<point x="523" y="-170"/>
-			<point x="523" y="-194" type="curve" smooth="yes"/>
-			<point x="523" y="-216"/>
-			<point x="527" y="-229"/>
-			<point x="536" y="-229" type="curve" smooth="yes"/>
-			<point x="553" y="-229"/>
-			<point x="583" y="-174"/>
-			<point x="602" y="-105" type="curve" smooth="yes"/>
-			<point x="604" y="-100"/>
-			<point x="605" y="-94"/>
-			<point x="607" y="-89" type="curve" smooth="yes"/>
-			<point x="629" y="-7"/>
-			<point x="713" y="59"/>
-			<point x="795" y="59" type="curve" smooth="yes"/>
-			<point x="863" y="59"/>
-			<point x="908" y="13"/>
-			<point x="908" y="-50" type="curve" smooth="yes"/>
-			<point x="908" y="-62"/>
-			<point x="906" y="-75"/>
-			<point x="903" y="-89" type="curve" smooth="yes"/>
-			<point x="900" y="-103"/>
-			<point x="893" y="-118"/>
-			<point x="885" y="-131" type="curve" smooth="yes"/>
-			<point x="859" y="-174"/>
-			<point x="823" y="-204"/>
-			<point x="785" y="-221" type="curve"/>
-			<point x="714" y="-260"/>
-			<point x="619" y="-284"/>
-			<point x="521" y="-284" type="curve" smooth="yes"/>
-			<point x="340" y="-284"/>
-			<point x="215" y="-203"/>
-			<point x="242" y="-102" type="curve" smooth="yes"/>
-			<point x="312" y="154" type="line"/>
+			<point x="305" y="130" type="line"/>
 			<point x="515" y="919" type="line" smooth="yes"/>
 			<point x="521" y="943"/>
 			<point x="518" y="961"/>
@@ -64,40 +27,66 @@
 			<point x="834" y="959"/>
 			<point x="817" y="946"/>
 			<point x="813" y="930" type="curve" smooth="yes"/>
+			<point x="598" y="120" type="line"/>
+			<point x="538" y="-99" type="line" smooth="yes"/>
+			<point x="519" y="-171"/>
+			<point x="503" y="-229"/>
+			<point x="503" y="-267" type="curve" smooth="yes"/>
+			<point x="503" y="-297"/>
+			<point x="513" y="-314"/>
+			<point x="539" y="-314" type="curve" smooth="yes"/>
+			<point x="597" y="-314"/>
+			<point x="628" y="-283"/>
+			<point x="638" y="-243" type="curve" smooth="yes"/>
+			<point x="642" y="-227"/>
+			<point x="646" y="-206"/>
+			<point x="646" y="-174" type="curve" smooth="yes"/>
+			<point x="646" y="-142"/>
+			<point x="649" y="-127"/>
+			<point x="653" y="-111" type="curve" smooth="yes"/>
+			<point x="665" y="-63"/>
+			<point x="709" y="-39"/>
+			<point x="757" y="-39" type="curve" smooth="yes"/>
+			<point x="805" y="-39"/>
+			<point x="842" y="-64"/>
+			<point x="842" y="-119" type="curve" smooth="yes"/>
+			<point x="842" y="-131"/>
+			<point x="840" y="-146"/>
+			<point x="836" y="-161" type="curve" smooth="yes"/>
+			<point x="804" y="-281"/>
+			<point x="635" y="-360"/>
+			<point x="542" y="-360" type="curve" smooth="yes"/>
+			<point x="390" y="-360"/>
+			<point x="265" y="-256"/>
+			<point x="265" y="-76" type="curve" smooth="yes"/>
+			<point x="265" y="-38"/>
+			<point x="271" y="3"/>
+			<point x="283" y="48" type="curve" smooth="yes"/>
 		</contour>
 	</outline>
-	<anchor name="Top" x="715" y="1156"/>
-	<anchor name="Acute" x="710" y="1136"/>
-	<anchor name="Grave" x="710" y="1136"/>
-	<anchor name="Dotaccent" x="719" y="1176"/>
-	<anchor name="TopCap" x="723" y="1186"/>
-	<anchor name="Bottom" x="417" y="0"/>
-	<anchor name="DotBelow" x="412" y="-20"/>
-	<anchor name="Cedilla" x="417" y="0"/>
+	<anchor name="Top" x="709" y="1156"/>
+	<anchor name="Acute" x="704" y="1136"/>
+	<anchor name="Grave" x="704" y="1136"/>
+	<anchor name="Dotaccent" x="713" y="1176"/>
+	<anchor name="TopCap" x="717" y="1186"/>
+	<anchor name="Bottom" x="411" y="0"/>
+	<anchor name="DotBelow" x="406" y="-20"/>
+	<anchor name="Cedilla" x="411" y="0"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-08</string>
+				<string>2026-12-12</string>
 				<key>glyph</key>
-				<string>f21d812b5770</string>
+				<string>4bb8207879aa</string>
 				<key>review</key>
-				<string>proofs/2026-12/bold-t-stroke-sc-2026-12-08.pdf</string>
+				<string>proofs/2026-12/retroflex-family-trial-2026-12-12.pdf</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>
 			<key>org.myiadidot.draft</key>
 			<true/>
-			<key>org.myiadidot.drawn</key>
-			<dict>
-				<key>date</key>
-				<string>2026-12-08</string>
-				<key>source</key>
-				<string>6e77fe1b45e5</string>
-				<key>why</key>
-				<string>the 7-unit nick between two corner nodes on the hook's outer edge merged into the long curve (a one-unit shift of t.sc had tipped the wobble check)</string>
-			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 			<key>org.myiadidot.smallcapDraft</key>
