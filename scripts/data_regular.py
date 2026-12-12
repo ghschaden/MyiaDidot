@@ -179,15 +179,15 @@ RECIPES = [
     # with a middle tilde
     ("ɫ", "midtilde", "l", ("x",)),
     ("Ɫ", "midtilde", "L", ("c", 717, "first")),
-    ("ᵬ", "midtilde", "b", ("x",)),
-    ("ᵭ", "midtilde", "d", ("x",)),
+    ("ᵬ", "midtilde", "b", ("x", "asc")),
+    ("ᵭ", "midtilde", "d", ("x", "asc")),
     ("ᵮ", "midtilde", "f", ("x",)),
     ("ᵯ", "midtilde", "m", ("x",)),
     ("ᵰ", "midtilde", "n", ("x",)),
-    ("ᵱ", "midtilde", "p", ("x",)),
+    ("ᵱ", "midtilde", "p", ("x", "desc")),
     ("ᵲ", "midtilde", "r", ("x",)),
     ("ᵴ", "midtilde", "s", ("x",)),
-    ("ᵵ", "midtilde", "t", ("x",)),
+    ("ᵵ", "midtilde", "t", ("x", None, None, None, 40)),
     ("ᵶ", "midtilde", "z", ("x",)),
     # Cyrillic with a descender: the tail of Ц under the right stem
     ("Ң", "tail", "uni041D", ("c", "stem")),
@@ -359,25 +359,38 @@ RECIPES = [
     ("Ʋ", "curl", "U", ("c", [(1000, 1000, BIG, BIG)],
                         {"at": ("y", 1000, "last"), "dir": 90, "turn": "ccw", "r": (240, 400),
                          "sweep": 160, "ball": None, "t": (64, 64)})),
-    ("ƴ", "curl", "y", ("x", [(660, 723, 1000, BIG)],
-                        {"at": ("y", 723, "last"), "dir": 70.7, "turn": "cw", "r": 200,
-                         "sweep": 140, "ball": None}, 1080)),
-    ("Ƴ", "curl", "Y", ("c", [(960, 1150, 1460, BIG)],
-                        {"at": ("y", 1150, "last"), "dir": 63.4, "turn": "cw", "r": 200,
-                         "sweep": 140, "ball": None})),
+    # T12 (2026-12-12): coordinates in derive's undo(font) frame (+20 x vs saved UFO).
+    # ƴ rises above x-height along y's right arm (70.9 deg) into a circular curl
+    # (zero tangent shift); Ƴ runs along Y's arm (63.55 deg) into an outward curl;
+    # Ɲ widens its left hook; Ɠ rises flush with G's upper-right spur (x=1317)
+    # and curls CW outward right; ƈ widens and raises its curl.
+    ("ƴ", "attach", "y", ("x", [(670, 810, 1020, BIG)],
+                          [("line", ((800.7, 750), (857.85, 915), 53.8), (0, 0), (1, 1, 0, 0)),
+                           ("curl", {"at": ("pt", 857.85, 915, 53.8), "dir": 70.9, "turn": "cw",
+                                     "r": 170, "sweep": 175, "ball": None, "t": (53.8, 53.8), "lead": 0},
+                            (0, 0), (1, 1, 0, 0))], 1150)),
+    ("Ƴ", "attach", "Y", ("c", [(980, 1340, 1480, BIG)],
+                          [("line", ((1196.2, 1320), (1221.1, 1370), 59.1), (0, 0), (1, 1, 0, 0)),
+                           ("curl", {"at": ("pt", 1221.1, 1370, 59.1), "dir": 63.55, "turn": "cw",
+                                     "r": 210, "sweep": 165, "ball": None, "t": (59.1, 59.1), "lead": 0},
+                            (0, 0), (1, 1, 0, 0))])),
     # ȷ's tail at the width of N's thin left stem (64 of ȷ's 164), centred on it
     ("Ɲ", "curl", "N", ("c", [(90, -BIG, 590, 60)],
-                        {"at": ("y", 60, "first"), "dir": 270, "turn": "cw", "r": (170, 330),
-                         "sweep": 160, "ball": None, "t": (64, 64)})),
+                        {"at": ("y", 60, "first"), "dir": 270, "turn": "cw", "r": (215, 355),
+                         "sweep": 165, "ball": None, "t": (64, 64)})),
     ("Ƈ", "curl", "C", ("c", [(1100, 900, BIG, BIG)],
                         {"at": ("x", 1080), "dir": 70, "turn": "cw", "r": 170,
                          "sweep": 145, "ball": None})),
-    ("Ɠ", "curl", "G", ("c", [(1100, 900, BIG, BIG)],
-                        {"at": ("x", 1080), "dir": 70, "turn": "cw", "r": 170,
-                         "sweep": 145, "ball": None})),
-    ("ƈ", "curl", "c", ("x", [(620, 500, BIG, BIG)],
-                        {"at": ("x", 600), "dir": 70, "turn": "cw", "r": 130,
-                         "sweep": 145, "ball": None})),
+    ("Ɠ", "attach", "G", ("c", [(1270, 1460, BIG, BIG)],
+                          [("line", ((1299, 1440), (1299, 1545), 36), (0, 0), (1, 1, 0, 0)),
+                           ("curl", {"at": ("pt", 1299, 1545, 36), "dir": 90, "turn": "cw",
+                                     "r": (205, 165), "sweep": 185, "ball": None, "t": (36, 36), "lead": 0},
+                            (0, 0), (1, 1, 0, 0))])),
+    ("ƈ", "attach", "c", ("x", [(642, 500, BIG, BIG)],
+                          [("line", ((620, 860), (620, 1000), 44), (0, 0), (1, 1, 0, 0)),
+                           ("curl", {"at": ("pt", 620, 1000, 44), "dir": 90, "turn": "cw",
+                                     "r": (165, 135), "sweep": 190, "ball": None, "t": (44, 44), "lead": 0},
+                            (0, 0), (1, 1, 0, 0))])),
     # more hooks, curls and loops drawn on
     # ʂ: s's bottom stroke turns down at the left into an upright stem below
     # the baseline, which hooks to the right, as ʈ's (and Charis's ʂ). The
@@ -482,17 +495,22 @@ RECIPES = [
                                       (1, 1, 840, 600))], 962 + 300)),
     ("ɝ", "attach", "ɜ", ("x", [], [("uni02DE", (-BIG, -BIG, BIG, BIG), (60, 560),
                                       (1, 1, 660, 640))], 812 + 300)),
-    # ɬ: l with a belt, a small ring (the degree sign) and its tail across
-    # (the ring at 0.43, its centre on the stem's left edge: at 0.45 it stood
-    # 5 past the right edge, a bump; moved left, a ledge where it meets the stem)
-    ("ɬ", "attach", "l", ("x", [], [("degree", (-BIG, -BIG, BIG, BIG), (576, 1118),
-                                      (0.43, 0.43, 220, 760)),
-                                     ("rect", (220, 590, 564, 646), (0, 0), (1, 1, 0, 0))], 640)),
-    # Ɬ: L with ɬ's belt, its ring at half the cap height on the stem's
-    # left edge, a little larger for the capital's stem
-    ("Ɬ", "attach", "L", ("c", [], [("degree", (-BIG, -BIG, BIG, BIG), (576, 1118),
-                                      (0.5, 0.5, 314, 730)),
-                                     ("rect", (314, 542, 702, 598), (0, 0), (1, 1, 0, 0))])),
+    # ɬ (T12, 2026-12-12): direct curl belt loop + crossing bar (replaces scaled
+    # degree which was lighter than the bar and bumped past the stem's right edge).
+    # Horizontal stroke matches the 56 u crossing bar, outer left curve swells to
+    # 86 u; loop ends cleanly inside l's stem (x=220..384 in undo frame).
+    ("ɬ", "attach", "l", ("x", [], [
+        ("curl", {"at": ("pt", 260, 616, 56), "dir": 180, "turn": "cw",
+                  "r": (165, 128), "sweep": 195, "ball": 28, "t": (86, 56), "lead": 0}, (0, 0), (1, 1, 0, 0)),
+        ("rect", (250, 588, 635, 644), (0, 0), (1, 1, 0, 0)),
+    ], 680)),
+    # Ɬ (T12, 2026-12-12): capital L belt loop matching ɬ at capital bar weight
+    # (64 u bar, 102 u outer left curve); ends cleanly inside L's stem (314..522).
+    ("Ɬ", "attach", "L", ("c", [], [
+        ("curl", {"at": ("pt", 365, 580, 64), "dir": 180, "turn": "cw",
+                  "r": (205, 155), "sweep": 195, "ball": 32, "t": (102, 64), "lead": 0}, (0, 0), (1, 1, 0, 0)),
+        ("rect", (355, 548, 790, 612), (0, 0), (1, 1, 0, 0)),
+    ])),
     # the Greek yot and Latin chi capitals are J and X (as Libertinus's)
     ("Ϳ", "alias", "J", None),
     ("Ꭓ", "alias", "X", None),
@@ -771,7 +789,7 @@ RECIPES = [
 SPACING = {
     "ɗ": (0, -270), "ɖ": (0, -175), "ɭ": (0, -205), "ɳ": (0, -195), "ɠ": (0, -305), "ʐ": (0, -440),
     "ʈ": (0, -130), "ƭ": (0, -140), "ʄ": (0, -195), "ʝ": (0, -110), "ʑ": (0, -125), "ɕ": (0, -75),
-    "ɚ": (0, -110), "ʂ": (-55, 0), "ʃ": (-145, -140), "ʒ": (145, 0), "ƴ": (0, 210),
+    "ɚ": (0, -110), "ʂ": (-55, 0), "ʃ": (-145, -140), "ʒ": (145, 0), "ƴ": (0, 125),
     "Ɓ": (340, 0), "Ɗ": (340, 0), "Ƥ": (340, 0), "Ɦ": (340, 0), "Ƭ": (-235, 0), "Ƈ": (0, -125), "ƈ.sc": (0, -85), "Ƙ": (0, -105),
     "Ʀ": (0, -85), "Ʋ": (0, -80),
     # ɞ: o's half out left of ɜ's advance, room made for it (lsb -95 -> 76)
@@ -779,7 +797,7 @@ SPACING = {
     # ɉ's bar out right as in Charis and Libertinus, ᵽ's across the bowl
     # standing out right as in Charis and Noto, Ɲ's hook grown left
     # (the designer, 2026-11-27, T12): room for both
-    "ɉ": (0, 60), "ᵽ": (0, 60), "Ɲ": (90, 0),
+    "ɉ": (0, 60), "ᵽ": (0, 60), "Ɲ": (110, 0), "ɫ": (45, 45),
     "Қ": (0, -125), "қ": (0, -95), "Җ": (0, -125), "җ": (0, -100), "Ҳ": (0, -130), "ҳ": (0, -115),
 }
 

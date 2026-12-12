@@ -8,6 +8,7 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 """
 
 from data_regular import lari
+from recipe_bands import Stroke
 
 KX = 1.04  # widening, so the counters keep their light
 AX, AY = 90, 8  # stems 164 -> 254 (lowercase), 208 -> 298 (capitals); hairlines +8
@@ -79,6 +80,7 @@ BOLD_REBUILD = {
     # shrinks: the same slit; drawn on the Bold's small caps instead)
     "uni029D.sc": "ʝ.sc: its own recipe (BOLD_RECIPES), on the Bold's j.sc",
     "uni0272.sc": "ɲ.sc: its own recipe (BOLD_RECIPES), on the Bold's n.sc",
+    "uni019D": "Ɲ: T12 (2026-12-12) widened curl r=(215, 355) rebuilt directly on Bold N",
     # ʔ is the ?'s head on ı's stem and serif (derive.glottal_stem,
     # 2026-11-24): a combined shape, made of the Bold's ? and ı, not
     # emboldened whole
@@ -126,7 +128,55 @@ BOLD_REBUILD = {
     "uni0284": "ʄ: its own recipe (BOLD_RECIPES), the hook on the Bold's ɟ",
     "uni027B": "ɻ: its own recipe (BOLD_RECIPES), the Bold ɹ's stem run on into a round end",
     "uni01B3": "Ƴ: its own recipe (BOLD_RECIPES), the curl leaving the Bold Y's arm in line",
+    "uni0193": "Ɠ: its own recipe (BOLD_RECIPES), rising flush off Bold G's upper-right spur",
+    "uni0188": "ƈ: its own recipe (BOLD_RECIPES), rising off Bold c's top arch to match Ɠ",
+    "uni026C": "ɬ: its own recipe (BOLD_RECIPES), larger belt loop proportioned for Bold l's stem",
+    "uniA7AD": "Ɬ: its own recipe (BOLD_RECIPES), larger belt loop proportioned for Bold L's stem",
 }
+
+
+def belt_bold_l(l, r, t):
+    """ɬ (T12, 2026-12-12): larger belt loop and crossing bar scaled for Bold /
+    Bold Italic l's heavier stem (252-261 u), ending cleanly inside the stem."""
+    return ([],
+            [("curl", {"at": ("pt", round(l + 55, 1), 616, 68), "dir": 180, "turn": "cw",
+                       "r": (210, 155), "sweep": 195, "ball": 34, "t": (106, 68), "lead": 0},
+              (0, 0), (1, 1, 0, 0)),
+             ("rect", (round(l + 45, 1), 582, round(r + 295, 1), 650), (0, 0), (1, 1, 0, 0))],
+            770)
+
+
+def belt_bold_L(l, r, t):
+    """Ɬ (T12, 2026-12-12): larger capital belt loop and crossing bar scaled for
+    Bold / Bold Italic L's heavier stem (287-306 u), ending cleanly inside the stem."""
+    return ([],
+            [("curl", {"at": ("pt", round(l + 65, 1), 580, 76), "dir": 180, "turn": "cw",
+                       "r": (255, 185), "sweep": 195, "ball": 38, "t": (124, 76), "lead": 0},
+              (0, 0), (1, 1, 0, 0)),
+             ("rect", (round(l + 55, 1), 542, round(r + 320, 1), 618), (0, 0), (1, 1, 0, 0))])
+
+
+def spur_bold_g(l, r, t):
+    """Ɠ (T12, 2026-12-12): rise flush off Bold G's upper-right spur (read at
+    y=1460) and curl CW outward right, matching Regular Ɠ."""
+    c = round((l + r) / 2, 1)
+    return ([(round(l) - 10, 1460, 10000, 10000)],
+            [("line", ((c, 1440), (c, 1545), t), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", c, 1545, t), "dir": 90, "turn": "cw",
+                       "r": (205, 165), "sweep": 185, "ball": None, "t": (t, t), "lead": 0},
+              (0, 0), (1, 1, 0, 0))])
+
+
+def spur_bold_c(l, r, t):
+    """ƈ (T12, 2026-12-12): rise vertically off Bold c's top arch (read upward
+    at x=680) and curl CW outward right, matching Bold Ɠ."""
+    y0 = round((l + r) / 2, 1)
+    w = 50
+    return ([(680 + w / 2, 500, 10000, 10000)],
+            [("line", ((680, y0), (680, 1005), w), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", 680, 1005, w), "dir": 90, "turn": "cw",
+                       "r": (175, 140), "sweep": 190, "ball": None, "t": (w, w), "lead": 0},
+              (0, 0), (1, 1, 0, 0))])
 
 # recipes drawn at the Bold's weight (in the Bold Italic, in its upright
 # frame), where the source's recipe scaled up does not fit (a hook's or a
@@ -254,12 +304,14 @@ BOLD_RECIPES = {
                                  ("curl", {"at": ("pt", 622.5, -250, 261), "dir": 270, "turn": "ccw",
                                            "r": (190, 220), "sweep": 160, "ball": "end", "t": (261, 80)},
                                   (0, 0), (1, 1, 0, 0))])),
-    # Ƴ (2026-12-06): the Regular's curl leaving the Bold Y's arm along its
-    # slope (61 degrees, the Regular's 63.4 left a 15-degree notch at the
-    # ring's inner join) and a longer lead (30): joins within 3 degrees
-    "Ƴ": ("curl", "Y", ("c", [(960, 1150, 1460, 10000)],
-                        {"at": ("y", 1150, "last"), "dir": 60.5, "turn": "cw", "r": 200,
-                         "sweep": 140, "ball": None, "lead": 5})),
+    # Ƴ (T12, 2026-12-12): raised arm cut (y=1340) + circular outward right curl along exact Bold Y slope (62.6 deg)
+    "Ƴ": ("curl", "Y", ("c", [(960, 1340, 1520, 10000)],
+                        {"at": ("y", 1340, "last"), "dir": 62.6, "turn": "cw", "r": 210,
+                         "sweep": 165, "ball": None, "lead": 0})),
+    "Ɠ": ("attach", "G", Stroke("G", 1460, spur_bold_g)),
+    "ƈ": ("attach", "c", Stroke("c", 680, spur_bold_c, across=True, frame="x")),
+    "ɬ": ("attach", "l", Stroke("l", 740, belt_bold_l, pick=0, frame="x")),
+    "Ɬ": ("attach", "L", Stroke("L", 740, belt_bold_L, pick=0, frame="c")),
     # Ƙ (2026-12-08): the Regular's curl on the Bold K's arm, leaving it at 46 degrees (the arm's edges run at
     # 49.7) and a lead of 15, found on the turns at the join (4 degrees at most); emboldened whole, the ring
     # stood a step out of the arm's top side (the designer) and Ƴ's, with a lead of 30, a knee on its lower

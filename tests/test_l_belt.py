@@ -51,7 +51,7 @@ def test_belts_join_and_preserve_surroundings(name):
     for n, base in bases.items():
         assert font[n] == base
     # Stem tips and foot curves outside the attachment band keep their points.
-    lo, hi = (590, 928) if name == 'uni026C' else (542, 917)
+    lo, hi = (590, 928) if name == 'uni026C' else (542, 925)
     def outside(g):
         return sorted((p.x, p.y, p.type or '') for c in g.contours for p in c.points
                       if p.y < lo or p.y > hi)
@@ -81,11 +81,13 @@ def test_bold_belts_keep_spacing_and_follow_final_base(name, base):
     # ɬ Ɬ a unit narrower again: the Italic's ring has its extremes split at
     # the shear (out of POINT_REPAIRS, 2026-11-22; the shaping report reviewed);
     # ɬ a unit wider again: the Regular's ring at 0.43, no longer past l's
-    # right edge (T12, 2026-11-29)
-    assert glyph.width == before.width + {'uni026C': -1, 'uniA7AD': -1}.get(name, 0)
+    # right edge (T12, 2026-11-29);
+    # ɬ +81, Ɬ +11: Bold/BoldItalic belt loops enlarged with direct curls (T12, 2026-12-12)
+    assert glyph.width == before.width + {'uni026C': 80, 'uniA7AD': 10}.get(name, 0)
     # (ɬ's anchors up to 20 across from the fixture's: l's stem weighted, step C;
-    # Ɬ's one unit, with its width, 2026-11-22)
-    slack = 20 if name == 'uni026C' else 1
+    # Ɬ's one unit, with its width, 2026-11-22; T12 2026-12-12 enlarged belt
+    # loops widen ɬ +81 / Ɬ +11, shifting centered anchors to 22 / 4)
+    slack = 22 if name == 'uni026C' else 4
     assert [(a.name, a.y) for a in glyph.anchors] == [(a.name, a.y) for a in before.anchors]
     assert all(abs(a.x - b.x) <= slack for a, b in zip(glyph.anchors, before.anchors))
     assert glyph.getBounds(font).yMax == font[base].getBounds(font).yMax

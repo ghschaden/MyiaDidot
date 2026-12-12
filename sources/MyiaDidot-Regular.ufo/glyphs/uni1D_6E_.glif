@@ -39,40 +39,40 @@
 			<point x="590" y="884" type="line"/>
 			<point x="590" y="836" type="line"/>
 			<point x="374" y="836" type="line"/>
-			<point x="374" y="459" type="line"/>
-			<point x="390" y="453"/>
-			<point x="406" y="450"/>
-			<point x="424" y="450" type="curve" smooth="yes"/>
-			<point x="462" y="450"/>
-			<point x="475" y="492"/>
-			<point x="487" y="536" type="curve"/>
-			<point x="499" y="533" type="line"/>
-			<point x="491" y="425"/>
-			<point x="458" y="354"/>
-			<point x="386" y="354" type="curve" smooth="yes"/>
-			<point x="382" y="354"/>
-			<point x="378" y="355"/>
-			<point x="374" y="355" type="curve"/>
+			<point x="374" y="471" type="line"/>
+			<point x="410" y="459"/>
+			<point x="447" y="450"/>
+			<point x="487" y="450" type="curve" smooth="yes"/>
+			<point x="544" y="450"/>
+			<point x="563" y="492"/>
+			<point x="581" y="536" type="curve"/>
+			<point x="599" y="533" type="line"/>
+			<point x="587" y="425"/>
+			<point x="539" y="354"/>
+			<point x="432" y="354" type="curve" smooth="yes"/>
+			<point x="412" y="354"/>
+			<point x="393" y="357"/>
+			<point x="374" y="360" type="curve"/>
 			<point x="374" y="48" type="line"/>
 			<point x="516" y="48" type="line"/>
 			<point x="516" y="0" type="line"/>
 			<point x="68" y="0" type="line"/>
 			<point x="68" y="48" type="line"/>
 			<point x="210" y="48" type="line"/>
-			<point x="210" y="425" type="line"/>
-			<point x="194" y="431"/>
-			<point x="178" y="434"/>
-			<point x="160" y="434" type="curve" smooth="yes"/>
-			<point x="122" y="434"/>
-			<point x="109" y="392"/>
-			<point x="97" y="348" type="curve"/>
-			<point x="85" y="351" type="line"/>
-			<point x="93" y="459"/>
-			<point x="126" y="530"/>
-			<point x="198" y="530" type="curve" smooth="yes"/>
-			<point x="202" y="530"/>
-			<point x="206" y="529"/>
-			<point x="210" y="529" type="curve"/>
+			<point x="210" y="413" type="line"/>
+			<point x="174" y="425"/>
+			<point x="137" y="434"/>
+			<point x="97" y="434" type="curve" smooth="yes"/>
+			<point x="40" y="434"/>
+			<point x="21" y="392"/>
+			<point x="3" y="348" type="curve"/>
+			<point x="-15" y="351" type="line"/>
+			<point x="-3" y="459"/>
+			<point x="45" y="530"/>
+			<point x="152" y="530" type="curve" smooth="yes"/>
+			<point x="172" y="530"/>
+			<point x="191" y="527"/>
+			<point x="210" y="524" type="curve"/>
 			<point x="210" y="836" type="line"/>
 		</contour>
 	</outline>
@@ -91,6 +91,8 @@
 				<key>tilde</key>
 				<string>b57e0a03af41</string>
 			</dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
 		</dict>
 	</lib>
 </glyph>

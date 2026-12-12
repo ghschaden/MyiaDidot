@@ -5,22 +5,26 @@
 	<outline>
 		<contour>
 			<point x="62" y="242" type="curve" smooth="yes"/>
-			<point x="62" y="293"/>
-			<point x="73" y="361"/>
-			<point x="96" y="433" type="curve"/>
-			<point x="36" y="425"/>
-			<point x="5" y="387"/>
-			<point x="-25" y="348" type="curve"/>
-			<point x="-45" y="351" type="line"/>
-			<point x="-13" y="431"/>
-			<point x="38" y="490"/>
-			<point x="125" y="516" type="curve"/>
-			<point x="201" y="700"/>
-			<point x="345" y="884"/>
+			<point x="62" y="440"/>
+			<point x="227" y="884"/>
 			<point x="560" y="884" type="curve" smooth="yes"/>
 			<point x="634" y="884"/>
 			<point x="723" y="863"/>
 			<point x="754" y="720" type="curve"/>
+			<point x="851" y="1112" type="line"/>
+			<point x="818" y="1124"/>
+			<point x="784" y="1133"/>
+			<point x="744" y="1133" type="curve" smooth="yes"/>
+			<point x="687" y="1133"/>
+			<point x="656" y="1091"/>
+			<point x="626" y="1047" type="curve"/>
+			<point x="609" y="1050" type="line"/>
+			<point x="651" y="1158"/>
+			<point x="719" y="1229"/>
+			<point x="826" y="1229" type="curve" smooth="yes"/>
+			<point x="844" y="1229"/>
+			<point x="862" y="1227"/>
+			<point x="879" y="1223" type="curve"/>
 			<point x="922" y="1396" type="line" smooth="yes"/>
 			<point x="929" y="1424"/>
 			<point x="929" y="1425"/>
@@ -31,14 +35,20 @@
 			<point x="709" y="1443" type="line"/>
 			<point x="723" y="1495" type="line"/>
 			<point x="1122" y="1495" type="line"/>
-			<point x="840" y="451" type="line"/>
-			<point x="900" y="459"/>
-			<point x="931" y="497"/>
-			<point x="961" y="536" type="curve"/>
-			<point x="981" y="533" type="line"/>
-			<point x="950" y="456"/>
-			<point x="901" y="397"/>
-			<point x="819" y="371" type="curve"/>
+			<point x="1034" y="1169" type="line"/>
+			<point x="1068" y="1158"/>
+			<point x="1101" y="1149"/>
+			<point x="1141" y="1149" type="curve" smooth="yes"/>
+			<point x="1198" y="1149"/>
+			<point x="1228" y="1191"/>
+			<point x="1258" y="1235" type="curve"/>
+			<point x="1276" y="1232" type="line"/>
+			<point x="1235" y="1124"/>
+			<point x="1167" y="1053"/>
+			<point x="1059" y="1053" type="curve" smooth="yes"/>
+			<point x="1040" y="1053"/>
+			<point x="1022" y="1056"/>
+			<point x="1005" y="1059" type="curve"/>
 			<point x="786" y="250" type="line" smooth="yes"/>
 			<point x="780" y="229"/>
 			<point x="773" y="211"/>
@@ -70,34 +80,14 @@
 			<point x="215" y="45"/>
 			<point x="260" y="23"/>
 			<point x="314" y="23" type="curve" smooth="yes"/>
-			<point x="463" y="23"/>
-			<point x="569" y="190"/>
-			<point x="632" y="357" type="curve"/>
-			<point x="547" y="364"/>
-			<point x="462" y="381"/>
-			<point x="387" y="396" type="curve" smooth="yes"/>
-			<point x="340" y="406"/>
-			<point x="297" y="415"/>
-			<point x="254" y="422" type="curve"/>
-			<point x="228" y="324"/>
-			<point x="215" y="230"/>
-		</contour>
-		<contour>
-			<point x="285" y="528" type="curve"/>
-			<point x="377" y="522"/>
-			<point x="468" y="504"/>
-			<point x="549" y="488" type="curve" smooth="yes"/>
-			<point x="590" y="479"/>
-			<point x="629" y="471"/>
-			<point x="666" y="465" type="curve"/>
-			<point x="689" y="546"/>
-			<point x="700" y="618"/>
+			<point x="571" y="23"/>
+			<point x="700" y="520"/>
 			<point x="700" y="659" type="curve" smooth="yes"/>
 			<point x="700" y="757"/>
 			<point x="655" y="837"/>
 			<point x="548" y="837" type="curve" smooth="yes"/>
-			<point x="432" y="837"/>
-			<point x="343" y="691"/>
+			<point x="339" y="837"/>
+			<point x="215" y="362"/>
 		</contour>
 	</outline>
 	<anchor name="Grave" x="1105" y="1480"/>
@@ -111,11 +101,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-19</string>
+				<string>2026-12-12</string>
 				<key>glyph</key>
-				<string>fa71c90da26a</string>
+				<string>3772c10d60d4</string>
 				<key>review</key>
-				<string>proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+				<string>proofs/2026-12/t12-mends-r5-2026-12-12.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

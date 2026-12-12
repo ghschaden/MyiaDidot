@@ -9,6 +9,7 @@ other data modules, italic_geometry and the standard library
 """
 
 import math
+from functools import partial
 
 from data_regular import BIG, lari
 from italic_geometry import SLANT
@@ -149,12 +150,12 @@ SC_DRAFT_SIDES = {"s.sc", "n.sc", "uni0454.sc", "uni03DF.sc", "uni0473.sc"}
 # the Italic's own letters already have the shape: Old Standard's g is ɡ,
 # its h turned is ɥ (the Regular's is u and a descender, its h's serifs
 # would turn)
-def retroflex(x0, x1, y, w, r, ball, th, turn=0):
-    """attach pieces: a stem w thick from (x0, y) down to (x1, -150), curling
-    to the right there through 170 degrees on radii r, ending in a ball."""
-    return [("line", ((x0, y), (x1, -150), w), (0, 0), (1, 1, 0, 0)),
-            ("curl", {"at": ("pt", x1, -150, w), "dir": 270 + turn, "turn": "ccw", "r": r,
-                      "sweep": 170, "ball": ball, "t": (w, th)}, (0, 0), (1, 1, 0, 0))]
+def retroflex(x0, x1, y, w, r, ball, th, turn=0, start=-150, sweep=170):
+    """attach pieces: a stem w thick from (x0, y) down to (x1, start), curling
+    to the right there through sweep degrees on radii r, ending in a ball."""
+    return [("line", ((x0, y), (x1, start), w), (0, 0), (1, 1, 0, 0)),
+            ("curl", {"at": ("pt", x1, start, w), "dir": 270 + turn, "turn": "ccw", "r": r,
+                      "sweep": sweep, "ball": ball, "t": (w, th)}, (0, 0), (1, 1, 0, 0))]
 
 # the retroflex tails read their stems (recipe_bands.Tail, 2026-11-29; TODO.md,
 # "Recipes that read their bases"): the stem measured in derive_stage's
@@ -266,12 +267,13 @@ def spur_terminal(l, r, t, back=30):
 
 
 def spur_terminal_g(l, r, t):
-    """Ɠ: spur_terminal's, 29 in (its spur as drawn, 1 right of Ƈ's)"""
+    """Ɠ: spur_terminal's, 29 in; T12 (2026-12-12) widened curl r=(165, 130)
+    with matched stroke (36, 36) to swing outward right cleanly."""
     x = round(r - 29)
     return ([(x - 50, 1330, 10000, 10000)],
             [("line", ((x, 1320), (x, 1500), 36), (0, 0), (1, 1, 0, 0)),
-             ("curl", {"at": ("pt", x, 1500, 36), "dir": 90, "turn": "cw", "r": (105, 95), "sweep": 210,
-                       "ball": None, "t": (36, 30), "lead": 10}, (0, 0), (1, 1, 0, 0))])
+             ("curl", {"at": ("pt", x, 1500, 36), "dir": 90, "turn": "cw", "r": (165, 130), "sweep": 200,
+                       "ball": None, "t": (36, 36), "lead": 0}, (0, 0), (1, 1, 0, 0))])
 
 
 def hook_c_top(l, r, t):
@@ -330,15 +332,55 @@ def hook_w_arm_sc(l, r, l2, r2, t):
                        "lead": 10}, (0, 0), (1, 1, 0, 0))])
 
 
+def hook_y_arm(l, r, l2, r2, t):
+    """Ƴ (T12, 2026-12-12): Y's right arm (read at 1000 and 1100, below its
+    serif flare) run on along its own slope to y=1310 and curled CW outward
+    right on a circular ring (zero tangent shift at join)."""
+    at = 1310
+    c, k = round(l + r) / 2, ((l2 + r2) - (l + r)) / 2 / 100
+    d = round(math.degrees(math.atan2(1, k)), 1)
+    w = round(t * math.sin(math.radians(d)) * 2) / 2
+    return ([(780, 1140, 10000, 10000)],
+            [("line", ((c, 1000), (round(c + (at - 1000) * k, 1), at), w), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", round(c + (at - 1000) * k, 1), at, w), "dir": d, "turn": "cw",
+                       "r": 180, "sweep": 190, "ball": None, "t": (w, w), "lead": 0},
+              (0, 0), (1, 1, 0, 0))])
+
+
+def retroflex_didot_italic(l, r, t, y_cut=260, cut_l=-100, cut_r=130):
+    """ɖ / ɳ (T12, 2026-12-12): Regular's exact continuous one-way Didot
+    retroflex hook scaled to depth -402 (straight stem down to y=+46, then one
+    strictly convex cubic slimming continuously to its slimmest 44 u right at
+    the bottom turning point y=-402, ending in a Didot teardrop ball)."""
+    y_top = y_cut + 10
+    sy = 402 / 420
+    x_bot = round(r + 127, 1)
+    x_h1 = round(l + (x_bot - l) * 0.40, 1)
+    poly = [
+        (l, y_top),
+        (r, y_top),
+        (r, round(-119 * sy, 1)),
+        ((r, round(-268 * sy, 1)), (round(r + 20, 1), round(-374 * sy, 1)), (round(r + 110, 1), round(-374 * sy, 1))),
+        ((round(r + 172, 1), round(-374 * sy, 1)), (round(r + 196, 1), round(-333 * sy, 1)), (round(r + 196, 1), round(-279 * sy, 1))),
+        ((round(r + 196, 1), round(-262 * sy, 1)), (round(r + 191, 1), round(-230 * sy, 1)), (round(r + 186, 1), round(-208 * sy, 1))),
+        ((round(r + 181, 1), round(-187 * sy, 1)), (round(r + 177, 1), round(-160 * sy, 1)), (round(r + 177, 1), round(-144 * sy, 1))),
+        ((round(r + 177, 1), round(-92 * sy, 1)), (round(r + 210, 1), round(-69 * sy, 1)), (round(r + 253, 1), round(-69 * sy, 1))),
+        ((round(r + 305, 1), round(-69 * sy, 1)), (round(r + 352, 1), round(-108 * sy, 1)), (round(r + 352, 1), round(-195 * sy, 1))),
+        ((round(r + 352, 1), round(-332 * sy, 1)), (round(r + 245, 1), round(-420 * sy, 1)), (x_bot, round(-420 * sy, 1))),
+        ((x_h1, round(-420 * sy, 1)), (l, round(-246 * sy, 1)), (l, round(48 * sy, 1))),
+    ]
+    c_stem = (l + r) / 2
+    cuts = [(c_stem + cut_l, -10000, 10000, y_cut), (c_stem + cut_r, -10000, 10000, 450)]
+    return (cuts, [("poly", poly, (0, 0), (1, 1, 0, 0))])
+
+
 def hook_n_stem(l, r, t):
     """Ɲ: N's thin left stem (read at 300; its foot serif cut away) run
-    down at its own width into the curl, as large as the Regular's (170,
-    330; the designer 2026-11-30: the Italic's 147, 285 too small) (copied
-    347 and 64 on a stem of 325-402: 16 left of it and 4 wider as drawn)"""
+    down at its own width into the curl, widened to match Regular T12 (215, 355)."""
     x = round(l + r) / 2
-    return ([(-10000, -10000, 700, 250)],
+    return ([(-10000, -10000, round(r) + 320, 250)],
             [("line", ((x, 300), (x, 60), t), (0, 0), (1, 1, 0, 0)),
-             ("curl", {"at": ("pt", x, 60, t), "dir": 270, "turn": "cw", "r": (170, 330), "sweep": 160,
+             ("curl", {"at": ("pt", x, 60, t), "dir": 270, "turn": "cw", "r": (215, 355), "sweep": 165,
                        "ball": None, "t": (t, t)}, (0, 0), (1, 1, 0, 0))])
 
 
@@ -485,7 +527,7 @@ ITALIC_JOINS_THROUGH = {"ɳ", "ɱ"}
 # the band above ɡ's bowl; ƴ: where the curl leaves the diagonal (at 760);
 # ʃ: f's top on the stem, as ɓ (its left edge keeps 1.5 degrees)
 # (2026-11-22, sheets approved by the designer)
-ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "ƭ": (870, 945), "ƴ": (710, 810), "ʃ": ((860, 960), (-110, -80)), "ƙ": (880, 1020), "ɦ": (880, 1020), "ƃ": (1250, 1350), "Ƈ": (1280, 1380), "Ɠ": (1280, 1380), "Ⱳ": ((940, 1040), (1270, 1360)), "ɲ.sc": (20, 90), "ⱳ.sc": ((700, 760), (880, 990)), "ү": (-130, -30), "ʔ": (540, 720),
+ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "ƭ": (870, 945), "ƴ": (770, 870), "ʃ": ((860, 960), (-110, -80)), "ƙ": (880, 1020), "ɦ": (880, 1020), "ƃ": (1250, 1350), "Ƈ": (1280, 1380), "Ɠ": (1280, 1380), "Ⱳ": ((940, 1040), (1270, 1360)), "ɲ.sc": (20, 90), "ⱳ.sc": ((700, 760), (880, 990)), "ү": (-130, -30), "ʔ": (540, 720),
                       # T12 (2026-11-29): the new recipes' joins (Ʝ's two
                       # gone 2026-11-30 with its stem read from J, recipe_bands.Run:
                       # they faired the copied stem, 17 left of J's, into a lean;
@@ -657,6 +699,8 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # (a notch once emboldened), and its left end touched the
                   # spine; both 60 longer they stand clear, visible, not in
                   # the stem (chosen 2026-11-09 from drafts at 0-80)
+                  "ɫ": ("midtilde", "l", ("x", None, None, 60)),
+                  "ᵱ": ("midtilde", "p", ("x", "desc", None, None, 60)),
                   "ᵶ": ("midtilde", "z", ("x", None, None, 60, 60)),
                   "ɡ": ("alias", "g", None), "ɥ": ("turn", "h", "x"),
                   "ɑ": ("alias", "a", None),
@@ -785,12 +829,10 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   "Ʋ": ("curl", "U", ("c", [(930, 1200, BIG, BIG)],
                                       {"at": ("y", 1200, "last"), "dir": 90, "turn": "ccw", "r": (175, 150),
                                        "sweep": 200, "ball": None, "t": (64, 40)})),
-                  "Ƴ": ("curl", "Y", ("c", [(780, 1200, BIG, BIG)],
-                                      {"at": ("y", 1200, "last"), "dir": 62, "turn": "cw", "r": (140, 120),
-                                       "sweep": 210, "ball": None, "t": (68, 40)})),
-                  "ƴ": ("curl", "y", ("x", [(700, 760, BIG, BIG)],
-                                      {"at": ("y", 760, "last"), "dir": 90, "turn": "cw", "r": (100, 90),
-                                       "sweep": 200, "ball": None, "t": (116, 40)})),
+                  "Ƴ": ("attach", "Y", Stroke("Y", 1000, hook_y_arm, at2=1100)),
+                  "ƴ": ("curl", "y", ("x", [(700, 820, BIG, BIG)],
+                                      {"at": ("y", 820, "last"), "dir": 89.2, "turn": "cw", "r": (135, 130),
+                                       "sweep": 190, "ball": None, "t": (116, 40), "lead": 0})),
                   # p's stem (its entry stroke cut away) rising and curling over
                   "ƥ": ("attach", "p", ("x", [(-BIG, 700, 400, BIG), (-BIG, 400, 270, BIG)],
                                         [("rect", (296, 650, 397, 1150), (0, 0), (1, 1, 0, 0)),
@@ -843,18 +885,15 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # left a 32-39 unit ledge; ɖ's cut raised to the taper's top
                   # (an even downstroke instead was tried: heavier than ɭ ɳ,
                   # a larger curl, 74 wider)
-                  "ɖ": ("attach", "d", ("x", [(700, -BIG, BIG, 200), (760, -BIG, BIG, 650)],
-                                        [("taper", (650, 740, (733, 114, 0), "right"), (0, 0), (1, 1, 0, 0))]
-                                        + retroflex(733, 733, 210, 114, (110, 100), 57, 40))),
+                  "ɖ": ("attach", "d", Stroke("d", 260, partial(retroflex_didot_italic, y_cut=260, cut_l=-100, cut_r=130), pick=1, frame="x")),
                   # (ɭ ʈ: the stem l's and t's, the cut on its right edge; step
                   # C's copied 140 at 116's ball, 58, 2026-11-26; at 116 the stem
                   # had stood 25 thinner below 350. Read since 2026-11-29)
-                  "ɭ": ("attach", "l", Tail("l", 400, 350, ((-BIG, -BIG, BIG, 300), (83, -BIG, BIG, 600)), **LOWER_TAIL)),
+                  "ɭ": ("attach", "l", Tail("l", 400, 350, ((-BIG, -BIG, BIG, 300), (83, -BIG, BIG, 600)),
+                                            r=(175, 100), th=40, start=TAIL_START, sweep=165)),
                   # the tail on the stem (its foot serif cut away), as ɽ's
                   "Ɽ": ("attach", "R", Tail("R", 300, 160, ((-BIG, -BIG, 407, 120),), frame="c", **CAP_TAIL)),
-                  "ɳ": ("attach", "n", ("x", [(700, -BIG, BIG, 200), (900, -BIG, BIG, 450)],
-                                        [("taper", (600, 840, (795, 112, -50), "right"), (0, 0), (1, 1, 0, 0))]
-                                        + retroflex(795, 795, 210, 112, (110, 100), 56, 40))),
+                  "ɳ": ("attach", "n", Stroke("n", 260, partial(retroflex_didot_italic, y_cut=260, cut_l=-140, cut_r=140), pick=1, frame="x")),
                   "ɽ": ("attach", "r", Tail("r", 100, 100, (), **LOWER_TAIL)),
                   # ɽ.sc ʈ.sc: the tail on the stem (its foot serif cut away),
                   # as Ɽ's and Ʈ's at the small caps' size: the hook recipe
@@ -1168,7 +1207,8 @@ ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
                        "uni02BC": (-145, 145), "uni02BB": (-130, 130),
                        "uni0260": (0, -380), "uni0282": (-265, 0), "uni0290": (0, -275), "uni0283": (-215, -135),
                        "uni01AC": (5, 0), "uni027B": (0, -194), "uni04B7": (0, -145), "uni049B": (0, -125),
-                       "uni0187": (0, -165), "uni04A3": (0, -145), "uni01B3": (0, -235), "uni01AD": (0, -105),
+                       "uni0187": (0, -165), "uni04A3": (0, -145), "uni01B3": (0, -40), "uni01AD": (0, -105),
+                       "uni026B": (60, 60),
                        "uni026E": (0, -85), "uni0284": (-130, 0), "uni0198": (0, -180), "uni0273": (0, -130),
                        "uni01B2": (0, -80), "uni0271": (0, -100), "uni0267": (0, -100), "uni04B2": (0, -65),
                        "uni029D": (0, -55), "uni027E": (-90, 0),

@@ -117,10 +117,11 @@ def test_bold_batch2_flags_at_regular_weight():
     regular = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Regular.ufo")
     bold = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Bold.ufo")
     # left by later steps, each following its own base: г.loclBGR is the
-    # drawn s mirrored (its flags 56/57, the designer's), threeoldstyle is
+    # drawn s mirrored (its flags 56/57, the designer's), ᵴ (uni1D74) is the
+    # drawn s with a midtilde (same 56/57 flags, T12 2026-12-12), threeoldstyle is
     # made again by oldstyle_figures (tip 128 -> 69, 1.6 of the Regular's)
     left = {row[0] for row in bold_flags.plan(bold, regular)}
-    assert left <= {"uni0433.loclBGR", "threeoldstyle"}, sorted(left)
+    assert left <= {"uni0433.loclBGR", "threeoldstyle", "uni1D74"}, sorted(left)
     for name in ("C", "E", "F", "G", "L", "S", "T", "Z"):
         P, R = bold[name].contours[0].points, regular[name].contours[0].points
         flags = bold_flags.find_flags(P)

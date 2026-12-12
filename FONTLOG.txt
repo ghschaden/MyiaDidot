@@ -26,6 +26,65 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-12 T12: Forms against the references (scripts/quality/reference_sides.py)
+  - Full four-style triage reviewed on proofs/2026-12/t12-reference-sides-review-2026-12-12.pdf
+    and recipe mends approved across five proof rounds (t12-mends-trial, r2, r3,
+    r4, r5-2026-12-12.pdf). Total reference_sides candidates dropped 89 -> 46
+    (Regular 20 -> 9, Italic 28 -> 15, Bold 22 -> 9, BoldItalic 19 -> 13; 0 sc):
+    * Group 1 — Middle tildes (ᵬ ᵭ ᵱ ɫ Ɫ ᵮ ᵰ ᵲ ᵳ ᵴ ᵵ, all four styles): widened
+      overhangs in scripts/derive.py:midtilde_shape (1.42x single stem, 1.32x
+      2-stem/bowl, 0.80x 3-stem m) and added "asc" (ᵬ ᵭ) and "desc" (ᵱ) stem
+      placement; widened ɫ sidebearings (Regular SPACING +45/+45, Italic +60/+60,
+      Italic/BI ɫ right +60 & ᵱ desc/left +60), Regular ᵵ left +40, and shifted
+      Bold Italic ᵰ to y=430 clear of n's (1048,498) curve node (0 lint issues).
+      Regular kerning.plist updated via kern_clear.py.
+    * Group 2 — Italic & Bold Italic retroflex tails (ɖ ɭ ɳ): rebuilt ɖ and ɳ
+      in Italic (retroflex_didot_italic) and Bold Italic (retroflex_taper_bi)
+      with Regular/Bold's continuous one-way Didot retroflex hook scaled to
+      -402 (strictly convex outer cubic slimming smoothly to 44-52 u at the
+      bottom turning point, zero stem bite, 0 construction issues); widened
+      Italic ɭ to r=(175, 100), sweep=165 (0 lint issues); smoothed Bold Italic
+      ɳ inner right-leg knee in ITALIC_BOLD_JOINS.
+    * Group 3 — Hooks & curls (Ƴ Ɠ ƴ Ɲ ƈ, all four styles): Regular ƴ/Ƴ rebuilt
+      as line + circular curl along arm slope (SPACING["ƴ"] = (0, 125) keeping
+      RSB in range and clearing Bold ƴa/ƴà Latin pair outliers), Ɲ widened to
+      r=(215, 355) (SPACING +110/0), Ɠ vertical spur flush with G right edge +
+      CW outward curl, ƈ matching Ɠ-style vertical spur off c's top arch. Italic
+      Ƴ circular ring along Y arm (ITALIC_SIDEBEARINGS uni01B3 0/-40), ƴ raised
+      above x-height (y=820), Ɠ widened r=(165, 130), Ɲ widened r=(215, 355)
+      with stem-relative cut round(r)+320. Bold Ƴ (y=1340, r=210), Ɠ (spur_bold_g),
+      ƈ (spur_bold_c), and Ɲ added to BOLD_REBUILD. Bold Italic Ɠ r=(215, 165),
+      Ƴ y=1240 r=(235, 195), ƴ smooth cubic taper hook_y_taper_bi (245 -> 175 u,
+      retiring obsolete uni01B4 entry in scripts/smooth_joins.py and adding
+      uni01B4 to REDRAWN in tests/test_stroke_gate.py), and Ɲ moved from
+      ITALIC_BOLD_KEEP_WHOLE to ITALIC_BOLD_REBUILD.
+    * Group 4 — Belt loops (ɬ U+026C, Ɬ U+A7AD, all four styles): replaced
+      scaled degree with direct curl + rect loops (Regular/Italic ɬ r=(165,128)
+      t=(86,56), Ɬ r=(205,155) t=(102,64); Bold/BoldItalic enlarged belt_bold_l
+      r=(210,155) t=(106,68), belt_bold_L r=(255,185) t=(124,76)), eliminating
+      the right-stem bump; extended scripts/l_belt.py:attachment_band() for
+      'curl' pieces and refreshed tests/data/l-belt-before-uniA7AD.glif.
+    * Retired 5 org.myiadidot.drawn overrides now generated cleanly: Bold Ɠ
+      (uni0193) and ƈ (uni0188), Italic Ɲ (uni019D), Bold Italic Ɲ (uni019D)
+      and ɳ (uni0273).
+    * Dated design verdicts (designer 2026-12-12, kept as designed):
+      - Group 5 (left as is): ƚ (Regular), ⱦ (Regular), ғ (Bold Italic), ʄ
+        (Italic/Bold Italic).
+      - Group 6 (kept): upright ф (U+0444, Theano Didot asymmetric -612..1212
+        proportions).
+      - Group 7 (kept): Italic Δ / ∆ (U+0394 / U+2206; right leg IS thick 167 u
+        vs left 109 u — correcting the 2026-11-27 FONTLOG note; flagged solely
+        because Old Standard's apex leans +94 u right of base midpoint after
+        deslanting).
+      - Remaining 46 reference_sides entries are all approved design verdicts
+        or Charis/Libertinus/Noto reference differences (ɬ straight bar vs
+        curved tail, Bold Ɬ un-widened L, Italic ᵵ 32x32 raster noise).
+    * Baselines updated: accepted.py (Bold 9, Italic 23, BoldItalic 21),
+      latin-pairs-Bold.txt (-2: ƴa/ƴà cleared), quality*.txt, stem-lines*.txt,
+      curvature*.txt, lookups-{Italic,BoldItalic}.txt, and shaping-golden* /
+      shaping-digest* across all four styles (0 glyph-sequence changes; all
+      advance/position changes solely from the approved T12 glyphs).
+
 2026-12-12 Phase 5 remaining Italic glyphs (Euro, $, 0, ™, ℵ), I & Ψ Υ Ѵ confirmation + Bold Italic ℵ and Ѵ pocket
   - Designer-approved on proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf:
     * Italic Euro (Option B): redrawn onto clean nodes (31 -> 29, jump 1.16 ->

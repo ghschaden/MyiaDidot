@@ -1,6 +1,6 @@
 # Plan to the 0.900 release and after
 
-Next: Phase 8, Phase 2 Regular kerning & sidebearings, and Phase 5 remaining Italic glyphs + `Ψ Υ Ѵ` ball alignment are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **3. T12: Forms against the references (`scripts/quality/reference_sides.py`)**.
+Next: Phase 8, Phase 2 Regular kerning & sidebearings, Phase 5 remaining Italic glyphs + `Ψ Υ Ѵ` ball alignment, and T12 (`reference_sides.py`) are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **4. Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)**.
 
 ## Open tasks before Phase 9
 
@@ -12,14 +12,14 @@ Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/dat
 2. [x] **Phase 5 remaining unredrawn Italic glyphs + Italic `Ψ Υ Ѵ` ball alignment** (done 2026-12-12, FONTLOG; `proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf`):
        - Redrew Italic `Euro` (Option B: left bar tips `-40 u`, `31 -> 29` nodes; Bold Italic `Euro` follows with `0` steps), `$` (`56 -> 50`), `0` (`10`, exact measure + deferred from `early_kept` in `make_italic.py`), `™` (`53`), `ℵ` (`40 -> 33`), plus Bold Italic `ℵ` (`37 -> 34`, retiring Bold Italic `aleph.py` / `ITALIC_BOLD_BY_POINTS` / `ITALIC_BOLD_FIT_AS_IS` and `symbol_joins` BI pass). Confirmed Italic `I` (`italic_i.install`, `16` nodes, `0` issues).
        - Confirmed Italic `Ψ Υ Ѵ` and Bold Italic `Ψ Υ` already carry Regular `Ѵ`'s ball (`0ee2e0265`, 2026-12-07); smoothed Bold Italic `Ѵ` (`uni0474`) inner-top ball pocket (`78 u` hairline) to match Bold Italic `Ψ`/`Υ` and marked drawn.
-3. [ ] **T12: Forms against the references (`scripts/quality/reference_sides.py`)**:
-       - Re-run `reference_sides.py --sheet` across all four styles (last PDFs 2026-11-29, prior to December Phase 7/8 redraws and recipe fixes) and sort remaining candidates with the designer (design verdict vs recipe mend).
+3. [x] **T12: Forms against the references (`scripts/quality/reference_sides.py`)** (done 2026-12-12, FONTLOG; `proofs/2026-12/t12-reference-sides-review-2026-12-12.pdf`, `t12-mends-{trial,r2,r3,r4,r5}-2026-12-12.pdf`):
+       - Re-ran `reference_sides.py --sheet` across all four styles and resolved all 89 candidates with the designer (89 → 46: Regular 20 → 9, Italic 28 → 15, Bold 22 → 9, BoldItalic 19 → 13; 0 small caps): mended middle tildes (`ᵬ ᵭ ᵱ ɫ Ɫ ᵮ ᵰ ᵲ ᵳ ᵴ ᵵ`), Italic/BI retroflex tails (`ɖ ɭ ɳ` with continuous one-way Didot hooks), hooks & curls (`Ƴ Ɠ ƴ Ɲ ƈ`), and direct-curl belt loops (`ɬ Ɬ`); retired 5 `drawn` overrides (`Bold Ɠ ƈ`, `Italic Ɲ`, `BI Ɲ ɳ`); recorded dated design verdicts keeping `ƚ ⱦ ғ ʄ`, upright `ф`, and Italic `Δ`/`∆` (correcting the 2026-11-27 contrast note).
 4. [ ] **Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)**:
        - **Regular:** `ɮ` stale recipe + kink `828,540`; `Ƙ ƴ ⱳ ƴ.sc` curl balls re-derived onto edge normal; `ʋ` ball review; `ɢ ʛ ɝ ₹ Ɑ` steps and `Ɛ ɣ ɩ ɤ ʊ` base lines; remaining Regular operations (`ezh`, `bar`, `superior`, `stretch`).
        - **Italic:** `ƥ` (drawn on old base, ascender 110 vs `p` 166); re-check remaining open `quality-Italic.txt` lines (`recipe` 8, `letter` 7, `kept` 6, `smallcap` 14, `marks` 3: `ɰ Ɽ Ʈ ɖ ɱ ʝ ɧ`).
-       - **Bold:** `æ.sc` `œ.sc` counter check after `bold_flags`; `2`'s ball vs `3 5 6 9`; `Ƴ` inner curl join (`1126,1150`); `ⱳ` curl join (`1318,700` / `1671,715`) & `ʝ.sc` kink (`113,-377`); `hook_path` start height for `ɓ ɗ ɦ` + `f.short` neck wobble; `ɮ` `ʒ` flag width, `S`/`₴` top flag bracket, `Ξ` light bars.
+       - **Bold:** `æ.sc` `œ.sc` counter check after `bold_flags`; `2`'s ball vs `3 5 6 9`; `ⱳ` curl join (`1318,700` / `1671,715`) & `ʝ.sc` kink (`113,-377`); `hook_path` start height for `ɓ ɗ ɦ` + `f.short` neck wobble; `ɮ` `ʒ` flag width, `S`/`₴` top flag bracket, `Ξ` light bars. (`Ƴ` inner curl join cleared in T12, 2026-12-12.)
        - **Bold Italic:** `bar` leftovers (`ꟈ` 11° wobble, `ү` 2.4° smooth, `ᵽ` 3° wobble — re-check after `p` redraw); remaining minor curvature joins (`ϡ.sc`, `Ⱳ`, `ɍ.sc`, contrast-change joins).
-       - **Cross-style:** audit `drawn.stale` (Italic 32, Bold 9, BoldItalic 26 — refresh benign base/sidebearing updates, mend genuinely outdated drawn glyphs like Italic `ƥ Σ G ϖ Ϟ ϟ`, Bold `Ɩ Ϟ Ɠ`) and remaining weight-to-reference outliers (`(b)` beyond `weight_thick`, `(c)` generated reweights, clicks `ǀ ǁ ǂ`).
+       - **Cross-style:** audit `drawn.stale` (Italic 34, Bold 8, BoldItalic 26 — refresh benign base/sidebearing updates, mend genuinely outdated drawn glyphs like Italic `ƥ Σ G ϖ Ϟ ϟ`, Bold `Ɩ Ϟ`; Bold `Ɠ`/`ƈ`, Italic `Ɲ`, Bold Italic `Ɲ`/`ɳ` retired in T12) and remaining weight-to-reference outliers (`(b)` beyond `weight_thick`, `(c)` generated reweights, clicks `ǀ ǁ ǂ`).
 5. [ ] **T7: Retire finished repair scripts**:
        - Retire `y_dot.y_dot_anchor` and `test_y_dot` (`y` is now drawn in both Italic and Bold Italic).
        - Audit partial style retirements where target glyphs are now drawn (`r_hook.finish_shoulders` for `r`, `cyrillic_signs` for Bold Italic `ь ы ъ`, `sc_clearance` for Bold Italic `ψ.sc`, `sc_feet` for Bold Italic; Bold Italic `aleph` & `symbol_joins` passes retired 2026-12-12).
@@ -182,16 +182,16 @@ alongside, each when the phase that needs it comes up.
       what no target makes any more; the designer: nothing deleted for
       the moment (2026-11-27; inventory: 39 entries used, 53 old review
       work folders, 886 logs and scratch named nowhere).
-- [ ] T12. Forms against the references (asked by the designer
-      2026-11-24; the tool built 2026-11-27,
-      `scripts/quality/reference_sides.py`, FONTLOG): its candidates
-      (first run Regular 26, Italic 35, Bold 26, Bold Italic 24;
-      `build/quality/reference-sides-STYLE.txt` and .pdf, `--sheet`)
-      sorted with the designer from the sheets: design (dated verdict,
-      kept), or mended in the recipe; then, if the verdicts make it worth
-      it, the accepted ones as a list that only shrinks, as the curvature
-      runs. Run it again first: the recipe families of 2026-11-27 to 12-01
-      mended some (Ɲ's hook, the tails, the currency lines).
+- [x] T12. Forms against the references (asked by the designer
+      2026-11-24; tool built 2026-11-27, `scripts/quality/reference_sides.py`;
+      **done 2026-12-12**, FONTLOG): triaged all 89 candidates on
+      `proofs/2026-12/t12-reference-sides-review-2026-12-12.pdf`, mended
+      middle tildes, Italic/BI retroflex tails, hooks/curls (`Ƴ Ɠ ƴ Ɲ ƈ`),
+      and belt loops (`ɬ Ɬ`) across `t12-mends-{trial,r2,r3,r4,r5}-2026-12-12.pdf`
+      (89 → 46: Regular 9, Italic 15, Bold 9, BoldItalic 13; 0 small caps),
+      and recorded dated design verdicts keeping `ƚ ⱦ ғ ʄ`, upright `ф`,
+      and Italic `Δ`/`∆`. Kept `reference_sides.py` as a candidate-sheet
+      tool (no shrink-only gate requested).
 
 ## Phases 5-8: the three other styles to the Regular's standard
 

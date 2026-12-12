@@ -63,6 +63,8 @@
 			<string>added</string>
 			<key>Hbar uni020B</key>
 			<string>added</string>
+			<key>Hbar uni1D6C</key>
+			<string>added</string>
 			<key>Hcircumflex uni0209</key>
 			<string>added</string>
 			<key>I uni0209</key>
@@ -1017,6 +1019,8 @@
 			<string>added</string>
 			<key>public.kern1.F uni020B</key>
 			<string>added</string>
+			<key>public.kern1.F uni1D6C</key>
+			<string>added</string>
 			<key>public.kern1.F uni1E2F</key>
 			<string>added</string>
 			<key>public.kern1.F uni1EE1</key>
@@ -1221,6 +1225,8 @@
 			<string>added</string>
 			<key>public.kern1.Omicron uni1F8B</key>
 			<string>added</string>
+			<key>public.kern1.P uni1D6C</key>
+			<string>added</string>
 			<key>public.kern1.Pi uni1F32</key>
 			<string>added</string>
 			<key>public.kern1.Pi uni1F33</key>
@@ -1348,6 +1354,8 @@
 			<key>public.kern1.T uni0209</key>
 			<string>added</string>
 			<key>public.kern1.T uni020B</key>
+			<string>added</string>
+			<key>public.kern1.T uni1D6C</key>
 			<string>added</string>
 			<key>public.kern1.Tau iotadieresis</key>
 			<string>added</string>
@@ -1563,8 +1571,6 @@
 			<string>added</string>
 			<key>public.kern1.V uni021F</key>
 			<string>added</string>
-			<key>public.kern1.V uni026B</key>
-			<string>added</string>
 			<key>public.kern1.V uni026C</key>
 			<string>added</string>
 			<key>public.kern1.V uni026D</key>
@@ -1656,8 +1662,6 @@
 			<key>public.kern1.W uni020D</key>
 			<string>added</string>
 			<key>public.kern1.W uni021F</key>
-			<string>added</string>
-			<key>public.kern1.W uni026B</key>
 			<string>added</string>
 			<key>public.kern1.W uni026C</key>
 			<string>added</string>
@@ -1770,8 +1774,6 @@
 			<key>public.kern1.Y uni022D</key>
 			<string>added</string>
 			<key>public.kern1.Y uni0231</key>
-			<string>added</string>
-			<key>public.kern1.Y uni026B</key>
 			<string>added</string>
 			<key>public.kern1.Y uni026C</key>
 			<string>added</string>
@@ -2009,6 +2011,8 @@
 			<string>added</string>
 			<key>quotedblleft uni0257.sc</key>
 			<string>added</string>
+			<key>quotedblleft uni1D6C</key>
+			<string>added</string>
 			<key>quotedblleft uni1F0B</key>
 			<string>added</string>
 			<key>quotedblleft uni1F1B</key>
@@ -2044,6 +2048,8 @@
 			<key>quoteleft uni0253.sc</key>
 			<string>added</string>
 			<key>quoteleft uni0257.sc</key>
+			<string>added</string>
+			<key>quoteleft uni1D6C</key>
 			<string>added</string>
 			<key>quoteleft uni1F0B</key>
 			<string>added</string>
@@ -2105,9 +2111,13 @@
 			<string>added</string>
 			<key>uni0191 uni020B</key>
 			<string>added</string>
+			<key>uni0191 uni1D6C</key>
+			<string>added</string>
 			<key>uni0191 uni1E2F</key>
 			<string>added</string>
 			<key>uni0193 uni0209</key>
+			<string>added</string>
+			<key>uni0193 uni1E39</key>
 			<string>added</string>
 			<key>uni0194 uni0209</key>
 			<string>added</string>
@@ -2147,6 +2157,8 @@
 			<string>added</string>
 			<key>uni01AE uni020B</key>
 			<string>added</string>
+			<key>uni01AE uni1D6C</key>
+			<string>added</string>
 			<key>uni01AF uni1E39</key>
 			<string>added</string>
 			<key>uni01B0.sc eightsuperior</key>
@@ -2163,9 +2175,7 @@
 			<string>added</string>
 			<key>uni01B1 uni0209</key>
 			<string>added</string>
-			<key>uni01B3 hbar</key>
-			<string>added</string>
-			<key>uni01B3 icircumflex</key>
+			<key>uni01B3 ibreve</key>
 			<string>added</string>
 			<key>uni01B3 idieresis</key>
 			<string>added</string>
@@ -2173,13 +2183,19 @@
 			<string>added</string>
 			<key>uni01B3 itilde</key>
 			<string>added</string>
-			<key>uni01B3 jcircumflex</key>
+			<key>uni01B3 uni019B</key>
+			<string>added</string>
+			<key>uni01B3 uni01D0</key>
+			<string>added</string>
+			<key>uni01B3 uni0209</key>
 			<string>added</string>
 			<key>uni01B3 uni020B</key>
 			<string>added</string>
+			<key>uni01B3 uni1D6C</key>
+			<string>added</string>
 			<key>uni01B3 uni1E2F</key>
 			<string>added</string>
-			<key>uni01B3 zerosuperior</key>
+			<key>uni01B3 uni1E97</key>
 			<string>added</string>
 			<key>uni01B7 uni0209</key>
 			<string>added</string>
@@ -2243,7 +2259,11 @@
 			<string>added</string>
 			<key>uni023E uni020B</key>
 			<string>added</string>
+			<key>uni023E uni1D6C</key>
+			<string>added</string>
 			<key>uni0241 uni0209</key>
+			<string>added</string>
+			<key>uni0241 uni1D6C</key>
 			<string>added</string>
 			<key>uni0257 asterisk</key>
 			<string>added</string>
@@ -2600,6 +2620,16 @@
 			<key>uni04EF.sc sixsuperior</key>
 			<string>added</string>
 			<key>uni04EF.sc zerosuperior</key>
+			<string>added</string>
+			<key>uni1D6D eightsuperior</key>
+			<string>added</string>
+			<key>uni1D6D ninesuperior</key>
+			<string>added</string>
+			<key>uni1D6D threesuperior</key>
+			<string>added</string>
+			<key>uni1D6D twosuperior</key>
+			<string>added</string>
+			<key>uni1D6D zerosuperior</key>
 			<string>added</string>
 			<key>uni1D6E asterisk</key>
 			<string>added</string>
@@ -3380,6 +3410,8 @@
 			<key>uni2C72 uni0209</key>
 			<string>added</string>
 			<key>uni2C72 uni020B</key>
+			<string>added</string>
+			<key>uni2C72 uni1D6C</key>
 			<string>added</string>
 			<key>uni2C72 uni1E2F</key>
 			<string>added</string>

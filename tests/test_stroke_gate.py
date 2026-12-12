@@ -42,7 +42,7 @@ BLENDED = ["y", "uni028E", "sevenoldstyle", "uni02B2", "uni040F", "uni043C", "un
 # anchors a unit left; ц 2 right and its right side 3 nearer, щ 2 right;
 # ц's tail past its extreme 13 units (11 before the redraw), щ's 12, and
 # two wobbles of ц's, 7 degrees (on the sheet of 2026-11-12)
-WIDTHS = {"uni019C": (2446, 2414), "y": (1070, 1103), "uni028E": (1070, 1069), "uni01B4": (1442, 1543),
+WIDTHS = {"uni019C": (2446, 2414), "y": (1070, 1103), "uni028E": (1070, 1069), "uni01B4": (1442, 1542),
           "uni0446": (1188, 1187), "uni0448": (1670, 1675), "uni0449": (1666, 1669),
           # џ: 6 wider once its Italic letter was redrawn (2026-11-16); naming
           # its knee (ITALIC_BOLD_KNEES, as ц's) was tried and changed nothing
@@ -67,8 +67,9 @@ WIDTHS = {"uni019C": (2446, 2414), "y": (1070, 1103), "uni028E": (1070, 1069), "
 # Italic's optical fit after the capitals' redraw (U -224 -> -219)
 BEARINGS = {"u": (3, 2), "uni019C": (0, 4), "uni0446": (2, -3), "uni0449": (2, 0), "uni045F": (2, 4),
             "sevenoldstyle": (-1, 0), "uni0448": (2, 3), "uni0438": (2, 3), "uogonek": (2, 2),
-            # Phase 8 step 4 spacing pass (2026-12-12): y (+22L, +12R), ƴ (+22L, +80R)
-            "y": (21, 12), "uni01B4": (22, 80)}
+            # Phase 8 step 4 spacing pass (2026-12-12): y (+22L, +12R), ƴ (+22L, +80R);
+            # T12 (2026-12-12): ƴ hook_y_taper_bi right sidebearing +63R (w=1542)
+            "y": (21, 12), "uni01B4": (22, 63)}
 # phase 6 step C (2026-11-19): the Italic's overshoots set to the Regular's
 # (lowercase -23 -> -15, capitals -35 -> -27), the Bold Italic's letters made
 # from it follow: how much higher the bottom stands now
@@ -287,9 +288,10 @@ def found(glyph):
 # ʎ the Regular's turned y sloped, not the italic y turned (T12, the
 # designer 2026-11-29: KEPT_SLOPED, 15 wider), sevenoldstyle (phase 8
 # batch 3, 2026-12-11) and uni0446/uni0449 (ц/щ, phase 8 batch 4,
-# 2026-12-11) redrawn onto clean nodes and marked drawn: not held to
-# what they were
-REDRAWN = {"uni028B", "uni02B2", "uni028E", "sevenoldstyle", "uni0446", "uni0449"}
+# 2026-12-11) redrawn onto clean nodes and marked drawn, and uni01B4 (ƴ,
+# T12 2026-12-12: replaced by hook_y_taper_bi in ITALIC_BOLD_RECIPES,
+# curl raised above x-height 956 -> 1014): not held to what they were
+REDRAWN = {"uni028B", "uni02B2", "uni028E", "sevenoldstyle", "uni0446", "uni0449", "uni01B4"}
 
 
 @pytest.mark.parametrize("name", [n for n in BLENDED + list(FIXED) if n not in REDRAWN])

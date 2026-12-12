@@ -5,7 +5,7 @@
 		<key>org.myiadidot.emboldenedWhole</key>
 		<dict>
 			<key>uni01B4</key>
-			<string>curl: emboldened whole, made again from the Bold it misses (ƴ: y's arms thinner than the Bold y's under the curl's cut)</string>
+			<string>attach: emboldened whole, made again from the Bold it misses (ƴ: y's arms thinner than the Bold y's under the curl's cut)</string>
 			<key>uni01C2</key>
 			<string>attach: emboldened whole, made again from the Bold it misses (ǂ: the bars at the Regular's length, 0.85 of its advance)</string>
 			<key>uni0265</key>
@@ -94,8 +94,6 @@
 			<string>added</string>
 			<key>Eng uni021F</key>
 			<string>added</string>
-			<key>Eng uni026B</key>
-			<string>added</string>
 			<key>Eng uni026C</key>
 			<string>added</string>
 			<key>Eng uni026D</key>
@@ -153,6 +151,8 @@
 			<key>Hbar uni0209</key>
 			<string>added</string>
 			<key>Hbar uni020B</key>
+			<string>added</string>
+			<key>Hbar uni1D6C</key>
 			<string>added</string>
 			<key>Hcircumflex uni019B</key>
 			<string>added</string>
@@ -994,6 +994,8 @@
 			<string>added</string>
 			<key>public.kern1.F uni020B</key>
 			<string>added</string>
+			<key>public.kern1.F uni1D6C</key>
+			<string>added</string>
 			<key>public.kern1.F uni1EE1</key>
 			<string>added</string>
 			<key>public.kern1.Gamma Alphatonos</key>
@@ -1198,6 +1200,8 @@
 			<string>added</string>
 			<key>public.kern1.Omicron uni1F8B</key>
 			<string>added</string>
+			<key>public.kern1.P uni1D6C</key>
+			<string>added</string>
 			<key>public.kern1.Pi uni1F32</key>
 			<string>added</string>
 			<key>public.kern1.Pi uni1F33</key>
@@ -1328,6 +1332,8 @@
 			<string>added</string>
 			<key>public.kern1.T uni0209</key>
 			<string>added</string>
+			<key>public.kern1.T uni1D6C</key>
+			<string>added</string>
 			<key>public.kern1.Tau iotadieresistonos</key>
 			<string>added</string>
 			<key>public.kern1.Tau uni1F0A</key>
@@ -1435,8 +1441,6 @@
 			<key>public.kern1.U uni0209</key>
 			<string>added</string>
 			<key>public.kern1.U uni021F</key>
-			<string>added</string>
-			<key>public.kern1.U uni026B</key>
 			<string>added</string>
 			<key>public.kern1.U uni026C</key>
 			<string>added</string>
@@ -1642,8 +1646,6 @@
 			<string>added</string>
 			<key>public.kern1.V uni021F</key>
 			<string>added</string>
-			<key>public.kern1.V uni026B</key>
-			<string>added</string>
 			<key>public.kern1.V uni026C</key>
 			<string>added</string>
 			<key>public.kern1.V uni026D</key>
@@ -1775,8 +1777,6 @@
 			<key>public.kern1.Y uni022D</key>
 			<string>added</string>
 			<key>public.kern1.Y uni0231</key>
-			<string>added</string>
-			<key>public.kern1.Y uni026B</key>
 			<string>added</string>
 			<key>public.kern1.Y uni026C</key>
 			<string>added</string>
@@ -2000,6 +2000,8 @@
 			<string>added</string>
 			<key>quotedblleft uni0257.sc</key>
 			<string>added</string>
+			<key>quotedblleft uni1D6C</key>
+			<string>added</string>
 			<key>quotedblleft uni1FD2</key>
 			<string>added</string>
 			<key>quoteleft iotadieresistonos</key>
@@ -2007,6 +2009,8 @@
 			<key>quoteleft uni0253.sc</key>
 			<string>added</string>
 			<key>quoteleft uni0257.sc</key>
+			<string>added</string>
+			<key>quoteleft uni1D6C</key>
 			<string>added</string>
 			<key>quoteleft uni1FD2</key>
 			<string>added</string>
@@ -2104,8 +2108,6 @@
 			<string>added</string>
 			<key>uni0187 uni021F</key>
 			<string>added</string>
-			<key>uni0187 uni026B</key>
-			<string>added</string>
 			<key>uni0187 uni026C</key>
 			<string>added</string>
 			<key>uni0187 uni026D</key>
@@ -2164,7 +2166,15 @@
 			<string>added</string>
 			<key>uni0191 uni020B</key>
 			<string>added</string>
+			<key>uni0191 uni1D6C</key>
+			<string>added</string>
+			<key>uni0193 uni019B</key>
+			<string>added</string>
+			<key>uni0193 uni01D0</key>
+			<string>added</string>
 			<key>uni0193 uni0209</key>
+			<string>added</string>
+			<key>uni0193 uni1E39</key>
 			<string>added</string>
 			<key>uni0194 uni0209</key>
 			<string>added</string>
@@ -2225,8 +2235,6 @@
 			<key>uni019D uni0209</key>
 			<string>added</string>
 			<key>uni019D uni021F</key>
-			<string>added</string>
-			<key>uni019D uni026B</key>
 			<string>added</string>
 			<key>uni019D uni026C</key>
 			<string>added</string>
@@ -2306,6 +2314,8 @@
 			<string>added</string>
 			<key>uni01AE uni0209</key>
 			<string>added</string>
+			<key>uni01AE uni1D6C</key>
+			<string>added</string>
 			<key>uni01AF uni1E39</key>
 			<string>added</string>
 			<key>uni01B0.sc eightsuperior</key>
@@ -2320,9 +2330,7 @@
 			<string>added</string>
 			<key>uni01B1 uni0209</key>
 			<string>added</string>
-			<key>uni01B3 hbar</key>
-			<string>added</string>
-			<key>uni01B3 icircumflex</key>
+			<key>uni01B3 ibreve</key>
 			<string>added</string>
 			<key>uni01B3 idieresis</key>
 			<string>added</string>
@@ -2330,13 +2338,15 @@
 			<string>added</string>
 			<key>uni01B3 itilde</key>
 			<string>added</string>
-			<key>uni01B3 jcircumflex</key>
+			<key>uni01B3 uni019B</key>
+			<string>added</string>
+			<key>uni01B3 uni0209</key>
 			<string>added</string>
 			<key>uni01B3 uni020B</key>
 			<string>added</string>
-			<key>uni01B3 uni1E2F</key>
+			<key>uni01B3 uni1D6C</key>
 			<string>added</string>
-			<key>uni01B3 zerosuperior</key>
+			<key>uni01B3 uni1E2F</key>
 			<string>added</string>
 			<key>uni01C7 lambda</key>
 			<string>added</string>
@@ -2438,11 +2448,17 @@
 			<string>added</string>
 			<key>uni023E uni0209</key>
 			<string>added</string>
+			<key>uni023E uni1D6C</key>
+			<string>added</string>
+			<key>uni0241 uni1D6C</key>
+			<string>added</string>
 			<key>uni0244 fivesuperior</key>
 			<string>added</string>
 			<key>uni0244 public.kern2.a</key>
 			<string>added</string>
 			<key>uni0244 uni0201</key>
+			<string>added</string>
+			<key>uni0244 uni026C</key>
 			<string>added</string>
 			<key>uni0257 asterisk</key>
 			<string>added</string>
@@ -2754,6 +2770,8 @@
 			<string>added</string>
 			<key>uni03F9 uni1FD7</key>
 			<string>added</string>
+			<key>uni0417 uni1D6C</key>
+			<string>added</string>
 			<key>uni0431.loclSRB public.kern2.uni0445</key>
 			<string>added</string>
 			<key>uni0431.loclSRB public.kern2.uni0475</key>
@@ -2779,6 +2797,12 @@
 			<key>uni04B2 l</key>
 			<string>added</string>
 			<key>uni04EF.sc zerosuperior</key>
+			<string>added</string>
+			<key>uni1D6D ninesuperior</key>
+			<string>added</string>
+			<key>uni1D6D twosuperior</key>
+			<string>added</string>
+			<key>uni1D6D zerosuperior</key>
 			<string>added</string>
 			<key>uni1D6E asterisk</key>
 			<string>added</string>
@@ -3501,6 +3525,8 @@
 			<key>uni2C72 uni02A1</key>
 			<string>added</string>
 			<key>uni2C72 uni02A2</key>
+			<string>added</string>
+			<key>uni2C72 uni1D6C</key>
 			<string>added</string>
 			<key>uni2C72 uni1E2F</key>
 			<string>added</string>

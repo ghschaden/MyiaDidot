@@ -68,6 +68,7 @@ u1D513 wobble 1                  # 2026-12-08 the flag-side curve mended (drawn)
 u1D513 zone 1                    # 2026-10-16 known at the start (quality checks added): top +18 from 1434
 u1D52D extreme 1                 # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 311,-473 6 units past
 uni0183 kink 2                   # contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 85,1496 1.5 degrees; 85,1440 1.5 degrees
+uni0193 smooth 1                 # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 1153,1415 2.2 degrees
 uni0194 smooth 1                 # reviewed 2026-12-08 by the designer, as the Regular draws it: contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1298,1425 2.4 degrees
 uni0194 stroke 1                 # reviewed 2026-12-07 by the designer, fine as it is (stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 191 against 306 (0.63, lighter)
 uni0194 zone 1                   # reviewed 2026-12-08 by the designer, as the Regular draws it: 2026-10-16 known at the start (quality checks added): top -9 from 1434
@@ -82,8 +83,10 @@ uni01AC kink 1                   # 2026-11-06 the second look: Bold Ƭ from the 
 uni01AD smooth 1                 # 2026-10-26 rederived hooks: cut above the Bold's foot serif, emboldened letter's side bearings kept: 609,1328 2.5 degrees
 uni01AD wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 619,1362 17 degrees; 622,1392 13 degrees
 uni01AE kink 1                   # 2026-11-08 approved local drawing; fewer existing findings: 687,63 6.4 degrees
-uni01B4.sc extreme 1             # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1054,863 10 units past
-uni01B4.sc wobble 1              # 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1 against 0: 1282,800 3 degrees
+uni01B3 smooth 1                 # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 1687,1191 2.7 degrees
+uni01B4 base 1                   # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 37% of y kept (attach)
+uni01B4 kink 2                   # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 884,806 2.5 degrees; 876,782 2.3 degrees
+uni01B4 stroke 1                 # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): lc 221 against 261 (0.85, lighter)
 uni01C0 stroke 1                 # reviewed 2026-12-07 by the designer: the click is a plain bar like | (159, Regular 108), not a lowercase stem; lc 159 against 261 is the kind's, not a fault
 uni01C1 stroke 1                 # reviewed 2026-12-07 by the designer: as ǀ
 uni01C2 stroke 1                 # reviewed 2026-12-07 by the designer: as ǀ
@@ -106,7 +109,7 @@ uni0264.sc smooth 1              # joins the rounding to whole units broke kept 
 uni0269.sc smooth 1              # 2026-10-16 known at the start (quality checks added): 554,177 2.0 degrees
 uni0269.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 227 against 273 (0.83, lighter)
 uni026F.sc wobble 1              # contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 1 against 0: 844,123 5 degrees
-uni0272.sc wobble 1              # contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 2 against 0: 155,-166 5 degrees; 153,-175 6 d
+uni0272.sc width 1               # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 0.96 of the Regular's, usually 1.08
 uni027B width 1                  # 2026-12-06 Bold keep-whole batch: ɟ ʄ ɻ Ƴ own recipes, Ʋ Ɲ by the Regular's: 1.21 of the Regular's, usually 1.08
 uni027E base 1                   # reviewed 2026-11-04: ɾ a fishhook (r's stem and slab under f's hook, the stem above cut away; Italic stem made as heavy as r's), ᵳ from it: 52% of r kept (attach)
 uni0281 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 712,301 4 degrees

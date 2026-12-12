@@ -331,13 +331,29 @@ def slash_shape(font, source, band, arg):
 def midtilde_shape(font, source, band, arg):
     """The spacing tilde squeezed to 85% height, centred at the bar height
     and stretched across the ink there plus a bit (arg: (y or None, which,
-    right, left): right and left move its ends outward, in units)."""
+    right, left): y may also be 'asc' or 'desc' for ascender/descender stem
+    placement on b/d/p; right and left move its ends outward, in units)."""
     y, which, right, left = (arg + (None, None, None, None))[:4]
-    y = bar_y(font, band, y)
+    if y == "asc":
+        ox = ink_bounds(font, "o")[3]
+        top = ink_bounds(font, source)[3]
+        y = round(ox + (top - ox) * 0.42)
+    elif y == "desc":
+        bot = ink_bounds(font, source)[1]
+        y = round(bot * 0.43)
+    else:
+        y = bar_y(font, band, y)
     stems = stems_at(font, source, y)
     if which == "first":
         stems = stems[:1]
-    over = BARS[band][1] * 0.8
+    elif which == "last":
+        stems = stems[-1:]
+    # T12 (2026-12-12): single-stem tildes extend clearly past serifs
+    # (1.42x), 2-stem/bowl letters protrude cleanly (1.32x), 3-stem m stays
+    # compact (0.80x)
+    single = len(stems) == 1 and (stems[0][1] - stems[0][0]) < 300
+    mult = 1.42 if single else (0.80 if len(stems) >= 3 else 1.32)
+    over = BARS[band][1] * mult
     x0, x1 = stems[0][0] - over - (left or 0), stems[-1][1] + over + (right or 0)
     tx0, ty0, tx1, ty1 = ink_bounds(font, "tilde")
     sx = (x1 - x0) / (tx1 - tx0)

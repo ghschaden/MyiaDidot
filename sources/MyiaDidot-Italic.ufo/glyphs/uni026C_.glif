@@ -1,23 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni026C" format="2">
 	<unicode hex="026C"/>
-	<advance width="588"/>
+	<advance width="628"/>
 	<outline>
 		<contour>
 			<point x="85" y="228" type="curve" smooth="yes"/>
 			<point x="85" y="254"/>
 			<point x="85" y="258"/>
 			<point x="94" y="291" type="curve" smooth="yes"/>
-			<point x="177" y="599" type="line"/>
-			<point x="101" y="600"/>
-			<point x="53" y="646"/>
-			<point x="53" y="714" type="curve" smooth="yes"/>
-			<point x="53" y="729"/>
-			<point x="55" y="745"/>
-			<point x="59" y="760" type="curve" smooth="yes"/>
-			<point x="83" y="852"/>
-			<point x="171" y="920"/>
-			<point x="263" y="921" type="curve"/>
+			<point x="174" y="591" type="line"/>
+			<point x="83" y="605"/>
+			<point x="28" y="668"/>
+			<point x="49" y="744" type="curve" smooth="yes"/>
+			<point x="69" y="819"/>
+			<point x="158" y="882"/>
+			<point x="257" y="897" type="curve"/>
 			<point x="391" y="1396" type="line" smooth="yes"/>
 			<point x="394" y="1407"/>
 			<point x="400" y="1429"/>
@@ -28,10 +25,10 @@
 			<point x="203" y="1443" type="line"/>
 			<point x="217" y="1495" type="line"/>
 			<point x="586" y="1495" type="line"/>
-			<point x="356" y="646" type="line"/>
-			<point x="534" y="646" type="line"/>
-			<point x="519" y="590" type="line"/>
-			<point x="341" y="590" type="line"/>
+			<point x="356" y="644" type="line"/>
+			<point x="605" y="644" type="line"/>
+			<point x="590" y="588" type="line"/>
+			<point x="341" y="588" type="line"/>
 			<point x="254" y="268" type="line" smooth="yes"/>
 			<point x="239" y="213"/>
 			<point x="224" y="184"/>
@@ -53,13 +50,13 @@
 			<point x="85" y="127"/>
 		</contour>
 		<contour>
-			<point x="94" y="760" type="curve" smooth="yes"/>
-			<point x="75" y="688"/>
-			<point x="115" y="635"/>
-			<point x="186" y="634" type="curve"/>
-			<point x="254" y="886" type="line"/>
-			<point x="182" y="885"/>
-			<point x="114" y="831"/>
+			<point x="190" y="649" type="curve"/>
+			<point x="241" y="838" type="line"/>
+			<point x="190" y="824"/>
+			<point x="147" y="787"/>
+			<point x="135" y="744" type="curve" smooth="yes"/>
+			<point x="123" y="700"/>
+			<point x="147" y="664"/>
 		</contour>
 	</outline>
 	<anchor name="DotBelow" x="202" y="-20"/>
@@ -73,11 +70,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-02</string>
+				<string>2026-12-12</string>
 				<key>glyph</key>
-				<string>dcbd24a3d8ce</string>
+				<string>4b0391fc7ef6</string>
 				<key>review</key>
-				<string>proofs/2026-12/unsplit-everywhere-2026-12-02.pdf</string>
+				<string>proofs/2026-12/t12-mends-r5-2026-12-12.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

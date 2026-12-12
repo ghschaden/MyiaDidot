@@ -6,9 +6,10 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 """
 
 import math
+from functools import partial
 
-from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS
-from data_italic import run_j_loop_low
+from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS, belt_bold_L, belt_bold_l
+from data_italic import hook_n_stem, run_j_loop_low
 from data_regular import lari
 from recipe_bands import BIG, Graft, Lines, Run, RunOn, Stroke, Tail
 
@@ -83,7 +84,11 @@ ITALIC_BOLD_JOINS = {"ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 24
                      # splits ǥ.sc's upright top-right terminal x-extreme; refit
                      # right of x=800/850 only so the bowl and left arch stay untouched
                      "g.sc": (75, 105, 25, 10, 1, False, 800),
-                     "ǥ.sc": ((965, 1055, 25, 10, 0, False, 850), (75, 105, 25, 10, 1, False, 800))}
+                     "ǥ.sc": ((965, 1055, 25, 10, 0, False, 850), (75, 105, 25, 10, 1, False, 800)),
+                     # ɳ (T12, 2026-12-12): run fair_joins through the smooth node at
+                     # 716,366 (as Italic's ITALIC_JOINS_THROUGH), making the right leg's
+                     # inner edge one continuous curve from descender to top (no bump)
+                     "ɳ": (190, 460, 25, 16, 0, True)}
 # Bold Italic letters still emboldened by weight: empty after trademark
 # (drawn 2026-12-08) and uni2135 (drawn 2026-12-12) retired their BI repairs.
 ITALIC_BOLD_BY_POINTS = {}
@@ -191,6 +196,7 @@ ITALIC_BOLD_REBUILD = {
     "uni0188": "ƈ: its own recipe (ITALIC_BOLD_RECIPES); emboldened, the hook a hairline pinched where it leaves c",
     "uni0187": "Ƈ: its own recipe (ITALIC_BOLD_RECIPES); emboldened or scaled from the Italic's, its curl closed on the ball",
     "uni0193": "Ɠ: its own recipe (ITALIC_BOLD_RECIPES); emboldened or scaled from the Italic's, its curl closed on the ball",
+    "uni019D": "Ɲ: rebuilt cleanly on Bold Italic N (hook_n_stem cut widened to r + 320, T12 2026-12-12)",
     "uni0198": "Ƙ: its own recipe (ITALIC_BOLD_RECIPES); emboldened or scaled from the Italic's, its curl closed on the ball",
     "uni01B2": "Ʋ: its own recipe (ITALIC_BOLD_RECIPES); emboldened or scaled from the Italic's, its curl closed on the ball",
     "uni01B3": "Ƴ: its own recipe (ITALIC_BOLD_RECIPES); emboldened or scaled from the Italic's, its curl closed on the ball",
@@ -243,6 +249,8 @@ ITALIC_BOLD_REBUILD = {
     "uni026D": "ɭ: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the ball ran into the stem",
     "uni0288": "ʈ: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the stem narrowed to the foot",
     "uni0256": "ɖ: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the tail thin where it met the stem",
+    "uni026C": "ɬ: its own recipe (ITALIC_BOLD_RECIPES), larger belt loop proportioned for Bold Italic l's stem",
+    "uniA7AD": "Ɬ: its own recipe (ITALIC_BOLD_RECIPES), larger belt loop proportioned for Bold Italic L's stem",
 }
 
 # the Bold Italic's curls over the top (ITALIC_BOLD_RECIPES): radii, turn and ball
@@ -379,6 +387,55 @@ def spur_terminal(l, r, t):
                        "sweep": 200, "ball": 85, "t": (66, 54), "lead": 10}, (0, 0), (1, 1, 0, 0))])
 
 
+def hook_y_taper_bi(l, r, t):
+    """ƴ (T12, 2026-12-12): smoothly taper Bold Italic y's right stem (measured
+    at y=490, where the inner stem edge is vertical) down to 175 u at y=820 via
+    vertical-tangent cubics (no bend thickening), then curl CW into a Didot hook."""
+    cx = round((l + r) / 2, 1)
+    w = 175
+    x0, x1 = cx - w / 2, cx + w / 2
+    poly = [
+        (l, 490),
+        (r, 490),
+        ((r, 600), (x1, 710), (x1, 820)),
+        (x0, 820),
+        ((x0, 710), (l, 600), (l, 490)),
+    ]
+    return ([(round(l) - 20, 490, 10000, 10000)],
+            [("poly", poly, (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", cx, 820, w), "dir": 90, "turn": "cw", "r": (205, 165),
+                       "sweep": 190, "ball": 92, "t": (w, 58), "lead": 0}, (0, 0), (1, 1, 0, 0))])
+
+
+def retroflex_taper_bi(l, r, t, y_cut=260, cut_l=-127, cut_r=163):
+    """ɖ / ɳ (T12, 2026-12-12): Bold's exact continuous one-way Didot retroflex
+    hook (straight stem down to y=+54, then one strictly convex cubic along the
+    outer left edge slimming continuously to its slimmest 52 u right at the
+    bottom turning point y=-402, with Bold's teardrop ball). Zero bite into
+    d's or n's stem."""
+    y_top = y_cut + 10
+    sy = 402 / 420  # depth -402 matching Italic ɖ / ɳ
+    x_bot = round(r + 87, 1)
+    x_h1 = round(l + (x_bot - l) * 0.50, 1)
+    # Straight stem from y_top down to y=54 (left) / y=-110 (right), then Bold's hook
+    poly = [
+        (l, y_top),
+        (r, y_top),
+        (r, round(-115 * sy, 1)),
+        ((r, round(-265 * sy, 1)), (r, round(-366 * sy, 1)), (round(r + 69, 1), round(-366 * sy, 1))),
+        ((round(r + 136, 1), round(-366 * sy, 1)), (round(r + 162, 1), round(-330 * sy, 1)), (round(r + 162, 1), round(-283 * sy, 1))),
+        ((round(r + 162, 1), round(-264 * sy, 1)), (round(r + 159, 1), round(-240 * sy, 1)), (round(r + 149, 1), round(-203 * sy, 1))),
+        ((round(r + 139, 1), round(-166 * sy, 1)), (round(r + 137, 1), round(-148 * sy, 1)), (round(r + 137, 1), round(-130 * sy, 1))),
+        ((round(r + 137, 1), round(-72 * sy, 1)), (round(r + 180, 1), round(-46 * sy, 1)), (round(r + 236, 1), round(-46 * sy, 1))),
+        ((round(r + 305, 1), round(-46 * sy, 1)), (round(r + 366, 1), round(-90 * sy, 1)), (round(r + 366, 1), round(-188 * sy, 1))),
+        ((round(r + 366, 1), round(-329 * sy, 1)), (round(r + 195, 1), round(-420 * sy, 1)), (x_bot, round(-420 * sy, 1))),
+        ((x_h1, round(-420 * sy, 1)), (l, round(-242 * sy, 1)), (l, round(56 * sy, 1))),
+    ]
+    c_stem = (l + r) / 2
+    cuts = [(c_stem + cut_l, -10000, 10000, y_cut), (c_stem + cut_r, -10000, 10000, 450)]
+    return (cuts, [("poly", poly, (0, 0), (1, 1, 0, 0))])
+
+
 def spur_terminal_right(l, r, t):
     """Ɠ: spur_terminal's stroke and cut, placed from the terminal's right
     edge, 58 inside it (where spur_terminal's centre + 5 put it on G's
@@ -390,7 +447,7 @@ def spur_terminal_right(l, r, t):
     x = round(r - 58)
     return ([(x - 10, 1320, 10000, 10000)],
             [("line", ((x, 1290), (x, 1500), 53), (0, 0), (1, 1, 0, 0)),
-             ("curl", {"at": ("pt", x, 1500, 53), "dir": 90, "turn": "cw", "r": (165, 150),
+             ("curl", {"at": ("pt", x, 1500, 53), "dir": 90, "turn": "cw", "r": (215, 165),
                        "sweep": 200, "ball": 85, "t": (53, 45), "lead": 10}, (0, 0), (1, 1, 0, 0))])
 
 
@@ -588,6 +645,8 @@ ITALIC_BOLD_RECIPES = {
     # as the Regular's and the Italic's (their overhang), as Charis and
     # Noto; it crossed the stem under the baseline
     "ᵽ": ("bar", "p", ("x", None, "all", (120, 100), 64)),
+    "ɫ": ("midtilde", "l", ("x", None, None, 60)),
+    "ᵱ": ("midtilde", "p", ("x", "desc", None, None, 60)),
     # ǥ: the Italic's bar on the Bold Italic's g, its right end 40 further
     # out (110, the Italic's 70: "extend a bit to the right", the designer
     # 2026-11-26); 56 thick, as the Italic's recipe scaled gave it
@@ -757,16 +816,20 @@ ITALIC_BOLD_RECIPES = {
     "ɦ.sc": ("curl", "h.sc", Stroke("h.sc", 880, hook_h_stem_top_sc, pick=0)),
     "Ʋ": ("curl", "U", ("c", [(950, 1200, 10000, 10000)],
                         {"at": ("y", 1200, "last"), "dir": 90, "turn": "ccw", **CURL_ARM, "t": (100, 80)})),
-    "Ƴ": ("curl", "Y", ("c", [(800, 1088, 10000, 10000)],
-                        {"at": ("y", 1088, "last"), "dir": 58.9, "turn": "cw", **CURL_ARM, "lead": 14})),
-    # ƴ (and ʋ before): the thick right stroke (246, 251) curling over; it ends upright,
-    # as thick, so it ends in a round cap touching both its edges ("end";
-    # 90 left 60 units of the end's face standing beside it; half the
-    # stroke, 124 and 126, stood a few units into the counter in a dent:
-    # 2026-10-29)
-    "ƴ": ("curl", "y", ("x", [(705, 760, 10000, 10000)],
-                        {"at": ("y", 760, "last"), "dir": 90, "turn": "cw", **CURL_LOW, "ball": "end",
-                         "t": (246, 62)})),
+    "Ƴ": ("curl", "Y", ("c", [(800, 1240, 10000, 10000)],
+                        {"at": ("y", 1240, "last"), "dir": 58.9, "turn": "cw", "r": (235, 195),
+                         "sweep": 185, "ball": 122, "lead": 10})),
+    # ƴ (T12, 2026-12-12): smooth cubic taper of y's right arm into a 175 u hook
+    # (avoids the thickening shoulder where full 246 u stem curled over)
+    "ƴ": ("attach", "y", Stroke("y", 490, hook_y_taper_bi, pick=-1, frame="x")),
+    "ɬ": ("attach", "l", Stroke("l", 740, belt_bold_l, pick=0, frame="x")),
+    "Ɬ": ("attach", "L", Stroke("L", 740, belt_bold_L, pick=0, frame="c")),
+    # Ɲ (T12, 2026-12-12): own recipe so STROKE_KEY=(1,1) keeps N's 118 u thin
+    # left stem exact instead of hitting derive.scaled's 100-unit stem threshold
+    "Ɲ": ("attach", "N", Stroke("N", 300, hook_n_stem, pick=0, frame="c")),
+    # ᵰ (T12, 2026-12-12): shifted -10 u off n's (1048,498) curve node so the
+    # wider midtilde does not leave a 2 u stub at the union
+    "ᵰ": ("midtilde", "n", ("x", 430)),
     # ʋ: a short hook over the stem, ending in a ball hanging from its outer
     # edge, as on r (2026-10-29: curling on, 190 degrees, the
     # ring lay on the left stem's hook and closed the top; narrower, its
@@ -850,9 +913,9 @@ ITALIC_BOLD_RECIPES = {
     # (Since 2026-11-27 each is a recipe_bands.Tail that measures its stem
     # in the frame; the numbers in these notes are the stems it measured
     # then. The cut boxes count from the stem's centre.)
-    "ɳ": ("attach", "n", Tail("n", 200, 210, ((-188, -BIG, BIG, 200), (182, -BIG, BIG, 450)), pick=1, th=50)),
+    "ɳ": ("attach", "n", Stroke("n", 200, partial(retroflex_taper_bi, y_cut=200, cut_l=-188, cut_r=182), pick=1, frame="x")),
     # (260 kept d's foot; at 200 it curved in: a notch of 8)
-    "ɖ": ("attach", "d", Tail("d", 260, 270, ((-127, -BIG, BIG, 260), (163, -BIG, BIG, 450)), pick=1)),
+    "ɖ": ("attach", "d", Stroke("d", 260, partial(retroflex_taper_bi, y_cut=260, cut_l=-127, cut_r=163), pick=1, frame="x")),
     # ɻ: the Italic's tail (data_italic: ɹ's stem run on and curled right)
     # on the Bold Italic's ɹ, both its edges straight on from the stem's at
     # the cut (453.5 and 656 here, the upright frame plus 144.5), 202.5
@@ -912,7 +975,6 @@ ITALIC_BOLD_RECIPES = {
     "ɕ": ("attach", "c", Stroke("c", 600, loop_c, across=True, pick=0, frame="x")),
 }
 ITALIC_BOLD_KEEP_WHOLE = {
-    "uni019D": "Ɲ: crumbs of the foot serif at the cut",
     "uni0191": "Ƒ: the tail far lighter than the stem",
     "uni027E": "ɾ: the Italic's fishhook (r's stem under f's hook) emboldened whole, as the Italic built it",
     "uni044E.loclBGR": "Bulgarian ю: a spur of ю's entry stroke left under the cut",

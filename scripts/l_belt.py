@@ -125,6 +125,12 @@ def attachment_band(name):
     for piece, clip, (_, py), (_, sy, _, y, *_) in recipe[3][2]:
         if piece == 'rect':
             ends.extend((clip[1], clip[3]))
+        elif piece == 'curl':
+            ry = clip['r'][1] if isinstance(clip['r'], (tuple, list)) else clip['r']
+            th = clip['t'][1] if isinstance(clip.get('t'), (tuple, list)) else (clip.get('t') or 60)
+            cy = clip['at'][2]
+            # cw from dir=180 loops upward by 2*ry; cover both half-bands safely
+            ends.extend((cy - th / 2, cy + 2 * ry + th / 2))
         else:
             bounds = regular[piece].getBounds(regular)
             ends.extend((y + sy * (bounds.yMin - py), y + sy * (bounds.yMax - py)))
