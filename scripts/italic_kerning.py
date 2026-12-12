@@ -171,6 +171,24 @@ def compute(upright, italic, only=None):
         row["value"] = 0 if abs(v) < DROP else v
         row["share"] = round((wu + k) / ru[(ka, kb)], 3)
         row["white"], row["rhythm"] = wi, ri[(ka, kb)]
+    # spacing.md point 5: accented right-side groups are never tighter than
+    # their base group; a mark draws no letter nearer.
+    if only is None:
+        for base_g, acc_g in (("public.kern2.a", "public.kern2.agrave"),
+                              ("public.kern2.c", "public.kern2.egrave")):
+            for (left, right), row in out.items():
+                if right != acc_g or row["value"] is None:
+                    continue
+                base = out.get((left, base_g))
+                if base is None:
+                    vb = 0
+                elif base["value"] is not None:
+                    vb = base["value"]
+                else:
+                    vb = italic.kerning.get((left, base_g), 0)
+                if row["value"] < vb:
+                    row["value"] = vb
+                    row["note"] = "accent-floor"
     return out
 
 

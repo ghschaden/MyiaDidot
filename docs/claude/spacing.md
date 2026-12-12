@@ -466,7 +466,11 @@ d e o in c's left-side one, n in i's).
 - `kern_clear.FAMILIES`: single table of clearance families read by both
   `kern_clear.measured()`/`clear()` and `quality/collisions.py` (8).
 
-**Still pending designer sheet:**
+**Done (2026-12-12):**
 
-- The floor of 5 in `italic_kerning.compute`, after the designer has seen
-  `T à` beside `T a` (and `T è`, `A è`, `W à`) on a proof sheet.
+- The floor of 5 in `italic_kerning.compute` (`public.kern2.agrave >= public.kern2.a`
+  and `public.kern2.egrave >= public.kern2.c`) and Regular `v è`/`y è`
+  (`-80 -> -50` via `kern_set.py`), approved on Page 5 of
+  `proofs/2026-12/bi-spacing-kerning-trial-2026-12-11.pdf`: `kern-accent.txt`,
+  `kern-accent-Bold.txt`, and `kern-accent-BoldItalic.txt` are now empty, and
+  `kern-accent-Italic.txt` holds only the `uni1EA6` `kern_clear` guard.

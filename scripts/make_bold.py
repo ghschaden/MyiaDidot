@@ -2334,8 +2334,10 @@ def main():
                 grown = True
     if STROKE_OUT_LOG is not None:
         Path(STROKE_OUT_LOG).write_text("".join(f"{n} {a} {b}\n" for n, (a, b) in stroke_out.items()))
-    sidebearings(font, {n: tuple(a + b for a, b in zip(extra.get(n, (0, 0)), stroke_out.get(n, (0, 0))))
-                        for n in set(extra) | set(stroke_out) if n in font})  # (--only: what is read)
+    # Apply stroke_out first, then extra separately so composites already in
+    # stroke_out (e.g. uni01EE on uni01B7) still inherit extra's sidebearings.
+    sidebearings(font, {n: v for n, v in stroke_out.items() if n in font})
+    sidebearings(font, {n: v for n, v in extra.items() if n in font})  # (--only: what is read)
     # a drawn base whose saved sidebearings differ from the spaced outline
     # (e.g. a hand-set advance on Bold Italic e) carries that delta to its
     # single-base composites and aliases (NFC/NFD and alias widths agree)
@@ -2350,6 +2352,7 @@ def main():
         if dw or dx:
             kept_delta[name] = (dx, dw)
     if kept_delta:
+        dep_marks = marks | {"caroncommaaccent", "uni02BB"}
         dep_base = {n: n for n in kept_delta}
         grown = True
         while grown:
@@ -2357,18 +2360,14 @@ def main():
             for g in font:
                 if g.name in dep_base or g.name in kept or g.name.endswith(".tf") or g.contours or not g.components:
                     continue
-                non_marks = [c.baseGlyph for c in g.components if c.baseGlyph not in marks]
+                non_marks = [c.baseGlyph for c in g.components if c.baseGlyph not in dep_marks]
                 if len(non_marks) == 1 and non_marks[0] in dep_base:
                     dep_base[g.name] = dep_base[non_marks[0]]
                     grown = True
-        used_bases = {b for n, b in dep_base.items() if n != b}
-        if italic:
-            # drawn f/f-ligature/longs bases read by italic_ligatures.make inside
-            # finalize() must already stand at their saved width/LSB before write()
-            # restores kept afterwards, so derived ligatures (e.g. longs_j) match
-            used_bases |= set(kept_delta) & {"f", "fi", "fl", "ff", "ffi", "ffl", "f_j", "f_f_j", "longs"}
-        for name in used_bases:
-            dx, dw = kept_delta[name]
+        # Every drawn glyph whose saved width/LSB differs from the generated
+        # outline must stand at its saved width/LSB before case_forms,
+        # italic_kerning, kern_clear, and finalize's derived ligatures run.
+        for name, (dx, dw) in kept_delta.items():
             if dx:
                 font[name].move((dx, 0))
             font[name].width += dw
@@ -2386,11 +2385,24 @@ def main():
                 g.width += dw
             if dx:
                 for c in g.components:
-                    if c.baseGlyph in marks:
+                    if c.baseGlyph in dep_marks:
                         xx, xy, yx, yy, cx, cy = c.transformation
                         c.transformation = (xx, xy, yx, yy, cx + dx, cy)
                 for a in g.anchors:
                     a.x += dx
+        # Multi-base composites outside dep_base (e.g. semicolon/uni037E
+        # combining period and drawn comma) keep their drawn component's ink
+        # aligned with its partner; skip .tf figures and repeated-base glyphs.
+        for g in font:
+            if g.name in dep_base or g.name in kept or g.name.endswith(".tf") or not g.components:
+                continue
+            bases = {c.baseGlyph for c in g.components if c.baseGlyph not in dep_marks}
+            if len(bases) <= 1:
+                continue
+            for c in g.components:
+                if c.baseGlyph in kept_delta and kept_delta[c.baseGlyph][0]:
+                    xx, xy, yx, yy, cx, cy = c.transformation
+                    c.transformation = (xx, xy, yx, yy, cx - kept_delta[c.baseGlyph][0], cy)
     done = regular.lib.get(CUT_KEY, {"cut": 0, "greekLower": 0})
     font.lib[CUT_KEY] = {"cut": round(done["cut"] * KX) + cut,
                          "greekLower": round(done["greekLower"] * KX) + greek_cut}
@@ -2425,7 +2437,11 @@ def main():
         if not only_ctx:  # (--only: the kerning stays the target's)
             kerned = italic_kerning(ufoLib2.Font.open(upright), font, skip=set(BOLD_KERNING))
             print(f"{args.bold}: {kerned[0]} Latin pairs computed against {upright.name} ({kerned[1]} set plain, at 0)")
-            font.kerning.update(ITALIC_BOLD_KERNING)
+            for pair, value in ITALIC_BOLD_KERNING.items():
+                if value is None:
+                    font.kerning.pop(pair, None)
+                else:
+                    font.kerning[pair] = value
     if not only_ctx:  # (--only: the kerning stays the target's, said in the run's output)
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     write(font, Path(args.bold), separate_stacks=True, kept=kept)

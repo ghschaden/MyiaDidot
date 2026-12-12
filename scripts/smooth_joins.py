@@ -62,7 +62,8 @@ JOINS = {
     # with Ж (uni0416) redrawn onto clean nodes (2026-12-11)
     "uni0496": [(1033, -314), (944, -237), (1774, 297), (1447, 268)],
     "u1D510": [(1838, 92)],
-    "uni01B4": [(1181, 759), (810, 752)],
+    # ƴ: shifted +22 in x with ITALIC_SIDEBEARINGS (22, 80) (Phase 8 step 4, 2026-12-12)
+    "uni01B4": [(1203, 759), (832, 752)],
     "ordfeminine": [(649, 865)],
     "uni044F.sc": [(465, 195)],
     # ⱦ: the slash's lower edge into the stem's inner curve, a 4-unit crumb

@@ -26,6 +26,51 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-12 Phase 8 step 4: Bold Italic spacing & kerning and cross-style accented-group floor
+  - Designer-approved on proofs/2026-12/bi-spacing-kerning-trial-2026-12-11.pdf
+    and proofs/2026-12/bi-spacing-kerning-r3-2026-12-12.pdf:
+    * Bold Italic drawn-glyph sidebearings (sources/MyiaDidot-BoldItalic.ufo,
+      22 drawn glyphs): core lowercase g (0, +42), f (+62, +15), ff (+55, +15),
+      fi/fl/ffi/ffl/f_j/f_f_j (+55, 0), t (+24, 0), h (+22, 0), y (+22, +12);
+      punctuation comma (-18, -10), braceleft (0, -35), braceright (-30, 0),
+      exclamdown (0, -40), section (0, -40); derived uni01AD (+24, 0),
+      uni019D (+90, 0); small caps w.sc (+65, 0), y.sc (+55, 0), b.sc (0, +45).
+    * Bold Italic generated sidebearings (scripts/data_bold_italic.py
+      ITALIC_SIDEBEARINGS, 19 glyphs): period (-35, -25, same -60 total width
+      while staying within 0.05 of comma inside public.kern2.comma),
+      questiondown (+35, -30), paragraph (-55, +55), dagger (+25, +35),
+      daggerdbl (+45, +20), quotedblbase (-18, 0), quotesinglbase (-9, 0,
+      matching comma per ITALIC_STANDS_AS); derived uni0198 (0, +15),
+      uni01B3 (0, +131), uni025A (0, -65), uni0256 (0, -105),
+      uni01B4 (+22, +80; smooth_joins.py coords shifted +22 in x),
+      uni01A6 (0, +100), uni01B7 (-45, -60), uni0187 (+50, +85); small caps
+      a.sc (+16, 0), e.sc (0, +34), j.sc (0, +32), s.sc (0, +32).
+    * Bold Italic kerning (scripts/data_bold_italic.py ITALIC_BOLD_KERNING):
+      retuned Latin hand kerns (f t +25, f r -45, f kern2.i -35, u t +30,
+      g h +30, g a +35, i f +10, a f +10, u f +35, N J 0), added Ƙ T / Ƴ T +90,
+      updated Greek core kerns (νθ +20, ελ -75, τη -95, τι -35, σή -75,
+      συ -75, σκ -105), optically opened Greek ζ pairs and cleared all Greek χ
+      overlaps (dropping redundant glyph overrides chi/Psi and zeta/colon),
+      and pulled Cyrillic уч -15.
+    * Generator fix (scripts/make_bold.py): applied stroke_out and extra
+      sidebearings in separate passes so composites already in stroke_out
+      (e.g. uni01EE on uni01B7) inherit extra's sidebearings; applied
+      kept_delta to all drawn glyphs before case_forms, italic_kerning, and
+      kern_clear (plus caroncommaaccent/uni02BB in dep_marks for
+      tcaron/gcommaaccent, and multi-base composite offset compensation for
+      semicolon/uni037E); supported None values in ITALIC_BOLD_KERNING to drop
+      inherited glyph overrides.
+    * Cross-style accented-group floor (docs/claude/spacing.md point 5):
+      enabled kern2.agrave >= kern2.a and kern2.egrave >= kern2.c in
+      scripts/italic_kerning.py::compute(), and loosened Regular v è / y è
+      (-80 -> -50 via scripts/kern_set.py; Bold follows -83 -> -52).
+    * Quality & baselines: Bold Italic sc_sides.py 8 -> 0, greek_pairs.py
+      2 -> 0, collisions.py 0, kern_touch.py 0 on ζ/χ; kern-accent*.txt
+      cleared on Regular, Bold, and Bold Italic (Italic down to uni1EA6
+      guard); latin-pairs*.txt dropped yè (Regular, Bold) and NJ/kt/tt/xt/zt
+      (Bold Italic); 37 accepted Bold Italic glyphs re-stamped; shaping
+      baselines updated across all four styles.
+
 2026-12-11 Pre-spacing Batch C optional cleanup and FONT-DESIGN.md sign-off
   - Designer-approved on proofs/2026-12/batchC-optional-cleanup-2026-12-11.pdf:
     * Bold Italic `ⱳ.sc` (`uni2C73.sc`, `drawn=True`): removed redundant
@@ -9051,6 +9096,17 @@ From "Phase 8: the Bold Italic", the capital rounds' width (done 2026-12-10):
 - [x] The round capitals' class kerning against G (A K N before G moved
       7-8 units). Closed 2026-12-10 (ChangeLog, the same day): G's pairs
       6-10 units looser than C's, from G's shape, kept as they are.
+
+From "Phase 8: the Bold Italic", spacing and kerning (done 2026-12-12):
+
+- [x] Bold Italic spacing and kerning after the letters are final, plus
+      docs/claude/spacing.md point 5 accented-group floor across styles.
+      Done 2026-12-12 (ChangeLog, the same day;
+      proofs/2026-12/bi-spacing-kerning-trial-2026-12-11.pdf and
+      proofs/2026-12/bi-spacing-kerning-r3-2026-12-12.pdf): 22 drawn and 17
+      generated sidebearings, Latin/Greek/Cyrillic Bold Italic kerning
+      (including ƘT/ƳT, Greek ζ, Greek χ), italic_kerning.compute() accented
+      floor, and Regular v è / y è (-80 -> -50).
 
 Acknowledgements
 ----------------

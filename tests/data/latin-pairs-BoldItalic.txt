@@ -10,7 +10,6 @@ JA       # off -0.049: too tight, phase 3's rule (no tightening) leaves it; 2026
 KJ       # off -0.177: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
 KǪ       # off -0.023: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 LU       # off -0.053: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-NJ       # off -0.056: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
 NŒ       # off -0.022: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 NǪ       # off -0.078: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 PÆ       # off -0.032: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
@@ -26,9 +25,9 @@ Uæ       # off -0.083: measured since 2026-12-11 (widening: uprights + alike > 
 Uđ       # off -0.014: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 UŒ       # off -0.109: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 UǪ       # off -0.162: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-V,       # off -0.089: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
+V,       # off -0.124: too tight, phase 3's rule (no tightening) leaves it; 2026-12-12 (comma -18L, Phase 8 step 4)
 Væ       # off +0.007: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-W,       # off -0.327: W's own left group since 2026-11-13 (split from V's) makes it measured; as tight at HEAD under V's values, for the designer (phase 2)
+W,       # off -0.362: W's own left group since 2026-11-13 (split from V's) makes it measured; as tight at HEAD under V's values, for the designer (phase 2; comma -18L, 2026-12-12)
 Wc       # off -0.029: 2026-11-14 W c -140, W a -80, W u -80 in the Regular (the designer, proofs/2026-11/w-lowercase-2026-11-14.pdf); the italics keep the rule's values (proofs/2026-11/w-italics-2026-11-14.pdf)
 Wd       # off -0.007: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 Wu       # off -0.105: 2026-11-14 W c -140, W a -80, W u -80 in the Regular (the designer, proofs/2026-11/w-lowercase-2026-11-14.pdf); the italics keep the rule's values (proofs/2026-11/w-italics-2026-11-14.pdf)
@@ -38,15 +37,11 @@ aj       # off -0.061: too tight, phase 3's rule (no tightening) leaves it; 2026
 at       # off -0.089: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
 ađ       # off -0.010: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 bv       # off -0.033: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-kt       # off -0.010: 2026-11-19, phase 6 step C: kt and tt a hair outside the references (cause not traced; the rule never tightens)
 nt       # off -0.175: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
 tf       # off -0.134: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-tt       # off -0.018: 2026-11-19, phase 6 step C: kt and tt a hair outside the references (cause not traced; the rule never tightens)
 væ       # off -0.070: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 vđ       # off -0.042: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-xt       # off -0.072: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
 yæ       # off -0.069: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-zt       # off -0.023: 2026-11-18 phase 6 step B carried to the Bold Italic: Ɠ Ƈ ɖ ɳ ɠ drawn on the old bases (step D); Ǥ's top with the wider G; ay zt a hair outside the references
 ÞA       # off -0.061: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
 ſg       # off -0.011: 2026-11-21 phase 6 step C: ſ, the f-ligatures and k on the raised Italic; the built ligatures' node pairs for phase 8, ſg a hair tight (designer)
 ⱣA       # off -0.408: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)

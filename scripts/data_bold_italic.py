@@ -1037,10 +1037,20 @@ ITALIC_SIDEBEARINGS = {
                        # advances and the letters' places they had emboldened whole
                        "uni20B8": (17, 17), "uni20AB": (24, 22),
                        # derived letters still set otherwise against their base than the
-                       # references (derived_spacing.py BoldItalic, to the median; Ƴ Ƈ again for their own curls, 2026-10-27): ɖ Ƴ ƈ ɚ ҳ Қ Ƙ Җ ƥ җ Ҷ
-                       "uni0256": (0, -140), "uni01B3": (0, 56), "uni0188": (0, -85), "uni0187": (0, 85), "uni025A": (0, -100),
-                       "uni04B3": (0, -65), "uni049A": (0, -60), "uni0198": (0, -70), "uni0496": (0, -55),
+                       # references (derived_spacing.py BoldItalic, to the median; Ƴ Ƈ again for their own curls, 2026-10-27;
+                       # updated 2026-12-12 in Phase 8 step 4 spacing pass): ɖ Ƴ ƈ Ƈ ɚ ҳ Қ Ƙ Җ ƥ җ Ҷ ƴ Ʀ Ʒ
+                       "uni0256": (0, -105), "uni01B3": (0, 131), "uni0188": (0, -85), "uni0187": (50, 85), "uni025A": (0, -65),
+                       "uni04B3": (0, -65), "uni049A": (0, -60), "uni0198": (0, 15), "uni0496": (0, -55),
                        "uni01A5": (-60, 0), "uni0497": (0, -50), "uni04B6": (0, -45),
+                       "uni01B4": (22, 80), "uni01A6": (0, 100), "uni01B7": (-45, -60),
+                       # punctuation sidebearings (Phase 8 step 4, 2026-12-12; period (-35, -25) keeps
+                       # period/ellipsis within 0.05 of comma inside public.kern2.comma at the same width;
+                       # quotedblbase/quotesinglbase follow comma's -18L per ITALIC_STANDS_AS)
+                       "period": (-35, -25), "questiondown": (35, -30), "paragraph": (-55, 55),
+                       "dagger": (25, 35), "daggerdbl": (45, 20),
+                       "quotedblbase": (-18, 0), "quotesinglbase": (-9, 0),
+                       # small caps sidebearings (sc_sides.py 8 -> 0, Phase 8 step 4, 2026-12-12)
+                       "a.sc": (16, 0), "e.sc": (0, 34), "j.sc": (0, 32), "s.sc": (0, 32),
                        # ɦ.sc (its own curl on h.sc): the least white before its hook as
                        # h.sc h.sc's (119); on h.sc's advance the hook came within 8
                        "uni0266.sc": (149, 0),  # (with the Italic's -38, taken in as it is rebuilt)
@@ -1090,16 +1100,19 @@ ITALIC_BOLD_KERNING = {
     # accented ones kept clear by kern_clear.GUARDED_AGAINST
     **{(left, right): -80 for left in ("longs", "longs_longs")
        for right in ("public.kern2.c", "public.kern2.egrave", "public.kern2.g", "q")},
-    # NJ as measured before the Bold's J ball was made fuller (Batch 2,
-    # 2026-12-06): measured against that J, italic_kerning set -40, tighter
-    # than tests/data/latin-pairs-BoldItalic.txt allows (-0.038 -> -0.069)
-    ("public.kern1.N", "public.kern2.J"): -32,
+    # NJ: set plain at 0 (Phase 8 step 4, 2026-12-12; overrides italic_kerning's -40)
+    ("public.kern1.N", "public.kern2.J"): 0,
+    # Ƙ and Ƴ before T: top-right hooks droop into T's hanging left serif (Phase 8 step 4, 2026-12-12)
+    ("uni0198", "public.kern2.T"): 90,
+    ("uni01B3", "public.kern2.T"): 90,
     # Greek against Greek references, as the Bold Italic's Latin sets them
-    # (scripts/quality/greek_pairs.py)
+    # (scripts/quality/greek_pairs.py; updated Phase 8 step 4, 2026-12-12)
     ("public.kern1.delta", "public.kern2.iota"): 78,  # δι
     ("public.kern1.omicron", "public.kern2.upsilon"): 69,  # ου
-    ("public.kern1.tau", "public.kern2.iota"): -70,  # τι
-    ("public.kern1.nu", "public.kern2.delta"): -76,  # νθ
+    ("public.kern1.tau", "public.kern2.iota"): -35,  # τι (-70 -> -35, 2026-12-12)
+    ("public.kern1.tau", "public.kern2.etatonos"): -95,  # τη (2026-12-12)
+    ("public.kern1.nu", "public.kern2.delta"): 20,  # νθ (-76 -> 20, 2026-12-12)
+    ("public.kern1.epsilon", "public.kern2.lambda"): -75,  # ελ (2026-12-12)
     ("public.kern1.upsilon", "public.kern2.sigma1"): -80,  # υς
     ("public.kern1.tau", "public.kern2.epsilontonos"): -90,  # τε
     ("public.kern1.mugreek", "public.kern2.pi"): -100,  # μπ
@@ -1108,10 +1121,46 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.lambda", "public.kern2.alphatonos"): 31,  # λα
     ("public.kern1.alpha", "delta"): 63,  # αδ (0 before strokes)
     ("public.kern1.alpha", "theta"): 10,  # αθ, the θ closed (δ ϐ in its class stay)
-    # after emboldening by weight σ's thin arm is spaced in: σα σω σφ tight
+    # after emboldening by weight σ's thin arm is spaced in: σα σω σφ tight;
+    # ση συ σκ loosened/tightened on the redrawn Greek lowercase (2026-12-12)
     ("public.kern1.sigma", "public.kern2.alphatonos"): 58,  # σα
     ("public.kern1.sigma", "public.kern2.omega"): 66,  # σω
     ("public.kern1.sigma", "phi"): 60,  # σφ (σο, in the same group, is in range)
+    ("public.kern1.sigma", "public.kern2.etatonos"): -75,  # σή (2026-12-12)
+    ("public.kern1.sigma", "public.kern2.upsilon"): -75,  # συ (2026-12-12)
+    ("public.kern1.sigma", "public.kern2.kappa"): -105,  # σκ (2026-12-12)
+    # Greek ζ optically spaced after redrawn curl (Phase 8 step 4, 2026-12-12)
+    ("public.kern1.zeta", "public.kern2.Phi"): -90,
+    ("public.kern1.zeta", "public.kern2.Theta"): -70,
+    ("public.kern1.zeta", "public.kern2.Omicron"): -90,
+    ("public.kern1.zeta", "public.kern2.uni03F9"): -80,
+    ("public.kern1.zeta", "public.kern2.Deltagreek"): 210,
+    ("public.kern1.zeta", "public.kern2.Alpha"): 190,
+    ("public.kern1.zeta", "public.kern2.Lambda"): 190,
+    ("public.kern1.zeta", "public.kern2.Sigma"): 110,
+    ("public.kern1.zeta", "public.kern2.Omegagreek"): 60,
+    ("public.kern1.zeta", "public.kern2.nu"): -80,
+    ("public.kern1.zeta", "public.kern2.gamma"): -130,
+    ("public.kern1.zeta", "public.kern2.psi"): -150,
+    ("public.kern1.zeta", "public.kern2.omicron"): -55,
+    ("public.kern1.zeta", "public.kern2.omega"): -55,
+    ("public.kern1.zeta", "public.kern2.delta"): 0,
+    ("public.kern1.zeta", "public.kern2.etatonos"): 0,
+    ("public.kern1.zeta", "public.kern2.alphatonos"): -15,
+    ("public.kern1.zeta", "public.kern2.colon"): 0,
+    ("zeta", "colon"): None,
+    # Greek χ cleared of all overlaps after redrawn curl (Phase 8 step 4, 2026-12-12)
+    ("public.kern1.chi", "public.kern2.Tau"): -50,
+    ("chi", "Psi"): None,
+    ("public.kern1.chi", "public.kern2.Psi"): -110,
+    ("public.kern1.chi", "public.kern2.Upsilon"): -40,
+    ("public.kern1.chi", "public.kern2.Sigma"): -120,
+    ("public.kern1.chi", "public.kern2.Alpha"): -80,
+    ("public.kern1.chi", "public.kern2.Lambda"): -80,
+    ("public.kern1.chi", "public.kern2.Chi"): -90,
+    ("public.kern1.chi", "public.kern2.Deltagreek"): -70,
+    ("public.kern1.chi", "public.kern2.delta"): -20,
+    ("public.kern1.chi", "public.kern2.comma"): -125,
     # tight against the references after the spacing of 2026-10-20
     ("public.kern1.delta", "public.kern2.etatonos"): 62,  # δη
     ("public.kern1.rho", "public.kern2.etatonos"): 60,  # ρη
@@ -1140,30 +1189,31 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.uni0413", "public.kern2.uni0431"): 68,  # Гб (-46)
     ("public.kern1.uni0422", "public.kern2.uni0431"): 34,  # Тб (-42)
     ("public.kern1.uni0430", "public.kern2.uni043B"): -55,  # ал (loose after emboldening by weight)
-    # re-proofed on the stroked letters 2026-11-14 (TODO phase 3; a y +67
-    # dropped: in range plain on both measures; w a, g a, i f, a f, v a, u f,
-    # R e, g h still needed, f r left: the measures disagree)
-    ("u", "t"): 60,  # 41 -> 60, re-proofed 2026-11-14 (proofs/2026-11/bold-italic-hand-kerns-2026-11-14.pdf)
+    # re-proofed on the stroked letters 2026-11-14; retuned after Phase 8 step 4
+    # lowercase sidebearing pass (2026-12-12)
+    ("u", "t"): 30,  # 60 -> 30 (t +24L, 2026-12-12)
     ("w", "a"): 57,
-    ("g", "h"): 43,
-    ("f", "r"): -95,
-    ("g", "a"): 89,
-    ("i", "f"): 75,
+    ("g", "h"): 30,  # 43 -> 30 (g +42R, h +22L, 2026-12-12)
+    ("f", "r"): -45,  # -95 -> -45 (f +15R, 2026-12-12)
+    ("f", "public.kern2.i"): -35,  # 2026-12-12
+    ("g", "a"): 35,  # 89 -> 35 (g +42R, 2026-12-12)
+    ("i", "f"): 10,  # 75 -> 10 (f +62L, 2026-12-12)
     ("G", "r"): 90,  # 121 -> 90: loose against the references on both measures (Größe), 2026-11-14
-    ("a", "f"): 66,
+    ("a", "f"): 10,  # 66 -> 10 (f +62L, 2026-12-12)
     ("v", "a"): 55,  # 50 -> 55, 2026-12-06: the a's bowl on o, fuller at its upper left (share 0.855 -> 0.87, refs 0.865-1.152)
-    ("u", "f"): 92,
+    ("u", "f"): 35,  # 92 -> 35 (f +62L, 2026-12-12)
     ("R", "e"): 39,
-    ("f", "t"): -30,  # -66 -> -30, 2026-11-14
+    ("f", "t"): 25,  # -30 -> 25 (2026-12-12)
     # small caps close against their neighbours in a word (ZWÖLF
     # BOXKÄMPFER, 2026-11-01): the white of B O 232 and E R 291 against the
     # 350-375 around them; the Bold's 282 and 317
     ("public.kern1.B.sc", "public.kern2.O.sc"): 40,
     ("e.sc", "r.sc"): 20,
     # a little wide at the tighter spacing of 2026-11-01 (ин лн, 0.16 past the
-    # references, greek_pairs.py --script cyrillic)
+    # references, greek_pairs.py --script cyrillic); уч pulled 15u (2026-12-12)
     ("uni0438", "public.kern2.uni0433"): -20,
     ("uni043B", "public.kern2.uni0433"): -20,
+    ("public.kern1.uni0443", "public.kern2.uni0447"): -15,
     ("public.kern1.X.sc", "k.sc"): -30,
 }
 
