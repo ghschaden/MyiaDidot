@@ -300,4 +300,6 @@ z stroke 1                       # stroke weights against the kind's (scripts/qu
 z.sc slant 1                     # 2026-10-16 known at the start (quality checks added): 18.3 degrees, not 15.2
 z.sc stroke 1                    # 2026-10-21 Italic reweighted and tightened: sc 154 against 197 (0.78, lighter)
 zero stroke 1                    # 2026-10-21 Italic reweighted and tightened: uc 226 against 197 (1.14, darker)
+zerooldstyle stroke 1            # approved 2026-12-12 o-based O3 redesign (0.90x outer / 0.94x inner of o, height [-15,884]): lighter open counter chosen over O2 on proofs/2026-12/italic-zerooldstyle-from-o-2026-12-12.pdf: lc 145 against 167 (0.87, lighter)
+zerooldstyle.zero stroke 1       # approved 2026-12-12 o-based O3 redesign (0.90x outer / 0.94x inner of o, height [-15,884]): lighter open counter chosen over O2 on proofs/2026-12/italic-zerooldstyle-from-o-2026-12-12.pdf: lc 145 against 167 (0.87, lighter)
 zeta stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 60 against 183 (0.33, lighter)

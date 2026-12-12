@@ -28,6 +28,7 @@ angle, emboldened, and slanted again (tx), so the stems gain AX across.
 """
 
 import argparse
+import copy
 import functools
 import math
 import os
@@ -2312,6 +2313,8 @@ def main():
     cut = BOLD_ITALIC_CUT if italic else BOLD_CUT
     respace(font, classifier(font, cut, greek_cut))
     respace(font, lambda n: BOLD_FIGURE_CUT if n in FIGURE_NAMES else 0)
+    if "zerooldstyle" in kept and "zerooldstyle" in font:
+        font.layers.defaultLayer.insertGlyph(copy.deepcopy(kept["zerooldstyle"]), "zerooldstyle", overwrite=True)
     space_figures(font)  # the figures spaced by their shapes, their tabular .tf made
     tabular_figures(font)
     # a composite follows its base (sidebearings), as the letters made of one;

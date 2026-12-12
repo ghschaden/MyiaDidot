@@ -446,6 +446,8 @@ SAMPLE = 4  # units between the points of Ink.above's outlines
 
 def points(value):
     """A recorded outline's points, curves and lines cut every SAMPLE units."""
+    from fontTools.pens.basePen import decomposeQuadraticSegment
+
     out, cur, start = [], None, None
     for op, args in value:
         if op == "moveTo":
@@ -457,24 +459,48 @@ def points(value):
                 continue
             args, op = (start,), "lineTo"
         if op == "lineTo":
-            ctrl = [cur, args[0]]
+            segs = [[cur, args[0]]]
         elif op == "curveTo":
-            ctrl = [cur, *args]
+            segs = [[cur, *args]]
         elif op == "qCurveTo":
-            ctrl = [cur, *args]  # pathops draws quadratics as single segments
+            if not args:
+                continue
+            if args[-1] is None:
+                pts_q = args[:-1]
+                if not pts_q:
+                    continue
+                cur = start = (
+                    (pts_q[-1][0] + pts_q[0][0]) / 2.0,
+                    (pts_q[-1][1] + pts_q[0][1]) / 2.0,
+                )
+                out.append(cur)
+                args = (*pts_q, cur)
+            if len(args) == 1:
+                segs = [[cur, args[0]]]
+            else:
+                segs, p0 = [], cur
+                for a, b in decomposeQuadraticSegment(args):
+                    segs.append([p0, a, b])
+                    p0 = b
         else:
             continue
-        c = np.array(ctrl, dtype=float)
-        n = max(2, math.ceil(np.abs(np.diff(c, axis=0)).sum() / SAMPLE) + 1)
-        t = np.linspace(0, 1, n)[:, None]
-        if len(c) == 2:
-            pts = c[0] + (c[1] - c[0]) * t
-        elif len(c) == 3:
-            pts = (1 - t) ** 2 * c[0] + 2 * (1 - t) * t * c[1] + t * t * c[2]
-        else:
-            pts = (1 - t) ** 3 * c[0] + 3 * (1 - t) ** 2 * t * c[1] + 3 * (1 - t) * t * t * c[2] + t ** 3 * c[3]
-        out.extend(map(tuple, pts))
-        cur = tuple(c[-1])
+        for ctrl in segs:
+            c = np.array(ctrl, dtype=float)
+            n = max(2, math.ceil(np.abs(np.diff(c, axis=0)).sum() / SAMPLE) + 1)
+            t = np.linspace(0, 1, n)[:, None]
+            if len(c) == 2:
+                pts = c[0] + (c[1] - c[0]) * t
+            elif len(c) == 3:
+                pts = (1 - t) ** 2 * c[0] + 2 * (1 - t) * t * c[1] + t * t * c[2]
+            else:
+                pts = (
+                    (1 - t) ** 3 * c[0]
+                    + 3 * (1 - t) ** 2 * t * c[1]
+                    + 3 * (1 - t) * t * t * c[2]
+                    + t ** 3 * c[3]
+                )
+            out.extend(map(tuple, pts))
+            cur = tuple(c[-1])
     return np.array(out, dtype=float).reshape(-1, 2)
 
 

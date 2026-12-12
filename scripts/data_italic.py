@@ -1071,10 +1071,14 @@ LOWER_ALONG = {"uni01B7": (850, 240)}
 # (docs/claude/spacing.md, "What stays a hand exception"): f, its top
 # hanging over, closer to the letters with a stem
 ITALIC_KERNING = {
-    # ƒ g: the Italic's ƒ is as drawn; the upright ƒ's new tail (2026-12-08)
-    # would carry the computed -200, 0.014 past the references' range, so
-    # the earlier -186 stays
+    # ƒ a/c/g/q/s: the Italic's cursive ƒ keeps its hanging tail and needs its
+    # own kerning after the upright ƒ was loosened for its new upright tail
+    # (2026-12-08 / 2026-12-12); g stays at -186 (0.014 inside refs)
+    ("florin", "public.kern2.a"): -220,
+    ("florin", "public.kern2.c"): -220,
     ("florin", "public.kern2.g"): -186,
+    ("florin", "q"): -220,
+    ("florin", "s"): -220,
     # ƴ: its hook sets its right side; the diagonal under it stood far
     # from a, o, e (kerned until the hook comes near a's terminal)
     ("uni01B4", "public.kern2.a"): -120,

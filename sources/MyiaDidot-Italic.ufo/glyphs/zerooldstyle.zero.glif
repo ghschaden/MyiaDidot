@@ -1,65 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="zerooldstyle.zero" format="2">
-	<advance width="830"/>
+	<advance width="852"/>
 	<outline>
 		<contour>
-			<point x="198" y="317" type="curve" smooth="yes"/>
-			<point x="195" y="564"/>
-			<point x="369" y="905"/>
-			<point x="644" y="905" type="curve" smooth="yes"/>
-			<point x="804" y="905"/>
-			<point x="865" y="745"/>
-			<point x="867" y="533" type="curve" smooth="yes"/>
-			<point x="869" y="288"/>
-			<point x="695" y="-23"/>
-			<point x="421" y="-23" type="curve" smooth="yes"/>
-			<point x="262" y="-23"/>
-			<point x="200" y="126"/>
+			<point x="183" y="318" type="curve" smooth="yes"/>
+			<point x="190" y="557"/>
+			<point x="374" y="884"/>
+			<point x="650" y="884" type="curve" smooth="yes"/>
+			<point x="694" y="884"/>
+			<point x="745" y="875"/>
+			<point x="780" y="853" type="curve" smooth="yes"/>
+			<point x="847" y="811"/>
+			<point x="906" y="690"/>
+			<point x="902" y="543" type="curve" smooth="yes"/>
+			<point x="896" y="306"/>
+			<point x="718" y="-15"/>
+			<point x="443" y="-15" type="curve" smooth="yes"/>
+			<point x="400" y="-15"/>
+			<point x="348" y="-7"/>
+			<point x="309" y="8" type="curve"/>
+			<point x="237" y="53"/>
+			<point x="179" y="177"/>
 		</contour>
 		<contour>
-			<point x="348" y="185" type="curve" smooth="yes"/>
-			<point x="348" y="101"/>
-			<point x="366" y="39"/>
-			<point x="425" y="39" type="curve" smooth="yes"/>
-			<point x="529" y="39"/>
-			<point x="586" y="151"/>
-			<point x="636" y="299" type="curve" smooth="yes"/>
-			<point x="663" y="379"/>
-			<point x="689" y="468"/>
-			<point x="704" y="548" type="curve"/>
-			<point x="350" y="229" type="line"/>
-			<point x="349" y="213"/>
-			<point x="348" y="199"/>
+			<point x="313" y="249" type="curve"/>
+			<point x="776" y="666" type="line"/>
+			<point x="776" y="717"/>
+			<point x="768" y="837"/>
+			<point x="642" y="837" type="curve" smooth="yes"/>
+			<point x="416" y="837"/>
+			<point x="329" y="422"/>
 		</contour>
 		<contour>
-			<point x="366" y="326" type="curve"/>
-			<point x="716" y="642" type="line"/>
-			<point x="717" y="653"/>
-			<point x="717" y="664"/>
-			<point x="717" y="674" type="curve" smooth="yes"/>
-			<point x="717" y="766"/>
-			<point x="697" y="838"/>
-			<point x="640" y="838" type="curve" smooth="yes"/>
-			<point x="543" y="838"/>
-			<point x="482" y="714"/>
-			<point x="429" y="551" type="curve" smooth="yes"/>
-			<point x="405" y="477"/>
-			<point x="381" y="399"/>
+			<point x="774" y="613" type="curve"/>
+			<point x="311" y="196" type="line"/>
+			<point x="312" y="107"/>
+			<point x="344" y="23"/>
+			<point x="448" y="23" type="curve" smooth="yes"/>
+			<point x="482" y="23"/>
+			<point x="514" y="32"/>
+			<point x="536" y="44" type="curve" smooth="yes"/>
+			<point x="642" y="102"/>
+			<point x="756" y="383"/>
 		</contour>
 	</outline>
 	<lib>
 		<dict>
 			<key>org.myiadidot.draft</key>
 			<false/>
-			<key>org.myiadidot.drawn</key>
-			<dict>
-				<key>date</key>
-				<string>before 2026-11-13</string>
-				<key>source</key>
-				<string>8444ea79f5d7</string>
-				<key>why</key>
-				<string>draft flag cleared (reviewed) before T6</string>
-			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>

@@ -731,7 +731,7 @@ RECIPES = [
     # saltillo: the straight quote with its top at the small-cap height, as
     # ꞌ has it at the x-height and Ꞌ at the cap height
     ("ꞌ.sc", "attach", "space", ("s", [], [("quotesingle", (-BIG, -BIG, BIG, BIG), (0, 0),
-                                              (1, 1, 0, 1040 - 1518))], 528)),
+                                              (1, 1, 40, 1040 - 1518))], 528)),
     ("ƴ.sc", "enlarge", "Ƴ", ("O", "o.sc")),
     # ƈ.sc ɠ.sc: Ƈ Ɠ's curl drawn on c.sc g.sc (its place scaled as o.sc
     # from O, 0.73), at radius 150 (Ƈ 170, ƈ 130): enlarged from the
@@ -771,7 +771,7 @@ RECIPES = [
 SPACING = {
     "ɗ": (0, -270), "ɖ": (0, -175), "ɭ": (0, -205), "ɳ": (0, -195), "ɠ": (0, -305), "ʐ": (0, -440),
     "ʈ": (0, -130), "ƭ": (0, -140), "ʄ": (0, -195), "ʝ": (0, -110), "ʑ": (0, -125), "ɕ": (0, -75),
-    "ɚ": (0, -110), "ʂ": (-55, 0), "ʃ": (-145, -140), "ʒ": (145, 0), "ƴ": (0, 160),
+    "ɚ": (0, -110), "ʂ": (-55, 0), "ʃ": (-145, -140), "ʒ": (145, 0), "ƴ": (0, 210),
     "Ɓ": (340, 0), "Ɗ": (340, 0), "Ƥ": (340, 0), "Ɦ": (340, 0), "Ƭ": (-235, 0), "Ƈ": (0, -125), "ƈ.sc": (0, -85), "Ƙ": (0, -105),
     "Ʀ": (0, -85), "Ʋ": (0, -80),
     # ɞ: o's half out left of ɜ's advance, room made for it (lsb -95 -> 76)

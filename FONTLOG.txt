@@ -26,6 +26,43 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-12 Phase 2 Regular kerning & sidebearings + Italic/Bold Italic o-based zerooldstyle
+  - Phase 2 Regular kerning & sidebearings (designer-approved on
+    proofs/2026-12/kerning-phase2-regular-2026-12-12.pdf):
+    * Sidebearings in sources/MyiaDidot-Regular.ufo: G +30 RSB (w=1507 -> 1537,
+      with its 7 composites Gbreve..uni1E20 and derived uni0193/uni01E4/uni20B2
+      widened +30), quotesingle -40 LSB / -40 RSB (w=528 -> 448; quotedbl
+      component x-offsets +40 and uniA78C.sc recipe x-offset +40 so both stay
+      unchanged; stem-lines.txt and stem-lines-Bold.txt quotesingle x-coords
+      updated), uni01B4 (ƴ) +50 RSB (w=1200 -> 1250, scripts/data_regular.py
+      SPACING).
+    * Regular kerning (81 absolute pairs across Families B-F: W/V/Y, Æ/J,
+      caps-to-caps/lc, lowercase, Þ/ƒ/ƴ), plus cleanup of 52 stale exploded
+      A*xY* / Y*xJ* glyph overrides and 4 stale Jcircumflex x A* exceptions.
+    * Generator overrides for cursive florin: added florin x {a, c, q, s} to
+      scripts/data_italic.py (-220; g stays -186) and florin x {a, c, g, q, s}
+      to scripts/data_bold_italic.py (-229 / -208) so Italic and Bold Italic
+      keep their cursive ƒ kerning after upright ƒ was loosened.
+    * Fixed TrueType quadratic spline (qCurveTo) sampling in
+      scripts/kern_clear.py points() via decomposeQuadraticSegment (unblocking
+      Built.clearance() on BodoniModa-11-Regular).
+    * Cleared 198 Latin kerning outliers across all four styles with zero new
+      regressions: tests/data/latin-pairs.txt 122 -> 35 (-87), Bold 134 -> 84
+      (-50), Italic 83 -> 43 (-40), BoldItalic 50 -> 29 (-21).
+  - Italic & Bold Italic old-style zero redesign (designer-approved candidate
+    O3 on proofs/2026-12/italic-zerooldstyle-from-o-2026-12-12.pdf; references
+    compared on proofs/2026-12/bi-oldstyle-refs-2026-12-12.pdf):
+    * Drafted new o-based zerooldstyle (0.90x outer width, 0.94x inner width of
+      same-style o in the 15.2° slanted frame, exact o height [-15, 884]) for
+      Italic (scripts/data/oldstyle-italic/zerooldstyle.glif, w=852) and Bold
+      Italic (sources/MyiaDidot-BoldItalic.ufo, marked drawn, w=949 matching
+      space_figures optical fit).
+    * Updated scripts/make_bold.py to restore drawn zerooldstyle before
+      space_figures(font) so Bold Italic zerooldstyle.zero, zerooldstyle.tf,
+      and zerooldstyle.zero.tf regenerate cleanly from O3.
+    * Recorded approved lighter O3 stroke weight (0.87 Italic, 0.90 Bold
+      Italic) in tests/data/quality-Italic.txt and quality-BoldItalic.txt.
+
 2026-12-12 Phase 8 step 4: Bold Italic spacing & kerning and cross-style accented-group floor
   - Designer-approved on proofs/2026-12/bi-spacing-kerning-trial-2026-12-11.pdf
     and proofs/2026-12/bi-spacing-kerning-r3-2026-12-12.pdf:

@@ -356,4 +356,6 @@ z stroke 1                       # stroke weights against the kind's (scripts/qu
 z.sc slant 1                     # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 19.1 degrees, not 15.2
 z.sc stroke 1                    # 2026-10-21 Italic reweighted and tightened: sc 246 against 307 (0.80, lighter)
 zero stroke 1                    # 2026-11-18 phase 6 step B carried to the Bold Italic: Ɠ Ƈ ɖ ɳ ɠ drawn on the old bases (step D); Ǥ's top with the wider G; ay zt a hair outside the references: uc 337 against 305 (1.11, darker)
+zerooldstyle stroke 1            # approved 2026-12-12 o-based O3 redesign (0.90x outer / 0.94x inner of o, height [-15,884]): lighter open counter chosen over O2 on proofs/2026-12/italic-zerooldstyle-from-o-2026-12-12.pdf: lc 242 against 269 (0.90, lighter)
+zerooldstyle.zero stroke 1       # approved 2026-12-12 o-based O3 redesign (0.90x outer / 0.94x inner of o, height [-15,884]): lighter open counter chosen over O2 on proofs/2026-12/italic-zerooldstyle-from-o-2026-12-12.pdf: lc 242 against 269 (0.90, lighter)
 zeta stroke 1                    # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 147 against 279 (0.53, lighter)

@@ -1095,6 +1095,14 @@ ITALIC_ANCHOR_NUDGE = {("u", "Horn"): 45, ("e", "Dotaccent"): 93, ("z", "Dotacce
 # Most pairs had no source pair adjustment. va overrides its inherited class
 # pair; fr is made 33 units looser relative to the references' range.
 ITALIC_BOLD_KERNING = {
+    # ƒ a/c/g/q/s: the Bold Italic's cursive ƒ keeps its hanging tail and needs
+    # its own kerning after the upright ƒ was loosened for its new upright tail
+    # (2026-12-08 / 2026-12-12)
+    ("florin", "public.kern2.a"): -229,
+    ("florin", "public.kern2.c"): -229,
+    ("florin", "public.kern2.g"): -208,
+    ("florin", "q"): -229,
+    ("florin", "s"): -229,
     # ſ ſſ before the round letters tighter than the Regular's -60
     # (from a proof at 0 to -80, 2026-11-05: ſc too wide); the
     # accented ones kept clear by kern_clear.GUARDED_AGAINST

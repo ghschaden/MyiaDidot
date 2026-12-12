@@ -1,6 +1,35 @@
 # Plan to the 0.900 release and after
 
-Next: phase 8 is complete (2026-12-10: C S G done, the curvature jumps at extremes and the class kerning against G closed; the core set by hand is complete: lowercase 2026-12-10, Latin capitals 2026-12-11, figures + punctuation/f-ligatures 2026-12-11, Italic & Bold Italic `f`/`f`-ligatures upper-stem alignment 2026-12-11, Greek + Cyrillic 2026-12-11, Bold Italic entries/exits text-size review & C3 long-downstroke trim 2026-12-11, Bold Italic spacing and kerning + accented-group floor across all four styles 2026-12-12, FONTLOG; next: Phase 9 print proof / Phase 2 remaining Regular kerning pairs); phase 7's long tail, the Bold's next family from
+Next: Phase 8 and Phase 2 Regular kerning & sidebearings are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **2. Phase 5 remaining unredrawn Italic glyphs + Italic `Ψ Υ Ѵ` ball alignment**.
+
+## Open tasks before Phase 9
+
+Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/data/`. (Deferred / post-Phase-9 items stay in their sections below: T1 `sync_check.py` drop on 2026-12-22, T8 pre-push tiers waiting for batched pushes, T10 `build/` cleanup & Phase 10 release, Phase 11 coverage, shelved Bold Italic stroker direction.)
+
+1. [x] **Phase 2: remaining Regular kerning pairs and sidebearing audit** (done 2026-12-12, FONTLOG; `proofs/2026-12/kerning-phase2-regular-2026-12-12.pdf`):
+       - Sidebearings (`G` +30 RSB, `quotesingle` -40/-40, `ƴ` +50 RSB), 81 absolute Regular kerning pairs across Families B–F (`W/V/Y`, `Æ/J`, caps, lowercase, `Þ/ƒ/ƴ`), cursive `ƒ` overrides preserved in Italic/Bold Italic, and `kern_clear.py` `qCurveTo` fix for `Built.clearance()`.
+       - Cleared 198 Latin kerning outliers across all four styles (`latin-pairs*.txt`: Regular 122 → 35, Bold 134 → 84, Italic 83 → 43, Bold Italic 50 → 29; remaining entries are mostly `alike_outliers` `Ɐ/Ʌ/Ʋ/Ɓ/Ɔ` + `Ľ’`). Italic `kern-accent-Italic.txt` (`uni1EA6`) stays in long-tail cleanup.
+2. [ ] **Phase 5 remaining unredrawn Italic glyphs + Italic `Ψ Υ Ѵ` ball alignment**:
+       - Italic `Euro` (handed back for a step of its own), `$`, `0`, `™` (Bold Italic `$`, `0`, `™` were redrawn in Phase 8 Batch 3, unblocking Italic), `ℵ` (`uni2135`), and confirm `I` (`italic_i.install`).
+       - Italic `Ψ Υ Ѵ` (and check Bold Italic `Ψ`) given `Ѵ`'s ball (from Phase 7 `letter` family).
+3. [ ] **T12: Forms against the references (`scripts/quality/reference_sides.py`)**:
+       - Re-run `reference_sides.py --sheet` across all four styles (last PDFs 2026-11-29, prior to December Phase 7/8 redraws and recipe fixes) and sort remaining candidates with the designer (design verdict vs recipe mend).
+4. [ ] **Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)**:
+       - **Regular:** `ɮ` stale recipe + kink `828,540`; `Ƙ ƴ ⱳ ƴ.sc` curl balls re-derived onto edge normal; `ʋ` ball review; `ɢ ʛ ɝ ₹ Ɑ` steps and `Ɛ ɣ ɩ ɤ ʊ` base lines; remaining Regular operations (`ezh`, `bar`, `superior`, `stretch`).
+       - **Italic:** `ƥ` (drawn on old base, ascender 110 vs `p` 166); re-check remaining open `quality-Italic.txt` lines (`recipe` 8, `letter` 7, `kept` 6, `smallcap` 14, `marks` 3: `ɰ Ɽ Ʈ ɖ ɱ ʝ ɧ`).
+       - **Bold:** `æ.sc` `œ.sc` counter check after `bold_flags`; `2`'s ball vs `3 5 6 9`; `Ƴ` inner curl join (`1126,1150`); `ⱳ` curl join (`1318,700` / `1671,715`) & `ʝ.sc` kink (`113,-377`); `hook_path` start height for `ɓ ɗ ɦ` + `f.short` neck wobble; `ɮ` `ʒ` flag width, `S`/`₴` top flag bracket, `Ξ` light bars.
+       - **Bold Italic:** `bar` leftovers (`ꟈ` 11° wobble, `ү` 2.4° smooth, `ᵽ` 3° wobble — re-check after `p` redraw); remaining minor curvature joins (`ϡ.sc`, `Ⱳ`, `ɍ.sc`, contrast-change joins).
+       - **Cross-style:** audit `drawn.stale` (Italic 32, Bold 9, BoldItalic 26 — refresh benign base/sidebearing updates, mend genuinely outdated drawn glyphs like Italic `ƥ Σ G ϖ Ϟ ϟ`, Bold `Ɩ Ϟ Ɠ`) and remaining weight-to-reference outliers (`(b)` beyond `weight_thick`, `(c)` generated reweights, clicks `ǀ ǁ ǂ`).
+5. [ ] **T7: Retire finished repair scripts**:
+       - Retire `y_dot.y_dot_anchor` and `test_y_dot` (`y` is now drawn in both Italic and Bold Italic).
+       - Audit partial style retirements where target glyphs are now drawn (`r_hook.finish_shoulders` for `r`, `cyrillic_signs` for Bold Italic `ь ы ъ`, `symbol_joins` for Bold Italic `™`, `sc_clearance` for Bold Italic `ψ.sc`, `sc_feet` for Bold Italic).
+6. [ ] **T9 & quality-list housekeeping**:
+       - Add status words (`designed`, `accepted`, `candidate`) to `tests/data/quality-*.txt` + `scripts/status.py`, and dated verdicts for remaining design entries (`W` diagonals, `i`/`j` dot gaps, `ξ`, `7`, and already-reviewed Phase 6–8 items) so only true candidates remain before Phase 9.
+       - Optional pre-Phase-9 lint improvements: needle/S detector in `glyph_lint` and `<12 u` corner check in `checks.construction`.
+
+### Completed Phase 7–8 archive note
+
+Phase 8 is complete (2026-12-10: C S G done, the curvature jumps at extremes and the class kerning against G closed; the core set by hand is complete: lowercase 2026-12-10, Latin capitals 2026-12-11, figures + punctuation/f-ligatures 2026-12-11, Italic & Bold Italic `f`/`f`-ligatures upper-stem alignment 2026-12-11, Greek + Cyrillic 2026-12-11, Bold Italic entries/exits text-size review & C3 long-downstroke trim 2026-12-11, Bold Italic spacing and kerning + accented-group floor across all four styles 2026-12-12, FONTLOG); phase 7's long tail, the Bold's next family from
 `scripts/quality/families.py --style Bold --names` (the `letter` family
 done 2026-12-06; the hook kinks and ɕ ʑ ₺ Ɽ done 2026-12-07; the
 `recipe` attach kinks ɸ Ϗ and the Bulgarian locl forms and the `recipe kink` Ezh letters ʒ ɮ ɤ done 2026-12-07; the `recipe step` and `recipe stroke` lines reviewed and ɝ ᶶ ₿ mended 2026-12-07; the `parent smallcap zone` flat serif tops done 2026-12-07 in the Regular; the `parent letter zone` lines judged 2026-12-07, all verdicts, ƒ kept; the `parent kept zone` lines judged 2026-12-07, ɉ.sc made again from j.sc and the bar; the `parent smallcap stroke` and `kept stroke` lines judged 2026-12-07, all approved; the `parent smallcap zone` lines (j.sc ȷ.sc ɉ.sc ʝ.sc ϳ.sc ј.sc ß.sc ⱦ.sc) put on the zone 2026-12-07; the `parent smallcap kink` and `smooth` lines judged and mended 2026-12-07; the `parent smallcap step` lines judged 2026-12-07 (ⱥ.sc's slash end mended); the `parent recipe`/`kept`/`letter` smooth and kink lines judged 2026-12-07 (approved; ʒ.sc's middle made one element and its tail node smooth); the `parent letter stroke` lines judged 2026-12-08; the `parent recipe` zone/smooth/wobble lines judged 2026-12-08, ʸ's pocket mended; the `verdict recipe` stem/zone/width lines Ⱥ ƥ ɠ ⋮ approved 2026-12-08; the `verdict recipe width` modifier letters ɻ ʲ ˡ ᵋ ᶤ ⁱ approved 2026-12-08; the `verdict smallcap zone` m.sc v.sc w.sc approved 2026-12-08; the `verdict letter accent` Ǿ ẗ approved 2026-12-08; the `verdict kept stroke` 8 s θ approved 2026-12-08; the `verdict smallcap stem` and `stroke` ⱦ.sc z.sc done 2026-12-08 (ⱦ.sc's slash, t.sc's arms in the Bold Italic); the `verdict letter stroke` S ε ν ο φ ϕ ψ ρ ϙ approved 2026-12-08; the `verdict letter width` lines judged 2026-12-08 (π ο ˌ ː ˑ ′ mended); the Bold's own `smallcap` lines judged 2026-12-08 (ψ.sc ɉ.sc к.sc л.sc љ.sc mended); the Bold's `kept` lines judged 2026-12-08 (4 𝔐 𝔓 mended, the rest approved as drawn); the Bold's own `letter` lines judged 2026-12-08 (Υ ⸎ mended); the Bold's `base` lines judged 2026-12-08 (ʂ C c.sc Ȼ ȼ.sc mended); the Bold's `recipe` lines judged 2026-12-08 (Ƙ Ƴ and the Regular's Ƭ mended, the rest approved as drawn); the Bold is through; next the Bold Italic's long tail from `families.py --style BoldItalic` (`smallcap` judged 2026-12-09, ϲ.sc ʝ.sc ϗ.sc ϡ.sc mended, the rest approved; ϡ.sc's extreme at 649,38 left; its own `letter` and `recipe` families judged 2026-12-08, 42b2e64e6; `verdict` judged 2026-12-08, ɸ's serifs made symmetric in all four styles; `ligature` judged 2026-12-09, all 12 lines approved as drawn; `kept` judged 2026-12-09, all 14 lines approved as drawn; `marks` judged 2026-12-09, all 8 lines approved as drawn; the `parent` lines still open (`base` and `smallcap` judged 2026-12-09, see above; `parent letter stroke` judged 2026-12-09, tbar 𝔖 𝔭 ϟ mended; `parent letter slant` judged 2026-12-09, 𝑙 mended; `parent letter zone` judged 2026-12-09, л м љ mended; `parent smallcap zone` judged 2026-12-09, all 21 lines approved as drawn; `parent recipe zone` judged 2026-12-09, ʊ mended, the rest approved as drawn; `parent recipe stroke` judged 2026-12-09, ʝ made as Ʝ in all four styles and the Bold Italic's җ cracked leg mended, the rest approved, `parent kept stroke`, `parent smallcap stroke` and `parent ligature stroke` judged 2026-12-09, all approved, which ends the `parent` stroke lines; `parent kept zone` judged 2026-12-09, all 16 approved as drawn, next `parent letter`/`recipe` remaining kinds; left: л's top hook at 719,771, 28 degrees, not flagged; Bold Italic φ.sc ф.sc ө.sc mended 2026-12-10 (ӽ.sc is not in the Bold Italic), Қ ᵘ ᶶ too; Җ has Қ's jog at 944,-237 (not flagged) and the Italic's Қ too; 𝑙's foot in both italics has a step (designer 2026-12-09, one mend tried and taken back); `parent recipe slant` judged 2026-12-09; `parent` step, kink, style, extreme, smooth judged 2026-12-09, ɾ ᵳ ₹ mended; `parent kept`/`smallcap` slant, `marks` and `smallcap` kink, smooth, step judged 2026-12-09, ℓ in three styles, the hook marks, ʊ.sc and θ.sc mended (θ.sc now o.sc squeezed with a bar in both italics); `parent marks` zone/accent (Mu mu ɩ М i j) and `parent kept weight` (k) judged 2026-12-10 on `pair_sheet.py` sheets, all approved as drawn (the designer: M's all good): the numbers equal the Italic's, which carries the same findings; the Bold Italic's `parent` lines are through, as are its other families, so the Bold Italic's long tail is judged in full; before, what `families.py --style BoldItalic --family parent` still lists)) (`verdict`, `smallcap`, `kept`, `letter` and `base` are done, and `recipe` too, ɞ redesigned 2026-12-08 in all four styles (ɛ's arm shortened, ɜ from ɛ); `ligature` done 2026-12-08 in the Bold)).
@@ -37,38 +66,7 @@ review before its baseline is accepted.
 
 ## Phase 2: missing kerning
 
-Model: Sonnet, the measuring by font-measure.
-
-Unkerned today in every style (advance difference 0): `Ty` `Tw` `A“` `“A`
-`L“` `7.` `’s` `Kr` `Ra` `Gi` `»W`. `Ty` `Tw` `A“` leave visible holes.
-
-- [~] Set in the Regular by group (2026-11-13), absolute values, where both
-      measures and the references agree: A ’ ” -272 to -132; V a -160 to
-      -112, V o c e d -192 to -162 (V à V è with them), V v w -40 (new);
-      W given its own left group (public.kern1.W, split from V's, V's pairs
-      copied): W a -20, W o c e d -60, W à 0, W è -36, W u -22, W g -80;
-      Y v w -170 to -110, Y y -152 to -105. The italics follow by the rule,
-      no hand exception needed. Left open for the designer (sheet:
-      `proofs/2026-11/kerning-phase2-2026-11-13.pdf`, last pages of each style):
-      - spacing, not pairs: ' and ” are loose before every stem capital
-        (H B D E N P, by about 0.1 of the rhythm), G is tight before every
-        lowercase (n o a e i): sidebearings of ' ” and G, not D or i pairs;
-      - (which measure decides: spacing.md, "One measure for Latin
-        kerning", 2026-11-15: the share, confirmed the same day by
-        `scripts/quality/pair_measures.py`; its tools are Opus's, then
-        these are Sonnet's)
-      - the measures disagree: R v w y, R O Q, A“ A", L“ “A, 7. 1. 1,
-        W v w p q m (gap measure: too loose; share: in range or tight);
-      - T y w v (T's x-height serif on its right arm), T u p z m n r (the
-        gap measure asks +250 to +400, which is T's bar, not the pair);
-      - guillemets: «A »W T» «T «V »V «Y »Y (Charis and Libertinus differ);
-      - W before capitals and punctuation, measured for the first time
-        once W had its own group: W, WA WJ WO WÆ Wj tight in the Regular
-        and the italics (tests/data/latin-pairs-*.txt list them); the share
-        asks 140-340 units, too much to set unseen;
-      - 41 pairs without shared ink height (quote before or after a round
-        lowercase, ’ s): need an ink-to-ink measure;
-      - K R X before rounds and v w y beyond the R ones: not set.
+Done (2026-11-13 first pass; 2026-12-12 remaining Regular pairs & sidebearings, `proofs/2026-12/kerning-phase2-regular-2026-12-12.pdf`, FONTLOG). All old Phase 2 items (`Ty..Tr`, `A“..“A`, `R v/w/y/O/Q`, `7. 1.`, guillemets, `W` before caps/punctuation, `’s` via `Built.clearance()`, `G` / `'` / `ƴ` sidebearings, `Æ/J/Þ/ƒ`) are resolved or verified in range across the 5 references; 198 `latin-pairs*.txt` entries cleared across all four styles.
 
 ## Tooling track
 
@@ -487,8 +485,11 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
         held at -32 by an exception while its pairs are measured against
         the Bold's J (ITALIC_BOLD_KERNING), to go when the Bold Italic is
         spaced again.
-- [ ] Marked "to review" in FONT-DESIGN.md: the hooks' inner corners
+- [x] Marked "to review" in FONT-DESIGN.md: the hooks' inner corners
       after stem_handles (J ȷ ɽ ɳ Œ), the middle tildes' weight.
+      - **Done (2026-12-11):** Signed off on Page 2 of
+        `proofs/2026-12/batchC-optional-cleanup-2026-12-11.pdf` (middle-tilde
+        union stubs cleared in `derive.py`).
 - [ ] From the Regular's `curl` and `attach` families (2026-11-24): the
       Bold's Ƙ Ⱳ ⱳ, made by its own curl recipes, have the join faults
       mended in the Regular (Ƙ 1401,1111, Ⱳ 1943,1120, ⱳ 1318,700 and
@@ -548,7 +549,7 @@ change to an Italic base.
 - [x] s_p's outline moved with the t-bar commit (c461b1de, advance +1):
       verified clean on 2026-12-11 (stems 277/277 match `p`, G2 arch clean,
       0 lint, 0 reversals).
-- [ ] What the Bold decided in phase 7 carried over as measures, not
+- [x] What the Bold decided in phase 7 carried over as measures, not
       outlines: counter and aperture gain, join thinning, ball size,
       width gain, set as the stroking's parameters or family rules where
       they are a family's.
