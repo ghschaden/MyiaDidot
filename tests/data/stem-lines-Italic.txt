@@ -1,7 +1,7 @@
 # Stems not straight into their joins (kind glyph x,y # degrees or units), tests/test_stem_lines.py,
 # mending one = deleting its line. Bends are candidates for the eye.
 bend Q_u 2361,260 # 14.6
-bend T_h 1886,500 # 5
+bend T_h 1874,500 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 5
 bend U 426,409 # 10.4
 bend U.horn 426,409 # 10.4
 bend Uogonek 426,409 # 10.4
@@ -235,7 +235,7 @@ offset Thorn 626,1019 # 3.2
 offset Xi 1006,589 # 4.3
 offset Xi 453,1189 # 4.1
 offset Xi 530,589 # 5.1
-offset ae.sc 862,486 # 4.8
+offset ae.sc 863,486 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 5
 offset b.sc 419,500 # 9
 offset cent 709,837 # 2.1
 offset cent 758,837 # 2.3
@@ -251,11 +251,11 @@ offset dollar 681,1322 # 3.9
 offset dollar 721,560 # 9.9
 offset dollar 748,1337 # 2.3
 offset dollar 919,1320 # 1.9
-offset e.sc 403,486 # 2.6
+offset e.sc 402,486 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 2.4
 offset eogonek.sc 403,486 # 2.6
 offset eth.sc 210,490 # 8.7
 offset eth.sc 416,490 # 6.2
-offset f.sc 403,486 # 2.6
+offset f.sc 402,486 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 2.4
 offset f_f_t 1220,806 # 9.2
 offset f_f_t 1387,806 # 8.9
 offset f_t 725,806 # 9.2
@@ -289,7 +289,7 @@ offset numbersign 646,872 # 5.8
 offset numbersign 715,380 # 2.5
 offset numbersign 802,380 # 4.2
 offset numbersign 934,872 # 4.9
-offset oe.sc 951,487 # 5.8
+offset oe.sc 950,486 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 6.9
 offset p.sc 392,453 # 4.5
 offset phi.sc 422,160 # 8.3
 offset phi.sc 597,812 # 8.6
@@ -309,7 +309,7 @@ offset tbar 187,601 # 10.3
 offset tbar 245,806 # 4
 offset tbar 328,601 # 10.3
 offset tbar 386,806 # 4
-offset tbar.sc 426,490 # 3.9
+offset tbar.sc 425,490 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 3.4
 offset tbar.sc 614,490 # 4.8
 offset thorn.sc 466,727 # 4.4
 offset uni0181 540,702 # 2.1
@@ -318,8 +318,8 @@ offset uni0198 513,595 # 1.6
 offset uni01A5.sc 446,454 # 4.5
 offset uni01A6 629,1037 # 1.8
 offset uni01AD 396,806 # 10.1
-offset uni01DD.sc 655,486 # 3.3
-offset uni01E4 1473,292 # 8.9
+offset uni01DD.sc 684,486 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 3.2
+offset uni01E4 1449,292 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 4.2
 offset uni024C -20,62 # 7.4
 offset uni024C 536,690 # 2
 offset uni024D 259,414 # 1.6
@@ -328,7 +328,7 @@ offset uni024D.sc 472,62 # 5.2
 offset uni0253.sc 418,500 # 10.1
 offset uni0266.sc 538,489 # 1.8
 offset uni026C.sc 179,380 # 2
-offset uni0276 823,413 # 5.6
+offset uni0276 823,412 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 6.7
 offset uni027D.sc 407,492 # 5.6
 offset uni0280 387,426 # 4.6
 offset uni0280.sc 367,347 # 6.6
@@ -354,7 +354,7 @@ offset uni0427 992,692 # 2.8
 offset uni042A 946,702 # 4
 offset uni042B 538,702 # 4
 offset uni042C 538,702 # 4
-offset uni0431.sc 378,500 # 8.8
+offset uni0431.sc 375,500 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 6.9
 offset uni0436 828,419 # 4.2
 offset uni0436.loclBGR 828,419 # 4.2
 offset uni0436.sc 743,495 # 4.7
@@ -419,6 +419,7 @@ offset uni2C63 -20,62 # 5.5
 offset uni2C64 536,690 # 2
 offset uni2C66 229,806 # 9.9
 offset uni2C66 396,806 # 9.9
+offset uni2C66.sc 657,667 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 1.5
 offset uniA7AD 395,851 # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 8.9
 offset uniA7B4 540,702 # 2.1
 offset uniA7B5.sc 417,500 # 10

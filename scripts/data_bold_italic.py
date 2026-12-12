@@ -84,6 +84,8 @@ ITALIC_BOLD_JOINS = {"ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 24
                      # right of x=800/850 only so the bowl and left arch stay untouched
                      "g.sc": (75, 105, 25, 10, 1, False, 800),
                      "ǥ.sc": ((965, 1055, 25, 10, 0, False, 850), (75, 105, 25, 10, 1, False, 800)),
+                     "ɠ.sc": (75, 105, 25, 10, 1, False, 800),
+                     "ʛ": (60, 90, 25, 10, 1, False, 650),
                      # ɳ (T12, 2026-12-12): run fair_joins through the smooth node at
                      # 716,366 (as Italic's ITALIC_JOINS_THROUGH), making the right leg's
                      # inner edge one continuous curve from descender to top (no bump)
@@ -208,7 +210,8 @@ ITALIC_BOLD_REBUILD = {
     "uni01A5.sc": "ƥ.sc: made again from the Bold Italic's capital (derive.py's recipe); emboldened from the Italic's draft, its curl closed on the ball",
     "uni01AD.sc": "ƭ.sc: made again from the Bold Italic's capital (derive.py's recipe); emboldened from the Italic's draft, its curl closed on the ball",
     "uni01B4.sc": "ƴ.sc: made again from the Bold Italic's capital (derive.py's recipe); emboldened from the Italic's draft, its curl closed on the ball",
-    "uni0260.sc": "ɠ.sc: its own curl on the Bold Italic ɠ.sc (ITALIC_BOLD_RECIPES); emboldened from the Italic's draft, its curl closed on the ball",
+    "uni0260.sc": "ɠ.sc: its own rising spur and curl on the Bold Italic g.sc (ITALIC_BOLD_RECIPES, matching ƈ.sc)",
+    "uni029B": "ʛ: enlarged from the Bold Italic's ɠ.sc (matches ɢ from g.sc)",
     "uni0266.sc": "ɦ.sc: its own curl on the Bold Italic h.sc (ITALIC_BOLD_RECIPES); emboldened from the Italic's draft, its curl closed on the ball",
     "uni028B.sc": "ʋ.sc: made again from the Bold Italic's capital (derive.py's recipe); emboldened from the Italic's draft, its curl closed on the ball",
     "uni049A": "Қ: its own recipe (ITALIC_BOLD_RECIPES); emboldened, the curl notched",
@@ -378,11 +381,10 @@ def spur_terminal(l, r, t):
     within the terminal's ink, the cut 70 left of it from 1305 (the beak's remnant
     beside the neck; copied: 1305 and 1347 on terminals of 1244-1356 and 1278-1406)"""
     x = round((l + r) / 2 + 5)
-    # (the stroke leans 12 units less than upright over its 210: the terminal's right edge is
-    # steeper, an 8-unit drift otherwise, 2026-12-10)
+    # (since 2026-12-12 C's beak runs at 14.9 deg, vertical in upright frame)
     return ([(x - 70, 1305, 10000, 10000)],
-            [("line", ((x, 1290), (x - 12, 1500), 66), (0, 0), (1, 1, 0, 0)),
-             ("curl", {"at": ("pt", x - 12, 1500, 66), "dir": 90, "turn": "cw", "r": (165, 150),
+            [("line", ((x, 1290), (x, 1500), 66), (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", x, 1500, 66), "dir": 90, "turn": "cw", "r": (165, 150),
                        "sweep": 200, "ball": 85, "t": (66, 54), "lead": 10}, (0, 0), (1, 1, 0, 0))])
 
 
@@ -455,19 +457,19 @@ def spur_terminal_right(l, r, t):
 
 
 def spur_terminal_c_sc(l, r, t):
-    """ƈ.sc (2026-12-04): rising stroke and concave terminal taper read from
-    c.sc's upper-right terminal at y=1000 (upright frame), running along its
-    right-edge slope (-0.0904) into the curl at y=1110."""
-    r935 = r + (1000 - 935) * 0.0904
-    r1110 = r - (1110 - 1000) * 0.0904
+    """ƈ.sc and ɠ.sc (updated 2026-12-12): rising stroke and concave terminal taper read from
+    c.sc/g.sc's upper-right terminal at y=1000 (upright frame), running along its
+    14.82 deg right-edge slope (-0.0071) into the curl at y=1110."""
+    r935 = r + (1000 - 935) * 0.0071
+    r1110 = r - (1110 - 1000) * 0.0071
     cx0 = round(r935 - 26.5)
     cx1 = round(r1110 - 26.5)
     rx = round(r1110)
-    lx = round(l)
-    return ([(round(r - 22), 957, 10000, 10000), (lx, 980, cx1, 10000)],
+    lx = round(l - 20)
+    return ([(round(r - 22), 955, 10000, 10000), (lx, 950, cx1, 10000)],
             [("line", ((cx0, 935), (cx1, 1110), 53), (0, 0), (1, 1, 0, 0)),
-             ("poly", [(lx, 900), (rx, 900), (rx, 1110), (cx1 - 27, 1110),
-                       ((cx1 - 27, 1040), (round((lx + cx1 - 27) / 2), 990), (lx, 980))],
+             ("poly", [(lx, 900), (rx, 900), (rx, 1085), (cx1 - 26, 1085),
+                       ((cx1 - 26, 1030), (round((lx + cx1 - 26) / 2), 960), (lx, 950))],
               (0, 0), (1, 1, 0, 0)),
              ("curl", {"at": ("pt", cx1, 1110, 53), "dir": 90, "turn": "cw", "r": (130, 115),
                        "sweep": 200, "ball": 66, "t": (53, 45), "lead": 10},
@@ -728,10 +730,8 @@ ITALIC_BOLD_RECIPES = {
     # stroke further left (720) and flatter (35 degrees), turning further:
     # from 782 at 70 degrees it rose off the stroke with a dip outside and
     # a cusp inside ("badly attached")
-    # (g.sc is drawn here)
-    "ɠ.sc": ("curl", "g.sc", ("s", [(735, 530, 10000, 10000)],
-                              {"at": ("x", 720), "dir": 35, "turn": "cw", "r": (165, 140),
-                               "sweep": 195, "ball": 75, "t": (100, 45)})),
+    # ɠ.sc: rising spur and curl on g.sc's 14.82 deg terminal, matching ƈ.sc and Ɠ (2026-12-12)
+    "ɠ.sc": ("attach", "g.sc", Stroke("g.sc", 1000, spur_terminal_c_sc, frame="s")),
     # ƈ.sc: as Ƈ, a stroke straight up from the terminal into the curl
     # (2026-11-23, "it should go up, and not sideways", as ɠ.sc's): the
     # curl on c.sc's top, as ɠ.sc's recipe (shifted 116 with c.sc's

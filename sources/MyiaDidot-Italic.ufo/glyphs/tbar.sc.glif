@@ -1,51 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="tbar.sc" format="2">
-	<advance width="1019"/>
+	<advance width="1033"/>
 	<outline>
 		<contour>
-			<point x="109" y="0" type="line"/>
+			<point x="110" y="0" type="line"/>
 			<point x="129" y="62" type="line"/>
 			<point x="276" y="62" type="line" smooth="yes"/>
-			<point x="303" y="62"/>
-			<point x="311" y="73"/>
-			<point x="318" y="98" type="curve" smooth="yes"/>
-			<point x="426" y="490" type="line"/>
+			<point x="302" y="62"/>
+			<point x="310" y="72"/>
+			<point x="317" y="97" type="curve" smooth="yes"/>
+			<point x="425" y="490" type="line"/>
 			<point x="222" y="490" type="line"/>
-			<point x="241" y="559" type="line"/>
-			<point x="447" y="559" type="line"/>
+			<point x="241" y="560" type="line"/>
+			<point x="446" y="560" type="line"/>
 			<point x="539" y="932" type="line" smooth="yes"/>
-			<point x="545" y="958"/>
-			<point x="546" y="972"/>
-			<point x="518" y="972" type="curve" smooth="yes"/>
-			<point x="471" y="972" type="line" smooth="yes"/>
-			<point x="266" y="972"/>
-			<point x="163" y="634"/>
-			<point x="168" y="628" type="curve"/>
-			<point x="119" y="628" type="line"/>
+			<point x="546" y="958"/>
+			<point x="546" y="971"/>
+			<point x="517" y="971" type="curve" smooth="yes"/>
+			<point x="471" y="971" type="line" smooth="yes"/>
+			<point x="263" y="971"/>
+			<point x="167" y="638"/>
+			<point x="168" y="629" type="curve"/>
+			<point x="119" y="629" type="line"/>
 			<point x="230" y="1040" type="line"/>
-			<point x="1087" y="1040" type="line"/>
-			<point x="991" y="628" type="line"/>
-			<point x="955" y="628" type="line"/>
-			<point x="962" y="663"/>
-			<point x="970" y="712"/>
-			<point x="970" y="762" type="curve" smooth="yes"/>
-			<point x="970" y="865"/>
-			<point x="939" y="972"/>
-			<point x="822" y="972" type="curve" smooth="yes"/>
-			<point x="774" y="972" type="line" smooth="yes"/>
-			<point x="733" y="972"/>
-			<point x="731" y="945"/>
+			<point x="1111" y="1040" type="line"/>
+			<point x="997" y="629" type="line"/>
+			<point x="947" y="629" type="line"/>
+			<point x="973" y="696"/>
+			<point x="971" y="735"/>
+			<point x="968" y="779" type="curve" smooth="yes"/>
+			<point x="963" y="844"/>
+			<point x="954" y="971"/>
+			<point x="822" y="971" type="curve" smooth="yes"/>
+			<point x="774" y="971" type="line" smooth="yes"/>
+			<point x="760" y="971"/>
+			<point x="747" y="971"/>
+			<point x="735" y="960" type="curve"/>
+			<point x="735" y="959"/>
+			<point x="734" y="956"/>
 			<point x="728" y="932" type="curve" smooth="yes"/>
-			<point x="636" y="559" type="line"/>
-			<point x="842" y="559" type="line"/>
-			<point x="823" y="490" type="line"/>
+			<point x="635" y="560" type="line"/>
+			<point x="843" y="560" type="line"/>
+			<point x="824" y="490" type="line"/>
 			<point x="614" y="490" type="line"/>
-			<point x="506" y="98" type="line" smooth="yes"/>
+			<point x="506" y="97" type="line" smooth="yes"/>
 			<point x="500" y="74"/>
 			<point x="503" y="62"/>
 			<point x="528" y="62" type="curve" smooth="yes"/>
 			<point x="678" y="62" type="line"/>
-			<point x="659" y="0" type="line"/>
+			<point x="660" y="0" type="line"/>
 		</contour>
 	</outline>
 	<lib>
@@ -53,11 +56,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-23</string>
+				<string>2026-12-12</string>
 				<key>glyph</key>
-				<string>d7397c29e08a</string>
+				<string>5a93225ff15b</string>
 				<key>review</key>
-				<string>docs/claude/longtail.md</string>
+				<string>proofs/2026-12/g-and-serifs-review-2026-12-12.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

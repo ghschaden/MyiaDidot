@@ -26,6 +26,24 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-12 Italic & Bold Italic G rebuild and unified 14.9° beak/arm serifs
+  - Rebuilt Italic and Bold Italic G using C's top arch and deep inner beak
+    curve (variant C2) with both the upper-right beak and lower-right stem
+    aligned to 14.9° (matching vertical capital stems H I D U E instead of the
+    older 11.1°/12.0° backward-leaning wall), forward-leaning spur cut, and
+    TopCap anchors matching C; propagated to g.sc and all G/g.sc followers
+    (Ɠ, ɠ.sc, ɢ, ʛ, Ǥ, ǥ.sc, ₲, and accented composites), updating Italic and
+    Bold Italic recipes in scripts/data_italic.py and scripts/data_bold_italic.py
+    (NO_TRANSPLANT + concave-bridge spur_terminal_g_sc / spur_terminal_c_sc,
+    uni029B rebuild and join smoothing).
+  - Applied the same 14.9° hanging beak / upper-arm serif inclination across
+    all similar Italic and Bold Italic capitals, small caps, and followers:
+    curved beaks C, S, Ɛ, Є, Ɔ, € and horizontal-arm serifs E, F, T, Ŧ, Γ, Σ,
+    Æ, Œ, Б, Ƒ (plus Italic ₡ slash clearance shift). scripts/make_bold.py
+    now sets a composite whose letter is set off for a mark (Έ Ἐ Ἑ ...) on the
+    letter as restored, so Bold Italic NFC and NFD advances agree again.
+  - Designer-approved on proofs/2026-12/g-and-serifs-review-2026-12-12.pdf.
+
 2026-12-12 Retroflex hook family unification across all four styles
   - Unified the vertical-stem retroflex hook family across Regular, Bold,
     Italic, and Bold Italic so every vertical-stem retroflex letter shares the

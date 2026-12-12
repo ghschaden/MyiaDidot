@@ -1807,6 +1807,15 @@ def rederive(source, font, italic, whole, base_o_strokes=None):
     return changed
 
 
+def ends_with(source, name, base):
+    """name, in source, ends where its component base ends: as wide as the
+    base's advance from where the base stands (Έ: Ε set off for the tonos)."""
+    if name not in source or base not in source:
+        return False
+    at = [c.transformation[4] for c in source[name].components if c.baseGlyph == base]
+    return len(at) == 1 and source[name].width == source[base].width + at[0]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("regular", nargs="?", default=str(ROOT / "sources/MyiaDidot-Regular.ufo"))
@@ -2379,11 +2388,19 @@ def main():
                 continue
             dx, dw = kept_delta[b]
             g = font[n]
+            parent = next(c.baseGlyph for c in g.components if c.baseGlyph not in dep_marks)
             if n in regular and b in regular and regular[n].width == regular[b].width:
                 # as wide as its base in the source, as wide as it here: the
                 # composite may not have been fitted on the base as restored
                 # (spaced to its ink: Bold η, its ball drawn 45 in, 2026-12-06)
                 g.width = font[b].width
+            elif ends_with(regular, n, parent):
+                # its letter set off for a mark before it, ending where the
+                # letter ends in the source: so here, on the letter as restored
+                # (Bold Italic Έ on Ε on E, 2026-12-12: made on the generated
+                # E, its ink 4 units wider than the drawn E's)
+                g.width = font[parent].width + next(
+                    c.transformation[4] for c in g.components if c.baseGlyph == parent)
             else:
                 g.width += dw
             if dx:

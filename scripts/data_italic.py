@@ -90,7 +90,7 @@ LETTERS = {"₨": "Rs"}  # signs that are letters side by side
 LETTER_JOIN = {"₨": 240}
 NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ", "ɺ", "ɰ",
                  "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɖ", "ɗ", "ɭ", "Ɽ",
-                 "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
+                 "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
                  "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR",
                  "₾"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
 TRANSPLANT = set()  # other recipes better transplanted
@@ -110,7 +110,7 @@ TRANSPLANT = set()  # other recipes better transplanted
 # (368,119 in the Italic, the designer, 2026-12-01)
 SC_WEIGHT_KEEP = {"x.sc": [(339, 119, 25, 75)]}
 SC_DRAFTED = {"ɑ.sc", "ɂ.sc", "ʒ.sc", "ʊ.sc", "ʋ.sc", "ꞵ.sc", "ƙ.sc",
-              "ʝ.sc", "ϗ.sc", "ƴ.sc", "ƈ.sc", "ɠ.sc", "ƥ.sc",
+              "ʝ.sc", "ϗ.sc", "ƴ.sc", "ƈ.sc", "ƥ.sc",
               # ƒ.sc: the Regular's hook recipe takes ȷ's tail, a swash here,
               # scaled to f.sc's stem a crescent under the letter before
               "ƒ.sc"}
@@ -274,6 +274,25 @@ def spur_terminal_g(l, r, t):
             [("line", ((x, 1320), (x, 1500), 36), (0, 0), (1, 1, 0, 0)),
              ("curl", {"at": ("pt", x, 1500, 36), "dir": 90, "turn": "cw", "r": (165, 130), "sweep": 200,
                        "ball": None, "t": (36, 36), "lead": 0}, (0, 0), (1, 1, 0, 0))])
+
+
+def spur_terminal_g_sc(l, r, t):
+    """ɠ.sc (2026-12-12): rising spur, concave terminal bridge, and outward curl on
+    g.sc's 14.8 deg terminal (matching Ɠ and Bold Italic ɠ.sc), so ɠ.sc and ʛ
+    build cleanly as single contours from g.sc."""
+    r935 = r + (1000 - 935) * 0.0080
+    r1105 = r - (1105 - 1000) * 0.0080
+    cx0 = round(r935 - 17)
+    cx1 = round(r1105 - 17)
+    rx = round(r1105)
+    lx = round(l)
+    return ([(round(r - 20), 955, 10000, 10000), (lx, 950, cx1, 10000)],
+            [("line", ((cx0, 935), (cx1, 1105), 34), (0, 0), (1, 1, 0, 0)),
+             ("poly", [(lx, 900), (rx, 900), (rx, 1085), (cx1 - 17, 1085),
+                       ((cx1 - 17, 1030), (round((lx + cx1 - 17) / 2), 960), (lx, 950))],
+              (0, 0), (1, 1, 0, 0)),
+             ("curl", {"at": ("pt", cx1, 1105, 34), "dir": 90, "turn": "cw", "r": (120, 96), "sweep": 200,
+                       "ball": None, "t": (34, 34), "lead": 0}, (0, 0), (1, 1, 0, 0))])
 
 
 def hook_c_top(l, r, t):
@@ -649,9 +668,9 @@ def guarani_line(l, r, bar):
 
 
 def colon_slashes(l, r):
-    """₡: the Regular's slashes, their feet 86 left and 214 right of the C's
-    middle (as cent_line's; copied: 610 and 910 on a middle of 696)"""
-    m = round((l + r) / 2)
+    """₡: the Regular's slashes, shifted -35 left so both slashes clear C's
+    14.9 deg beak and bottom-left node cleanly (2026-12-12)"""
+    m = round((l + r) / 2) - 35
     return 64, [((m - 86, -150), (m + 254, 1610)), ((m + 214, -150), (m + 554, 1610))]
 
 
@@ -875,6 +894,7 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # G's spur rising above the cap height into a hook to the right
                   # (as Charis and Libertinus), not curling back over the bowl
                   "Ɠ": ("attach", "G", Stroke("G", 1330, spur_terminal_g)),
+                  "ɠ.sc": ("attach", "g.sc", Stroke("g.sc", 1000, spur_terminal_g_sc, frame="s")),
                   # Ɲ (T12, 2026-11-29, as the Regular's): the thin left stem
                   # (its foot serif cut away) running down into a curl at its
                   # own weight, the Regular's (170, 330) at the Italic's
