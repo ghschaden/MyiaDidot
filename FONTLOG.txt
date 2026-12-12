@@ -26,6 +26,53 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-12 Phase 5 remaining Italic glyphs (Euro, $, 0, ™, ℵ), I & Ψ Υ Ѵ confirmation + Bold Italic ℵ and Ѵ pocket
+  - Designer-approved on proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf:
+    * Italic Euro (Option B): redrawn onto clean nodes (31 -> 29, jump 1.16 ->
+      0.20, smoothing the 4.4-degree kink at 1146,1284) with left bar tips
+      extended -40 u (xMin 66 -> 26, w=1148 unchanged; Bold Italic Euro follows
+      automatically with w=1298 -> 1289 and 0 construction issues), clearing
+      Euro step 1 in Italic and Euro step 4 in Bold Italic.
+    * Italic dollar ($): redrawn onto clean nodes (56 -> 50, matching Regular,
+      dev 2.31), clearing dollar smooth 1, dollar off 3, and dollar surplus 6.
+    * Italic zero (0): redrawn onto clean nodes (10, dev 2.29, jump 0.53 ->
+      0.50, smoothing the 1.3-degree kink at 478,865) with stem preserved
+      (c1[1].y=902, c1[2].x=461). Deferred drawn zero
+      out of early_kept in scripts/make_italic.py until restore_kept() so
+      derive_stage continues reading the unrounded Old Standard measure and
+      0 Italic modifier letters shift.
+    * Italic trademark (™): redrawn onto clean nodes (53, dev 2.33, jump
+      0.67 -> 0.33), clearing trademark extreme 1.
+    * Italic aleph (ℵ, uni2135): redrawn onto clean nodes (40 -> 33, dev 2.39,
+      clearing all 11 Italic quality issues: 8 extreme, 1 kink, 2 smooth;
+      uni2135.sc follows via component).
+    * Bold Italic aleph (ℵ, uni2135): emboldened from the new 33-node Italic
+      uni2135 and redrawn onto clean nodes (37 -> 34, dev 2.0, bounds
+      -37..1201, 0 construction issues), clearing all 7 Bold Italic uni2135
+      quality issues (3 extreme, 3 kink, 1 smooth, 1 wobble) and 3 of 4
+      curvature extremes.
+    * T7 retirements: with Bold Italic uni2135 and trademark both drawn,
+      narrowed finalization.py aleph and symbol_joins passes to Bold only,
+      retired the Bold Italic coordinate repairs in scripts/aleph.py and
+      tests/test_aleph.py (plus tests/data/aleph-{,upper-}before.glif), and
+      cleared ITALIC_BOLD_BY_POINTS and ITALIC_BOLD_FIT_AS_IS in
+      scripts/data_bold_italic.py. Refreshed benign drawn source fingerprints
+      on Bold Italic dollar, zero, and trademark.
+    * Confirmations & Bold Italic Ѵ (uni0474): confirmed Italic I clean via
+      italic_i.install (16 nodes, 0 issues, 0.27 u from refit; stays installed
+      late for derive.ball_for). Confirmed Italic Ψ Υ Ѵ and Bold Italic Ψ Υ
+      already carry Regular Ѵ's right-arm ball (0ee2e0265, 2026-12-07);
+      smoothed Bold Italic Ѵ's inner-top ball pocket corner (1481,1352 ->
+      smooth 78 u top hairline matching Bold Italic Ψ/Υ) and marked drawn.
+  - Baselines & acceptances: quality-Italic -6 (0 new), node-economy-Italic -1
+    (1 new, 2 gone), quality-BoldItalic -2 (2 new micro-ripple on uni1D43, 4
+    gone), curvature-BoldItalic updated for 34-node uni2135/.sc,
+    curvature-extremes-BoldItalic uni2135 4 -> 1, stem-lines-BoldItalic
+    uni1D43 1u coord shift. Re-accepted Bold Italic uni1D43 and uni1D4B.
+    Bold Italic shaping baseline accepted (3,055 / 2,422,321 strings changed,
+    0 sequence changes: 3,054 Euro advance 1298 -> 1289, 1 Ƙ⁶ kern 24 -> 22;
+    0 shaping changes in Regular, Bold, and Italic).
+
 2026-12-12 Phase 2 Regular kerning & sidebearings + Italic/Bold Italic o-based zerooldstyle
   - Phase 2 Regular kerning & sidebearings (designer-approved on
     proofs/2026-12/kerning-phase2-regular-2026-12-12.pdf):

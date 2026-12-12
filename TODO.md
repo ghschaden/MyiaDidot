@@ -1,6 +1,6 @@
 # Plan to the 0.900 release and after
 
-Next: Phase 8 and Phase 2 Regular kerning & sidebearings are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **2. Phase 5 remaining unredrawn Italic glyphs + Italic `Ψ Υ Ѵ` ball alignment**.
+Next: Phase 8, Phase 2 Regular kerning & sidebearings, and Phase 5 remaining Italic glyphs + `Ψ Υ Ѵ` ball alignment are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **3. T12: Forms against the references (`scripts/quality/reference_sides.py`)**.
 
 ## Open tasks before Phase 9
 
@@ -9,9 +9,9 @@ Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/dat
 1. [x] **Phase 2: remaining Regular kerning pairs and sidebearing audit** (done 2026-12-12, FONTLOG; `proofs/2026-12/kerning-phase2-regular-2026-12-12.pdf`):
        - Sidebearings (`G` +30 RSB, `quotesingle` -40/-40, `ƴ` +50 RSB), 81 absolute Regular kerning pairs across Families B–F (`W/V/Y`, `Æ/J`, caps, lowercase, `Þ/ƒ/ƴ`), cursive `ƒ` overrides preserved in Italic/Bold Italic, and `kern_clear.py` `qCurveTo` fix for `Built.clearance()`.
        - Cleared 198 Latin kerning outliers across all four styles (`latin-pairs*.txt`: Regular 122 → 35, Bold 134 → 84, Italic 83 → 43, Bold Italic 50 → 29; remaining entries are mostly `alike_outliers` `Ɐ/Ʌ/Ʋ/Ɓ/Ɔ` + `Ľ’`). Italic `kern-accent-Italic.txt` (`uni1EA6`) stays in long-tail cleanup.
-2. [ ] **Phase 5 remaining unredrawn Italic glyphs + Italic `Ψ Υ Ѵ` ball alignment**:
-       - Italic `Euro` (handed back for a step of its own), `$`, `0`, `™` (Bold Italic `$`, `0`, `™` were redrawn in Phase 8 Batch 3, unblocking Italic), `ℵ` (`uni2135`), and confirm `I` (`italic_i.install`).
-       - Italic `Ψ Υ Ѵ` (and check Bold Italic `Ψ`) given `Ѵ`'s ball (from Phase 7 `letter` family).
+2. [x] **Phase 5 remaining unredrawn Italic glyphs + Italic `Ψ Υ Ѵ` ball alignment** (done 2026-12-12, FONTLOG; `proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf`):
+       - Redrew Italic `Euro` (Option B: left bar tips `-40 u`, `31 -> 29` nodes; Bold Italic `Euro` follows with `0` steps), `$` (`56 -> 50`), `0` (`10`, exact measure + deferred from `early_kept` in `make_italic.py`), `™` (`53`), `ℵ` (`40 -> 33`), plus Bold Italic `ℵ` (`37 -> 34`, retiring Bold Italic `aleph.py` / `ITALIC_BOLD_BY_POINTS` / `ITALIC_BOLD_FIT_AS_IS` and `symbol_joins` BI pass). Confirmed Italic `I` (`italic_i.install`, `16` nodes, `0` issues).
+       - Confirmed Italic `Ψ Υ Ѵ` and Bold Italic `Ψ Υ` already carry Regular `Ѵ`'s ball (`0ee2e0265`, 2026-12-07); smoothed Bold Italic `Ѵ` (`uni0474`) inner-top ball pocket (`78 u` hairline) to match Bold Italic `Ψ`/`Υ` and marked drawn.
 3. [ ] **T12: Forms against the references (`scripts/quality/reference_sides.py`)**:
        - Re-run `reference_sides.py --sheet` across all four styles (last PDFs 2026-11-29, prior to December Phase 7/8 redraws and recipe fixes) and sort remaining candidates with the designer (design verdict vs recipe mend).
 4. [ ] **Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)**:
@@ -22,7 +22,7 @@ Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/dat
        - **Cross-style:** audit `drawn.stale` (Italic 32, Bold 9, BoldItalic 26 — refresh benign base/sidebearing updates, mend genuinely outdated drawn glyphs like Italic `ƥ Σ G ϖ Ϟ ϟ`, Bold `Ɩ Ϟ Ɠ`) and remaining weight-to-reference outliers (`(b)` beyond `weight_thick`, `(c)` generated reweights, clicks `ǀ ǁ ǂ`).
 5. [ ] **T7: Retire finished repair scripts**:
        - Retire `y_dot.y_dot_anchor` and `test_y_dot` (`y` is now drawn in both Italic and Bold Italic).
-       - Audit partial style retirements where target glyphs are now drawn (`r_hook.finish_shoulders` for `r`, `cyrillic_signs` for Bold Italic `ь ы ъ`, `symbol_joins` for Bold Italic `™`, `sc_clearance` for Bold Italic `ψ.sc`, `sc_feet` for Bold Italic).
+       - Audit partial style retirements where target glyphs are now drawn (`r_hook.finish_shoulders` for `r`, `cyrillic_signs` for Bold Italic `ь ы ъ`, `sc_clearance` for Bold Italic `ψ.sc`, `sc_feet` for Bold Italic; Bold Italic `aleph` & `symbol_joins` passes retired 2026-12-12).
 6. [ ] **T9 & quality-list housekeeping**:
        - Add status words (`designed`, `accepted`, `candidate`) to `tests/data/quality-*.txt` + `scripts/status.py`, and dated verdicts for remaining design entries (`W` diagonals, `i`/`j` dot gaps, `ξ`, `7`, and already-reviewed Phase 6–8 items) so only true candidates remain before Phase 9.
        - Optional pre-Phase-9 lint improvements: needle/S detector in `glyph_lint` and `<12 u` corner check in `checks.construction`.
@@ -132,8 +132,8 @@ alongside, each when the phase that needs it comes up.
       | j_bar | FP | BI | ɉ | test_j_bar | - |
       | i_bar_dot | FP | It B BI | ɨ ɉ ʝ ⁱ ʲ ᶤ (BI: ɨ) | - | - |
       | ~~dollar_bars, dollar_drawing~~ (retired 2026-12-11, Bold Italic $ drawn onto clean nodes) | — | BI | $ | ~~test_dollar_*~~ | $ BI |
-      | aleph | FP | B BI | ℵ | test_aleph | - |
-      | symbol_joins | FP | B BI | № ™ | test_symbol_joins | - |
+      | aleph | FP | B (BI retired 2026-12-12) | ℵ | test_aleph | ℵ BI |
+      | symbol_joins | FP | B (BI pass retired 2026-12-12) | № (™ BI retired) | test_symbol_joins | ™ BI |
       | glottal_modifier | FP | B | ˀ | test_glottal_modifier | - |
       | bold_signs | FP | B | ! ¡ | - | - |
       | phi_drawing | FP | BI | ɸ | test_phi_drawing | - |
@@ -242,11 +242,14 @@ met in `docs/claude/redraw.md`): the pilot n a e o s g, b-z, A-Z (O and Q
 drawn, `scripts/draw_oq.py`), the Greek and Cyrillic lowercase, β η φ χ ψ
 μ, the figures, signs and the Greek and Cyrillic capitals.
 
-- [ ] Not redrawn, each for its reason (redraw.md): I
-      (`italic_i.install` puts it in), the Euro (handed back for a step of
-      its own), $ ℵ ™ 0 (Bold Italic repairs or measures depend on their
-      present outlines). The generated ones (old-style figures, Δ Λ, æ, ſt
-      st, ъ ы ь) follow their bases.
+- [x] Remaining core glyphs settled 2026-12-12 (FONTLOG,
+      `proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf`): `I` confirmed
+      clean via `italic_i.install` (`16` nodes, `0` issues); `Euro` (Option B,
+      bars `-40 u`), `$`, `0` (deferred from `early_kept` in `make_italic.py`),
+      `™`, and `ℵ` redrawn onto clean nodes and marked drawn (Bold Italic `ℵ`
+      redrawn alongside, retiring Bold Italic `aleph.py` and `symbol_joins` BI
+      pass). The generated ones (old-style figures, Δ Λ, æ, ſt st, ъ ы ь) follow
+      their bases.
 
 ## Stems and bowls (the designer's two rules of 2026-11-10)
 
@@ -455,8 +458,9 @@ fixing `k`, `x`, Cyrillic `ч ш щ ҷ ҳ`, and peers; `c`, `t`, `z`, `y` drawn,
       designer's verdict.
       - Left of the `letter` family (quarter handles done 2026-12-06,
         FONTLOG; its sheet's three, Ψ Υ with Ѵ's ball, ϑ υ ŧ, done the
-        same day): the Italic's Ψ Υ Ѵ and the Bold Italic's Ψ, drawn, to
-        get Ѵ's ball too (the designer: later, in an italic batch); of the
+        same day): the Italic's Ψ Υ Ѵ and the Bold Italic's Ψ Υ got Ѵ's ball
+        on 2026-12-07 (`0ee2e0265`), and Bold Italic Ѵ's inner-top ball pocket
+        was smoothed on 2026-12-12 (`phase5-italic-remaining-2026-12-12.pdf`); of the
         node tidies (done 2026-12-06, FONTLOG: Hook ẞ 8 ⁸ 3 þ ² ϵ ℵ ξ 𝑙 𝔐 𝔓
         𝔖, with ¢ made of c and the Bold $'s bars straight; the ripples
         after them redrawn 2026-12-06, FONTLOG: η ѳ ϑ 𝑙, 𝔭 𝔐 𝔓's balls

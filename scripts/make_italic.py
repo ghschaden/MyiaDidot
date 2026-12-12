@@ -2412,16 +2412,20 @@ def main():
         kept = [n for n in kept if n in font]
     if previous is not None and kept and previous.lib.get(MADE_WITH_KEY) != MADE_WITH:
         print(f"{args.italic}: kept though the weights or cuts changed, look again: {' '.join(kept)}")
-    for name in kept:
+    # zero is a measure letter read by derive.superior at derive_stage from the
+    # unrounded Old Standard outline (rounding shifts its stem by -0.66u and
+    # moves 22 superiors/modifiers); keep OS zero until restore_kept() below.
+    early_kept = [n for n in kept if n != "zero"]
+    for name in early_kept:
         font.layers.defaultLayer.insertGlyph(copy.deepcopy(previous[name]), name, overwrite=True)
-    greek_cap_unshifted(font, kept)
+    greek_cap_unshifted(font, early_kept)
     # a kept glyph is saved as spaced (the cut taken), everything else here
     # stands uncut until respace below: the kept ones too until then, so
     # that what is built on one is cut once with the rest (ɲ ʂ ɠ ɸ came 2
     # cuts narrow when n s g o were first marked drawn, 2026-11-10). They
     # are put back as saved after it.
     kept_cut = classifier(font, ITALIC_CUT, ITALIC_CUT_GREEK)
-    respace(font, lambda n: -kept_cut(n) if n in kept else 0, kept)
+    respace(font, lambda n: -kept_cut(n) if n in early_kept else 0, early_kept)
     from italic_contours import finish_bases
 
     finish_bases(font, skip=kept)

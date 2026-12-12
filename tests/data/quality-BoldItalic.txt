@@ -4,7 +4,6 @@ Cedilla wobble 1                 # 2026-10-27 wobble check added (checks.py wobb
 Deltagreek stroke 1              # 2026-11-08 italic Λ Δ λ.sc δ.sc sheared to lean as A: diagonal letters' weight, as A V a.sc v.sc: uc 261 against 292 (0.90, lighter)
 Eng stroke 1                     # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 199 against 307 (0.65, lighter)
 Eng wobble 1                     # 2026-11-27: shown once the zero segment that hid it was mended (degenerate.py); for the glyph's own pass: 2 against 0: 843,-374 13 degrees; 852,-340 36 degrees
-Euro step 4                      # 2026-11-03: crotches meet where the strokes cross (stroke_bold Strokes.crossing; & root 0.7; ξ split fit); reviewed in proofs (γ & ξ ү q.sc), new findings proofed: 129,619 38 units aside
 G slant 1                        # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 11.4 degrees, not 15.2
 Hook kink 1                      # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 778,1791 6.1 degrees
 Horn extreme 1                   # horns heavier, Ư on its own base (U.horn), horns fitted to their base: 690,389 6 units past
@@ -300,6 +299,8 @@ uni04B7 wobble 1                 # 2026-10-27 wobble check added (checks.py wobb
 uni04B7.sc kink 1                # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 983,300 1.0 degrees
 uni04B7.sc smooth 1              # phase 6, longtail family 3: the Italic's small caps fitted from their drafts (2026-11-23): 935,-208 2.5 degrees
 uni04E8 smooth 1                 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 1257,1207 2.2 degrees
+uni1D43 smooth 1                 # 2026-12-12 Phase 5 remaining Italic glyphs (Euro Option B, dollar, zero, trademark, uni2135) + Bold Italic uni2135 & uni0474 (proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf): 619,708 4.4 degree
+uni1D43 wobble 1                 # 2026-12-12 Phase 5 remaining Italic glyphs (Euro Option B, dollar, zero, trademark, uni2135) + Bold Italic uni2135 & uni0474 (proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf): 2 against 1: 422,1
 uni1D4D wobble 1                 # 2026-11-02: modifier letters made small from the Bold Italic's own letters (make_bold ITALIC_BOLD_REBUILD_OPS), reviewed on before/after proofs, taken as is; ˠ ᶶ inherit the Bold Italic'
 uni1D73 step 2                   # 2026-12-09: ɾ ᵳ right foot serif (the step check flags a serif top as the left one; ᵳ's stem bend moved 141,319 4.1 to 140,319 5.8 by rounding), ɾ drawn, not emboldened whole: 357,57 55 units aside; 1
 uni1D74 stroke 1                 # 2026-12-01 reweight (scripts/reweight.py): Regular α ρ φ ψ thick strokes to the references' range, Italic s 6 a; what follows in the bolds (Bold ψ wobble, Bold Italic s_p s_t wobbles from the stroker
@@ -316,9 +317,6 @@ uni2113 slant 1                  # 2026-10-16 Bold Italic: first generated (make
 uni2113 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni2116 extreme 3                # G2 refit in stroke_bold (curvature-continuous joins, curves move up to 3 units): 190,90 13 units past; 1995,972 5 units past; 2020,1273 11 units past
 uni2116 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 5 against 0: 191,72 12 degrees; 1995,1231 44 degrees; 2022,1294 10 degrees; 1549,419 4 degrees; 2005,
-uni2135 extreme 3                # Upper-right terminal join faired (2026-10-24); removed 855,574 7-unit neck bulge; remaining inherited extrema: 417,1099 17 units past; 818,653 8 units past; 883,424 6 units past
-uni2135 kink 3                   # Italic weighted as its letters are taken, derived letters built from weighted bases: drafts redrawn, nodes rounded anew: 1176,860 3.7 degrees; 677,199 3.7 degrees; 399,245 5.0 degrees
-uni2135 smooth 1                 # Italic weighted as its letters are taken, derived letters built from weighted bases: drafts redrawn, nodes rounded anew: 1128,959 3.0 degrees
 uni2135 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 1: 718,-9 4 degrees; 721,0 7 degrees; 14,136 15 degrees
 uni2136 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 173 against 289 (0.60, lighter)
 uni2C6D step 2                   # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 1329,1368 68 units aside; 956,0 35 units aside

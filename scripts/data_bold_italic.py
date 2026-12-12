@@ -84,12 +84,9 @@ ITALIC_BOLD_JOINS = {"ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 24
                      # right of x=800/850 only so the bowl and left arch stay untouched
                      "g.sc": (75, 105, 25, 10, 1, False, 800),
                      "ǥ.sc": ((965, 1055, 25, 10, 0, False, 850), (75, 105, 25, 10, 1, False, 800))}
-# Bold Italic letters still emboldened by weight: a repair after matches
-# that outline's points (to redo on the stroked outline)
-ITALIC_BOLD_BY_POINTS = {
-    "uni2135": "ℵ: aleph.py's return and join repairs",
-    "trademark": "™: symbol_joins.py's shoulder and stem repair",
-}
+# Bold Italic letters still emboldened by weight: empty after trademark
+# (drawn 2026-12-08) and uni2135 (drawn 2026-12-12) retired their BI repairs.
+ITALIC_BOLD_BY_POINTS = {}
 # heavier by ITALIC_BOLD_HEAVIER in their thick strokes only: x.sc's hairlines
 # as much heavier swelled, a knee where each runs into its serif
 ITALIC_BOLD_HAIR_KEPT = {"x.sc", "O", "Q", "S"}  # O Q: the stem gain of ITALIC_BOLD_HEAVIER without its hairline gain (the capital rounds narrowed, 2026-12-10)
@@ -927,10 +924,8 @@ ITALIC_BOLD_KEEP_WHOLE = {
     "uniA7B2": "Ʝ: steps on both sides of the stem at the cut",
 }
 
-# the Bold Italic's bends kept too (2026-10-27): fewer new inflections
-ITALIC_BOLD_FIT_AS_IS = {
-    "uni2135": "ℵ: aleph.py's repairs are made on the outline as it came",
-}
+# the Bold Italic's bends kept too (2026-10-27): empty after uni2135 drawn 2026-12-12
+ITALIC_BOLD_FIT_AS_IS = {}
 ITALIC_BOLD_BY_WEIGHT = {
     "uni044B": "ы: the rounder way light, its bowl dented where it meets the stem",
     "uni044C": "ь: the rounder way light (0.82 of its kind), its hook a hairline",

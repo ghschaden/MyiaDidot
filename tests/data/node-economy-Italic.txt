@@ -36,8 +36,7 @@ asterisk off 6                   # baseline: 453,888; 505,796; 509,1144; 857,801
 at off 1                         # baseline: 725,843
 b off 3                          # baseline: 112,340; 549,8; 639,233
 beta off 2                       # baseline: 216,640; 318,729
-dollar off 3                     # baseline: 210,268; 997,1052; 1062,1077
-dollar surplus 6                 # baseline: 56 vs 50 (+6)
+dollar off 1                     # 2026-12-12 Phase 5 remaining Italic glyphs (Euro Option B, dollar, zero, trademark, uni2135) + Bold Italic uni2135 & uni0474 (proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf): 1001,1053
 dotlessi surplus 6               # baseline: 16 vs 10 (+6)
 e off 2                          # baseline: 313,607; 538,479
 eight off 2                      # baseline: 318,556; 1005,772
