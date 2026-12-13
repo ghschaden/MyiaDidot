@@ -26,6 +26,14 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-13 T7: aleph pass retired
+  - scripts/aleph.py and its Pass("aleph") row in finalization.py removed: the
+    Bold uni2135 has been drawn since 2026-12-06 and drawn.restore put it back
+    after the pass, so it had nothing left to do (the upright aleph itself is
+    still installed by upright_aleph.install, which smallcaps.py calls).
+    Comments naming aleph.py updated. make reproduce: all three styles as
+    generated (no glyph changes).
+
 2026-12-13 T7: y_dot retired; the other repair passes audited
   - y_dot.y_dot_anchor and tests/test_y_dot.py removed: y is drawn in the Italic
     (2026-11-11) and the Bold Italic (2026-12-10) and both generators restored it

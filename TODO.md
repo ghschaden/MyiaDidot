@@ -130,7 +130,7 @@ alongside, each when the phase that needs it comes up.
       | j_bar | FP | BI | ɉ | test_j_bar | - |
       | i_bar_dot | FP | It B BI | ɨ ɉ ʝ ⁱ ʲ ᶤ (BI: ɨ) | - | - |
       | ~~dollar_bars, dollar_drawing~~ (retired 2026-12-11, Bold Italic $ drawn onto clean nodes) | — | BI | $ | ~~test_dollar_*~~ | $ BI |
-      | aleph | FP | B (BI retired 2026-12-12) | ℵ | test_aleph | ℵ BI |
+      | ~~aleph~~ (retired 2026-12-13, Bold ℵ drawn 2026-12-06; BI retired 2026-12-12) | — | B | ℵ | test_aleph (tests upright_aleph, stays) | ℵ B BI |
       | symbol_joins | FP | B (BI pass retired 2026-12-12) | № (™ BI retired) | test_symbol_joins | ™ BI |
       | glottal_modifier | FP | B | ˀ | test_glottal_modifier | - |
       | bold_signs | FP | B | ! ¡ | - | - |

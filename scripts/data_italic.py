@@ -1334,13 +1334,13 @@ GREEK_CAP_SAMPLES = {"Alpha": "uni1F08", "Epsilon": "uni1F18", "Eta": "uni1F28",
 RELEVEL = {"uni0267", "uni019C", "uni028A", "uni02C1", "uni026C",
            "uni01AC", "uni026F.sc", "uni03DF.sc", "u.sc.horn"}
 
-# their repairs match their exact points (aleph.py): slanted without
+# their repairs match their exact points (aleph.py, retired 2026-12-13): slanted without
 # splitting their curves at the extremes the slant moves (ɬ Ɬ taken out
 # 2026-11-22: the ring's extremes, 6-7 units past, split at the shear;
 # l_belt's bridges hold without the exact points)
 POINT_REPAIRS = {"uni2135"}
 # Rounded plainly, not smoothly (style_write.round_smoothly): the repairs of
-# ℵ (aleph.py) and of ɬ Ɬ's belts (l_belt.py) match their exact points;
+# ℵ (aleph.py, retired) and of ɬ Ɬ's belts (l_belt.py) match their exact points;
 # ȷ's descender is cut and attached for the Bold Italic ɱ and ɧ, where a
 # unit moves the cut; ƹ's smoothed handle takes its top off the x-height
 # zone once CFF-hinted (12-15 ppem); the rest gain little or nothing here

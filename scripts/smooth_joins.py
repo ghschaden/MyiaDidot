@@ -24,7 +24,7 @@ designer's list from build/corners/bolditalic-letters.pdf, 2026-11-09):
 Each entry names a node by its position in the finished glyph; an entry
 that finds none fails (the generator moved it: look again). Glyphs kept as
 drawn (drawn.py) are put back after finishing and are fixed in place
-instead; ℵ's join is put in line in aleph.py, whose repairs the tests rerun.
+instead; ℵ's join was put in line by aleph.py (retired 2026-12-13: the Bold ℵ is drawn).
 The Italic has a few of its own (ITALIC_JOINS), put in line the same way;
 the Bold Italic made from it takes them with its letters.
 """
