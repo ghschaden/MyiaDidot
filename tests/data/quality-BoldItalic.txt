@@ -132,7 +132,6 @@ uni0251.sc step 2                # 2026-10-28: Bold Italic emboldened by strokes
 uni0251.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 338 against 282 (1.20, darker)
 uni0251.sc zone 1                # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +5 from 1040
 uni0252 zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +23 from 884
-uni0253 kink 1                   # 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 290,997 5.9 degrees
 uni025F stroke 1                 # 2026-12-04 Bold Italic stale drawn audit (proofs/2026-12/bi-drawn-audit-2026-12-04.pdf): lc 242 against 269 (0.90, lighter)
 uni0260 smooth 6                 # 2026-12-11 Italic & Bold Italic f / f-ligatures upper-stem alignment (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf): 73,-156 2.8 degrees; 611,267 2.3 degrees; 710,601 2.8 degrees; 423,660 2.0 deg
 uni0260 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 5 against 0: 181,-323 7 degrees; 174,-329 3 degrees; 159,-344 48 degrees; 145,-373 4 degrees; 506,-61

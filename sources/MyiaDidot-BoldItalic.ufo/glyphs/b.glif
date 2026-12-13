@@ -4,6 +4,10 @@
 	<advance width="1060"/>
 	<outline>
 		<contour>
+			<point x="98" y="272" type="curve" smooth="yes"/>
+			<point x="98" y="340"/>
+			<point x="108" y="400"/>
+			<point x="130" y="480" type="curve" smooth="yes"/>
 			<point x="373" y="1388" type="line" smooth="yes"/>
 			<point x="380" y="1414"/>
 			<point x="361" y="1435"/>
@@ -26,10 +30,6 @@
 			<point x="421" y="-15" type="curve" smooth="yes"/>
 			<point x="234" y="-15"/>
 			<point x="98" y="95"/>
-			<point x="98" y="272" type="curve" smooth="yes"/>
-			<point x="98" y="355"/>
-			<point x="95" y="353"/>
-			<point x="98" y="360" type="curve"/>
 		</contour>
 		<contour>
 			<point x="447" y="31" type="curve" smooth="yes"/>
@@ -60,11 +60,11 @@
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-10</string>
+				<string>2026-12-13</string>
 				<key>source</key>
-				<string>dad516f74ee3</string>
+				<string>14ad0cdd4ece</string>
 				<key>why</key>
-				<string>redrawn onto clean nodes, proofs/2026-12/bi-core-lc1-2026-12-10.pdf</string>
+				<string>bottom-left corner rounded as the Italic's (the designer, 2026-12-13): one curve from 98,272 to 130,480, the 7-unit reversed curve and the corner at 98,360 gone</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>

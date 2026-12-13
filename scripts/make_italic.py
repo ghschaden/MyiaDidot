@@ -80,6 +80,7 @@ from data_italic import (
     ITALIC_KERNING,
     ITALIC_LOCL,
     ITALIC_MARK_SCALE,
+    ITALIC_ONE_LINE,
     ITALIC_RECIPES,
     ITALIC_REHOOK,
     ITALIC_RUNS,
@@ -1382,13 +1383,62 @@ def srb_ge(up, source, name):
         g.appendAnchor({"name": a.name, "x": a.x + (s0 + s1 - i0 - i1) / 2, "y": a.y})
 
 
+def _drop_collinear(glyph, y0, y1, tol=1.0, curves=False):
+    """glyph (in place): on-curve points between two straight lines, at a
+    height in y0..y1 and within tol of the line through their neighbours,
+    dropped (the lines become one). With curves, a curve shorter than 25
+    units ending in the band whose handles lie within tol of its chord is
+    made a line first (ƥ: the start of p's entry bracket left at the hook's
+    join, 5 units)"""
+    import math
+
+    def off(a, b, p):
+        d = math.dist((a.x, a.y), (b.x, b.y)) or 1
+        return abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) / d
+
+    for contour in glyph.contours:
+        pts = contour.points
+        if curves:
+            i = 0
+            while i < len(pts):
+                n = len(pts)
+                p, h1, h2, a = pts[i], pts[i - 1], pts[i - 2], pts[i - 3]
+                if (p.type == "curve" and h1.type is None and h2.type is None and a.type
+                        and y0 <= p.y <= y1 and math.dist((a.x, a.y), (p.x, p.y)) < 25
+                        and off(a, p, h1) <= tol and off(a, p, h2) <= tol):
+                    p.type, p.smooth = "line", False
+                    for j in sorted({(i - 1) % n, (i - 2) % n}, reverse=True):
+                        del pts[j]
+                    i = 0
+                    continue
+                i += 1
+        changed = True
+        while changed:
+            changed = False
+            n = len(pts)
+            for i, p in enumerate(pts):
+                a, b = pts[i - 1], pts[(i + 1) % n]
+                if (p.type != "line" or a.type is None or b.type != "line"
+                        or not y0 <= p.y <= y1 or n <= 3):
+                    continue
+                d = math.dist((a.x, a.y), (b.x, b.y)) or 1
+                off = abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) / d
+                if off <= tol:
+                    del pts[i]
+                    changed = True
+                    break
+
+
 def build_own(up, ch, op, source, band, name, resolve):
     """The Italic's own constructions, which derive.build does not know:
     ɗ, the rhotic ɚ ɝ, the glottal ʔ, made in up[name] (in the upright
     frame) from up's glyphs; so also the Bold Italic's from its own
     (make_bold.rederive). Returns whether ch is one of them."""
 
-    if ch == "ɗ":
+    if ch == "ɗ" and op != "attach":
+        # (ɗ has its own attach recipe since 2026-12-13, ɓ's retroflex top on
+        # d's stem, data_italic: this transplant scaled ɓ's ball by 0.93 in
+        # the Bold Italic, a wobble in its neck)
         # the italic d (its bowl, its exit stroke) with ɓ's top: the
         # f-hook recipe does not fit the italic f, and the Regular's
         # hook transplanted leaves d's flag. ɓ's stem above the cut is
@@ -1401,6 +1451,10 @@ def build_own(up, ch, op, source, band, name, resolve):
         derive.build(up, ch, "attach", source, (
             "x", [(-BIG, DHOOK_CUT, BIG, BIG)],
             [(hooked, (-BIG, DHOOK_CUT - 20, BIG, BIG), (b0, 0), ((a1 - a0) / (b1 - b0), 1, a0, 0))]), name)
+        # the cut leaves a 20-unit stub on the stem's straight edge (ɓ's
+        # retroflex top, 2026-12-13: 1.6 and 1.7 degrees at 983,980 and
+        # 989,1000, each node within half a unit of the one line): dropped
+        _drop_collinear(up[name], DHOOK_CUT - 60, DHOOK_CUT + 60)
         return True
     if op == "srb_ge":
         srb_ge(up, source, name)
@@ -1557,6 +1611,8 @@ def derive_stage(font, regular, late=False, kept=()):
             round_corner(up[name], *ITALIC_CORNERS[ch])
         if ch in ITALIC_SMOOTH_CURVES:
             derive.smooth_curves(up[name], *ITALIC_SMOOTH_CURVES[ch])
+        if ch in ITALIC_ONE_LINE:
+            _drop_collinear(up[name], *ITALIC_ONE_LINE[ch], curves=True)
         up[name].lib[DRAFT_KEY] = True
         put(font, up, name, "derived")
         made.append(ch)

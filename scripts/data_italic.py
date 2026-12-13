@@ -89,7 +89,7 @@ LETTERS = {"₨": "Rs"}  # signs that are letters side by side
 # ... closer by this much, joined: R's leg runs out into the ball of s
 LETTER_JOIN = {"₨": 240}
 NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ", "ɺ", "ɰ",
-                 "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɖ", "ɗ", "ɭ", "Ɽ",
+                 "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɓ", "ɖ", "ɗ", "ɭ", "Ɽ",
                  "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɲ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
                  "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR",
                  "₾"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
@@ -367,12 +367,22 @@ def hook_y_arm(l, r, l2, r2, t):
 
 
 def retroflex_didot_italic(l, r, t, y_cut=260, cut_l=-100, cut_r=130, depth=402,
-                           sx=1.0, y_exit_lo=-10000, y_exit_hi=450, cut_right=10000, mirror=False):
+                           sx=1.0, y_exit_lo=-10000, y_exit_hi=450, cut_right=10000, mirror=False,
+                           top=None, entry=False):
     """Retroflex family (2026-12-12): Regular's exact continuous one-way Didot
     retroflex hook scaled to `depth` (straight stem down to y=+48*sy, then one
     strictly convex cubic slimming continuously to its slimmest right at the
-    bottom turning point y=-depth, ending in a Didot teardrop ball)."""
-    y_top = y_cut + 10
+    bottom turning point y=-depth, ending in a Didot teardrop ball).
+
+    With `top` (ƥ ɓ ɗ, 2026-12-13, the designer: the retroflex hook's gradual
+    thinning on the outside into the turn): the outline turned upside down,
+    the stem rising straight from y_cut and curling over to the right, its
+    top at `top` (ƥ: 1309, its height before; ɓ ɗ: 1512), the ball hanging
+    on the right; with `entry`, p's entry stroke cut away: everything left of
+    the stem from 400 up (the old recipe's fixed x 270 shaved the Bold
+    Italic's wider stem, its edge leaning 0.244 against p's 0.267)."""
+    h = None if top is None else top - depth
+    y_top = y_cut + 10 if top is None else h - y_cut + 10
     sy = depth / 420
     x_bot = round(r + 127 * sx, 1)
     x_h1 = round(l + (x_bot - l) * 0.40, 1)
@@ -389,6 +399,20 @@ def retroflex_didot_italic(l, r, t, y_cut=260, cut_l=-100, cut_r=130, depth=402,
         ((round(r + 352 * sx, 1), round(-332 * sy, 1)), (round(r + 245 * sx, 1), round(-420 * sy, 1)), (x_bot, round(-420 * sy, 1))),
         ((x_h1, round(-420 * sy, 1)), (l, round(-246 * sy, 1)), (l, round(48 * sy, 1))),
     ]
+    if top is not None:
+        # turned upside down (y -> h - y), and run the other way round so
+        # the contour keeps its direction
+        poly = [tuple((q[0], round(h - q[1], 1)) for q in pt) if isinstance(pt[0], tuple)
+                else (pt[0], round(h - pt[1], 1)) for pt in poly]
+        nodes = [poly[0]] + [pt[2] if isinstance(pt[0], tuple) else pt for pt in poly[1:]]
+        rev = [nodes[-1]]
+        for i in range(len(poly) - 1, 0, -1):
+            pt = poly[i]
+            rev.append((pt[1], pt[0], nodes[i - 1]) if isinstance(pt[0], tuple) else nodes[i - 1])
+        cuts = [(-10000, y_cut, r, 10000)]
+        if entry:
+            cuts += [(-10000, 700, 400, 10000), (-10000, 400, round(l - 2, 1), 10000)]
+        return (cuts, [("poly", rev, (0, 0), (1, 1, 0, 0))])
     c_stem = (l + r) / 2
     x0 = -10000 if cut_l <= -10000 else c_stem + cut_l
     x1 = 10000 if cut_right >= 10000 else c_stem + cut_right
@@ -554,7 +578,7 @@ ITALIC_JOINS_THROUGH = {"ɳ"}
 # the band above ɡ's bowl; ƴ: where the curl leaves the diagonal (at 760);
 # ʃ: f's top on the stem, as ɓ (its left edge keeps 1.5 degrees)
 # (2026-11-22, sheets approved by the designer)
-ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "ƭ": (870, 945), "ƴ": (770, 870), "ʃ": ((860, 960), (-110, -80)), "ƙ": (880, 1020), "ɦ": (880, 1020), "ƃ": (1250, 1350), "Ƈ": (1280, 1380), "Ɠ": (1280, 1380), "Ⱳ": ((940, 1040), (1270, 1360)), "ɲ.sc": (20, 90), "ⱳ.sc": ((700, 760), (880, 990)), "ү": (-130, -30), "ʔ": (540, 720),
+ITALIC_JOINS_SPLIT = {"ɠ": (770, 840), "ƭ": (870, 945), "ƴ": (770, 870), "ʃ": ((860, 960), (-110, -80)), "ƙ": (880, 1020), "ɦ": (880, 1020), "ƃ": (1250, 1350), "Ƈ": (1280, 1380), "Ɠ": (1280, 1380), "Ⱳ": ((940, 1040), (1270, 1360)), "ɲ.sc": (20, 90), "ⱳ.sc": ((700, 760), (880, 990)), "ү": (-130, -30), "ʔ": (540, 720),
                       # T12 (2026-11-29): the new recipes' joins (Ʝ's two
                       # gone 2026-11-30 with its stem read from J, recipe_bands.Run:
                       # they faired the copied stem, 17 left of J's, into a lean;
@@ -606,6 +630,13 @@ ITALIC_REHOOK = {"ɲ.sc": Stroke("uni0272.sc", 300, rehook_n_sc, pick=0, frame="
 # (2026-11-08, its inner edge dropping upright down the c's lower inside);
 # none since its descender carries on ж's leg (2026-11-29)
 ITALIC_RUNS = {}
+# where a hook's straight stem meets the base's stem (retroflex_didot_italic's top):
+# between these heights the nodes within a unit of one line are dropped and
+# a curve of a few units on that line made a line (make_italic.
+# _drop_collinear): ƥ the start of p's entry bracket at 622-640, ɓ a node
+# 0.3 off b's stem line at 996; the Bold Italic stroked them into corners of
+# 1.0-1.7 degrees (2026-12-13)
+ITALIC_ONE_LINE = {"ƥ": (560, 700), "ɓ": (940, 1060), "ɗ": (940, 1060)}
 
 # the curls over the top end in a ball as the case draws them ("ball":
 # None, derive.ball_for, 2026-10-27; the Bold Italic draws its own at its
@@ -855,11 +886,9 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                                       {"at": ("y", 820, "last"), "dir": 89.2, "turn": "cw", "r": (135, 130),
                                        "sweep": 190, "ball": None, "t": (116, 40), "lead": 0})),
                   # p's stem (its entry stroke cut away) rising and curling over
-                  "ƥ": ("attach", "p", ("x", [(-BIG, 700, 400, BIG), (-BIG, 400, 270, BIG)],
-                                        [("rect", (296, 650, 397, 1150), (0, 0), (1, 1, 0, 0)),
-                                         ("curl", {"at": ("pt", 346.5, 1150, 101), "dir": 90, "turn": "cw",
-                                                   "r": (150, 130), "sweep": 210, "ball": None, "t": (101, 45)},
-                                          (0, 0), (1, 1, 0, 0))])),
+                  "ƥ": ("attach", "p", Stroke("p", 450, partial(retroflex_didot_italic, y_cut=650, top=1309, entry=True), pick=0, frame="x")),
+                  "ɓ": ("attach", "b", Stroke("b", 1000, partial(retroflex_didot_italic, y_cut=1000, top=1512), pick=0, frame="x")),
+                  "ɗ": ("attach", "d", Stroke("d", 1000, partial(retroflex_didot_italic, y_cut=1000, top=1512), pick=0, frame="x")),
                   # the bar's left end (its serif cut away) curling down; the curl
                   # leaves the bar where it is as thin as the curl (it flares
                   # toward the serif), so they meet without a ledge

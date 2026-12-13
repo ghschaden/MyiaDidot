@@ -4,6 +4,10 @@
 	<advance width="958"/>
 	<outline>
 		<contour>
+			<point x="114" y="264" type="curve" smooth="yes"/>
+			<point x="114" y="335"/>
+			<point x="125" y="397"/>
+			<point x="147" y="480" type="curve" smooth="yes"/>
 			<point x="393" y="1396" type="line" smooth="yes"/>
 			<point x="400" y="1422"/>
 			<point x="384" y="1443"/>
@@ -26,13 +30,6 @@
 			<point x="374" y="-15" type="curve" smooth="yes"/>
 			<point x="122" y="-15"/>
 			<point x="114" y="225"/>
-			<point x="114" y="264" type="curve" smooth="yes"/>
-			<point x="114" y="298"/>
-			<point x="111" y="325"/>
-			<point x="112" y="340" type="curve"/>
-			<point x="112" y="342"/>
-			<point x="114" y="357"/>
-			<point x="115" y="359" type="curve"/>
 		</contour>
 		<contour>
 			<point x="404" y="23" type="curve" smooth="yes"/>
@@ -63,11 +60,11 @@
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-18</string>
+				<string>2026-12-13</string>
 				<key>source</key>
 				<string>6be38b4a0634</string>
 				<key>why</key>
-				<string>redrawn onto clean nodes, proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+				<string>bottom-left corner rounded (the designer, 2026-12-13): the stem's line meets the bowl in one curve from 114,264 to 147,480, corners at 112,340 and 115,359 and their 2-unit stub gone; ɓ ƃ follow; proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>

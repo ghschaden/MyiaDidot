@@ -26,6 +26,39 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-13 Italic ƥ ɓ: the retroflex hook on top; b's bottom-left corner rounded
+  - ƥ (drawn on the old p: 1037 wide against p's 1077, its rising stroke 110
+    across against the stem's 166-177, kinks of 7.6 and 7.3 degrees where it
+    thinned into the curl): now made by its recipe on today's p. The designer
+    declined a rebuild on the old recipe and a stem widened into the old curl
+    ("the transition into the hook is a total trainwreck") and asked for the
+    retroflex hook's gradual thinning on the outside into the turn:
+    data_italic.retroflex_didot_italic with `top`: its outline turned
+    upside down on the stem, its top at ƥ's old 1309. Mark released.
+  - ɓ: the same hook at its own height (1512), its own Italic recipe (ɓ joins
+    NO_TRANSPLANT; the Regular's f-top hook had been transplanted), b's stem
+    read at 1000 above the bowl; its ITALIC_JOINS_SPLIT entry, for f's top,
+    removed. ɗ the same recipe on d's stem (its build_own transplant of ɓ's
+    top, scaled across onto d's stem, now only for want of a recipe: in the
+    Bold Italic it scaled the ball by 0.93, a wobble in its neck); its
+    ITALIC_JOINS_SPLIT entry removed. Advance 1083 to 1064 (d 1057).
+  - b (Italic, drawn): the stem's straight left edge met the bowl at two
+    corners with a 2-unit stub (112,340 and 115,359); now one curve from the
+    bowl's vertical at 114,264 into the line at 147,480. ɓ ƃ follow. The Bold
+    Italic's b (its own drawing) the same: a 7-unit curve with a reversed
+    handle into a corner at 98,360, now one curve from 98,272 to 130,480.
+  - Bold Italic ƥ ɓ: drawn marks released, built on its own p and b by the
+    same recipes (make_bold's rederive).
+  - The joins: p's entry stroke is cut from the stem's own left edge (the old
+    recipe's fixed x 270 shaved the Bold Italic's wider stem, its edge
+    leaning 0.244 against 0.267); ITALIC_ONE_LINE (data_italic, applied by
+    make_italic and make_bold) makes the stem one line through the join
+    (ƥ: the start of p's entry bracket, 5 units; ɓ: a node 0.3 off b's
+    line). The Bold Italic had stroked these into kinks of 1.0-1.7 degrees.
+  - Sheets: proofs/2026-12/italic-p-hook-2026-12-13.pdf,
+    italic-p-hook-retroflex-2026-12-13.pdf, italic-b-p-hooks-2026-12-13.pdf
+    (approved).
+
 2026-12-13 Regular ɤ ʊ: kept as stored
   - checks.py finds kinks in the stored ɤ (76,805 632,919 652,761 445,-16,
     about 4 degrees; 345,89 unsmooth) and ʊ (158,730, 5 degrees). A rebuild

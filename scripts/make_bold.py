@@ -127,13 +127,22 @@ from data_bold_italic import (
     ITALIC_THICK,
     ITALIC_THIN,
 )
-from data_italic import ITALIC_CORNERS, ITALIC_JOINS, ITALIC_RUNS, POINT_REPAIRS, SC_DRAFT_SIDES, SC_LEVEL_GAIN
+from data_italic import (
+    ITALIC_CORNERS,
+    ITALIC_JOINS,
+    ITALIC_ONE_LINE,
+    ITALIC_RUNS,
+    POINT_REPAIRS,
+    SC_DRAFT_SIDES,
+    SC_LEVEL_GAIN,
+)
 from data_italic import ITALIC_SIDEBEARINGS as SOURCE_SPACING
 from derive import embolden, embolden_by_weight, embolden_simple, rezone, uncross
 from glyph_lint import fix
 from italic_geometry import XH, shear
 from make_italic import (
     SOURCE_KEY,
+    _drop_collinear,
     build_own,
     capital_width,
     level_gain,
@@ -1574,6 +1583,8 @@ def finish_recipe(up, new, ch, name, op, tmp, italic):
             straighten_run(new, *ITALIC_RUNS[ch])
         if ch in ITALIC_CORNERS:
             round_corner(new, *ITALIC_CORNERS[ch])
+        if ch in ITALIC_ONE_LINE:  # as the Italic's (ƥ ɓ: the hook's stem on the base's)
+            _drop_collinear(new, *ITALIC_ONE_LINE[ch], curves=True)
         if name in SC_DRAFT_SIDES:
             # as the Italic makes them: uncrossed, the main stroke brought
             # to the capital's proportion (small_cap_stems took n.sc's

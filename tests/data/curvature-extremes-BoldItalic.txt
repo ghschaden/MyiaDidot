@@ -14,6 +14,7 @@ a.ipa extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extr
 alpha extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.3x at 394,77 r 50|113
 asciitilde extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 1069,303 r 337|664 ; 1.9x at 417,708 r 350|648
 asterisk extremes 4              # 2026-12-11 Bold Italic pre-spacing Batch A (proofs/2026-12/bi-prespacing-batchA-2026-12-11.pdf) and italic vertical composites Option B (proofs/2026-12/italic-vertical-composites-2026-12-11.pdf): 4.0x
+b extremes 1                     # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 2.0x at 
 b.sc extremes 1                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.7x at 778,281 r 253|1689
 betasymbolgreek extremes 1       # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 554,775 r 992|581
 c extremes 1                     # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.4x at 664,787 r 76|32
@@ -28,8 +29,8 @@ eth extremes 2                   # 2026-12-10: accepted, not seen (sheet bi-extr
 eth.sc extremes 1                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1176,592 r 721|443
 exclamdown extremes 1            # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
 f extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at -232,-397 r 141|57
-f_b extremes 2                   # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
-f_f_b extremes 2                 # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 5.6x at 1532,1429 r 128|23 ; 2.6x at 1026,1422 r 101|39
+f_b extremes 3                   # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 5.0x at 
+f_f_b extremes 3                 # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 5.3x at 
 f_f_h extremes 2                 # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 5.6x at 1532,1429 r 128|23 ; 2.6x at 1026,1422 r 101|39
 f_f_j extremes 2                 # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
 f_f_k extremes 4                 # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 5.6x at 1532,1429 r 128|23 ; 5.0x at 1858,684 r 65|13 ; 2.6x
@@ -56,7 +57,7 @@ longs_i extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extr
 longs_j extremes 1               # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
 longs_k extremes 3               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 5.2x at 913,1429 r 128|25 ; 5.0x at 1240,684 r 65|13 ; 1.9x a
 longs_l extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.2x at 913,1429 r 128|25
-longs_longs_b extremes 2         # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 5.6x at 1532,1429 r 128|23 ; 2.6x at 1026,1422 r 101|39
+longs_longs_b extremes 3         # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 5.3x at 
 longs_longs_h extremes 2         # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 5.6x at 1532,1429 r 128|23 ; 2.6x at 1026,1422 r 101|39
 longs_longs_i extremes 2         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 1026,1422 r 101|41 ; 1.9x at 1492,1512 r 338|174
 longs_longs_j extremes 2         # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
@@ -100,6 +101,7 @@ twosuperior extremes 3           # 2026-12-10: accepted, not seen (sheet bi-extr
 u1D510 extremes 5                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.5x at 1943,1352 r 20|148 ; 4.9x at 515,628 r 30|145 ; 4.2x at 1837,67 r 14|59 ; 1.8x at 807,1465 r 297|541 ; 1.8x at 72,52 r 15|27
 u1D513 extremes 3                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.8x at 501,628 r 30|145 ; 1.8x at 1057,-28 r 204|374 ; 1.7x at 794,1465 r 303|519
 u1D516 extremes 6                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.1x at 1554,1379 r 615|195 ; 3.0x at 1278,693 r 820|272 ; 2.4x at 1591,684 r 307|730 ; 2.0x at 1447,590 r 291|143 ; 1.9x at 964,1269 r 324|61
+uni0183 extremes 1               # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 1.8x at 
 uni0187 extremes 3               # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 4.1x at 1839,1387 r 21|87 ; 2.9x at 1019,1462 r 3200|1102 ; 1.6x at 181,498 r 1141|72
 uni0188.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 363,306 r 1304|2413
 uni0190 extremes 2               # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 1.7x at 917,1462 r 601|347 ; 1.7x at 314,1021 r 216|363
@@ -121,10 +123,11 @@ uni023B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extr
 uni0249.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 207,-20 r 777|402
 uni024D.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.9x at 899,90 r 4|31
 uni0250 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 449,-16 r 368|756
-uni0253 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.0x at 93,272 r 346|1053
+uni0253 extremes 2               # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 2.1x at 
 uni0253.sc extremes 3            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.2x at 904,752 r 209|1717 ; 6.7x at 778,281 r 253|1689 ; 5.7x at 299,1022 r 10|57
 uni0255 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.4x at 657,787 r 76|32
 uni0256 extremes 1               # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 2.6x at 786,-350 r 76|198
+uni0257 extremes 1               # 2026-12-13 ƥ ɓ ɗ retroflex top hook, b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 1.9x at 1355,1512 r 466|245
 uni0257.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.7x at 298,1022 r 10|57
 uni0258 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.0x at 527,829 r 123|41 ; 1.7x at 539,884 r 315|540 ; 1.7x at 265,40 r 409|698
 uni025B.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 1005,823 r 145|54 ; 1.9x at 610,999 r 236|126
@@ -220,6 +223,7 @@ uni1D05 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extr
 uni1D49 extremes 3               # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
 uni1D4B extremes 1               # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 uni1D58 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.2x at 363,1021 r 167|32
+uni1D6C extremes 1               # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 1.8x at 
 uni1D6D extremes 1               # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 3.5x at 1208,1152 r 270|77
 uni1D6E extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at -233,-397 r 141|57
 uni1D6F extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.8x at 821,818 r 32|87
