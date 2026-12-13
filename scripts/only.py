@@ -50,7 +50,6 @@ EXTRA = [
     ("uni0258", "e", "make_italic.swapped_sidebearings"),
     ("uni027A", "l", "make_italic r_hook"),
     ("uni027D", "r", "make_italic r_hook"),
-    ("y", "dotbelowcomb", "y_dot.y_dot_anchor"),
     ("t", "dotbelowcomb", "t_dot_anchor"),
     ("t", "z", "make_italic.t_dot_anchor"),
     # make_italic.serbian_gje, serbian_bars (and make_bold's calls of them)

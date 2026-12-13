@@ -26,6 +26,20 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-13 T7: y_dot retired; the other repair passes audited
+  - y_dot.y_dot_anchor and tests/test_y_dot.py removed: y is drawn in the Italic
+    (2026-11-11) and the Bold Italic (2026-12-10) and both generators restored it
+    before the step, so it had nothing left to do. Its call in make_italic and
+    make_bold, its row in only.EXTRA, its entry in stale.REACHES and the
+    test_stale assertion went with it. make reproduce: all three styles as
+    generated (no glyph changes).
+  - Audited, none can go whole yet: r_hook.finish_shoulders (drawn: r It/BI, ɾ BI;
+    ɍ ɹ ɻ ᵲ ᵳ and the Bold's r still use it), cyrillic_signs (BI ь ы ъ drawn; the
+    .loclBGR forms and all of the Italic's are not), sc_clearance (ψ.sc drawn;
+    ы.sc not), sc_feet (k.sc undrawn in every style, the Bold has none drawn).
+    drawn.restore puts the drawn glyphs back after each, so output is the same.
+    Left of T7: each of these goes when its last undrawn target is drawn.
+
 2026-12-13 Bold Italic looser: Greek +14, Latin and Cyrillic +6 a side
   - Greek lowercase ν θ and θ ρ (ανθρωπος) touched in the Bold Italic, and its
     Greek sat below the references' range (greek_pairs.py: 95 of 150 pairs

@@ -2483,13 +2483,7 @@ def main():
     # letters Old Standard draws with their accent in one outline (Ť): made
     # from base and mark like the decomposed text (not upstream's specials)
     step("t_dot_anchor", t_dot_anchor, font)
-    from y_dot import y_dot_anchor
-
-    # a kept y has its dot's anchor as saved: placed here on it uncut, it
-    # came a unit off (912 for the saved 897 + 16), ỵ was built on that and
-    # y then put back as saved (the redrawn y, 2026-11-11)
-    if "y" not in kept:
-        step("y_dot_anchor", y_dot_anchor, font)
+    # y's DotBelow anchor is as saved (y is drawn; y_dot.py retired 2026-12-13)
     log = []
     stack_anchors(font, log)
     b = Builder(font)

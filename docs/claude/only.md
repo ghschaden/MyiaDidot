@@ -122,7 +122,7 @@ added.
    `data_bold.SLASHED` (name ← ring); `make_italic.redraw_w` (W ← V,
    w.sc ← v.sc); `swapped_sidebearings` (the pairs it returns: ɘ ← e);
    `serbian_gje`, `serbian_bars` (their `.loclSRB` glyphs ← и ш ī's bar
-   as read there); `y_dot.y_dot_anchor` (y, dotbelowcomb);
+   as read there);
    `t_dot_anchor`; `r_hook` (uni027A ← l; uni027D ← r);
    `italic_i.install` (I); `horn_stage`, `refit_horns`;
    `italic_ligatures.NAMES` ← their parts; `cyrillic_signs.redraw`;
@@ -363,7 +363,7 @@ b O e s i ú Ƈ ǥ ... by hand, 10-130 s each). What the first runs lacked:
   `finalization.absent(font, name)` (true only under `--only`) lets the pass go on without
   the glyph: smooth_joins, sc_feet, cyrillic_signs.redraw; italic_ligatures.make has each
   ligature in `with held():` (a KeyError or NameError of a ligature whose parts are not
-  held leaves it out; a whole run still raises). The passes left to skip whole (y_dot_anchor,
+  held leaves it out; a whole run still raises). The passes left to skip whole (
   serbian_bars, cedilla, dollar, trademark, phi, oldstyle figures) name one glyph or a family
   each: asked for it, it is held and they run.
 - **Edges the graph lacked:** `space` (a recipe's width; a ROOT now), `h.sc` and `o.sc` for every

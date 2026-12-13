@@ -73,7 +73,7 @@ STYLE_ENTRIES = {
 }
 # generator files that can change only some styles (checked in make_bold.py:
 # every use of data_italic's and data_bold_italic's tables, stroke_bold/
-# stroke_cache/fair_arcs, italic_inside/italic_kerning/cyrillic_signs/y_dot,
+# stroke_cache/fair_arcs, italic_inside/italic_kerning/cyrillic_signs,
 # and every import from make_italic, is behind its `italic` flag, so the
 # upright Bold reads none of them); a file not named reaches every style whose
 # entry graph reaches it, else all styles
@@ -86,7 +86,6 @@ REACHES = {
     "italic_kerning.py": {"Italic", "BoldItalic"},
     "italic_ligatures.py": {"Italic", "BoldItalic"},
     "cyrillic_signs.py": {"Italic", "BoldItalic"},
-    "y_dot.py": {"Italic", "BoldItalic"},
     "data_bold_italic.py": {"BoldItalic"},
     "italic_inside.py": {"BoldItalic"},
     "stroke_bold.py": {"BoldItalic"},

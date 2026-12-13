@@ -2277,10 +2277,6 @@ def main():
     from bold_dots import finish as round_dots
 
     round_dots(font)
-    if italic:
-        from y_dot import y_dot_anchor
-
-        step("y_dot_anchor", y_dot_anchor, font)
     log = []
     stack_anchors(font, log)
     bold_builder = Builder(font)

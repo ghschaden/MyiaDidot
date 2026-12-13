@@ -1,6 +1,6 @@
 # Plan to the 0.900 release and after
 
-Next: Phase 8, Phase 2 Regular kerning & sidebearings, Phase 5 remaining Italic glyphs + `Ψ Υ Ѵ` ball alignment, and T12 (`reference_sides.py`) are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **4. Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)**.
+Next: T7 is done (2026-12-13); Phase 8, Phase 2 Regular kerning & sidebearings, Phase 5 remaining Italic glyphs + `Ψ Υ Ѵ` ball alignment, and T12 (`reference_sides.py`) are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **4. Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)**.
 
 ## Open tasks before Phase 9
 
@@ -20,9 +20,7 @@ Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/dat
        - **Bold:** `æ.sc` `œ.sc` counter check after `bold_flags`; `2`'s ball vs `3 5 6 9`; `ⱳ` curl join (`1318,700` / `1671,715`) & `ʝ.sc` kink (`113,-377`); `hook_path` start height for `ɓ ɗ ɦ` + `f.short` neck wobble; `ɮ` `ʒ` flag width, `S`/`₴` top flag bracket, `Ξ` light bars. (`Ƴ` inner curl join cleared in T12, 2026-12-12.)
        - **Bold Italic:** `bar` leftovers (`ꟈ` 11° wobble, `ү` 2.4° smooth, `ᵽ` 3° wobble — re-check after `p` redraw); remaining minor curvature joins (`ϡ.sc`, `Ⱳ`, `ɍ.sc`, contrast-change joins).
        - **Cross-style:** audit `drawn.stale` (Italic 34, Bold 8, BoldItalic 26 — refresh benign base/sidebearing updates, mend genuinely outdated drawn glyphs like Italic `ƥ Σ G ϖ Ϟ ϟ`, Bold `Ɩ Ϟ`; Bold `Ɠ`/`ƈ`, Italic `Ɲ`, Bold Italic `Ɲ`/`ɳ` retired in T12) and remaining weight-to-reference outliers (`(b)` beyond `weight_thick`, `(c)` generated reweights, clicks `ǀ ǁ ǂ`).
-5. [ ] **T7: Retire finished repair scripts**:
-       - Retire `y_dot.y_dot_anchor` and `test_y_dot` (`y` is now drawn in both Italic and Bold Italic).
-       - Audit partial style retirements where target glyphs are now drawn (`r_hook.finish_shoulders` for `r`, `cyrillic_signs` for Bold Italic `ь ы ъ`, `sc_clearance` for Bold Italic `ψ.sc`, `sc_feet` for Bold Italic; Bold Italic `aleph` & `symbol_joins` passes retired 2026-12-12).
+5. [x] **T7: Retire finished repair scripts** (done 2026-12-13, FONTLOG): `y_dot` and `test_y_dot` retired (no output change, `make reproduce` clean). Left of T7: `r_hook.finish_shoulders`, `cyrillic_signs`, `sc_clearance`, `sc_feet` each still serve undrawn targets; they go with the last of them (table under Tooling track).
 6. [ ] **T9 & quality-list housekeeping**:
        - Add status words (`designed`, `accepted`, `candidate`) to `tests/data/quality-*.txt` + `scripts/status.py`, and dated verdicts for remaining design entries (`W` diagonals, `i`/`j` dot gaps, `ξ`, `7`, and already-reviewed Phase 6–8 items) so only true candidates remain before Phase 9.
        - Optional pre-Phase-9 lint improvements: needle/S detector in `glyph_lint` and `<12 u` corner check in `checks.construction`.
@@ -123,7 +121,7 @@ alongside, each when the phase that needs it comes up.
       | r_hook.round_shoulder | make_italic | It | r ɽ | test_r_hook | r It (skipped) |
       | ~~r_hook.fair_bold_stem~~ (retired 2026-12-04, superseded by `stem_handles` vaulted G2 arch fairing) | — | B | r ɽ | test_r_hook | - |
       | bold_dots.finish | make_bold | B BI | dots of i/j kinds | - | - |
-      | y_dot.y_dot_anchor | make_italic, make_bold | It BI | y | test_y_dot | y It (skipped) |
+      | ~~y_dot.y_dot_anchor~~ (retired 2026-12-13, y drawn in It and BI) | — | It BI | y | ~~test_y_dot~~ | y It BI |
       | cyrillic_signs.redraw | make_italic, make_bold | It BI | ь ы ъ ь.loclBGR ъ.loclBGR | test_cyrillic_signs | ь ы ъ BI (skipped) |
       | italic_i.install | make_italic | It | I | test_italic_i | - |
       | cedilla | FP | It B BI | Cedilla | test_cedilla | - |

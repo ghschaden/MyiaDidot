@@ -180,7 +180,7 @@ def test_style_scripts_digest_ignores_unrelated_scripts_and_scopes_by_style():
             "quality/checks.py", "t_slash.py", "data/aleph/BoldItalic.glif"} <= bi
     assert not ({"stroke_bold.py", "data_bold_italic.py", "make_italic.py", "data_italic.py",
                  "italic_inside.py", "italic_kerning.py", "italic_ligatures.py", "italic_i.py",
-                 "cyrillic_signs.py", "y_dot.py", "t_slash.py", "data/italic-i/I.glif"} & bold)
+                 "cyrillic_signs.py", "t_slash.py", "data/italic-i/I.glif"} & bold)
     assert not ({"stroke_bold.py", "data_bold_italic.py", "italic_inside.py",
                  "make_bold.py", "t_slash.py"} & italic)
     assert "data/italic-i/I.glif" in italic and "data/italic-i/I.glif" not in bi
