@@ -42,24 +42,29 @@ BLENDED = ["y", "uni028E", "sevenoldstyle", "uni02B2", "uni040F", "uni043C", "un
 # anchors a unit left; ц 2 right and its right side 3 nearer, щ 2 right;
 # ц's tail past its extreme 13 units (11 before the redraw), щ's 12, and
 # two wobbles of ц's, 7 degrees (on the sheet of 2026-11-12)
-WIDTHS = {"uni019C": (2446, 2414), "y": (1070, 1103), "uni028E": (1070, 1069), "uni01B4": (1442, 1542),
-          "uni0446": (1188, 1187), "uni0448": (1670, 1675), "uni0449": (1666, 1669),
+# 2026-12-13: the drawn Latin and Cyrillic lowercase 6 a side looser (scripts/bi_loosen.py): +12 on the
+# Bold Italic side of each pair in WIDTHS, +6 on both side bearings (BEARINGS) and on the anchors,
+# for the letters of LOOSENED_GLYPHS (the drawn ones here; ц щ ƴ and the others are not drawn)
+LOOSENED = 6
+LOOSENED_GLYPHS = {"u", "y", "uogonek", "uni043C", "uni0438", "uni0448", "uni045F"}
+WIDTHS = {"uni019C": (2446, 2414), "y": (1070, 1115), "uni028E": (1070, 1069), "uni01B4": (1442, 1542),
+          "uni0446": (1188, 1187), "uni0448": (1670, 1687), "uni0449": (1666, 1669),
           # џ: 6 wider once its Italic letter was redrawn (2026-11-16); naming
           # its knee (ITALIC_BOLD_KNEES, as ц's) was tried and changed nothing
-          "uni045F": (1188, 1194),
+          "uni045F": (1188, 1206),
           # ų widened with u (step D, 2026-11-19: 34 in the Italic, 40 stroked)
-          "uogonek": (1192, 1232),
+          "uogonek": (1192, 1244),
           # phase 6's step B (2026-11-18): the drawn u 3 right and 5 wider, where
           # the run spaces it on the Italic's wider u (so ú ʉ Q_u built on it
           # agree); sevenoldstyle a unit narrower then (n's stem 1.5 thinner, not
           # traced), its width again once stroked from the Italic 7 wound
           # clockwise (2026-11-24, winding.orient)
-          "u": (1188, 1223),
+          "u": (1188, 1235),
           # step C (2026-11-19): the drawn u a unit narrower where the run spaces
           # it on the Italic (its x, k, т moved the same way); м a unit narrower;
           # и 5 wider and ш 6 wider than before, as the Italic's и ш (made whole
           # by the generator, not drawn)
-          "uni043C": (1393, 1392), "uni0438": (1188, 1193),
+          "uni043C": (1393, 1404), "uni0438": (1188, 1205),
           # the Bold Italic's lowercase redrawn onto clean nodes (2026-12-10):
           # n and o, the style's measures, moved a few tenths, 7 a unit narrower
           "sevenoldstyle": (900, 899)}
@@ -96,7 +101,7 @@ FINDINGS = {"uni019C": [("kink", 1212, 1355)],
             "uni0446": [("extreme", 995, 63), ("wobble", 346, 704)],  # (843,-44 gone with the input cuts joined, 2026-12-03)
             "uni0449": [("extreme", 1478, 63)],
             # џ: the counter's bottom past its ends as ц's and щ's, since its redraw (2026-11-16)
-            "uni045F": [("extreme", 654, 66)],
+            "uni045F": [("extreme", 660, 66)],
             # stroked from the Italic 7 wound clockwise (2026-11-24, winding.orient):
             # the diagonal's outside bent 5-7 degrees, not seen at 1:1; accepted with
             # proofs/2026-11/bi-restroked-2026-11-24.pdf (the wobble check reads a
@@ -306,10 +311,13 @@ def test_finished_letter_keeps_what_it_was(bold_italic, name):
     new = bold_italic[name]
     assert (old.width, new.width) == WIDTHS.get(name, (old.width, old.width))
     moved = ANCHORS.get(name, {})
-    was = {a.name: (a.x + moved.get(a.name, (0, 0))[0], a.y + moved.get(a.name, (0, 0))[1]) for a in old.anchors}
+    loose = LOOSENED if name in LOOSENED_GLYPHS else 0
+    was = {a.name: (a.x + moved.get(a.name, (0, 0))[0] + loose, a.y + moved.get(a.name, (0, 0))[1]) for a in old.anchors}
     assert was == {a.name: (a.x, a.y) for a in new.anchors}
     bo, bn = old.getBounds(), new.getBounds()
     left, right = BEARINGS.get(name, (0, 0))
+    if name in LOOSENED_GLYPHS:
+        left, right = left + LOOSENED, right + LOOSENED
     assert abs(bn.xMin - bo.xMin - left) <= 1 and abs((new.width - bn.xMax) - (old.width - bo.xMax) - right) <= 1
     assert (bo.yMin + OVERSHOOT.get(name, 0), bo.yMax) == pytest.approx((bn.yMin, bn.yMax), abs=1)
     rec = RecordingPen()

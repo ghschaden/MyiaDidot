@@ -1,59 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="theta" format="2">
 	<unicode hex="03B8"/>
-	<advance width="878"/>
+	<advance width="906"/>
 	<outline>
 		<contour>
-			<point x="711" y="1555" type="curve" smooth="yes"/>
-			<point x="943" y="1555"/>
-			<point x="950" y="1186"/>
-			<point x="950" y="1002" type="curve" smooth="yes"/>
-			<point x="950" y="926"/>
-			<point x="949" y="890"/>
-			<point x="927" y="803" type="curve" smooth="yes"/>
-			<point x="862" y="547"/>
-			<point x="651" y="-8"/>
-			<point x="332" y="-8" type="curve" smooth="yes"/>
-			<point x="118" y="-8"/>
-			<point x="84" y="245"/>
-			<point x="84" y="463" type="curve" smooth="yes"/>
-			<point x="84" y="562"/>
-			<point x="92" y="671"/>
-			<point x="113" y="764" type="curve" smooth="yes"/>
-			<point x="166" y="1000"/>
-			<point x="412" y="1555"/>
+			<point x="725" y="1555" type="curve" smooth="yes"/>
+			<point x="957" y="1555"/>
+			<point x="964" y="1186"/>
+			<point x="964" y="1002" type="curve" smooth="yes"/>
+			<point x="964" y="926"/>
+			<point x="963" y="890"/>
+			<point x="941" y="803" type="curve" smooth="yes"/>
+			<point x="876" y="547"/>
+			<point x="665" y="-8"/>
+			<point x="346" y="-8" type="curve" smooth="yes"/>
+			<point x="132" y="-8"/>
+			<point x="98" y="245"/>
+			<point x="98" y="463" type="curve" smooth="yes"/>
+			<point x="98" y="562"/>
+			<point x="106" y="671"/>
+			<point x="127" y="764" type="curve" smooth="yes"/>
+			<point x="180" y="1000"/>
+			<point x="426" y="1555"/>
 		</contour>
 		<contour>
-			<point x="190" y="271" type="curve" smooth="yes"/>
-			<point x="190" y="205"/>
-			<point x="214" y="136"/>
-			<point x="278" y="136" type="curve" smooth="yes"/>
-			<point x="449" y="136"/>
-			<point x="628" y="636"/>
-			<point x="680" y="783" type="curve"/>
-			<point x="357" y="783" type="line"/>
-			<point x="344" y="749"/>
-			<point x="334" y="725"/>
-			<point x="317" y="685" type="curve" smooth="yes"/>
-			<point x="258" y="547"/>
-			<point x="190" y="385"/>
+			<point x="204" y="271" type="curve" smooth="yes"/>
+			<point x="204" y="205"/>
+			<point x="228" y="136"/>
+			<point x="292" y="136" type="curve" smooth="yes"/>
+			<point x="463" y="136"/>
+			<point x="642" y="636"/>
+			<point x="694" y="783" type="curve"/>
+			<point x="371" y="783" type="line"/>
+			<point x="358" y="749"/>
+			<point x="348" y="725"/>
+			<point x="331" y="685" type="curve" smooth="yes"/>
+			<point x="272" y="547"/>
+			<point x="204" y="385"/>
 		</contour>
 		<contour>
-			<point x="380" y="838" type="curve"/>
-			<point x="703" y="838" type="line"/>
-			<point x="766" y="1016"/>
-			<point x="797" y="1105"/>
-			<point x="797" y="1200" type="curve" smooth="yes"/>
-			<point x="797" y="1249"/>
-			<point x="756" y="1394"/>
-			<point x="718" y="1394" type="curve" smooth="yes"/>
-			<point x="649" y="1394"/>
-			<point x="400" y="891"/>
+			<point x="394" y="838" type="curve"/>
+			<point x="717" y="838" type="line"/>
+			<point x="780" y="1016"/>
+			<point x="811" y="1105"/>
+			<point x="811" y="1200" type="curve" smooth="yes"/>
+			<point x="811" y="1249"/>
+			<point x="770" y="1394"/>
+			<point x="732" y="1394" type="curve" smooth="yes"/>
+			<point x="663" y="1394"/>
+			<point x="414" y="891"/>
 		</contour>
 	</outline>
-	<anchor name="DotBelow" x="330" y="-20"/>
+	<anchor name="DotBelow" x="344" y="-20"/>
 	<lib>
 		<dict>
+			<key>org.myiadidot.accepted</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-13</string>
+				<key>glyph</key>
+				<string>4ec54ef40f01</string>
+				<key>review</key>
+				<string>proofs/2026-12/theta-barred-o-references-2026-12-13.pdf</string>
+			</dict>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>

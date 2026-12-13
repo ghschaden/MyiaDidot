@@ -29,6 +29,8 @@ def test_r_hook_matches_body_and_preserves_metadata(style):
     restore(glyph, "r-hook-before-Italic.glif" if style == "Italic" else "r-hook-before.glif")
     if style == "BoldItalic":
         respaced(glyph)  # (recorded at the Bold's cut)
+        for anchor in glyph.anchors:  # r 6 a side looser (scripts/bi_loosen.py, 2026-12-13)
+            anchor.x += 6
     # the advance is the generator's spacing, not the hook's: r's smaller
     # ball took 15 (Italic) and 14 (Bold Italic) off ɽ's after the recording
     # (phase 6 step A, 2026-11-26)

@@ -26,6 +26,28 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-13 Bold Italic looser: Greek +14, Latin and Cyrillic +6 a side
+  - Greek lowercase ν θ and θ ρ (ανθρωπος) touched in the Bold Italic, and its
+    Greek sat below the references' range (greek_pairs.py: 95 of 150 pairs
+    under it, mean -0.108 of an n n gap). The core letters were redrawn on
+    2026-12-11 and are kept as saved, so the generator's cut no longer reached
+    them: scripts/bi_loosen.py (new; greek 14, latin 6, cyrillic 6 a side, a
+    guard against a second run in lib org.myiadidot.*Loosened) moves the drawn
+    lowercase bases, the composites follow by make generate. The letters the
+    generator still makes follow the constants: BOLD_ITALIC_CUT_GREEK (Bold
+    + 2, was + 16) and the new BOLD_ITALIC_LOWER_LOOSER (6; make_bold applies
+    it to Latin and Cyrillic lowercase only: moved with the capitals and small
+    caps, A's stems and joins went uneven, stem_lines.py). After: Greek mean -0.051, 63 pairs under the
+    range; Latin was 106 of 631 pairs outside the range, nearly all too tight.
+  - Greek pairs retuned for it in ITALIC_BOLD_KERNING (τη -150, τω -45, το -45,
+    θν 0, Cyrillic чн -55); measured in range on the rebuilt font.
+  - θ and ɵ (the tall θ against the short, wide barred o) accepted in all four
+    styles against Charis and Libertinus
+    (proofs/2026-12/theta-barred-o-references-2026-12-13.pdf), which draw the
+    pair alike. The Bold Italic's Greek strokes run 1.16 of the Bold's against
+    Latin and Cyrillic 1.0: left, the Greek matches its own Latin.
+  - Sheet: proofs/2026-12/bi-loosen-greek-latin-cyrillic-2026-12-13.pdf.
+
 2026-12-12 Italic & Bold Italic G rebuild and unified 14.9° beak/arm serifs
   - Rebuilt Italic and Bold Italic G using C's top arch and deep inner beak
     curve (variant C2) with both the upper-right beak and lower-right stem

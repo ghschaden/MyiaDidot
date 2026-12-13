@@ -1035,13 +1035,19 @@ ITALIC_REFERENCE_ROUNDER = {"uni024D", "uni027A", "uni027B", "uni027E"}
 # the Bold Italic's Greek lowercase tighter still: emboldened from the
 # Italic's (Old Standard's) it stood 0.10 of an n n gap looser than its Latin
 # against Greek references (scripts/quality/greek_pairs.py)
-BOLD_ITALIC_CUT_GREEK = BOLD_CUT_GREEK + 16
+# 2026-12-13: Greek lowercase 14 a side looser (ν θ, θ ρ touched); the drawn letters by
+# scripts/bi_loosen.py greek (22 = Bold's 15 + 2 + ITALIC_LOOSER's 5, was 36)
+BOLD_ITALIC_CUT_GREEK = BOLD_CUT_GREEK + 2
 # the Bold Italic's letters by strokes a little looser than the Bold's
 # ("a bit narrow", 2026-10-28): ITALIC_LOOSER units less cut a
 # side, its Greek lowercase alike (the Greek pairs are judged against n n);
 # tighter than the Bold's since 2026-11-01: lowercase +8.6 % of the Italic,
 # as the Bold of the Regular (the name stays: a negative looseness)
 ITALIC_LOOSER = -5
+# 2026-12-13: Latin and Cyrillic lowercase 6 a side looser (106 of 631 pairs tight against the
+# references); not the capitals and small caps (their stems and joins moved unevenly); the drawn
+# letters by scripts/bi_loosen.py latin|cyrillic
+BOLD_ITALIC_LOWER_LOOSER = 6
 BOLD_ITALIC_CUT = BOLD_CUT - ITALIC_LOOSER
 
 # the Bold Italic's capital rounds and bowls: stroke_out gave them back
@@ -1150,8 +1156,12 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.delta", "public.kern2.iota"): 78,  # δι
     ("public.kern1.omicron", "public.kern2.upsilon"): 69,  # ου
     ("public.kern1.tau", "public.kern2.iota"): -35,  # τι (-70 -> -35, 2026-12-12)
-    ("public.kern1.tau", "public.kern2.etatonos"): -95,  # τη (2026-12-12)
+    ("public.kern1.tau", "public.kern2.etatonos"): -150,  # τη (-95 -> -150, after the Greek +14 a side, 2026-12-13)
     ("public.kern1.nu", "public.kern2.delta"): 20,  # νθ (-76 -> 20, 2026-12-12)
+    ("public.kern1.tau", "public.kern2.omega"): -45,  # τω (after the Greek +14 a side, 2026-12-13)
+    ("public.kern1.tau", "public.kern2.omicron"): -45,  # το (same)
+    ("public.kern1.theta", "public.kern2.nu"): 0,  # θν (74 -> 0, same)
+    ("uni0447", "public.kern2.uni0433"): -55,  # чн (after the Cyrillic +6 a side, 2026-12-13)
     ("public.kern1.epsilon", "public.kern2.lambda"): -75,  # ελ (2026-12-12)
     ("public.kern1.upsilon", "public.kern2.sigma1"): -80,  # υς
     ("public.kern1.tau", "public.kern2.epsilontonos"): -90,  # τε

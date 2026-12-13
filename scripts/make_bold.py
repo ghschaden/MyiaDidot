@@ -91,6 +91,7 @@ from data_bold_italic import (
     BOLD_ITALIC_CUT,
     BOLD_ITALIC_CUT_GREEK,
     BOLD_ITALIC_FIGURE_SIDES,  # noqa: F401  (read by space_figures.py)
+    BOLD_ITALIC_LOWER_LOOSER,
     CURL_ARM,  # noqa: F401  (read as make_bold.CURL_ARM elsewhere)
     CURL_CAP,  # noqa: F401  (read as make_bold.CURL_CAP elsewhere)
     CURL_LOW,  # noqa: F401  (read as make_bold.CURL_LOW elsewhere)
@@ -2320,7 +2321,18 @@ def main():
     cleaned = fix(font)
     greek_cut = BOLD_ITALIC_CUT_GREEK - ITALIC_LOOSER if italic else BOLD_CUT_GREEK
     cut = BOLD_ITALIC_CUT if italic else BOLD_CUT
-    respace(font, classifier(font, cut, greek_cut))
+    cut_for = classifier(font, cut, greek_cut)
+    if italic:
+        # Latin and Cyrillic lowercase a little looser (not the capitals, small caps, Greek)
+        base_cut_for = cut_for
+
+        def cut_for(n):
+            c = base_cut_for(n)
+            g = font[n]
+            if c == cut and g.unicode is not None and unicodedata.category(chr(g.unicode)) == "Ll" and "." not in n:
+                return c - BOLD_ITALIC_LOWER_LOOSER
+            return c
+    respace(font, cut_for)
     respace(font, lambda n: BOLD_FIGURE_CUT if n in FIGURE_NAMES else 0)
     if "zerooldstyle" in kept and "zerooldstyle" in font:
         font.layers.defaultLayer.insertGlyph(copy.deepcopy(kept["zerooldstyle"]), "zerooldstyle", overwrite=True)

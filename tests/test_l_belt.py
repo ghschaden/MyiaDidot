@@ -83,11 +83,12 @@ def test_bold_belts_keep_spacing_and_follow_final_base(name, base):
     # ɬ a unit wider again: the Regular's ring at 0.43, no longer past l's
     # right edge (T12, 2026-11-29);
     # ɬ +81, Ɬ +11: Bold/BoldItalic belt loops enlarged with direct curls (T12, 2026-12-12)
-    assert glyph.width == before.width + {'uni026C': 80, 'uniA7AD': 10}.get(name, 0)
+    # ɬ +92 (+12: the drawn lowercase 6 a side looser, scripts/bi_loosen.py, 2026-12-13)
+    assert glyph.width == before.width + {'uni026C': 92, 'uniA7AD': 10}.get(name, 0)
     # (ɬ's anchors up to 20 across from the fixture's: l's stem weighted, step C;
     # Ɬ's one unit, with its width, 2026-11-22; T12 2026-12-12 enlarged belt
     # loops widen ɬ +81 / Ɬ +11, shifting centered anchors to 22 / 4)
-    slack = 22 if name == 'uni026C' else 4
+    slack = 28 if name == 'uni026C' else 4
     assert [(a.name, a.y) for a in glyph.anchors] == [(a.name, a.y) for a in before.anchors]
     assert all(abs(a.x - b.x) <= slack for a, b in zip(glyph.anchors, before.anchors))
     assert glyph.getBounds(font).yMax == font[base].getBounds(font).yMax

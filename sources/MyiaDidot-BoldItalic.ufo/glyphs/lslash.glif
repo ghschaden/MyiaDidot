@@ -1,68 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="lslash" format="2">
 	<unicode hex="0142"/>
-	<advance width="595"/>
+	<advance width="607"/>
 	<outline>
 		<contour>
-			<point x="19" y="599" type="line"/>
-			<point x="191" y="679" type="line"/>
-			<point x="377" y="1388" type="line" smooth="yes"/>
-			<point x="386" y="1421"/>
-			<point x="384" y="1435"/>
-			<point x="349" y="1435" type="curve" smooth="yes"/>
-			<point x="196" y="1435" type="line"/>
-			<point x="212" y="1495" type="line"/>
-			<point x="639" y="1495" type="line"/>
-			<point x="461" y="797" type="line"/>
-			<point x="634" y="878" type="line"/>
-			<point x="652" y="823" type="line"/>
-			<point x="440" y="726" type="line"/>
-			<point x="314" y="269" type="line" smooth="yes"/>
-			<point x="306" y="241"/>
-			<point x="291" y="188"/>
-			<point x="286" y="168" type="curve" smooth="yes"/>
-			<point x="281" y="148"/>
-			<point x="271" y="114"/>
-			<point x="271" y="73" type="curve" smooth="yes"/>
-			<point x="271" y="56"/>
-			<point x="273" y="51"/>
-			<point x="285" y="51" type="curve" smooth="yes"/>
-			<point x="373" y="51"/>
-			<point x="466" y="301"/>
-			<point x="487" y="360" type="curve"/>
-			<point x="540" y="345" type="line"/>
-			<point x="493" y="220"/>
-			<point x="408" y="-15"/>
-			<point x="235" y="-15" type="curve" smooth="yes"/>
-			<point x="153" y="-15"/>
-			<point x="65" y="39"/>
-			<point x="65" y="198" type="curve" smooth="yes"/>
-			<point x="65" y="238"/>
-			<point x="70" y="252"/>
-			<point x="77" y="268" type="curve" smooth="yes"/>
-			<point x="80" y="275"/>
-			<point x="82" y="281"/>
-			<point x="85" y="292" type="curve" smooth="yes"/>
-			<point x="171" y="606" type="line"/>
-			<point x="38" y="542" type="line"/>
+			<point x="25" y="599" type="line"/>
+			<point x="197" y="679" type="line"/>
+			<point x="383" y="1388" type="line" smooth="yes"/>
+			<point x="392" y="1421"/>
+			<point x="390" y="1435"/>
+			<point x="355" y="1435" type="curve" smooth="yes"/>
+			<point x="202" y="1435" type="line"/>
+			<point x="218" y="1495" type="line"/>
+			<point x="645" y="1495" type="line"/>
+			<point x="467" y="797" type="line"/>
+			<point x="640" y="878" type="line"/>
+			<point x="658" y="823" type="line"/>
+			<point x="446" y="726" type="line"/>
+			<point x="320" y="269" type="line" smooth="yes"/>
+			<point x="312" y="241"/>
+			<point x="297" y="188"/>
+			<point x="292" y="168" type="curve" smooth="yes"/>
+			<point x="287" y="148"/>
+			<point x="277" y="114"/>
+			<point x="277" y="73" type="curve" smooth="yes"/>
+			<point x="277" y="56"/>
+			<point x="279" y="51"/>
+			<point x="291" y="51" type="curve" smooth="yes"/>
+			<point x="379" y="51"/>
+			<point x="472" y="301"/>
+			<point x="493" y="360" type="curve"/>
+			<point x="546" y="345" type="line"/>
+			<point x="499" y="220"/>
+			<point x="414" y="-15"/>
+			<point x="241" y="-15" type="curve" smooth="yes"/>
+			<point x="159" y="-15"/>
+			<point x="71" y="39"/>
+			<point x="71" y="198" type="curve" smooth="yes"/>
+			<point x="71" y="238"/>
+			<point x="76" y="252"/>
+			<point x="83" y="268" type="curve" smooth="yes"/>
+			<point x="86" y="275"/>
+			<point x="88" y="281"/>
+			<point x="91" y="292" type="curve" smooth="yes"/>
+			<point x="177" y="606" type="line"/>
+			<point x="44" y="542" type="line"/>
 		</contour>
 	</outline>
-	<anchor name="DotBelow" x="170" y="-20"/>
-	<anchor name="Bottom" x="173" y="0"/>
-	<anchor name="Dotaccent" x="565" y="1520"/>
-	<anchor name="Grave" x="567" y="1480"/>
-	<anchor name="Top" x="560" y="1500"/>
-	<anchor name="Acute" x="555" y="1480"/>
+	<anchor name="DotBelow" x="176" y="-20"/>
+	<anchor name="Bottom" x="179" y="0"/>
+	<anchor name="Dotaccent" x="571" y="1520"/>
+	<anchor name="Grave" x="573" y="1480"/>
+	<anchor name="Top" x="566" y="1500"/>
+	<anchor name="Acute" x="561" y="1480"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-25</string>
+				<string>2026-12-13</string>
 				<key>glyph</key>
-				<string>54f667a2cc63</string>
+				<string>52a9371d98a1</string>
 				<key>review</key>
-				<string>proofs/2026-11/bolditalic-rejoin-guard-2026-11-25.pdf</string>
+				<string>proofs/2026-12/bi-loosen-greek-latin-cyrillic-2026-12-13.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
