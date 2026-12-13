@@ -629,8 +629,11 @@ RECIPES = [
                                         ("rect", (1012, 100, 1100, 848), (0, 0), (1, 1, 0, 0))], 1300)),
     # currency signs from parts of letters, with bars (64) across
     ("₴", "attach", "space", ("c", [], [("S", (-BIG, -BIG, BIG, BIG), (0, 0), (-1, 1, 1272, 0)),
-                                        ("rect", (150, 528, 1120, 592), (0, 0), (1, 1, 0, 0)),
-                                        ("rect", (150, 860, 1120, 924), (0, 0), (1, 1, 0, 0))], 1272)),
+                                        # the bars stand out on both sides (2026-12-13, the designer):
+                                        # 56 to 1130, a little higher than before (528, 860), clear
+                                        # of the S's lower left belly; 56 so the bar stands out more than 70 (checks: step)
+                                        ("rect", (56, 588, 1130, 652), (0, 0), (1, 1, 0, 0)),
+                                        ("rect", (56, 888, 1130, 952), (0, 0), (1, 1, 0, 0))], 1186)),
     # ₺: a stem, the lower right quarter of O as its foot, two rising bars
     ("₺", "attach", "space", ("c", [], [("rect", (300, -28, 508, 1434), (0, 0), (1, 1, 0, 0)),
                                         ("O", (834, -BIG, BIG, 717), (834, 0), (1, 1, 508, 0)),

@@ -26,6 +26,36 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-13 Bold list: ɮ ʒ lozenge, ʒ's lower curve, ₴ bars; drawn.stale audited
+  - Regular ʒ Ʒ ƹ Ƹ ʒ.sc ɮ: derive.ezh had left a lozenge at the diagonal's foot
+    (the foot stood out past the tongue's point) and a notch on the other side
+    where the diagonal meets the bowl; the Bold has a point and a clean edge. The
+    Regular follows the Bold (scripts/ezh_point.py, once, on exact point sequences:
+    the glyphs are kept, derive does not redraw them). Approved by the designer.
+  - Bold ʒ ʒ.sc ɮ ƹ: the top of the lower curve was a curvature jump (7x at ʒ's
+    655,427, 9.6x at ʒ.sc's 571,471); now one smooth arc with long handles
+    (drawn, re-marked).
+  - ₴ (Regular, data_regular): both bars 56 to 1130, the lower 60 higher (588, was
+    528) and the upper 28 (888, was 860); were 150 to 1120, the lower bar lay inside
+    the S's belly and did not stand out on the left. Advance 1186 (was 1272); the
+    Bold and Italic follow, the Bold Italic has its own recipe. A bar standing out
+    less than 70 units is a "step" for checks.py and the lower bar's top edge on an
+    S node a smooth-node finding in the Bold, so 56 and 588 (a first try, 70 and
+    552, had both). The Italic keeps two stem-line offsets of 2.3 at the bar ends
+    (the old list had one at the right end).
+  - Regular ƹ.sc rebuilt as the exact mirror of ʒ.sc (it had the lozenge too).
+  - Bold f.short: a rounder arc into the ball was tried and declined, kept as it was.
+  - drawn.stale audit (scripts/drawn.py --summary, a regeneration of each stale glyph
+    with its mark released, compared by outline area): 41 benign ones re-marked
+    (Bold 5, Italic 17, Bold Italic 19); the designer then kept the committed
+    drawings of Italic florin.sc lambda.sc t tbar uni0242.sc uni0253.sc uni0257.sc
+    uni0263.sc uni0272.sc uni0292.sc uni044E.sc uni2C73 zero.zero and Bold uni0196
+    uni03DE (re-marked) and tried the new Italic ƒ (mark released, regenerated) and put the committed one
+    back: the new one had a 9.7 degree kink, a stem-line offset of 5.7 and a lighter
+    stroke (145 against 167).
+    Bold Ʒ Ƹ re-marked (drawing kept). Left: the 11 Bold Italic stale glyphs
+    (proofs/2026-12/drawn-stale-bolditalic-inspect-2026-12-13.pdf).
+
 2026-12-13 T7: aleph pass retired
   - scripts/aleph.py and its Pass("aleph") row in finalization.py removed: the
     Bold uni2135 has been drawn since 2026-12-06 and drawn.restore put it back
