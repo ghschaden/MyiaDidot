@@ -26,6 +26,42 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-13 Regular ɤ ʊ: kept as stored
+  - checks.py finds kinks in the stored ɤ (76,805 632,919 652,761 445,-16,
+    about 4 degrees; 345,89 unsmooth) and ʊ (158,730, 5 degrees). A rebuild
+    from today's recipe (derive --redraft on a scratch copy) has none, but
+    reshapes ɤ's left horn tip and sets ʊ's flags upright (advance +1). The
+    designer: the old ones are better; kept, the kinks their own.
+    Sheet: proofs/2026-12/regular-gamma-upsilon-rebuild-2026-12-13.pdf.
+  - ɮ's Regular kink at 828,540 (TODO item 4) went with the ezh mend of the
+    same day.
+
+2026-12-13 Bold Italic drawn.stale: the last 10 re-marked
+  - æ.sc œ.sc t.sc ƴ.sc ɓ ɯ.sc ɾ ₦ w.sc y.sc (stale since their Italic bases
+    changed; sheet proofs/2026-12/drawn-stale-bolditalic-inspect-2026-12-13.pdf):
+    the designer accepted the drawings as they stand now, some changed since
+    their first mark. Re-marked against today's Italic (scripts/drawn.py,
+    the earlier reason kept in each mark); outlines unchanged. drawn.stale is
+    now 0 in all three styles.
+
+2026-12-13 Italic n m h п ħ: parallel right legs tried and declined
+  - The right leg's straight run leans at 0.44 (about 24 degrees) against the
+    stem's 0.28 (15.2); ŋ, Charis and Libertinus run it parallel. Tried on a
+    scratch Italic, nothing written to sources/:
+    1. leg turned to 0.28 about its middle (foot +23, top -23): a pinch where
+       the shoulder meets the leg; a longer or wider shoulder did not cure it
+       (a wider one made a bump in the counter);
+    2. leg hung from the shoulder as ŋ's (straight run 37 units in from the
+       outer extreme): a smooth flow, but the foot 49 units out (n 1135 to
+       1184);
+    3. the same with the arch's right side 20 narrower (n +29).
+  - On the text sheet at 10, 12 and 18 pt the designer kept today's letters:
+    "not good". The leaning leg is the Italic's design; the slant findings of
+    n m п (19.7, 18.3, 19.7 degrees) stay as its own. The Bold Italic, made
+    from the same drawing, keeps its legs too, and the hooks of ɧ ɱ ɲ ɳ stay
+    cut on at 440/400. Sheets: proofs/2026-12/italic-parallel-legs-{trial,
+    shoulder,hung,text}-2026-12-13.pdf.
+
 2026-12-13 Italic and Bold Italic ɧ ɱ ɲ ɳ: one hook, on straight legs
   - ɧ (the designer: "unhappy with ɧ"): ȷ's descender grafted on ɦ's leg
     replaced by the retroflex hook of ɳ ɖ ɭ mirrored to curl left
@@ -9399,6 +9435,13 @@ From "Phase 8: the Bold Italic", spacing and kerning (done 2026-12-12):
       generated sidebearings, Latin/Greek/Cyrillic Bold Italic kerning
       (including ƘT/ƳT, Greek ζ, Greek χ), italic_kerning.compute() accented
       floor, and Regular v è / y è (-80 -> -50).
+
+From "Open tasks before Phase 9", 4a (declined 2026-12-13):
+
+- [-] Italic and Bold Italic arch-and-leg letters (n m h п ħ) redrawn with
+      the right leg parallel to the stem (0.44 against 0.28; ŋ, Charis and
+      Libertinus parallel). Tried three ways on a scratch Italic and set in
+      text; the designer kept today's leaning legs (ChangeLog, the same day).
 
 Acknowledgements
 ----------------
