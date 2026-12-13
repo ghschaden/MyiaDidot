@@ -89,13 +89,9 @@ JOINS = {
     # leaving a 6-degree micro-wobble at 1524,1442)
     "uni0193": [(1528, 1450)],
 }
-# the Italic's, the same way (its node made smooth too): ɱ's hook, its
-# inner edge running into m's leg, a zero-length line stacked on the node
-# there since ȷ was redrawn (a spike of two nodes on one point, 0.3 degrees
-# between the curves; 2026-11-11)
-ITALIC_JOINS = {
-    "uni0271": [(1137, 45)],  # m 68 wider (phase 6 step B, 2026-11-17)
-}
+# the Italic's, the same way (its node made smooth too); ɱ's, for ȷ's
+# descender on m's leg, gone with it (2026-12-13: ɧ's hook instead)
+ITALIC_JOINS = {}
 # glyph: (x, y, reach) of the brackets redrawn as fillets
 FILLETS = {
     "psi.sc": [(973, 928, 30), (745, 90, 35)],

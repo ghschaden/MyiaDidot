@@ -26,6 +26,36 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-13 Italic and Bold Italic ɧ ɱ ɲ ɳ: one hook, on straight legs
+  - ɧ (the designer: "unhappy with ɧ"): ȷ's descender grafted on ɦ's leg
+    replaced by the retroflex hook of ɳ ɖ ɭ mirrored to curl left
+    (data_italic.retroflex_didot_italic_left, data_bold_italic.
+    retroflex_taper_bi_left). The top stays ɦ's, as Charis and Libertinus
+    draw ɧ in every style (an h-topped trial was declined on that).
+  - Cut on at 440 (Bold Italic 400), where the leg has come down from its
+    shoulder: below it the leg runs straight and parallel to the left stem
+    (left edges 0.27-0.30 against 0.27-0.28); cut at 260 it bent (0.27 below
+    the join, 0.40 above).
+  - Bold Italic ɧ: the hook drawn 8% towards its bottom below the baseline
+    (`squash` 0.92): the ball 73 units under the left stem's foot, was 44.
+  - ɱ (m's last leg) and ɲ (n's first stem) take the same hook in both
+    styles; ɳ is cut on at 440/400 as ɧ (its right leg had bowed: 0.29 to
+    0.35 in the Italic, 0.31 to 0.36 in the Bold Italic) and its Bold Italic
+    join fairing, run through the leg to its top, is gone (it bowed the leg).
+    ɲ joins NO_TRANSPLANT (the Regular's hook had been carried over, 628
+    deep); its Bold Italic join faired at 200-330 (a 3.3-degree corner).
+  - Bold Italic ɧ ɱ: drawn marks released (kept since the audit of
+    2026-12-04). smooth_joins.ITALIC_JOINS' ɱ entry and ɧ's fair-curve
+    entry, both for ȷ's descender, removed.
+  - Lists: 10 entries mended and deleted (ɧ base/smooth/wobble and a
+    101.7-degree Italic bend, ɱ base/zone/curvature run and 3 bends, ɲ zone
+    and a bend); added: Bold Italic ɲ's hook bottom (2.6x, as ɳ's), ɱ ɳ the
+    arch bends of m and n, ɧ 518,1016 (ɦ's top; the union dropped ɦ's 4-unit
+    line there). Sheet: proofs/2026-12/hook-family-2026-12-13.pdf.
+  - Seen on the way: the Italic and Bold Italic n m h п ħ have a right leg
+    bowing to 0.44 against a stem of 0.28 (Charis and Libertinus: parallel);
+    their redraw is the next step (TODO.md).
+
 2026-12-13 Bold list: ɮ ʒ lozenge, ʒ's lower curve, ₴ bars; drawn.stale audited
   - Regular ʒ Ʒ ƹ Ƹ ʒ.sc ɮ: derive.ezh had left a lozenge at the diagonal's foot
     (the foot stood out past the tongue's point) and a notch on the other side

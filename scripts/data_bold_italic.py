@@ -86,10 +86,11 @@ ITALIC_BOLD_JOINS = {"ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 24
                      "ǥ.sc": ((965, 1055, 25, 10, 0, False, 850), (75, 105, 25, 10, 1, False, 800)),
                      "ɠ.sc": (75, 105, 25, 10, 1, False, 800),
                      "ʛ": (60, 90, 25, 10, 1, False, 650),
-                     # ɳ (T12, 2026-12-12): run fair_joins through the smooth node at
-                     # 716,366 (as Italic's ITALIC_JOINS_THROUGH), making the right leg's
-                     # inner edge one continuous curve from descender to top (no bump)
-                     "ɳ": (190, 460, 25, 16, 0, True)}
+                     # ɲ (2026-12-13): ɧ's hook on n's first stem, cut on at
+                     # 260: a 3.3-degree corner at the join (454,260), faired
+                     "ɲ": (200, 330)}
+# (ɳ's, run through its leg to the top (T12, 2026-12-12), gone 2026-12-13:
+# with the hook cut on at 400 as ɧ's, the run bowed the straight leg)
 # Bold Italic letters still emboldened by weight: empty after trademark
 # (drawn 2026-12-08) and uni2135 (drawn 2026-12-12) retired their BI repairs.
 ITALIC_BOLD_BY_POINTS = {}
@@ -193,6 +194,7 @@ ITALIC_BOLD_REBUILD = {
     # "should be rounder in the hook")
     "uni027B": "ɻ: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the hook's inside pinched",
     "uni0271": "ɱ: its own recipe (ITALIC_BOLD_RECIPES); emboldened, the hook too light, the leg notched",
+    "uni0272": "ɲ: its own recipe (ITALIC_BOLD_RECIPES), ɧ's hook on n's first stem (2026-12-13)",
     "uni0267": "ɧ: its own recipe (ITALIC_BOLD_RECIPES); emboldened, the leg pinched above the hook",
     "uni0188": "ƈ: its own recipe (ITALIC_BOLD_RECIPES); emboldened, the hook a hairline pinched where it leaves c",
     "uni0187": "Ƈ: its own recipe (ITALIC_BOLD_RECIPES); emboldened or scaled from the Italic's, its curl closed on the ball",
@@ -409,7 +411,7 @@ def hook_y_taper_bi(l, r, t):
 
 
 def retroflex_taper_bi(l, r, t, y_cut=260, cut_l=-127, cut_r=163, depth=402,
-                       sx=1.0, y_exit_lo=-10000, y_exit_hi=450, cut_right=10000):
+                       sx=1.0, y_exit_lo=-10000, y_exit_hi=450, cut_right=10000, mirror=False, squash=1.0):
     """Retroflex family (2026-12-12): Bold's exact continuous one-way Didot
     retroflex hook (straight stem down to y=+56*sy, then one strictly convex
     cubic along the outer left edge slimming continuously to its slimmest right
@@ -438,6 +440,13 @@ def retroflex_taper_bi(l, r, t, y_cut=260, cut_l=-127, cut_r=163, depth=402,
     cuts = [(x0, -10000, x1, y_cut)]
     if cut_r < 10000:
         cuts.append((c_stem + cut_r, y_exit_lo, 10000, y_exit_hi))
+    if mirror:  # ɧ ɱ ɲ (2026-12-13): curling left, mirrored about the stem's
+        # centre; `squash` draws what lies below the baseline towards the
+        # hook's bottom (ɧ: the ball 73 under the left stem's foot, was 44)
+        poly = [tuple((round(l + r - q[0], 1), q[1] if q[1] >= 0 else round(-depth + (q[1] + depth) * squash, 1))
+                      for q in pt) if isinstance(pt[0], tuple)
+                else (round(l + r - pt[0], 1), pt[1] if pt[1] >= 0 else round(-depth + (pt[1] + depth) * squash, 1))
+                for pt in poly]
     return (cuts, [("poly", poly, (0, 0), (1, 1, 0, 0))])
 
 
@@ -916,7 +925,7 @@ ITALIC_BOLD_RECIPES = {
     # (Since 2026-11-27 each is a recipe_bands.Tail that measures its stem
     # in the frame; the numbers in these notes are the stems it measured
     # then. The cut boxes count from the stem's centre.)
-    "ɳ": ("attach", "n", Stroke("n", 200, partial(retroflex_taper_bi, y_cut=200, cut_l=-188, cut_r=182), pick=1, frame="x")),
+    "ɳ": ("attach", "n", Stroke("n", 400, partial(retroflex_taper_bi, y_cut=400, cut_l=-188, cut_r=182), pick=1, frame="x")),
     # (260 kept d's foot; at 200 it curved in: a notch of 8)
     "ɖ": ("attach", "d", Stroke("d", 260, partial(retroflex_taper_bi, y_cut=260, cut_l=-127, cut_r=163), pick=1, frame="x")),
     # ɻ Ɽ Ʈ ʈ ɭ ɽ.sc ʈ.sc (2026-12-12): unified with ɖ / ɳ on Bold's
@@ -928,17 +937,13 @@ ITALIC_BOLD_RECIPES = {
     "ʈ": ("attach", "t", Stroke("t", 350, partial(retroflex_taper_bi, y_cut=310, cut_l=-10000, cut_r=138, y_exit_hi=600), pick=0, frame="x")),
     "ɭ": ("attach", "l", Stroke("l", 350, partial(retroflex_taper_bi, y_cut=310, cut_l=-10000, cut_r=137, y_exit_hi=600), pick=0, frame="x")),
     "ʈ.sc": ("attach", "t.sc", Stroke("t.sc", 150, partial(retroflex_taper_bi, y_cut=120, cut_l=-10000, cut_r=10000, depth=360, sx=0.86), pick=0, frame="s")),
-    # ɧ: the Italic's (ȷ's descender on ɦ's leg where it is still whole: 251
-    # at 250, centred at 714.5), the exit stroke cut away beyond 874
-    "ɧ": ("attach", "uni0266", ("x", [(480, -10000, 10000, 250), (890, -10000, 10000, 450)],
-                                [("uni0237", (-10000, -10000, 10000, 260), (443.5, 250),
-                                  (251 / 241, 1, 714.5, 250))])),
-    # ɱ: ȷ's descender (its stem 241, centred at 442.5) on m's last leg
-    # (229 at the cut, centred at 1317.5), the exit stroke cut away beyond
-    # 1479 (the hook recipe takes the emboldened exit stroke for the last
-    # stem): emboldened whole, the hook thinned to 0.8 of ȷ's
-    "ɱ": ("attach", "m", ("x", [(1150, -10000, 10000, 200), (1490, -10000, 10000, 450)],
-                          [("uni0237", (-10000, -10000, 10000, 210), (442.5, 200), (229 / 241, 1, 1317.5, 200))])),
+    # ɧ (2026-12-13): as the Italic's, the Bold Italic's retroflex hook
+    # mirrored on ɦ's leg, cut at 400 (the leg parallel to the left stem
+    # below it: 0.28-0.30 against 0.27)
+    "ɧ": ("attach", "uni0266", Stroke("uni0266", 400, partial(retroflex_taper_bi, mirror=True, y_cut=400, cut_l=-188, cut_r=182, squash=0.92), pick=1, frame="x")),
+    # ɱ ɲ (2026-12-13): ɧ's hook on m's last leg and on n's first stem
+    "ɱ": ("attach", "m", Stroke("m", 400, partial(retroflex_taper_bi, mirror=True, y_cut=400, cut_l=-188, cut_r=182, squash=0.92), pick=-1, frame="x")),
+    "ɲ": ("attach", "n", Stroke("n", 260, partial(retroflex_taper_bi, mirror=True, y_cut=260, cut_l=-188, cut_r=10000, cut_right=182, squash=0.92), pick=0, frame="x")),
     # ʐ: the Italic's, its stem 225 (0.85 of n) and the turns opened to suit
     # (z's bottom stroke read: recipe_bands.Stroke, family 7)
     "ʐ": ("attach", "z", Stroke("z", 660, hook_z, across=True, pick=0, frame="x")),

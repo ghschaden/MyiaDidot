@@ -90,7 +90,7 @@ LETTERS = {"₨": "Rs"}  # signs that are letters side by side
 LETTER_JOIN = {"₨": 240}
 NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ", "ɺ", "ɰ",
                  "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɖ", "ɗ", "ɭ", "Ɽ",
-                 "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
+                 "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɲ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
                  "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR",
                  "₾"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
 TRANSPLANT = set()  # other recipes better transplanted
@@ -367,7 +367,7 @@ def hook_y_arm(l, r, l2, r2, t):
 
 
 def retroflex_didot_italic(l, r, t, y_cut=260, cut_l=-100, cut_r=130, depth=402,
-                           sx=1.0, y_exit_lo=-10000, y_exit_hi=450, cut_right=10000):
+                           sx=1.0, y_exit_lo=-10000, y_exit_hi=450, cut_right=10000, mirror=False):
     """Retroflex family (2026-12-12): Regular's exact continuous one-way Didot
     retroflex hook scaled to `depth` (straight stem down to y=+48*sy, then one
     strictly convex cubic slimming continuously to its slimmest right at the
@@ -395,6 +395,9 @@ def retroflex_didot_italic(l, r, t, y_cut=260, cut_l=-100, cut_r=130, depth=402,
     cuts = [(x0, -10000, x1, y_cut)]
     if cut_r < 10000:
         cuts.append((c_stem + cut_r, y_exit_lo, 10000, y_exit_hi))
+    if mirror:  # ɧ ɱ ɲ (2026-12-13): curling left, mirrored about the stem's centre
+        poly = [tuple((round(l + r - q[0], 1), q[1]) for q in pt) if isinstance(pt[0], tuple)
+                else (round(l + r - pt[0], 1), pt[1]) for pt in poly]
     return (cuts, [("poly", poly, (0, 0), (1, 1, 0, 0))])
 
 
@@ -523,7 +526,7 @@ def hook_s(l, r, t):
 # (ɱ's band up to 520, 2026-11-11: the outer edge's node where the m's
 # shoulder runs into the descender stands at 500 and kept a corner of 4
 # degrees, "a kind of kink" in the downstroke on the sheet)
-ITALIC_JOINS = {"ɰ": (250, 650), "ɭ": (340, 610), "ʈ": (340, 610), "ɧ": (200, 300), "ɱ": (190, 520), "ɳ": (190, 460), "ⱳ": (590, 700)}
+ITALIC_JOINS = {"ɰ": (250, 650), "ɭ": (340, 610), "ʈ": (340, 610), "ɧ": (340, 590), "ɱ": (340, 590), "ɳ": (340, 590), "ⱳ": (590, 700)}
 # those whose join runs on through the letter's own smooth node in the band
 # (fair_joins' min_turn 0), up the stem's straight edge to its top: ɳ's
 # did only because n had a kink of 1.3 degrees at that node (682,361);
@@ -534,7 +537,7 @@ ITALIC_JOINS = {"ɰ": (250, 650), "ɭ": (340, 610), "ʈ": (340, 610), "ɧ": (200
 # sheet); run through, one curve from 1094,153 to the leg's top at 1272,649,
 # turning one way. (The spike of two nodes on one point at 1069,45, first
 # blamed on this, is ȷ's, there with or without it: smooth_joins.ITALIC_JOINS.)
-ITALIC_JOINS_THROUGH = {"ɳ", "ɱ"}
+ITALIC_JOINS_THROUGH = {"ɳ"}
 # an upright piece on a stroke that leans or bends by a few degrees in the
 # upright frame (ƃ: b's stem above the cut; Ƈ Ɠ: the spur on C's and G's
 # terminal), faired in the band with fair_joins' split: the lines crossing
@@ -556,13 +559,7 @@ ITALIC_JOINS_SPLIT = {"ɓ": (880, 1020), "ɗ": (940, 1040), "ɠ": (770, 840), "�
                       # gone 2026-11-30 with its stem read from J, recipe_bands.Run:
                       # they faired the copied stem, 17 left of J's, into a lean;
                       # on the straight stem the lower one pinched the loop's counter)
-                      "Ɲ": ((200, 350), (20, 100)), "ʂ": (-110, 0),
-                      # ɧ (2026-11-30): ȷ's hook, its curve split by the union at
-                      # its inflection (-331, handles 15-23 long), the halves
-                      # rounded apart by 1-4.3 degrees as the piece's placement
-                      # falls between units (Graft's measured centre: 4.3);
-                      # faired back into one curve
-                      "ɧ": (-350, -310)}
+                      "Ɲ": ((200, 350), (20, 100)), "ʂ": (-110, 0)}
 # corners rounded off where a recipe's straight edge meets a curve of the
 # letter (round_corner: at that height, a curve tangent to both reaching
 # that far either way; җ's, 2026-11-08, gone 2026-11-29: its descender now
@@ -916,7 +913,7 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   "ɭ": ("attach", "l", Stroke("l", 350, partial(retroflex_didot_italic, y_cut=305, cut_l=-10000, cut_r=95, y_exit_hi=600), pick=0, frame="x")),
                   # the tail on the stem (its foot serif cut away), as ɽ's
                   "Ɽ": ("attach", "R", Stroke("R", 200, partial(retroflex_didot_italic, y_cut=150, cut_l=-10000, cut_r=10000, cut_right=407, depth=402, sx=1.0), pick=0, frame="c")),
-                  "ɳ": ("attach", "n", Stroke("n", 260, partial(retroflex_didot_italic, y_cut=260, cut_l=-140, cut_r=140), pick=1, frame="x")),
+                  "ɳ": ("attach", "n", Stroke("n", 440, partial(retroflex_didot_italic, y_cut=440, cut_l=-140, cut_r=140), pick=1, frame="x")),
                   "ɽ": ("attach", "r", Tail("r", 100, 100, (), **LOWER_TAIL)),
                   # ɽ.sc ʈ.sc: the tail on the stem (its foot serif cut away),
                   # at the small caps' depth (-360, matching Regular & Bold)
@@ -965,18 +962,19 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # ȷ's descender on the last stem, as ɲ has it on the first: it
                   # thins as the italic stems do (cut in where the stem is as
                   # wide as ɲ's, below its swell; the exit stroke cleared)
-                  # ɧ: ȷ's descender on ɦ's leg where it is still whole (at
-                  # 250), scaled to it, the exit stroke cut away: cut lower,
-                  # where the leg thins into its exit, the hook was scaled to
-                  # that and the leg pinched (recipe_bands.Graft, 2026-11-30:
-                  # both stems read; copied, ȷ's 405 and ɦ's 661 had gone
-                  # stale with step B, the descender 34 left of the leg; the
-                  # taper kept, the leg 10-14 fuller than ɦ's at 300-400: the
-                  # designer, 2026-11-30, B over a leg thinning as ɦ's)
-                  "ɧ": ("attach", "uni0266", Graft("uni0266", "uni0237", 250, 250, clip=260, pick=1,
-                                                   cuts=((-261, -BIG, BIG, 250), (89, -BIG, BIG, 450)),
-                                                   taper=(550, 720, 60, "right"))),
-                  "ɱ": ("hook", "m", ("x", "down-left", "last", 200, 160, 400, [(1460, -BIG, BIG, 450)])),
+                  # ɧ (2026-12-13, the designer): ɦ's leg run on into the
+                  # retroflex hook mirrored to curl left (ȷ's descender
+                  # before); ɦ's hooked top, as Charis and Libertinus have it
+                  # in every style. Cut at 440, where the leg has come down
+                  # from its shoulder: below it the leg runs straight and parallel to
+                  # the left stem (0.27-0.29 against 0.27), above it eases
+                  # into the shoulder as h's (ITALIC_JOINS' band)
+                  "ɧ": ("attach", "uni0266", Stroke("uni0266", 440, partial(retroflex_didot_italic, mirror=True, y_cut=440, cut_l=-140, cut_r=140), pick=1, frame="x")),
+                  # ɱ ɲ (2026-12-13, the designer): ɧ's hook, the retroflex
+                  # hook mirrored, on m's last leg (cut where ɧ's is) and on
+                  # n's first stem (straight: cut lower, nothing on its right)
+                  "ɱ": ("attach", "m", Stroke("m", 440, partial(retroflex_didot_italic, mirror=True, y_cut=440, cut_l=-140, cut_r=140), pick=-1, frame="x")),
+                  "ɲ": ("attach", "n", Stroke("n", 300, partial(retroflex_didot_italic, mirror=True, y_cut=300, cut_l=-140, cut_r=10000, cut_right=140), pick=0, frame="x")),
                   # F's stem (its foot serif cut away) tapering into the hook
                   "Ƒ": ("attach", "F", ("c", [(-BIG, -BIG, BIG, 150)],
                                         [("poly", [(310, 150), (477, 150), (477, -150), (357, -150)], (0, 0), (1, 1, 0, 0)),
