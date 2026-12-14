@@ -25,10 +25,9 @@ def test_barred_d_keeps_the_final_bold_smallcap_base():
     for y in (150, 300, 700, 900):
         base, derived = (derive.stems_at(up, n, y) for n in ("d.sc", "uniA7C8.sc"))
         assert len(base) == len(derived)
-        # (3 since the lighter small caps of 2026-12-14: ꟈ's bowl nodes refit
-        # by up to 2.2 units against d.sc's at y 150; to be tightened again
-        # when d.sc's knee at 370,74 is mended)
-        assert all(abs(a - b) < 3 for row_a, row_b in zip(base, derived, strict=True)
+        # (since 2026-12-14 ꟈ.sc is d.sc's outline with the bar's nodes put
+        # into its stem edges: the same edges clear of the bar)
+        assert all(abs(a - b) < 0.5 for row_a, row_b in zip(base, derived, strict=True)
                    for a, b in zip(row_a, row_b, strict=True))
 
 

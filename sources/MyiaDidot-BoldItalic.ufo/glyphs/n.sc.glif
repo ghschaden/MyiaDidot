@@ -3,41 +3,41 @@
 	<advance width="1313"/>
 	<outline>
 		<contour>
-			<point x="-24" y="0" type="line"/>
-			<point x="10" y="59" type="line"/>
-			<point x="93" y="59" type="line" smooth="yes"/>
-			<point x="119" y="59"/>
-			<point x="164" y="108"/>
-			<point x="169" y="127" type="curve" smooth="yes"/>
-			<point x="384" y="937" type="line" smooth="yes"/>
-			<point x="390" y="960"/>
-			<point x="376" y="975"/>
-			<point x="351" y="975" type="curve" smooth="yes"/>
-			<point x="236" y="975" type="line"/>
+			<point x="-33" y="0" type="line"/>
+			<point x="-17" y="63" type="line"/>
+			<point x="77" y="63" type="line" smooth="yes"/>
+			<point x="128" y="63"/>
+			<point x="186" y="124"/>
+			<point x="194" y="151" type="curve" smooth="yes"/>
+			<point x="401" y="932" type="line" smooth="yes"/>
+			<point x="408" y="957"/>
+			<point x="398" y="971"/>
+			<point x="368" y="971" type="curve" smooth="yes"/>
+			<point x="226" y="971" type="line"/>
 			<point x="241" y="1040" type="line"/>
-			<point x="654" y="1040" type="line"/>
-			<point x="862" y="253" type="line"/>
-			<point x="995" y="854" type="line" smooth="yes"/>
-			<point x="1003" y="891"/>
-			<point x="960" y="974"/>
-			<point x="901" y="974" type="curve" smooth="yes"/>
-			<point x="855" y="974" type="line"/>
-			<point x="864" y="1040" type="line"/>
-			<point x="1417" y="1040" type="line"/>
-			<point x="1408" y="974" type="line"/>
-			<point x="1335" y="974" type="line" smooth="yes"/>
-			<point x="1292" y="974"/>
-			<point x="1224" y="891"/>
-			<point x="1214" y="854" type="curve" smooth="yes"/>
-			<point x="977" y="-20" type="line"/>
-			<point x="771" y="-20" type="line"/>
-			<point x="540" y="805" type="line"/>
-			<point x="388" y="127" type="line" smooth="yes"/>
-			<point x="384" y="109"/>
-			<point x="404" y="59"/>
-			<point x="429" y="59" type="curve" smooth="yes"/>
-			<point x="513" y="59" type="line"/>
-			<point x="518" y="0" type="line"/>
+			<point x="606" y="1040" type="line"/>
+			<point x="944" y="274" type="line"/>
+			<point x="1107" y="878" type="line" smooth="yes"/>
+			<point x="1114" y="905"/>
+			<point x="1084" y="970"/>
+			<point x="1026" y="970" type="curve" smooth="yes"/>
+			<point x="932" y="970" type="line"/>
+			<point x="948" y="1040" type="line"/>
+			<point x="1423" y="1040" type="line"/>
+			<point x="1407" y="970" type="line"/>
+			<point x="1311" y="970" type="line" smooth="yes"/>
+			<point x="1264" y="970"/>
+			<point x="1211" y="917"/>
+			<point x="1205" y="895" type="curve" smooth="yes"/>
+			<point x="958" y="-20" type="line"/>
+			<point x="822" y="-20" type="line"/>
+			<point x="458" y="786" type="line"/>
+			<point x="286" y="151" type="line" smooth="yes"/>
+			<point x="279" y="124"/>
+			<point x="307" y="62"/>
+			<point x="362" y="62" type="curve" smooth="yes"/>
+			<point x="457" y="62" type="line"/>
+			<point x="441" y="0" type="line"/>
 		</contour>
 	</outline>
 	<anchor name="Top" x="825" y="1156"/>
@@ -58,9 +58,9 @@
 				<key>date</key>
 				<string>2026-12-14</string>
 				<key>source</key>
-				<string>5c63f0b6717f</string>
+				<string>e162df8107d9</string>
 				<key>why</key>
-				<string>3a, Bold Italic: the 2026-12-09 hand-mended n.sc y.sc put back, lightened to the stroked draft's main stroke (knees at the redraft's serifs)</string>
+				<string>3a: made from N (fromN.py), diagonal widened ~10 % then +12 more on both edges (diag.py), the designer 2026-12-14 (proofs/2026-12/sc-sts-trials-2026-12-14.pdf)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>

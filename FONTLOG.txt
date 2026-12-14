@@ -26,6 +26,40 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-14 Italic, Bold Italic small caps: n s t c g d mended (TODO 3a, in part)
+  - n.sc in both italics from the style's N (upright, scaled, serifs to
+    h.sc's): verticals at the capital's hairline weight (were 1.7-1.9 of it);
+    the Bold Italic's diagonal then +12 per edge (0.89 -> 0.99 of the italics'
+    other diagonals). Marked drawn.
+  - s.sc (Italic): the italic S scaled, only its thick strokes weighted
+    (spine 0.90 of h.sc's stem, was 1.00), the Italic's own spurs kept and
+    weighted up 8, the curves refit round (Hobby, 65 -> 51 nodes, extremes
+    split again): colour 0.83 of e.sc's, was 1.11. Marked drawn. The Bold
+    Italic s.sc is stroked from it slanted 3 degrees further forward, spurs
+    rigid (its lean 2.9 -> 6.8; it read more upright than the other Bold
+    Italic small caps; the Italic's 3.0 was judged right), marked drawn.
+  - Bold Italic c.sc and g.sc as s.sc: the italic C and G scaled, thick
+    strokes to 1.13 of h.sc's, spurs kept and +8; the Italic's c.sc g.sc
+    unchanged (the designer). g.sc's 11-unit stub at the jaw dropped.
+    Bold Italic t.sc: stem 9 units in each side (6 % thinner), the right arm's
+    inside drawn to the left's widths. Bold Italic d.sc's knee at 370,74 smooth.
+  - Followers: ꟈ.sc made again as d.sc's outline with the bar's nodes put into
+    its stem edges (its derivation had kept an older d's bowl and foot: knees,
+    stubs); ʛ's handle at 1011,897 onto the stroke's line (6 degree kink);
+    ƈ.sc's 5-unit stub curve at the hook's join dropped, ɠ.sc's 3-unit one
+    likewise; g.sc's short line at the top right turned onto its handles'
+    line (2.3 degrees, its listed smooth fault), and ǥ.sc given it back (the
+    bar derivation merged curve, line, curve into one: 7.4x curvature
+    jumps). Marked drawn. ʈ.sc's approved bend moves 540 -> 531 with t.sc's
+    stem. Lists shrank by 7 quality keys and 5 stem-line knees; the
+    curvature-extremes list took 6 entries of 1.9-2.7x (the kind not seen)
+    and lost 4. test_italic_smallcap_repairs: ꟈ against d.sc exact again
+    (was 3 units). Shaping: widths Italic s.sc 909 -> 969, Bold Italic s.sc
+    1021 -> 1048, c.sc 1185 -> 1189, g.sc 1298 -> 1323, ʛ 1193 -> 1194; one
+    Bold Italic kerning pair moved (ǧ.sc, -6 -> 3). Sheets:
+    proofs/2026-12/ssc-round-2026-12-14.pdf, sc-scg-..., ssc-slant-bi3-...,
+    bi-followers-3a-..., nsc-text-trials-...
+
 2026-12-14 Italic, Bold Italic small caps: lighter (TODO 3a, in part)
   - The designer's 2026-12-13 finding (small caps too dark in both italics)
     traced to make_italic.py measuring the lowercase stem at x-height/2,
