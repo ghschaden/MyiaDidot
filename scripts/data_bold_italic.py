@@ -44,7 +44,10 @@ ITALIC_BOLD_HEAVIER = {"z": 1.15,
                        # stroke finding)
                        "o.sc": 1.04, "q.sc": 1.04,
                        "O": 1.0842, "Q": 1.0842, "C": 1.24, "S": 1.12,
-                       "x.sc": 1.0, "z.sc": 1.32}
+                       "x.sc": 1.0, "z.sc": 1.32,
+                       # i.sc lighter: one stem, read dark in text beside the
+                       # others (the designer, 2026-12-14): stem 254 -> ~245
+                       "i.sc": 0.9}
 # Bold Italic derived letters by strokes not joined to their base after
 # (follow_bases): the same Italic strokes give the same base, the join
 # tangles where they part
@@ -96,6 +99,12 @@ ITALIC_BOLD_JOINS = {"ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 24
 ITALIC_BOLD_BY_POINTS = {}
 # heavier by ITALIC_BOLD_HEAVIER in their thick strokes only: x.sc's hairlines
 # as much heavier swelled, a knee where each runs into its serif
+# the small caps' (.sc) stroke gain against the lowercase's (ITALIC_AX and
+# ITALIC_HAIR times this, with ITALIC_BOLD_HEAVIER): the Bold Italic's
+# small caps read dark beside its lowercase (the designer, 2026-12-14): 0.8
+# chosen of 0.8/0.65/0.5 on proofs/2026-12/bi-sc-gain-trial-2026-12-14.pdf,
+# stems 275 -> 254, small caps/lowercase 0.96 -> 0.93 (the Bold 0.87)
+ITALIC_BOLD_SC_GAIN = 0.8
 ITALIC_BOLD_HAIR_KEPT = {"x.sc", "O", "Q", "S"}  # O Q: the stem gain of ITALIC_BOLD_HEAVIER without its hairline gain (the capital rounds narrowed, 2026-12-10)
 
 # Bold Italic recipes made again whole from the Bold Italic's final bases,

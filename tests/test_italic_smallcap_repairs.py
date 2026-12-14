@@ -17,7 +17,8 @@ def test_barred_d_keeps_the_final_bold_smallcap_base():
     from italic_geometry import upright
 
     font = ufoLib2.Font.open(SOURCES / "MyiaDidot-BoldItalic.ufo")
-    if KEY in font["uniA7C8.sc"].lib:
+    drawn = KEY in font["uniA7C8.sc"].lib
+    if drawn:
         assert font["uniA7C8.sc"].lib[KEY]["bases"]["d.sc"] == fingerprint(font, "d.sc")
     up = upright(font)
     # Clear of the added bar: the stem and round side remain its final D,
@@ -26,8 +27,11 @@ def test_barred_d_keeps_the_final_bold_smallcap_base():
         base, derived = (derive.stems_at(up, n, y) for n in ("d.sc", "uniA7C8.sc"))
         assert len(base) == len(derived)
         # (since 2026-12-14 ꟈ.sc is d.sc's outline with the bar's nodes put
-        # into its stem edges: the same edges clear of the bar)
-        assert all(abs(a - b) < 0.5 for row_a, row_b in zip(base, derived, strict=True)
+        # into its stem edges: the same edges clear of the bar; released
+        # 2026-12-14 with the small caps' gain 0.8, made again by the bar's
+        # derivation, whose union rounds the edges by up to a unit)
+        tolerance = 0.5 if drawn else 2
+        assert all(abs(a - b) < tolerance for row_a, row_b in zip(base, derived, strict=True)
                    for a, b in zip(row_a, row_b, strict=True))
 
 

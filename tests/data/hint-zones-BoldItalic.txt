@@ -1,4 +1,2 @@
 # Known scripts/quality/hint_zones.py findings (interpreter glyph:zone sizes); fixing one = deleting its line.
-v35 uni0281:top1060 15           # Bold Italic ʁ's top-right curl rounded by hand (2026-12-08, approved): same top 1060, hinted off 15 at v35 and v40 (was 13 and 9)
 v40 nu:bot-15 10                 # 2026-11-19, phase 6 step C: overshoots set to the Regular's (lowercase -16, capitals -28/1462), ascenders 1495; sub-pixel (0.08-0.44 px) CFF rows and nu's tip accepted
-v40 uni0281:top1060 15           # Bold Italic ʁ's top-right curl rounded by hand (2026-12-08, approved): same top 1060, hinted off 15 at v35 and v40 (was 13 and 9)

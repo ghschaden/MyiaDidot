@@ -113,6 +113,7 @@ from data_bold_italic import (
     ITALIC_BOLD_RECIPES,
     ITALIC_BOLD_ROOTS,
     ITALIC_BOLD_ROUNDER,
+    ITALIC_BOLD_SC_GAIN,
     ITALIC_BOLD_SMOOTH_COUNTER,
     ITALIC_BOLD_SMOOTH_CURVES,
     ITALIC_BOLD_SPLIT,
@@ -1940,6 +1941,8 @@ def main():
     # another (part_serifs' shortened serifs) drawn when asked
     def strokes_job(name, w, sc):
         gain = sc * ITALIC_BOLD_HEAVIER.get(name, 1.0)
+        if "sc" in name.split(".")[1:]:
+            gain *= ITALIC_BOLD_SC_GAIN
         return (name, w.value, (ITALIC_AX * gain, AY, ITALIC_THIN * sc, ITALIC_THICK * sc,
                                 ITALIC_HAIR * (sc if name in ITALIC_BOLD_HAIR_KEPT else gain), SLANT, SLIVER * sc * sc, ITALIC_BOLD_ROOTS.get(name, 0.0),
                                 name in ITALIC_BOLD_SPLIT, ITALIC_BOLD_CAP_FREE.get(name, 0.0), ITALIC_BOLD_KNEES.get(name, ())))

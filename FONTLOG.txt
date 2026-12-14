@@ -26,6 +26,43 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-14 Bold Italic small caps lighter: stroke gain 0.8 (TODO 3a, in part)
+  - The Bold Italic's small caps read dark beside its lowercase (the
+    designer). make_bold strokes them from the Italic's with
+    ITALIC_BOLD_SC_GAIN times the lowercase's gain (data_bold_italic):
+    0.8 chosen of 0.8 / 0.65 / 0.5 on running text beside the Bold
+    (proofs/2026-12/bi-sc-gain-trial-2026-12-14.pdf). Stems 275 -> 254;
+    small caps against the lowercase 0.96 -> 0.93 (the Bold 0.87).
+  - i.sc a further 0.9 (stem 246) and t.sc's drawn stem 14 in each side
+    (277 -> 249): both read dark in text (the designer).
+  - The 54 drawn small caps judged made again at 0.8
+    (bi-sc-drawn-at-080-2026-12-14.pdf): 39 released and made by the
+    generator (among them b d n s v y, δ θ φ, æ œ, the Cyrillic к ђ ұ ө),
+    15 kept as drawn with their thick strokes 21 lighter across
+    (weight_thick, hairlines, spurs, balls and mends kept, tangents
+    realigned; bi-sc-drawn-lightened-2026-12-14.pdf): c g ƈ ɠ ƴ ϲ ɓ ɗ ʝ ϡ
+    ж җ ф ѵ ҳ; ƴ.sc's right arm made parallel (its upper edge 53.4 -> 47.8
+    degrees against 47.5; bi-ysc-hook-arm-2026-12-14.pdf).
+  - Of the released, four lost mends their tests guard (the Italic's drawn
+    letters, which the finishing passes leave): ψ.sc (serif clearance,
+    stems stepping in 18 units) and w.sc (its offset at 766,671) kept as
+    drawn and lightened as the 15; у.sc and ƙ.sc mended by
+    stem_joins.mend by hand (steps of 14 and 2.1 units), marked drawn.
+    ⱳ.sc follows w.sc: drawn and lightened again (released, its
+    derivation from the drawn w.sc fell back to emboldening whole).
+    ꟈ.sc, released, is made again from d.sc by the bar's derivation:
+    test_barred_d's tolerance 0.5 for the drawn copy, 2 for the derived.
+  - ʁ (flipped r.sc) released, follows r.sc (13 % lighter); ʏ kept as
+    drawn at the lowercase's weight beside ɪ ʟ ɴ ʀ ʙ ʜ (made from the
+    Italic's, unchanged), re-marked (bi-ipa-sc-stale-2026-12-14.pdf).
+  - smooth_joins: ƴ.sc's join moved with its stroke (661 -> 640,906);
+    ω.sc's foot bracket handle (726,171) and ђ.sc ћ.sc's back-step at the
+    stem's top (509,970) aligned.
+  - Lists (Bold Italic): about as many entries new as gone, mostly the same
+    places moved 5-10 units with the thinner strokes; new: knees in the
+    released n.sc y.sc, stubs in ƈ.sc ɠ.sc (1-unit segments of the
+    drawing), extremes 5 units past in ƴ.sc ф.sc.
+
 2026-12-14 Italic, Bold Italic small caps: n s t c g d mended (TODO 3a, in part)
   - n.sc in both italics from the style's N (upright, scaled, serifs to
     h.sc's): verticals at the capital's hairline weight (were 1.7-1.9 of it);

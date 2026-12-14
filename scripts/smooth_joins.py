@@ -53,7 +53,13 @@ JOINS = {
     # and its two arm-to-curl line/curve join nodes aligned smoothly
     "uni0198": [(1162, 1145), (1274, 1104)],
     "uni0199.sc": [(837, 829), (964, 791)],
-    "uni01B4.sc": [(661, 906)],
+    "uni01B4.sc": [(640, 906)],  # was 661,906: thick strokes 21 lighter (ITALIC_BOLD_SC_GAIN, 2026-12-14)
+    # ω.sc: the right foot's bracket handle fell onto its node (a 33 degree
+    # corner); ђ.sc ћ.sc: a 9-unit back-step where the stem meets the bar's
+    # underside (crumb), both with the small caps' gain 0.8 (2026-12-14)
+    "omega.sc": [(726, 171)],
+    "uni0452.sc": [(509, 970)],
+    "uni045B.sc": [(510, 970)],
     # ɯ (turned m): shifted +37 / +72 with widened m (adv 1745, 2026-12-04; were 900,286 and 1354,194)
     # (its one-way foot, 1426,194, gone with m redrawn onto clean nodes, 2026-12-10)
     "uni026F": [(937, 286)],

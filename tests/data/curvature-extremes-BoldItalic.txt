@@ -15,7 +15,7 @@ alpha extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extr
 asciitilde extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 1069,303 r 337|664 ; 1.9x at 417,708 r 350|648
 asterisk extremes 4              # 2026-12-11 Bold Italic pre-spacing Batch A (proofs/2026-12/bi-prespacing-batchA-2026-12-11.pdf) and italic vertical composites Option B (proofs/2026-12/italic-vertical-composites-2026-12-11.pdf): 4.0x
 b extremes 1                     # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 2.0x at
-b.sc extremes 2                  # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+b.sc extremes 1                  # BI small caps gain 0.8 (TODO 3a): 1.8x at 865,795 r 547|998
 betasymbolgreek extremes 1       # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 554,775 r 992|581
 c extremes 1                     # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.4x at 664,787 r 76|32
 c_t extremes 1                   # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.4x at 664,787 r 78|32
@@ -26,7 +26,6 @@ dollar extremes 3                # 2026-12-11 Bold Italic figures, punctuation, 
 e extremes 3                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.0x at 604,829 r 41|123 ; 1.7x at 438,40 r 698|409 ; 1.7x at 622,884 r 536|315
 eng extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.2x at 426,-397 r 52|16
 eth extremes 2                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 13.9x at 986,731 r 8580|617 ; 2.0x at 681,707 r 292|577
-eth.sc extremes 1                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1176,592 r 721|443
 exclamdown extremes 1            # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
 f extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at -232,-397 r 141|57
 f_b extremes 3                   # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 5.0x at
@@ -46,7 +45,7 @@ fl extremes 2                    # 2026-12-10: accepted, not seen (sheet bi-extr
 g extremes 1                     # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1.7x at 150,-388 r 97|58
 g.sc extremes 1                  # 3a (2026-12-14): the lighter Bold Italic c.sc g.sc t.sc and their followers; 1.9-2.7x jumps at extremes, the kind not seen (the designer); ʈ.sc's moved with t.sc's stem: 2.2x at 505,-20 r 276|619
 germandbls extremes 3            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 26.8x at 725,558 r 349|9362 ; 4.8x at 503,31 r 588|122 ; 2.4x at 902,1273 r 408|999
-germandbls.sc extremes 2         # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+germandbls.sc extremes 1         # BI small caps gain 0.8 (TODO 3a): 2.7x at 905,1062 r 2042|757
 infinity extremes 1              # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1499,812 r 279|176
 integral extremes 1              # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.9x at 114,-479 r 98|25
 iogonek.dotless extremes 1       # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 412,-236 r 83|176
@@ -71,8 +70,9 @@ m extremes 1                     # 2026-12-10 Bold Italic lowercase redrawn onto
 mugreek extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 309,-471 r 199|75
 ninesuperior extremes 1          # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 242,1024 r 230|366
 nu extremes 3                    # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
+o.sc extremes 1                  # BI small caps gain 0.8 (TODO 3a): 13.7x at 936,734 r 1647|22526
 oe.sc extremes 2                 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 3.8x at 458,-20 r 1774|461 ; 3.3x at 691,1060 r 415|1380
-omega.sc extremes 1              # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.1x at 946,763 r 625|2556
+omega.sc extremes 2              # BI small caps gain 0.8 (TODO 3a): 2.6x at 948,763 r 600|1569 ; 2.0x at 384,487 r 489|987
 oogonek.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.5x at 379,172 r 2733|607
 p extremes 1                     # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1.9x at 317,810 r 24|46
 partialdiff extremes 2           # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.3x at 1086,953 r 738|1697 ; 2.2x at 740,669 r 960|433
@@ -104,7 +104,6 @@ u1D513 extremes 3                # 2026-12-10: accepted, not seen (sheet bi-extr
 u1D516 extremes 6                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.1x at 1554,1379 r 615|195 ; 3.0x at 1278,693 r 820|272 ; 2.4x at 1591,684 r 307|730 ; 2.0x at 1447,590 r 291|143 ; 1.9x at 964,1269 r 324|61
 uni0183 extremes 1               # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 1.8x at
 uni0187 extremes 3               # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 4.1x at 1839,1387 r 21|87 ; 2.9x at 1019,1462 r 3200|1102 ; 1.6x at 181,498 r 1141|72
-uni0188.sc extremes 1            # 3a (2026-12-14): the lighter Bold Italic c.sc g.sc t.sc and their followers; 1.9-2.7x jumps at extremes, the kind not seen (the designer); ʈ.sc's moved with t.sc's stem: 2.5x at 363,284 r 1221|3078
 uni0190 extremes 2               # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 1.7x at 917,1462 r 601|347 ; 1.7x at 314,1021 r 216|363
 uni0191 extremes 1               # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 13.5x at 1345,993 r 59|793
 uni0193 extremes 1               # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 15.7x at 1446,1313 r 258|16
@@ -113,32 +112,30 @@ uni0199 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extr
 uni0199.sc extremes 1            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni019B extremes 1               # 2026-12-11 Bold Italic pre-spacing Batch A (proofs/2026-12/bi-prespacing-batchA-2026-12-11.pdf) and italic vertical composites Option B (proofs/2026-12/italic-vertical-composites-2026-12-11.pdf): 2.7x
 uni01A5 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 494,31 r 159|62
-uni01A5.sc extremes 2            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+uni01A5.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 2.0x at 954,821 r 464|913
 uni01A6 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1079,-339 r 219|397
 uni01AE extremes 1               # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 2.6x at 689,-350 r 76|198
-uni01B9.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 343,40 r 355|174
 uni01E4 extremes 1               # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 22.2x at 1446,1313 r 258|12
 uni01E5 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1.7x at 150,-388 r 97|58
-uni01E5.sc extremes 1            # 3a (2026-12-14): the lighter Bold Italic c.sc g.sc t.sc and their followers; 1.9-2.7x jumps at extremes, the kind not seen (the designer); ʈ.sc's moved with t.sc's stem: 2.2x at 511,-20 r 276|619
+uni01E5.sc extremes 3            # BI small caps gain 0.8 (TODO 3a): 7.5x at 737,1060 r 510|68 ; 5.7x at 1110,945 r 5|27 ; 2.2x at 504,-20 r 290|635
 uni023B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 129,496 r 1122|685
 uni0250 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 449,-16 r 368|756
 uni0253 extremes 2               # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 2.1x at
-uni0253.sc extremes 3            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.2x at 904,752 r 209|1717 ; 6.7x at 778,281 r 253|1689 ; 5.7x at 299,1022 r 10|57
+uni0253.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 8.9x at 289,1022 r 6|57
 uni0255 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.4x at 657,787 r 76|32
 uni0256 extremes 1               # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 2.6x at 786,-350 r 76|198
 uni0257 extremes 1               # 2026-12-13 ƥ ɓ ɗ retroflex top hook, b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 1.9x at 1355,1512 r 466|245
-uni0257.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.7x at 298,1022 r 10|57
+uni0257.sc extremes 2            # BI small caps gain 0.8 (TODO 3a): 8.9x at 288,1022 r 6|57 ; 2.7x at 1148,637 r 522|1387
 uni0258 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.0x at 527,829 r 123|41 ; 1.7x at 539,884 r 315|540 ; 1.7x at 265,40 r 409|698
-uni025B.sc extremes 1            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni0260 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1324,1512 r 283|176
 uni0260.sc extremes 1            # 3a (2026-12-14): the lighter Bold Italic c.sc g.sc t.sc and their followers; 1.9-2.7x jumps at extremes, the kind not seen (the designer); ʈ.sc's moved with t.sc's stem: 2.2x at 511,-20 r 276|619
 uni0263.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.7x at 569,551 r 1046|7057
 uni0264 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 315,-16 r 412|205
-uni0264.sc extremes 4            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+uni0264.sc extremes 3            # BI small caps gain 0.8 (TODO 3a): 6.9x at 461,945 r 3|24 ; 2.0x at 365,-20 r 402|206 ; 1.6x at 207,77 r 74|119
 uni0266 extremes 1               # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): 2.2x at 794,1432 r 135|62
 uni0267 extremes 2               # 2026-12-11 Italic & Bold Italic f / f-ligatures upper-stem alignment (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf): 3.1x at 223,-399 r 128|42 ; 2.1x at 762,1452 r 375|180
 uni026B extremes 1               # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 3.4x at 94,431 r 312|92
-uni026B.sc extremes 1            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+uni026B.sc extremes 2            # BI small caps gain 0.8 (TODO 3a): 3.8x at 105,510 r 389|104 ; 3.5x at 571,530 r 368|104
 uni026D extremes 1               # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 2.6x at 215,-350 r 76|198
 uni026F extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.7x at 924,66 r 32|87
 uni0270 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.7x at 924,66 r 32|87
@@ -152,18 +149,14 @@ uni027D.sc extremes 2            # Retroflex hook family unification approved 20
 uni027E extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 667,884 r 394|231
 uni0280 extremes 1               # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni0280.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.5x at 621,-35 r 140|1044
-uni0281 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 1137,950 r 9|5
 uni0282 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1.9x at 126,698 r 176|341
 uni0283 extremes 2               # 2026-12-11 Italic & Bold Italic f / f-ligatures upper-stem alignment (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf): 2.4x at -219,-398 r 119|50 ; 1.8x at 819,1512 r 390|223
 uni0284 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 935,1178 r 65|109
 uni0288 extremes 1               # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 2.6x at 209,-350 r 76|198
-uni0288.sc extremes 2            # 3a (2026-12-14): the lighter Bold Italic c.sc g.sc t.sc and their followers; 1.9-2.7x jumps at extremes, the kind not seen (the designer); ʈ.sc's moved with t.sc's stem: 2.7x at 532,-314 r 60|163 ; 1.
+uni0288.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 2.7x at 518,-314 r 60|163
 uni028A extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.9x at 994,418 r 144|410
-uni028A.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 312,360 r 308|556
-uni028B.sc extremes 1            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni0290 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.8x at 478,-27 r 60|411 ; 2.5x at 718,-410 r 71|178
 uni0291 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 230,27 r 75|30
-uni0292.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 8.6x at 493,333 r 29|252
 uni0294 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 252,1109 r 101|203
 uni029B extremes 2               # 3a (2026-12-14): the lighter Bold Italic c.sc g.sc t.sc and their followers; 1.9-2.7x jumps at extremes, the kind not seen (the designer); ʈ.sc's moved with t.sc's stem: 2.3x at 428,-20 r 229|519 ; 2.
 uni02A1 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 252,1109 r 101|203
@@ -178,7 +171,7 @@ uni03DB.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extr
 uni03DD extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at -144,-309 r 264|96
 uni03DF extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 337,1285 r 47|122
 uni03E0 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 1179,366 r 428|867
-uni03E1.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.4x at 649,38 r 467|138 ; 1.8x at 642,-20 r 310|176
+uni03E1.sc extremes 3            # BI small caps gain 0.8 (TODO 3a): 3.2x at 649,38 r 444|140 ; 2.1x at 1066,358 r 643|300 ; 1.7x at 642,-20 r 327|197
 uni03F5 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 563,829 r 255|103
 uni03F9 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 442,368 r 1741|3471
 uni0402 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 1350,814 r 1073|408
@@ -193,19 +186,19 @@ uni042D extremes 3               # 2026-12-11 Bold Italic Greek and Cyrillic red
 uni042E extremes 1               # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 uni0431.sc extremes 1            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni0434 extremes 1               # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
-uni0436.sc extremes 1            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+uni0436.sc extremes 2            # BI small caps gain 0.8 (TODO 3a): 3.2x at 1445,107 r 100|32 ; 1.8x at 1605,1060 r 972|536
 uni0437 extremes 1               # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
-uni0437.sc extremes 1            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni043B extremes 2               # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 uni043B.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.8x at 223,35 r 36|137
+uni0443.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 1.7x at 382,-20 r 360|217
 uni0444 extremes 2               # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 uni044A extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.4x at 655,884 r 43|104
-uni044A.sc extremes 2            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+uni044A.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 10.6x at 1045,316 r 312|3314
 uni044D extremes 1               # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
-uni044D.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.0x at 325,-20 r 1287|258 ; 2.1x at 602,1060 r 226|468
+uni044D.sc extremes 3            # BI small caps gain 0.8 (TODO 3a): 4.3x at 336,35 r 101|434 ; 4.3x at 325,-20 r 1221|285 ; 2.0x at 602,1060 r 223|455
 uni044F extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.7x at 602,432 r 237|878
 uni0452 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.0x at 790,1327 r 128|43 ; 2.0x at 767,1413 r 335|169
-uni0452.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.8x at 491,964 r 55|267 ; 3.7x at 757,246 r 54|199
+uni0452.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 23.6x at 509,970 r 74|1734
 uni0454 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 422,-15 r 274|437
 uni0454.sc extremes 4            # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 8.3x at 653,150 r 254|30 ; 3.2x at 700,1060 r 729|225 ; 2.3x at 496,-20 r 332|750 ; 1
 uni0459 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 27.4x at 706,806 r 15|417 ; 2.3x at 1059,573 r 747|322
@@ -213,18 +206,18 @@ uni0459.sc extremes 2            # 3a (small caps lighter, 2026-12-14): findings
 uni045A extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 1153,573 r 727|379 ; 1.8x at 966,-15 r 329|585
 uni045A.sc extremes 1            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni045B extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.0x at 790,1329 r 134|33 ; 2.0x at 767,1413 r 335|169
+uni045B.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 11.8x at 510,970 r 74|867
 uni0462 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1571,428 r 560|344
 uni0463 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.6x at 1006,784 r 58|16
 uni0474 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 1369,1143 r 136|370
 uni0475 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 335,882 r 127|258
 uni0491 extremes 4               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.2x at 521,753 r 2400|462 ; 3.0x at 194,60 r 86|29 ; 1.9x at 398,148 r 264|510 ; 1.6x at 604,289 r 492|311
-uni0497.sc extremes 1            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+uni0497.sc extremes 2            # BI small caps gain 0.8 (TODO 3a): 3.2x at 1445,107 r 100|32 ; 1.8x at 1605,1060 r 972|536
 uni049A extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.2x at 321,-300 r 30|156 ; 3.7x at 616,-297 r 56|210
 uni049B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.3x at 331,810 r 22|53
 uni04B3 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.3x at 977,815 r 69|21
 uni04B6 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.1x at 647,579 r 2166|528
 uni04BA extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.1x at 1006,855 r 2166|528
-uni04E9.sc extremes 1            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni0E3F extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1105,424 r 312|548
 uni1D05 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.3x at 306,808 r 25|6
 uni1D49 extremes 3               # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
@@ -260,7 +253,8 @@ uni2C72 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extr
 uni2C73 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 373,786 r 64|160
 uni2E0E extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.1x at 611,1606 r 96|298 ; 2.5x at 896,-216 r 102|254
 uniA7B2 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 464,28 r 12|31
-uniA7B7.sc extremes 4            # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+uniA7B7.sc extremes 3            # BI small caps gain 0.8 (TODO 3a): 1.9x at 1643,689 r 436|834 ; 1.9x at 334,254 r 422|794 ; 1.7x at 69,338 r 444|747
+upsilon.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 4.7x at 940,994 r 25|114
 x extremes 1                     # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 4.2x at 191,41 r 67|16
 z extremes 1                     # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1.9x at 230,27 r 68|37
 zeta extremes 1                  # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
