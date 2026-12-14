@@ -1,80 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="w.sc" format="2">
-	<advance width="1549"/>
+	<advance width="1521"/>
 	<outline>
 		<contour>
-			<point x="201" y="971" type="line"/>
-			<point x="222" y="1040" type="line"/>
+			<point x="230" y="971" type="line"/>
+			<point x="250" y="1040" type="line"/>
 			<point x="693" y="1040" type="line"/>
 			<point x="672" y="971" type="line"/>
-			<point x="617" y="971" type="line" smooth="yes"/>
-			<point x="600" y="971"/>
+			<point x="631" y="971" type="line" smooth="yes"/>
+			<point x="614" y="971"/>
 			<point x="595" y="946"/>
 			<point x="591" y="904" type="curve" smooth="yes"/>
-			<point x="532" y="288" type="line"/>
-			<point x="809" y="787" type="line"/>
-			<point x="814" y="918" type="line" smooth="yes"/>
-			<point x="815" y="943"/>
-			<point x="808" y="970"/>
-			<point x="789" y="970" type="curve" smooth="yes"/>
-			<point x="725" y="970" type="line"/>
-			<point x="746" y="1040" type="line"/>
+			<point x="545" y="288" type="line"/>
+			<point x="838" y="787" type="line"/>
+			<point x="842" y="918" type="line" smooth="yes"/>
+			<point x="843" y="943"/>
+			<point x="820" y="970"/>
+			<point x="803" y="970" type="curve" smooth="yes"/>
+			<point x="754" y="970" type="line"/>
+			<point x="774" y="1040" type="line"/>
 			<point x="1190" y="1040" type="line"/>
 			<point x="1170" y="971" type="line"/>
-			<point x="1119" y="971" type="line" smooth="yes"/>
-			<point x="1097" y="971"/>
+			<point x="1133" y="971" type="line" smooth="yes"/>
+			<point x="1111" y="971"/>
 			<point x="1092" y="949"/>
 			<point x="1088" y="903" type="curve" smooth="yes"/>
-			<point x="1033" y="277" type="line"/>
-			<point x="1380" y="905" type="line" smooth="yes"/>
-			<point x="1389" y="922"/>
-			<point x="1360" y="971"/>
-			<point x="1335" y="971" type="curve" smooth="yes"/>
-			<point x="1224" y="971" type="line"/>
-			<point x="1245" y="1040" type="line"/>
+			<point x="1046" y="277" type="line"/>
+			<point x="1394" y="905" type="line" smooth="yes"/>
+			<point x="1403" y="922"/>
+			<point x="1374" y="971"/>
+			<point x="1349" y="971" type="curve" smooth="yes"/>
+			<point x="1253" y="971" type="line"/>
+			<point x="1273" y="1040" type="line"/>
 			<point x="1683" y="1040" type="line"/>
 			<point x="1662" y="970" type="line"/>
-			<point x="1558" y="970" type="line" smooth="yes"/>
-			<point x="1523" y="970"/>
-			<point x="1449" y="889"/>
-			<point x="1432" y="861" type="curve" smooth="yes"/>
-			<point x="906" y="-6" type="line"/>
-			<point x="777" y="-6" type="line"/>
-			<point x="803" y="646" type="line"/>
-			<point x="404" y="-6" type="line"/>
-			<point x="265" y="-6" type="line"/>
-			<point x="301" y="914" type="line" smooth="yes"/>
-			<point x="303" y="952"/>
-			<point x="279" y="971"/>
-			<point x="241" y="971" type="curve" smooth="yes"/>
+			<point x="1572" y="970" type="line" smooth="yes"/>
+			<point x="1537" y="970"/>
+			<point x="1463" y="889"/>
+			<point x="1446" y="861" type="curve" smooth="yes"/>
+			<point x="910" y="-6" type="line"/>
+			<point x="802" y="-6" type="line"/>
+			<point x="819" y="646" type="line"/>
+			<point x="408" y="-6" type="line"/>
+			<point x="290" y="-6" type="line"/>
+			<point x="329" y="914" type="line" smooth="yes"/>
+			<point x="331" y="953"/>
+			<point x="287" y="971"/>
+			<point x="255" y="971" type="curve" smooth="yes"/>
 		</contour>
 	</outline>
-	<anchor name="Top" x="962" y="1156"/>
-	<anchor name="Acute" x="958" y="1136"/>
-	<anchor name="Grave" x="958" y="1136"/>
-	<anchor name="Dotaccent" x="967" y="1176"/>
-	<anchor name="TopCap" x="970" y="1186"/>
-	<anchor name="Bottom" x="667" y="0"/>
-	<anchor name="DotBelow" x="662" y="-20"/>
+	<anchor name="Top" x="948" y="1156"/>
+	<anchor name="Acute" x="944" y="1136"/>
+	<anchor name="Grave" x="944" y="1136"/>
+	<anchor name="Dotaccent" x="953" y="1176"/>
+	<anchor name="TopCap" x="956" y="1186"/>
+	<anchor name="Bottom" x="653" y="0"/>
+	<anchor name="DotBelow" x="648" y="-20"/>
 	<lib>
 		<dict>
-			<key>org.myiadidot.accepted</key>
-			<dict>
-				<key>date</key>
-				<string>2026-12-12</string>
-				<key>glyph</key>
-				<string>828eb5f1670d</string>
-				<key>review</key>
-				<string>proofs/2026-12/bi-spacing-kerning-trial-2026-12-11.pdf</string>
-			</dict>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-13</string>
+				<string>2026-12-14</string>
 				<key>source</key>
-				<string>1cc17d22e0d6</string>
+				<string>4ab20ba2a9b6</string>
 				<key>why</key>
-				<string>re-marked against the Italic of 2026-12-13: drawing as it stands kept (the designer, drawn.stale audit); earlier: parent recipe slant batch 2026-12-09: 𝑙 foot knee, ℓ's wedge at the loop crossing, Ɠ's neck thickened, ʛ and ɠ.sc counters from ɢ's clean curves, v.sc y.sc x.sc w.sc arm belly into one bracket, у.sc serif ends alike (approved)</string>
+				<string>3a, Bold Italic: the 2026-12-09 hand-mended v.sc w.sc put back, lightened to the stroked draft's main stroke (Italic's own record: see the Italic)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

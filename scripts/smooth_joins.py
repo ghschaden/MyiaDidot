@@ -52,7 +52,7 @@ JOINS = {
     # Ƙ / ƙ.sc / ƴ.sc: Ƙ's curl dir matched to K's arm (43.0 deg, 2026-12-11)
     # and its two arm-to-curl line/curve join nodes aligned smoothly
     "uni0198": [(1162, 1145), (1274, 1104)],
-    "uni0199.sc": [(823, 829), (964, 791)],
+    "uni0199.sc": [(837, 829), (964, 791)],
     "uni01B4.sc": [(661, 906)],
     # ɯ (turned m): shifted +37 / +72 with widened m (adv 1745, 2026-12-04; were 900,286 and 1354,194)
     # (its one-way foot, 1426,194, gone with m redrawn onto clean nodes, 2026-12-10)
@@ -63,7 +63,7 @@ JOINS = {
     "uni0496": [(1033, -314), (944, -237), (1774, 297), (1447, 268)],
     "u1D510": [(1838, 92)],
     "ordfeminine": [(649, 865)],
-    "uni044F.sc": [(465, 195)],
+    "uni044F.sc": [(428, 168)],  # was 465,195: the Italic's lighter small-cap stem (2026-12-14)
     # ⱦ: the slash's lower edge into the stem's inner curve, a 4-unit crumb
     # there (2026-11-09, its slash drawn at this weight)
     # was (278, 167): the rebuilt ⱦ and ƭ (2026-11-20) have it at (294, 164);

@@ -44,7 +44,7 @@ ITALIC_BOLD_HEAVIER = {"z": 1.15,
                        # stroke finding)
                        "o.sc": 1.04, "q.sc": 1.04,
                        "O": 1.0842, "Q": 1.0842, "C": 1.24, "S": 1.12,
-                       "x.sc": 1.6, "z.sc": 1.32}
+                       "x.sc": 1.0, "z.sc": 1.32}
 # Bold Italic derived letters by strokes not joined to their base after
 # (follow_bases): the same Italic strokes give the same base, the join
 # tangles where they part

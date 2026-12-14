@@ -18,7 +18,7 @@ def col(face, names, h):
         g = face.gs[n]; a = AreaPen(face.gs); g.draw(a)
         vals.append(abs(a.value) / (g.width * h))
     return statistics.mean(vals)
-for style in ("Regular", "Italic", "Bold"):
+for style in ("Regular", "Italic", "Bold", "BoldItalic"):
     for path in [MYIA.format(style)] + REFS[style]:
         f = Face(path)
         lc = col(f, [f.cmap[ord(c)] for c in LC], f.xh)

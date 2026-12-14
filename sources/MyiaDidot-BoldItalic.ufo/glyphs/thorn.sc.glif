@@ -1,68 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="thorn.sc" format="2">
-	<advance width="1093"/>
+	<advance width="1069"/>
 	<outline>
 		<contour>
-			<point x="-64" y="0" type="line"/>
-			<point x="-43" y="69" type="line"/>
-			<point x="44" y="69" type="line" smooth="yes"/>
-			<point x="71" y="69"/>
-			<point x="81" y="80"/>
-			<point x="88" y="106" type="curve" smooth="yes"/>
-			<point x="306" y="927" type="line" smooth="yes"/>
-			<point x="311" y="947"/>
-			<point x="299" y="963"/>
-			<point x="278" y="963" type="curve" smooth="yes"/>
-			<point x="189" y="963" type="line"/>
-			<point x="212" y="1040" type="line"/>
-			<point x="811" y="1040" type="line"/>
-			<point x="789" y="963" type="line"/>
-			<point x="636" y="963" type="line" smooth="yes"/>
-			<point x="607" y="963"/>
-			<point x="598" y="956"/>
-			<point x="592" y="927" type="curve" smooth="yes"/>
-			<point x="572" y="836" type="line"/>
-			<point x="747" y="836" type="line" smooth="yes"/>
-			<point x="925" y="836"/>
-			<point x="1053" y="775"/>
-			<point x="1053" y="578" type="curve" smooth="yes"/>
-			<point x="1053" y="329"/>
-			<point x="757" y="264"/>
-			<point x="557" y="264" type="curve" smooth="yes"/>
-			<point x="423" y="264" type="line"/>
-			<point x="378" y="103" type="line" smooth="yes"/>
-			<point x="371" y="77"/>
-			<point x="390" y="69"/>
-			<point x="403" y="69" type="curve" smooth="yes"/>
-			<point x="549" y="69" type="line"/>
-			<point x="529" y="0" type="line"/>
+			<point x="-57" y="0" type="line"/>
+			<point x="-32" y="62" type="line"/>
+			<point x="42" y="62" type="line" smooth="yes"/>
+			<point x="69" y="62"/>
+			<point x="79" y="74"/>
+			<point x="86" y="99" type="curve" smooth="yes"/>
+			<point x="308" y="930" type="line" smooth="yes"/>
+			<point x="315" y="957"/>
+			<point x="314" y="971"/>
+			<point x="284" y="971" type="curve" smooth="yes"/>
+			<point x="194" y="971" type="line"/>
+			<point x="216" y="1040" type="line"/>
+			<point x="786" y="1040" type="line"/>
+			<point x="767" y="971" type="line"/>
+			<point x="618" y="971" type="line" smooth="yes"/>
+			<point x="586" y="971"/>
+			<point x="580" y="961"/>
+			<point x="574" y="932" type="curve" smooth="yes"/>
+			<point x="552" y="833" type="line"/>
+			<point x="725" y="833" type="line" smooth="yes"/>
+			<point x="909" y="833"/>
+			<point x="1031" y="761"/>
+			<point x="1031" y="574" type="curve" smooth="yes"/>
+			<point x="1031" y="549"/>
+			<point x="1029" y="532"/>
+			<point x="1024" y="514" type="curve" smooth="yes"/>
+			<point x="970" y="309"/>
+			<point x="684" y="267"/>
+			<point x="535" y="267" type="curve" smooth="yes"/>
+			<point x="402" y="267" type="line"/>
+			<point x="355" y="98" type="line" smooth="yes"/>
+			<point x="348" y="72"/>
+			<point x="354" y="62"/>
+			<point x="381" y="62" type="curve" smooth="yes"/>
+			<point x="508" y="62" type="line"/>
+			<point x="498" y="0" type="line"/>
 		</contour>
 		<contour>
-			<point x="450" y="338" type="line"/>
-			<point x="574" y="338" type="line" smooth="yes"/>
-			<point x="736" y="338"/>
-			<point x="801" y="472"/>
-			<point x="801" y="616" type="curve" smooth="yes"/>
-			<point x="801" y="709"/>
-			<point x="762" y="754"/>
-			<point x="667" y="754" type="curve" smooth="yes"/>
-			<point x="591" y="754" type="line" smooth="yes"/>
-			<point x="574" y="754"/>
-			<point x="556" y="740"/>
-			<point x="552" y="724" type="curve" smooth="yes"/>
+			<point x="428" y="331" type="line"/>
+			<point x="548" y="331" type="line" smooth="yes"/>
+			<point x="724" y="331"/>
+			<point x="781" y="478"/>
+			<point x="781" y="630" type="curve" smooth="yes"/>
+			<point x="781" y="701"/>
+			<point x="748" y="761"/>
+			<point x="671" y="761" type="curve" smooth="yes"/>
+			<point x="576" y="761" type="line" smooth="yes"/>
+			<point x="545" y="761"/>
+			<point x="537" y="747"/>
+			<point x="530" y="721" type="curve" smooth="yes"/>
 		</contour>
 	</outline>
 	<lib>
 		<dict>
-			<key>org.myiadidot.accepted</key>
-			<dict>
-				<key>date</key>
-				<string>2026-12-09</string>
-				<key>glyph</key>
-				<string>6d880dbda50d</string>
-				<key>review</key>
-				<string>FONTLOG.txt 2026-12-09 sc_feet close mend, before/after sheet</string>
-			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>
 			<key>org.myiadidot.smallcapDraft</key>

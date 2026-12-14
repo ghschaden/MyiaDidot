@@ -1805,7 +1805,10 @@ def smallcaps_stage(font, later=(), redraft=False, keep=False):
     up = upright(font)
     up.features.text = ""  # FontForge only needs the outlines
     height = font.lib.get(sc.HEIGHT_KEY, sc.DEFAULT_HEIGHT)
-    lc = derive.stems_at(up, "n", XH / 2)[0]
+    # n's stem low down: at XH / 2 the Italic's entry stroke joins it and
+    # reads 191 for a stem of 163, which made the small caps 11 heavier
+    # than their interpolation (2026-12-14)
+    lc = derive.stems_at(up, "n", 300)[0]
     uc = derive.stems_at(up, "H", CAP - 300)[0]
     # drafted without the added weight, then given it as a letter: drafted
     # at the weighted stem, FontForge thickens the curves less (c.sc o.sc

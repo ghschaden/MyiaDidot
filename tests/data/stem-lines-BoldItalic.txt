@@ -86,7 +86,7 @@ bend tbar 299,211 # 9.1
 bend tbar 87,306 # 6.6
 bend u 311,613 # 7
 bend u 953,261 # 10.9
-bend u.sc 123,326 # 7.1
+bend u.sc 123,329 # 7.8
 bend u.sc.horn 123,326 # 6.9
 bend u1D513 1097,914 # 14.2
 bend uni0187 1588,1305 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 5.2
@@ -112,8 +112,8 @@ bend uni0257 886,252 # C3 long-downstroke trim (proofs/2026-12/bi-longstems-tria
 bend uni0265 308,671 # 15.4
 bend uni0266 787,213 # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): 15.4
 bend uni0267 518,1016 # 2026-12-13 (proofs/2026-12/hook-family-2026-12-13.pdf): ɦ's top unchanged; the union dropped ɦ's 4-unit line at 514,1000, the curl's handle arrives at 0.265 against the edge's 0.272: 14.7
-bend uni0269.sc 27,349 # 19
-bend uni0269.sc 293,234 # 12.8
+bend uni0269.sc 299,234 # 12.1
+bend uni0269.sc 38,349 # 19
 bend uni026C 320,270 # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): 16.3
 bend uni026D 217,-110 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 11.1
 bend uni026F 1458,286 # 11.4
@@ -129,14 +129,14 @@ bend uni0279 603,284 # 11.9
 bend uni027A 593,284 # 11.1
 bend uni027B 496,-110 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 11.1
 bend uni027D 300,600 # 11.9
-bend uni027D.sc 332,-99 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 10.1
+bend uni027D.sc 310,-99 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 10.1
 bend uni0284 311,900 # 7.8
 bend uni0284 562,900 # 4.9
 bend uni0288 211,-110 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 11.1
-bend uni0288.sc 538,-99 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 10.6
+bend uni0288.sc 540,-99 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 10.6
 bend uni028B 311,613 # 7
-bend uni028B.sc 172,336 # N/U/K/M family brackets, z.sc, ʒ.sc ƹ.sc, ⱳ.sc, ꞌ, л mended 2026-12-09 (proofs/2026-12/family-mends-2026-12-09.pdf): 7.9
-bend uni028B.sc 460,299 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 8.1
+bend uni028B.sc 187,336 # N/U/K/M family brackets, z.sc, ʒ.sc ƹ.sc, ⱳ.sc, ꞌ, л mended 2026-12-09 (proofs/2026-12/family-mends-2026-12-09.pdf): 7.9
+bend uni028B.sc 461,299 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 8.1
 bend uni028E 736,790 # 5.7
 bend uni0295 363,599 # 6.5
 bend uni029D 373,614 # 10.9
@@ -145,8 +145,8 @@ bend uni02B7 711,663 # 2026-12-11 Bold Italic figures, punctuation, and f-ligatu
 bend uni02E1 347,700 # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): 9.8
 bend uni03DE 1198,801 # 22.3
 bend uni03DE 275,576 # 60.5
-bend uni03DF.sc 144,420 # 43.3
-bend uni03DF.sc 913,580 # 16
+bend uni03DF.sc 140,420 # 47.3
+bend uni03DF.sc 898,584 # 15.7
 bend uni040B 1302,461 # 13.1
 bend uni040F 505,-245 # 11.3
 bend uni040F 747,-246 # 9.8
@@ -164,7 +164,7 @@ bend uni0442 299,598 # 11.4
 bend uni0442 779,598 # 8.3
 bend uni0446 922,261 # 12.3
 bend uni0447 871,270 # 11.5
-bend uni0447.sc 482,666 # 9.8
+bend uni0447.sc 462,667 # 9.4
 bend uni0448 1403,263 # 11.9
 bend uni0448 923,264 # 8.5
 bend uni0449 1403,263 # 12.7
@@ -175,7 +175,6 @@ bend uni044C.loclBGR 310,720 # 23.7
 bend uni044E 298,592 # 12.5
 bend uni044F 867,269 # 12.1
 bend uni045A 298,592 # 11.2
-bend uni045B.sc 955,337 # 9
 bend uni045F 199,363 # 4.1
 bend uni045F 405,212 # 15.4
 bend uni045F 922,261 # 10.9
@@ -185,9 +184,9 @@ bend uni049A 1126,200 # 15.5
 bend uni049B 797,200 # 7.5
 bend uni04A3 298,592 # 11.9
 bend uni04B6 617,919 # 12.2
-bend uni04B7.sc 482,666 # 10.2
+bend uni04B7.sc 462,667 # 9.9
 bend uni04BA 1036,515 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
-bend uni04BB.sc 756,374 # 8.8
+bend uni04BB.sc 733,373 # 8.4
 bend uni1D43 684,958 # 2026-12-12 Phase 5 remaining Italic glyphs (Euro Option B, dollar, zero, trademark, uni2135) + Bold Italic uni2135 & uni0474 (proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf): 6
 bend uni1D6D 886,252 # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 21.2
 bend uni1D73 147,319 # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 4.4
@@ -212,19 +211,22 @@ bend uogonek 957,261 # 11.2
 bend uogonek.sc 123,327 # 7.1
 bend w 906,211 # 11.3
 bend y 327,607 # 9.5
-knee aogonek.sc 644,98 # 4.2
-knee aringacute.sc 607,98 # 3.1
-knee eogonek.sc 382,106 # 2.4
-knee eth.sc 88,103 # 3
+knee aogonek.sc 648,94 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+knee aogonek.sc 649,124 # 5
+knee aringacute.sc 614,94 # 4.6
+knee d.sc 370,74 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+knee g.sc 1101,385 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 knee oneoldstyle 179,86 # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes, followers approved by the designer (proofs/2026-12/bi-core-lc1-stemlines-2026-12-10.pdf): 2.7
 knee thorn 492,1388 # 3.4
-knee uni0199.sc 104,93 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 2.5
-knee uni0199.sc 655,129 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 3.6
-knee uni0199.sc 660,95 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 6
-knee uni0250.sc 568,942 # 3.4
-knee uni0280 572,790 # 2.1
+knee uni0199.sc 119,92 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 2.5
+knee uni0199.sc 669,127 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 3.6
+knee uni01AD.sc 514,950 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+knee uni0250.sc 548,921 # 5.7
+knee uni0260.sc 1101,385 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 knee uni0280.sc 382,87 # 6.8
-knee uni0299 400,91 # 6.7
+knee uni0299 307,793 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+knee uni0299 315,802 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+knee uni029B 926,319 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 knee uni0436.sc 851,923 # 6.6
 knee uni0436.sc 855,946 # 3.6
 knee uni0436.sc 927,105 # 2.7
@@ -235,11 +237,12 @@ knee uni0497 942,320 # 8.1
 knee uni0497.sc 851,923 # 6.6
 knee uni0497.sc 855,946 # 3.6
 knee uni0497.sc 927,105 # 6.3
-knee uni049B.sc 692,131 # N/U/K/M family brackets, z.sc, ʒ.sc ƹ.sc, ⱳ.sc, ꞌ, л mended 2026-12-09 (proofs/2026-12/family-mends-2026-12-09.pdf): 2.3
 knee uni04B2 833,1248 # 2
 knee uni04B3.sc 735,127 # 4.9
 knee uni04B3.sc 744,110 # 2.2
-knee uni1D05 402,91 # 6.9
+knee uni1D05 307,793 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+knee uni1D05 387,78 # 9.2
+knee uni1D05 394,82 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 offset A 928,468 # 11.9
 offset Aogonek 928,468 # 11.9
 offset Aringacute 928,468 # 11.9
@@ -264,7 +267,7 @@ offset a.ipa 599,457 # 7.2
 offset ae 628,447 # 7.3
 offset dcroat 842,1126 # 5.2
 offset equal 89,422 # 1.5
-offset eth.sc 189,483 # 9.6
+offset eth.sc 190,489 # 8.3
 offset f_f_t 1352,799 # 10.5
 offset f_f_t 1605,799 # 9.9
 offset f_t 1009,799 # 10
@@ -273,46 +276,42 @@ offset four 475,396 # 2.9
 offset four 778,396 # 7.6
 offset fouroldstyle 708,-4 # 10.1
 offset hbar 316,1127 # 9
-offset hbar.sc 1205,694 # 5.9
-offset hbar.sc 260,694 # 5.9
-offset hbar.sc 550,693 # 4.2
-offset hbar.sc 852,480 # 7.9
-offset hbar.sc 910,693 # 5.2
-offset k.sc 490,470 # N/U/K/M family brackets, z.sc, ʒ.sc ƹ.sc, ⱳ.sc, ꞌ, л mended 2026-12-09 (proofs/2026-12/family-mends-2026-12-09.pdf): 10.5
+offset hbar.sc 1164,704 # 5.9
+offset hbar.sc 262,704 # 5.5
+offset hbar.sc 479,485 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+offset hbar.sc 832,485 # 10.2
+offset hbar.sc 890,703 # 4.3
+offset k.sc 462,470 # N/U/K/M family brackets, z.sc, ʒ.sc ƹ.sc, ⱳ.sc, ꞌ, л mended 2026-12-09 (proofs/2026-12/family-mends-2026-12-09.pdf): 10.5
 offset longs_longs_t 1352,799 # 10.5
 offset longs_t 756,799 # 10.5
+offset lslash.sc 471,530 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 offset notequal 89,421 # 1.5
 offset numbersign 1110,864 # 4.6
 offset numbersign 498,370 # 5.5
 offset numbersign 586,864 # 5.3
 offset numbersign 719,864 # 5.5
 offset numbersign 977,864 # 7.1
+offset oe.sc 1100,480 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 offset psi.sc 815,320 # 8.2
 offset registered 798,687 # 3.7
 offset t_h 229,799 # 11.2
 offset tbar 166,595 # 10.8
 offset tbar 403,595 # 10.8
-offset tbar.sc 693,482 # 5.5
-offset thorn.sc 423,264 # 7.2
-offset thorn.sc 552,724 # 9.3
+offset thorn.sc 402,267 # 9
+offset thorn.sc 530,721 # 7.1
 offset uni0198 609,614 # 10
+offset uni01A5.sc 607,447 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 offset uni01A6 718,1028 # 6.3
 offset uni01AD 230,799 # 10.6
 offset uni01C2 371,554 # 1.9
 offset uni01E4 1490,292 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 3.7
 offset uni023A 928,468 # 11.9
-offset uni0249.sc 735,485 # 1.8
+offset uni0249.sc 709,485 # 2
 offset uni024C -11,69 # 9.4
 offset uni024C 239,323 # 2
 offset uni024C 525,323 # 2.3
-offset uni024D.sc 126,227 # 5.1
-offset uni024D.sc 416,227 # 7
-offset uni024D.sc 536,69 # 5
 offset uni0250 439,374 # 6.3
-offset uni0266.sc 599,480 # 3.3
-offset uni0266.sc 951,480 # 4.1
 offset uni026E 433,681 # 2026-12-11 Bold Italic pre-spacing Batch A (proofs/2026-12/bi-prespacing-batchA-2026-12-11.pdf) and italic vertical composites Option B (proofs/2026-12/italic-vertical-composites-2026-12-11.pdf): 2.1
-offset uni027D.sc 492,486 # 8.2
 offset uni0280.sc 450,342 # 9.8
 offset uni0284 186,410 # 4.6
 offset uni0284 431,410 # 3.6
@@ -320,7 +319,7 @@ offset uni028D 750,213 # 8.7
 offset uni03CF 614,613 # 10.6
 offset uni03D7.sc 491,471 # 9.6
 offset uni03DD 284,213 # 6.1
-offset uni03DD.sc 501,529 # 6.6
+offset uni03DD.sc 477,525 # 6
 offset uni0402 879,566 # 2.8
 offset uni040A 1454,690 # 3.7
 offset uni040B 912,649 # 7
@@ -333,8 +332,9 @@ offset uni0424 916,220 # 5.8
 offset uni0427 994,645 # 8.1
 offset uni0436 919,415 # 5.9
 offset uni0436.loclBGR 919,415 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
+offset uni043A.sc 475,489 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 offset uni043D 712,415 # 3.8
-offset uni0447.sc 726,471 # 8.9
+offset uni0447.sc 705,469 # 9.6
 offset uni044E.loclBGR 290,592 # 2.8
 offset uni044E.loclBGR 480,415 # 5.1
 offset uni044E.loclBGR 523,569 # 3.2
@@ -342,36 +342,36 @@ offset uni044E.sc 481,481 # 3.1
 offset uni0452.sc 687,409 # 4
 offset uni0459 841,383 # 4.4
 offset uni045A 936,383 # 3.7
-offset uni045A.sc 1141,490 # 5.5
-offset uni045B.sc 707,473 # 6.4
-offset uni0463.sc 659,492 # 10.2
+offset uni045A.sc 1098,495 # 5.2
+offset uni045B.sc 678,475 # 5
+offset uni0463.sc 644,498 # 8.9
 offset uni0496 1425,170 # 3.6
 offset uni0497 926,415 # 5.9
-offset uni0497.sc 739,488 # 5.2
-offset uni049B.sc 485,470 # N/U/K/M family brackets, z.sc, ʒ.sc ƹ.sc, ⱳ.sc, ꞌ, л mended 2026-12-09 (proofs/2026-12/family-mends-2026-12-09.pdf): 9.6
+offset uni049B.sc 463,470 # N/U/K/M family brackets, z.sc, ʒ.sc ƹ.sc, ⱳ.sc, ꞌ, л mended 2026-12-09 (proofs/2026-12/family-mends-2026-12-09.pdf): 9.6
 offset uni04A3 670,250 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 offset uni04A3 712,415 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
-offset uni04A3.sc 791,300 # 8.4
+offset uni04A3.sc 768,300 # 7
 offset uni04B0 529,323 # 4.8
 offset uni04B0 812,323 # 2.3
 offset uni04B1 201,-229 # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes, followers approved by the designer (proofs/2026-12/bi-core-lc1-stemlines-2026-12-10.pdf): 2.4
+offset uni04B1.sc 331,227 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+offset uni04B1.sc 624,227 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 offset uni04B1.sc 737,69 # 10.1
 offset uni04B2 879,555 # 5.9
 offset uni04B6 994,645 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 offset uni04B7 684,407 # 11.8
-offset uni04B7.sc 678,300 # 7.5
-offset uni04B7.sc 726,471 # 8
+offset uni04B7.sc 657,300 # 7.7
+offset uni04B7.sc 704,469 # 7.6
 offset uni04BA 643,702 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
-offset uni04BB.sc 505,511 # 8.9
+offset uni04BB.sc 484,514 # 8.5
 offset uni0E3F 1063,1350 # 6.2
 offset uni0E3F 606,0 # 6
 offset uni0E3F 667,695 # 2.7
 offset uni0E3F 702,0 # 4.8
 offset uni0E3F 980,1355 # 4.3
-offset uni1D7D.sc -44,69 # 8.4
-offset uni1D7D.sc 125,227 # 5.1
-offset uni1D7D.sc 410,227 # 4.2
-offset uni1D7D.sc 475,447 # 7.6
+offset uni1D7D.sc 126,227 # 6.2
+offset uni1D7D.sc 389,227 # 5.1
+offset uni1D7D.sc 456,452 # 4.6
 offset uni207C 706,885 # 2
 offset uni20A6 1035,834 # 9.2
 offset uni20A6 105,596 # 4.4
@@ -403,7 +403,8 @@ offset uni2C63 525,323 # 3.1
 offset uni2C6D 1293,1294 # 6.8
 offset uni2C6F 728,895 # 11.9
 offset uni2C72 1038,953 # 4.2
-offset uniA7B5.sc 368,0 # 3
+offset xi.sc 740,399 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+offset xi.sc 847,-52 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 offset yen 1016,466 # 7
 offset yen 222,466 # 8.4
 offset yen 741,394 # 6.9

@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-14 Italic, Bold Italic small caps: lighter (TODO 3a, in part)
+  - The designer's 2026-12-13 finding (small caps too dark in both italics)
+    traced to make_italic.py measuring the lowercase stem at x-height/2,
+    where the Italic's entry stroke joins n (191 for a real 163): the drafted
+    small caps came out about 20 units too thick (h.sc 191 against H's 182,
+    now 170). The stem is measured at y=300. m n u v w x y z released from
+    drawn in both italics and drafted again; v.sc and w.sc put back from the
+    2026-12-09 hand-mended forms, lightened to the new main stroke and marked
+    drawn again; o.sc q.sc lightened by 17 u (stem 206 -> 190, 1.12 of h.sc as
+    O stands to H) and re-marked, c g s n and the rest made of them follow;
+    smooth_joins uni044F.sc 465,195 -> 428,168 and uni0199.sc 823,829 ->
+    837,829 (the lighter shapes). Small caps against the lowercase (ink per
+    advance): Italic 0.93 -> 0.88, Bold Italic 0.88 -> 0.85 (Regular 0.80,
+    Bold 0.78). quality/cases.py reads the Bold Italic too.
+  - Left: the redrafted derived small caps' kinks of 2-7 degrees (uni0188
+    uni0260 uni0452 uni045B upsilon uni0251 uni024D uniA7B5, quality lists),
+    the Bold Italic x.sc (ITALIC_BOLD_HEAVIER 1.6 set for a light Italic x.sc:
+    317 against h.sc's 267, the Bold 0.87), n.sc b.sc stroke, 27 stale drawn
+    marks, lint stubs j.sc uni0249.sc uni04A3.sc. Sheets:
+    proofs/2026-12/sc-weight-italic-2026-12-14.pdf, sc-weight-bolditalic-...
+
 2026-12-13 Italic ƥ ɓ: the retroflex hook on top; b's bottom-left corner rounded
   - ƥ (drawn on the old p: 1037 wide against p's 1077, its rising stroke 110
     across against the stem's 166-177, kinks of 7.6 and 7.3 degrees where it

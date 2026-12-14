@@ -1,83 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni04E9.sc" format="2">
-	<advance width="1147"/>
+	<advance width="1130"/>
 	<outline>
 		<contour>
-			<point x="79" y="349" type="curve" smooth="yes"/>
-			<point x="78" y="648"/>
-			<point x="274" y="905"/>
-			<point x="459" y="1010" type="curve" smooth="yes"/>
-			<point x="529" y="1049"/>
-			<point x="598" y="1060"/>
-			<point x="696" y="1060" type="curve" smooth="yes"/>
-			<point x="848" y="1060"/>
-			<point x="1016" y="1026"/>
-			<point x="1076" y="809" type="curve" smooth="yes"/>
-			<point x="1092" y="754"/>
+			<point x="96" y="349" type="curve" smooth="yes"/>
+			<point x="95" y="648"/>
+			<point x="283" y="905"/>
+			<point x="468" y="1010" type="curve" smooth="yes"/>
+			<point x="538" y="1049"/>
+			<point x="606" y="1060"/>
+			<point x="704" y="1060" type="curve" smooth="yes"/>
+			<point x="860" y="1060"/>
+			<point x="1017" y="1025"/>
+			<point x="1077" y="809" type="curve" smooth="yes"/>
+			<point x="1093" y="754"/>
 			<point x="1100" y="706"/>
 			<point x="1100" y="650" type="curve" smooth="yes"/>
 			<point x="1101" y="323"/>
-			<point x="869" y="100"/>
-			<point x="719" y="27" type="curve" smooth="yes"/>
-			<point x="640" y="-12"/>
-			<point x="558" y="-20"/>
-			<point x="480" y="-20" type="curve" smooth="yes"/>
-			<point x="351" y="-20"/>
-			<point x="167" y="4"/>
-			<point x="103" y="204" type="curve" smooth="yes"/>
-			<point x="86" y="257"/>
-			<point x="79" y="301"/>
+			<point x="878" y="100"/>
+			<point x="728" y="27" type="curve" smooth="yes"/>
+			<point x="648" y="-12"/>
+			<point x="567" y="-20"/>
+			<point x="488" y="-20" type="curve" smooth="yes"/>
+			<point x="356" y="-20"/>
+			<point x="182" y="5"/>
+			<point x="119" y="204" type="curve" smooth="yes"/>
+			<point x="102" y="257"/>
+			<point x="96" y="301"/>
 		</contour>
 		<contour>
 			<point x="285" y="273" type="curve" smooth="yes"/>
 			<point x="285" y="136"/>
-			<point x="278" y="29"/>
-			<point x="493" y="29" type="curve" smooth="yes"/>
-			<point x="572" y="29"/>
-			<point x="635" y="43"/>
-			<point x="692" y="87" type="curve" smooth="yes"/>
-			<point x="784" y="157"/>
-			<point x="847" y="306"/>
-			<point x="876" y="490" type="curve"/>
-			<point x="300" y="490" type="line"/>
-			<point x="290" y="417"/>
+			<point x="288" y="29"/>
+			<point x="502" y="29" type="curve" smooth="yes"/>
+			<point x="580" y="29"/>
+			<point x="643" y="44"/>
+			<point x="700" y="87" type="curve" smooth="yes"/>
+			<point x="791" y="156"/>
+			<point x="859" y="305"/>
+			<point x="891" y="490" type="curve"/>
+			<point x="302" y="490" type="line"/>
+			<point x="290" y="418"/>
 			<point x="284" y="344"/>
 		</contour>
 		<contour>
-			<point x="884" y="550" type="line"/>
-			<point x="891" y="610"/>
-			<point x="894" y="673"/>
-			<point x="894" y="738" type="curve" smooth="yes"/>
-			<point x="894" y="870"/>
-			<point x="901" y="1008"/>
-			<point x="685" y="1008" type="curve" smooth="yes"/>
-			<point x="600" y="1008"/>
-			<point x="542" y="990"/>
-			<point x="486" y="940" type="curve" smooth="yes"/>
-			<point x="401" y="865"/>
-			<point x="341" y="715"/>
-			<point x="310" y="550" type="curve"/>
+			<point x="900" y="550" type="line"/>
+			<point x="908" y="610"/>
+			<point x="911" y="673"/>
+			<point x="911" y="738" type="curve" smooth="yes"/>
+			<point x="911" y="870"/>
+			<point x="908" y="1008"/>
+			<point x="694" y="1008" type="curve" smooth="yes"/>
+			<point x="609" y="1008"/>
+			<point x="550" y="990"/>
+			<point x="494" y="940" type="curve" smooth="yes"/>
+			<point x="408" y="864"/>
+			<point x="346" y="714"/>
+			<point x="312" y="550" type="curve"/>
 		</contour>
 	</outline>
-	<anchor name="Top" x="749" y="1156"/>
-	<anchor name="Acute" x="744" y="1136"/>
-	<anchor name="Grave" x="744" y="1136"/>
-	<anchor name="Dotaccent" x="754" y="1176"/>
-	<anchor name="TopCap" x="757" y="1186"/>
-	<anchor name="Bottom" x="479" y="0"/>
-	<anchor name="DotBelow" x="473" y="-20"/>
-	<anchor name="Horn" x="950" y="921"/>
+	<anchor name="Top" x="740" y="1156"/>
+	<anchor name="Acute" x="736" y="1136"/>
+	<anchor name="Grave" x="736" y="1136"/>
+	<anchor name="Dotaccent" x="746" y="1176"/>
+	<anchor name="TopCap" x="748" y="1186"/>
+	<anchor name="Bottom" x="470" y="0"/>
+	<anchor name="DotBelow" x="464" y="-20"/>
+	<anchor name="Horn" x="942" y="921"/>
 	<lib>
 		<dict>
-			<key>org.myiadidot.accepted</key>
-			<dict>
-				<key>date</key>
-				<string>2026-12-04</string>
-				<key>glyph</key>
-				<string>e010eab23c70</string>
-				<key>review</key>
-				<string>proofs/2026-12/sc-rounds-omega-2026-12-04.pdf</string>
-			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>
 			<key>org.myiadidot.draft</key>

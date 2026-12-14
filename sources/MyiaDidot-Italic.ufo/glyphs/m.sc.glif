@@ -1,84 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="m.sc" format="2">
-	<advance width="1382"/>
+	<advance width="1345"/>
 	<outline>
 		<contour>
 			<point x="-70" y="0" type="line"/>
-			<point x="-51" y="62" type="line"/>
-			<point x="22" y="62" type="line" smooth="yes"/>
-			<point x="75" y="62"/>
-			<point x="139" y="142"/>
-			<point x="148" y="176" type="curve" smooth="yes"/>
-			<point x="347" y="931" type="line" smooth="yes"/>
-			<point x="351" y="946"/>
-			<point x="358" y="972"/>
-			<point x="320" y="972" type="curve" smooth="yes"/>
-			<point x="190" y="972" type="line"/>
+			<point x="-49" y="55" type="line"/>
+			<point x="20" y="55" type="line" smooth="yes"/>
+			<point x="72" y="55"/>
+			<point x="135" y="127"/>
+			<point x="143" y="157" type="curve" smooth="yes"/>
+			<point x="349" y="938" type="line" smooth="yes"/>
+			<point x="356" y="964"/>
+			<point x="350" y="979"/>
+			<point x="322" y="979" type="curve" smooth="yes"/>
+			<point x="192" y="979" type="line"/>
 			<point x="209" y="1040" type="line"/>
-			<point x="634" y="1040" type="line"/>
-			<point x="662" y="277" type="line"/>
-			<point x="1086" y="1040" type="line"/>
-			<point x="1484" y="1040" type="line"/>
-			<point x="1465" y="972" type="line"/>
-			<point x="1351" y="972" type="line" smooth="yes"/>
-			<point x="1320" y="972"/>
-			<point x="1315" y="958"/>
-			<point x="1308" y="931" type="curve" smooth="yes"/>
-			<point x="1087" y="99" type="line" smooth="yes"/>
-			<point x="1080" y="73"/>
-			<point x="1086" y="62"/>
-			<point x="1112" y="62" type="curve" smooth="yes"/>
-			<point x="1227" y="62" type="line"/>
-			<point x="1209" y="0" type="line"/>
-			<point x="708" y="0" type="line"/>
-			<point x="727" y="62" type="line"/>
-			<point x="851" y="62" type="line" smooth="yes"/>
-			<point x="879" y="62"/>
-			<point x="891" y="72"/>
-			<point x="898" y="99" type="curve" smooth="yes"/>
-			<point x="1127" y="972" type="line"/>
-			<point x="1100" y="972" type="line"/>
-			<point x="545" y="-12" type="line"/>
-			<point x="491" y="-12" type="line"/>
-			<point x="452" y="972" type="line"/>
-			<point x="437" y="972" type="line"/>
-			<point x="225" y="176" type="line" smooth="yes"/>
-			<point x="216" y="142"/>
-			<point x="243" y="62"/>
-			<point x="303" y="62" type="curve" smooth="yes"/>
-			<point x="384" y="62" type="line"/>
-			<point x="366" y="0" type="line"/>
+			<point x="614" y="1040" type="line"/>
+			<point x="635" y="250" type="line"/>
+			<point x="1071" y="1040" type="line"/>
+			<point x="1447" y="1040" type="line"/>
+			<point x="1430" y="979" type="line"/>
+			<point x="1316" y="979" type="line" smooth="yes"/>
+			<point x="1285" y="979"/>
+			<point x="1280" y="965"/>
+			<point x="1273" y="938" type="curve" smooth="yes"/>
+			<point x="1048" y="92" type="line" smooth="yes"/>
+			<point x="1041" y="66"/>
+			<point x="1046" y="55"/>
+			<point x="1073" y="55" type="curve" smooth="yes"/>
+			<point x="1182" y="55" type="line"/>
+			<point x="1172" y="0" type="line"/>
+			<point x="692" y="0" type="line"/>
+			<point x="713" y="55" type="line"/>
+			<point x="832" y="55" type="line" smooth="yes"/>
+			<point x="859" y="55"/>
+			<point x="872" y="65"/>
+			<point x="879" y="92" type="curve" smooth="yes"/>
+			<point x="1112" y="979" type="line"/>
+			<point x="1082" y="979" type="line"/>
+			<point x="531" y="-8" type="line"/>
+			<point x="482" y="-8" type="line"/>
+			<point x="451" y="979" type="line"/>
+			<point x="430" y="979" type="line"/>
+			<point x="211" y="157" type="line" smooth="yes"/>
+			<point x="203" y="128"/>
+			<point x="231" y="55"/>
+			<point x="290" y="55" type="curve" smooth="yes"/>
+			<point x="365" y="55" type="line"/>
+			<point x="355" y="0" type="line"/>
 		</contour>
 	</outline>
-	<anchor name="Top" x="864" y="1156"/>
-	<anchor name="Acute" x="859" y="1136"/>
-	<anchor name="Grave" x="859" y="1136"/>
-	<anchor name="Dotaccent" x="869" y="1176"/>
-	<anchor name="TopCap" x="872" y="1186"/>
-	<anchor name="Bottom" x="570" y="0"/>
-	<anchor name="DotBelow" x="567" y="-20"/>
+	<anchor name="Top" x="846" y="1156"/>
+	<anchor name="Acute" x="841" y="1136"/>
+	<anchor name="Grave" x="841" y="1136"/>
+	<anchor name="Dotaccent" x="851" y="1176"/>
+	<anchor name="TopCap" x="854" y="1186"/>
+	<anchor name="Bottom" x="552" y="0"/>
+	<anchor name="DotBelow" x="548" y="-20"/>
 	<lib>
 		<dict>
-			<key>org.myiadidot.accepted</key>
-			<dict>
-				<key>date</key>
-				<string>2026-12-09</string>
-				<key>glyph</key>
-				<string>2070b7eb9475</string>
-				<key>review</key>
-				<string>proofs/2026-12/family-mends-2026-12-09.pdf</string>
-			</dict>
-			<key>org.myiadidot.drawn</key>
-			<dict>
-				<key>date</key>
-				<string>2026-12-09</string>
-				<key>source</key>
-				<string>ea1a7889503c</string>
-				<key>why</key>
-				<string>stem feet of the N, M, K family: both brackets one smooth curve, no vertical neck, balanced (the designer 2026-12-09)</string>
-			</dict>
 			<key>org.myiadidot.italicSource</key>
-			<string>drawn</string>
+			<string>small cap draft</string>
 			<key>org.myiadidot.smallcapDraft</key>
 			<true/>
 		</dict>

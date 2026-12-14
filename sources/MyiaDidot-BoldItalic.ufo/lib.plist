@@ -4,6 +4,8 @@
 	<dict>
 		<key>org.myiadidot.emboldenedWhole</key>
 		<dict>
+			<key>uni01A5.sc</key>
+			<string>enlarge: emboldened whole, made again from the Bold it has faults</string>
 			<key>uni0242</key>
 			<string>glottal: emboldened whole, made again from the Bold it misses (ɂ: the Italic's ʔ made small, kept whole as ʔ (its band's stem, 164, is the Italic's))</string>
 			<key>uni0294</key>
@@ -1002,6 +1004,10 @@
 			<string>added</string>
 			<key>bracketleft idieresis.sc</key>
 			<string>added</string>
+			<key>bracketleft igrave.sc</key>
+			<string>added</string>
+			<key>bracketleft imacron.sc</key>
+			<string>added</string>
 			<key>bracketleft iotadieresis.sc</key>
 			<string>added</string>
 			<key>bracketleft uni0181</key>
@@ -1011,6 +1017,8 @@
 			<key>bracketleft uni01A4</key>
 			<string>added</string>
 			<key>bracketleft uni01B3</key>
+			<string>added</string>
+			<key>bracketleft uni01D0.sc</key>
 			<string>added</string>
 			<key>bracketleft uni0209</key>
 			<string>added</string>
@@ -1712,7 +1720,11 @@
 			<string>added</string>
 			<key>icircumflex.sc question</key>
 			<string>added</string>
+			<key>icircumflex.sc sevensuperior</key>
+			<string>added</string>
 			<key>icircumflex.sc sixsuperior</key>
+			<string>added</string>
+			<key>icircumflex.sc threesuperior</key>
 			<string>added</string>
 			<key>icircumflex.sc twosuperior</key>
 			<string>added</string>
@@ -1733,6 +1745,8 @@
 			<key>jcircumflex.sc ninesuperior</key>
 			<string>added</string>
 			<key>jcircumflex.sc ordfeminine</key>
+			<string>added</string>
+			<key>jcircumflex.sc question</key>
 			<string>added</string>
 			<key>jcircumflex.sc twosuperior</key>
 			<string>added</string>
@@ -3122,6 +3136,8 @@
 			<string>added</string>
 			<key>public.kern1.U uni1E97</key>
 			<string>added</string>
+			<key>public.kern1.U.sc uni1EB5.sc</key>
+			<string>added</string>
 			<key>public.kern1.Upsilon Alphatonos</key>
 			<string>added</string>
 			<key>public.kern1.Upsilon Omicrontonos</key>
@@ -4225,6 +4241,8 @@
 			<key>quotedblleft psi.sc</key>
 			<string>added</string>
 			<key>quotedblleft uni01AD.sc</key>
+			<string>added</string>
+			<key>quotedblleft uni0209.sc</key>
 			<string>added</string>
 			<key>quotedblleft uni0253.sc</key>
 			<string>added</string>
@@ -5662,6 +5680,8 @@
 			<string>added</string>
 			<key>uni020A uni1E97</key>
 			<string>added</string>
+			<key>uni020B.sc ninesuperior</key>
+			<string>added</string>
 			<key>uni020B.sc ordfeminine</key>
 			<string>added</string>
 			<key>uni020B.sc zerosuperior</key>
@@ -6546,7 +6566,23 @@
 			<string>added</string>
 			<key>uni1E7B.sc zerosuperior</key>
 			<string>added</string>
+			<key>uni1E7D.sc zerosuperior</key>
+			<string>added</string>
+			<key>uni1E7F.sc zerosuperior</key>
+			<string>added</string>
+			<key>uni1E81.sc zerosuperior</key>
+			<string>added</string>
+			<key>uni1E83.sc zerosuperior</key>
+			<string>added</string>
+			<key>uni1E85.sc zerosuperior</key>
+			<string>added</string>
+			<key>uni1E87.sc zerosuperior</key>
+			<string>added</string>
+			<key>uni1E89.sc zerosuperior</key>
+			<string>added</string>
 			<key>uni1E8F.sc zerosuperior</key>
+			<string>added</string>
+			<key>uni1E98.sc zerosuperior</key>
 			<string>added</string>
 			<key>uni1E99.sc zerosuperior</key>
 			<string>added</string>
@@ -6573,6 +6609,10 @@
 			<key>uni1E9E uni0209</key>
 			<string>added</string>
 			<key>uni1EA4 uni01E9</key>
+			<string>added</string>
+			<key>uni1EA5.sc bracketright</key>
+			<string>added</string>
+			<key>uni1EA5.sc parenright</key>
 			<string>added</string>
 			<key>uni1EA7.sc braceright</key>
 			<string>added</string>
@@ -6619,6 +6659,8 @@
 			<key>uni1EA9.sc quotedblright</key>
 			<string>added</string>
 			<key>uni1EA9.sc quoteright</key>
+			<string>added</string>
+			<key>uni1EA9.sc sevensuperior</key>
 			<string>added</string>
 			<key>uni1EB8 uni1D6C</key>
 			<string>added</string>
@@ -6667,6 +6709,8 @@
 			<key>uni1EC1.sc bracketright</key>
 			<string>added</string>
 			<key>uni1EC1.sc eightsuperior</key>
+			<string>added</string>
+			<key>uni1EC1.sc exclam</key>
 			<string>added</string>
 			<key>uni1EC1.sc fivesuperior</key>
 			<string>added</string>
@@ -6750,6 +6794,8 @@
 			<string>added</string>
 			<key>uni1ED3.sc bracketright</key>
 			<string>added</string>
+			<key>uni1ED3.sc eightsuperior</key>
+			<string>added</string>
 			<key>uni1ED3.sc ordfeminine</key>
 			<string>added</string>
 			<key>uni1ED3.sc parenright</key>
@@ -6759,6 +6805,8 @@
 			<key>uni1ED3.sc quoteright</key>
 			<string>added</string>
 			<key>uni1ED3.sc sevensuperior</key>
+			<string>added</string>
+			<key>uni1ED3.sc threesuperior</key>
 			<string>added</string>
 			<key>uni1ED3.sc twosuperior</key>
 			<string>added</string>
@@ -7595,6 +7643,12 @@
 			<key>uring.sc zerosuperior</key>
 			<string>added</string>
 			<key>utilde.sc zerosuperior</key>
+			<string>added</string>
+			<key>v.sc zerosuperior</key>
+			<string>added</string>
+			<key>w.sc zerosuperior</key>
+			<string>added</string>
+			<key>wcircumflex.sc zerosuperior</key>
 			<string>added</string>
 			<key>y.sc zerosuperior</key>
 			<string>added</string>
