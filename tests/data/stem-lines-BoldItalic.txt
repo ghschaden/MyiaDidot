@@ -221,7 +221,7 @@ knee oneoldstyle 179,86 # 2026-12-10 Bold Italic lowercase redrawn onto clean no
 knee thorn 492,1388 # 3.4
 knee uni0199.sc 129,92 # BI small caps gain 0.8 (TODO 3a): 3.4
 knee uni0199.sc 678,123 # BI small caps gain 0.8 (TODO 3a): 5
-knee uni0280.sc 372,87 # BI small caps gain 0.8 (TODO 3a): 11
+knee uni0280.sc 349,87 # BI small caps gain 0.8 (TODO 3a): 11 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 5.9
 knee uni0436.sc 861,923 # BI small caps gain 0.8 (TODO 3a): 6.5
 knee uni0436.sc 865,946 # BI small caps gain 0.8 (TODO 3a): 3.4
 knee uni0436.sc 917,105 # BI small caps gain 0.8 (TODO 3a): 10.8
@@ -314,10 +314,11 @@ offset uni024D.sc 134,228 # BI small caps gain 0.8 (TODO 3a): 3.6
 offset uni024D.sc 384,228 # BI small caps gain 0.8 (TODO 3a): 7.2
 offset uni0250 439,374 # 6.3
 offset uni0250.sc 537,641 # BI small caps gain 0.8 (TODO 3a): 8.5
+offset uni0253.sc 460,494 # 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 11.9
 offset uni0266.sc 568,486 # BI small caps gain 0.8 (TODO 3a): 2.4
 offset uni0266.sc 940,486 # BI small caps gain 0.8 (TODO 3a): 3.3
 offset uni026E 433,681 # 2026-12-11 Bold Italic pre-spacing Batch A (proofs/2026-12/bi-prespacing-batchA-2026-12-11.pdf) and italic vertical composites Option B (proofs/2026-12/italic-vertical-composites-2026-12-11.pdf): 2.1
-offset uni0280.sc 441,343 # BI small caps gain 0.8 (TODO 3a): 9.4
+offset uni0280.sc 416,343 # BI small caps gain 0.8 (TODO 3a): 9.4 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 10.4
 offset uni0284 186,410 # 4.6
 offset uni0284 431,410 # 3.6
 offset uni028D 750,213 # 8.7

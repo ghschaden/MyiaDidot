@@ -121,11 +121,11 @@ uni01E5.sc extremes 3            # BI small caps gain 0.8 (TODO 3a): 7.5x at 737
 uni023B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 129,496 r 1122|685
 uni0250 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 449,-16 r 368|756
 uni0253 extremes 2               # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 2.1x at
-uni0253.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 8.9x at 289,1022 r 6|57
+uni0253.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 8.9x at 289,1022 r 6|57 ; now 20.3x at 278,1022 r 3|54, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
 uni0255 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.4x at 657,787 r 76|32
 uni0256 extremes 1               # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 2.6x at 786,-350 r 76|198
 uni0257 extremes 1               # 2026-12-13 ƥ ɓ ɗ retroflex top hook, b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 1.9x at 1355,1512 r 466|245
-uni0257.sc extremes 2            # BI small caps gain 0.8 (TODO 3a): 8.9x at 288,1022 r 6|57 ; 2.7x at 1148,637 r 522|1387
+uni0257.sc extremes 1            # 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 15.1x at 279,1022 r 4|54 (8.9x before; the 2.7x gone)
 uni0258 extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.0x at 527,829 r 123|41 ; 1.7x at 539,884 r 315|540 ; 1.7x at 265,40 r 409|698
 uni0260 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1324,1512 r 283|176
 uni0260.sc extremes 1            # 3a (2026-12-14): the lighter Bold Italic c.sc g.sc t.sc and their followers; 1.9-2.7x jumps at extremes, the kind not seen (the designer); ʈ.sc's moved with t.sc's stem: 2.2x at 511,-20 r 276|619
@@ -147,7 +147,6 @@ uni027B extremes 1               # Retroflex hook family unification approved 20
 uni027D extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.6x at 341,-366 r 66|171
 uni027D.sc extremes 2            # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 2.4x at 334,-314 r 64|157 ; 2.1x at 336,-360 r 164|339
 uni027E extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 667,884 r 394|231
-uni0280.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.5x at 621,-35 r 140|1044
 uni0282 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1.9x at 126,698 r 176|341
 uni0283 extremes 2               # 2026-12-11 Italic & Bold Italic f / f-ligatures upper-stem alignment (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf): 2.4x at -219,-398 r 119|50 ; 1.8x at 819,1512 r 390|223
 uni0284 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 935,1178 r 65|109

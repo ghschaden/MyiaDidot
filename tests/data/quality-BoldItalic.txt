@@ -132,8 +132,7 @@ uni0251.sc step 1                # 3a (small caps lighter, 2026-12-14): findings
 uni0251.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 338 against 282 (1.20, darker)
 uni0251.sc zone 1                # 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +5 from 1040
 uni0252 zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +23 from 884
-uni0253.sc stroke 1              # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
-uni0257.sc stroke 1              # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
+uni0253.sc smooth 1              # 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 2.0 degrees at 1003,260
 uni025F stroke 1                 # 2026-12-04 Bold Italic stale drawn audit (proofs/2026-12/bi-drawn-audit-2026-12-04.pdf): lc 242 against 269 (0.90, lighter)
 uni0260 smooth 6                 # 2026-12-11 Italic & Bold Italic f / f-ligatures upper-stem alignment (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf): 73,-156 2.8 degrees; 611,267 2.3 degrees; 710,601 2.8 degrees; 423,660 2.0 deg
 uni0260 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 5 against 0: 181,-323 7 degrees; 174,-329 3 degrees; 159,-344 48 degrees; 145,-373 4 degrees; 506,-61
@@ -160,7 +159,6 @@ uni0276 zone 1                   # 2026-11-09 ɶ ᴅ at the x-height from oe.sc 
 uni0278 base 1                   # approved 2026-10-25: bowl 5% wider with equal inner/outer expansion, smoothed counters; 45% exact/covered overlap with unexpanded o
 uni0278 style 1                  # approved 2026-10-25: o plus lighter through-stem and wider counters; whole silhouette closer to roman phi (0.72) than o (0.46)
 uni027E step 2                   # 2026-12-09: ɾ ᵳ right foot serif (the step check flags a serif top as the left one; ᵳ's stem bend moved 141,319 4.1 to 140,319 5.8 by rounding), ɾ drawn, not emboldened whole: 353,57 55 units aside; 1
-uni0280.sc stroke 1              # BI small caps gain 0.8 (TODO 3a): sc 285 against 258 (1.10, darker)
 uni0282 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 184 against 279 (0.66, lighter)
 uni0283 kink 2                   # derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 257,895 1.4 degrees; 263,915 2.2 degrees
 uni0289 slant 1                  # the Italic's b-z redrawn, f's hook, followers (2026-11-11): 19.0 degrees, not 15.2

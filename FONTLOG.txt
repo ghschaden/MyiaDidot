@@ -26,6 +26,35 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 Italics: 3a batch B, ɓ.sc ɗ.sc ʀ.sc stems to their bases' (TODO 3a, in part)
+  - The drawn Italic ɓ.sc ɗ.sc ʀ.sc had kept the old small-cap weight
+    when the small caps were redrafted lighter (stroke 205 201 198 against
+    b.sc d.sc 183, r.sc 175). Their thick strokes made lighter by
+    reweight.py (-22 -18 -23; drawn shapes, hairlines and side bearings
+    kept): 183 183 177. Marked drawn again.
+  - The Bold Italic's drawn ɓ.sc ɗ.sc (290 286 against 269): the designer
+    chose to keep them drawn and lighten them (reweight.py -21 -17:
+    269 270) rather than release them, which lost their drawn foot
+    brackets (knees of 11.8 and 20 degrees, a stub). What that costs, put
+    on the lists with the designer's approval: the top serif's curvature
+    jump 8.9x -> 20.3x (ɓ.sc) and 15.1x (ɗ.sc; its 2.7x gone), ɓ.sc a 2.0
+    degree smooth at 1003,260 and an offset of 11.9 at 460,494. The Bold
+    Italic ʀ.sc follows the Italic (285 -> 262); its knee 11 -> 5.9, its
+    9.7x curvature jump gone.
+  - reweight.py keeps the nodes' smooth flags (the pen dropped them on a
+    serif bracket's 2-unit curves: lint stubs) and puts back in line the
+    handles that the weighting turned more than half a degree apart (ʀ.sc's
+    foot bracket 3.1 degrees). The glyphs reweighted before are skipped by
+    the script, so they do not change.
+  - Lists: five `stroke` lines deleted (and the Bold Italic ʀ.sc's); the
+    Italic's stem-line places moved with the narrower stems, measures as
+    before. Kerning 2 units on these glyphs' pairs; shaping unchanged (0
+    of 2.4M strings in either italic) but for the golden case of ɓ.sc ɗ.sc's
+    advances (Italic 1027 1118 -> 1005 1099, Bold Italic 1101 1192 -> 1080
+    1175), accepted. The six glyphs accepted
+    (proofs/2026-12/3a-batchB-2026-12-15.pdf; options:
+    3a-batchB-strokes-2026-12-15.pdf).
+
 2026-12-15 Italics: 3a list entries triaged; batch A mended, accepted (TODO 3a, in part)
   - The designer triaged the entries recorded with the small-cap
     lightening (proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf):

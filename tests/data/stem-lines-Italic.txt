@@ -185,16 +185,16 @@ knee uni01A4 693,1294 # 12.2
 knee uni01A4 695,1300 # 18.4
 knee uni01A4 698,1309 # 3.6
 knee uni0250.sc 459,959 # 4.3
-knee uni0253.sc 104,93 # 15.3
-knee uni0253.sc 106,99 # 11.7
-knee uni0253.sc 306,89 # 8.1
-knee uni0253.sc 309,98 # 3.3
-knee uni0257.sc 103,93 # 15.3
-knee uni0257.sc 105,99 # 11.7
-knee uni0257.sc 305,95 # 13.4
-knee uni0257.sc 306,99 # 14.9
+knee uni0253.sc 103,93 # 15.3 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
+knee uni0253.sc 105,99 # 11.7 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
+knee uni0253.sc 283,89 # 8.1 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
+knee uni0253.sc 286,98 # 3.3 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
+knee uni0257.sc 102,93 # 15.3 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
+knee uni0257.sc 104,99 # 11.7 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
+knee uni0257.sc 286,95 # 13.4 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
+knee uni0257.sc 287,99 # 14.9 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
 knee uni0270 1093,-546 # 4.4
-knee uni0280.sc 296,80 # 14.9
+knee uni0280.sc 273,80 # 14.9 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
 knee uni028F 490,771 # 3.9
 knee uni0299 296,58 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 knee uni0299 302,78 # 2.5
@@ -319,14 +319,14 @@ offset uni024C -20,62 # 7.4
 offset uni024C 536,690 # 2
 offset uni024D 259,414 # 1.6
 offset uni024D.sc 386,495 # 6.2
-offset uni0253.sc 418,500 # 10.1
+offset uni0253.sc 395,500 # 10.1 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
 offset uni0266.sc 935,489 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 offset uni026C.sc 253,648 # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 offset uni0276 819,415 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 6.7
 offset uni027D.sc 386,495 # 6.2
 offset uni0280 386,424 # 5
-offset uni0280.sc 367,347 # 6.6
-offset uni0280.sc 482,787 # 6.8
+offset uni0280.sc 343,347 # 6.6 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
+offset uni0280.sc 459,787 # 6.8 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
 offset uni0281 390,490 # 6
 offset uni0288 229,806 # 9.9
 offset uni0288 396,806 # 9.9

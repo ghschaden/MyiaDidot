@@ -73,6 +73,17 @@ TABLE = {
         # wobbles), ѵ +8 and ĸ +13 (Bold Italic extremes), к +11 (the Bold
         # Italic's drawn қ no longer on it), p -11 (stubs where s_p ү ᵱ ᵽ
         # join its edges, ұ's wobble)
+        # TODO 3a (2026-12-15): drawn small caps left at the old weight when
+        # the small caps were redrafted lighter, brought to their bases'
+        # stems (b.sc d.sc 183, r.sc 175)
+        "uni0253.sc": ("thick", -22), "uni0257.sc": ("thick", -18), "uni0280.sc": ("thick", -23),
+    },
+    "MyiaDidot-BoldItalic": {
+        # TODO 3a (2026-12-15): the drawn ɓ.sc ɗ.sc, lightened 2026-12-14 by
+        # 21 with the 15 (weight_thick) but still 290 286 against b.sc
+        # d.sc's 269; made again from the lighter Italic they lose their
+        # drawn foot brackets (knees 11.8 and 20 degrees, a stub)
+        "uni0253.sc": ("thick", -21), "uni0257.sc": ("thick", -17),
     },
 }
 # places where the weight fades out, (x, y, r0, r1) in the glyph's own
@@ -169,8 +180,50 @@ def reweighted(font, name, op, amount, keep=()):
     for c in new.contours:  # plain ints, rounded as RoundingPen rounds (numpy floats empty an outline at normalizing)
         for p in c.points:
             p.x, p.y = int(otRound(float(p.x))), int(otRound(float(p.y)))
+    # the pen guesses smooth from the moved handles and drops it on short
+    # curves (a serif bracket's 2-unit segments, glyph_lint stubs; the
+    # Italic ɓ.sc ɗ.sc, 2026-12-15): the nodes keep the flags they had
+    if [len(c.points) for c in new.contours] == [len(c.points) for c in g.contours]:
+        for ca, cb in zip(g.contours, new.contours):
+            for a, b in zip(ca.points, cb.points):
+                if a.type and b.type:
+                    b.smooth = a.smooth
+            realign(ca.points, cb.points)
     mend_bends(new)
     return new
+
+
+def realign(old, new, tol=1.5, grew=0.5):
+    """smooth nodes whose handles stood in line (within tol degrees: under
+    checks' smooth finding) and that the weighting turned more than grew
+    degrees further apart (the Italic ʀ.sc's foot bracket 3.1 degrees,
+    2026-12-15): the shorter handle turned onto the longer one's line, its
+    length kept"""
+    n = len(new)
+
+    def angle(p, a, b):
+        u = (a.x - p.x, a.y - p.y)
+        v = (b.x - p.x, b.y - p.y)
+        cross, dot = u[0] * v[1] - u[1] * v[0], u[0] * v[0] + u[1] * v[1]
+        return abs(180 - abs(math.degrees(math.atan2(cross, dot))))
+
+    for i, (a, b) in enumerate(zip(old, new)):
+        pa, na = old[i - 1], old[(i + 1) % n]
+        pb, nb = new[i - 1], new[(i + 1) % n]
+        if not (b.type and b.smooth) or (pb.type and nb.type):
+            continue
+        if (a.x, a.y) in ((pa.x, pa.y), (na.x, na.y)) or (b.x, b.y) in ((pb.x, pb.y), (nb.x, nb.y)):
+            continue
+        if angle(a, pa, na) > tol or angle(b, pb, nb) - angle(a, pa, na) <= grew:
+            continue
+        if pb.type or nb.type:  # a curve into a line: the handle onto the line
+            long_, short = (pb, nb) if pb.type else (nb, pb)
+        else:
+            long_, short = (pb, nb) if math.dist((b.x, b.y), (pb.x, pb.y)) >= math.dist((b.x, b.y), (nb.x, nb.y)) else (nb, pb)
+        d = math.dist((b.x, b.y), (long_.x, long_.y))
+        r = math.dist((b.x, b.y), (short.x, short.y))
+        short.x = int(otRound(b.x - (long_.x - b.x) * r / d))
+        short.y = int(otRound(b.y - (long_.y - b.y) * r / d))
 
 
 def mend_bends(glyph):
