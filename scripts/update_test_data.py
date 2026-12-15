@@ -70,6 +70,7 @@ from build_support import atomic_output, content_hash, json_digest, publish_file
 from font_builds import Builds, compiled_variant
 from font_shaping import Shaper
 from shaping_baselines import full_digest, shape_golden
+from status import STATUS_LISTS
 from test_composites import (
     composite_mismatches,
     nfd_mismatches,
@@ -263,8 +264,10 @@ def main():
                     "hint-zones-cff.txt": "cff glyph:zone sizes"}.get(
                 name, "glyph kind count")
             lines = [f"# Known {tool} findings ({what}); fixing one = deleting its line.\n"]
+            # T9: a new line of these lists is a candidate until the designer's verdict
+            word = "candidate " if name.split(".")[0] in STATUS_LISTS else ""
             for k in sorted(found):
-                why = listed.get(k) or (f"{args.reason}: {found[k]}" if found[k] else args.reason)[:200]
+                why = listed.get(k) or (word + (f"{args.reason}: {found[k]}" if found[k] else args.reason))[:200]
                 lines.append(f"{k:32} # {why}\n")
         outputs[path] = "".join(lines)
         print(f"{path.name}: {len(found)} findings, {len(set(found) - set(listed))} new, "

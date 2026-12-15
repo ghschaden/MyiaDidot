@@ -113,3 +113,15 @@ def test_construction_collapses_coincident_points():
     assert not any(k == "smooth" for k, _, _ in construction(g2, collapse_duplicates=False))
     smooths = [f for f in construction(g2, collapse_duplicates=True) if f[0] == "smooth"]
     assert len(smooths) == 1 and smooths[0][1] == "100,0"
+
+
+def test_status_words():
+    """T9: every line of the quality, glyph-lint and hint-zones lists opens its
+    reason with designed, accepted or candidate (scripts/status.py counts them)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    from status import review_lines
+
+    lines = review_lines()
+    assert len(lines) > 100, "the lists were not found"
+    bare = [f"{n}-{s}: {g} {k}" for n, s, g, k, w in lines if w is None]
+    assert not bare, f"lines without a status word (designed, accepted, candidate): {bare}"

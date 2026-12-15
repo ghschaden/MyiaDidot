@@ -135,6 +135,13 @@ Moved from CLAUDE.md (its ground rules apply).
   the guard walks; no list, no tolerance).
 - Exception lists in `tests/data/*.txt` only shrink: a test fails when an
   entry is no longer needed. Fixing an entry = deleting its line.
+- T9's status word: every line of `quality*.txt`, `glyph-lint*.txt` and
+  `hint-zones*.txt` opens its reason with `designed` (the designer's
+  verdict: the form as meant), `accepted` (a known fault tolerated: sub-pixel,
+  a trade-off) or `candidate` (not judged yet; `update_test_data.py` gives
+  new lines this word). A verdict turns the word, in place. `scripts/status.py
+  --long` counts the open ones per style and kind; `test_status_words` holds
+  every line to a word.
 - A small cap drawn to its capital's distinctive stroke profile may carry
   `org.myiadidot.caseReference` (currently ɣ.sc → Ɣ in the two italics).
   The reference must be its actual Unicode capital. Stroke diagnostics

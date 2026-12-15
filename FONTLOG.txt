@@ -26,6 +26,23 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 T9: a status word on every line of the review lists (TODO 6)
+  - Each line of tests/data/quality*.txt, glyph-lint*.txt and
+    hint-zones*.txt (1026) now opens its reason with designed, accepted
+    or candidate (docs/claude/tests.md). Filled from the records: a
+    line's own dated verdict; a parent's or base's line it follows
+    (families.py); and the Bold's and Bold Italic's long tails, judged
+    family by family (the Bold through 2026-12-08, the Bold Italic
+    2026-12-10), for their lines no newer than that. Nothing was
+    judged anew: a line with no recorded verdict stays a candidate.
+  - Open (scripts/status.py --long): quality Regular 80 (kink 29,
+    smooth 26, zone 18, ...), Italic 157 (zone 65, stroke 47, slant 37,
+    ...), Bold 2, Bold Italic 5; glyph-lint 37 (stubs mostly);
+    hint-zones 13. Among them the Italic's W diagonals and the i/j dot
+    gaps; ξ and 7 carry the 2026-12-15 verdict.
+  - update_test_data.py gives new lines of these lists "candidate";
+    tests/test_quality.py::test_status_words holds every line to a word.
+
 2026-12-15 The Italic's и.sc and в.loclBGR: inner stem sides on their lines (TODO 4, 3a)
   - и.sc: the diagonal's joins sat 5 units inside the stems' inner
     lines (kinks 6.2 degrees at 273,92 and 4.9 at 932,938); both put on
