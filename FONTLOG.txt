@@ -26,6 +26,41 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 The Regular's curl balls and joins: Ƙ ⱳ ƴ ƴ.sc (TODO 4, Regular)
+  - The corners where the ball meets the ring (Ƙ 1329,1111 3.2 degrees,
+    ⱳ 1591,714 4.7) were thought to be balls from before derive.curl put
+    the ball on the edge's normal (2026-11-24 entry). Ƙ and ⱳ re-derived
+    on a scratch copy keep them: a circle in a circular ring, the corner is
+    the union's where the two touch. Mended in place
+    (scripts/mend_curl_balls.py, a record): handles put in line, the
+    shorter (about 10 units, 2-3 degrees off once rounded) on the whole-unit
+    point on the longer's line.
+  - ƴ: the arm's inner edge pinched from 54 to 47 units into the curl,
+    a 10.9-degree corner at 857,909 that no list held (a corner beside
+    short segments, as noted 2026-11-24): one line from 407,-408 at the
+    arm's 70.9 degrees, meeting the ring's inner circle where it is
+    tangent (863,906). Its two quality.txt kinks and the stem-lines
+    offset 806,741 gone.
+  - ƴ.sc (enlarged from Ƴ): a 14-unit stub at 963,969 made an 18.3-degree
+    notch, unlisted: dropped, the join put in line; the outer edge's
+    1.7-degree kink at 889,971 made one line (its quality.txt line gone).
+    ƙ.sc's base Ƙ changed by a unit on a handle: checked (no corner at
+    its ball) and its builtFrom accepted.
+  - The Bold followed in ƴ ƴ.sc (its ƴ's 12-degree corner at the curl and
+    2.5-degree kinks gone, ƴ.sc's 3-degree corners; its quality-Bold line
+    gone; sheet proofs/2026-12/bold-curl-balls-2026-12-15.pdf). The Bold
+    ƴ, emboldened whole from the Regular's (BOLD_KEEP_WHOLE), then mended
+    by hand at the designer's word (the main stroke's left side not
+    straight): below the crotch the edge stood near upright and met the
+    thick arm in a 13.6-degree corner at 438,94, now one curve from the
+    stroke's line onto the arm's, turning one way as the Bold y's; above
+    it a 0.5-degree bend at 806,757 dropped, one line to the curl, the
+    curl's handle on it. Marked drawn (proofs/2026-12/bold-y-hook-stroke-
+    2026-12-15.pdf, approved; mend_curl_balls.py on the Bold).
+  - Sheet proofs/2026-12/regular-curl-balls-2026-12-15.pdf, approved; the
+    four glyphs accepted. Left: ⱳ.sc's 7-degree crumb at 1484,903-1485,908
+    and Ⱳ's 3-4 degree corners at 1931-1937,1223-1249 (unlisted).
+
 2026-12-15 The upright short f's neck kept round; the Italic short fs and Ɂ accepted (TODO 3a, left)
   - Italic f.short ff.short uni0241 accepted (accepted.py; sheet
     proofs/2026-12/italic-fshort-glottal-accept-2026-12-15.pdf): the

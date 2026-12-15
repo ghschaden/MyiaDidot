@@ -8,11 +8,10 @@
 			<point x="687" y="1039" type="line"/>
 			<point x="687" y="991" type="line"/>
 			<point x="531" y="990" type="line"/>
-			<point x="750" y="573" type="line"/>
-			<point x="957" y="982" type="line"/>
-			<point x="965" y="1000" type="line"/>
-			<point x="996" y="1060"/>
-			<point x="1068" y="1099"/>
+			<point x="750" y="572" type="line"/>
+			<point x="967" y="1000" type="line" smooth="yes"/>
+			<point x="997" y="1059"/>
+			<point x="1067" y="1099"/>
 			<point x="1143" y="1099" type="curve" smooth="yes"/>
 			<point x="1235" y="1099"/>
 			<point x="1383" y="1020"/>
@@ -33,10 +32,9 @@
 			<point x="1210" y="1044"/>
 			<point x="1143" y="1044" type="curve" smooth="yes"/>
 			<point x="1093" y="1044"/>
-			<point x="1057" y="1013"/>
-			<point x="1033" y="978" type="curve"/>
-			<point x="1031" y="961" type="line"/>
-			<point x="815" y="546" type="line"/>
+			<point x="1052" y="1016"/>
+			<point x="1032" y="977" type="curve" smooth="yes"/>
+			<point x="814" y="547" type="line"/>
 			<point x="816" y="50" type="line"/>
 			<point x="949" y="49" type="line"/>
 			<point x="949" y="1" type="line"/>
@@ -60,11 +58,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-12</string>
+				<string>2026-12-15</string>
 				<key>glyph</key>
-				<string>84206a07ab2b</string>
+				<string>d6b98ce8783a</string>
 				<key>review</key>
-				<string>proofs/2026-12/t12-mends-r5-2026-12-12.pdf</string>
+				<string>proofs/2026-12/bold-curl-balls-2026-12-15.pdf</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>

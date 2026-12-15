@@ -9,9 +9,8 @@
 			<point x="602" y="998" type="line"/>
 			<point x="437" y="998" type="line"/>
 			<point x="675" y="524" type="line"/>
-			<point x="889" y="971" type="line"/>
 			<point x="905" y="1002" type="line" smooth="yes"/>
-			<point x="934" y="1060"/>
+			<point x="933" y="1060"/>
 			<point x="1000" y="1099"/>
 			<point x="1073" y="1099" type="curve" smooth="yes"/>
 			<point x="1176" y="1099"/>
@@ -36,9 +35,8 @@
 			<point x="1126" y="1052"/>
 			<point x="1073" y="1052" type="curve" smooth="yes"/>
 			<point x="1025" y="1052"/>
-			<point x="989" y="1021"/>
+			<point x="985" y="1023"/>
 			<point x="965" y="983" type="curve"/>
-			<point x="963" y="969" type="line"/>
 			<point x="715" y="469" type="line"/>
 			<point x="715" y="42" type="line"/>
 			<point x="854" y="42" type="line"/>
@@ -60,6 +58,15 @@
 	<anchor name="Horn" x="1035" y="917"/>
 	<lib>
 		<dict>
+			<key>org.myiadidot.accepted</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-15</string>
+				<key>glyph</key>
+				<string>570c1c385169</string>
+				<key>review</key>
+				<string>proofs/2026-12/regular-curl-balls-2026-12-15.pdf</string>
+			</dict>
 			<key>org.myiadidot.builtFrom</key>
 			<dict>
 				<key>O</key>
