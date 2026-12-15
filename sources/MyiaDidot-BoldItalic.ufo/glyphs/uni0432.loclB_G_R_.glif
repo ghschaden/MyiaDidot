@@ -3,63 +3,63 @@
 	<advance width="1046"/>
 	<outline>
 		<contour>
-			<point x="331" y="1287" type="line"/>
-			<point x="403" y="1387"/>
-			<point x="507" y="1458"/>
-			<point x="638" y="1458" type="curve" smooth="yes"/>
-			<point x="803" y="1458"/>
-			<point x="909" y="1366"/>
-			<point x="916" y="1240" type="curve" smooth="yes"/>
-			<point x="923" y="1100"/>
-			<point x="809" y="960"/>
-			<point x="655" y="878" type="curve"/>
-			<point x="678" y="882"/>
-			<point x="700" y="884"/>
+			<point x="92" y="272" type="curve" smooth="yes"/>
+			<point x="92" y="340"/>
+			<point x="103" y="400"/>
+			<point x="124" y="480" type="curve" smooth="yes"/>
+			<point x="339" y="1295" type="line"/>
+			<point x="420" y="1396"/>
+			<point x="522" y="1458"/>
+			<point x="642" y="1458" type="curve" smooth="yes"/>
+			<point x="778" y="1458"/>
+			<point x="912" y="1382"/>
+			<point x="920" y="1240" type="curve" smooth="yes"/>
+			<point x="927" y="1102"/>
+			<point x="814" y="961"/>
+			<point x="660" y="878" type="curve"/>
+			<point x="681" y="882"/>
+			<point x="701" y="884"/>
 			<point x="723" y="884" type="curve" smooth="yes"/>
-			<point x="904" y="884"/>
-			<point x="1016" y="758"/>
-			<point x="1015" y="587" type="curve" smooth="yes"/>
-			<point x="1017" y="385"/>
-			<point x="843" y="74"/>
-			<point x="605" y="9" type="curve" smooth="yes"/>
+			<point x="899" y="884"/>
+			<point x="1016" y="759"/>
+			<point x="1016" y="587" type="curve" smooth="yes"/>
+			<point x="1016" y="380"/>
+			<point x="840" y="72"/>
+			<point x="606" y="9" type="curve" smooth="yes"/>
 			<point x="557" y="-4"/>
-			<point x="476" y="-15"/>
+			<point x="474" y="-15"/>
 			<point x="415" y="-15" type="curve" smooth="yes"/>
-			<point x="235" y="-15"/>
-			<point x="88" y="91"/>
-			<point x="88" y="285" type="curve" smooth="yes"/>
-			<point x="88" y="320"/>
-			<point x="88" y="345"/>
-			<point x="92" y="360" type="curve" smooth="yes"/>
+			<point x="228" y="-15"/>
+			<point x="92" y="95"/>
 		</contour>
 		<contour>
 			<point x="441" y="31" type="curve" smooth="yes"/>
-			<point x="566" y="31"/>
-			<point x="590" y="118"/>
+			<point x="543" y="31"/>
+			<point x="572" y="78"/>
 			<point x="646" y="242" type="curve" smooth="yes"/>
-			<point x="725" y="418"/>
-			<point x="769" y="551"/>
-			<point x="768" y="740" type="curve" smooth="yes"/>
-			<point x="768" y="803"/>
-			<point x="763" y="829"/>
-			<point x="704" y="829" type="curve" smooth="yes"/>
+			<point x="725" y="416"/>
+			<point x="768" y="537"/>
+			<point x="768" y="734" type="curve" smooth="yes"/>
+			<point x="768" y="804"/>
+			<point x="762" y="829"/>
+			<point x="705" y="829" type="curve" smooth="yes"/>
 			<point x="440" y="829"/>
-			<point x="335" y="302"/>
+			<point x="335" y="303"/>
 			<point x="335" y="141" type="curve" smooth="yes"/>
-			<point x="335" y="57"/>
-			<point x="359" y="31"/>
+			<point x="335" y="61"/>
+			<point x="361" y="31"/>
 		</contour>
 		<contour>
 			<point x="515" y="933" type="line"/>
-			<point x="570" y="937"/>
-			<point x="632" y="947"/>
-			<point x="667" y="969" type="curve"/>
-			<point x="706" y="1037"/>
-			<point x="725" y="1119"/>
-			<point x="722" y="1181" type="curve" smooth="yes"/>
-			<point x="719" y="1241"/>
-			<point x="691" y="1318"/>
-			<point x="624" y="1342" type="curve"/>
+			<point x="571" y="936"/>
+			<point x="635" y="946"/>
+			<point x="670" y="968" type="curve"/>
+			<point x="710" y="1037"/>
+			<point x="728" y="1121"/>
+			<point x="726" y="1181" type="curve" smooth="yes"/>
+			<point x="723" y="1243"/>
+			<point x="693" y="1320"/>
+			<point x="624" y="1344" type="curve"/>
 		</contour>
 	</outline>
 	<anchor name="DotBelow" x="429" y="-20"/>
@@ -73,23 +73,14 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-08</string>
+				<string>2026-12-15</string>
 				<key>glyph</key>
-				<string>9b3f89f083ab</string>
+				<string>1ca94179ae47</string>
 				<key>review</key>
-				<string>proofs/2026-12/bolditalic-letter-family-mends-2026-12-08.pdf</string>
+				<string>proofs/2026-12/ve-bgr-italics-2026-12-15.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
-			<key>org.myiadidot.drawn</key>
-			<dict>
-				<key>date</key>
-				<string>2026-12-08</string>
-				<key>source</key>
-				<string>a71e2c442a8a</string>
-				<key>why</key>
-				<string>Bold Italic letter family judged: wobbles, extremes and edges mended by hand (Xi bar brackets, symmetric cross, split stripes, section from the Italic outline offset)</string>
-			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>

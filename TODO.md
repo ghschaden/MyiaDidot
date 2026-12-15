@@ -19,7 +19,7 @@ Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/dat
        - Kept listed by the designer's call: the Italic ʀ's and ꞵ.sc's extremes (their Bold Italic followers broke when mended).
 4. [ ] **Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)**:
        - **Regular:** through (2026-12-15, FONTLOG: the last operation lines judged; the Bold's superior serifs `ʷ ʸ ʰ ⁿ` parted the same day).
-       - **Italic and Bold Italic `в.loclBGR`** (2026-12-13): b's rounded foot shows its stem leaning 0.259 against b's 0.269 (the β top's stem ends 7.7 left of b's line at 1287; stem-lines bend 22.2 at 147,480, listed); the Bold Italic's drawn в.loclBGR is stale (its Italic changed) and keeps b's old corner at the foot: round it as the Bold Italic b, re-mark.
+       - **Left of the italics' `в.loclBGR`** (done 2026-12-15, FONTLOG): possible follow-up, the stem's inner side narrows about 8 units toward the loop (0.242 against b's 0.264).
        - **Italic:** (`ƥ` done 2026-12-13 with `ɓ`'s hook, FONTLOG) re-check remaining open `quality-Italic.txt` lines (`recipe` 8, `letter` 7, `kept` 6, `smallcap` 14, `marks` 3: `ɰ Ɽ Ʈ ɖ ɱ ʝ ɧ`).
        - **Bold:** reviewed 2026-12-13 on `proofs/2026-12/bold-list-regular-vs-bold-2026-12-13.pdf`: all approved or mended (`ɮ ʒ` lozenge and lower curve, `₴` bars, `f.short` kept); nothing left.
        - **Bold Italic:** `bar` leftovers (`ꟈ` 11° wobble, `ү` 2.4° smooth, `ᵽ` 3° wobble — re-check after `p` redraw); remaining minor curvature joins (`ϡ.sc`, `Ⱳ`, `ɍ.sc`, contrast-change joins).
