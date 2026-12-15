@@ -26,6 +26,34 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 TODO 6: the lint and hint-zone lines judged; ʑ, ᵵ and ď mended
+  - The designer's verdicts on the last candidate lines: glyph-lint 35
+    (proofs/2026-12/review-candidates-lint-2026-12-15.pdf, each spot also
+    close up: the stubs are serif corners and joins, approved) and hint
+    zones 13 (review-candidates-hint-zones-2026-12-15.pdf: each line at
+    up to three of the text sizes where it is off, rasterised beside its
+    zone's reference glyph; approved). No candidate line is left in any
+    list (scripts/status.py --long).
+  - ʑ (Italic): the loop's counter met the baseline stroke along the
+    upright tail's straight edge, in a corner; the recipe's knobs left it
+    (loop radii, the tail moved, the curl turned further), so redrawn by
+    hand: the left side round in one curve into the counter's bottom
+    (scripts/mend_6_italic_z_loop.py, drawn, provenance kept).
+  - ᵵ (both italics): as ᵱ, T12's 40 more of tilde all on its left end
+    (the Italic took the Regular's recipe); the Italic's own recipe 20|20,
+    the Bold Italic's 40 on the right for its heavier stem: 351 | 353 and
+    386 | 384 from the stem's centre (371 | 333, 426 | 344). The Bold
+    Italic's new readings (the left end's curvature jump as the Bold's,
+    the stroke rows now crossing the tilde) recorded as designed.
+  - ď (both bolds): the caron, a SPECIAL composite's carried over from
+    the sources while the d grew, touched the Bold's d (gap 3, the lint
+    notch) and stood 34 from the Bold Italic's; moved to the sources' white
+    (72, 114), the advances widened by 69 and 80
+    (scripts/mend_6_dcaron.py, drawn). Sheet lint-followups-2026-12-15.pdf.
+  - Shaping baselines of the italics and the bolds: ď's advance, the
+    kerning before ᵵ and the marks on the Bold Italic's ᵵ (reports
+    reviewed). Acceptances renewed for ʑ and both ᵵ.
+
 2026-12-15 TODO 6: the Italic's quality lines judged; ʋ.sc, ћ and ᵱ mended
   - The designer's verdicts on the Italic's 155 candidate quality lines,
     sorted into clusters on three sheets

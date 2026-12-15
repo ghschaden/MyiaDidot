@@ -672,6 +672,8 @@ ITALIC_BOLD_RECIPES = {
     "ᵽ": ("bar", "p", ("x", None, "all", (120, 100), 64)),
     "ɫ": ("midtilde", "l", ("x", None, None, 60)),
     "ᵱ": ("midtilde", "p", ("x", "desc", None, 16, 44)),  # the T12 60 split 44|16, the tilde centred on the heavier stem (designer 2026-12-15)
+    # ᵵ: on the heavier stem the Italic's 20|20 still stood 42 left; all 40 on the right
+    "ᵵ": ("midtilde", "t", ("x", None, None, 40, 0)),
     # ǥ: the Italic's bar on the Bold Italic's g, its right end 40 further
     # out (110, the Italic's 70: "extend a bit to the right", the designer
     # 2026-11-26); 56 thick, as the Italic's recipe scaled gave it

@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="dcaron" format="2">
 	<unicode hex="010F"/>
-	<advance width="1323"/>
+	<advance width="1392"/>
 	<outline>
-		<component base="caroncommaaccent" xOffset="956"/>
+		<component base="caroncommaaccent" xOffset="1025"/>
 		<component base="d"/>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-15</string>
+				<key>source</key>
+				<string>6d8b8cd5a23c</string>
+				<key>why</key>
+				<string>the caron at its source style's gap from the d (scripts/mend_6_dcaron.py; designer 2026-12-15)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

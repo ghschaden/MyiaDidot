@@ -755,6 +755,9 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # the stem (chosen 2026-11-09 from drafts at 0-80)
                   "ɫ": ("midtilde", "l", ("x", None, None, 60)),
                   "ᵱ": ("midtilde", "p", ("x", "desc", None, 30, 30)),  # the T12 60 split, the tilde centred on the stem (designer 2026-12-15)
+                  # ᵵ: the Regular's 40 more on the left end only (T12) set the tilde
+                  # left of the slanted stem; split (designer 2026-12-15)
+                  "ᵵ": ("midtilde", "t", ("x", None, None, 20, 20)),
                   "ᵶ": ("midtilde", "z", ("x", None, None, 60, 60)),
                   "ɡ": ("alias", "g", None), "ɥ": ("turn", "h", "x"),
                   "ɑ": ("alias", "a", None),

@@ -1,8 +1,8 @@
 # Known scripts/quality/hint_zones.py (CFF) findings (cff glyph:zone sizes); fixing one = deleting its line.
 cff germandbls.sc:top1060 20     # designed 2026-12-14: hint zones follow the lighter small caps (TODO 3a; designer approved 2026-12-15)
-cff oe.sc:top1060 25             # candidate small caps' overshoot 20 over the zone (2026-11-20): their tops and bottoms moved with it
+cff oe.sc:top1060 25             # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-hint-zones-2026-12-15.pdf): small caps' overshoot 20 over the zone (2026-11-20): their tops and bottoms moved with it
 cff u1D510:bot-27 9              # accepted 2026-11-19, phase 6 step C: overshoots set to the Regular's (lowercase -16, capitals -28/1462), ascenders 1495; sub-pixel (0.08-0.44 px) CFF rows and nu's tip accepted
-cff u1D516:top1462 6             # candidate 2026-11-19, phase 6 step C: the Italic's overshoots and ascenders set to the Regular's (round capitals 1462, lowercase -15, ascenders 1495), the tail installed from proofs/2026-11/italic-long-c-tail-2
+cff u1D516:top1462 6             # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-hint-zones-2026-12-15.pdf): 2026-11-19, phase 6 step C: the Italic's overshoots and ascenders set to the Regular's (round capitals 1462, lowercase -15, ascenders 1495), the tail installed from proofs/2026-11/italic-long-c-tail-2
 cff uni027A:bot0 4               # accepted 2026-11-30 ɺ's ascender on ɹ's stem (Graft): its foot 0.08 px under the baseline at 26-29 ppem, sub-pixel
 cff uni044A:top884 1             # accepted retention accepted 2026-10-26: ъ flag 0.172 px above x at 8 ppem
-cff uni1E9E:top1462 23           # candidate 2026-11-19, phase 6 step C: the Italic's overshoots and ascenders set to the Regular's (round capitals 1462, lowercase -15, ascenders 1495), the tail installed from proofs/2026-11/italic-long-c-tail-2
+cff uni1E9E:top1462 23           # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-hint-zones-2026-12-15.pdf): 2026-11-19, phase 6 step C: the Italic's overshoots and ascenders set to the Regular's (round capitals 1462, lowercase -15, ascenders 1495), the tail installed from proofs/2026-11/italic-long-c-tail-2

@@ -1,5 +1,5 @@
 # Known scripts/quality/hint_zones.py (CFF) findings (cff glyph:zone sizes); fixing one = deleting its line.
-cff OE:top1462 19                # candidate 2026-11-26 Bold Italic rejoin guard measured densely; 178 glyphs moved
-cff lcaron:top1495 10            # candidate 2026-12-11 Bold Italic C3 long-downstroke trim (proofs/2026-12/bi-longstems-followers-2026-12-11.pdf)
-cff oe.sc:top1060 15             # candidate small caps' overshoot 20 over the zone (2026-11-20): their tops and bottoms moved with it
-cff uni0463:top884 1             # candidate 2026-11-19, phase 6 step C: the Italic's overshoots and ascenders set to the Regular's (round capitals 1462, lowercase -15, ascenders 1495), the tail installed from proofs/2026-11/italic-long-c-tail-2
+cff OE:top1462 19                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-hint-zones-2026-12-15.pdf): 2026-11-26 Bold Italic rejoin guard measured densely; 178 glyphs moved
+cff lcaron:top1495 10            # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-hint-zones-2026-12-15.pdf): 2026-12-11 Bold Italic C3 long-downstroke trim (proofs/2026-12/bi-longstems-followers-2026-12-11.pdf)
+cff oe.sc:top1060 15             # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-hint-zones-2026-12-15.pdf): small caps' overshoot 20 over the zone (2026-11-20): their tops and bottoms moved with it
+cff uni0463:top884 1             # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-hint-zones-2026-12-15.pdf): 2026-11-19, phase 6 step C: the Italic's overshoots and ascenders set to the Regular's (round capitals 1462, lowercase -15, ascenders 1495), the tail installed from proofs/2026-11/italic-long-c-tail-2
