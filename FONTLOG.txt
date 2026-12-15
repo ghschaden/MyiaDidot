@@ -26,6 +26,26 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 ₹ redrawn in the Regular: top bar, R's leg (TODO 4, Regular)
+  - ₹'s step (the middle bar's end 70 units past the bowl) was to judge;
+    beside Charis, Libertinus, EB Garamond and Libre Bodoni the designer
+    asked instead for the references' construction: a straight top bar
+    parallel to the middle one (the bowl hangs from it; the top was the
+    bowl's own arc), the leg like R's (it hangs from the bowl's lower
+    hairline, turns down into a stem of R's leg width, 208, and ends in
+    R's tail; it was a straight diagonal 55 below the baseline), the
+    three left ends on one line (150), all three strokes 64. The bowl and
+    the middle bar are kept, so the step stays (the references' too),
+    judged fine. scripts/rupee_top_bar.py. The bowl's curve runs into the
+    leg with no flat piece between (the Bold tilted one 2 degrees).
+    The Italic, Bold and Bold Italic follow by themselves; the bolds' ₹
+    a little wider for the tail (advance Bold 1382 -> 1389, Bold Italic
+    1392 -> 1401: 3054 strings of each digest, nothing else moved). The
+    Bold's tail has the Bold R's 5.1x extreme jump (same radii), listed
+    as R's. The Italic and Bold Italic ₹ re-accepted. Sheets
+    proofs/2026-12/rupee-redraw-regular-2026-12-15.pdf (approved),
+    rupee-redraw-styles-2026-12-15.pdf.
+
 2026-12-15 The Regular's Ɣ Ɩ tops on O's overshoot; ɢ ʛ Ɑ steps judged (TODO 4, Regular)
   - Ɣ Ɩ (kept derived glyphs, enlarged from ɣ ɩ) stopped short of the
     round capital top: Ɣ's horns at 1425 (γ's sit on the lowercase
