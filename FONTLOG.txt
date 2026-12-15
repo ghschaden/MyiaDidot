@@ -26,6 +26,21 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 The weight outliers and the Bold Italic's leftovers kept as drawn (TODO 4)
+  - The Regular's design lines on stroke weight (families.py `verdict`:
+    Ɣ ζ ξ τ ϑ ς ϛ γ ϝ ϟ ϡ π δ ι ρ ϱ ℵ ℶ ℓ э є, the clicks ǀ ǁ ǂ, s.sc
+    x.sc ɤ.sc, the old-style and lining figures among them), put beside
+    the references on proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf:
+    the designer keeps them as they are. 43 lines carry the dated
+    verdict (four had one already); the Italic and the Bold follow them
+    as parent lines.
+  - The Italic's outliers of the 2026-12-01 reweight ((b) Ɣ ʐ z ẞ Ɲ ŋ.sc,
+    (c) ʂ Ҳ ʄ ɉ ɟ ʝ n.sc ʁ and the small caps x w v z): kept too, 15
+    lines dated (the rest had verdicts). No reweight batch follows.
+  - Bold Italic: ꟈ's and ᵽ's wobbles are gone since the redraw of p;
+    ү Ө (approved 2026-12-10/11), ϡ.sc Ⱳ ɍ.sc (3a and the curvature
+    lists) judged before; ɨ's 2.2-degree smooth at 195,364 approved.
+
 2026-12-15 The Italic's own quality lines judged: all approved as drawn (TODO 4)
   - The Italic's own families from scripts/quality/families.py (recipe,
     kept, marks, letter; smallcap judged in 3a): 19 glyphs, 25 lines,
@@ -9915,6 +9930,26 @@ From "Open tasks before Phase 9", 3a (done 2026-12-15):
       proofs/2026-12/3a-text-beside-uprights-2026-12-15.pdf): the text
       sheet at 10-18 pt beside the uprights and the Bold Italic's
       lowercase against the Bold approved by the designer.
+
+From "Open tasks before Phase 9", 4, Bold Italic and Cross-style (done 2026-12-15):
+
+       - **Bold Italic:** `bar` leftovers (`ꟈ` 11° wobble, `ү` 2.4° smooth, `ᵽ` 3° wobble — re-check after `p` redraw); remaining minor curvature joins (`ϡ.sc`, `Ⱳ`, `ɍ.sc`, contrast-change joins).
+       - **Cross-style:** remaining weight-to-reference outliers (`(b)` beyond `weight_thick`, `(c)` generated reweights, clicks `ǀ ǁ ǂ`). (The `drawn.stale` audit is done in all three styles, 2026-12-13, FONTLOG.)
+
+From TODO.md's weights to the references (done 2026-12-15, kept as drawn):
+
+- [x] Left of the weights to the references' range (two batches done
+      2026-12-01, FONTLOG; the measure in build/logs/stroke-refs-*.tsv):
+      (b) beyond weight_thick (|amount| 80 or more, as δ): Regular Ɣ ζ ξ
+      τ ϑ ς ϛ γ э є ℵ, Italic Ɣ ʐ ƹ z ẞ ℵ Ɲ ŋ.sc: by eye, a measure reading
+      the wrong stroke or a letter to redraw. (c) Generated, a reweight in
+      the UFO undone by the generators: Regular x.sc s.sc g.sc
+      (smallcaps), Italic ʂ Ҳ Ʒ ʄ I 0 ɉ ɟ ʝ n.sc ʁ and the drafts x.sc w.sc
+      v.sc z.sc: each in its recipe or fit; қ follows к. For the
+      designer: ǀ ǁ ǂ (-18 left them 90 against the bar's 108 they are
+      built from: if the clicks are dark, the bar `|` is the place), and
+      the drawn glyphs that did not follow (drawn.stale: the Bold's Ɩ Ϟ Ɠ,
+      the Italic's Σ G ϖ Ϟ ϟ).
 
 Acknowledgements
 ----------------

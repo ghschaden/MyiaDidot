@@ -22,8 +22,8 @@ Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/dat
        - **Left of the italics' `в.loclBGR`** (done 2026-12-15, FONTLOG): possible follow-up, the stem's inner side narrows about 8 units toward the loop (0.242 against b's 0.264).
        - **Italic:** through (2026-12-15, FONTLOG: the own families' 25 lines approved as drawn; `smallcap` judged in 3a).
        - **Bold:** reviewed 2026-12-13 on `proofs/2026-12/bold-list-regular-vs-bold-2026-12-13.pdf`: all approved or mended (`ɮ ʒ` lozenge and lower curve, `₴` bars, `f.short` kept); nothing left.
-       - **Bold Italic:** `bar` leftovers (`ꟈ` 11° wobble, `ү` 2.4° smooth, `ᵽ` 3° wobble — re-check after `p` redraw); remaining minor curvature joins (`ϡ.sc`, `Ⱳ`, `ɍ.sc`, contrast-change joins).
-       - **Cross-style:** remaining weight-to-reference outliers (`(b)` beyond `weight_thick`, `(c)` generated reweights, clicks `ǀ ǁ ǂ`). (The `drawn.stale` audit is done in all three styles, 2026-12-13, FONTLOG.)
+       - **Bold Italic** and **cross-style weight outliers:** through (2026-12-15, FONTLOG: kept as drawn by the designer).
+       - (The `drawn.stale` audit is done in all three styles, 2026-12-13, FONTLOG.)
 5. [x] **T7: Retire finished repair scripts** (done 2026-12-13, FONTLOG): `y_dot` and `test_y_dot` retired (no output change, `make reproduce` clean). Left of T7: `r_hook.finish_shoulders`, `cyrillic_signs`, `sc_clearance`, `sc_feet` each still serve undrawn targets; they go with the last of them (table under Tooling track).
 6. [ ] **T9 & quality-list housekeeping**:
        - Add status words (`designed`, `accepted`, `candidate`) to `tests/data/quality-*.txt` + `scripts/status.py`, and dated verdicts for remaining design entries (`W` diagonals, `i`/`j` dot gaps, `ξ`, `7`, and already-reviewed Phase 6–8 items) so only true candidates remain before Phase 9.
@@ -309,18 +309,6 @@ Model: Opus for the comparison and family faults, Sonnet for the lists.
       measure their stems; ratios and heights are design), the turned and
       enlarged forms (ɥ ɯ ɹ, ɴ ɦ.sc). Singles: ʝ ƛ (a diagonal across j,
       λ), ǂ (the click's bars).
-- [ ] Left of the weights to the references' range (two batches done
-      2026-12-01, FONTLOG; the measure in build/logs/stroke-refs-*.tsv):
-      (b) beyond weight_thick (|amount| 80 or more, as δ): Regular Ɣ ζ ξ
-      τ ϑ ς ϛ γ э є ℵ, Italic Ɣ ʐ ƹ z ẞ ℵ Ɲ ŋ.sc: by eye, a measure reading
-      the wrong stroke or a letter to redraw. (c) Generated, a reweight in
-      the UFO undone by the generators: Regular x.sc s.sc g.sc
-      (smallcaps), Italic ʂ Ҳ Ʒ ʄ I 0 ɉ ɟ ʝ n.sc ʁ and the drafts x.sc w.sc
-      v.sc z.sc: each in its recipe or fit; қ follows к. For the
-      designer: ǀ ǁ ǂ (-18 left them 90 against the bar's 108 they are
-      built from: if the clicks are dark, the bar `|` is the place), and
-      the drawn glyphs that did not follow (drawn.stale: the Bold's Ɩ Ϟ Ɠ,
-      the Italic's Σ G ϖ Ϟ ϟ).
 - [ ] A needle detector for glyph_lint (an on-curve point whose two
       neighbours leave it within 8 degrees, both arms over 15 units): it
       found the Bold Italic's њ (mended 2026-12-01) and ҳ's crack; the
