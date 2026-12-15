@@ -14,6 +14,7 @@ in numbers. Pages are made with rsvg-convert and joined with pdfunite.
 import argparse
 import subprocess
 import tempfile
+from html import escape
 from pathlib import Path
 
 import ufoLib2
@@ -26,7 +27,7 @@ H = (Y1 - Y0) * SCALE
 GAP, LABEL, ROWGAP = 24, 150, 40
 
 
-def cell(font, name, x, y, lines, X0, X1):
+def cell(font, name, x, y, lines, X0, X1, marks=()):
     W = (X1 - X0) * SCALE
     p = SVGPathPen(font)
     font[name].draw(p)
@@ -41,7 +42,11 @@ def cell(font, name, x, y, lines, X0, X1):
     for ly in (b[1], b[3]):
         g.append(f'<line x1="{X0}" x2="{X1}" y1="{ly}" y2="{ly}" stroke="#d33" stroke-width="3" '
                  f'stroke-dasharray="14 10"/>')
-    g.append(f'<path d="{p.getCommands()}" fill="#000"/></g>')
+    g.append(f'<path d="{p.getCommands()}" fill="#000"/>')
+    for mx, my in marks:  # red arrow from lower left onto the spot
+        g.append(f'<path d="M{mx - 150},{my - 150} L{mx - 12},{my - 12} M{mx - 12},{my - 60} L{mx - 12},{my - 12} '
+                 f'L{mx - 60},{my - 12}" fill="none" stroke="#e00" stroke-width="10"/>')
+    g.append('</g>')
     g.append(f'<text x="6" y="14" font-family="sans-serif" font-size="11" fill="#d33">'
              f'bottom {b[1]:.0f}  top {b[3]:.0f}  adv {font[name].width}</text></svg>')
     return "\n".join(g)
@@ -80,12 +85,20 @@ def main():
     ap.add_argument("--asc", type=int, default=1434)
     ap.add_argument("--per-page", type=int, default=3)
     ap.add_argument("--names", nargs=2, default=("old", "new"))
+    ap.add_argument("--marks", help='file of lines "GLYPH x,y [x,y ...] [# note]": red arrows in the new cell, the note below')
     a = ap.parse_args()
     old, new = ufoLib2.Font.open(a.old), ufoLib2.Font.open(a.new)
     cmap = {chr(u): g.name for g in new for u in g.unicodes}
     names = [cmap.get(t, t) for t in a.glyphs.split()]
     names = [n for n in names if n in new and n in old]
     lines = (0, a.xheight, a.zone, a.asc)
+    marks, notes = {}, {}
+    for ln in Path(a.marks).read_text().splitlines() if a.marks else ():
+        head, _, note = ln.partition("#")
+        if head.split():
+            n, *pts = head.split()
+            marks.setdefault(n, []).extend(tuple(map(float, q.split(","))) for q in pts)
+            notes[n] = (notes.get(n, "") + " " + note.strip()).strip()
     width = LABEL + 2 * max((e[1] - e[0]) for e in (extent(old, new, n) for n in names)) * SCALE + GAP + 20
     tmp = Path(tempfile.mkdtemp())
     pages = []
@@ -103,7 +116,10 @@ def main():
             W = (X1 - X0) * SCALE
             out.append(label(new, name, y))
             out.append(cell(old, name, LABEL, y, lines, X0, X1))
-            out.append(cell(new, name, LABEL + W + GAP, y, lines, X0, X1))
+            out.append(cell(new, name, LABEL + W + GAP, y, lines, X0, X1, marks.get(name, ())))
+            if name in notes:
+                out.append(f'<text x="{LABEL}" y="{y + H + 16}" font-family="sans-serif" font-size="12" '
+                           f'fill="#e00">{escape(notes[name])}</text>')
         out.append("</svg>")
         svg = tmp / f"p{pi:04d}.svg"
         svg.write_text("\n".join(out))

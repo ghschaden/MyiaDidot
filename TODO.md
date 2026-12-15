@@ -20,7 +20,7 @@ Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/dat
 4. [ ] **Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)**:
        - **Regular:** through (2026-12-15, FONTLOG: the last operation lines judged; the Bold's superior serifs `ʷ ʸ ʰ ⁿ` parted the same day).
        - **Left of the italics' `в.loclBGR`** (done 2026-12-15, FONTLOG): possible follow-up, the stem's inner side narrows about 8 units toward the loop (0.242 against b's 0.264).
-       - **Italic:** (`ƥ` done 2026-12-13 with `ɓ`'s hook, FONTLOG) re-check remaining open `quality-Italic.txt` lines (`recipe` 8, `letter` 7, `kept` 6, `smallcap` 14, `marks` 3: `ɰ Ɽ Ʈ ɖ ɱ ʝ ɧ`).
+       - **Italic:** through (2026-12-15, FONTLOG: the own families' 25 lines approved as drawn; `smallcap` judged in 3a).
        - **Bold:** reviewed 2026-12-13 on `proofs/2026-12/bold-list-regular-vs-bold-2026-12-13.pdf`: all approved or mended (`ɮ ʒ` lozenge and lower curve, `₴` bars, `f.short` kept); nothing left.
        - **Bold Italic:** `bar` leftovers (`ꟈ` 11° wobble, `ү` 2.4° smooth, `ᵽ` 3° wobble — re-check after `p` redraw); remaining minor curvature joins (`ϡ.sc`, `Ⱳ`, `ɍ.sc`, contrast-change joins).
        - **Cross-style:** remaining weight-to-reference outliers (`(b)` beyond `weight_thick`, `(c)` generated reweights, clicks `ǀ ǁ ǂ`). (The `drawn.stale` audit is done in all three styles, 2026-12-13, FONTLOG.)

@@ -26,6 +26,15 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 The Italic's own quality lines judged: all approved as drawn (TODO 4)
+  - The Italic's own families from scripts/quality/families.py (recipe,
+    kept, marks, letter; smallcap judged in 3a): 19 glyphs, 25 lines,
+    ƙ ƭ ɮ Ɬ ƹ Ⱦ ɾ ʃ ʛ Hook λ.sc ʀ.sc ę.sc ƹ.sc ʝ.sc hook U+0359
+    ᾶ's iota ‰, put beside the Regular on
+    proofs/2026-12/italic-own-lines-2026-12-15.pdf with red arrows at
+    each finding (scripts/pair_sheet.py --marks, new). All approved by
+    the designer; each line now carries the dated verdict.
+
 2026-12-15 The italics' в.loclBGR: the stem on b's line, the Bold Italic's from its generator (TODO 4)
   - Italic: β's loop was cut flat at 1290 about 8 units outside b's
     stem, and the outline's clean-up merged the step into one line from
