@@ -72,7 +72,7 @@ uni0196 stroke 1                 # stroke weights against the kind's (scripts/qu
 uni01C0 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 108 against 164 (0.66, lighter)
 uni01C1 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 108 against 164 (0.66, lighter)
 uni01C2 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 108 against 164 (0.66, lighter)
-uni01E5 step 4                   # 2026-10-27 step check added (checks.py step): a candidate to review: 108,-368 42 units aside; 66,-312 53 units aside; 932,-312 47 units aside; 979,-368 66 units aside
+uni01E5 step 4                   # reviewed 2026-12-15 by the designer, fine as it is (the bar's overhang, by recipe; proofs/2026-12/regular-bar-superior-steps-2026-12-15.pdf): 2026-10-27 step check added (checks.py step): a candidate to review: 108,-368 42 units aside; 66,-312 53 units aside; 932,-312 47 units aside; 979,-368 66 units aside
 uni01E5 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 137 against 164 (0.83, lighter)
 uni0248 zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 uni024C zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -16 from 0
@@ -102,8 +102,8 @@ uni028B zone 1                   # 2026-10-16 known at the start (quality checks
 uni0298 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 207 against 182 (1.14, darker)
 uni0298 zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -28 from 0
 uni029B step 1                   # reviewed 2026-12-15 by the designer, fine as it is (as the Bold 2026-12-07): 2026-11-08 ʛ at the x-height, made from ɠ.sc as ɢ from g.sc: ɢ's own findings (G's spur, curl slant): 701,304 67 units aside
-uni02B7 step 4                   # 2026-10-27 step check added (checks.py step): a candidate to review: 397,1113 69 units aside; 719,1113 67 units aside; 833,1113 60 units aside; 91,1113 69 units aside
-uni02B8 step 2                   # 2026-10-27 step check added (checks.py step): a candidate to review: 91,1113 69 units aside; 438,1113 63 units aside
+uni02B7 step 4                   # reviewed 2026-12-15 by the designer, fine as it is (serif overhangs; the Bold's fused tops parted the same day): 2026-10-27 step check added (checks.py step): a candidate to review: 397,1113 69 units aside; 719,1113 67 units aside; 833,1113 60 units aside; 91,1113 69 units aside
+uni02B8 step 2                   # reviewed 2026-12-15 by the designer, fine as it is (serif overhangs; the Bold's fused tops parted the same day): 2026-10-27 step check added (checks.py step): a candidate to review: 91,1113 69 units aside; 438,1113 63 units aside
 uni0359 smooth 4                 # 2026-10-16 known at the start (quality checks added): -522,-247 2.9 degrees; -358,-247 2.9 degrees; -358,-417 2.9 degrees; -522,-417 2.9 degrees
 uni037F zone 1                   # accepted case counterpart additions: bottom -18 from 0
 uni03D7.sc kink 1                # 2026-11-24 the Regular's attach family mended (scripts/regular_attach.py): 677,541 1.9 degrees

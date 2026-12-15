@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 The Bold's superiors: facing top serifs kept apart; the Regular's operations through (TODO 4)
+  - The Regular's last operation lines judged by the designer, fine as
+    they are: ǥ's bar steps (its overhang, by recipe) and ʷ ʸ's serif
+    steps (serif overhangs). Sheet
+    proofs/2026-12/regular-bar-superior-steps-2026-12-15.pdf. The
+    Regular's part of TODO 4 is through.
+  - On that sheet the designer asked for the Bold's ʷ ʸ tops not to
+    touch: emboldened, their facing serifs had fused into one bar over
+    a closed counter. keep_gaps (make_bold) never shortened a serif
+    below 80 units of overhang, and the superiors' are 63-69, so it gave
+    up; it now takes the glyph's scale: small glyphs keep at least
+    SMALL_SERIF_FLOOR (40) and a counter's white is GAP_MIN_WHITE times
+    the scale (ʷ's middle V is 117 wide in the Bold). ʷ opens 33 and 46
+    units, ʰ ⁿ lose the pinhole their fused serifs closed; nothing else
+    in the Bold moves (a whole run compared). ʸ is drawn (its pocket,
+    2026-12-08): its tops parted by hand at 363-426, where the generator
+    puts the gap, and re-marked. Sheet
+    proofs/2026-12/bold-superior-serif-gaps-2026-12-15.pdf, approved.
+
 2026-12-15 The Regular's ezh family: ball joins made smooth (TODO 4, Regular)
   - The `ezh` operation's lines: where the ball meets the inner curve,
     Ʒ Ƹ had a 5.9 degree kink and a 2.2 degree smooth, ʒ ƹ 3.9 and 4.8,

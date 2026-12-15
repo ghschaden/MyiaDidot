@@ -176,7 +176,7 @@ B4 keeps the Regular's own share of ball to stem, B3 as tried went
 past the Regular's width, B2 would mean respacing the Bold).
 `make_bold.keep_gaps`, after `part_serifs` and only where that parted
 nothing, the upright Bold only; the two share `serif_pairs`. Constants
-`GAP_SHARE` 0.9, `GAP_AT` 221, `GAP_MIN_WHITE` 120, `GAP_STEP` 4.
+`GAP_SHARE` 0.9, `GAP_AT` 221, `GAP_MIN_WHITE` 120, `GAP_STEP` 4. Small glyphs (superiors, sc < 1; 2026-12-15) measure `GAP_MIN_WHITE` at their scale and keep at least `SMALL_SERIF_FLOOR` 40 of serif overhang (80 at full size).
 
 - 122 glyphs. Straight stems (n m h H and their kind): the inner tips 20
   or 24 font units shorter each, nothing else moved.

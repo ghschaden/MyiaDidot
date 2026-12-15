@@ -33,7 +33,13 @@
 			<point x="102" y="1105" type="line"/>
 			<point x="32" y="1105" type="line"/>
 			<point x="32" y="1149" type="line"/>
-			<point x="400" y="1149" type="line"/>
+			<point x="363" y="1149" type="line"/>
+			<point x="363" y="1105" type="line"/>
+			<point x="297" y="1105" type="line"/>
+			<point x="400" y="835" type="line"/>
+			<point x="486" y="1105" type="line"/>
+			<point x="426" y="1105" type="line"/>
+			<point x="426" y="1149" type="line"/>
 			<point x="660" y="1149" type="line"/>
 			<point x="660" y="1105" type="line"/>
 			<point x="556" y="1105" type="line"/>
@@ -44,24 +50,17 @@
 			<point x="100" y="300"/>
 			<point x="5" y="332"/>
 		</contour>
-		<contour>
-			<point x="400" y="1105" type="line"/>
-			<point x="379" y="1105" type="line"/>
-			<point x="297" y="1105" type="line"/>
-			<point x="400" y="835" type="line"/>
-			<point x="486" y="1105" type="line"/>
-		</contour>
 	</outline>
 	<lib>
 		<dict>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-08</string>
+				<string>2026-12-15</string>
 				<key>source</key>
 				<string>e238e9de87dc</string>
 				<key>why</key>
-				<string>pocket under the ball redrawn as a clean curve into the tail, no spur</string>
+				<string>pocket under the ball redrawn as a clean curve into the tail, no spur (2026-12-08); the top serifs parted at 363-426, as keep_gaps parts ʷ (the designer, 2026-12-15)</string>
 			</dict>
 		</dict>
 	</lib>

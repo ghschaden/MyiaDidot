@@ -117,10 +117,11 @@ uni028B zone 1                   # 2026-10-16 known at the start (quality checks
 uni0298 zone 1                   # reviewed 2026-12-08 by the designer, as the Regular draws it: 2026-10-16 known at the start (quality checks added): bottom -28 from 0
 uni029B step 1                   # reviewed 2026-12-07 by the designer, fine as it is: 2026-11-08 ʛ at the x-height, made from ɠ.sc as ɢ from g.sc: ɢ's own findings (G's spur, curl slant): 708,301 62 units aside
 uni029D width 1                  # ʝ's width 1.33 of the Regular's: the Bold's crossing stroke leaves 325 right of the stem as Ʝ's (Regular's 206), designed: 1.33 of the Regular's, usually 1.08
+uni02B0 step 2                   # 2026-12-15 the Bold's superior top serifs parted (keep_gaps at the superiors' scale; ʸ by hand), approved by the designer (proofs/2026-12/bold-superior-serif-gaps-2026-12-15.pdf): serif overhangs as t
 uni02B0 wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 347,1033 4 degrees
 uni02B2 width 1                  # 2026-10-16 known at the start (quality checks added): 1.30 of the Regular's, usually 1.09
-uni02B7 step 1                   # reviewed 2026-12-07 by the designer, serif corners fine (checks.py step): 108,1105 70 units aside
-uni02B8 step 1                   # reviewed 2026-12-07 by the designer, serif corners fine (checks.py step): 102,1105 70 units aside
+uni02B7 step 4                   # 2026-12-15 the Bold's superior top serifs parted (keep_gaps at the superiors' scale; ʸ by hand), approved by the designer (proofs/2026-12/bold-superior-serif-gaps-2026-12-15.pdf): serif overhangs as t
+uni02B8 step 3                   # 2026-12-15 the Bold's superior top serifs parted (keep_gaps at the superiors' scale; ʸ by hand), approved by the designer (proofs/2026-12/bold-superior-serif-gaps-2026-12-15.pdf): serif overhangs as t
 uni02BD width 1                  # 2026-10-16 known at the start (quality checks added): 1.25 of the Regular's, usually 1.09
 uni02C8 width 1                  # 2026-10-16 known at the start (quality checks added): 1.34 of the Regular's, usually 1.09
 uni02CC width 1                  # 2026-10-16 known at the start (quality checks added): 1.34 of the Regular's, usually 1.09
@@ -168,6 +169,7 @@ uni1E97 accent 1                 # 2026-11-14 the batch of composed letters (the
 uni1E9E zone 2                   # 2026-10-16 known at the start (quality checks added): bottom -17 from 0; top +15 from 1434
 uni2032 width 1                  # 2026-10-16 known at the start (quality checks added): 1.23 of the Regular's, usually 1.09
 uni2071 width 1                  # 2026-10-16 known at the start (quality checks added): 1.29 of the Regular's, usually 1.09
+uni207F step 2                   # 2026-12-15 the Bold's superior top serifs parted (keep_gaps at the superiors' scale; ʸ by hand), approved by the designer (proofs/2026-12/bold-superior-serif-gaps-2026-12-15.pdf): serif overhangs as t
 uni207F wobble 1                 # 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 353,1033 4 degrees
 uni20BF step 6                   # reviewed 2026-12-07 by the designer: the ticks meet the B's hairline bars as in the Regular, straight bars 64 wide (BOLD_RECIPES): 628,59 69 units aside; 692,128 69 units aside; 868,65 63 units aside; 932,128 43 units aside; 932,1340 40 units aside; 868,1300 66 units aside
 uni2113 extreme 1                # 2026-10-26 curves split at the extremes a slant moves (derive.with_extremes): 463,152 15 units past (560,667 gone 2026-12-09)

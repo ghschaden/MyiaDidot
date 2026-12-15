@@ -578,6 +578,7 @@ GAP_AT = 221  # units into the letter from the serifs' edge where that white is 
 GAP_AT_SHALLOW = 120  # fallback height for shallow V counters (x, uni04B3) whose vertex lies closer than GAP_AT
 GAP_MIN_WHITE = 120  # a white narrower than this between the strokes is no counter
 GAP_STEP = 4
+SMALL_SERIF_FLOOR = 40  # serif overhang keep_gaps leaves a superior (ʷ ʰ ⁿ: 63-78 in the Regular; the designer, 2026-12-15)
 
 
 def _ink(p, box):
@@ -764,7 +765,7 @@ def _pair_overhang(src, ta, tb):
     return min(ovs)
 
 
-def keep_gaps(wide, bold, make):
+def keep_gaps(wide, bold, make, sc=1.0):
     """bold (wide emboldened by make) with the gaps between facing serifs
     kept in proportion (the upright Bold; docs/claude/bold.md, B1, approved
     2026-11-11; extended 2026-12-04 for fused facing serifs, shifted gaps,
@@ -773,11 +774,13 @@ def keep_gaps(wide, bold, make):
     GAP_AT_SHALLOW for shallow V counters) is below GAP_SHARE of the source's
     — including pairs that fused solid (g_bold == 0) — each deficient pair is
     shortened independently in steps of GAP_STEP until all meet target, while
-    leaving at least 80 u of source serif overhang so small superscript serifs
-    (ʰ ʷ ʸ ⁿ) are never shortened into stem steps.  Returns (glyph, pairs)."""
+    leaving at least 80 u of source serif overhang (SMALL_SERIF_FLOOR in the
+    small glyphs, sc < 1, whose white is measured at their scale) so
+    superscript serifs (ʰ ʷ ʸ ⁿ) are never shortened into stem steps.  Returns (glyph, pairs)."""
     src = ufoLib2.objects.Glyph()
     wide.replay(src.getPen())
     sp, bp = _simple_path(src), _simple_path(bold)
+    floor, min_white = (80 if sc >= 1 else SMALL_SERIF_FLOOR), GAP_MIN_WHITE * sc
     todo = []
     for pair in serif_pairs(src):
         ta, tb, mid, gap, band, _, above = pair
@@ -786,10 +789,10 @@ def keep_gaps(wide, bold, make):
         y, side = (band[0], 1) if above else (band[1], -1)
         at = GAP_AT
         w_src, w_bold = _white(sp, mid, y + side * at), _white(bp, mid, y + side * at)
-        if not (w_src >= max(GAP_MIN_WHITE, gap) and w_bold >= GAP_MIN_WHITE):
+        if not (w_src >= max(min_white, gap) and w_bold >= min_white):
             at = GAP_AT_SHALLOW
             w_src, w_bold = _white(sp, mid, y + side * at), _white(bp, mid, y + side * at)
-            if not (w_src >= max(GAP_MIN_WHITE, gap) and w_bold >= GAP_MIN_WHITE):
+            if not (w_src >= max(min_white, gap) and w_bold >= min_white):
                 continue
         g_bold = _gap_near(bp, mid, y + side * 6, gap * 0.6 + 60)
         target = GAP_SHARE * gap / w_src
@@ -798,7 +801,7 @@ def keep_gaps(wide, bold, make):
     if not todo:
         return bold, 0
     steps = [0] * len(todo)
-    max_steps = [min(int(t[5]) - 12, int(_pair_overhang(src, t[0], t[1])) - 80) for t in todo]
+    max_steps = [min(int(t[5]) - 12, int(_pair_overhang(src, t[0], t[1]) - floor)) for t in todo]
     out = bold
     for _ in range(30):
         op = _simple_path(out)
@@ -2053,7 +2056,7 @@ def main():
                     if n:
                         parted.append(g.name)
                     else:
-                        bold, n = keep_gaps(wide, bold, make)
+                        bold, n = keep_gaps(wide, bold, make, sc)
                         if n:
                             gapped.append(g.name)
                     if g.name not in by_weight and g.name not in SLASHED and slit(bold, regular[g.name], regular):
@@ -2065,7 +2068,7 @@ def main():
                             if n:
                                 parted.append(g.name)
                             else:
-                                bold, n = keep_gaps(wide, bold, make)
+                                bold, n = keep_gaps(wide, bold, make, sc)
                                 if n:
                                     gapped.append(g.name)
                 else:
@@ -2080,7 +2083,7 @@ def main():
                     if n:
                         parted.append(g.name)
                     elif not italic:
-                        bold, n = keep_gaps(wide, bold, make)
+                        bold, n = keep_gaps(wide, bold, make, sc)
                         if n:
                             gapped.append(g.name)
                 refit = (italic_counter if italic else oval) if g.name in (ITALIC_OVALS if italic else OVALS) else None
