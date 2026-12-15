@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 Italics: 3a closed, the italics' small caps judged in text (TODO 3a)
+  - The text sheet (proofs/2026-12/3a-text-beside-uprights-2026-12-15.pdf;
+    running text with lowercase, capitals, small-cap runs and small-cap
+    figures at 10, 12, 14 and 18 pt, the Regular above the Italic, the
+    Bold above the Bold Italic) approved by the designer: the italics'
+    small caps and the Bold Italic's lowercase beside the Bold stay as
+    they are.
+  - Colour (ink per glyph box, median; small caps/lowercase): Regular
+    0.93, Italic 1.02, Bold 0.87, Bold Italic 0.93; the Bold Italic's
+    lowercase 0.424 against the Bold's 0.442 (4 % lighter), the Italic's
+    0.298 against the Regular's 0.324 (8 %).
+  - 3a moved to the appendix of finished steps; left of it in TODO.md:
+    the Italic f.short ff.short uni0241 to accept again, the Italic
+    и.sc's recess (possible), the Italic ʀ ꞵ.sc extremes kept listed.
+  No UFO or generator changes.
+
 2026-12-15 Italics: 3a batches D and E, the last recorded small-cap entries mended (TODO 3a, in part)
   - Italic ɑ.sc: the stem ran into its serifs with steps of 67 (top) and
     44 units (foot); the bowl now joins the stem's face 77 and 73 units
@@ -9699,6 +9715,20 @@ From "Open tasks before Phase 9", 4a (declined 2026-12-13):
       the right leg parallel to the stem (0.44 against 0.28; ŋ, Charis and
       Libertinus parallel). Tried three ways on a scratch Italic and set in
       text; the designer kept today's leaning legs (ChangeLog, the same day).
+
+From "Open tasks before Phase 9", 3a (done 2026-12-15):
+
+- [x] **the italics' small caps too dark** (the designer, 2026-12-13; mostly done 2026-12-14, FONTLOG): the stem measure fixed (h.sc 191 -> 170), m n u v w x y z drafted again (v w n y kept from the 2026-12-09 hand-mended forms, lightened), o.sc q.sc 17 u lighter, BI x.sc gain 1.6 -> 1.0; small caps against the lowercase Italic 0.93 -> 0.88, Bold Italic 0.88 -> 0.85 (Regular 0.80, Bold 0.78). Left of 3a:
+    - **Recorded in the lists**: triaged by the designer 2026-12-15 (`proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf`): 53 approved and relabelled; all MEND entries done in batches A-E (FONTLOG 2026-12-15). Left listed by the designer's call: the Italic ʀ's and ꞵ.sc's extremes (their Bold Italic followers broke). Possible follow-up: the Italic и.sc's inner stem sides recess 4-6 units where the diagonal enters (the Bold Italic's 14-18 mended).
+    - 131 Italic and 107 Bold Italic glyphs lost their `accepted` mark (changed, unreviewed): look at them on a sheet and accept again (`accepted.py`). Italic done 2026-12-14 (129 small caps accepted; `f.short ff.short uni0241` still unaccepted, not small caps); Bold Italic done 2026-12-15 (115 accepted, `proofs/2026-12/bi-sc-accept-2026-12-15.pdf`). The designer's five Bold Italic faults (`ƴ.sc ʀ ʁ ʙ э.sc`) mended and accepted 2026-12-15 (FONTLOG).
+    - **Done 2026-12-14 (FONTLOG):** n.sc from N in both italics (Bold Italic diagonal +12), s.sc lighter and rounder (Italic drawn; Bold Italic stroked from it 3 degrees further forward), Bold Italic c.sc g.sc t.sc lighter, d.sc's knee, and the followers ꟈ.sc ʛ ƈ.sc mended.
+    - **Done 2026-12-14 (FONTLOG): the Bold Italic's small caps lighter**, stroke gain 0.8 (`ITALIC_BOLD_SC_GAIN`; stems 275 -> 254, small caps/lowercase 0.96 -> 0.93 by `dark.py`, the Bold 0.87), i.sc 0.9, t.sc thinner; 39 drawn small caps released, 15 kept and lightened by their thick strokes, ʁ released. The Italic's own small caps (1.02 by the same measure, Regular 0.93) kept as they are: approved by the designer 2026-12-14, and its 129 small caps accepted again (`accepted.py`).
+    - **Closed 2026-12-14, not adopted: thinning the italics' hairlines** (to bring the italic small caps to the uprights' 0.93/0.87 of the lowercase's colour). All three ways tried on scratch, written up in `scripts/thin_hairlines.py` (kept untracked as a record, the designer's wish): every node -16 broke the finished letters (extremes, curvature, stem lines, test_redraw), straight hairlines only bought a quarter, the Bold Italic's small-cap hairline gain is only 2-3 units. Their colour against the lowercase is structural (italic lowercase lighter than the Regular's, italic small caps as dark as the Regular's); open design question for after phase 9 whether the italic small caps should be lighter throughout, stems included. Sheets: `proofs/2026-12/hairline-trial-text-2026-12-14.pdf`, `hairline-16-proof-2026-12-14.pdf`.
+    - Then judge a text sheet at 10-18 pt beside the Bold, and look again at the Bold Italic's lowercase against the Bold.
+      Done 2026-12-15 (ChangeLog, the same day;
+      proofs/2026-12/3a-text-beside-uprights-2026-12-15.pdf): the text
+      sheet at 10-18 pt beside the uprights and the Bold Italic's
+      lowercase against the Bold approved by the designer.
 
 Acknowledgements
 ----------------
