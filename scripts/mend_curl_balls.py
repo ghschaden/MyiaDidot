@@ -81,7 +81,49 @@ def bold(path):
     f.save()
 
 
+def w_joins(path):
+    """Ⱳ and ⱳ.sc (the second run, 2026-12-15): the ring's inner curve went on
+    by a 5-7 unit line and a short curve (3-7 deg corners) into the arm's inner
+    edge; both dropped, the curve run straight onto that edge, its handle on it.
+    The edge moves under 2 units at its top and stays at the arm's 73.7 deg."""
+    f = ufoLib2.Font.open(path)
+    edits = (("uni2C72", (1939, 1256), [(1937, 1249), (1935, 1240), (1933, 1232), (1931, 1223)]),
+             ("uni2C73.sc", (1485, 908), [(1484, 903), (1482, 897), (1481, 891), (1479, 884)]))
+    if f.info.styleName == "Bold":  # the Bold's Ⱳ, made again by the recipe from the Bold W, has the same crumb: marked drawn
+        edits = (("uni2C72", (2049, 1258), [(2046, 1249), (2044, 1241), (2042, 1232), (2040, 1223)]),)
+    for name, end, old in edits:
+        c = f[name].contours[0]
+        i = xy(c).index(end)
+        assert xy(c)[i + 1:i + 5] == old, (name, xy(c)[i + 1:i + 5])
+        del c.points[i + 1:i + 5]
+        smooth_joins.align(f[name], *end, r=2)
+    f.save()
+
+
+def v_ball(path):
+    """ʋ's ball (drawn 2026-10-27; the designer, 2026-12-15): a circle (486,706 r 78)
+    with crumbs where it meets the strokes. Below, 550,661-547,655 (8 deg): the
+    quarter 564,706-486,628 drawn again as one circular arc. Inside, 410,727 and a
+    crumb to 418,742 (14 and 12 deg): the arc from 408,706 run on to 417,742, where
+    the circle's tangent is the hairline's 62.7 deg, and the hairline leaves it smooth."""
+    from ufoLib2.objects import Point
+    f = ufoLib2.Font.open(path)
+    g = f["uni028B"]
+    c = g.contours[0]
+    assert xy(c)[22:41] == [(564, 706), (564, 689), (559, 674), (550, 661), (549, 659), (549, 657), (547, 655),
+                            (532, 639), (510, 628), (486, 628), (443, 628), (408, 663), (408, 706), (408, 713),
+                            (409, 720), (410, 727), (412, 732), (414, 737), (418, 742)]
+    c.points[34:41] = [Point(408, 706, "curve", smooth=True), Point(408, 718), Point(411, 731),
+                       Point(417, 742, "curve", smooth=True)]
+    c.points[23:31] = [Point(564, 663), Point(529, 628)]
+    smooth_joins.align(g, 417, 742, r=2)
+    f.save()
+
+
 def main(path):
+    part = {"w": w_joins, "v": v_ball}.get(sys.argv[2] if len(sys.argv) > 2 else None)
+    if part:
+        return part(path)
     if "Bold" in str(path):
         return bold(path)
     f = ufoLib2.Font.open(path)
