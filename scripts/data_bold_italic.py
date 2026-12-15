@@ -1141,7 +1141,11 @@ ITALIC_ANCHOR_NUDGE = {("u", "Horn"): 45, ("e", "Dotaccent"): 93, ("z", "Dotacce
                        # and the letters made of e and z, which took the
                        # Italic's anchor with them (ɘ turned: the other way)
                        ("uni0258", "Dotaccent"): -94, ("uni0291", "Dotaccent"): 94,
-                       ("uni0435", "Dotaccent"): 93, ("uni1D76", "Dotaccent"): 94}
+                       ("uni0435", "Dotaccent"): 93, ("uni1D76", "Dotaccent"): 94,
+                       # ḩ.sc: the cedilla's top centred in the gap between
+                       # h.sc's foot serifs (446-572) as in the other styles;
+                       # at 521 it met the right serif (a ledge, 2026-12-15)
+                       ("h.sc", "Bottom"): -11}
 # Bold Italic optical-pair corrections from the pinned-reference spacing
 # comparison (scripts/quality/pairs.py). Values are final Bold Italic kern
 # values in font units; they are applied after the source kerning is scaled

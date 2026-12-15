@@ -62,8 +62,11 @@
 			<point x="347" y="179"/>
 			<point x="340" y="172"/>
 			<point x="333" y="147" type="curve" smooth="yes"/>
-			<point x="321" y="104"/>
-			<point x="325" y="55"/>
+			<point x="330" y="136"/>
+			<point x="328" y="125"/>
+			<point x="328" y="114" type="curve" smooth="yes"/>
+			<point x="328" y="82"/>
+			<point x="345" y="55"/>
 			<point x="405" y="55" type="curve" smooth="yes"/>
 			<point x="460" y="55" type="line"/>
 			<point x="449" y="0" type="line"/>
@@ -81,11 +84,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-14</string>
+				<string>2026-12-15</string>
 				<key>glyph</key>
-				<string>e6f46af8affd</string>
+				<string>405d5520ac6f</string>
 				<key>review</key>
-				<string>the designer, 2026-12-14: Italic small caps approved (proofs/2026-12/sc-mixed-text-2026-12-14.pdf)</string>
+				<string>the designer, 2026-12-15: TODO 3a batch A approved (proofs/2026-12/3a-batchA-2026-12-15.pdf)</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-15</string>
+				<key>source</key>
+				<string>d254298904ba</string>
+				<key>why</key>
+				<string>extreme node added at the curve's extreme (TODO 3a batch A); outline unchanged</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>
