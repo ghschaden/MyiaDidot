@@ -1,6 +1,6 @@
 # Plan to the 0.900 release and after
 
-Next: T7 is done (2026-12-13); Phase 8, Phase 2 Regular kerning & sidebearings, Phase 5 remaining Italic glyphs + `Ψ Υ Ѵ` ball alignment, and T12 (`reference_sides.py`) are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **6. T9 & quality-list housekeeping** (item 4 done 2026-12-15).
+Next: T7 is done (2026-12-13); Phase 8, Phase 2 Regular kerning & sidebearings, Phase 5 remaining Italic glyphs + `Ψ Υ Ѵ` ball alignment, and T12 (`reference_sides.py`) are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **6. the open review lines**: the designer's verdicts on the `candidate` lines (T9's status word done 2026-12-15).
 
 ## Open tasks before Phase 9
 
@@ -18,8 +18,8 @@ Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/dat
        - Kept listed by the designer's call: the Italic ʀ's and ꞵ.sc's extremes (their Bold Italic followers broke when mended).
 4. [x] **Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)** (done 2026-12-15, FONTLOG: all styles and cross-style through; the italics' `в.loclBGR` and `и.sc` stems mended).
 5. [x] **T7: Retire finished repair scripts** (done 2026-12-13, FONTLOG): `y_dot` and `test_y_dot` retired (no output change, `make reproduce` clean). Left of T7: `r_hook.finish_shoulders`, `cyrillic_signs`, `sc_clearance`, `sc_feet` each still serve undrawn targets; they go with the last of them (table under Tooling track).
-6. [ ] **T9 & quality-list housekeeping**:
-       - Add status words (`designed`, `accepted`, `candidate`) to `tests/data/quality-*.txt` + `scripts/status.py`, and dated verdicts for remaining design entries (`W` diagonals, `i`/`j` dot gaps, `ξ`, `7`, and already-reviewed Phase 6–8 items) so only true candidates remain before Phase 9.
+6. [ ] **Left of 6, the open review lines** (T9's status word done 2026-12-15, FONTLOG; `scripts/status.py --long` counts them):
+       - Dated verdicts from the designer for the `candidate` lines (quality Regular 80, Italic 157, Bold 2, Bold Italic 5; glyph-lint 37; hint zones 13), the Italic's `W` diagonals and the `i`/`j` dot gaps among them; a verdict turns the word in place (`designed`/`accepted`), a mend deletes the line. Only true candidates should remain before Phase 9.
        - Optional pre-Phase-9 lint improvements: needle/S detector in `glyph_lint` and `<12 u` corner check in `checks.construction`.
 
 ### Completed Phase 7–8 archive note
@@ -161,11 +161,6 @@ alongside, each when the phase that needs it comes up.
       and tests of the styles the staged files touch), the full suite
       before push and in CI. Not before: today the hook is the only
       run that counts.
-- [ ] T9. A status word per line in `tests/data/quality-*.txt`,
-      `glyph-lint-*.txt`, `hint-zones*.txt` (about 2,100 entries):
-      `designed`, `accepted`, `candidate`, before the free-text reason;
-      `scripts/status.py` reports the open count per style and kind.
-      With phase 6's verdicts, which fill it in.
 - [ ] T10. The records in order (DEVELOPMENT.md's publication items,
       phase 10): FONT-DESIGN.md back to open tasks only (done 2026-11-15: 529 -> 96
       lines, the history in FONTLOG's appendix); the dated proofs (185) now in `proofs/2026-10/` and `proofs/2026-11/`

@@ -9987,6 +9987,17 @@ From TODO.md's weights to the references (done 2026-12-15, kept as drawn):
       the drawn glyphs that did not follow (drawn.stale: the Bold's Ɩ Ϟ Ɠ,
       the Italic's Σ G ϖ Ϟ ϟ).
 
+From "Open tasks before Phase 9", 6, and the Tooling track (T9 done 2026-12-15):
+
+6. [ ] **T9 & quality-list housekeeping**:
+       - Add status words (`designed`, `accepted`, `candidate`) to `tests/data/quality-*.txt` + `scripts/status.py`, and dated verdicts for remaining design entries (`W` diagonals, `i`/`j` dot gaps, `ξ`, `7`, and already-reviewed Phase 6–8 items) so only true candidates remain before Phase 9.
+       - Optional pre-Phase-9 lint improvements: needle/S detector in `glyph_lint` and `<12 u` corner check in `checks.construction`.
+- [x] T9. A status word per line in `tests/data/quality-*.txt`,
+      `glyph-lint-*.txt`, `hint-zones*.txt` (about 2,100 entries):
+      `designed`, `accepted`, `candidate`, before the free-text reason;
+      `scripts/status.py` reports the open count per style and kind.
+      With phase 6's verdicts, which fill it in.
+
 Acknowledgements
 ----------------
 
