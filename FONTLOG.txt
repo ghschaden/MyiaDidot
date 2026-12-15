@@ -26,6 +26,23 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 The Regular's Ɣ Ɩ tops on O's overshoot; ɢ ʛ Ɑ steps judged (TODO 4, Regular)
+  - Ɣ Ɩ (kept derived glyphs, enlarged from ɣ ɩ) stopped short of the
+    round capital top: Ɣ's horns at 1425 (γ's sit on the lowercase
+    overshoot, 900), Ɩ's flag at 1455; O reaches 1462. Each stretched
+    upright about its own bottom onto 1462 (Ɣ 2%, Ɩ 0.5%), recorded in
+    scripts/mend_enlarged_tops.py; the zone lines go (Regular and Bold),
+    Ɩ's stroke 0.71 -> 0.87. The Bold's Ɣ follows by itself (advance
+    1517 -> 1516, 3124 strings of its shaping digest); its drawn Ɩ by the
+    same stretch, re-marked drawn. Ɣ/ȉ kerning cleared 66 -> 80. The
+    italics make their own Ɣ Ɩ and are untouched. Sheet proofs/2026-12/
+    regular-enlarged-tops-2026-12-15.pdf, approved.
+    The Bold: proofs/2026-12/bold-enlarged-tops-2026-12-15.pdf; Ɩ
+    re-accepted; Ɣ's horn the same shape taller, its regenerated nodes
+    give a second, unseen curvature jump (6.8x at 357,1185), listed.
+  - ɢ ʛ Ɑ: their Regular step lines judged fine as they are, as the
+    Bold's of 2026-12-07 (the designer). ʋ's top +6 left as it is.
+
 2026-12-15 The Regular's curl joins Ⱳ ⱳ.sc and ʋ's ball (TODO 4, Regular)
   - Ⱳ ⱳ.sc: the ring's inner curve went on by a 5-7 unit line and a short
     curve into the arm's inner edge (3-4 degree corners at 1931-1937,
