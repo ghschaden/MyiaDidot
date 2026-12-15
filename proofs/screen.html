@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Phase 9's screen check: the hinted TTFs at 9-16 px in the four styles.
+     `make screen` copies this page and fonts/ttf/*.ttf into build/screen/;
+     copy that folder to Windows and open screen.html in Edge or Chrome
+     (DirectWrite) with display scaling at 100% and browser zoom at 100%. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Myia Didot screen check</title>
+<style>
+  /* own family name, so an installed Myia Didot is never used instead */
+  @font-face { font-family: "MD screen"; src: url("MyiaDidot-Regular.ttf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "MD screen"; src: url("MyiaDidot-Italic.ttf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "MD screen"; src: url("MyiaDidot-Bold.ttf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "MD screen"; src: url("MyiaDidot-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
+  body { margin: 16px; background: #fff; color: #000; font-family: system-ui, sans-serif; font-size: 13px; }
+  h2 { font-size: 15px; margin: 28px 0 6px; border-bottom: 1px solid #ccc; }
+  .row { display: flex; gap: 10px; align-items: baseline; white-space: nowrap; overflow: hidden; }
+  .px { width: 34px; flex: none; color: #888; font-size: 11px; text-align: right; }
+  .t { font-family: "MD screen"; }
+  .i { font-style: italic; } .b { font-weight: 700; }
+  .para { font-family: "MD screen"; max-width: 40em; white-space: normal; margin: 6px 0 14px 44px; }
+  #warn { color: #b00; }
+</style>
+</head>
+<body>
+<p>Display scaling and browser zoom must both be 100%: <span id="warn"></span></p>
+<div id="out"></div>
+<script>
+const zoom = window.devicePixelRatio;
+document.getElementById("warn").style.color = zoom === 1 ? "#070" : "#b00";
+document.getElementById("warn").textContent = zoom === 1 ? "ok (1 device pixel per px)" :
+  `NOT 100%: one px is ${zoom} device pixels, the sizes below are wrong`;
+const STYLES = [["Regular", ""], ["Italic", "i"], ["Bold", "b"], ["Bold Italic", "b i"]];
+const LINES = [
+  "abcdefghijklmnopqrstuvwxyz fi fl ffi ß æ œ ø ð þ",
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 &?!.,;:()[]",
+  "αβγδεζηθικλμνξοπρστυφχψω ΑΒΓΔΘΛΞΠΣΦΨΩ άέήίόύώ",
+  "абвгдеёжзийклмнопрстуфхцчшщъыьэюя АБВГДЖЗИЛПФЦЧШЩЭЮЯ",
+  "áàâäãåčďéěèêëíîïľňóôöõřšťúůüýžąęłńśźżőűğşı ÁÉÍÓÚČŠŽŁŐŰ",
+  "ạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ ơư Ơ Ư",
+  "minimum nonnumi hamburgefonstiv HAMBURGEFONSTIV 1234567890",
+];
+const PARA = {
+  "Latin": "Tous les êtres humains naissent libres et égaux en dignité et en droits. Alle Menschen sind frei und gleich an Würde und Rechten geboren. Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền.",
+  "Greek": "Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέπεια και τα δικαιώματα.",
+  "Cyrillic": "Все люди рождаются свободными и равными в своем достоинстве и правах.",
+};
+let html = "";
+for (const [name, cls] of STYLES) {
+  html += `<h2>${name}</h2>`;
+  for (const line of LINES)
+    for (let px = 9; px <= 16; px++)
+      html += `<div class="row"><span class="px">${px} px</span><span class="t ${cls}" style="font-size:${px}px">${line}</span></div>`;
+  for (const px of [11, 13, 16])
+    for (const [, text] of Object.entries(PARA))
+      html += `<div class="para ${cls}" style="font-size:${px}px">${text} <span style="color:#888;font-family:system-ui;font-size:10px">${px} px</span></div>`;
+}
+document.getElementById("out").innerHTML = html;
+</script>
+</body>
+</html>

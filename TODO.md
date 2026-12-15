@@ -666,6 +666,15 @@ Model: Sonnet and the agents; the reading is the designer's.
 
 Model: Sonnet.
 
+- [ ] Cyrillic й's breve: at text size (13-17 px, 9-10 pt) its ball ends
+      read as ӥ's two dots (Каждый ~ Каждыӥ; review 2026-12-16). Draw a
+      Cyrillic breve of its own, deeper with a visible middle, apart from
+      the Latin ă's; in the Regular, carried to the other styles.
+- [ ] To consider: ц щ (and their kind) with a straight spur tail as the
+      default and Theano's left-curled tail as an alternate (`hist` or a
+      stylistic set): at 9-10 pt the curl reads like an underline
+      (национального, цвета; review 2026-12-16). The Bold Э's top curl
+      looked at with it. A design choice, not a fault.
 - [ ] README: status paragraph, known limitations rewritten to what is
       true after the phases before it, download link.
 - [ ] DEVELOPMENT.md's publication items: contributor documentation,

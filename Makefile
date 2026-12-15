@@ -17,7 +17,7 @@ WOFF2 := $(patsubst sources/%.ufo,fonts/webfonts/%.woff2,$(UFOS))
 UFO_FILES = $$(shell find sources/$$*.ufo -type f)
 .SECONDARY:
 
-.PHONY: all setup oldstand test lint test-data fonts otf ttf webfonts release compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only only-check check-regular precommit
+.PHONY: screen all setup oldstand test lint test-data fonts otf ttf webfonts release compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only only-check check-regular precommit
 
 all: fonts
 
@@ -149,6 +149,12 @@ _proof: $(OTF) build/reference/TheanoDidot-Regular.otf
 	cd proofs && for t in proof smallcaps samples textpages specimen samples specimen; do \
 	    lualatex -halt-on-error -interaction=nonstopmode --output-directory=../build/proofs $$t.tex >/dev/null; done
 	@echo "proofs: build/proofs/{charset,charset-Italic,charset-Bold,charset-BoldItalic,proof,samples,textpages,text-sizes,text-sizes-blur,specimen,smallcaps,smallcaps-review,drafts-review}.pdf, *-review-{Italic,Bold,BoldItalic}.pdf"
+
+# Phase 9's screen check: copy build/screen/ to Windows, open screen.html
+screen: $(TTF)
+	@mkdir -p build/screen
+	cp proofs/screen.html $(TTF) build/screen/
+	@echo "screen check: build/screen/screen.html (copy the folder to Windows)"
 
 proof-svg: $(OTF)
 	$(PY) scripts/proof_svg.py $(OTF) --out build/proofs/ci
