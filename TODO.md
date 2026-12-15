@@ -15,7 +15,6 @@ Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/dat
 3. [x] **T12: Forms against the references (`scripts/quality/reference_sides.py`)** (done 2026-12-12, FONTLOG; `proofs/2026-12/t12-reference-sides-review-2026-12-12.pdf`, `t12-mends-{trial,r2,r3,r4,r5}-2026-12-12.pdf`):
        - Re-ran `reference_sides.py --sheet` across all four styles and resolved all 89 candidates with the designer (89 → 46: Regular 20 → 9, Italic 28 → 15, Bold 22 → 9, BoldItalic 19 → 13; 0 small caps): mended middle tildes (`ᵬ ᵭ ᵱ ɫ Ɫ ᵮ ᵰ ᵲ ᵳ ᵴ ᵵ`), Italic/BI retroflex tails (`ɖ ɭ ɳ` with continuous one-way Didot hooks), hooks & curls (`Ƴ Ɠ ƴ Ɲ ƈ`), and direct-curl belt loops (`ɬ Ɬ`); retired 5 `drawn` overrides (`Bold Ɠ ƈ`, `Italic Ɲ`, `BI Ɲ ɳ`); recorded dated design verdicts keeping `ƚ ⱦ ғ ʄ`, upright `ф`, and Italic `Δ`/`∆` (correcting the 2026-11-27 contrast note).
 3a. [ ] **Left of 3a, the italics' small caps** (3a done 2026-12-15, FONTLOG; to be taken up with item 4):
-       - Italic `f.short ff.short uni0241` still unaccepted (changed 2026-12-14, not small caps): look at them on a sheet and accept again (`accepted.py`).
        - Possible follow-up: the Italic и.sc's inner stem sides recess 4-6 units where the diagonal enters (the Bold Italic's 14-18 mended).
        - Kept listed by the designer's call: the Italic ʀ's and ꞵ.sc's extremes (their Bold Italic followers broke when mended).
 4. [ ] **Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)**:

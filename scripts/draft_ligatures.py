@@ -614,38 +614,145 @@ SHORT_F = (("f.short", "f"), ("ff.short", "ff"))
 
 def short_hook(font, name, s=SHORT_HOOK):
     """The contours of name (f, ff) as point lists [(x, y, type, smooth)]
-    with the last stem's hook shortened."""
+    with the last stem's hook shortened.
+
+    The hook (its top, ball and inner arc down to where the inner arc leaves
+    the stem's right edge) is scaled by s alike in x and y: about the
+    stem's right edge and the top, below the top hairline about the
+    hairline's inner edge, which keeps the hairline's thickness. The outer
+    arc, from where it leaves the stem's left edge to the top, is scaled
+    alike in x and y about the stem's left edge at the top, by the factor
+    that brings it to the hook's new top. Both arcs then keep f's
+    proportions and start higher on the stem, which runs straight that much
+    longer (2026-12-15, the designer: the hook scaled in x alone, about
+    points the neck's lower nodes did not follow, left the upper stem
+    unround). In ff, whose outer arc starts at the join with the first f's
+    hook, that join stays and the arc's handles follow the chord."""
     g = font[name]
     top = max(p.y for c in g.contours for p in c.points)
     xh = font.info.xHeight
     right = stems_at(font, name, (xh + top) / 2 - 150)[-1][1]
-
-    def hook(p):
-        return p.x > right + 1 and p.y > xh + 150
-
-    pts = [p for c in g.contours for p in c.points if hook(p)]
+    # the left edge just above the bar, below where the outer arc leaves it
+    left = stems_at(font, name, xh + 30)[-1][0]
+    pts = [p for c in g.contours for p in c.points if p.x > right + 1 and p.y > xh + 150]
     # the hairline at the top: its outer edge at the top, its inner edge
     # the highest level of the hook's points below it
     inner = max(p.y for p in pts if p.y < top - 10)
-    hair = top - inner
+
+    def t_hook(x, y):
+        x = right + (x - right) * s
+        if abs(y - inner) <= 2:
+            y = inner
+        elif y < inner:
+            # below the held hairline: scaled about it, or the neck's
+            # points (the Bold's, hair thin against the hook) pass it
+            y = inner - (inner - y) * s
+        else:
+            y = top - (top - y) * s
+        return x, y
+
     out = []
     for c in g.contours:
-        cc = []
-        for p in c.points:
-            x, y = p.x, p.y
-            if hook(p):
-                x = right + (p.x - right) * s
-                if abs(p.y - inner) <= 2:
-                    y = top - hair
-                elif p.y < inner:
-                    # below the held hairline: scaled about it, or the neck's
-                    # points (the Bold's, hair thin against the hook) pass it
-                    y = top - hair - (inner - p.y) * s
-                else:
-                    y = top - (top - p.y) * s
-            cc.append((round(x), round(y), p.type, p.smooth))
-        out.append(cc)
+        P = c.points
+        n = len(P)
+        xy = [(p.x, p.y) for p in P]
+        on = [i for i in range(n) if P[i].type is not None]
+        tops = [i for i in on if P[i].y >= top - 1 and P[i].x > right + 1]
+        if tops:
+            it = max(tops, key=lambda i: P[i].x)
+            k = on.index(it)
+
+            def run_ok(i, P=P):
+                return P[i].y > xh + 50 and P[i].x >= left - 2
+
+            # backward: the outer arc's nodes up to the top
+            outer = [it]
+            j = k
+            while run_ok(on[(j - 1) % len(on)]) and len(outer) < len(on):
+                j -= 1
+                outer.insert(0, on[j % len(on)])
+            # forward: the ball and the inner arc, to the node on the stem's right edge
+            fwd = []
+            j = k
+            while len(fwd) < len(on):
+                j += 1
+                i = on[j % len(on)]
+                if not run_ok(i):
+                    break
+                fwd.append(i)
+                if abs(P[i].x - right) <= 2:
+                    break
+            xt = P[it].x
+            new_xt = right + (xt - right) * s
+            # the hook proper: from the top through the inner arc
+            span = []
+            i = it
+            while True:
+                span.append(i)
+                if not fwd or i == fwd[-1]:
+                    break
+                i = (i + 1) % n
+            for i in span:
+                xy[i] = t_hook(P[i].x, P[i].y)
+            a = outer[0]
+            if abs(P[a].x - left) <= 2:
+                so = (new_xt - left) / (xt - left)
+                i = a
+                while i != it:
+                    xy[i] = (left + (P[i].x - left) * so, top - (top - P[i].y) * so)
+                    i = (i + 1) % n
+                # the top's handle into the ball on the outer arc's factor
+                # too, or the curvature jumps across the top (Bold 2.2x)
+                h = (it + 1) % n
+                if P[h].type is None:
+                    xy[h] = (new_xt + (P[h].x - xt) * so, top + (P[h].y - top) * so)
+            else:
+                # ff: the outer arc's start is the join; the segment from the
+                # node before the top keeps its handles' directions
+                a = outer[-2] if len(outer) > 1 else it
+                ax, ay = P[a].x, P[a].y
+                kk = (((new_xt - ax) ** 2 + (top - ay) ** 2) / ((xt - ax) ** 2 + (top - ay) ** 2)) ** 0.5
+                h1, h2 = (a + 1) % n, (it - 1) % n
+                if P[h1].type is None and P[h2].type is None:
+                    xy[h1] = (ax + (P[h1].x - ax) * kk, ay + (P[h1].y - ay) * kk)
+                    xy[h2] = (new_xt + (P[h2].x - xt) * kk, top + (P[h2].y - top) * kk)
+        cc = [[round(x), round(y), p.type, p.smooth] for (x, y), p in zip(xy, P)]
+        realign_smooth(cc)
+        out.append([tuple(q) for q in cc])
     return out
+
+
+def realign_smooth(cc):
+    """Smooth nodes between two handles kept smooth after rounding: the
+    shorter handle set on the whole-unit point nearest its length along the
+    longer's line (the ball's short handles, about 14 units, came out 3
+    degrees apart once scaled and rounded)."""
+    import math
+
+    n = len(cc)
+    for i, (x, y, t, sm) in enumerate(cc):
+        a, b = cc[(i - 1) % n], cc[(i + 1) % n]
+        if t is None or not sm or a[2] is not None or b[2] is not None:
+            continue
+        da, db = (a[0] - x, a[1] - y), (b[0] - x, b[1] - y)
+        la, lb = math.hypot(*da), math.hypot(*db)
+        if not la or not lb:
+            continue
+        short, (lx, ly), ls = (a, db, la) if la < lb else (b, da, lb)
+        ux, uy = -lx / math.hypot(lx, ly), -ly / math.hypot(lx, ly)
+        best = None
+        for ddx in range(-2, 3):
+            for ddy in range(-2, 3):
+                px, py = round(x + ux * ls) + ddx, round(y + uy * ls) + ddy
+                v = (px - x, py - y)
+                lv = math.hypot(*v)
+                if lv < 0.75 * ls or lv > 1.25 * ls:
+                    continue
+                err = abs(math.atan2(v[0] * uy - v[1] * ux, v[0] * ux + v[1] * uy))
+                if best is None or err < best[0]:
+                    best = (err, px, py)
+        if best:
+            short[0], short[1] = best[1], best[2]
 
 
 def put_short(font, name, src):

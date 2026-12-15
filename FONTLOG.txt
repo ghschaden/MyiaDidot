@@ -26,6 +26,33 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 The upright short f's neck kept round; the Italic short fs and Ɂ accepted (TODO 3a, left)
+  - Italic f.short ff.short uni0241 accepted (accepted.py; sheet
+    proofs/2026-12/italic-fshort-glottal-accept-2026-12-15.pdf): the
+    italic short fs are f and ff (ITALIC_ALIASES), Ɂ the Italic ʔ.
+  - The Regular's f.short looked unround in the upper stem (the designer):
+    draft_ligatures.short_hook scaled the hook about the stem's right edge
+    while the neck's lower nodes stayed, pinching the outer arc's shoulder
+    and leaving the inner arc tall and narrow. Now both arcs are scaled
+    alike in x and y (the outer about the stem's left edge at the top, the
+    inner about the hairline's inner edge) and leave the stem higher
+    (Regular: outer 954 -> 1083, inner 1056 -> 1219); the hook's reach
+    (638) and the top hairline are kept. In ff the join with the first f's
+    hook stays and the arc's handles follow the chord. Regular f.short
+    ff.short written anew (they also had the pre-December f's ball) and
+    accepted; the Bold's follow from its f (finish_f), accepted again.
+    Sheet proofs/2026-12/f-short-round-trial-2026-12-15.pdf, approved.
+    The ball's short handles (about 14 units) came out 3 degrees apart at
+    a smooth node once scaled and rounded (checks.py smooth): short_hook
+    now sets the shorter handle on the longer's line (realign_smooth;
+    1-2 units on handles only after the sheet). The top's handle into the
+    ball now takes the outer arc's factor too (the Bold's curvature jumped
+    2.2x across the top): the Bold f.short ff.short have no curvature jump
+    left, their two curvature-extremes-Bold lines (1.8x at the ball)
+    deleted (proofs/2026-12/f-short-top-handle-2026-12-15.pdf).
+  - Shaping: kern_clear's clearance of the short fs before ǐ ǰ ẗ ȉ: Regular
+    2-6 units tighter (6 strings), Bold 2 looser (4); digests accepted.
+
 2026-12-15 Italics: 3a closed, the italics' small caps judged in text (TODO 3a)
   - The text sheet (proofs/2026-12/3a-text-beside-uprights-2026-12-15.pdf;
     running text with lowercase, capitals, small-cap runs and small-cap
