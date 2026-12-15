@@ -26,6 +26,13 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-14 Italic small caps approved as they are (TODO 3a, in part)
+  - The designer approved the Italic's small caps at their present weight
+    (1.02 of the lowercase by dark.py, the Regular's 0.93): no further
+    lightening. 129 Italic small caps and IPA small capitals accepted again
+    (accepted.py; sheet proofs/2026-12/sc-mixed-text-2026-12-14.pdf).
+    Still unaccepted: f.short ff.short uni0241 (not small caps).
+
 2026-12-14 Bold Italic small caps lighter: stroke gain 0.8 (TODO 3a, in part)
   - The Bold Italic's small caps read dark beside its lowercase (the
     designer). make_bold strokes them from the Italic's with
