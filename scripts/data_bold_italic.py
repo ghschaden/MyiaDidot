@@ -671,7 +671,7 @@ ITALIC_BOLD_RECIPES = {
     # Noto; it crossed the stem under the baseline
     "ᵽ": ("bar", "p", ("x", None, "all", (120, 100), 64)),
     "ɫ": ("midtilde", "l", ("x", None, None, 60)),
-    "ᵱ": ("midtilde", "p", ("x", "desc", None, None, 60)),
+    "ᵱ": ("midtilde", "p", ("x", "desc", None, 16, 44)),  # the T12 60 split 44|16, the tilde centred on the heavier stem (designer 2026-12-15)
     # ǥ: the Italic's bar on the Bold Italic's g, its right end 40 further
     # out (110, the Italic's 70: "extend a bit to the right", the designer
     # 2026-11-26); 56 thick, as the Italic's recipe scaled gave it

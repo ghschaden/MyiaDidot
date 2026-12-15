@@ -754,7 +754,7 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # spine; both 60 longer they stand clear, visible, not in
                   # the stem (chosen 2026-11-09 from drafts at 0-80)
                   "ɫ": ("midtilde", "l", ("x", None, None, 60)),
-                  "ᵱ": ("midtilde", "p", ("x", "desc", None, None, 60)),
+                  "ᵱ": ("midtilde", "p", ("x", "desc", None, 30, 30)),  # the T12 60 split, the tilde centred on the stem (designer 2026-12-15)
                   "ᵶ": ("midtilde", "z", ("x", None, None, 60, 60)),
                   "ɡ": ("alias", "g", None), "ɥ": ("turn", "h", "x"),
                   "ɑ": ("alias", "a", None),

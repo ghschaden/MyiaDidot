@@ -26,6 +26,42 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 TODO 6: the Italic's quality lines judged; ʋ.sc, ћ and ᵱ mended
+  - The designer's verdicts on the Italic's 155 candidate quality lines,
+    sorted into clusters on three sheets
+    (proofs/2026-12/review-candidates-italic-{zone,stroke,slant}-2026-12-15.pdf):
+    zone (small-cap tops, the italic feet at -23, entry-stroke tops,
+    turned letters' hooks, capital arms and balls), stroke (Cyrillic
+    lowercase 0.82-0.89, the lighter and darker outliers), slant (n m u
+    and kin with the leaning leg kept 2026-12-13, the uncrossed W, the
+    rest) and the sheet's weight, accent, smooth and style lines: all
+    approved as drawn but three, now mended. Every quality line in the
+    four styles now carries a verdict.
+  - ʋ.sc (Italic): the left serif's top from 1044 to 1040, the right arm's
+    curl run up its stem's slope to the same height, the advance 1164 ->
+    1179; ћ (Italic): the stem's edges through the bar put on their lines
+    below it (the right 4.2 off, the left a short line at 0.18 against
+    0.27, a step above the bar). Both by scripts/mend_6_italic_zone.py,
+    marked drawn (ʋ.sc's provenance kept), sheet
+    italic-zone-mends-2026-12-15.pdf. The Bold Italic's ћ follows; its
+    drawn ʋ.sc, already level, re-marked against the new Italic.
+  - ᵱ (both italics): the tilde across the descender sat 30 left of the
+    stem's centre (overhangs 259 | 198; Bold Italic 242 | 193): T12's 60
+    more of length (2026-12-12) had gone to its left end only. Split in
+    the recipes (data_italic 30 | 30, data_bold_italic 44 | 16 for its
+    heavier stem): 227 | 231 and 218 | 214. Sheet
+    italic-p-tilde-2026-12-15.pdf. The generator's kerning before ᵱ eased
+    and the Bold Italic's marks on it moved 3 units with the ink. Its
+    stem's right edge below the tilde, a unit off p's line after the union
+    (a 2.5-2.8 offset at every split tried), put on it by hand
+    (scripts/mend_6_bi_p_tilde.py, marked drawn); the tilde's two end
+    jumps, now both outside the stem, listed as the Bold's (T12). ћ's
+    handle above the bar one unit over, in line with the edge (it bent
+    back 1.9).
+  - Shaping baselines of both italics (42 strings, all holding ᵱ, ʋ.sc or
+    ћ); acceptances renewed for ʋ.sc and both ᵱ. Open (status.py --long):
+    glyph-lint 35, hint zones 13.
+
 2026-12-15 TODO 6: the Regular's, Bold's and Bold Italic's open quality lines judged; ℓ and ₪ redrawn in the Didot manner
   - The designer's verdicts on the candidate quality lines
     (proofs/2026-12/review-candidates-regular-2026-12-15.pdf,
