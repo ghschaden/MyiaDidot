@@ -26,6 +26,18 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 Bold Italic ʙ ʀ ƴ.sc э.sc mended, accepted (TODO 3a, in part)
+  - ʙ ʀ stroked whole from the Italic's at the small caps' gain 0.8
+    (ITALIC_BOLD_HEAVIER; their names carry no .sc): ʙ's spurs at the top
+    serif and the foot gone (stem-lines knees, glyph-lint stub, smooth and
+    wobble lines deleted), ʀ's inner bowl top round again; stems 4% under
+    b.sc r.sc. ʁ (r.sc flipped) kept as it is (the designer).
+  - ƴ.sc and э.sc mended by hand and marked drawn: ƴ.sc's bite where the
+    right arm goes into the hook and the wiggle at the hook's inner tail;
+    э.sc's ball joins the bowl round again as before 977dc6481 (no stroke
+    gain under 0.96 gives that join). Sheets: build/only/bi-mend-2026-12-15.pdf,
+    proofs/2026-12/bi-sc-handfix-2026-12-15.pdf. All five accepted.
+
 2026-12-15 Bold Italic small caps accepted again (TODO 3a, in part)
   - The designer reviewed the 120 Bold Italic glyphs that lost their
     accepted mark in the small-cap lightening (proofs/2026-12/

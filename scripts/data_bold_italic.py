@@ -47,7 +47,9 @@ ITALIC_BOLD_HEAVIER = {"z": 1.15,
                        "x.sc": 1.0, "z.sc": 1.32,
                        # i.sc lighter: one stem, read dark in text beside the
                        # others (the designer, 2026-12-14): stem 254 -> ~245
-                       "i.sc": 0.9}
+                       "i.sc": 0.9,
+                       # ʙ ʀ stroked whole from the Italic at the small caps' gain (no .sc in the name), 2026-12-15
+                       "uni0299": 0.8, "uni0280": 0.8}
 # Bold Italic derived letters by strokes not joined to their base after
 # (follow_bases): the same Italic strokes give the same base, the join
 # tangles where they part

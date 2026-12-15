@@ -14,10 +14,13 @@
 			<point x="332" y="259"/>
 			<point x="325" y="240" type="curve" smooth="yes"/>
 			<point x="307" y="189"/>
-			<point x="249" y="158"/>
-			<point x="199" y="153" type="curve"/>
-			<point x="251" y="121"/>
-			<point x="260" y="35"/>
+			<point x="249" y="153"/>
+			<point x="199" y="153" type="curve" smooth="yes"/>
+			<point x="187" y="153"/>
+			<point x="176" y="154"/>
+			<point x="165" y="156" type="curve"/>
+			<point x="137" y="62"/>
+			<point x="258" y="35"/>
 			<point x="336" y="35" type="curve" smooth="yes"/>
 			<point x="607" y="35"/>
 			<point x="680" y="289"/>
@@ -74,6 +77,24 @@
 	<anchor name="DotBelow" x="351" y="-20"/>
 	<lib>
 		<dict>
+			<key>org.myiadidot.accepted</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-15</string>
+				<key>glyph</key>
+				<string>5a54babc6e29</string>
+				<key>review</key>
+				<string>the designer, 2026-12-15: ʙ ʀ at small-cap gain 0.8, ʁ kept, ƴ.sc э.sc hand-fixed (proofs/2026-12/bi-sc-handfix-2026-12-15.pdf, build/only/bi-mend-2026-12-15.pdf)</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-15</string>
+				<key>source</key>
+				<string>3b28b9a49a68</string>
+				<key>why</key>
+				<string>3a: the ball's join at the foot rounded as before 977dc6481, at gain 0.8 (the stroker gives it a pointed tail below gain 0.96; the designer, 2026-12-15; proofs/2026-12/bi-sc-handfix-2026-12-15.pdf)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.smallcapDraft</key>
