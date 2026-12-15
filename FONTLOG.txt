@@ -26,6 +26,24 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 The Regular's ezh family: ball joins made smooth (TODO 4, Regular)
+  - The `ezh` operation's lines: where the ball meets the inner curve,
+    Ʒ Ƹ had a 5.9 degree kink and a 2.2 degree smooth, ʒ ƹ 3.9 and 4.8,
+    ʒ.sc ƹ.sc 2.9 and 4.8. Both handles at each node turned onto their
+    bisector (vertical at the x-extremes), lengths kept, on-curve points
+    unmoved; handles move 1 to 5 units, nothing visible.
+    scripts/ezh_ball_join.py (once, on kept glyphs, as ezh_point.py).
+    Ten quality lines gone; builtFrom of Ƹ ƹ ƹ.sc ʒ.sc ɮ accepted (ɮ
+    has no such join, unchanged). The generated styles do not move: the
+    Bold's Ʒ Ƹ ƹ ʒ ʒ.sc and the Italic's ʒ.sc ƹ.sc are drawn, without
+    the kinks, and re-marked against this Regular (drawings kept). The
+    Bold ʒ ƹ's 1.6x extreme jump at the ball's foot (their own, the
+    Regular's no longer matches it) listed as Ʒ's: not seen.
+    Sheet proofs/2026-12/ezh-ball-joins-2026-12-15.pdf. Left of the
+    Regular's operations: ǥ's bar steps (its overhang, by recipe) and
+    ʷ ʸ's serif steps (the Bold's passed 2026-12-07) for the designer's
+    word; `stretch` has no lines left.
+
 2026-12-15 ₹ redrawn in the Regular: top bar, R's leg (TODO 4, Regular)
   - ₹'s step (the middle bar's end 70 units past the bowl) was to judge;
     beside Charis, Libertinus, EB Garamond and Libre Bodoni the designer

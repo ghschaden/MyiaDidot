@@ -69,12 +69,6 @@ uni0194 stroke 1                 # stroke weights against the kind's (scripts/qu
 uni0196 kink 2                   # 2026-10-16 known at the start (quality checks added): 294,166 3.7 degrees; 609,242 3.8 degrees
 uni0196 smooth 2                 # 2026-10-16 known at the start (quality checks added): 426,1303 2.5 degrees; 171,273 2.5 degrees
 uni0196 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 149 against 208 (0.71, lighter)
-uni01B7 kink 1                   # 2026-10-16 known at the start (quality checks added): 336,-42 5.9 degrees
-uni01B7 smooth 1                 # 2026-10-16 known at the start (quality checks added): 506,201 2.2 degrees
-uni01B8 kink 1                   # 2026-10-16 known at the start (quality checks added): 1024,-42 5.9 degrees
-uni01B8 smooth 1                 # 2026-10-16 known at the start (quality checks added): 854,201 2.2 degrees
-uni01B9 kink 2                   # 2026-12-13 Bold list: ɮ ʒ lozenge mended in the Regular, Bold lower curves one arc, ₴ bars on both sides: 685,-225 4.8 degrees; 643,-133 3.9 degrees
-uni01B9.sc kink 2                # 2026-10-16 known at the start (quality checks added): 709,-27 4.8 degrees; 586,148 2.9 degrees
 uni01C0 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 108 against 164 (0.66, lighter)
 uni01C1 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 108 against 164 (0.66, lighter)
 uni01C2 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 108 against 164 (0.66, lighter)
@@ -105,8 +99,6 @@ uni027E base 1                   # reviewed 2026-11-04: ɾ a fishhook (r's stem 
 uni0288.sc kink 2                # 2026-11-27: shown once the zero segment that hid it was mended (degenerate.py); for the glyph's own pass: 881,-132 3.5 degrees; 500,48 5.1 degrees
 uni028A kink 1                   # 2026-10-16 known at the start (quality checks added): 158,730 5.0 degrees
 uni028B zone 1                   # 2026-10-16 known at the start (quality checks added): top +6 from 884
-uni0292 kink 2                   # 2026-12-13 Bold list: ɮ ʒ lozenge mended in the Regular, Bold lower curves one arc, ₴ bars on both sides: 427,-133 3.9 degrees; 385,-225 4.8 degrees
-uni0292.sc kink 2                # 2026-10-16 known at the start (quality checks added): 381,148 2.9 degrees; 258,-27 4.8 degrees
 uni0298 stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 207 against 182 (1.14, darker)
 uni0298 zone 1                   # 2026-10-16 known at the start (quality checks added): bottom -28 from 0
 uni029B step 1                   # reviewed 2026-12-15 by the designer, fine as it is (as the Bold 2026-12-07): 2026-11-08 ʛ at the x-height, made from ɠ.sc as ɢ from g.sc: ɢ's own findings (G's spur, curl slant): 701,304 67 units aside
