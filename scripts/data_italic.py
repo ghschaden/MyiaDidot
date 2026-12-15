@@ -83,7 +83,9 @@ ROMAN_GLYPHS = {"a.ipa"}
 # Charis and Noto Serif the same as their roman's; 2026-12-03)
 # 𝑙 (U+1D459, 10.2 degrees in the Regular) takes a third of the slant on top:
 # 15.2 degrees in all, level with l (it measured 24.3, 2026-12-09)
-SLOPED_IN_ROMAN = {0x2113: 0, 0x1D459: 0.33}
+# ℓ upright in the Regular since 2026-12-15 (regular_ell_didot.py) takes
+# the whole slant, as the rest of the italic (the designer, 2026-12-15)
+SLOPED_IN_ROMAN = {0x2113: 1, 0x1D459: 0.33}
 
 LETTERS = {"₨": "Rs"}  # signs that are letters side by side
 # ... closer by this much, joined: R's leg runs out into the ball of s

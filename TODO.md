@@ -1,6 +1,6 @@
 # Plan to the 0.900 release and after
 
-Next: T7 is done (2026-12-13); Phase 8, Phase 2 Regular kerning & sidebearings, Phase 5 remaining Italic glyphs + `Ψ Υ Ѵ` ball alignment, and T12 (`reference_sides.py`) are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **6. the open review lines**: the designer's verdicts on the `candidate` lines (T9's status word done 2026-12-15).
+Next: T7 is done (2026-12-13); Phase 8, Phase 2 Regular kerning & sidebearings, Phase 5 remaining Italic glyphs + `Ψ Υ Ѵ` ball alignment, and T12 (`reference_sides.py`) are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **6. the open review lines**: the designer's verdicts on the `candidate` lines (T9's status word done 2026-12-15; the Regular, Bold and Bold Italic quality lines judged 2026-12-15); next the Italic's 155.
 
 ## Open tasks before Phase 9
 
@@ -19,7 +19,7 @@ Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/dat
 4. [x] **Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)** (done 2026-12-15, FONTLOG: all styles and cross-style through; the italics' `в.loclBGR` and `и.sc` stems mended).
 5. [x] **T7: Retire finished repair scripts** (done 2026-12-13, FONTLOG): `y_dot` and `test_y_dot` retired (no output change, `make reproduce` clean). Left of T7: `r_hook.finish_shoulders`, `cyrillic_signs`, `sc_clearance`, `sc_feet` each still serve undrawn targets; they go with the last of them (table under Tooling track).
 6. [ ] **Left of 6, the open review lines** (T9's status word done 2026-12-15, FONTLOG; `scripts/status.py --long` counts them):
-       - Dated verdicts from the designer for the `candidate` lines (quality Regular 80, Italic 157, Bold 2, Bold Italic 5; glyph-lint 37; hint zones 13), the Italic's `W` diagonals and the `i`/`j` dot gaps among them; a verdict turns the word in place (`designed`/`accepted`), a mend deletes the line. Only true candidates should remain before Phase 9.
+       - Dated verdicts from the designer for the `candidate` lines (quality Italic 155; glyph-lint 35; hint zones 13; the Regular's, Bold's and Bold Italic's quality lines judged 2026-12-15, ℓ redrawn in the Didot manner, FONTLOG), the Italic's `W` diagonals among them; next the Italic's quality lines (zone 64, stroke 47, slant 36), on sheets by kind; a verdict turns the word in place (`designed`/`accepted`), a mend deletes the line. Only true candidates should remain before Phase 9.
        - Optional pre-Phase-9 lint improvements: needle/S detector in `glyph_lint` and `<12 u` corner check in `checks.construction`.
 
 ### Completed Phase 7–8 archive note

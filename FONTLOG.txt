@@ -26,6 +26,49 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 TODO 6: the Regular's, Bold's and Bold Italic's open quality lines judged; ℓ and ₪ redrawn in the Didot manner
+  - The designer's verdicts on the candidate quality lines
+    (proofs/2026-12/review-candidates-regular-2026-12-15.pdf,
+    review-candidates-bolds-2026-12-15.pdf): the Regular's 79 and the
+    Bold Italic's 5 approved as they are, the Bold's ɝ too; each line now
+    "designed reviewed 2026-12-15 by the designer, fine as it is". The one
+    left, ℓ, asked to be made anew.
+  - ℓ (U+2113) in the Regular redrawn from Myia's own parts
+    (scripts/regular_ell_didot.py; trials ell-didot-trial{,2,3}-2026-12-15.pdf):
+    t's stem and foot, a narrow loop thick only where it is the stem and a
+    48-unit hairline over the top (1512) and down the right (590), joining
+    the stem at 640, the hairline run on through the stem along its edges'
+    tangents and cut upright; side bearings 60, advance 860 -> 680. An
+    upright shear of the old calligraphic ℓ was tried first and dropped.
+  - The italics now slant it with the rest (data_italic.SLOPED_IN_ROMAN
+    ℓ 0 -> 1). The three generated styles' drawn ℓ (2026-12-09) released and
+    made again; by hand (scripts/mend_ell_followers.py, marked drawn): the
+    Bold's crossing run on to the Regular's 100 units beyond the stem (its
+    stem had swallowed all but 59) and the Bold Italic's foot turned into the
+    stem without a notch; in both the counter's inner top made round in the
+    Regular's and the Italic's proportions. Sheet
+    proofs/2026-12/ell-didot-four-styles-2026-12-15.pdf, approved. The
+    commit checks then found the generator's own stem offsets (Bold 2.4,
+    Bold Italic 7.6), a curvature run and a 7.6x jump in the Bold's counter
+    and a bend at the Bold Italic's foot: mended in the same script
+    (ell-checks-shekel-trial-2026-12-15.pdf, approved); the Bold Italic's
+    bend at 585,1146 (its narrow counter's round top almost straight above
+    the stem's line, 21.1, the generator's too) kept as designed in
+    stem-lines-BoldItalic.txt. The Bold Italic's acceptance renewed.
+  - ℓ has no quality or lint finding left in any style: its ten lines
+    deleted (the Regular's zone and stroke, the Italic's slant, zone, stroke
+    and stub among them). Shaping baselines in all four styles: ℓ's advance
+    only (3124 strings each, reports reviewed).
+  - ₪ (U+20AA), the one de novo glyph found un-Didot in a look over the
+    362 drawn since Theano (a sans sign: 129-unit stems, 39-unit arches
+    thinning slowly), redrawn by scripts/regular_shekel_didot.py: n's
+    164-unit stems, arches of two half-ellipses each, thick at the sides
+    and t's 48-unit hairline at the top, as ₼; the frame and the sign's
+    180-degree symmetry as drawn, the advance 1300 kept. The other styles
+    follow in make generate.
+  - Open after this (scripts/status.py --long): quality Italic 155; lint 35;
+    hint zones 13.
+
 2026-12-15 T9: a status word on every line of the review lists (TODO 6)
   - Each line of tests/data/quality*.txt, glyph-lint*.txt and
     hint-zones*.txt (1026) now opens its reason with designed, accepted
