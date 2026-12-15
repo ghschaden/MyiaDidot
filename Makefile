@@ -142,10 +142,13 @@ _proof: $(OTF) build/reference/TheanoDidot-Regular.otf
 	    lualatex -halt-on-error -interaction=nonstopmode $$t.tex >/dev/null; done
 	$(PY) scripts/text_sizes.py fonts/otf build/proofs/text-sizes.tex --cache build/udhr
 	cd build/proofs && lualatex -halt-on-error -interaction=nonstopmode text-sizes.tex >/dev/null
+	# the same, blurred about 1 mm: only the colour of each style's paragraph
+	rm -rf build/proofs/blur && mkdir -p build/proofs/blur && pdftoppm -r 150 -gray -png build/proofs/text-sizes.pdf build/proofs/blur/p
+	magick build/proofs/blur/p-*.png -blur 0x6 -units PixelsPerInch -density 150 -compress jpeg -quality 85 build/proofs/text-sizes-blur.pdf
 	# samples and specimen twice: their contents lists
 	cd proofs && for t in proof smallcaps samples textpages specimen samples specimen; do \
 	    lualatex -halt-on-error -interaction=nonstopmode --output-directory=../build/proofs $$t.tex >/dev/null; done
-	@echo "proofs: build/proofs/{charset,charset-Italic,charset-Bold,charset-BoldItalic,proof,samples,textpages,text-sizes,specimen,smallcaps,smallcaps-review,drafts-review}.pdf, *-review-{Italic,Bold,BoldItalic}.pdf"
+	@echo "proofs: build/proofs/{charset,charset-Italic,charset-Bold,charset-BoldItalic,proof,samples,textpages,text-sizes,text-sizes-blur,specimen,smallcaps,smallcaps-review,drafts-review}.pdf, *-review-{Italic,Bold,BoldItalic}.pdf"
 
 proof-svg: $(OTF)
 	$(PY) scripts/proof_svg.py $(OTF) --out build/proofs/ci

@@ -26,6 +26,15 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-16 Phase 9: the colour between the styles read in print
+  - The designer's read of build/proofs/text-sizes.pdf printed and of its
+    blurred copy text-sizes-blur.pdf (new in `make proof`: the pages at
+    150 dpi blurred about 1 mm, only each paragraph's colour left):
+    Regular and Italic about equal, Bold and Bold Italic about equal, a
+    clear step between the non-bold and the bold. No weight changes.
+    Left of the printed read: faults.
+  No UFO or generator changes.
+
 2026-12-15 Phase 9 begun: qa, the size proof, the specimen
   - `make qa`: fontbakery 0 FAIL, 0 ERROR in OTF and TTF; the WARNs are
     2026-11-13's set (ligature carets 2, unreachable glyphs 4 (the capital
