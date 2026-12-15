@@ -26,6 +26,15 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 Bold Italic small caps accepted again (TODO 3a, in part)
+  - The designer reviewed the 120 Bold Italic glyphs that lost their
+    accepted mark in the small-cap lightening (proofs/2026-12/
+    bi-sc-accept-2026-12-15.pdf: last accepted beside now, and words beside
+    the Bold): 115 accepted again (accepted.py). Five to mend: ƴ.sc (a bite
+    where the right arm goes into the hook), ʀ ʁ (the bowl's inner top
+    curve not round), ʙ (the stem meeting the top serif), э.sc (the ball's
+    join at the foot, better before).
+
 2026-12-14 Italic small caps approved as they are (TODO 3a, in part)
   - The designer approved the Italic's small caps at their present weight
     (1.02 of the lowercase by dark.py, the Regular's 0.93): no further
