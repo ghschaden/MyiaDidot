@@ -110,7 +110,6 @@ uni024C zone 1                   # 2026-10-16 known at the start (quality checks
 uni024D.sc zone 1                # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 uni0250 zone 1                   # 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0250.sc zone 1                # italic small caps derived after the italic small caps, not from the Regular's (make_italic.py); derived checks: stem guard 25, no style test for twin: bottom -5 from 0
-uni0251.sc step 2                # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni0251.sc stroke 1              # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 239 against 184 (1.30, darker)
 uni0251.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +5 from 1040
 uni0252 zone 1                   # 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +23 from 884
@@ -207,8 +206,6 @@ uni044C zone 1                   # 2026-11-19, phase 6 step C: the Italic's over
 uni044E.sc stroke 1              # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 uni044F stroke 1                 # stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 154 against 183 (0.84, lighter)
 uni044F.sc zone 1                # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
-uni0452.sc kink 4                # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
-uni0452.sc smooth 1              # 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni0458.sc zone 1                # 2026-10-16 known at the start (quality checks added): top +4 from 1040
 uni0459 slant 1                  # 2026-10-21 Italic reweighted and tightened: 17.2 degrees, not 15.2
 uni0459 zone 1                   # 2026-10-16 known at the start (quality checks added): top -24 from 884

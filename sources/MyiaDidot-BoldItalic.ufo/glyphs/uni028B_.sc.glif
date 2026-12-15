@@ -4,7 +4,7 @@
 	<outline>
 		<contour>
 			<point x="185" y="259" type="curve" smooth="yes"/>
-			<point x="186" y="288"/>
+			<point x="185" y="288"/>
 			<point x="188" y="303"/>
 			<point x="197" y="336" type="curve" smooth="yes"/>
 			<point x="354" y="935" type="line" smooth="yes"/>
@@ -46,7 +46,7 @@
 			<point x="896" y="760"/>
 			<point x="832" y="760" type="curve" smooth="yes"/>
 			<point x="777" y="760"/>
-			<point x="737" y="792"/>
+			<point x="740" y="792"/>
 			<point x="740" y="835" type="curve" smooth="yes"/>
 			<point x="740" y="845"/>
 			<point x="741" y="854"/>
@@ -80,9 +80,18 @@
 				<key>date</key>
 				<string>2026-12-15</string>
 				<key>glyph</key>
-				<string>7eded15a7cb7</string>
+				<string>0d80af40ff05</string>
 				<key>review</key>
-				<string>the designer, 2026-12-15: Bold Italic small caps approved (proofs/2026-12/bi-sc-accept-2026-12-15.pdf)</string>
+				<string>the designer, 2026-12-15: 3a batches D and E approved (proofs/2026-12/3a-batchD-2026-12-15.pdf, 3a-batchD-i-sc-stems-2026-12-15.pdf, 3a-batchE-2026-12-15.pdf, 3a-batchE-yeru-2026-12-15.pdf)</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-15</string>
+				<key>source</key>
+				<string>417435a5bb19</string>
+				<key>why</key>
+				<string>3a batch D: two smooth nodes made smooth</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

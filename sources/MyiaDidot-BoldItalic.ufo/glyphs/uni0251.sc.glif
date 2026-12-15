@@ -7,9 +7,9 @@
 			<point x="171" y="824"/>
 			<point x="522" y="1013"/>
 			<point x="816" y="1013" type="curve" smooth="yes"/>
-			<point x="877" y="1013"/>
-			<point x="910" y="1005"/>
-			<point x="952" y="992" type="curve"/>
+			<point x="895" y="1013"/>
+			<point x="922" y="998"/>
+			<point x="940" y="975" type="curve"/>
 			<point x="966" y="1045" type="line"/>
 			<point x="1354" y="1045" type="line"/>
 			<point x="1340" y="993" type="line"/>
@@ -61,9 +61,18 @@
 				<key>date</key>
 				<string>2026-12-15</string>
 				<key>glyph</key>
-				<string>3863b5c6e8e7</string>
+				<string>c1332cea00ec</string>
 				<key>review</key>
-				<string>the designer, 2026-12-15: Bold Italic small caps approved (proofs/2026-12/bi-sc-accept-2026-12-15.pdf)</string>
+				<string>the designer, 2026-12-15: 3a batches D and E approved (proofs/2026-12/3a-batchD-2026-12-15.pdf, 3a-batchD-i-sc-stems-2026-12-15.pdf, 3a-batchE-2026-12-15.pdf, 3a-batchE-yeru-2026-12-15.pdf)</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-15</string>
+				<key>source</key>
+				<string>e4fb1c61f1d3</string>
+				<key>why</key>
+				<string>3a batch D: the top step taken out: the bowl joins the stem's face 75 units under the serif</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

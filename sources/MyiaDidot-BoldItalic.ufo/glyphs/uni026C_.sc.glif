@@ -54,8 +54,11 @@
 			<point x="194" y="620"/>
 			<point x="159" y="580"/>
 			<point x="145" y="530" type="curve" smooth="yes"/>
-			<point x="131" y="480"/>
-			<point x="146" y="439"/>
+			<point x="141" y="517"/>
+			<point x="140" y="505"/>
+			<point x="140" y="494" type="curve" smooth="yes"/>
+			<point x="140" y="461"/>
+			<point x="155" y="435"/>
 			<point x="180" y="423" type="curve"/>
 		</contour>
 	</outline>
@@ -73,14 +76,23 @@
 				<key>date</key>
 				<string>2026-12-15</string>
 				<key>glyph</key>
-				<string>ab35592d2659</string>
+				<string>3a53ae7e5d6c</string>
 				<key>review</key>
-				<string>the designer, 2026-12-15: Bold Italic small caps approved (proofs/2026-12/bi-sc-accept-2026-12-15.pdf)</string>
+				<string>the designer, 2026-12-15: 3a batches D and E approved (proofs/2026-12/3a-batchD-2026-12-15.pdf, 3a-batchD-i-sc-stems-2026-12-15.pdf, 3a-batchE-2026-12-15.pdf, 3a-batchE-yeru-2026-12-15.pdf)</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-15</string>
+				<key>source</key>
+				<string>cf6c58047f29</string>
+				<key>why</key>
+				<string>3a batch D: a node on the belt's extreme</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>
