@@ -22,7 +22,7 @@
 			<point x="505" y="965"/>
 			<point x="498" y="938" type="curve" smooth="yes"/>
 			<point x="312" y="235" type="line"/>
-			<point x="924" y="888" type="line"/>
+			<point x="919" y="888" type="line"/>
 			<point x="932" y="938" type="line"/>
 			<point x="939" y="966"/>
 			<point x="937" y="979"/>
@@ -48,8 +48,8 @@
 			<point x="700" y="67"/>
 			<point x="707" y="92" type="curve" smooth="yes"/>
 			<point x="891" y="780" type="line"/>
-			<point x="280" y="137" type="line"/>
-			<point x="273" y="92" type="line"/>
+			<point x="285" y="137" type="line"/>
+			<point x="273" y="92" type="line" smooth="yes"/>
 			<point x="266" y="66"/>
 			<point x="268" y="55"/>
 			<point x="295" y="55" type="curve" smooth="yes"/>
@@ -69,11 +69,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-14</string>
+				<string>2026-12-15</string>
 				<key>glyph</key>
-				<string>fa3b2cf1c643</string>
+				<string>7b2d8a6f804a</string>
 				<key>review</key>
-				<string>the designer, 2026-12-14: Italic small caps approved (proofs/2026-12/sc-mixed-text-2026-12-14.pdf)</string>
+				<string>the designer, 2026-12-15: proofs/2026-12/italic-stem-followups-2026-12-15.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-15</string>
+				<key>source</key>
+				<string>a47d2733939c</string>
+				<key>why</key>
+				<string>TODO 4 follow-up: the inner stem sides straight past the diagonal's joins</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

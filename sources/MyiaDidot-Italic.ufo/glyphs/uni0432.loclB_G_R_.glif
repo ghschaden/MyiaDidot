@@ -67,9 +67,9 @@
 			<point x="747" y="1330"/>
 			<point x="647" y="1365"/>
 			<point x="588" y="1365" type="curve" smooth="yes"/>
-			<point x="570" y="1365"/>
-			<point x="551" y="1361"/>
-			<point x="542" y="1355" type="curve"/>
+			<point x="575" y="1365"/>
+			<point x="560" y="1361"/>
+			<point x="551" y="1355" type="curve"/>
 		</contour>
 	</outline>
 	<anchor name="DotBelow" x="388" y="-20"/>
@@ -85,12 +85,21 @@
 				<key>date</key>
 				<string>2026-12-15</string>
 				<key>glyph</key>
-				<string>eb1f9a243672</string>
+				<string>f14526c5052b</string>
 				<key>review</key>
-				<string>proofs/2026-12/ve-bgr-italics-2026-12-15.pdf</string>
+				<string>the designer, 2026-12-15: proofs/2026-12/italic-stem-followups-2026-12-15.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-15</string>
+				<key>source</key>
+				<string>f0b358f95aa8</string>
+				<key>why</key>
+				<string>TODO 4 follow-up: the upper counter's wall on b's inner stem line</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>

@@ -26,6 +26,19 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 The Italic's и.sc and в.loclBGR: inner stem sides on their lines (TODO 4, 3a)
+  - и.sc: the diagonal's joins sat 5 units inside the stems' inner
+    lines (kinks 6.2 degrees at 273,92 and 4.9 at 932,938); both put on
+    the lines (285,137 and 919,888), the foot node at 273,92 smooth.
+    й.sc ѝ.sc ӣ.sc follow. The quality-Italic kink line deleted.
+  - в.loclBGR: the upper counter's wall leaned 0.242 against b's stem
+    line 0.264 (9 units off at its top); its end now on b's line
+    (551,1355), 0.2635.
+  - Both by scripts/mend_4_followups.py, marked drawn (italicSource put
+    back). The Bold Italic's followers come out unchanged. Sheet
+    proofs/2026-12/italic-stem-followups-2026-12-15.pdf, approved.
+    Item 4 of the open tasks before Phase 9 is through.
+
 2026-12-15 The weight outliers and the Bold Italic's leftovers kept as drawn (TODO 4)
   - The Regular's design lines on stroke weight (families.py `verdict`:
     Ɣ ζ ξ τ ϑ ς ϛ γ ϝ ϟ ϡ π δ ι ρ ϱ ℵ ℶ ℓ э є, the clicks ǀ ǁ ǂ, s.sc
@@ -9930,6 +9943,12 @@ From "Open tasks before Phase 9", 3a (done 2026-12-15):
       proofs/2026-12/3a-text-beside-uprights-2026-12-15.pdf): the text
       sheet at 10-18 pt beside the uprights and the Bold Italic's
       lowercase against the Bold approved by the designer.
+
+From "Open tasks before Phase 9", 3a and 4, the last follow-ups (done 2026-12-15):
+
+       - Possible follow-up: the Italic и.sc's inner stem sides recess 4-6 units where the diagonal enters (the Bold Italic's 14-18 mended).
+       - **Left of the italics' `в.loclBGR`**: possible follow-up, the stem's inner side narrows about 8 units toward the loop (0.242 against b's 0.264).
+       - (4 closed: Regular, Italic, Bold, Bold Italic and cross-style all through, 2026-12-13 to 2026-12-15.)
 
 From "Open tasks before Phase 9", 4, Bold Italic and Cross-style (done 2026-12-15):
 

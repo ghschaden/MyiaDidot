@@ -1,6 +1,6 @@
 # Plan to the 0.900 release and after
 
-Next: T7 is done (2026-12-13); Phase 8, Phase 2 Regular kerning & sidebearings, Phase 5 remaining Italic glyphs + `Ψ Υ Ѵ` ball alignment, and T12 (`reference_sides.py`) are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **4. Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)**.
+Next: T7 is done (2026-12-13); Phase 8, Phase 2 Regular kerning & sidebearings, Phase 5 remaining Italic glyphs + `Ψ Υ Ѵ` ball alignment, and T12 (`reference_sides.py`) are complete (2026-12-12, FONTLOG). Before starting Phase 9 (screen and print proof), work through the remaining open pre-Phase-9 items below in order, starting with **6. T9 & quality-list housekeeping** (item 4 done 2026-12-15).
 
 ## Open tasks before Phase 9
 
@@ -14,16 +14,9 @@ Audited 2026-12-12 against `TODO.md`, `FONT-DESIGN.md`, the UFOs, and `tests/dat
        - Confirmed Italic `Ψ Υ Ѵ` and Bold Italic `Ψ Υ` already carry Regular `Ѵ`'s ball (`0ee2e0265`, 2026-12-07); smoothed Bold Italic `Ѵ` (`uni0474`) inner-top ball pocket (`78 u` hairline) to match Bold Italic `Ψ`/`Υ` and marked drawn.
 3. [x] **T12: Forms against the references (`scripts/quality/reference_sides.py`)** (done 2026-12-12, FONTLOG; `proofs/2026-12/t12-reference-sides-review-2026-12-12.pdf`, `t12-mends-{trial,r2,r3,r4,r5}-2026-12-12.pdf`):
        - Re-ran `reference_sides.py --sheet` across all four styles and resolved all 89 candidates with the designer (89 → 46: Regular 20 → 9, Italic 28 → 15, Bold 22 → 9, BoldItalic 19 → 13; 0 small caps): mended middle tildes (`ᵬ ᵭ ᵱ ɫ Ɫ ᵮ ᵰ ᵲ ᵳ ᵴ ᵵ`), Italic/BI retroflex tails (`ɖ ɭ ɳ` with continuous one-way Didot hooks), hooks & curls (`Ƴ Ɠ ƴ Ɲ ƈ`), and direct-curl belt loops (`ɬ Ɬ`); retired 5 `drawn` overrides (`Bold Ɠ ƈ`, `Italic Ɲ`, `BI Ɲ ɳ`); recorded dated design verdicts keeping `ƚ ⱦ ғ ʄ`, upright `ф`, and Italic `Δ`/`∆` (correcting the 2026-11-27 contrast note).
-3a. [ ] **Left of 3a, the italics' small caps** (3a done 2026-12-15, FONTLOG; to be taken up with item 4):
-       - Possible follow-up: the Italic и.sc's inner stem sides recess 4-6 units where the diagonal enters (the Bold Italic's 14-18 mended).
+3a. [x] **Left of 3a, the italics' small caps** (3a done 2026-12-15, FONTLOG; и.sc's stems mended 2026-12-15):
        - Kept listed by the designer's call: the Italic ʀ's and ꞵ.sc's extremes (their Bold Italic followers broke when mended).
-4. [ ] **Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)**:
-       - **Regular:** through (2026-12-15, FONTLOG: the last operation lines judged; the Bold's superior serifs `ʷ ʸ ʰ ⁿ` parted the same day).
-       - **Left of the italics' `в.loclBGR`** (done 2026-12-15, FONTLOG): possible follow-up, the stem's inner side narrows about 8 units toward the loop (0.242 against b's 0.264).
-       - **Italic:** through (2026-12-15, FONTLOG: the own families' 25 lines approved as drawn; `smallcap` judged in 3a).
-       - **Bold:** reviewed 2026-12-13 on `proofs/2026-12/bold-list-regular-vs-bold-2026-12-13.pdf`: all approved or mended (`ɮ ʒ` lozenge and lower curve, `₴` bars, `f.short` kept); nothing left.
-       - **Bold Italic** and **cross-style weight outliers:** through (2026-12-15, FONTLOG: kept as drawn by the designer).
-       - (The `drawn.stale` audit is done in all three styles, 2026-12-13, FONTLOG.)
+4. [x] **Remaining long-tail glyph, recipe, and weight cleanups (Phases 6–8 leftovers)** (done 2026-12-15, FONTLOG: all styles and cross-style through; the italics' `в.loclBGR` and `и.sc` stems mended).
 5. [x] **T7: Retire finished repair scripts** (done 2026-12-13, FONTLOG): `y_dot` and `test_y_dot` retired (no output change, `make reproduce` clean). Left of T7: `r_hook.finish_shoulders`, `cyrillic_signs`, `sc_clearance`, `sc_feet` each still serve undrawn targets; they go with the last of them (table under Tooling track).
 6. [ ] **T9 & quality-list housekeeping**:
        - Add status words (`designed`, `accepted`, `candidate`) to `tests/data/quality-*.txt` + `scripts/status.py`, and dated verdicts for remaining design entries (`W` diagonals, `i`/`j` dot gaps, `ξ`, `7`, and already-reviewed Phase 6–8 items) so only true candidates remain before Phase 9.
