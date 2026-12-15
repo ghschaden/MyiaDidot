@@ -96,12 +96,8 @@
 			<point x="1430" y="1203"/>
 			<point x="1391" y="1203" type="curve" smooth="yes"/>
 			<point x="1334" y="1203"/>
-			<point x="1274" y="1161"/>
-			<point x="1262" y="1109" type="curve"/>
-			<point x="1261" y="1104"/>
-			<point x="1260" y="1099"/>
-			<point x="1258" y="1094" type="curve"/>
-			<point x="1256" y="1085" type="line"/>
+			<point x="1276" y="1161"/>
+			<point x="1262" y="1109" type="curve" smooth="yes"/>
 			<point x="1239" y="1023" type="line"/>
 			<point x="1220" y="955" type="line"/>
 		</contour>
@@ -121,9 +117,9 @@
 				<key>date</key>
 				<string>2026-12-15</string>
 				<key>glyph</key>
-				<string>21c80181c9cc</string>
+				<string>88f0a0ede983</string>
 				<key>review</key>
-				<string>the designer, 2026-12-15: Bold Italic small caps approved (proofs/2026-12/bi-sc-accept-2026-12-15.pdf)</string>
+				<string>proofs/2026-12/3a-batchC-bi-hooks-2026-12-15.pdf</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>
@@ -132,11 +128,11 @@
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-14</string>
+				<string>2026-12-15</string>
 				<key>source</key>
-				<string>f28a0a46bcaf</string>
+				<string>924683b68237</string>
 				<key>why</key>
-				<string>3a, ITALIC_BOLD_SC_GAIN 0.8: thick strokes 21 lighter across (weight_thick), hairlines, spurs and mends kept, tangents realigned (the designer 2026-12-14, proofs/2026-12/bi-sc-drawn-lightened-2026-12-14.pdf); before: 2026-12-14 3a: g.sc's top right as mended there; the 3-unit stub curve at the hook's join (1117,945) dropped, one smooth node</string>
+				<string>3a batch C: follows the Italic's mend</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
