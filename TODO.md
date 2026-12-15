@@ -1,6 +1,6 @@
 # Plan to the 0.900 release and after
 
-Next: **Phase 9 (screen and print proof)**. Every pre-Phase-9 item below is done (6, the review lines, 2026-12-15, FONTLOG: every quality, lint and hint-zone line judged; ℓ and ₪ redrawn; ʋ.sc ћ ᵱ ʑ ᵵ ď mended). Left: the optional lint detectors (6), and the deferred items named below.
+Next: **Phase 9 (screen and print proof)**: the designer's reads (text-sizes.pdf printed, udhr-quarto.pdf, Windows at 9-16 px); qa and the specimen done 2026-12-15. Every pre-Phase-9 item below is done (6, the review lines, 2026-12-15, FONTLOG: every quality, lint and hint-zone line judged; ℓ and ₪ redrawn; ʋ.sc ћ ᵱ ʑ ᵵ ď mended). Left: the optional lint detectors (6), and the deferred items named below.
 
 ## Open tasks before Phase 9
 
@@ -643,7 +643,8 @@ Model: Sonnet and the agents; the reading is the designer's.
 
 - [ ] Along phases 6-8: `make qa`, `make udhr` and the screen checks
       below rerun now and then, new findings only (no reading).
-- [ ] After phase 8, once: printed text pages (`proofs/textpages.tex`) at 9, 10, 11, 12 pt in
+- [ ] After phase 8, once: printed text pages (`proofs/textpages.tex`; the sizes and
+      languages in `build/proofs/text-sizes.pdf`, `scripts/text_sizes.py`, 2026-12-15) at 9, 10, 11, 12 pt in
       the four styles, mixed roman/italic/bold paragraphs, in German,
       French, Greek, Russian, Vietnamese; read for colour between styles
       (the Italic's weight is settled: accepted as is, 2026-12-08, the
@@ -653,10 +654,10 @@ Model: Sonnet and the agents; the reading is the designer's.
       on Windows (ClearType/DirectWrite) and FreeType; the remaining
       `hint-zones*.txt` entries have verdicts, so only new findings count.
 - [ ] `make udhr` read through once per script for stray pairs.
-- [ ] `make qa` (fontbakery) clean but for the allow-lists.
-- [ ] `proofs/specimen.tex` line 110 (2026-12-05): align the Dutch `locl`
-      input case (`Íjssel` -> `ÍJssel` in the left English column, matching
-      the right Dutch column).
+- [x] `make qa` (fontbakery) clean but for the allow-lists (2026-12-15: 0 FAIL;
+      the WARNs the same as 2026-11-13's, FONTLOG).
+- [x] `proofs/specimen.tex` line 110: the Dutch `locl` input `ÍJssel` in
+      both columns (2026-12-15).
 
 ## Phase 10: release 0.900
 

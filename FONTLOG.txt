@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 Phase 9 begun: qa, the size proof, the specimen
+  - `make qa`: fontbakery 0 FAIL, 0 ERROR in OTF and TTF; the WARNs are
+    2026-11-13's set (ligature carets 2, unreachable glyphs 4 (the capital
+    marks Acute Breve ...), spacing marks in the mark class 4,
+    post.italicAngle 1, math sign widths 2, no soft hyphen 4; TTF only
+    contour counts 4). Reports build/qa/fontbakery-{otf,ttf}.md.
+  - scripts/text_sizes.py (in `make proof`): build/proofs/text-sizes.pdf,
+    the same UDHR text in French, German, Greek, Russian and Vietnamese at
+    9, 10, 11 and 12 pt, one full A4 page each (more text than fits, cut
+    at the last line), four paragraphs: roman (bold run-in, small caps,
+    an italic sentence), italic, bold, bold italic;
+    for the printed read of colour between the styles.
+  - `make udhr` and `make proof` built for the designer's read;
+    smallsize.py (FreeType, hinted) pieces at 9/11/13/16 px: Regular
+    35/32/40/35, Italic 33/28/23/17, Bold 13/18/15/12, Bold Italic
+    9/9/7/6 (build/quality/smallsize.txt; no earlier count to compare).
+  - proofs/specimen.tex: the Dutch locl input `ÍJssel` in both columns.
+  No UFO or generator changes.
+
 2026-12-15 TODO 6 done: the review lines all judged
   - Every line of the quality, glyph-lint and hint-zone lists in the four
     styles carries a verdict (scripts/status.py --long: no `candidate`

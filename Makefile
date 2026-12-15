@@ -140,10 +140,12 @@ _proof: $(OTF) build/reference/TheanoDidot-Regular.otf
 	    smallcaps-review-Italic drafts-review-Italic smallcaps-review-Bold drafts-review-Bold \
 	    smallcaps-review-BoldItalic drafts-review-BoldItalic; do \
 	    lualatex -halt-on-error -interaction=nonstopmode $$t.tex >/dev/null; done
+	$(PY) scripts/text_sizes.py fonts/otf build/proofs/text-sizes.tex --cache build/udhr
+	cd build/proofs && lualatex -halt-on-error -interaction=nonstopmode text-sizes.tex >/dev/null
 	# samples and specimen twice: their contents lists
 	cd proofs && for t in proof smallcaps samples textpages specimen samples specimen; do \
 	    lualatex -halt-on-error -interaction=nonstopmode --output-directory=../build/proofs $$t.tex >/dev/null; done
-	@echo "proofs: build/proofs/{charset,charset-Italic,charset-Bold,charset-BoldItalic,proof,samples,textpages,specimen,smallcaps,smallcaps-review,drafts-review}.pdf, *-review-{Italic,Bold,BoldItalic}.pdf"
+	@echo "proofs: build/proofs/{charset,charset-Italic,charset-Bold,charset-BoldItalic,proof,samples,textpages,text-sizes,specimen,smallcaps,smallcaps-review,drafts-review}.pdf, *-review-{Italic,Bold,BoldItalic}.pdf"
 
 proof-svg: $(OTF)
 	$(PY) scripts/proof_svg.py $(OTF) --out build/proofs/ci
