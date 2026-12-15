@@ -26,6 +26,16 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-15 TODO 6 done: the review lines all judged
+  - Every line of the quality, glyph-lint and hint-zone lists in the four
+    styles carries a verdict (scripts/status.py --long: no `candidate`
+    left); the day's entries above hold the sheets and the mends (ℓ ₪
+    redrawn; ʋ.sc ћ ᵱ ʑ ᵵ ď mended). Item 6 moved to the appendix of
+    finished steps; left of it in TODO.md: the optional lint detectors
+    (needles and S-curves in glyph_lint, corners under 12 units in
+    checks.construction). Next: Phase 9.
+  No UFO or generator changes.
+
 2026-12-15 TODO 6: the lint and hint-zone lines judged; ʑ, ᵵ and ď mended
   - The designer's verdicts on the last candidate lines: glyph-lint 35
     (proofs/2026-12/review-candidates-lint-2026-12-15.pdf, each spot also
@@ -10104,6 +10114,12 @@ From "Open tasks before Phase 9", 6, and the Tooling track (T9 done 2026-12-15):
       `designed`, `accepted`, `candidate`, before the free-text reason;
       `scripts/status.py` reports the open count per style and kind.
       With phase 6's verdicts, which fill it in.
+
+From "Open tasks before Phase 9", 6 (done 2026-12-15):
+
+6. [x] **Left of 6, the open review lines** (T9's status word done 2026-12-15, FONTLOG; `scripts/status.py --long` counts them):
+       - Dated verdicts from the designer for the `candidate` lines (glyph-lint 35; hint zones 13; every quality line judged 2026-12-15 in all four styles, ℓ and ₪ redrawn, the Italic's ʋ.sc ћ ᵱ mended, FONTLOG); next the lint and hint-zone lines, on sheets by kind; a verdict turns the word in place (`designed`/`accepted`), a mend deletes the line. Only true candidates should remain before Phase 9.
+       - Optional pre-Phase-9 lint improvements: needle/S detector in `glyph_lint` and `<12 u` corner check in `checks.construction`.
 
 Acknowledgements
 ----------------
