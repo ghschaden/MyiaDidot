@@ -1068,6 +1068,17 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   "ц.loclBGR": ("alias", "uni0446", None),
                   "ш.loclBGR": ("alias", "uni0448", None),
                   "щ.loclBGR": ("alias", "uni0449", None),
+                  # hist: the upright's swash under Ц ц Щ щ (Theano's,
+                  # scripts/tse_spur.py); the italic's own already drop
+                  # straight, its hist forms are the plain letters
+                  "Ц.hist": ("alias", "uni0426", None),
+                  "Щ.hist": ("alias", "uni0429", None),
+                  "ц.hist": ("alias", "uni0446", None),
+                  "щ.hist": ("alias", "uni0449", None),
+                  "ц.sc.hist": ("alias", "uni0446.sc", None),
+                  "щ.sc.hist": ("alias", "uni0449.sc", None),
+                  "ц.loclBGR.hist": ("alias", "uni0446", None),
+                  "щ.loclBGR.hist": ("alias", "uni0449", None),
                   "г.loclBGR": ("alias", "uni0433", None),  # the cursive г is ƨ already
                   # ascenders: ь's entry curl and stem top cut where its stem
                   # is as wide as b's (600), b's stem and flag on it (b's
@@ -1242,6 +1253,11 @@ ITALIC_UNKERNED = {("uni0434", "public.kern2.uni0443"), ("public.kern1.uni0443",
 # (scripts/quality/derived_spacing.py Italic, to the references' median;
 # the Regular's are data_regular.SPACING): ɠ ʂ ʐ ʃ Ƭ ɻ ҷ қ Ƈ ң Ƴ ƭ ɮ ʄ Ƙ ɳ Ʋ ɱ ɧ Ҳ ʝ ɾ
 ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
+                       # Ҳ ҳ.sc: the Regular's, sloped (no recipe of their
+                       # own, as қ Қ Җ ҳ have); as wide as the Italic's Х
+                       # х.sc, the tail ending under the foot serif as the
+                       # Regular's since 2026-12-16 (derive.tail_path)
+                       "uni04B2": (0, 97), "uni04B3.sc": (0, 97),
                        # ǃ: the Regular's ! in it shifted 31 further left
                        # (2026-11-24) for the Regular's narrower new ! (its
                        # sides kept at 106); the Italic's own ! did not change:
@@ -1257,7 +1273,7 @@ ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
                        "uni0187": (0, -165), "uni04A3": (0, -145), "uni01B3": (0, -40), "uni01AD": (0, -105),
                        "uni026B": (60, 60),
                        "uni026E": (0, -85), "uni0284": (-130, 0), "uni0198": (0, -180), "uni0273": (0, -130),
-                       "uni01B2": (0, -80), "uni0271": (0, -100), "uni0267": (0, -100), "uni04B2": (0, -65),
+                       "uni01B2": (0, -80), "uni0271": (0, -100), "uni0267": (0, -100),
                        "uni029D": (0, -55), "uni027E": (-90, 0),
                        # ɗ: the hook overhangs, the advance 32 past d's as in the
                        # Regular (Charis 35); set by the hook, ɗa stood 150 looser than da

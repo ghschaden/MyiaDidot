@@ -48,9 +48,11 @@ def test_bold_ball_family_is_round_and_clean():
 
 def test_bold_batch3_cyrillic_balls_round():
     """Batch 3 (2026-12-06): ж к's arms, ц щ's tails round (were 1.57-1.61
-    wide to high); л љ's hook at 1.32 against its Regular's own 1.21."""
+    wide to high); л љ's hook at 1.32 against its Regular's own 1.21. The
+    tails with a ball are Theano's, kept as the hist forms since 2026-12-16
+    (scripts/tse_spur.py); җ қ keep their arms' balls."""
     bold = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Bold.ufo")
-    limits = {"uni0436": 1.25, "uni043A": 1.25, "uni0446": 1.25, "uni0449": 1.25,
+    limits = {"uni0436": 1.25, "uni043A": 1.25, "uni0446.hist": 1.25, "uni0449.hist": 1.25,
               "uni0497": 1.25, "uni049B": 1.25, "uni043B": 1.40, "uni0459": 1.40}
     for name, top in limits.items():
         P = bold[name].contours[0].points
@@ -65,11 +67,12 @@ def test_bold_batch3_cyrillic_balls_round():
 def test_bold_batch4_capital_and_figure_balls_round():
     """Batch 4 (2026-12-06): the Cyrillic capitals' balls (were 1.48-1.56
     wide to high) at 1.17-1.25, the figures' (were 1.23-1.31) at 0.96-1.04,
-    both of 3's balls alike."""
+    both of 3's balls alike. Ц Щ's tail ball is in their hist forms since
+    2026-12-16 (scripts/tse_spur.py), and Җ Қ keep only their arms' balls."""
     bold = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Bold.ufo")
     expect = {"uni0416": (2, 1.0, 1.30), "uni041A": (1, 1.0, 1.30), "uni041B": (1, 1.0, 1.30),
-              "uni0409": (1, 1.0, 1.30), "uni0426": (1, 1.0, 1.30), "uni0429": (1, 1.0, 1.30),
-              "uni0496": (3, 1.0, 1.30), "uni049A": (2, 1.0, 1.30),
+              "uni0409": (1, 1.0, 1.30), "uni0426.hist": (1, 1.0, 1.30), "uni0429.hist": (1, 1.0, 1.30),
+              "uni0496": (2, 1.0, 1.30), "uni049A": (1, 1.0, 1.30),
               "three": (2, 0.90, 1.10), "five": (1, 0.90, 1.10), "six": (1, 0.90, 1.10),
               "nine": (1, 0.90, 1.10)}
     for name, (count, low, top) in expect.items():

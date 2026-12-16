@@ -206,6 +206,8 @@ uni040B step 1                   # designed (judged with its family, FONTLOG 202
 uni0416 zone 2                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): bottom -23 from 0; top +26 from 1434
 uni041A zone 2                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): bottom -23 from 0; top +26 from 1434
 uni041C zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): bottom -23 from 0
+uni0426.hist wobble 1            # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 3 against 0: 356,-298 80 degrees; 357,-266 19 degrees; 1388,-130 3 degrees
+uni0429.hist wobble 1            # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 2 against 0: 914,-297 78 degrees; 916,-269 15 degrees
 uni042F zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): bottom -23 from 0
 uni0430.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +5 from 1040
 uni0431 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
@@ -229,8 +231,12 @@ uni0444.sc extreme 1             # designed (judged with its family, FONTLOG 202
 uni0444.sc kink 2                # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-05 italic small caps at their capitals' weight (make_italic.as_capitals; Bold Italic rounds' side white, x.sc fillets): reviewed on the sheet: 634,929 5.6 degrees; 690,100 4.4 degr
 uni0444.sc stroke 1              # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 uni0446 slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 20.0 degrees, not 15.2
+uni0446.hist wobble 1            # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 2 against 0: 237,-229 65 degrees; 945,95 105 degrees
+uni0446.sc.hist wobble 1         # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 3 against 0: 249,-200 17 degrees; 252,-217 80 degrees; 990,95 90 degrees
 uni0448 slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 18.6 degrees, not 15.2
 uni0449 slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 18.6 degrees, not 15.2
+uni0449.hist wobble 1            # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 3 against 0: 631,-208 6 degrees; 635,-235 66 degrees; 1435,90 106 degrees
+uni0449.sc.hist wobble 1         # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 3 against 0: 674,-194 5 degrees; 675,-215 73 degrees; 1558,95 90 degrees
 uni044A zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni044B zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni044C zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov

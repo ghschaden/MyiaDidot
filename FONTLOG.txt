@@ -26,6 +26,52 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-16 Phase 10: Ц ц Щ щ with a spur; Theano's swash in hist
+  - At 9-10 pt Theano Didot's swash under Ц ц Щ щ, running left under the
+    letter to a ball, read as an underline (review 2026-12-16). Ten other
+    Cyrillic serifs compared, Old Standard among them: every one has a
+    short spur under the right stem. The designer's call: the spur the
+    default, Theano's swash kept and reached through `hist`.
+  - scripts/tse_spur.py (run once on the Regular): the swash outlines kept
+    as NAME.hist and NAME.sc.hist (Ц ц Щ щ ц.sc щ.sc), then a spur after
+    Old Standard's on the plain glyphs: the right stem's outer edge turns
+    out onto a short shelf, the spur drops straight on its right, its left
+    edge one bracket into the baseline; Old Standard's measures scaled by
+    height (capital, x-height, small-cap height).
+  - The letters that copy Ц ц's tail by recipe made again from them
+    (derive.py never touches a reviewed glyph; they matched their recipes
+    before): Ң Ҷ Қ Җ Ҳ and their lowercase and small caps, the Bulgarian
+    ц щ; new ц.loclBGR.hist щ.loclBGR.hist (band "xh": the swash).
+    Under a foot serif (Қ Җ Ҳ) the tail now ends where the serif ends,
+    hanging from its underside as the references' do, and the letter
+    keeps its base's right side (Қ as wide as К; SPACING's overhangs for
+    the swash, -95 to -130, removed; the small caps 89 units narrower, as
+    wide as their bases). The italics' own Қ қ Җ җ ҳ (recipes of their
+    own) keep their tails as drawn; their Ҳ ҳ.sc қ.sc җ.sc, the Regular's
+    sloped, follow it, Ҳ ҳ.sc as wide as the Italic's Х х.sc
+    (ITALIC_SIDEBEARINGS; the overhang -65 removed). The Bold Italic's
+    drawn Ҳ җ.sc ҳ.sc keep the old placement (listed stale by drawn.py).
+    kern_clear: Regular unchanged; the other styles +2 to +8 against l ] )
+    after Җ Қ Ҳ қ ҳ (the base letters' own clearance).
+  - features.fea: lookup histCyrillicTail in `hist`, after the small caps
+    and the Bulgarian forms. The italics' .hist forms are aliases of their
+    plain letters (Old Standard's straight descender). Kerning groups: the
+    .hist forms join their letters' left-side groups (kern_groups.ALIKE).
+  - The Bold: the ball rounding (bold_balls) moved to the .hist forms;
+    җ.sc's drawn mark (2026-12-07, its top balls) released: it is made
+    again from the drawn ж.sc, the balls kept. hint_control.py: the small
+    caps' hist forms hinted in the smcp style (ttfautohint does not reach
+    a glyph one lookup past smcp).
+  - Tests: node-economy lines of Ц Щ ц щ gone (Regular, Bold); the
+    findings of Theano's outlines moved to their .hist names with their
+    verdicts; the Bold's ball tests measure the .hist forms. Shaping: Җ
+    җ Қ Ҳ ҳ as wide as their bases, marks on them with them (15600
+    strings, nothing else). Accepted glyphs that changed (12, small caps
+    and the Italic's Ҳ) accepted anew on
+    proofs/2026-12/tse-spur-2026-12-16.pdf. Left as dated candidates:
+    the Bold's Bulgarian ц щ and Қ Җ ҳ joins, small kinks at the tails'
+    feet, the hist small caps' hinting (TODO, Phase 10).
+
 2026-12-16 Phase 10: Cyrillic й's breve kept as Theano drew it
   - The breve's ball ends read as ӥ's two dots on screen at 13-17 px
     (review 2026-12-16). Tried on scratch sheets, none in the sources: a
@@ -10170,6 +10216,13 @@ From "Phase 10: release 0.900" (closed 2026-12-16):
       Cyrillic breve of its own, deeper with a visible middle, apart from
       the Latin ă's; in the Regular, carried to the other styles.
       Kept by the designer's call, 2026-12-16 (FONTLOG).
+
+- [x] To consider: ц щ (and their kind) with a straight spur tail as the
+      default and Theano's left-curled tail as an alternate (`hist` or a
+      stylistic set): at 9-10 pt the curl reads like an underline
+      (национального, цвета; review 2026-12-16). The Bold Э's top curl
+      looked at with it. A design choice, not a fault.
+      Done 2026-12-16 (FONTLOG): the spur the default, Theano's swash in hist.
 
 Acknowledgements
 ----------------

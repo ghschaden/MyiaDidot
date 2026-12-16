@@ -520,8 +520,9 @@ def lines_shape(font, source, band, arg):
 SHAPES = {"bar": bar_shape, "slash": slash_shape, "midtilde": midtilde_shape,
           "lines": lines_shape}
 
-# the descender of Ц ц (and the small cap) is the model for Қ Ң Җ Ҳ Ҷ
-TAIL = {"c": "uni0426", "x": "uni0446", "s": "uni0446.sc"}
+# the descender of Ц ц (and the small cap) is the model for Қ Ң Җ Ҳ Ҷ;
+# "xh": Theano's swash under ц, kept for hist (scripts/tse_spur.py)
+TAIL = {"c": "uni0426", "x": "uni0446", "s": "uni0446.sc", "xh": "uni0446.hist"}
 TAIL_Y = 300  # straight stem in all three
 
 
@@ -667,13 +668,26 @@ def tail_path(font, source, band, mode):
     else:
         fb = stems_at(font, source, 10)[-1][1]
         keep = rect_path(sa, -BIG, BIG, 30)
-        dx = fb - sb - (sb - sa) / 2
+        # the italics keep their tail run on past the serif (Old Standard's
+        # straight descender, judged as drawn, T12; the Bold Italic's drawn)
+        dx = fb - sb - (sb - sa) / 2 if font.info.italicAngle else None
     keep = path_op(keep, rect_path(-BIG, -BIG, BIG, 0), "UNION")
-    piece = shifted(path_op(to_path(font, font[tsrc]), keep, "INTERSECTION"), dx)
+    piece = path_op(to_path(font, font[tsrc]), keep, "INTERSECTION")
+    rsb = font[tsrc].width - ink_bounds(font, tsrc)[2]
+    if dx is None:
+        # under a foot the tail ends where the serif ends, hanging from its
+        # underside as the references' Қ, and the letter keeps its base's
+        # right side (2026-12-16: with the spur, whose shelf would otherwise
+        # stand out past the serif at its height; Theano's swash ran on
+        # under the next letter). The serif's end: its outermost point, a
+        # flared end's tip above y 10.
+        tip = max(fb, path_op(letter, rect_path(-BIG, 0, BIG, 60), "INTERSECTION").bounds[2])
+        dx = tip - piece.bounds[2]
+        rsb = font[source].width - tip
+    piece = shifted(piece, dx)
     out = path_op(letter, piece, "UNION")
     if mode == "foot":
         out = path_op(out, tail_step(letter, piece, 30), "UNION")
-    rsb = font[tsrc].width - ink_bounds(font, tsrc)[2]
     return out, piece.bounds[2] + rsb
 
 

@@ -666,11 +666,22 @@ Model: Sonnet and the agents; the reading is the designer's.
 
 Model: Sonnet.
 
-- [ ] To consider: ц щ (and their kind) with a straight spur tail as the
-      default and Theano's left-curled tail as an alternate (`hist` or a
-      stylistic set): at 9-10 pt the curl reads like an underline
-      (национального, цвета; review 2026-12-16). The Bold Э's top curl
-      looked at with it. A design choice, not a fault.
+- [ ] Left of ц щ's spur (done 2026-12-16, FONTLOG; sheet
+      proofs/2026-12/tse-spur-2026-12-16.pdf):
+      - The Bold's Bulgarian ц щ (.loclBGR): the spur meets u's stem with
+        a stub and a knee (glyph-lint-Bold stub 1034,55; stem-lines-Bold
+        knee 1033,59); the Bold's Қ ҳ a 34-unit step and Җ an extreme at
+        the foot (quality-Bold, curvature-extremes-Bold): `candidate`
+        lines of 2026-12-16, to mend (make_bold's tail rederive).
+      - Small kinks of 1.5-7 degrees where the tail meets the baseline
+        (ң ҷ Ҳ, the small caps қ.sc ҳ.sc, both bolds): candidates.
+      - The Bold Italic's drawn Ҳ җ.sc ҳ.sc keep the old tail placement
+        (drawn.py lists them stale), the Italic's now the Regular's; and
+        the Italic's Ҳ has no recipe of its own (as қ Қ Җ ҳ have).
+      - The small caps' hist forms 2-3 sizes off the small-cap zone at
+        v35 (hint-zones*: candidates).
+      - The Bold Э's top curl, to be looked at as the review of
+        2026-12-16 asked.
 - [ ] README: status paragraph, known limitations rewritten to what is
       true after the phases before it, download link.
 - [ ] DEVELOPMENT.md's publication items: contributor documentation,

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni0497.sc" format="2">
-	<advance width="1542"/>
+	<advance width="1466"/>
 	<outline>
 		<contour>
 			<point x="-13" y="232" type="curve"/>
@@ -40,7 +40,7 @@
 			<point x="213" y="844"/>
 			<point x="213" y="901" type="curve" smooth="yes"/>
 			<point x="213" y="920"/>
-			<point x="216" y="937"/>
+			<point x="216" y="938"/>
 			<point x="220" y="953" type="curve" smooth="yes"/>
 			<point x="240" y="1028"/>
 			<point x="318" y="1052"/>
@@ -87,18 +87,18 @@
 			<point x="1502" y="805"/>
 			<point x="1462" y="751"/>
 			<point x="1389" y="751" type="curve" smooth="yes"/>
-			<point x="1321" y="751"/>
-			<point x="1307" y="795"/>
-			<point x="1307" y="828" type="curve" smooth="yes"/>
+			<point x="1320" y="751"/>
+			<point x="1307" y="796"/>
+			<point x="1307" y="829" type="curve" smooth="yes"/>
 			<point x="1307" y="842"/>
-			<point x="1309" y="853"/>
+			<point x="1310" y="853"/>
 			<point x="1311" y="859" type="curve" smooth="yes"/>
-			<point x="1324" y="907"/>
-			<point x="1378" y="911"/>
+			<point x="1323" y="907"/>
+			<point x="1379" y="911"/>
 			<point x="1386" y="939" type="curve" smooth="yes"/>
 			<point x="1388" y="948"/>
 			<point x="1390" y="955"/>
-			<point x="1390" y="960" type="curve" smooth="yes"/>
+			<point x="1390" y="961" type="curve" smooth="yes"/>
 			<point x="1390" y="970"/>
 			<point x="1384" y="975"/>
 			<point x="1363" y="975" type="curve" smooth="yes"/>
@@ -116,9 +116,9 @@
 			<point x="1236" y="452"/>
 			<point x="1235" y="366" type="curve" smooth="yes"/>
 			<point x="1235" y="315"/>
-			<point x="1222" y="259"/>
+			<point x="1222" y="260"/>
 			<point x="1209" y="209" type="curve" smooth="yes"/>
-			<point x="1197" y="163"/>
+			<point x="1197" y="162"/>
 			<point x="1187" y="126"/>
 			<point x="1187" y="99" type="curve" smooth="yes"/>
 			<point x="1187" y="72"/>
@@ -127,27 +127,25 @@
 			<point x="1293" y="55"/>
 			<point x="1312" y="129"/>
 			<point x="1338" y="232" type="curve"/>
-			<point x="1378" y="223" type="line"/>
-			<point x="1379" y="222" type="line" smooth="yes"/>
-			<point x="1381" y="220"/>
-			<point x="1380" y="218"/>
-			<point x="1380" y="216" type="curve"/>
-			<point x="1411" y="30" type="line"/>
-			<point x="1309" y="-318" type="line"/>
-			<point x="1264" y="-318" type="line"/>
-			<point x="1278" y="-255"/>
-			<point x="1278" y="-247"/>
-			<point x="1278" y="-208" type="curve" smooth="yes"/>
-			<point x="1278" y="-114"/>
-			<point x="1269" y="-35"/>
-			<point x="1186" y="-9" type="curve"/>
-			<point x="1182" y="-9"/>
-			<point x="1178" y="-9"/>
-			<point x="1174" y="-9" type="curve" smooth="yes"/>
-			<point x="1143" y="-9"/>
-			<point x="1116" y="-5"/>
-			<point x="1091" y="0" type="curve" smooth="yes"/>
-			<point x="1017" y="15" type="line"/>
+			<point x="1379" y="222" type="line"/>
+			<point x="1365" y="161"/>
+			<point x="1348" y="108"/>
+			<point x="1323" y="68" type="curve"/>
+			<point x="1314" y="43" type="line" smooth="yes"/>
+			<point x="1311" y="34"/>
+			<point x="1309" y="26"/>
+			<point x="1306" y="17" type="curve" smooth="yes"/>
+			<point x="1208" y="-318" type="line"/>
+			<point x="1163" y="-318" type="line"/>
+			<point x="1177" y="-255"/>
+			<point x="1178" y="-247"/>
+			<point x="1177" y="-208" type="curve" smooth="yes"/>
+			<point x="1176" y="-92"/>
+			<point x="1164" y="0"/>
+			<point x="1016" y="0" type="curve" smooth="yes"/>
+			<point x="906" y="0" type="line"/>
+			<point x="914" y="30" type="line"/>
+			<point x="1036" y="30" type="line"/>
 			<point x="1020" y="47"/>
 			<point x="1010" y="70"/>
 			<point x="1010" y="102" type="curve" smooth="yes"/>
@@ -207,11 +205,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-14</string>
+				<string>2026-12-16</string>
 				<key>glyph</key>
-				<string>1562b8c8f25e</string>
+				<string>ab3f55d4ee69</string>
 				<key>review</key>
-				<string>the designer, 2026-12-14: Italic small caps approved (proofs/2026-12/sc-mixed-text-2026-12-14.pdf)</string>
+				<string>the designer, 2026-12-16: ц щ with a spur, Theano's swash as hist (proofs/2026-12/tse-spur-2026-12-16.pdf)</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>

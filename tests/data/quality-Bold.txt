@@ -142,21 +142,32 @@ uni03DF stroke 1                 # designed (as the Regular's line) stroke weigh
 uni03DF.sc stroke 1              # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 172 against 273 (0.63, lighter)
 uni03E1 stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 198 against 261 (0.76, lighter)
 uni0408 zone 1                   # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): bottom -18 from 0
-uni0429 extreme 1                # designed 2026-12-08 approved (the designer); 2026-10-27 Bold: the rounder way keeps smooth nodes smooth (φ), short edges run on into their curve's weight (ƒ), ψ the rounder way: 2140,223 8 units past
-uni0429 wobble 1                 # designed 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 2135,121 78 degrees
+uni0429.hist extreme 1           # designed 2026-12-08 approved (the designer); 2026-10-27 Bold (Theano's outline, kept as .hist 2026-12-16): 2140,223 8 units past
+uni0429.hist wobble 1            # designed 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style) (Theano's outline, kept as .hist 2026-12-16): 1 against 0: 2135,121 78 degrees
 uni042F zone 1                   # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 uni0437 wobble 1                 # designed 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 257,848 119 degrees
 uni0437.sc kink 1                # designed (judged with its family, FONTLOG 2026-12-08) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 267,155 4.5 degrees
 uni043C.sc zone 1                # designed (as its base m.sc) baseline: bottom -7 from 1
-uni0449.sc kink 2                # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1182,-248 4.2 degrees; 1321,-111 6.2 degrees
+uni0446.loclBGR smooth 1         # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 604,4 2.2 degrees
+uni0446.loclBGR wobble 1         # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1 against 0: 752,282 24 degrees
+uni0449.loclBGR smooth 1         # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1207,4 2.2 degrees
+uni0449.loclBGR wobble 1         # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1 against 0: 1356,282 23 degrees
+uni0449.sc.hist kink 2           # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added) (Theano's outline, kept as .hist 2026-12-16): 1182,-248 4.3 degrees; 1319,-111 6.4 degrees
 uni044D wobble 1                 # designed 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 292,843 99 degrees
 uni0454 wobble 1                 # designed 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 816,843 99 degrees
 uni0473.sc wobble 1              # designed (judged with its family, FONTLOG 2026-12-08) 2026-11-24 wobble check read the same either way (each contour clockwise, lobes round the contour): a candidate to review: 1 against 0: 368,643 8 degrees
 uni0474 wobble 1                 # designed 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 1476,1318 67 degrees; 1480,1357 42 degrees
-uni0497.sc kink 1                # designed (judged with its family, FONTLOG 2026-12-08) derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 1517,38 8.0 degrees
-uni04A3 smooth 1                 # designed (judged with its family, FONTLOG 2026-12-08) 2026-11-04 curves into stems faired (stem_handles): the join of ц's tail, its handle shortened to about 10 units, rounds to 2.6 degrees
+uni0497.sc smooth 1              # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 304,943 2.5 degrees
+uni0497.sc wobble 1              # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 5 against 1: 278,983 44 degrees; 289,954 60 degrees; 1373,-16 21 degrees; 1387,983 47 degrees; 1601,48 28 degrees
+uni049A step 1                   # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1017,2 34 units aside
+uni049A wobble 1                 # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 2 against 1: 1502,58 18 degrees; 1508,59 5 degrees
+uni049B.sc kink 1                # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1238,1 2.5 degrees
+uni04A3 kink 1                   # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1178,1 1.7 degrees
+uni04B2 kink 1                   # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1629,0 1.8 degrees
+uni04B3 step 1                   # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1154,0 34 units aside
+uni04B3.sc kink 1                # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1182,1 2.5 degrees
 uni04B3.sc stroke 1              # designed (as the Regular's line) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: sc 237 against 273 (0.87, lighter)
-uni04B7 smooth 1                 # designed (judged with its family, FONTLOG 2026-12-08) 2026-11-04 curves into stems faired (stem_handles): the join of ц's tail, its handle shortened to about 10 units, rounds to 2.6 degrees
+uni04B7 kink 2                   # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1097,1 1.7 degrees; 595,0 1.5 degrees
 uni1D43 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 7 against 1: 318,924 32 degrees; 537,691 97 degrees; 554,686 13 degrees; 559,686 4 degrees; 564,684 3
 uni1D4B width 1                  # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.23 of the Regular's, usually 1.09
 uni1D4D kink 1                   # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 357,1117 2.3 degrees

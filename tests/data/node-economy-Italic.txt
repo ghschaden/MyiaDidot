@@ -114,8 +114,10 @@ uni041B off 3                    # baseline: 461,205; 540,223; 853,1101
 uni041B surplus 6                # baseline: 28 vs 22 (+6)
 uni0423 surplus 6                # baseline: 29 vs 23 (+6)
 uni0424 off 2                    # baseline: 358,1026; 1348,386
+uni0426 surplus 9                # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 32 vs 23 (+9)
 uni0427 surplus 7                # baseline: 32 vs 25 (+7)
 uni0428 surplus 12               # baseline: 40 vs 28 (+12)
+uni0429 surplus 13               # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 44 vs 31 (+13)
 uni042A off 1                    # baseline: 445,1256
 uni042B surplus 7                # baseline: 38 vs 31 (+7)
 uni042F off 3                    # baseline: 267,271; 463,250; 558,547
@@ -133,8 +135,10 @@ uni0442 surplus 16               # baseline: 34 vs 18 (+16)
 uni0444 off 1                    # baseline: 820,1163
 uni0444 surplus 6                # baseline: 42 vs 36 (+6)
 uni0446 off 2                    # baseline: 574,254; 926,62
+uni0446 surplus 10               # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 33 vs 23 (+10)
 uni0448 surplus 6                # baseline: 34 vs 28 (+6)
 uni0449 off 2                    # baseline: 574,254; 1390,62
+uni0449 surplus 11               # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 42 vs 31 (+11)
 uni044A off 10                   # baseline: 106,739; 114,622; 131,710; 192,280; 321,260; 328,747; 582,844; 646,295; 652,833; 805,310
 uni044A surplus 9                # baseline: 31 vs 22 (+9)
 uni044B off 6                    # baseline: 192,280; 321,260; 356,755; 478,690; 646,295; 805,310

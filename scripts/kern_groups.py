@@ -141,6 +141,11 @@ ALIKE = {
     "uni0446.loclBGR": ("uni0446", "u"),  # ц: u with ц's tail
     "uni0448.loclBGR": (None, "u"),  # ш: ɯ
     "uni0449.loclBGR": ("uni0449", "u"),  # щ: ɯ with щ's tail
+    # hist: Theano's swash under ц щ (tse_spur.py); the left side as the letter's
+    "uni0446.hist": (None, "uni0446"),
+    "uni0449.hist": (None, "uni0449"),
+    "uni0446.loclBGR.hist": (None, "uni0446.loclBGR"),
+    "uni0449.loclBGR.hist": (None, "uni0449.loclBGR"),
     "uni0432.loclBGR": ("b", "b"),  # в: b with a bowl above
     "uni0436.loclBGR": ("uni0436", "uni0436"),  # ж: its middle stem tall
     "uni044A.loclBGR": ("uni044A", None),  # ъ: its arm raised

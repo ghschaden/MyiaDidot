@@ -157,6 +157,31 @@ def assign(names):
     return [f"latn dflt @ {', '.join(names[i:i + ASSIGN])}" for i in range(0, len(names), ASSIGN)]
 
 
+SCRIPT_TAGS = {"LATIN": "latn", "CYRILLIC": "cyrl", "GREEK": "grek"}
+
+
+def smallcap_variant_lines(tt):
+    """The small caps' hist forms (ц.sc.hist: Theano's tail, through hist
+    from ц.sc) in their script's smcp style: ttfautohint gives a style the
+    glyphs its feature reaches from the cmap, not those one lookup further,
+    which it would hint with the x-height zones (the top 1040 a row off).
+    Only those: a small cap's base for a mark (u.sc.horn) is hinted better
+    where ttfautohint puts it (25 sizes off its zone in smcp)."""
+    by_name = {}
+    for code, name in tt.getBestCmap().items():
+        by_name.setdefault(name, code)
+    out = defaultdict(list)
+    for name in tt.getGlyphOrder():
+        if not name.endswith(".sc.hist"):
+            continue
+        code = by_name.get(name.split(".")[0])
+        script = unicodedata.name(chr(code), "").split(" ")[0] if code is not None else ""
+        if script in SCRIPT_TAGS:
+            out[SCRIPT_TAGS[script]].append(name)
+    return [f"{tag} smcp @ {', '.join(names[i:i + ASSIGN])}"
+            for tag, names in sorted(out.items()) for i in range(0, len(names), ASSIGN)]
+
+
 def ascender_names(tt):
     """Cyrillic letters with a contour at l's height, to be hinted as Latin."""
     glyf = tt["glyf"]
@@ -208,11 +233,13 @@ def hint(unhinted, hinted, control=None):
         control.parent.mkdir(parents=True, exist_ok=True)
         tiplines = tip_lines(tt)
         ascenders = ascender_names(tt)
+        scvariants = smallcap_variant_lines(tt)
         tried = {}
         for greek in (False, True):
             names = ascenders + (script_letters(tt, "GREEK") if greek else [])
             head = ("# tips\n" + "".join(f"{x}\n" for x in tiplines)
-                    + "# hinted with the Latin zones\n" + "".join(f"{x}\n" for x in assign(names)))
+                    + "# hinted with the Latin zones\n" + "".join(f"{x}\n" for x in assign(names))
+                    + "# small caps' variants with the small caps\n" + "".join(f"{x}\n" for x in scvariants))
             control.write_text(head)
             first = Path(tmp) / f"first-{greek}.ttf"
             autohint(unhinted, first, control)

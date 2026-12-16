@@ -75,7 +75,7 @@ each feature.
 | `zero` | Slashed zero |
 | `case`, `cpsp` | Case-sensitive punctuation and capital spacing for all-caps text |
 | `liga`, `dlig` | Standard f-ligatures; discretionary ligatures (ct, st, sp, Qu, Th, th, tt) |
-| `hist` | Long s (ſ) and its ligatures |
+| `hist` | Long s (ſ) and its ligatures; Theano Didot's swash tail under Ц ц Щ щ in the upright styles |
 | `locl` | Localized forms. The language tag must be set in the application. |
 | `ss01` | Romanian comma-below Ș ș Ț ț in place of the cedilla forms |
 | `ss02` | SS in small caps for ß and ẞ |

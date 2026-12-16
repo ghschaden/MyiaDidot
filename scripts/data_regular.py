@@ -229,6 +229,9 @@ RECIPES = [
     ("ц.loclBGR", "tail", "u", ("x", "stem")),
     ("ш.loclBGR", "alias", "uni026F", None),
     ("щ.loclBGR", "tail", "uni026F", ("x", "stem")),
+    # ... and with Theano's swash under them, for hist (scripts/tse_spur.py)
+    ("ц.loclBGR.hist", "tail", "u", ("xh", "stem")),
+    ("щ.loclBGR.hist", "tail", "uni026F", ("xh", "stem")),
     # ... with ascenders: the stem (ж's middle one) up to l's top, its
     # serif cut; ъ's arm raised with it to the top, as b's serif runs out
     ("ь.loclBGR", "attach", "uni044C", ("x", [(-BIG, 760, BIG, BIG)],
@@ -789,7 +792,6 @@ SPACING = {
     # standing out right as in Charis and Noto, Ɲ's hook grown left
     # (the designer, 2026-11-27, T12): room for both
     "ɉ": (0, 60), "ᵽ": (0, 60), "Ɲ": (110, 0), "ɫ": (45, 45),
-    "Қ": (0, -125), "қ": (0, -95), "Җ": (0, -125), "җ": (0, -100), "Ҳ": (0, -130), "ҳ": (0, -115),
 }
 
 # letters made from a wider base whose bowl, left of the last stem, is

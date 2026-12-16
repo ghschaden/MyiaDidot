@@ -38,13 +38,15 @@ BALL_GLYPHS = (
     "uni0237",
     "J",
     # Batch 3 (2026-12-06): the Cyrillic balls (ж к's arms, л љ's hook,
-    # ц щ's tail) came out 1.57-1.74 wide to high, as the Latin ones did
-    "uni0436", "uni043A", "uni043B", "uni0459", "uni0446", "uni0449",
+    # ц щ's tail) came out 1.57-1.74 wide to high, as the Latin ones did;
+    # ц щ Ц Щ's tail with its ball is their hist form since 2026-12-16
+    # (scripts/tse_spur.py), the plain letters' a spur
+    "uni0436", "uni043A", "uni043B", "uni0459", "uni0446.hist", "uni0449.hist",
     "uni0497", "uni049B",  # җ қ: emboldened whole, then joined with ж к (follow_bases)
     # Batch 4 (2026-12-06): the Cyrillic capitals' balls (Ж К's arms, Л Љ's
     # hook, Ц Щ's tail, Җ Қ as җ қ) 1.48-1.56 wide to high, and the figures'
     # (3 5 6 9's tails, 3's top) 1.23-1.31 against their Regular's 0.85-0.93
-    "uni0416", "uni041A", "uni041B", "uni0409", "uni0426", "uni0429",
+    "uni0416", "uni041A", "uni041B", "uni0409", "uni0426.hist", "uni0429.hist",
     "uni0496", "uni049A",
     "three", "five", "six", "nine",
     # ɺ (2026-12-06): kept whole (BOLD_KEEP_WHOLE), so it missed r's ball

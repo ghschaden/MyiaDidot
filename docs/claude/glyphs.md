@@ -79,6 +79,15 @@ Moved from CLAUDE.md (its ground rules apply).
   data_italic.py ROMAN_GLYPHS) and the accented a's apart onto it, so a stays
   apart from ɑ, the italic's one-storey a. ɐ ᵃ æ θ are the roman's, sloped,
   in the italics (ROMAN_SIGNS).
+- Ц ц Щ щ (2026-12-16): a spur under the right stem after Old Standard's
+  (`scripts/tse_spur.py`, run once); Theano's swash kept as NAME.hist and
+  NAME.sc.hist, reached through `hist` (lookup histCyrillicTail, after the
+  small caps and the Bulgarian forms). The letters that copy ц's tail
+  (Ң Қ Җ Ҳ Ҷ, their small caps, the Bulgarian ц щ) take the spur through
+  derive.py's tail recipes; the Bulgarian ц щ also have .hist forms (band
+  "xh": the swash). derive.py never touches a reviewed glyph: after a
+  change to Ц ц's tail, delete those letters and derive them again. The
+  italics' .hist forms are aliases of their plain letters.
 - Localized forms (locl): recipes in derive.py name them "б.loclSRB" (a
   character and its suffix; derive.variant/resolve), aliases of the plain
   letter where only the italic differs (data_italic.py ITALIC_RECIPES,

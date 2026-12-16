@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni04B7.sc" format="2">
-	<advance width="1218"/>
+	<advance width="1220"/>
 	<outline>
 		<contour>
 			<point x="47" y="989" type="line"/>
@@ -21,52 +21,16 @@
 			<point x="1167" y="1039" type="line"/>
 			<point x="1167" y="989" type="line"/>
 			<point x="1032" y="988" type="line"/>
-			<point x="1032" y="161" type="line" smooth="yes"/>
-			<point x="1032" y="115"/>
-			<point x="1032" y="65"/>
-			<point x="1052" y="58" type="curve" smooth="yes"/>
-			<point x="1139" y="28"/>
-			<point x="1171" y="-21"/>
-			<point x="1171" y="-91" type="curve" smooth="yes"/>
-			<point x="1171" y="-182"/>
-			<point x="1109" y="-293"/>
-			<point x="889" y="-293" type="curve" smooth="yes"/>
-			<point x="799" y="-293"/>
-			<point x="691" y="-258"/>
-			<point x="609" y="-229" type="curve" smooth="yes"/>
-			<point x="521" y="-198"/>
-			<point x="460" y="-176"/>
-			<point x="370" y="-176" type="curve" smooth="yes"/>
-			<point x="348" y="-176"/>
-			<point x="347" y="-186"/>
-			<point x="347" y="-196" type="curve" smooth="yes"/>
-			<point x="347" y="-207"/>
-			<point x="359" y="-217"/>
-			<point x="370" y="-222" type="curve"/>
-			<point x="399" y="-238"/>
-			<point x="438" y="-253"/>
-			<point x="438" y="-275" type="curve" smooth="yes"/>
-			<point x="438" y="-302"/>
-			<point x="401" y="-332"/>
-			<point x="323" y="-332" type="curve" smooth="yes"/>
-			<point x="255" y="-332"/>
-			<point x="190" y="-303"/>
-			<point x="190" y="-249" type="curve" smooth="yes"/>
-			<point x="190" y="-135"/>
-			<point x="407" y="-73"/>
-			<point x="507" y="-73" type="curve" smooth="yes"/>
-			<point x="584" y="-73"/>
-			<point x="665" y="-98"/>
-			<point x="744" y="-125" type="curve" smooth="yes"/>
-			<point x="828" y="-154"/>
-			<point x="916" y="-180"/>
-			<point x="995" y="-180" type="curve" smooth="yes"/>
-			<point x="1071" y="-180"/>
-			<point x="1120" y="-133"/>
-			<point x="1120" y="-83" type="curve" smooth="yes"/>
-			<point x="1120" y="-42"/>
-			<point x="1051" y="0"/>
-			<point x="1007" y="0" type="curve" smooth="yes"/>
+			<point x="1032" y="108" type="line" smooth="yes"/>
+			<point x="1032" y="58"/>
+			<point x="1060" y="34"/>
+			<point x="1115" y="34" type="curve" smooth="yes"/>
+			<point x="1178" y="34" type="line"/>
+			<point x="1178" y="-292" type="line"/>
+			<point x="1118" y="-292" type="line"/>
+			<point x="1093" y="-105"/>
+			<point x="1010" y="0"/>
+			<point x="917" y="0" type="curve" smooth="yes"/>
 			<point x="759" y="0" type="line"/>
 			<point x="624" y="1" type="line"/>
 			<point x="624" y="51" type="line"/>
@@ -86,11 +50,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-07</string>
+				<string>2026-12-16</string>
 				<key>glyph</key>
-				<string>be3b45896713</string>
+				<string>061ded6efd4a</string>
 				<key>review</key>
-				<string>as accepted (docs/2026-11/bold-cyrillic-smallcaps-review-2026-11-07.md), inner serifs shortened by keep_gaps (B1, docs/claude/bold.md), approved 2026-11-11 as a rule on proofs/2026-11/bold-trial-2026-11-11.pdf</string>
+				<string>the designer, 2026-12-16: ц щ with a spur, Theano's swash as hist (proofs/2026-12/tse-spur-2026-12-16.pdf)</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>
