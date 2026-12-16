@@ -673,6 +673,23 @@ Model: Sonnet.
         knee 1033,59); the Bold's Қ ҳ a 34-unit step and Җ an extreme at
         the foot (quality-Bold, curvature-extremes-Bold): `candidate`
         lines of 2026-12-16, to mend (make_bold's tail rederive).
+        The Bulgarian ц щ, mend tried 2026-12-16 (not committed): in
+        derive.tail_path's stem mode set the tail's stem in line with the
+        letter's by the outer edges (dx = tb - sb, not ta - sa: under u ɯ
+        the inner edge at TAIL_Y is where the bowl joins). A make only
+        Bold from it cleared the 9 Bold lines (lint, stem lines, quality
+        0); Regular Ң Ҷ unchanged, the Bulgarian ц щ 10 wider. But the
+        Italic's Ң Ҷ ң.sc ҷ.sc changed too, even with the change limited
+        to `not font.info.italicAngle`: make_italic runs derive.RECIPES in
+        derive_stage on italic_geometry.upright(font), a sheared deepcopy
+        of the Italic being made, whose italicAngle is still 0 (write sets
+        it later: info.italicAngle = -ANGLE). The same holds for the
+        foot-mode check in tail_path (italicAngle; harmless so far: the
+        italics' Қ Җ have recipes of their own, and Ҳ is the Regular's
+        sloped). Fix: upright() marks its frame (a lib key, e.g.
+        org.myiadidot.italicFrame), and tail_path reads that instead of
+        italicAngle in both modes; check the Bold Italic's frame in
+        make_bold too (made from the Italic, whose angle is set).
       - Small kinks of 1.5-7 degrees where the tail meets the baseline
         (ң ҷ Ҳ, the small caps қ.sc ҳ.sc, both bolds): candidates.
       - The Bold Italic's drawn Ҳ җ.sc ҳ.sc keep the old tail placement
