@@ -99,6 +99,9 @@ These localized forms are available:
 - **Hinting:** hinting is automatic (ttfautohint and otfautohint). At very
   small screen sizes, a few round or hooked tops can sit a fraction of a
   pixel off the line.
+- **Cyrillic й on screen:** the breve keeps Theano Didot's ball ends.
+  Below about 15 px its thin middle greys out, and й can look like ӥ.
+  Print is not affected.
 - **Cyrillic:** only the basic set. Non-Slavic Cyrillic orthographies are
   not covered.
 - **No variable font:** the four styles are separate static fonts.

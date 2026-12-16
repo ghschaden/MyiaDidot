@@ -26,6 +26,20 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-16 Phase 10: Cyrillic й's breve kept as Theano drew it
+  - The breve's ball ends read as ӥ's two dots on screen at 13-17 px
+    (review 2026-12-16). Tried on scratch sheets, none in the sources: a
+    crescent without balls, crescents with small, middle-sized and
+    inturned balls (after Minion, Libertinus, Tempora), Theano's breve
+    enlarged 115-135 %, and its middle thickened from 88 to 110 and 125 u.
+    Ten other Cyrillic serifs compared: most keep ball ends but with a
+    middle as heavy as the balls. In print the 88 u middle is nearly twice
+    the font's 48 u hairline and holds; on screen below about 15 px it
+    greys out like every hairline. Enlarging or thickening did not change
+    13 px; only a redraw did. The designer's call: Theano's design kept,
+    the screen effect noted under README's known limitations.
+  No UFO or generator changes.
+
 2026-12-16 Phase 9: the colour between the styles read in print
   - The designer's read of build/proofs/text-sizes.pdf printed and of its
     blurred copy text-sizes-blur.pdf (new in `make proof`: the pages at
@@ -10148,6 +10162,14 @@ From "Open tasks before Phase 9", 6 (done 2026-12-15):
 6. [x] **Left of 6, the open review lines** (T9's status word done 2026-12-15, FONTLOG; `scripts/status.py --long` counts them):
        - Dated verdicts from the designer for the `candidate` lines (glyph-lint 35; hint zones 13; every quality line judged 2026-12-15 in all four styles, ℓ and ₪ redrawn, the Italic's ʋ.sc ћ ᵱ mended, FONTLOG); next the lint and hint-zone lines, on sheets by kind; a verdict turns the word in place (`designed`/`accepted`), a mend deletes the line. Only true candidates should remain before Phase 9.
        - Optional pre-Phase-9 lint improvements: needle/S detector in `glyph_lint` and `<12 u` corner check in `checks.construction`.
+
+From "Phase 10: release 0.900" (closed 2026-12-16):
+
+- [x] Cyrillic й's breve: at text size (13-17 px, 9-10 pt) its ball ends
+      read as ӥ's two dots (Каждый ~ Каждыӥ; review 2026-12-16). Draw a
+      Cyrillic breve of its own, deeper with a visible middle, apart from
+      the Latin ă's; in the Regular, carried to the other styles.
+      Kept by the designer's call, 2026-12-16 (FONTLOG).
 
 Acknowledgements
 ----------------
