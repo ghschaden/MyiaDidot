@@ -683,6 +683,13 @@ def tail_path(font, source, band, mode):
         dx = fb - sb - (sb - sa) / 2 if font.info.italicAngle else None
     keep = path_op(keep, rect_path(-BIG, -BIG, BIG, 0), "UNION")
     piece = path_op(to_path(font, font[tsrc]), keep, "INTERSECTION")
+    if mode == "foot":
+        # above the baseline only from where the tail's bracket meets it: the
+        # model's stem foot left of that stood out under the leg as a flat
+        # line at the baseline (the designer, 2026-12-17: Қ Җ җ, both styles)
+        below = path_op(piece, rect_path(-BIG, -BIG, BIG, 0), "INTERSECTION")
+        xb = path_op(below, rect_path(-BIG, -1, BIG, 0), "INTERSECTION").bounds[0]
+        piece = path_op(below, path_op(piece, rect_path(xb, 0, BIG, 30), "INTERSECTION"), "UNION")
     rsb = font[tsrc].width - ink_bounds(font, tsrc)[2]
     if dx is None:
         # under a foot the tail ends where the serif ends, hanging from its
@@ -699,6 +706,44 @@ def tail_path(font, source, band, mode):
     if mode == "foot":
         out = path_op(out, tail_step(letter, piece, 30), "UNION")
     return out, piece.bounds[2] + rsb
+
+
+def level_bracket(glyph):
+    """glyph (in place): the tail's bracket, the curve up from the foot of
+    its inner edge, arriving along the leg's underside where it meets it (and
+    the crumbs of curve there, a few units long, gone). Cut from Ц's, where
+    it runs level into the baseline, it met the underside under the
+    baseline still turning: a knee of some 25 degrees (the designer,
+    2026-12-17: the Bold's Қ, the Regular's as well)."""
+    bottom = min(p.y for c in glyph.contours for p in c.points)
+    for contour in glyph.contours:
+        pts = contour.points
+        n = len(pts)
+        for i, p0 in enumerate(pts):
+            p1, p2, p3 = pts[(i + 1) % n], pts[(i + 2) % n], pts[(i + 3) % n]
+            if not (p0.type and p0.y == bottom and p1.type is None and p2.type is None
+                    and p3.type == "curve" and p3.y - p0.y > 200 and p3.y <= 0):
+                continue
+            # the crumbs: short curves on, level with it (the Bold's Қ: 26 units in three)
+            j = (i + 3) % n
+            while True:
+                a, b, q = pts[(j + 1) % n], pts[(j + 2) % n], pts[(j + 3) % n]
+                if not (a.type is None and b.type is None and q.type == "curve"
+                        and max(abs(r.y - p3.y) for r in (a, b, q)) <= 1 and abs(q.x - pts[j].x) < 40):
+                    break
+                j = (j + 3) % n
+            end, h = pts[j], pts[(j + 1) % n]
+            # along the underside where it leaves (its first handle), so the
+            # node is smooth; level where that handle is missing
+            dx, dy = (end.x - h.x, end.y - h.y) if h.type is None and (h.x, h.y) != (end.x, end.y) else (1, 0)
+            k = math.hypot(p2.x - end.x, p2.y - end.y) / math.hypot(dx, dy)
+            p2.x, p2.y = round(end.x + dx * k), round(end.y + dy * k)
+            end.smooth = True
+            if j != (i + 3) % n:  # the bracket runs to the last crumb's end
+                drop = {id(pts[(i + 3 + k) % n]) for k in range((j - i - 3) % n)}
+                contour.points[:] = [p for p in pts if id(p) not in drop]
+            return True
+    return False
 
 
 def drop_straight_points(glyph):
@@ -725,9 +770,9 @@ def drop_straight_points(glyph):
 
 def tail_step(letter, piece, top):
     """Where the tail's top (cut flat at top) runs on past a foot serif
-    whose end drops steeply (the italics' Ҳ Қ Җ: a step of 15 units), the
-    step filled: a straight edge from the serif's top corner to the tail's
-    top corner. Nothing where the serif's end slopes into it (the Regular)."""
+    whose end drops steeply (the italics' Ҳ Қ Җ: a step of 15 units) or
+    slopes into it (the Regular's), the step filled to a square corner: the
+    tail's right edge straight up to the height of the serif's top corner."""
     def right(path, y):
         cut = path_op(path, rect_path(-BIG, y - 0.5, BIG, y + 0.5), "INTERSECTION")
         return cut.bounds[2] if list(cut.contours) else None
@@ -737,23 +782,34 @@ def tail_step(letter, piece, top):
     xr = piece.bounds[2]
     top = min(top, round(path_op(piece, rect_path(xr - 10, -BIG, BIG, BIG), "INTERSECTION").bounds[3]))
     xs, xt = right(letter, top + 1), right(piece, top - 1)
-    if xs is None or xt is None or xt - xs < 5:
+    if xs is None or xt is None or xt - xs < 1:
         return pathops.Path()
     # up the serif's end to its top corner, where the right edge turns back
     # (onto a flat top, or one sloping as the Italic's)
     y, x = top + 1, xs
     while True:
-        nx = right(letter, y + 2)
+        nx = right(letter, y + 1)  # by one unit: the corner on the serif's top, not a ledge under it (Җ)
         if nx is None or nx < x - 8:
             break
-        y, x = y + 2, nx
-    if y - top < 4 or x - xs > y - top:  # no step, or the end slopes into the tail
+        y, x = y + 1, nx
+    if y - top < 4:  # no step
         return pathops.Path()
+    # a square corner at the serif's top: the tail's right edge straight up to
+    # it, the top flat into it, as Ҳ's (the designer, 2026-12-17: the Bold's
+    # Қ Җ қ rose to a tip, the Regular's Қ bent at the top)
+    # on the serif's top, rounded up: a crumb of a rounded tip left above
+    # it (the Bold's Җ, 0.3 units) made the fill's flat top a ledge to the
+    # cleanup (glyph_lint.LEDGE), which pulled the corner in to its middle
+    # and leaned the tail
+    yt = path_op(letter, rect_path(x - 30, top, x + 2, y + 10), "INTERSECTION").bounds[3]
+    y = math.ceil(yt - 0.05) if 0 <= yt - y <= 2 else y  # up: no crumb of the tip above it
+    x0 = x - 1
     rec = RecordingPen()
-    rec.moveTo((x - 1, y))
+    rec.moveTo((x0, y))
+    rec.lineTo((xt, y))
     rec.lineTo((xt, top))
     rec.lineTo((xt - 12, top - 2))  # inside the tail, which runs in below its corner
-    rec.lineTo((xs - 1, top - 2))
+    rec.lineTo((min(xs - 1, x0), top - 2))
     rec.closePath()
     return to_path(None, rec=rec)
 
@@ -2709,6 +2765,8 @@ def build(font, ch, op, source, band, name=None):
         draw_path(font, src, g, out)
         if mode == "stem":
             drop_straight_points(g)
+        else:
+            level_bracket(g)
         for a in src.anchors:
             g.appendAnchor({"name": a.name, "x": a.x, "y": a.y})
     elif op == "hook":

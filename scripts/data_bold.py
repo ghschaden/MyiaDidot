@@ -120,9 +120,12 @@ BOLD_REBUILD = {
     "uni2C66.sc": "ⱦ.sc: its own recipe (BOLD_RECIPES); emboldened whole, the slash kinked at the foot serif's tip",
     # Ц's tail under the Bold's own foot serif (derive.tail_path, 2026-12-17):
     # emboldened whole, serif and tail thickened apart (Қ's spur end 34 under
-    # the leg, ҳ's serif 34 past the tail, Җ an extreme at the foot)
+    # the leg, ҳ's serif 34 past the tail, Җ an extreme at the foot; Ң Ҷ қ җ
+    # 2026-12-17: their tails too wide, leaning, Ң Ҷ's corner cut, the designer)
     **{name: f"{ch}: Ц's tail on the Bold's {base}" for name, ch, base in (
-        ("uni049A", "Қ", "К"), ("uni04B3", "ҳ", "х"), ("uni0496", "Җ", "Ж"))},
+        ("uni049A", "Қ", "К"), ("uni04B3", "ҳ", "х"), ("uni0496", "Җ", "Ж"),
+        ("uni04A2", "Ң", "Н"), ("uni04B6", "Ҷ", "Ч"), ("uni049B", "қ", "к"), ("uni0497", "җ", "ж"),
+        ("uni0497.sc", "җ.sc", "ж.sc"))},
     "uni0248": "Ɉ: bar on Bold J with rounded ball",
     "uni0249": "ɉ: bar on Bold j with rounded ball",
     "uni024D": "ɍ: bar on Bold r with rounded ball and vaulted G2 arch",

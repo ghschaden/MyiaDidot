@@ -26,6 +26,37 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 Phase 10: the tails under a foot square, flush and round
+  - The designer's review of the tail family (sheets
+    proofs/2026-12/tail-candidates-2026-12-17.pdf, tails-whole-,
+    tails-square-, tails-leg-2026-12-17.pdf): the Bold's Ң Ҷ tails too
+    wide, leaning, their top corner cut; the Bold's Қ Җ қ rising to a tip
+    over the tail; the Regular's Қ bent at the top; under Қ Җ җ (and the
+    Italic's җ.sc) a flat line at the baseline left of the leg; the
+    Bold's Қ with a knee where the leg meets the tail.
+  - derive.tail_step: the tail's top filled to a square corner at the
+    height of the foot serif's top, the right edge straight up to it (a
+    straight edge to the serif's corner before, nothing in the Regular);
+    walked by one unit and rounded up, so no crumb of a rounded tip is
+    left above it for the cleanup to read the new top as a ledge (the
+    Bold's Җ leaned 12 units by it).
+  - derive.tail_path, foot mode: the piece cut from Ц's tail kept the
+    model's stem foot (30 high, 976-1059 in the Regular's Қ) standing out
+    left of the leg; above the baseline only from where the tail's bracket
+    meets it. derive.level_bracket: the bracket, which met the leg's
+    underside some 24 under the baseline still turning (25 degrees, crumbs
+    of curve between), arrives along the underside, one smooth node.
+  - The Bold's Ң Ҷ қ җ җ.sc on its own Н Ч к ж ж.sc (data_bold
+    BOLD_REBUILD, as Қ ҳ Җ): emboldened whole, their tails were too wide,
+    leaned and lost the corner. The Italic's and Bold Italic's ҳ.sc follow
+    (the Italic's bump at 1066,30 gone; the Bold Italic's made again, its
+    knee at 598,901 and kink at the baseline mended, marked drawn).
+  - Lists: the Bold's җ.sc smooth and wobble gone; its curvature line now
+    its base ж.sc's (accepted 2026-12-10). The flag rule's test passes the
+    Bold's Қ Җ қ: their tails' flat tops read as flags (the designer: the
+    tails look right). Shaping (Bold): җ -2, қ -1, Ң +1, marks on them 1-2
+    units. Left: the Italic's җ.sc, to be made its own way (TODO).
+
 2026-12-17 Phase 10: қ.sc's tail straight into the baseline in both italics
   - The designer: the Bold Italic's қ.sc has a knee on the right. The foot
     serif's bracket stayed under the tail where they were united, so the
