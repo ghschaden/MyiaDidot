@@ -26,6 +26,29 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 Phase 10: the Bold Italic's ц щ tail drawn again
+  - The designer's review: the Bold Italic's ц щ (and so their Bulgarian
+    forms, components of them) hung the tail too low and too far left,
+    with an unsmooth transition from the stem into the hook, and щ a
+    bulge on its middle stroke. Measured: the tail's right edge bent in
+    under the exit stroke (977 at -21) and out again (995 at -175); the
+    left edge ran diagonal, upright, then into the foot; the foot at -462
+    reached 370 units left of the right edge (the Italic's 310).
+  - Ten serif italics compared (Spectral and Merriweather with their
+    Bulgarian forms among them): none draws a Bulgarian italic ц of its
+    own, none runs the stem straight down; each hangs a tail under the
+    last stem's foot, 0.36-0.53 x-heights deep, ending in a short flick.
+    The designer's call: the Bulgarian italic ц щ stay the plain letters
+    (a straight descender, sketched at -230 and -302, dropped).
+  - scripts/bi_tse_tail.py (run once): the tail after the Italic's, the
+    right edge from the exit stroke's foot easing 7 units left and upright
+    again at -250 (an inflection between: straight from the foot, the
+    curvature jumped 45x there, curvature.extremes), the left edge one
+    curve from the bowl's join, the foot at -430 and 290 units left; щ's
+    middle stroke's left edge one curve, as ц's (three before). Marked
+    drawn again (drawn.py). Node economy: ц off 3 -> 2, щ 5 -> 2.
+    Sheet: proofs/2026-12/bi-tse-tail-2026-12-17.pdf.
+
 2026-12-17 Phase 10: the Bulgarian ц щ's tail in line by its outer edge
   - derive.tail_path's stem mode (Ң Ҷ, the Bulgarian ц щ and their small
     caps) set the tail's stem in line with the letter's by the inner
