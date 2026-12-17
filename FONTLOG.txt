@@ -26,6 +26,21 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 Phase 10: README's status brought up to date
+  - The status paragraph says what is left before the release (the
+    print and screen reads); the characters per style 1,665, not 1,560.
+    The known limitations checked against FONT-DESIGN.md, still true.
+    Left: the download link, once the release exists.
+
+2026-12-17 Phase 10: the small caps' hist forms hinted on their zone
+  - ц.sc.hist щ.sc.hist were 2-3 sizes off the small-cap top at v35 in
+    every style (12, 14, 22 px in the Regular): in ttfautohint's smcp
+    style the serifs' undersides (996) rose above the top (1040).
+    hint_control.py now puts them in the script's c2sc style, where their
+    plain forms are hinted: 0 off at v35 and v40 in all four styles,
+    no other glyph's count moved. The 8 candidate lines leave
+    hint-zones*.txt. Outlines unchanged.
+
 2026-12-17 Phase 10: the Bold Э's curls kept
   - Looked at as the review of 2026-12-16 asked (Э Є C З э, Regular
     beside Bold): the bar's upturned left end and the bottom-left swash

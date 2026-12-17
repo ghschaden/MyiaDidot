@@ -12,10 +12,11 @@ It is free software under the [SIL Open Font License](OFL.txt): you may
 use it for any purpose, embed it in documents and web pages, and modify
 and redistribute it under the same license.
 
-> **Status:** in development, version 0.900. Every glyph in all four
-> styles has been drawn and reviewed, and the fonts are complete for the
-> scripts below. Spacing, hinting and details of the derived styles are
-> still being refined before a first release.
+> **Status:** version 0.900, in its last proofing before the first
+> release. Every glyph in all four styles has been drawn and reviewed,
+> the spacing, kerning and hinting have been checked in every style, and
+> the fonts are complete for the scripts below. What remains is reading
+> printed and on-screen proofs for faults.
 
 ## Download and installation
 
@@ -55,7 +56,7 @@ Until the first release, you can build the fonts from source; see
 - **Cyrillic:** Russian, Ukrainian, Belarusian, Bulgarian, Serbian and
   Macedonian.
 
-In all, there are about 1,560 characters in each style.
+In all, there are about 1,660 characters in each style.
 
 ## OpenType features
 

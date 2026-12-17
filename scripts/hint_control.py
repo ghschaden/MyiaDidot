@@ -162,7 +162,9 @@ SCRIPT_TAGS = {"LATIN": "latn", "CYRILLIC": "cyrl", "GREEK": "grek"}
 
 def smallcap_variant_lines(tt):
     """The small caps' hist forms (ц.sc.hist: Theano's tail, through hist
-    from ц.sc) in their script's smcp style: ttfautohint gives a style the
+    from ц.sc) in their script's c2sc style, where ttfautohint puts their
+    plain forms (in smcp v35 lifted the serifs' undersides above the top at
+    12, 14, 22 px; 2026-12-17): ttfautohint gives a style the
     glyphs its feature reaches from the cmap, not those one lookup further,
     which it would hint with the x-height zones (the top 1040 a row off).
     Only those: a small cap's base for a mark (u.sc.horn) is hinted better
@@ -178,7 +180,7 @@ def smallcap_variant_lines(tt):
         script = unicodedata.name(chr(code), "").split(" ")[0] if code is not None else ""
         if script in SCRIPT_TAGS:
             out[SCRIPT_TAGS[script]].append(name)
-    return [f"{tag} smcp @ {', '.join(names[i:i + ASSIGN])}"
+    return [f"{tag} c2sc @ {', '.join(names[i:i + ASSIGN])}"
             for tag, names in sorted(out.items()) for i in range(0, len(names), ASSIGN)]
 
 

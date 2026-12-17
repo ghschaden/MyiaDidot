@@ -686,11 +686,12 @@ Model: Sonnet.
         Left: the Bold Italic generator's own Ҳ bends its tail's shelf
         down and runs 236 wider than Х; harmless while Ҳ is drawn. The
         Italic's Ҳ has no recipe of its own (as қ Қ Җ ҳ have).
-      - The small caps' hist forms 2-3 sizes off the small-cap zone at
-        v35 (hint-zones*: candidates).
+      - (The small caps' hist forms on the small-cap zone, hinted in
+        c2sc, 2026-12-17, FONTLOG.)
       - (The Bold Э's curls kept as drawn, 2026-12-17, FONTLOG.)
-- [ ] README: status paragraph, known limitations rewritten to what is
-      true after the phases before it, download link.
+- [ ] Left of README (status paragraph and character count brought up
+      to date, known limitations checked against FONT-DESIGN.md: still
+      true, 2026-12-17): the download link, once the release exists.
 - [ ] DEVELOPMENT.md's publication items: contributor documentation,
       `sources/README.md`, dated reviews and proofs grouped with an index.
 - [ ] `make release`; install the archive on a clean machine (OTF in
