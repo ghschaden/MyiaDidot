@@ -1,0 +1,448 @@
+% Myia Didot with LuaLaTeX: ligatures and OpenType features, each with the
+% code that switches it on. Compile with `lualatex myiadidot-lualatex`
+% (XeLaTeX works the same for the font features).
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{fontspec}
+\usepackage[polytonicgreek, russian, bulgarian, serbian-cyrillic, romanian,
+            dutch, catalan, french, vietnamese, english,
+            provide*=*]{babel}
+% By file name: found in the TeX tree, or add Path = ./fonts/ for a folder.
+\babelfont{rm}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-Italic,
+  BoldFont       = *-Bold,
+  BoldItalicFont = *-BoldItalic,
+]{MyiaDidot}
+% The code is shown in DejaVu Sans Mono (in TeX Live): it has Greek and
+% Cyrillic.
+\setmonofont{DejaVuSansMono.ttf}[Scale=MatchLowercase]
+\usepackage{array,booktabs,fancyvrb}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% \demo|code|: one row, the code as typed and what it gives.
+\ExplSyntaxOn
+\NewDocumentCommand \demo { v }
+  { {\small\ttfamily #1} & \tl_rescan:nn { } {#1} \\ }
+\ExplSyntaxOff
+% \bookpage{babel language}{source}{text}: a page of running text, cut
+% where the page ends as in a book (\vsplit), the source in small type below.
+\newcommand{\bookpage}[3]{%
+  \clearpage
+  \setbox0=\vbox{\hsize=\textwidth \parindent=1.5em \parskip=0pt
+    \begin{otherlanguage}{#1}#3\end{otherlanguage}}%
+  \splittopskip=\topskip \vbadness=10000
+  \setbox2=\vsplit0 to \dimexpr\textheight-2\baselineskip\relax
+  \box2 \vfill {\footnotesize\raggedleft #2\par}\clearpage}
+\newenvironment{demos}
+  {\par\begin{tabular}{@{}>{\raggedright}p{.62\linewidth}
+                          >{\raggedright\arraybackslash}p{.34\linewidth}@{}}
+   \toprule \emph{code} & \emph{result}\\ \midrule}
+  {\bottomrule\end{tabular}\par}
+
+\begin{document}
+
+{\LARGE Myia Didot} \hfill \textsc{opentype features in lualatex}
+
+\medskip
+Myia Didot is a Didot for the twenty-first century: the sharp contrast
+and the vertical stress of the classic French and Greek faces, drawn
+for today's multilingual texts and today's software. It continues
+Alexey Kryukov's Theano Didot; its italics come from his Old Standard.
+
+\begin{itemize}
+\item \textbf{Wide coverage:} about 1,660 characters in each style. The
+  Latin alphabets of Western, Central and Eastern Europe, Turkish,
+  Vietnamese and the Pan-African orthographies; the essential parts of
+  the IPA; monotonic and full polytonic Greek, with archaic
+  letters and numerals; Russian, Ukrainian, Belarusian, Bulgarian,
+  Serbian and Macedonian Cyrillic.
+\item \textbf{Four styles}, Regular, \textit{Italic}, \textbf{Bold} and
+  \textbf{\textit{Bold Italic}}, each with \textsc{true small
+  capitals}, in Greek and Cyrillic as well.
+\item \textbf{Typographic features:} standard and discretionary
+  ligatures, long s, old-style, tabular and superior figures, fractions,
+  and the localized forms of Bulgarian, Serbian, Romanian, Dutch and
+  Catalan.
+\item \textbf{Free:} under the SIL Open Font License, in OpenType,
+  hinted TrueType and web fonts, and in Type~1 for pdf\LaTeX.
+\end{itemize}
+
+\section*{Installation}
+
+The OpenType fonts with LuaLaTeX (or XeLaTeX) are the recommended way to
+use Myia Didot: they carry all of its features, all of Greek and
+Cyrillic, and the localized forms shown below. The pdfLaTeX version in
+the same package (\verb|\usepackage{MyiaDidot}|) has small capitals and
+the figure styles, but none of the other features.
+
+\begin{itemize}
+\item \textbf{In your TeX tree:} unpack \texttt{myiadidot.tds.zip} into
+  your personal tree, then run \verb|texhash|. Its folder is given by\\
+  \verb|kpsewhich -var-value TEXMFHOME|. Load the fonts by file name, as in the preamble below.
+\item \textbf{Installed on the system} (from the OpenType files,
+  \texttt{.otf}): load the family by its name; fontspec finds the four
+  styles itself:\\ \verb|\setmainfont{Myia Didot}|
+\item \textbf{In a folder next to the document:} add
+  \verb|Path = ./fonts/,| to the options below.
+\end{itemize}
+
+Compile with \verb|lualatex document.tex|.
+
+\section*{Loading the font and its features}
+
+A feature can be switched on for one passage with \verb|\addfontfeatures|,
+as in the tables below, or for the whole document in the brackets where
+the font is loaded:
+
+\begin{Verbatim}[fontsize=\small,xleftmargin=1em]
+\usepackage{fontspec}
+\usepackage[english, provide*=*]{babel}
+\babelfont{rm}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-Italic,
+  BoldFont       = *-Bold,
+  BoldItalicFont = *-BoldItalic,
+  Numbers        = OldStyle,      % features for the whole document
+  Ligatures      = Rare,
+]{MyiaDidot}
+\end{Verbatim}
+
+Without babel, \verb|\setmainfont{MyiaDidot}[...]| takes the same
+brackets. Several features go in one list, separated by commas.
+
+\section*{Ligatures}
+
+The standard ligatures (fi fl ff ffi ffl, and fb fh fj fk ft for Aufbau,
+Hofhund, Kafka, Schaft) are on without asking.
+
+\begin{demos}
+\demo|office, Aufbau, Kafka|
+\demo|Auf\/lage, of\/fice|
+\demo|{\addfontfeatures{Ligatures=NoCommon} office, Kafka}|
+\demo|{\addfontfeatures{Ligatures=Rare} the strict act, aspect}|
+\demo|{\addfontfeatures{Ligatures=Rare} Quixote, Thebes, attempt}|
+\demo|{\addfontfeatures{Ligatures=Rare}\itshape the strict act, Quixote}|
+\demo|{\addfontfeatures{Ligatures={Rare,NoCommon}} the first act}|
+\demo|{\addfontfeatures{Style=Historic} Wissenschaft, Unsinn}|
+\demo|{\addfontfeatures{Style=Historic}\itshape Wissenschaft, Kunst}|
+\demo|Wiſſenſchaft, Kunſt|
+\end{demos}
+
+\section*{Capitals}
+
+\begin{demos}
+\demo|\textsc{Small Capitals 1789}|
+\demo|\textit{\textsc{Small Capitals}}|
+\demo|\textbf{\textsc{Small Capitals}}|
+\demo|{\addfontfeatures{Letters=UppercaseSmallCaps} UNESCO} and NATO|
+\demo|\textsc{Straße}|
+\demo|{\addfontfeatures{StylisticSet=2}\textsc{Straße}}|
+\demo|\foreignlanguage{polytonicgreek}{\textsc{Λόγος, ἀρχή}}|
+\demo|\foreignlanguage{russian}{\textsc{Москва, Пётр}}|
+\end{demos}
+
+\section*{Figures}
+
+\begin{demos}
+\demo|0123456789|
+\demo|{\addfontfeatures{Numbers=OldStyle} 0123456789}|
+\demo|{\addfontfeatures{Numbers=Monospaced} 1111 / 8888}|
+\demo|{\addfontfeatures{Numbers=SlashedZero} 2000, 0.05}|
+\demo|{\addfontfeatures{Fractions=On} 1/2 3/4 15/16}|
+\demo|x{\addfontfeatures{VerticalPosition=Superior}2}|
+\demo|H{\addfontfeatures{VerticalPosition=Inferior}2}O|
+\demo|{\addfontfeatures{VerticalPosition=Ordinal} 1a 2o No}|
+\end{demos}
+
+\section*{Languages and stylistic sets}
+
+babel tells the font the language of each passage; its localized forms
+follow. Each line shows the default first, then the language's form.
+
+\begin{demos}
+\demo|\textit{вдигнете} \foreignlanguage{bulgarian}{\textit{вдигнете}}|
+\demo|\textit{бгдпт} \foreignlanguage{serbian-cyrillic}{\textit{бгдпт}}|
+\demo|şcoală \foreignlanguage{romanian}{şcoală}|
+\demo|ÍJssel \foreignlanguage{dutch}{ÍJssel}|
+\demo|col·legi \foreignlanguage{catalan}{col·legi}|
+\demo|ţară {\addfontfeatures{StylisticSet=1} ţară}|
+\demo|\foreignlanguage{polytonicgreek}{θεός {\addfontfeatures{StylisticSet=11}θεός}}|
+\end{demos}
+
+\section*{Polytonic Greek and Cyrillic}
+
+\begin{demos}
+\demo|\foreignlanguage{polytonicgreek}{Ἐν ἀρχῇ ἦν ὁ λόγος}|
+\demo|\foreignlanguage{russian}{Все люди \textit{рождаются}}|
+\end{demos}
+
+% Book pages, public-domain texts: Austen, Flaubert and Ilić from Project
+% Gutenberg (ebooks 1342, 14155, 11292); Phan Kế Bính and Papadiamantis
+% (polytonic) from vi. and el.wikisource.org.
+\bookpage{english}{Jane Austen, \textit{Pride and Prejudice} (1813)}{%
+It is a truth universally acknowledged, that a single man in possession of a good fortune must be in want of a wife.
+
+However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered as the rightful property of some one or other of their daughters.
+
+“My dear Mr. Bennet,” said his lady to him one day, “have you heard that \textbf{Netherfield Park} is let at last?”
+
+Mr. Bennet replied that he had not.
+
+“But it is,” returned she; “for Mrs. Long has just been here, and she told me all about it.”
+
+Mr. Bennet made no answer.
+
+“Do not you want to know who has taken it?” cried his wife, impatiently.
+
+“\textit{You} want to tell me, and I have no objection to hearing it.”
+
+“He came down to see the place”
+
+[\textit{Copyright 1894 by George Allen.}]]
+
+This was invitation enough.
+
+“Why, my dear, you must know, Mrs. Long says that Netherfield is taken by a young man of large fortune from the north of England; that he came down on Monday in a chaise and four to see the place, and was so much delighted with it that he agreed with Mr. Morris immediately; that he is to take possession before Michaelmas, and some of his servants are to be in the house by the end of next week.”
+
+“What is his name?”
+
+“Bingley.”
+
+“Is he married or single?”
+
+“Oh, single, my dear, to be sure! \textit{A single man of large fortune}; \textbf{four or five thousand a year}. What a fine thing for our girls!”
+
+“How so? how can it affect them?”
+
+“My dear Mr. Bennet,” replied his wife, “how can you be so tiresome? You must know that I am thinking of his marrying one of them.”
+
+“Is that his design in settling here?”
+
+“Design? Nonsense, how can you talk so! But it is very likely that he \textit{may} fall in love with one of them, and therefore you must visit him as soon as he comes.”
+
+“I see no occasion for that. You and the girls may go--or you may send them by themselves, which perhaps will be still better; for as you are as handsome as any of them, \textbf{\textit{Mr. Bingley}} might like you the best of the party.”
+
+“My dear, you flatter me. I certainly \textit{have} had my share of beauty, but I do not pretend to be anything extraordinary now. When a woman has five grown-up daughters, she ought to give over thinking of her own beauty.”
+
+“In such cases, a woman has not often much beauty to think of.”
+
+“But, my dear, you must indeed go and see Mr. Bingley when he comes into the neighbourhood.”
+
+“It is more than I engage for, I assure you.”
+
+“But consider your daughters. Only think what an establishment it would be for one of them. Sir William and Lady Lucas are determined to go, merely on that account; for in general, you know, they visit no new comers. Indeed you must go, for it will be impossible for \textit{us} to visit him, if you do not.”
+
+“You are over scrupulous, surely. I dare say Mr. Bingley will be very glad to see you; and I will send a few lines by you to assure him of my hearty consent to his marrying whichever he chooses of the girls--though I must throw in a good word for my little Lizzy.”
+
+“I desire you will do no such thing. Lizzy is not a bit better than the others: and I am sure she is not half so handsome as Jane, nor half so good-humoured as Lydia. But you are always giving \textit{her} the preference.”
+
+“They have none of them much to recommend them,” replied he: “they are all silly and ignorant like other girls; but Lizzy has something more of quickness than her sisters.”
+
+“Mr. Bennet, how can you abuse your own children in such a way? You take delight in vexing me. You have no compassion on my poor nerves.”
+
+“You mistake me, my dear. I have a high respect for your nerves. They are my old friends. I have heard you mention them with consideration these twenty years at least.”
+
+“Ah, you do not know what I suffer.”
+
+“But I hope you will get over it, and live to see many young men of four thousand a year come into the neighbourhood.”
+
+“It will be no use to us, if twenty such should come, since you will not visit them.”
+
+“Depend upon it, my dear, that when there are twenty, I will visit them all.”
+
+Mr. Bennet was so odd a mixture of quick parts, sarcastic humour, reserve, and caprice, that the experience of three-and-twenty years had been insufficient to make his wife understand his character. \textit{Her} mind was less difficult to develope. She was a woman of mean understanding, little information, and uncertain temper. When she was discontented, she fancied herself nervous. The business of her life was to get her daughters married: its solace was visiting and news.
+
+[\textit{Copyright 1894 by George Allen.}]]
+
+“I hope Mr. Bingley will like it”
+
+[\textit{Copyright 1894 by George Allen.}]]
+
+CHAPTER II.
+
+Mr. Bennet was among the earliest of those who waited on Mr. Bingley. He had always intended to visit him, though to the last always assuring his wife that he should not go; and till the evening after the visit was paid she had no knowledge of it. It was then disclosed in the following manner. Observing his second daughter employed in trimming a hat, he suddenly addressed her with,--
+
+“I hope Mr. Bingley will like it, Lizzy.”
+
+“We are not in a way to know \textit{what} Mr. Bingley likes,” said her mother, resentfully, “since we are not to visit.”
+
+“But you forget, mamma,” said Elizabeth, “that we shall meet him at the assemblies, and that Mrs. Long has promised to introduce him.”}
+
+\bookpage{french}{Gustave Flaubert, \textit{Madame Bovary} (1857)}{%
+Nous étions à l’Étude, quand le Proviseur entra, suivi d’un \textit{nouveau} habillé en bourgeois et d’un garçon de classe qui portait un grand pupitre. Ceux qui dormaient se réveillèrent, et chacun se leva comme surpris dans son travail.
+
+Le Proviseur nous fit signe de nous rasseoir; puis, se tournant vers le maître d’études:
+
+— Monsieur Roger, lui dit-il à demi-voix, voici un élève que je vous recommande, il entre en cinquième. Si son travail et sa conduite sont méritoires, il passera dans les grands, où l’appelle son âge.
+
+Resté dans l’angle, derrière la porte, si bien qu’on l’apercevait à peine, le nouveau était un gars de la campagne, d’une quinzaine d’années environ, et plus haut de taille qu’aucun de nous tous. Il avait les cheveux coupés droit sur le front, comme un chantre de village, l’air raisonnable et fort embarrassé. Quoiqu’il ne fût pas large des épaules, son habit-veste de drap vert à boutons noirs devait le gêner aux entournures et laissait voir, par la fente des parements, des poignets rouges habitués à être nus. Ses jambes, en bas bleus, sortaient d’un pantalon jaunâtre très tiré par les bretelles. Il était chaussé de souliers forts, mal cirés, garnis de clous.
+
+On commença la récitation des leçons. Il les écouta de toutes ses oreilles, attentif comme au sermon, n’osant même croiser les cuisses, ni s’appuyer sur le coude, et, à deux heures, quand la cloche sonna, le maître d’études fut obligé de l’avertir, pour qu’il se mît avec nous dans les rangs.
+
+Nous avions l’habitude, en entrant en classe, de jeter nos \textbf{\textit{casquette}}s par terre, afin d’avoir ensuite nos mains plus libres; il fallait, dès le seuil de la porte, les lancer sous le banc, de façon à frapper contre la muraille en faisant beaucoup de poussière; c’était là le genre.
+
+Mais, soit qu’il n’eût pas remarqué cette manœuvre ou qu’il n’eut osé s’y soumettre, la prière était finie que le nouveau tenait encore sa casquette sur ses deux genoux. C’était une de ces coiffures d’ordre composite, où l’on retrouve les éléments du bonnet à poil, du chapska, du chapeau rond, de la casquette de loutre et du bonnet de coton, une de ces pauvres choses, enfin, dont la laideur muette a des profondeurs d’expression comme le visage d’un imbécile. Ovoïde et renflée de baleines, elle commençait par trois boudins circulaires; puis s’alternaient, séparés par une bande rouge, des losanges de velours et de poils de lapin; venait ensuite une façon de sac qui se terminait par un polygone cartonné, couvert d’une broderie en soutache compliquée, et d’où pendait, au bout d’un long cordon trop mince, un petit croisillon de fils d’or, en manière de gland. Elle était neuve; la visière brillait.
+
+— Levez-vous, dit le professeur.
+
+Il se leva; sa casquette tomba. Toute la classe se mit à rire.
+
+Il se baissa pour la reprendre. Un voisin la fit tomber d’un coup de coude, il la ramassa encore une fois.
+
+— Débarrassez-vous donc de votre casque, dit le professeur, qui était un homme d’esprit.
+
+Il y eut un rire éclatant des écoliers qui décontenança le pauvre garçon, si bien qu’il ne savait s’il fallait garder sa casquette à la main, la laisser par terre ou la mettre sur sa tête. Il se rassit et la posa sur ses genoux.
+
+— Levez-vous, reprit le professeur, et dites-moi votre nom.
+
+Le nouveau articula, d’une voix bredouillante, un nom inintelligible.
+
+— Répétez!
+
+Le même bredouillement de syllabes se fit entendre, couvert par les huées de la classe.
+
+— Plus haut! cria le maître, plus haut!
+
+Le nouveau, prenant alors une résolution extrême, ouvrit une bouche démesurée et lança à pleins poumons, comme pour appeler quelqu’un, ce mot: \textbf{Charbovari}.
+
+Ce fut un vacarme qui s’élança d’un bond, monta en crescendo, avec des éclats de voix aigus (on hurlait, on aboyait, on trépignait, on répétait: Charbovari! Charbovari!), puis qui roula en notes isolées, se calmant à grand-peine, et parfois qui reprenait tout à coup sur la ligne d’un banc où saillissait encore çà et là, comme un pétard mal éteint, quelque rire étouffé.
+
+Cependant, sous la pluie des pensums, l’ordre peu à peu se rétablit dans la classe, et le professeur, parvenu à saisir le nom de Charles Bovary, se l’étant fait dicter, épeler et relire, commanda tout de suite au pauvre diable d’aller s’asseoir sur le banc de paresse, au pied de la chaire. Il se mit en mouvement, mais, avant de partir, hésita.
+
+— Que cherchez-vous? demanda le professeur.
+
+— Ma cas... fit timidement le nouveau, promenant autour de lui des regards inquiets.
+
+— Cinq cents vers à toute la classe! exclamé d’une voix furieuse, arrêta, comme le \textit{Quos ego}, une bourrasque nouvelle. — Restez donc tranquilles! continuait le professeur indigné, et s’essuyant le front avec son mouchoir qu’il venait de prendre dans sa toque: Quant à vous, le nouveau, vous me copierez vingt fois le verbe \textit{\textit{ridiculus sum}}.
+
+Puis, d’une voix plus douce:
+
+— Eh! vous la retrouverez, votre casquette; on ne vous l’a pas volée!
+
+Tout reprit son calme. Les têtes se courbèrent sur les cartons, et le nouveau resta pendant deux heures dans une tenue exemplaire, quoiqu’il y eût bien, de temps à autre, quelque boulette de papier lancée d’un bec de plume qui vînt s’éclabousser sur sa figure. Mais il s’essuyait avec la main, et demeurait immobile, les yeux baissés.}
+
+\bookpage{vietnamese}{Phan Kế Bính, \textit{Việt Nam phong tục} (1915)}{%
+\textbf{Cha mẹ.} — Hai tiếng cha mẹ, nước ta mỗi nơi mỗi gọi cũng hơi khác nhau: Nơi thì gọi là \textit{Bố là Đẻ}, nơi thì gọi là \textit{Thầy là U}. Về đường ngược (Hưng-Hóa) thì gọi là Mệ là Bầm, về đường trong thì gọi là Cha là Bụ. \textbf{\textit{Nam-kỳ}} thì gọi cha là Tía, gọi mẹ là Má. Ở đây bây giờ lại nhiều người cho con gọi cha là Ba, gọi mẹ là Me. Còn các nhà hiếm hoi thì chẳng cứ gì, người thì cho con gọi là Chú-Thím, người thì cho con gọi là Anh-Chị, Cậu-Mợ... Ngày xưa lại có tiếng gọi mẹ là Cái nữa, tiếng ấy thì bây giờ không đâu dùng.
+
+Sinh con. — Đàn bà có mang, ai cũng muốn sinh con trai mà ít người muốn sinh con gái. Hàng xóm bà con nghe thấy sinh con trai thì mừng. Trong khi có mang, váng đầu đau mình gọi là ốm nghén; hay thèm ăn của chua của chát, gọi là ăn rở. Đến lúc sinh sản, mời bà tấm đến đỡ, con xổ ra rồi thì cắt rốn chôn nhau. Chôn phải sâu, nếu chôn nông thì con hay trớ; mà phải tránh chỗ giọt tranh, kẻo về sau con chốc đầu toét mắt.
+
+Người mẹ thì phải kiêng khem gió máy, phải nằm than. Ăn cơm chỉ ăn muối trắng hấp hay là nước mắm chưng, vài ba hôm mới dám ăn đến thịt. Đầy cữ (con ​trai bẩy ngày, con gái chín ngày) xông muối xoa nghệ rồi mới ra đến ngoài.
+
+Nhà nghèo nuôi con lấy, nhà giầu nuôi vú cho con. Có người cho vú đem con về nhà nuôi. Cho bú độ ba bốn tháng thì cho ăn cơm, và vẫn còn cho bú đến 3, 4 tuổi mới thôi.
+
+Con nhà nào ba tháng biết lẫy, bảy tháng biết bò, chín tháng biết lò cò chạy chơi, là hợp vào ca, thì dễ nuôi mà mai sau làm nên người.
+
+Tục ta hỏi thăm nhau đẻ con trai hay con gái, người có chữ thường nói lộng-chương hay là lộng-ngõa (nghĩa là chơi ngọc hay chơi ngói). Điều ấy do ở Kinh Thi: Sinh con trai thì quí hóa mà cho chơi bằng hạt ngọc, sinh con gái thì khinh bỉ mà cho chơi bằng hòn ngói. Lại có người hỏi huyền hồ hay là huyền cân (nghĩa là treo cung hay là treo khăn mặt). Điều ấy cũng do tục Tàu: Đẻ con trai treo cái cung ngoài cửa, mà đẻ con gái thì treo cái khăn mặt. Ta dùng điển mà hỏi thăm, chớ không có tục ấy.
+
+Cúng mụ. — Trong sách « Bắc-Hộ-Lục » có hỏi rằng: Tục Lĩnh-Nam nhà giàu đẻ được con 3 ngày hoặc đầy tháng, thì tắm cho con, làm một bữa tiệc, gọi là đoàn-du-phạn (nghĩa là bữa cơm tròn trặn trơn tru). Sách « Vân-Đài Loại-Ngữ » của ông Lê-Quí-Đôn thì nói rằng: Tục nước ta, đẻ con được 3 ngày, làm vài mâm cỗ cúng mụ. Đến hôm đầy tháng, hôm 100 ngày, hôm đầy tuổi tôi, đều có làm cỗ cúng gia-tiên, bày tiệc ăn mừng. Bà con, người quen thuộc dùng thơ, câu đối, đồ chơi, đồ ​quần áo trẻ để mừng nhau. Mà nhất là tiệc trăm ngày và tiệc đầy tuổi tôi to hơn cả.
+
+Cứ như tục thành phố Hà-Nội bây giờ thì đẻ con ra đầy cử, đầy tháng, đầy tuổi tôi, mới làm cỗ cúng mụ.
+
+Trong lễ cúng thì dùng 12 đôi hài, 12 miếng trầu, cua, ốc, nham, bánh đúc, vân vân... Vì ta tin rằng có 12 bà mụ nặn ra người.
+
+Thử con. — Tàu có tục để con đầy một năm thì làm một tiệc thử con. Hôm ấy tắm rửa cho con sạch sẽ, mặc quần áo mới, rồi thì con trai bầy đồ cung tên, bút, giấy; con gái thì bầy đồ kim, chỉ, dao, kéo. Lại bầy những đồ chơi quí báu ở trước mặt đứa trẻ để nghiệm xem nó tham liêm ngu trí làm sao, chữ gọi là tiệc « thí nhi » (thử trẻ). Các nhà đại gia ở ta, cũng theo dùng tục ấy nhưng chỉ bầy ít món đồ ấn-triện, cung tên, bút mực, cày bừa, gọi là trong bốn món văn, vũ, canh, độc, để nghiệm đứa trẻ mai sau làm nghề gì mà thôi.
+
+Thuật kiêng cữ. — Con nhà nào sinh phải giờ quan-sát hay là giờ kim-xà thiết-tỏa, sợ mai sau khó nuôi thì cũng đổi giờ. Nhà nào sinh con muộn màng, sợ khó nuôi thì làm lễ bán cửa tĩnh hoặc cửa chùa nào cho làm con Thánh con Phật gọi là bán khoán. Bán cho cửa tĩnh thờ Đức Thánh Trần, thì đổi họ gọi là họ Trần, bán cho cửa chùa thì đổi họ gọi là họ Mâu, đến 12 tuổi mới làm lễ mà chuộc về làm con mình.
+
+Đưa con cho người khác bế, không được đưa qua cửa, sợ mai sau nó đi ăn cắp ăn trộm, ẵm con đi đâu, ​phải bôi ít lọ chảo lên trán, hoặc cầm con dao, cái kéo hay là chiếc đũa đi theo, kẻo sợ người ta quở quang.
+
+Con hay khóc đêm, gọi là dạ-đề, thì mượn một người khác họ lấy cái cọc chuồng lợn ném xuống gầm giường thì khỏi khóc. Có người lạ vào, con khóc mãi không thôi thì lấy một bó lửa ném vào trước mặt người ấy thì con thôi khóc.
+
+Con ngủ lì không dậy, lấy vài cái tóc mai của người ngoài phẩy vào miệng đứa trẻ thì khỏi.
+
+Con hay trớ, lấy nước lòng đò cho uống thì khỏi.
+
+Con nấc, lấy ngọn lá trầu dán vào chỗ trán cho nó.
+
+Con ngã giật mình, luộc một cái trứng gà, con trai thì cắt làm bảy miếng, con gái thì cắt làm chín miếng, và 7 hay là 9 nắm cơm, hú vía cho nó rồi cho nó ăn thì nó khỏi sợ.
+
+Con đau bụng khóc lắm, mượn người nhổ bão (nhổ cục tóc trên đầu) cho mẹ nó thì khỏi.
+
+Con chơi phải chỗ cỏ ngứa nổi mần tịt cả mình mẩy, gọi là ma tịt, thì trải một cái nón mê, tế 7 hoặc 9 miếng trầu lá-lốt cúng ông Cầu bà Quán cho nó thì khỏi.
+
+Con lên đậu, ngoài cửa ngõ treo một bó vàng và trồng một cây lá-ráy vào một cái nồi đất ở trước cửa, hoặc cài một cành kinh-giới để giữ cho con được bình yên.
+
+Con hắt hơi, thì nói: « Sống lâu! trăm tuổi! già đầu! thượng thọ! » để chúc thọ cho con.
+
+Con quặt quà quạt quẹo thì bế đứa con đưa qua cái săng người già chết thì nó được sống lâu.
+
+​Cách đặt tên. — Con mới sinh ra thì thường gọi là thằng đỏ, con đỏ, ở về nhà quê thì thường gọi là thằng cu, con đĩ, ở về vùng Thanh-Nghệ thì thường gọi là thằng cò, cái hĩm, chớ không mấy người mới sinh ra đã đặt tên ngay như lối Âu-châu. Cách độ một vài năm mới đặt tên ấy, hay lấy vần hoặc lấy nghĩa gần nhau với tên cha mẹ mà đặt. Ví dụ, cha mẹ là Lần thì đặt là Thần, cha mẹ là Nhăng thì con đặt là Nhố, hoặc cha mẹ là Đào thì con đặt là Mận, cha mẹ là Sung thì con đặt là Vả, v.v... Kẻ hiếm hoi thì thường lấy tên xấu-xí mà đặt cho con, như gọi là thằng Cún (con chó Cún), thằng Đực (chó đực), v.v... Nhà có học thì thường kiếm những tên đẹp đẽ mà đặt cho con, mà nhứt là hay tìm từng bộ chữ nho. Ví như người thì dùng toàn một bộ chữ Ngọc như anh là Hoàng, thì em là Hành, là Cư, là Vũ; người thì dùng toàn một bộ chữ Thủy như anh là Giang thì em là Hoài, là Hà, là Tế, v.v...}
+
+\bookpage{polytonicgreek}{Ἀλέξανδρος Παπαδιαμάντης, \textit{Ἡ Φόνισσα} (1903)}{%
+Μισοπλαγιασμένη κοντὰ εἰς τὴν ἑστίαν, μὲ σφαλιστὰ τὰ ὄμματα, τὴν κεφαλὴν ἀκουμβῶσα εἰς τὸ κράσπεδον τῆς ἑστίας, τὸ λεγόμενον \textit{«φουγοπόδαρο»}, \textbf{ἡ θεια-Χαδούλα}, ἡ κοινῶς καλουμένη \textbf{\textit{Γιαννοὺ ἡ Φράγκισσα}}, δὲν ἐκοιμᾶτο, ἀλλ᾽ ἐθυσίαζε τὸν ὕπνον πλησίον εἰς τὸ λίκνον τῆς ἀσθενούσης μικρᾶς ἐγγονῆς της. Ὅσον διὰ τὴν λεχώ, τὴν μητέρα τοῦ πάσχοντος βρέφους, αὕτη πρὸ ὀλίγου εἶχεν ἀποκοιμηθῆ ἐπὶ τῆς χθαμαλῆς, πενιχρᾶς κλίνης της.
+
+Ὁ μικρὸς λύχνος, κρεμαστός, \textit{ἐτρεμόσβηνε} κάτω τοῦ φατνώματος τῆς ἑστίας. Ἔρριπτε σκιὰν ἀντὶ φωτὸς εἰς τὰ ὀλίγα πενιχρὰ ἔπιπλα, τὰ ὁποῖα ἐφαίνοντο καθαριώτερα καὶ κοσμιώτερα τὴν νύκτα. Οἱ τρεῖς μισοκαυμένοι δαυλοί, καὶ τὸ μέγα ὀρθὸν κούτσουρον τῆς ἑστίας, ἔρριπτον πολλὴν στάκτην, ὀλίγην ἀνθρακιὰν καὶ σπανίως βρέμουσαν φλόγα, κάμνουσαν τὴν γραῖαν νὰ ἐνθυμῆται μέσα εἰς τὴν νύσταν της τὴν ἀποῦσαν μικροτέραν κόρην της, τὴν Κρινιώ, ἥτις ἂν εὑρίσκετο τώρα ἐντὸς τοῦ δωματίου, θὰ ὑπεψιθύριζε μὲ τόνον λογαοιδικόν: «Ἂν εἶναι φίλος, νὰ χαρῇ, ἂν εἶν᾽ ἐχθρός, νὰ σκάσῃ…»
+
+Ἡ Χαδούλα, ἡ λεγομένη Φράγκισσα, ἢ ἄλλως Φραγκογιαννού, ἦτο γυνὴ σχεδὸν ἑξηκοντοῦτις, καλοκαμωμένη, μὲ ἁδροὺς χαρακτῆρας, μὲ ἦθος ἀνδρικόν, καὶ μὲ δύο μικρὰς ἄκρας μύστακος ἄνω τῶν χειλέων της. Εἰς τοὺς λογισμούς της, συγκεφαλαιοῦσα ὅλην τὴν ζωήν της, ἔβλεπεν ὅτι ποτὲ δὲν εἶχε κάμει ἄλλο τίποτε εἰμὴ νὰ ὑπηρετῇ τοὺς ἄλλους. Ὅταν ἦτο παιδίσκη, ὑπηρέτει τοὺς γονεῖς της. Ὅταν ὑπανδρεύθη, ἔγινε σκλάβα τοῦ συζύγου της ― καὶ ὅμως, ὡς ἐκ τοῦ χαρακτῆρός της καὶ τῆς ἀδυναμίας ἐκείνου, ἦτο συγχρόνως καὶ κηδεμὼν αὐτοῦ· ὅταν ἀπέκτησε τέκνα, ἔγινε δούλα τῶν τέκνων της· ὅταν τὰ τέκνα της ἀπέκτησαν τέκνα, ἔγινε πάλιν δουλεύτρια τῶν ἐγγόνων της.
+
+Τὸ νεογνὸν εἶχε γεννηθῆ πρὸ δύο ἑβδομάδων. Ἡ μητέρα του εἶχε κάμει βαριὰ λεχωσιά. Ἦτο αὕτη ἡ κοιμωμένη ἐπὶ τῆς κλίνης, ἡ πρωτότοκος κόρη τῆς Φραγκογιαννοῦς, ἡ Δελχαρὼ ἡ Τραχήλαινα. Εἶχαν βιασθῆ νὰ τὸ βαπτίσουν τὴν δεκάτην ἡμέραν ἐπειδὴ ἔπασχε δεινῶς· εἶχε κακὸν βῆχα, κοκκίτην, συνοδευόμενον μὲ σπασμωδικὰ σχεδὸν συμπτώματα. Καθὼς ἐβαπτίσθη, τὸ νήπιον ἐφάνη νὰ καλυτερεύῃ ὀλίγον, τὴν πρώτην βραδιάν, καὶ ὁ βήχας ἐκόπασεν ἐπ᾽ ὀλίγον. Ἐπὶ πολλὰς νύκτας, ἡ Φραγκογιαννοὺ δὲν εἶχε δώσει ὕπνον εἰς τοὺς ὀφθαλμούς της, οὐδὲ εἰς τὰ βλέφαρά της νυσταγμόν, ἀγρυπνοῦσα πλησίον τοῦ μικροῦ πλάσματος, τὸ ὁποῖον οὐδ᾽ ἐφαντάζετο ποίους κόπους ἐπροξένει εἰς τοὺς ἄλλους, οὐδὲ πόσα βάσανα ἔμελλε νὰ ὑποφέρῃ, ἐὰν ἐπέζη, καὶ αὐτό. Καὶ δὲν ἦτο ἱκανὸν νὰ αἰσθανθῇ κἂν τὴν ἀπορίαν, τὴν ὁποίαν μόνη ἡ μάμμη, διετύπωνε κρυφίως μέσα της: «Θέ μου, γιατί νὰ ἔλθῃ στὸν κόσμον κι αὐτό;»
+
+Ἡ γραῖα τὸ ἐνανούριζε, καὶ θὰ ἦτον ἱκανὴ νὰ εἴπῃ «τὰ πάθη της τραγούδια» ἀποπάνω ἀπὸ τὴν κούνιαν τοῦ μικροῦ. Κατὰ τὰς προλαβούσας νύκτας, πράγματι, εἶχε «παραλογίσει» ἀναπολοῦσα ὅλ᾽ αὐτὰ τὰ πάθη της εἰς τὸ πεζόν. Εἰς εἰκόνας, εἰς σκηνὰς καὶ εἰς ὁράματα, τῆς εἶχεν ἐπανέλθει εἰς τὸν νοῦν ὅλος ὁ βίος της, ὁ ἀνωφελὴς καὶ μάταιος καὶ βαρύς.
+
+Ὁ πατήρ της ἦτον οἰκονόμος καὶ ἐργατικὸς καὶ φρόνιμος. Ἡ μάννα της ἦτον κακή, βλάσφημος καὶ φθονερά. Ἦτον μία ἀπὸ τὰς στρίγλας τῆς ἐποχῆς της. Ἤξευρε μάγια. Τὴν εἶχαν κυνηγήσει δύο-τρεῖς φορὰς οἱ κλέφτες, τὰ παλληκάρια τοῦ Καρατάσου καὶ τοῦ Γάτσου καὶ τῶν ἄλλων ὁπλαρχηγῶν τῆς Μακεδονίας. Ἔπραξαν τοῦτο διὰ νὰ τὴν ἐκδικηθοῦν, ἐπειδὴ τοὺς εἶχε κάμει μάγια, καὶ δὲν ἐπήγαιναν καλὰ οἱ δουλειές των. Ἐπὶ τρεῖς μῆνας ἐσχόλαζον ἐν ἀργίᾳ, καὶ δὲν ἠμπόρεσαν νὰ κάμουν τίποτε πλιάτσικο, οὔτε ἀπὸ Τούρκους, οὔτε ἀπὸ χριστιανούς. Οὔτε ἡ Κυβέρνησις τῆς Κορίνθου τοὺς εἶχε στείλει κανὲν βοήθημα.
+
+Τὴν εἶχαν κυνηγήσει τὸν κατήφορον, ἀπὸ τὴν κορυφὴν τ᾽ Ἁι-Θανασοῦ, εἰς τὸ ὀροπέδιον τοῦ Προφήτου Ἠλία, μὲ τὰς πελωρίας πλατάνους καὶ τὴν πλουσίαν βρύσιν, κ᾽ ἐκεῖθεν εἰς τὸ Μεροβίλι, στὸ πλάγι τοῦ βουνοῦ, ἀνάμεσα εἰς τὰ ὀρμάνια καὶ τοὺς λόγγους. Αὐτὴ ἐδοκίμασε νὰ κρυφθῇ εἰς μίαν λόχμην βαθεῖαν, πλὴν ἐκεῖνοι δὲν ἐγελάσθησαν. Ὁ θροῦς τῶν φύλλων καὶ τῶν κλάδων, ὁ ἴδιος τρόμος της, ὅστις μετέδιδε τρομώδη κίνησιν εἰς κλῶνας καὶ θάμνους, τὴν ἐπρόδωκεν. Ἤκουσε τότε ἀγρίαν φωνήν:
+
+―Ἄχ! μωρὴ τσούπα, καὶ σ᾽ ἐπιάσαμε!
+
+Αὐτὴ ἀνεπήδησε τότε μέσ᾽ ἀπὸ τοὺς θάμνους, κ᾽ ἔτρεξεν ὡς φοβισμένη τρυγὼν μὲ τὸ πτερύγισμα τῶν λευκῶν πλατειῶν χειρίδων της. Δὲν ἦτο πλέον ἐλπὶς νὰ γλυτώσῃ. Ἄλλοτε, τὴν πρώτην φορὰν ὅτε τὴν εἶχον κυνηγήσει, εἶχε κατορθώσει νὰ κρυφθῇ, κάτω εἰς τὸ Πυργί, ἐπειδὴ τὸ μέρος ἐκεῖνο εἶχε πολλὰ μονοπάτια. Ἐδῶ, στὸ Μεροβίλι, δὲν ὑπῆρχον δρομίσκοι καὶ λαβύρινθοι, ἀλλὰ μόνον συστάδες δένδρων καὶ λόχμαι ἀπάτητοι. Ἡ τότε νεαρὰ Δελχαρώ, ἡ μήτηρ τῆς Φραγκογιαννοῦς, ἐπήδα ὡς δορκὰς ἀπὸ θάμνου εἰς θάμνον, ἀνυπόδητος, ἐπειδὴ πρὸ πολλοῦ εἶχε πετάξει τὰς ἐμβάδας της ἀπὸ τοὺς πόδας, ὄπισθέν της, ―τὴν μίαν τῶν ὁποίων εἶχεν ἀναλάβει ὡς λάφυρον ὁ εἷς ἐκ τῶν διωκτῶν― καὶ τ᾽ ἀγκάθια ἐχώνοντο εἰς τὰς πτέρνας της, τῆς ἔσχιζον κ᾽ αἱμάτωνον τοὺς ἀστραγάλους καὶ ταρσούς. Τότε, ἐν τῇ ἀπελπισίᾳ, τῆς ἦλθε μία ἔμπνευσις.
+
+Ἐκεῖθεν τοῦ λόγγου, εἰς τὸ πλάγι τοῦ βουνοῦ, ἦτον εἷς καὶ μόνος καλλιεργημένος ἐλαιών, καλούμενος ὁ Πεῦκος τοῦ Μωραΐτη. Ὁ γερο-Μωραΐτης, ὁ πάππος τοῦ κτήτορος, εἶχε μεταναστεύσει ἀπὸ τὸν Μιστρᾶν εἰς τὸν τόπον αὐτόν, περὶ τὰ τέλη τοῦ ἄλλου αἰῶνος ― κατὰ τὴν ἐποχὴν τῆς Αἰκατερίνης καὶ τοῦ Ὀρλώφ. Ὁ φημισμένος πεῦκος ἵστατο εἰς τὸ μέσον τῶν ἐλαιῶν, ὡς γίγας μεταξὺ νάνων. Τὸ χιλιετὲς δένδρον ἦτον σκαφιδιασμένον κοντὰ εἰς τὴν ρίζαν, κάτω, εἰς τὸν γιγαντιαῖον κορμόν, τὸν ὁποῖον δὲν ἠμποροῦσαν ν᾽ ἀγκαλιάσουν πέντε ἄνδρες. Οἱ βοσκοὶ καὶ οἱ ἁλιεῖς τὸν εἶχαν σκαφιδιάσει, τοῦ εἶχαν σκάψει τὴν καρδίαν, τοῦ εἶχαν κοιλάνει τὰ ἔγκατα, διὰ νὰ λάβωσιν ἐκεῖθεν ἄφθονον δᾷδα. Καὶ μὲ τὴν φοβερὰν πληγὴν εἰς τὰς ἶνας, εἰς τὰ σπλάγχνα του, ὁ πεῦκος ἐπέζησεν ἄλλα τρία τέταρτα αἰῶνος, μέχρι τοῦ 1871. Κατὰ Ἰούλιον τοῦ ἔτους ἐκείνου, μέγαν τοπικὸν σεισμὸν ᾐσθάνθησαν οἱ κατοικοῦντες, εἰς ἀπόστασιν μιλίων, κάτω εἰς τὴν παραθαλασσίαν. Τὴν νύκτα ἐκείνην κατέρρευσεν ὁ γίγας.}
+
+\bookpage{serbian-cyrillic}{Драгутин Ј. Илић, \textit{Секунд вечности} (1921)}{%
+Стасити гуру — \textbf{Рамасвами}, омотан у бели мусулински плашт и под белом као снег чалмом, што се обавијаше око чела просветљенога, изгледао је на \textit{тајанственој месечини} још протегљастији и прозиран, те се чинило као да његова фигура и не стоји на земљи већ у прозрачној ноћи лебди. Избријано, чисто и смагло лице његово, са очима дубоко тамним, у којима се огледала оштра проницавост пророчанских зеница и \textit{детињска самовера}, изазиваше мистички утисак на човека не од овога света. Нарочито његова неменљива физиономија, што одаваше расположење дубоког спокојства према свему што се у видљиву свету догађа.
+
+Он је стајао на широкој, песком утапканој стази, између разгранатих дрвореда, што вођаше кроз пространу, лепо уређену башту манастира \textbf{\textit{Неврити-Марло}} и дубоко замишљен посматрао широко месечево коло што се искрадало иза Хималајског Хрбата и, провирујући кроз честаре кедрове горе, дотицало својим аветастим зрацима манастир и позлаћене рогове вола на коме јахаше барељефна фигура бога Сиве и жене му, Сакти, која сеђаше за њим.
+
+Занет мислима није осетио када му се приближих. Неколико тренутака стајао сам до њега, а његове дубоке очи, упијајући у себе месечеву светлост, гледаху у врх горе чији грмови уздигнутих дебелих грана приличаху џиновима који својим снажним рукама дохватаху облаке небесне.
+
+Не хтедох ометати просветљеноме, и дух, што је у овоме часу пловио високо изнад земаљских сфера, прекидати и враћати у његову видљиву одећу. Стојао сам мирно и посматрао оне мраморне, спокојне и складне црте на препланулу лицу великог мудраца.
+
+У једном тренутку његове се зенице озарише сјајем детињског задовољства, а из груди му се отрже дубоки уздах као човека пред буђењем од сновиђења.
+
+— Сандошан, сандошан, еп — потам! (радост свагда радост!) — изусти он полугласно изреку мудраца записану у прастарим Упанишадама.
+
+— Која се на земљи не постиже! — добацих ја овлашно, уклањајући у страну нежно стабленце лотосова цвета да га не бих згазио.
+
+— Постићи ћеш ако успеш да познаш себе оделито од свога тела! Савра сахти (апсолутно сазнање стварне суштине) у нами је; потруди се да од свога вечнога бића оделиш видљиву обману у коју се душа, доласком на свет, уплела и ти ћеш постићи.
+
+— Тело смета!
+
+— Госте мој! — одговори гуру Рамасвами благо — Бхола бхуми где си ти рођен, не схвата, праву истину; јер све чему она тежи и око чега троши свој ум, то је, како ће што више угодити телу своме, — докле се у гнана бхуми заборавља на тело своје да би се што више усавршио дух свој!
+
+Тако смо, ногу пред ногу, ишли стазом алеје. Опојна свежина ноћи беше пресићена мирисом лотосова цвећа што је по странама стазе издашно цватило, а са којим се мешао оштри мирис биберова дрвета.
+
+Ишли смо ћутке, уронули у своје мисли што их изазвасмо разговором, док се не нађосмо под пространом фасадом манастирске веранде што се ослањаше о дебеле стубове ишаране разнобојним фрескама и позлаћеним рељефима хаждаја, мистичкога биља и цвећа, која напомињаху на полуживотна бића. Средњи стуб имао је главну фреско-фигуру, жену, широких бедара, снажно развијена струка и склопљених руку на груди којима хоће да покрије девет дојака из којих избијаше девет млазева као кристал бистре воде што падаше у пространи басен по коме је пловило мноштво златних и сребрнастих рибица.
+
+Заустависмо се овде и седосмо под смоковницом према прастаром дубу под којим се налазила гробница Пањати-Сахиба, чије се име у овоме манастиру са дубоким поштовањем помиње.
+
+— Ето, љуска његове душе укопана је ту, ко зна од када! Није згорега, госте мој, да пре него што одеш одавде твојој далекој домовини, сазнаш што више о судбини гуру — Пањати - - Сахиба, који је на своме земаљском бићу осетио како је сав овај видљиви живот што га до наше смрти сањамо, само једна обмана у коју се душа наша заплела; како и деведесет година живота нису ни мало дужи од тренутнога проблеска оне бубе- светлице што нам, мало час, сену и ишчезну испред очију. — Даћу ти из скривнице записе што исписа својом руком његов добри ученик, — јог Рамананда у којима је описана чудновата повест великог учитеља. —
+
+— Све је обмана, све је обмана једнога сна што га душа сања! Истине нема ту. Њу ћеш постићи само онда када успеш да нађеш себе оделито од свога тела! — заврши Рамасвами. —
+
+Сутра дан, донесе мој уважени домаћин и учитељ трубу пергамента, у коме беше изложена повест великог учитеља. Пред самом причом о Пањати Сахибу налазило се неколико његових изрека којима је велики мудрац хтео да објасни суштину живота што га људска душа на земљи проживи. — Ово су те изреке:
+
+"Човече! Ти си визија Брамина сна, који сањаш себе као стварност!
+
+"Јесам! — вели визија — Ниси! — одговара ишчезнуће твоје.
+
+Јер оно што \textit{јесте} то ниси ти \textit{који си} у обмани чула; то није у теби ни од тебе, већ ван тебе. Ти си појава, призрак нечега што \textit{јесте}; али то што јесте не може бити твоја појава, као што ни сенка човека није човек ни од Човека. Јер, чим се светлост утули и човек, који после тога остаје, не може је ни од себе ни из \textit{себе} одсенчити никако!
+
+И гуру-Пањати Сахиб рече још: "Где је област свему што \textit{јесте}?
+
+"Нема је!
+
+"Где је област Вечности?
+
+"Нема је!
+
+"Јуче и сутра само је сан визије коју онај што јесте, сања.
+
+"Душо моја! не рачунај са Временом и Простором, да не постанеш мучеником Обмане која те заплеће и одвлачи од праве Истине, која јеси и у којој си била пре појаве.}
+
+\end{document}

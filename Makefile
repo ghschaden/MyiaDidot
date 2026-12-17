@@ -17,7 +17,7 @@ WOFF2 := $(patsubst sources/%.ufo,fonts/webfonts/%.woff2,$(UFOS))
 UFO_FILES = $$(shell find sources/$$*.ufo -type f)
 .SECONDARY:
 
-.PHONY: screen all setup oldstand test lint test-data fonts otf ttf webfonts release compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only only-check check-regular precommit
+.PHONY: screen all setup oldstand test lint test-data fonts otf ttf webfonts release compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only only-check check-regular precommit ctan
 
 all: fonts
 
@@ -75,6 +75,11 @@ webfonts: $(WOFF2)
 # checksums); every style must state the same version
 release: fonts
 	$(PY) scripts/release.py
+
+# The CTAN upload, prepared only: build/ctan/myiadidot.zip (the OTFs and
+# pdfLaTeX support from autoinst; the samples compiled with pdflatex and lualatex)
+ctan: otf
+	scripts/ctan.sh
 
 # PostScript hints: zones and stems measured per style, then otfautohint.
 fonts/otf/%.otf: sources/%.ufo $(UFO_FILES) scripts/add_stat.py scripts/ps_hints.py scripts/build_font.py scripts/build_support.py uv.lock

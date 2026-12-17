@@ -26,6 +26,20 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 The CTAN package prepared
+  - make ctan (scripts/ctan.sh) writes build/ctan/myiadidot.zip, the
+    upload, with myiadidot.tds.zip: the OTFs, and for pdfLaTeX Type 1
+    fonts with metrics, encodings, a map and MyiaDidot.sty, made by
+    autoinst from the OTFs (OT1 T1 LY1 TS1 T5 LGR T2A-C; small caps,
+    superiors, inferiors, fractions; lining figures by default, as in
+    the OTFs). doc/ holds ctan/'s two samples, compiled by the target:
+    a pdfLaTeX page, and a LuaLaTeX sheet (the recommended way: what is
+    special about the font, installing it, each feature with the code
+    that switches it on, and a book page each of English, French,
+    Vietnamese, polytonic Greek and Serbian from public-domain texts).
+    The target fails unless the PDFs embed only the intended fonts.
+    Not published.
+
 2026-12-17 Phase 9: the printed reads done
   - The designer printed text-sizes.pdf (9-12 pt, the four styles, mixed
     paragraphs in German, French, Greek, Russian, Vietnamese) and
