@@ -692,8 +692,6 @@ Model: Sonnet.
 - [ ] Left of README (status paragraph and character count brought up
       to date, known limitations checked against FONT-DESIGN.md: still
       true, 2026-12-17): the download link, once the release exists.
-- [ ] DEVELOPMENT.md's publication items: contributor documentation,
-      `sources/README.md`, dated reviews and proofs grouped with an index.
 - [ ] `make release`; install the archive on a clean machine (OTF in
       LuaLaTeX and LibreOffice, TTF on Windows, WOFF2 in a browser);
       features table of README tested line by line.

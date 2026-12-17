@@ -11,13 +11,6 @@ features or prerequisites already agreed for a particular distribution.
 
 - README.md's download link, once the first release is published (the
   specimen: docs/specimen.svg, remade by scripts/specimen.py).
-- Add human-facing contributor documentation for source authority,
-  generated styles, regeneration, checks and visual acceptance. Have agent
-  instructions reference the same maintained rules.
-- Group dated reviews and historical proof PDFs separately from general
-  documentation and specimen sources, with an index and updated links.
-- Add `sources/README.md` describing incorporated upstream materials,
-  revisions, credits and licenses, distinguishing comparison-only inputs.
 
 - CI's `make reproduce` fails since cb9b7dac (2026-11-08) while it passes
   locally: on GitHub's runner the Bold Italic rerun rounds 12 glyphs a unit

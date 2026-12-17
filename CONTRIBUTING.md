@@ -66,6 +66,17 @@ review `git diff tests/data`. Reference fonts and UDHR texts are pinned in
 `scripts/data/reference-inputs.json`. CI provisions them before running
 Greek and Cyrillic comparison tests.
 
+## Visual acceptance
+
+Every visible change goes on a PDF sheet for the designer before its
+baseline is accepted: old and new glyphs side by side, large and filled,
+and in text at 10-18 pt. Sheets go into `proofs/YYYY-MM/` with their date
+in the name (`scripts/proof_index.py` remakes `proofs/INDEX.md`), the
+reasoning into FONTLOG.txt or `docs/YYYY-MM/`. Sweep for side effects
+(`make regress`, `make diffenator`) before accepting. A hand-drawn
+exception in a generated style is marked with `scripts/drawn.py` so the
+generators keep it.
+
 ## Shared glyph review skill
 
 The `glyph-review` skill has one maintained copy in

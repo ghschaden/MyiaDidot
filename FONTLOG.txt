@@ -26,6 +26,14 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 Phase 10: DEVELOPMENT.md's publication items closed
+  - CONTRIBUTING.md (source authority, generated styles, regeneration,
+    tests), sources/README.md and the dated reviews' indexes were there
+    already; proofs/INDEX.md had fallen behind (375 of 593 sheets
+    missing since 2026-12-06): now remade from the tracked files by
+    scripts/proof_index.py. CONTRIBUTING.md gains "Visual acceptance".
+    Left: README's download link, with the release.
+
 2026-12-17 Phase 10: README's status brought up to date
   - The status paragraph says what is left before the release (the
     print and screen reads); the characters per style 1,665, not 1,560.
@@ -10412,6 +10420,10 @@ From "Phase 10: release 0.900" (closed 2026-12-16):
       (национального, цвета; review 2026-12-16). The Bold Э's top curl
       looked at with it. A design choice, not a fault.
       Done 2026-12-16 (FONTLOG): the spur the default, Theano's swash in hist.
+
+- [x] DEVELOPMENT.md's publication items: contributor documentation,
+      `sources/README.md`, dated reviews and proofs grouped with an index.
+      Done 2026-12-17 (FONTLOG): proofs/INDEX.md by scripts/proof_index.py.
 
 Acknowledgements
 ----------------
