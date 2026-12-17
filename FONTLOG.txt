@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 Phase 10: drawn.stale after the tail work, judged
+  - Ten drawn glyphs were stale after the spur and tail changes, each
+    made again on a scratch copy with its mark released. The designer's
+    verdicts: kept and marked again, the Italic's Ц Щ ц щ (regenerated
+    0-0.8% apart), the Bold's Ƙ (the same), the Italic's ⱳ (better as
+    drawn), the Bold Italic's җ.sc (the regenerated squeezed 260 narrower,
+    its parts colliding) and Ҳ; the regenerated taken, the Bold Italic's
+    ʛ and ҳ.sc, each with node mends where the old drawing had mended the
+    generator's (ʛ: the handle into 991,894 onto the stroke's line,
+    smooth 2.8 degrees; ҳ.sc: the top serif's curve into the diagonal at
+    598,901, a stem-lines knee of 23.9, and the baseline node on the
+    tail's edge, kink 1.2), marked drawn on them.
+  - Ҳ and ҳ.sc in the Bold Italic: the tails' tops differ, straight along
+    the baseline in Ң Ҷ ң.sc ҷ.sc қ.sc, bending down in the regenerated Ҳ
+    and the drawn ҳ.sc; the straight ones kept (drawn Ҳ, regenerated
+    ҳ.sc). Ҳ's advance 1824 -> 1750, Х's, as Ҳ = Х in the other three
+    styles; ҳ.sc 1419 -> 1301 (х.sc 1300). drawn.stale is 0 in all three
+    styles. Shaping (Bold Italic only): Ҳ -74, and -18 to -50 before
+    H ) ] where kern_clear now gives its tail room (+24 to +58; Х has no
+    such pairs, its feet on the baseline); ҳ.sc +17 before h.sc; ʛ -3,
+    marks on it 2 units aside.
+    Sheets: proofs/2026-12/drawn-stale-phase10-2026-12-17.pdf,
+    bi-tail-family-2026-12-17.pdf, bi-tails-closeup-2026-12-17.pdf.
+
 2026-12-17 Phase 10: the Bold's Қ ҳ Җ rebuilt on the Bold's own К х Ж
   - The Bold's Қ ҳ Җ were the Regular's emboldened whole (derive.tail_path's
     foot mode cuts nothing, so rederive passed them by): serif and tail

@@ -680,9 +680,10 @@ Model: Sonnet.
         derive's shared union, not worth it for 2.6 degrees (2026-12-17).
       - Small kinks of 1.5-7 degrees where the tail meets the baseline
         (ң ҷ Ҳ, the small caps қ.sc ҳ.sc, both bolds): candidates.
-      - The Bold Italic's drawn Ҳ җ.sc ҳ.sc keep the old tail placement
-        (drawn.py lists them stale), the Italic's now the Regular's; and
-        the Italic's Ҳ has no recipe of its own (as қ Қ Җ ҳ have).
+      - (drawn.stale after the tail work judged 2026-12-17, FONTLOG.)
+        Left: the Bold Italic generator's own Ҳ bends its tail's shelf
+        down and runs 236 wider than Х; harmless while Ҳ is drawn. The
+        Italic's Ҳ has no recipe of its own (as қ Қ Җ ҳ have).
       - The small caps' hist forms 2-3 sizes off the small-cap zone at
         v35 (hint-zones*: candidates).
       - The Bold Э's top curl, to be looked at as the review of
