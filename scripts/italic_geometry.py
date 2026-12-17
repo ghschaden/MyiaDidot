@@ -57,10 +57,16 @@ def shear(g, s, y0=XH / 2, extremes=False):
 
 
 
+FRAME_KEY = "org.myiadidot.italicFrame"
+
+
 def upright(font):
-    """The whole font unslanted: what is made in it is slanted back."""
+    """The whole font unslanted: what is made in it is slanted back. Marked
+    (FRAME_KEY) so that recipes can tell it from an upright style: its
+    italicAngle is still 0 while make_italic builds."""
     up = copy.deepcopy(font)
     for g in up:
         shear(g, -SLANT)
+    up.lib[FRAME_KEY] = True
     return up
 

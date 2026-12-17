@@ -653,6 +653,12 @@ def stem_horn_anchor(font, name, inside=24):
     return round(stems_at(font, name, y)[-1][1] - inside), round(y)
 
 
+def italic(font):
+    """An italic, or make_italic's upright frame of one (its italicAngle
+    still 0 while it builds: italic_geometry.upright marks it)."""
+    return bool(font.info.italicAngle) or bool(font.lib.get("org.myiadidot.italicFrame"))
+
+
 def tail_path(font, source, band, mode):
     """The letter with the descender of Ц: 'stem' replaces the foot of the
     right stem (Ң Ҷ); 'foot' hangs it under the right foot serif (Қ Җ Ҳ)."""
@@ -664,7 +670,11 @@ def tail_path(font, source, band, mode):
         # a little above the serif's top, so no hairline of it is left (the tail covers it)
         letter = path_op(letter, rect_path(ta, -BIG, BIG, foot_top(font, source, (ta, tb)) + 6), "DIFFERENCE")
         keep = rect_path(sa, -BIG, BIG, TAIL_Y)
-        dx = ta - sa
+        # the outer edges in line: it runs on into the spur's shelf (the
+        # inner one, under u ɯ, is where the bowl joins: the Bold's
+        # ц.loclBGR met its shelf a unit aside, 2026-12-16); the italics
+        # as drawn
+        dx = ta - sa if italic(font) else tb - sb
     else:
         fb = stems_at(font, source, 10)[-1][1]
         keep = rect_path(sa, -BIG, BIG, 30)
@@ -689,6 +699,28 @@ def tail_path(font, source, band, mode):
     if mode == "foot":
         out = path_op(out, tail_step(letter, piece, 30), "UNION")
     return out, piece.bounds[2] + rsb
+
+
+def drop_straight_points(glyph):
+    """glyph (in place): an on-curve point between two lines, exactly on
+    the line through its neighbours once rounded, dropped. Where the tail's
+    edge falls on the letter's (stem mode with the outer edges in line: the
+    Bold's ҷ.sc, 2026-12-17), the union keeps the seam's points on the one
+    straight edge. Not in the foot mode: the Italic's Ҳ has one such point
+    from before, and its small cap's draft is fitted to it (ҳ.sc)."""
+    for contour in glyph.contours:
+        pts = contour.points
+        i = 0
+        while len(pts) > 3 and i < len(pts):
+            a, p, b = pts[i - 1], pts[i], pts[(i + 1) % len(pts)]
+            if (p.type == "line" and a.type is not None and b.type == "line"
+                    and (b.x - a.x) * (p.y - a.y) == (b.y - a.y) * (p.x - a.x)
+                    and min(a.x, b.x) <= p.x <= max(a.x, b.x)
+                    and min(a.y, b.y) <= p.y <= max(a.y, b.y)):
+                del pts[i]
+                i = max(i - 1, 0)
+                continue
+            i += 1
 
 
 def tail_step(letter, piece, top):
@@ -2675,6 +2707,8 @@ def build(font, ch, op, source, band, name=None):
         out, right = tail_path(font, source, sband, mode)
         g.width = max(w, round(right))
         draw_path(font, src, g, out)
+        if mode == "stem":
+            drop_straight_points(g)
         for a in src.anchors:
             g.appendAnchor({"name": a.name, "x": a.x, "y": a.y})
     elif op == "hook":

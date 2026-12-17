@@ -1,7 +1,5 @@
 # Known glyph_lint.py findings (glyph kind count); fixing one = deleting its line.
 uni023C.sc stub 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 873,1024
 uni0249.sc stub 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 326,170
-uni0446.loclBGR stub 1           # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1034,55 
-uni0449.loclBGR stub 1           # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1637,55 
 uni1E29.sc ledge 1               # designed 2026-11-14 the batch of composed letters (the designer: listed, looks right): ḩ.sc's cedilla corner on h.sc's foot serif: 694,9 8 units
 uni2C73 stub 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1369,685

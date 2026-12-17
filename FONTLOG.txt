@@ -26,6 +26,35 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 Phase 10: the Bulgarian ц щ's tail in line by its outer edge
+  - derive.tail_path's stem mode (Ң Ҷ, the Bulgarian ц щ and their small
+    caps) set the tail's stem in line with the letter's by the inner
+    edges. Under u ɯ the inner edge at the cut is where the bowl joins, so
+    the Bold's ц.loclBGR щ.loclBGR met the spur's shelf a unit aside: a
+    stub, a knee and a bend (candidates of 2026-12-16). In the upright
+    styles the outer edges are now in line, running on into the shelf;
+    the Bulgarian ц щ (and .hist) 10 units wider in the Regular and the
+    Bold, Ң Ҷ unchanged (their stems as wide as Ц's). The italics keep
+    their tails as drawn.
+  - make_italic runs the recipes on italic_geometry.upright(font), whose
+    italicAngle is still 0, so a test on the angle took the Italic for an
+    upright style. upright() now marks its frame (lib
+    org.myiadidot.italicFrame) and derive.italic() reads either. The foot
+    mode still reads italicAngle: its italics' letters have recipes of
+    their own, and Ҳ is the Regular's sloped.
+  - Where the tail's edge falls on the letter's, the union kept the
+    seam's points on one straight edge: derive.drop_straight_points
+    removes them in the stem mode (the Bold's ҷ.sc as before, its
+    ц.loclBGR.hist; the Bold Italic's ң.sc, its stem-lines offset at
+    778,300 gone). Not in the foot mode: the
+    Italic's Ҳ has one from before, and ҳ.sc's draft is fitted to it.
+  - Lists: the Bold's 9 candidate lines of ц.loclBGR щ.loclBGR gone
+    (glyph lint, stem lines, quality); new candidate, the .hist forms'
+    smooth 2.6 degrees at the tail's top. Shaping: no string differs in
+    any style; the golden cases' Bulgarian ц щ 10 wider (Regular, Bold).
+    The italics' ц.loclBGR (a component of ц) moved its anchors 4-7 units:
+    make_italic places them in proportion to the Regular's width.
+
 2026-12-16 Phase 10: Ц ц Щ щ with a spur; Theano's swash in hist
   - At 9-10 pt Theano Didot's swash under Ц ц Щ щ, running left under the
     letter to a ball, read as an underline (review 2026-12-16). Ten other

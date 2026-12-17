@@ -148,10 +148,8 @@ uni042F zone 1                   # designed (judged with its family, FONTLOG 202
 uni0437 wobble 1                 # designed 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 257,848 119 degrees
 uni0437.sc kink 1                # designed (judged with its family, FONTLOG 2026-12-08) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 267,155 4.5 degrees
 uni043C.sc zone 1                # designed (as its base m.sc) baseline: bottom -7 from 1
-uni0446.loclBGR smooth 1         # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 604,4 2.2 degrees
-uni0446.loclBGR wobble 1         # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1 against 0: 752,282 24 degrees
-uni0449.loclBGR smooth 1         # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1207,4 2.2 degrees
-uni0449.loclBGR wobble 1         # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1 against 0: 1356,282 23 degrees
+uni0446.loclBGR.hist smooth 1    # candidate 2026-12-16 Bulgarian ц щ: tail stem in line by its outer edge: 1043,57 2.6 degrees
+uni0449.loclBGR.hist smooth 1    # candidate 2026-12-16 Bulgarian ц щ: tail stem in line by its outer edge: 1646,57 2.6 degrees
 uni0449.sc.hist kink 2           # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added) (Theano's outline, kept as .hist 2026-12-16): 1182,-248 4.3 degrees; 1319,-111 6.4 degrees
 uni044D wobble 1                 # designed 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 292,843 99 degrees
 uni0454 wobble 1                 # designed 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 816,843 99 degrees
