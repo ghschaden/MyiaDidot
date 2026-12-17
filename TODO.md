@@ -679,10 +679,8 @@ Model: Sonnet.
         handle where the union meets Theano's swash; a mend is in
         derive's shared union, not worth it for 2.6 degrees (2026-12-17).
       - (The tails under a foot square, flush and round, 2026-12-17,
-        FONTLOG.) Next: the Italic's җ.sc its own way (the designer,
-        2026-12-17): ж.sc's right leg kept round with its upstroke, the
-        tail joined to it in a lozenge as the Italic's ц's (now the
-        Regular's upright tail recipe, under a cursive leg). Left: the
+        FONTLOG; the italics' җ.sc with ц's tail in a lozenge under
+        ж.sc's round leg, 2026-12-17, FONTLOG.) Left: the
         Bold's ҳ.sc қ.sc Ҳ lean 13 below the baseline (Ҳ the designer's
         reference as it is).
       - (drawn.stale after the tail work judged 2026-12-17, FONTLOG.)

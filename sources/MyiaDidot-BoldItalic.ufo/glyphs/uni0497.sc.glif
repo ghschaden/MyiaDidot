@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni0497.sc" format="2">
-	<advance width="1827"/>
+	<advance width="1772"/>
 	<outline>
 		<contour>
 			<point x="-3" y="243" type="curve"/>
@@ -106,8 +106,8 @@
 			<point x="1566" y="951" type="curve" smooth="yes"/>
 			<point x="1455" y="951"/>
 			<point x="1426" y="843"/>
-			<point x="1405" y="763" type="curve"/>
-			<point x="1405" y="761" type="line"/>
+			<point x="1405" y="763" type="curve" smooth="yes"/>
+			<point x="1405" y="761" type="line" smooth="yes"/>
 			<point x="1375" y="644"/>
 			<point x="1340" y="565"/>
 			<point x="1180" y="526" type="curve"/>
@@ -129,36 +129,42 @@
 			<point x="1565" y="74"/>
 			<point x="1616" y="199"/>
 			<point x="1628" y="241" type="curve"/>
-			<point x="1677" y="231" type="line"/>
-			<point x="1679" y="223"/>
-			<point x="1675" y="208"/>
-			<point x="1674" y="203" type="curve"/>
-			<point x="1683" y="31" type="line"/>
-			<point x="1581" y="-319" type="line"/>
-			<point x="1539" y="-319" type="line"/>
-			<point x="1545" y="-291"/>
-			<point x="1538" y="-270"/>
-			<point x="1538" y="-246" type="curve" smooth="yes"/>
-			<point x="1538" y="-233"/>
-			<point x="1537" y="-220"/>
-			<point x="1535" y="-207" type="curve" smooth="yes"/>
-			<point x="1528" y="-162"/>
-			<point x="1506" y="-20"/>
+			<point x="1674" y="231" type="line"/>
+			<point x="1659" y="175"/>
+			<point x="1572" y="142"/>
+			<point x="1572" y="-18" type="curve" smooth="yes"/>
+			<point x="1572" y="-78"/>
+			<point x="1565" y="-207"/>
+			<point x="1565" y="-247" type="curve" smooth="yes"/>
+			<point x="1565" y="-382"/>
+			<point x="1415" y="-427"/>
+			<point x="1285" y="-427" type="curve"/>
+			<point x="1293" y="-375" type="line"/>
+			<point x="1353" y="-375"/>
+			<point x="1378" y="-302"/>
+			<point x="1378" y="-257" type="curve" smooth="yes"/>
+			<point x="1378" y="-167"/>
+			<point x="1395" y="-117"/>
+			<point x="1459" y="-19" type="curve"/>
+			<point x="1442" y="-20"/>
+			<point x="1426" y="-20"/>
 			<point x="1409" y="-20" type="curve" smooth="yes"/>
 			<point x="1300" y="-20"/>
 			<point x="1149" y="-2"/>
 			<point x="1148" y="125" type="curve" smooth="yes"/>
 			<point x="1148" y="144"/>
 			<point x="1153" y="163"/>
-			<point x="1154" y="171" type="curve"/>
+			<point x="1154" y="171" type="curve" smooth="yes"/>
 			<point x="1156" y="179"/>
 			<point x="1159" y="187"/>
 			<point x="1161" y="196" type="curve"/>
-			<point x="1196" y="321" type="line"/>
+			<point x="1196" y="321" type="line" smooth="yes"/>
 			<point x="1197" y="329"/>
 			<point x="1199" y="337"/>
-			<point x="1201" y="342" type="curve"/>
-			<point x="1203" y="348" type="line" smooth="yes"/>
+			<point x="1201" y="342" type="curve" smooth="yes"/>
+			<point x="1202" y="345"/>
+			<point x="1203" y="348"/>
+			<point x="1203" y="348" type="curve"/>
 			<point x="1205" y="355"/>
 			<point x="1214" y="389"/>
 			<point x="1214" y="416" type="curve" smooth="yes"/>
@@ -168,8 +174,11 @@
 			<point x="1141" y="489"/>
 			<point x="1126" y="488"/>
 			<point x="1113" y="488" type="curve" smooth="yes"/>
+			<point x="1113" y="488"/>
+			<point x="1112" y="488"/>
+			<point x="1111" y="488" type="curve" smooth="yes"/>
 			<point x="1025" y="488" type="line"/>
-			<point x="917" y="105" type="line"/>
+			<point x="917" y="105" type="line" smooth="yes"/>
 			<point x="914" y="99"/>
 			<point x="914" y="93"/>
 			<point x="914" y="87" type="curve" smooth="yes"/>
@@ -214,11 +223,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-14</string>
+				<string>2026-12-17</string>
 				<key>glyph</key>
-				<string>deaad1d5ee56</string>
+				<string>91cc076765b3</string>
 				<key>review</key>
-				<string>proofs/2026-12/bi-sc-drawn-lightened-2026-12-14.pdf</string>
+				<string>the designer, 2026-12-17: ц's tail under ж.sc's round leg, as the Italic's (proofs/2026-12/bi-zhe-sc-tail-2026-12-17.pdf)</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>
@@ -229,9 +238,9 @@
 				<key>date</key>
 				<string>2026-12-17</string>
 				<key>source</key>
-				<string>7a5387737666</string>
+				<string>d6591b141ed9</string>
 				<key>why</key>
-				<string>re-marked against the Italic of 2026-12-17 (its җ.sc's tail: the slab and the knee gone): drawing kept (the designer); 2026-12-17 re-marked against the Italic of 2026-12-17: drawing kept: the regenerated squeezed 260 narrower, its parts colliding (the designer, Phase 10 drawn.stale audit); earlier: 3a, ITALIC_BOLD_SC_GAIN 0.8: thick strokes 21 lighter across (weight_thick), hairlines, spurs and mends kept, tangents realigned (the designer 2026-12-14, proofs/2026-12/bi-sc-drawn-lightened-2026-12-14.pdf); before: 2026-12-11 left-top arm redrawn (B1) onto a clean sweeping S matching the right arm, proofs/2026-12/bi-zhe-sc-weight-2026-12-11.pdf</string>
+				<string>as the Italic's (2026-12-17): its own ж.sc's right leg kept round with its upstroke, its own ц's tail (+595,+3) joined under it in a lozenge; the generator's squeezed it 155 narrower; approved by the designer, proofs/2026-12/bi-zhe-sc-tail-2026-12-17.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
