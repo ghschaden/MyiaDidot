@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 Phase 10: the Bold's Қ ҳ Җ rebuilt on the Bold's own К х Ж
+  - The Bold's Қ ҳ Җ were the Regular's emboldened whole (derive.tail_path's
+    foot mode cuts nothing, so rederive passed them by): serif and tail
+    thickened apart. Қ's spur end stood 34 units in under the leg (a step
+    and a wobble), ҳ's foot serif 34 past the tail, Җ a 43x curvature
+    extreme at the foot (candidates of 2026-12-16).
+  - data_bold.BOLD_REBUILD: the three made again by their recipe from the
+    Bold's own bases and Ц ц, the tail flush with the serif's end, at the
+    Bold Ц's tail weight (lighter than emboldened). Lists: the Bold's
+    uni049A step and wobble, uni04B3 step, and uni049A and uni0496's foot
+    extremes gone (Җ's at 1796,1108, its top, stays). Shaping: 9366
+    strings, each with Қ ҳ Җ: their advances -1, +2, -3, the capital
+    marks on them 1-3 units aside; nothing else.
+    Sheet: proofs/2026-12/bold-tail-rebuild-2026-12-17.pdf (the designer:
+    approved).
+
 2026-12-17 Phase 10: the Bold Italic's ц щ tail drawn again
   - The designer's review: the Bold Italic's ц щ (and so their Bulgarian
     forms, components of them) hung the tail too low and too far left,

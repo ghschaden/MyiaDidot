@@ -668,16 +668,16 @@ Model: Sonnet.
 
 - [ ] Left of ц щ's spur (done 2026-12-16, FONTLOG; sheet
       proofs/2026-12/tse-spur-2026-12-16.pdf):
-      - The Bold's Қ ҳ a 34-unit step and Җ an extreme at the foot
-        (quality-Bold, curvature-extremes-Bold): `candidate` lines of
-        2026-12-16, to mend (make_bold's tail rederive). (The Bulgarian
-        ц щ: done 2026-12-17, FONTLOG.)
+      - (The Bulgarian ц щ, and the Bold's Қ ҳ Җ rebuilt on its own
+        bases: done 2026-12-17, FONTLOG.)
       - derive.tail_path's foot mode still reads italicAngle, which is 0
         in make_italic's upright frame (derive.italic() reads the frame
         mark): harmless while the italics' Қ Җ have recipes of their own
         and Ҳ is the Regular's sloped; switch it with the Italic's Ҳ.
       - The Bold's ц.loclBGR.hist щ.loclBGR.hist: smooth 2.6 degrees at
-        the tail's top (quality-Bold, candidate 2026-12-17).
+        the tail's top (quality-Bold, candidate 2026-12-17): a 10-unit
+        handle where the union meets Theano's swash; a mend is in
+        derive's shared union, not worth it for 2.6 degrees (2026-12-17).
       - Small kinks of 1.5-7 degrees where the tail meets the baseline
         (ң ҷ Ҳ, the small caps қ.sc ҳ.sc, both bolds): candidates.
       - The Bold Italic's drawn Ҳ җ.sc ҳ.sc keep the old tail placement
