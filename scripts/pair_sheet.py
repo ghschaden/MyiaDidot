@@ -74,6 +74,7 @@ def label(font, name, y):
 
 
 def main():
+    global Y0, H
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("old")
@@ -85,8 +86,10 @@ def main():
     ap.add_argument("--asc", type=int, default=1434)
     ap.add_argument("--per-page", type=int, default=3)
     ap.add_argument("--names", nargs=2, default=("old", "new"))
+    ap.add_argument("--y0", type=int, default=Y0, help="the frame's bottom (subscripts' descenders: -1050)")
     ap.add_argument("--marks", help='file of lines "GLYPH x,y [x,y ...] [# note]": red arrows in the new cell, the note below')
     a = ap.parse_args()
+    Y0, H = a.y0, (Y1 - a.y0) * SCALE
     old, new = ufoLib2.Font.open(a.old), ufoLib2.Font.open(a.new)
     cmap = {chr(u): g.name for g in new for u in g.unicodes}
     names = [cmap.get(t, t) for t in a.glyphs.split()]

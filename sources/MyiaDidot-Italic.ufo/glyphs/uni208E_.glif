@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni208E" format="2">
+	<unicode hex="208E"/>
+	<advance width="455"/>
+	<outline>
+		<contour>
+			<point x="-253" y="-487" type="line"/>
+			<point x="93" y="-221"/>
+			<point x="135" y="56"/>
+			<point x="135" y="209" type="curve" smooth="yes"/>
+			<point x="135" y="324"/>
+			<point x="87" y="448"/>
+			<point x="20" y="531" type="curve"/>
+			<point x="65" y="566" type="line"/>
+			<point x="140" y="487"/>
+			<point x="198" y="340"/>
+			<point x="198" y="207" type="curve" smooth="yes"/>
+			<point x="198" y="-93"/>
+			<point x="12" y="-357"/>
+			<point x="-222" y="-529" type="curve"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.italicSource</key>
+			<string>Old Standard</string>
+		</dict>
+	</lib>
+</glyph>

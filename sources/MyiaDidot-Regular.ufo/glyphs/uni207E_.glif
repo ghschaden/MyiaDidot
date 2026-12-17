@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni207E" format="2">
+	<unicode hex="207E"/>
+	<advance width="390"/>
+	<outline>
+		<contour>
+			<point x="66" y="373" type="line"/>
+			<point x="165" y="559"/>
+			<point x="201" y="687"/>
+			<point x="201" y="925" type="curve" smooth="yes"/>
+			<point x="201" y="1164"/>
+			<point x="165" y="1292"/>
+			<point x="66" y="1478" type="curve"/>
+			<point x="107" y="1498" type="line"/>
+			<point x="243" y="1302"/>
+			<point x="310" y="1112"/>
+			<point x="310" y="925" type="curve" smooth="yes"/>
+			<point x="310" y="738"/>
+			<point x="243" y="549"/>
+			<point x="107" y="353" type="curve"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.builtFrom</key>
+			<dict>
+				<key>parenright</key>
+				<string>64b2262789ef</string>
+				<key>zero</key>
+				<string>9f09a0843036</string>
+				<key>zerosuperior</key>
+				<string>2274633108ba</string>
+			</dict>
+		</dict>
+	</lib>
+</glyph>

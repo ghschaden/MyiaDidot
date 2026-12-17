@@ -649,9 +649,37 @@ RECIPES = [
     ("⁺", "superior", "plus", None),
     ("⁻", "superior", "minus", None),
     ("⁼", "superior", "equal", None),
+    ("⁽", "superior", "parenleft", None),  # phase 11, 2026-12-17, with ₍ ₎
+    ("⁾", "superior", "parenright", None),
     ("₊", "superior", "plus", "zeroinferior"),
     ("₋", "superior", "minus", "zeroinferior"),
     ("₌", "superior", "equal", "zeroinferior"),
+    # Phase 11 (2026-12-17): the subscript letters, Myia's own letters at the inferiors
+    ("₍", "superior", "parenleft", "zeroinferior"),
+    ("₎", "superior", "parenright", "zeroinferior"),
+    ("ₐ", "superior", "a", "zeroinferior"),
+    ("ₑ", "superior", "e", "zeroinferior"),
+    ("ₒ", "superior", "o", "zeroinferior"),
+    ("ₓ", "superior", "x", "zeroinferior"),
+    ("ₔ", "superior", "ə", "zeroinferior"),
+    ("ₕ", "superior", "h", "zeroinferior"),
+    ("ₖ", "superior", "k", "zeroinferior"),
+    ("ₗ", "superior", "l", "zeroinferior"),
+    ("ₘ", "superior", "m", "zeroinferior"),
+    ("ₙ", "superior", "n", "zeroinferior"),
+    ("ₚ", "superior", "p", "zeroinferior"),
+    ("ₛ", "superior", "s", "zeroinferior"),
+    ("ₜ", "superior", "t", "zeroinferior"),
+    ("ᵢ", "superior", "i", "zeroinferior"),
+    ("ᵣ", "superior", "r", "zeroinferior"),
+    ("ᵤ", "superior", "u", "zeroinferior"),
+    ("ᵥ", "superior", "v", "zeroinferior"),
+    ("ⱼ", "superior", "j", "zeroinferior"),
+    ("ᵦ", "superior", "β", "zeroinferior"),
+    ("ᵧ", "superior", "γ", "zeroinferior"),
+    ("ᵨ", "superior", "ρ", "zeroinferior"),
+    ("ᵩ", "superior", "φ", "zeroinferior"),
+    ("ᵪ", "superior", "χ", "zeroinferior"),
     # punctuation and signs from existing glyphs
     ("⋮", "attach", "period", ("x", [], [("period", (-BIG, -BIG, BIG, BIG), (264, 104), (1, 1, 264, 504)),
                                          ("period", (-BIG, -BIG, BIG, BIG), (264, 104), (1, 1, 264, 904))])),
@@ -868,8 +896,8 @@ SMOOTH_CURVES = {"Ƭ": (1300, 1400), "ⱳ.sc": (900, 960)}
 # scaled onto the baseline, and rounded point by point the Bold Italic's
 # 15-unit handle after the arm's inner line turned 2.1 degrees off it
 # and the modifier letters whose smooth nodes the scaling turned 2-3
-# degrees off (phase 11, 2026-12-17)
-ROUND_SMOOTHLY = {"₾", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ"}
+# degrees off (phase 11, 2026-12-17), their subscripts ᵣ ᵩ ᵪ with them
+ROUND_SMOOTHLY = {"₾", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "ᵣ", "ᵩ", "ᵪ"}
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):
 # scaled into the fit band as the plain letter would be, not by its own ink
 ENLARGE_LIKE = {"ʛ": "g.sc"}

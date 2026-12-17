@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni2092" format="2">
+	<unicode hex="2092"/>
+	<advance width="600"/>
+	<outline>
+		<contour>
+			<point x="53" y="-228" type="curve" smooth="yes"/>
+			<point x="53" y="-78"/>
+			<point x="162" y="30"/>
+			<point x="300" y="30" type="curve" smooth="yes"/>
+			<point x="438" y="30"/>
+			<point x="547" y="-78"/>
+			<point x="547" y="-228" type="curve" smooth="yes"/>
+			<point x="547" y="-377"/>
+			<point x="438" y="-486"/>
+			<point x="300" y="-486" type="curve" smooth="yes"/>
+			<point x="162" y="-486"/>
+			<point x="53" y="-377"/>
+		</contour>
+		<contour>
+			<point x="180" y="-228" type="curve" smooth="yes"/>
+			<point x="180" y="-387"/>
+			<point x="224" y="-450"/>
+			<point x="300" y="-450" type="curve" smooth="yes"/>
+			<point x="376" y="-450"/>
+			<point x="420" y="-387"/>
+			<point x="420" y="-228" type="curve" smooth="yes"/>
+			<point x="420" y="-69"/>
+			<point x="376" y="-6"/>
+			<point x="300" y="-6" type="curve" smooth="yes"/>
+			<point x="224" y="-6"/>
+			<point x="180" y="-69"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.builtFrom</key>
+			<dict>
+				<key>o</key>
+				<string>bd1ee14c1fea</string>
+				<key>zero</key>
+				<string>9f09a0843036</string>
+				<key>zeroinferior</key>
+				<string>9d2bec3a599d</string>
+				<key>zerosuperior</key>
+				<string>2274633108ba</string>
+			</dict>
+		</dict>
+	</lib>
+</glyph>

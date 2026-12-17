@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni2090" format="2">
+	<unicode hex="2090"/>
+	<advance width="836"/>
+	<outline>
+		<contour>
+			<point x="110" y="-609" type="curve" smooth="yes"/>
+			<point x="-95" y="-609"/>
+			<point x="-123" y="-458"/>
+			<point x="-123" y="-387" type="curve" smooth="yes"/>
+			<point x="-123" y="-213"/>
+			<point x="39" y="-44"/>
+			<point x="237" y="-44" type="curve" smooth="yes"/>
+			<point x="293" y="-44"/>
+			<point x="324" y="-72"/>
+			<point x="343" y="-121" type="curve"/>
+			<point x="356" y="-58" type="line"/>
+			<point x="513" y="-58" type="line"/>
+			<point x="407" y="-439" type="line" smooth="yes"/>
+			<point x="385" y="-520"/>
+			<point x="383" y="-526"/>
+			<point x="382" y="-550" type="curve" smooth="yes"/>
+			<point x="382" y="-558"/>
+			<point x="381" y="-559"/>
+			<point x="381" y="-559" type="curve"/>
+			<point x="418" y="-559"/>
+			<point x="475" y="-425"/>
+			<point x="496" y="-366" type="curve"/>
+			<point x="549" y="-378" type="line"/>
+			<point x="513" y="-479"/>
+			<point x="466" y="-609"/>
+			<point x="347" y="-609" type="curve" smooth="yes"/>
+			<point x="255" y="-609"/>
+			<point x="249" y="-541"/>
+			<point x="253" y="-490" type="curve"/>
+			<point x="198" y="-579"/>
+			<point x="189" y="-609"/>
+		</contour>
+		<contour>
+			<point x="51" y="-480" type="curve" smooth="yes"/>
+			<point x="51" y="-529"/>
+			<point x="70" y="-573"/>
+			<point x="113" y="-573" type="curve" smooth="yes"/>
+			<point x="228" y="-573"/>
+			<point x="291" y="-256"/>
+			<point x="291" y="-177" type="curve" smooth="yes"/>
+			<point x="291" y="-142"/>
+			<point x="280" y="-86"/>
+			<point x="231" y="-86" type="curve" smooth="yes"/>
+			<point x="115" y="-86"/>
+			<point x="51" y="-392"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+			<key>org.myiadidot.italicSource</key>
+			<string>derived</string>
+		</dict>
+	</lib>
+</glyph>

@@ -26,6 +26,28 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 Phase 11: the subscript letters and the superior parentheses
+  - The second of phase 11's easy wins: the 25 subscripts (₍ ₎ ₐ ₑ ₒ ₓ ₔ
+    ₕ ₖ ₗ ₘ ₙ ₚ ₛ ₜ ᵢ ᵣ ᵤ ᵥ ⱼ ᵦ ᵧ ᵨ ᵩ ᵪ) on data_regular.py's "superior"
+    recipe with the inferior figures as reference ("zeroinferior", as
+    ₊ ₋ ₌), and ⁽ ⁾ on the superior figures; made in every style from its
+    own letters. coverage.py's OWN_SETS "Myia_Subscripts". They sit on
+    the inferior figures' baseline, as Charis's do; the italics' lower,
+    with their own inferiors (Old Standard's).
+  - The superiors' mends carried over: ᵣ ᵩ ᵪ in ROUND_SMOOTHLY (as ʳ ᵠ
+    ᵡ); ᵩ's slit and ᵪ's hairline edges set by hand in the Regular to
+    ᵠ's and ᵡ's points.
+  - usWinDescent 630 -> 946 in all four styles (make winmetrics): ₚ ᵦ ⱼ ᵩ
+    reach -946 in the Bold Italic. Line spacing comes from typo/hhea.
+  - Approved by the designer as drawn (proofs/2026-12/
+    p11-subscripts-2026-12-17.pdf), 84 lines listed as "designed", all the
+    new glyphs: the superiors' steps, wobbles and stubs; the Bold's
+    widths (ᵥ ₐ ₑ ₔ 1.20, ₍ ₎ 1.26, ⁽ ⁾ 1.22 of the Regular's: the Bold's
+    inferiors gain more than its superiors). Shaping: 0 of HEAD's
+    2610177 strings changed in any style, the corpus now 2698187; cmap
+    +27 (1751). pair_sheet.py takes --y0 (the frame's bottom) for
+    descenders below -700.
+
 2026-12-17 Phase 11: 59 modifier letters made of Myia's own letters
   - The first of phase 11's easy wins: the modifier letters Charis SIL
     has whose letter Myia has (ʱ ʳ ʴ ʵ ʶ ˢ ˣ ˤ ᵄ ᵅ ᵇ ᵈ ᵊ ᵌ ᵏ ᵐ ᵑ ᵖ ᵗ ᵚ ᵛ

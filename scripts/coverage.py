@@ -34,12 +34,15 @@ TARGET = [
     "GF_Greek_Pro",
     "GF_Cyrillic_Core",
     "Myia_Modifiers",
+    "Myia_Subscripts",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
 # letters whose letter Myia has, made by derive.py's superior recipe
 OWN_SETS = {
     "Myia_Modifiers": "ʱʳʴʵʶˢˣˤᵄᵅᵇᵈᵊᵌᵏᵐᵑᵖᵗᵚᵛᵝᵞᵟᵠᵡᶛᶜᶝᶞᶟᶠᶡᶢᶣᶥᶦᶧᶨᶩᶫᶬᶭᶮᶯᶰᶱᶲᶳᶴᶷᶹᶺᶼᶽᶾꟹꭞꭩ",
+    # the subscripts (2026-12-17): the same recipe on the inferior figures; ⁽ ⁾ with them
+    "Myia_Subscripts": "⁽⁾₍₎ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢᵣᵤᵥⱼᵦᵧᵨᵩᵪ",
 }
 
 
