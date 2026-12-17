@@ -26,6 +26,12 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 Phase 9: the printed reads done
+  - The designer printed text-sizes.pdf (9-12 pt, the four styles, mixed
+    paragraphs in German, French, Greek, Russian, Vietnamese) and
+    udhr-quarto.pdf (make udhr) and read them for faults: nothing found.
+    Left of Phase 9: the screen read on Windows at 9-16 px.
+
 2026-12-17 Phase 10: DEVELOPMENT.md's publication items closed
   - CONTRIBUTING.md (source authority, generated styles, regeneration,
     tests), sources/README.md and the dated reviews' indexes were there
@@ -10424,6 +10430,20 @@ From "Phase 10: release 0.900" (closed 2026-12-16):
 - [x] DEVELOPMENT.md's publication items: contributor documentation,
       `sources/README.md`, dated reviews and proofs grouped with an index.
       Done 2026-12-17 (FONTLOG): proofs/INDEX.md by scripts/proof_index.py.
+
+From "Phase 9: screen and print proof" (done 2026-12-17, the designer's printed read, nothing found):
+
+- [x] After phase 8, once: printed text pages (`proofs/textpages.tex`; the sizes and
+      languages in `build/proofs/text-sizes.pdf`, `scripts/text_sizes.py`, 2026-12-15) at 9, 10, 11, 12 pt in
+      the four styles, mixed roman/italic/bold paragraphs, in German,
+      French, Greek, Russian, Vietnamese; read for colour between styles
+      (the Italic's weight is settled: accepted as is, 2026-12-08, the
+      designer; `make_italic.py` WEIGHT stays; this read is for the
+      other pairs and for faults). Colour read 2026-12-16 (the designer,
+      printed, with `text-sizes-blur.pdf`): Regular and Italic about equal,
+      Bold and Bold Italic about equal, a clear step between them;
+      left: the read for faults.
+- [x] `make udhr` read through once per script for stray pairs.
 
 Acknowledgements
 ----------------
