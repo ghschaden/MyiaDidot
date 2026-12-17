@@ -26,6 +26,18 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 Phase 10: қ.sc's tail straight into the baseline in both italics
+  - The designer: the Bold Italic's қ.sc has a knee on the right. The foot
+    serif's bracket stayed under the tail where they were united, so the
+    tail's right edge bent twice at the baseline (Bold Italic 1063,62 ->
+    1061,46 -> 1052,10 -> 1044,4 -> 941,-318; the Italic's milder, 961,55
+    -> 958,30 -> 952,5 -> 952,0 -> 858,-318). Those three nodes gone in
+    each: one straight edge from the shelf to the foot, as ң.sc's. Marked
+    drawn (italicSource kept, a node-only fix). The Italic's kink of 6.7
+    degrees at 958,30 off quality-Italic.txt. Sheets:
+    proofs/2026-12/bi-ka-sc-knee-2026-12-17.pdf,
+    italic-ka-sc-knee-2026-12-17.pdf.
+
 2026-12-17 Phase 10: drawn.stale after the tail work, judged
   - Ten drawn glyphs were stale after the spur and tail changes, each
     made again on a scratch copy with its mark released. The designer's

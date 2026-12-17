@@ -51,9 +51,6 @@
 			<point x="917" y="62"/>
 			<point x="964" y="62" type="curve" smooth="yes"/>
 			<point x="1063" y="62" type="line"/>
-			<point x="1061" y="46" type="line"/>
-			<point x="1052" y="10" type="line"/>
-			<point x="1044" y="4" type="line"/>
 			<point x="941" y="-318" type="line"/>
 			<point x="861" y="-318" type="line"/>
 			<point x="870" y="-277"/>
@@ -93,16 +90,25 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-16</string>
+				<string>2026-12-17</string>
 				<key>glyph</key>
-				<string>9cbabe1eb6d2</string>
+				<string>c568110fa741</string>
 				<key>review</key>
-				<string>the designer, 2026-12-16: ц щ with a spur, Theano's swash as hist (proofs/2026-12/tse-spur-2026-12-16.pdf)</string>
+				<string>proofs/2026-12/bi-ka-sc-knee-2026-12-17.pdf</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-17</string>
+				<key>source</key>
+				<string>acff83ac2433</string>
+				<key>why</key>
+				<string>the tail's right edge one straight line from the shelf (1063,62) to the foot (941,-318), as ң.sc's: the foot serif's bracket under it made a knee at the baseline (the designer, 2026-12-17)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 			<key>org.myiadidot.smallcapDraft</key>

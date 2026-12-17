@@ -679,7 +679,8 @@ Model: Sonnet.
         handle where the union meets Theano's swash; a mend is in
         derive's shared union, not worth it for 2.6 degrees (2026-12-17).
       - Small kinks of 1.5-7 degrees where the tail meets the baseline
-        (ң ҷ Ҳ, the small caps қ.sc ҳ.sc, both bolds): candidates.
+        (ң ҷ Ҳ, both bolds): candidates. (қ.sc in both italics and
+        ҳ.sc in the Bold Italic straightened 2026-12-17, FONTLOG.)
       - (drawn.stale after the tail work judged 2026-12-17, FONTLOG.)
         Left: the Bold Italic generator's own Ҳ bends its tail's shelf
         down and runs 236 wider than Х; harmless while Ҳ is drawn. The
