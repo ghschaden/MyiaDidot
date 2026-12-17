@@ -125,7 +125,9 @@ BOLD_REBUILD = {
     **{name: f"{ch}: Ц's tail on the Bold's {base}" for name, ch, base in (
         ("uni049A", "Қ", "К"), ("uni04B3", "ҳ", "х"), ("uni0496", "Җ", "Ж"),
         ("uni04A2", "Ң", "Н"), ("uni04B6", "Ҷ", "Ч"), ("uni049B", "қ", "к"), ("uni0497", "җ", "ж"),
-        ("uni0497.sc", "җ.sc", "ж.sc"))},
+        ("uni0497.sc", "җ.sc", "ж.sc"),
+        # (2026-12-17) emboldened whole, a 13-unit ledge at the tail's top and the tail leaning 13
+        ("uni04B2", "Ҳ", "Х"), ("uni04B3.sc", "ҳ.sc", "х.sc"), ("uni049B.sc", "қ.sc", "к.sc"))},
     "uni0248": "Ɉ: bar on Bold J with rounded ball",
     "uni0249": "ɉ: bar on Bold j with rounded ball",
     "uni024D": "ɍ: bar on Bold r with rounded ball and vaulted G2 arch",

@@ -680,9 +680,8 @@ Model: Sonnet.
         derive's shared union, not worth it for 2.6 degrees (2026-12-17).
       - (The tails under a foot square, flush and round, 2026-12-17,
         FONTLOG; the italics' җ.sc with ц's tail in a lozenge under
-        ж.sc's round leg, 2026-12-17, FONTLOG.) Left: the
-        Bold's ҳ.sc қ.sc Ҳ lean 13 below the baseline (Ҳ the designer's
-        reference as it is).
+        ж.sc's round leg, 2026-12-17, FONTLOG; the Bold's Ҳ ҳ.sc
+        қ.sc straight, 2026-12-17, FONTLOG.)
       - (drawn.stale after the tail work judged 2026-12-17, FONTLOG.)
         Left: the Bold Italic generator's own Ҳ bends its tail's shelf
         down and runs 236 wider than Х; harmless while Ҳ is drawn. The

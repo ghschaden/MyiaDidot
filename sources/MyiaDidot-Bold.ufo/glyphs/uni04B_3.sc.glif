@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni04B3.sc" format="2">
-	<advance width="1188"/>
+	<advance width="1190"/>
 	<outline>
 		<contour>
-			<point x="36" y="0" type="line"/>
-			<point x="36" y="52" type="line"/>
+			<point x="40" y="0" type="line"/>
+			<point x="40" y="52" type="line"/>
 			<point x="222" y="52" type="line"/>
 			<point x="513" y="482" type="line"/>
 			<point x="173" y="988" type="line"/>
@@ -22,23 +22,19 @@
 			<point x="908" y="988" type="line"/>
 			<point x="683" y="653" type="line"/>
 			<point x="1089" y="52" type="line"/>
-			<point x="1169" y="52" type="line"/>
-			<point x="1182" y="51" type="line"/>
-			<point x="1182" y="1" type="line"/>
-			<point x="1169" y="-292" type="line"/>
-			<point x="1109" y="-292" type="line"/>
-			<point x="1083" y="-105"/>
-			<point x="1000" y="0"/>
-			<point x="907" y="0" type="curve" smooth="yes"/>
-			<point x="618" y="0" type="line"/>
-			<point x="606" y="1" type="line"/>
+			<point x="1196" y="51" type="line"/>
+			<point x="1196" y="-292" type="line"/>
+			<point x="1136" y="-292" type="line"/>
+			<point x="1111" y="-105"/>
+			<point x="1028" y="0"/>
+			<point x="935" y="0" type="curve" smooth="yes"/>
+			<point x="595" y="1" type="line"/>
 			<point x="595" y="51" type="line"/>
-			<point x="618" y="51" type="line"/>
 			<point x="803" y="52" type="line"/>
 			<point x="540" y="442" type="line"/>
 			<point x="277" y="52" type="line"/>
-			<point x="496" y="52" type="line"/>
-			<point x="496" y="0" type="line"/>
+			<point x="480" y="52" type="line"/>
+			<point x="480" y="0" type="line"/>
 		</contour>
 	</outline>
 	<anchor name="Top" x="628" y="1156"/>
@@ -53,11 +49,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-16</string>
+				<string>2026-12-17</string>
 				<key>glyph</key>
-				<string>ff09aaf96ea0</string>
+				<string>76fd955f4d4a</string>
 				<key>review</key>
-				<string>the designer, 2026-12-16: ц щ with a spur, Theano's swash as hist (proofs/2026-12/tse-spur-2026-12-16.pdf)</string>
+				<string>the designer, 2026-12-17: the tail straight, no ledge (proofs/2026-12/bold-tails-lean-2026-12-17.pdf)</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>
