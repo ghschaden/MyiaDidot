@@ -40,6 +40,33 @@ ChangeLog
     The target fails unless the PDFs embed only the intended fonts.
     Not published.
 
+2026-12-17 The Bulgarian в redrawn: a round loop, one junction
+  - Regular (and the Bold from it): the loop above b, β's top grafted on
+    until now (a heavy shoulder, a small triangular counter, a notch at
+    the waist), is one stroke on an ellipse, rising from the stem, a
+    hairline across the top, thick as the stem down its right side. Its
+    floor and the bowl's top leave the stem at one point, as B's bowls
+    do: one hairline from the stem to the top of b's inner bowl curve,
+    meeting the loop's floor and that curve tangent; b's arch and its
+    root cut away, the lower counter's left wall the stem. Compared with
+    Spectral's Bulgarian в; the designer chose variant C of
+    proofs/2026-12/bulgarian-ve-variants-2026-12-17.pdf (data_regular.py's
+    recipe).
+  - The Italic the same way (data_italic.py, in its unslanted frame: the
+    loop on the Italic's stem and hairline weights, the junction at the
+    top of its b's inner bowl curve; the counter's straight wall turned
+    by one arc into b's inner curve low down, where b's long gentle
+    curve drifted off it: stem_lines' bend); its hand fix of 2026-12-15
+    released (proofs/2026-12/bulgarian-ve-italics-2026-12-17.pdf).
+  - The Bold and Bold Italic by recipes of their own (BOLD_RECIPES,
+    ITALIC_BOLD_RECIPES), measured on their b's: the Regular's and the
+    Italic's numbers would cut their wider stems, and emboldened whole
+    the junction thickened (test_emboldened). Out of BOLD_KEEP_WHOLE,
+    into BOLD_REBUILD and ITALIC_BOLD_REBUILD (the rebuild differs from
+    the emboldened letter: that is the point); the Bold's hand fix of
+    2026-12-07, for the old graft's ledge, released; its curvature-list
+    line gone (mended).
+
 2026-12-17 Phase 9: the printed reads done
   - The designer printed text-sizes.pdf (9-12 pt, the four styles, mixed
     paragraphs in German, French, Greek, Russian, Vietnamese) and

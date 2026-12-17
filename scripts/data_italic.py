@@ -1098,26 +1098,31 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # 2026-11-08)
                   "ж.loclBGR": ("attach", "uni0436", Graft("uni0436", "l", 800, 1000, clip=790, pick=2, above=True, scale="trim",
                                                              cuts=((-147, 800, 153, BIG),))),
-                  # в: b with β's loop above, as in the Regular: the loop (its
-                  # left side lighter than b's stem) over the stem's top, the
-                  # stem cut where the loop's curve rounds it off; the ball on
-                  # the stem; β's waist (780) on b's bowl top (860), 0.837 as tall;
-                  # below the waist only the ball (not the stroke into β's lower
-                  # bowl): one piece, β above 735 less its stem below 1290 and
-                  # that stroke (in pieces, the seams kinked the loop); the
-                  # notch between stem, ball and b's arch filled; the
-                  # counter's floor carried level from the top of the ball
-                  # (931) into the loop's right side, where β's waist left a
-                  # dip (883 at 508)
-                  "в.loclBGR": ("attach", "b", ("x", [(-BIG, 1355, BIG, BIG), (-BIG, 1300, 203, BIG)],
-                                                [("beta", ((-BIG, 735, BIG, BIG), (-BIG, 735, 414, 1300),
-                                                           (674, 735, BIG, 790)),
-                                                  (0, 780), (1, 0.837, -150, 860)),
-                                                 ("poly", [(300, 690), (300, 835), (360, 835), (430, 820), (395, 800),
-                                                           (375, 780), (360, 760), (345, 740), (335, 720), (325, 700)],
+                  # в: as the Regular's (2026-12-17, variant C), in the
+                  # unslanted frame: a round loop of one stroke, rising from
+                  # the stem's middle (235.5) at 1153.5 on an ellipse (242,
+                  # 293), the Italic's stem weight up and down (144.2: 170
+                  # at this glyph's scale, 1.18), hairline across (37: 47 at
+                  # 1.27), all round to its floor (inner 884; top 1470); the
+                  # loop's floor and the bowl's top leave the stem at one
+                  # point: one hairline 837-884 (b's bowl top, 47) from the
+                  # stem to the top of b's inner bowl curve (574, 837),
+                  # tangent to it and to the loop's floor; b's arch and its
+                  # root cut away, the counter's wall straight on the stem's
+                  # line (320.5, just inside b's edge) down to 294.1, then one arc (r 337) into b's
+                  # inner curve at (397.4, 80), tangent where it turns 39.5
+                  # degrees: b's long gentle curve there drifted 23 off the
+                  # straight wall (stem_lines' bend)
+                  "в.loclBGR": ("attach", "b", ("x", [(-BIG, 1153.5, BIG, BIG), (320.5, 80, 574, 1153.5)],
+                                                [("curl", {"at": ("pt", 235.5, 1153.5, 144.2), "dir": 90,
+                                                           "turn": "cw", "r": (242, 293), "sweep": 270,
+                                                           "ball": "end", "t": (144.2, 37)},
                                                   (0, 0), (1, 1, 0, 0)),
-                                                 ("poly", [(354, 915), (354, 931), ((430, 931), (555, 943), (568, 991)),
-                                                           (584, 960), (514, 872)],
+                                                 ("line", ((235.5, 860.5), (574, 860.5), 37),
+                                                  (0, 0), (1, 1, 0, 0)),
+                                                 ("poly", [(300, 294.1), (320.5, 294.1),
+                                                           ((320.5, 216.0), (347.71, 140.28), (397.36, 80)),
+                                                           (397.36, 70), (330, 70), (290, 200)],
                                                   (0, 0), (1, 1, 0, 0))])),
                   # ъ (its stem a cursive diagonal): the ь above with ъ's
                   # wave arm raised to the ascender, left of the stem

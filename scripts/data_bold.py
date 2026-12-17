@@ -8,7 +8,7 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 """
 
 from data_regular import lari
-from recipe_bands import Stroke
+from recipe_bands import BIG, Stroke
 
 KX = 1.04  # widening, so the counters keep their light
 AX, AY = 90, 8  # stems 164 -> 254 (lowercase), 208 -> 298 (capitals); hairlines +8
@@ -45,6 +45,7 @@ SMALL_SUFFIXES = ("superior", "inferior", ".numr", ".dnom", ".sups", ".subs")
 # clean); ʄ ɻ Ƴ by their own (BOLD_RECIPES); ʋ Ʈ drawn. The rest kept whole:
 # by the Regular's recipe ɡ's stem broke, ɥ's notched, ǂ's bars stood off
 # centre, ъ's stem stepped, в's upper loop notched; ƴ ɺ as they are approved.
+# в made by its recipe again since 2026-12-17 (a stroke loop, no graft).
 BOLD_KEEP_WHOLE = {
     "uni044A.loclBGR": "Bulgarian ъ: a step where the raised arm's stem meets l's",
     "uni0265": "ɥ: a stub of the foot serif at the cut",
@@ -53,11 +54,11 @@ BOLD_KEEP_WHOLE = {
     "uni01C2": "ǂ: the bars at the Regular's length, 0.85 of its advance",
     "uni01B4": "ƴ: y's arms thinner than the Bold y's under the curl's cut",
     "uni027A": "ɺ: l's stem at the Regular's width, a step where it meets ɹ's",
-    "uni0432.loclBGR": "Bulgarian в: a ledge where β's loop meets the stem",
 }
 # ... and those made again though they differ from the emboldened letter
 # more than rederive allows: the difference is the point (reviewed)
 BOLD_REBUILD = {
+    "uni0432.loclBGR": "Bulgarian в: the loop and the junction hairline at the Bold's weights (2026-12-17); emboldened whole the junction thickened",
     "cent": "¢: the hairline on the drawn Bold c (2026-12-06); emboldened whole it kept the old c",
     "uni20BF": "₿: its own recipe (BOLD_RECIPES); emboldened whole, the left ticks ran through the counter",
     "uni20A1": "₡: its own recipe (BOLD_RECIPES), straight slashes on the Bold C (emboldened whole left stubs, kinks, and wobbles)",
@@ -192,6 +193,17 @@ def spur_bold_c(l, r, t):
 # loop's counter closes, its turn too tight for a stroke twice as heavy):
 # used as given, nothing scaled
 BOLD_RECIPES = {
+    # в (Bulgarian): the Regular's construction (data_regular, 2026-12-17) on the Bold's b at its
+    # weights: the loop rising from the stem's middle (337.28, 260.56 wide) at 1163.23 on an ellipse
+    # (297, 299.26; as wide in the bowl as the Regular's), 63.03 across (b's bowl top at the
+    # junction), top 1494; the junction hairline 832.46-895.49 from the stem to the top of b's inner
+    # bowl curve (679, 832.46), tangent to it and to the loop's floor; b's arch cut away right of its
+    # stem's straight inner edge (467.56) from 440, where b's own bowl leaves it
+    "в.loclBGR": ("attach", "b", ("x", [(-BIG, 1163.23, BIG, BIG), (467.56, 440, 679, 1163.23)],
+                                  [("curl", {"at": ("pt", 337.28, 1163.23, 260.56), "dir": 90, "turn": "cw",
+                                             "r": (297, 299.26), "sweep": 270, "ball": "end",
+                                             "t": (260.56, 63.03)}, (0, 0), (1, 1, 0, 0)),
+                                   ("line", ((300, 863.975), (679, 863.975), 63.03), (0, 0), (1, 1, 0, 0))])),
     # Ȼ ȼ.sc: the Regular's slash (data_regular) over the Bold's own C and c.sc, one straight stroke at the
     # Bold's weight (the follow-the-base and emboldened-whole builds left its edges in pieces of different
     # angles, 2026-12-08, the designer)

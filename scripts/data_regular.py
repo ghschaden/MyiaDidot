@@ -243,25 +243,24 @@ RECIPES = [
     ("ъ.loclBGR", "attach", "uni044A", ("x", [(-BIG, 540, 394, BIG), (-BIG, 760, BIG, BIG)],
                                          [("l", (-BIG, 500, BIG, 1170), (0, 0), (1, 1, 194, 0)),
                                           ("uni044A", (-BIG, 540, 558, BIG), (0, 0), (1, 1, 0, 612))])),
-    # в: b with β's loop above (rounded from the stem, its ball on b's bowl
-    # top), not B's flat bowl: β above its waist (750) set on b's bowl top
-    # (884), 0.772 as tall, its loop's thick side on b's stem where they are
-    # as wide (1280; b cut above 1293); the loop one piece, β above 640 less
-    # its stem below 1280 (in pieces, the seams kinked the loop); the notch
-    # under the ball, between stem and b's arch, filled (along the stem, the
-    # ball and the arch's hairline); the counter's floor carried level from
-    # the top of the ball (961), from the stem (where the ball rose from
-    # 905; a sharp corner: a rounded one turns over in the Bold) into the
-    # loop's right side (β's waist left a dip, 952 at 577); b's counter
-    # kept (β's waist reached into its top: kinks at 518 and 607)
-    ("в.loclBGR", "attach", "b", ("x", [(-BIG, 1293, BIG, BIG)],
-                                  [("beta", ((-BIG, 640, BIG, BIG), (-BIG, 640, 400, 1280)), (0, 750),
-                                    (1, 0.772, 0, 884)),
-                                   ("poly", [(378, 690), (378, 905), (430, 905), (480, 862), (550, 862),
-                                             (490, 800), (455, 760), (425, 720)], (0, 0), (1, 1, 0, 0)),
-                                   ("poly", [(360, 900), (360, 961), (496, 961), ((540, 961), (604, 961), (647, 999)),
-                                             (647, 930), (496, 900)], (0, 0), (1, 1, 0, 0)),
-                                   ("counter", (-BIG, -BIG, BIG, BIG), (0, 0), (1, 1, 0, 0))])),
+    # в: b with a round loop above (2026-12-17, the designer: variant C of
+    # proofs/2026-12/bulgarian-ve-variants-2026-12-17.pdf; was β's loop
+    # grafted on: a heavy shoulder, a notch at the waist). The loop one
+    # stroke: rising from the stem's middle (302) at 1171, turned clockwise
+    # on an ellipse (270, 299), thick as the stem up and down, hairline
+    # across, all the way round to its floor at 868 (top 1494, b's
+    # ascender). The loop's floor and the bowl's top leave the stem at one
+    # point, as B's bowls do: one hairline 840-896 from the stem to the
+    # top of the bowl's inner curve (630, 840), its underside running on
+    # into that curve level, its top the loop's inner floor (896): both
+    # meet it tangent, without a kink; b's arch and its root cut away (from
+    # 440, where the stem's edge is straight, to 630), the lower counter's
+    # left wall the stem.
+    ("в.loclBGR", "attach", "b", ("x", [(-BIG, 1171, BIG, BIG), (384, 440, 630, 1171)],
+                                  [("curl", {"at": ("pt", 302, 1171, 164), "dir": 90, "turn": "cw",
+                                             "r": (270, 299), "sweep": 270, "ball": "end", "t": (164, 48)},
+                                    (0, 0), (1, 1, 0, 0)),
+                                   ("line", ((300, 868), (630, 868), 56), (0, 0), (1, 1, 0, 0))])),
     # г: the cursive г, set upright, is s mirrored (ƨ)
     ("г.loclBGR", "mirror", "s", None),
     # hooks from the font: (band, kind, stem, cut, removed left/right of it)

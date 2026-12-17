@@ -120,6 +120,7 @@ ITALIC_BOLD_HAIR_KEPT = {"x.sc", "O", "Q", "S"}  # O Q: the stem gain of ITALIC_
 # notch at that size, kept as stroked)
 ITALIC_BOLD_REBUILD_OPS = {"superior": "a modifier letter: the Bold Italic's letter made small"}
 ITALIC_BOLD_REBUILD = {
+    "uni0432.loclBGR": "Bulgarian в: the loop and the junction hairline at the Bold Italic's weights (2026-12-17); emboldened whole the junction thickened",
     "uni20BE": "₾: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the bars stood 10 off their line across the arm",
     "uni029D.sc": "ʝ.sc: its tail run on past the emboldened stem (ITALIC_BOLD_RECIPES, 2026-11-30)",
     # the slashed letters: the slash drawn on the stroked base at the Bold
@@ -590,6 +591,22 @@ def hook_z(l, r, t):
               (0, 0), (1, 1, 0, 0))])
 
 ITALIC_BOLD_RECIPES = {
+    # в (Bulgarian): the Italic's construction (data_italic, 2026-12-17) on the Bold Italic's b, in
+    # the unslanted frame at its weights: the loop rising from the stem's middle (269.75, 269.6 wide)
+    # at 1149.5 on an ellipse (272.4, 293.01; as wide in the bowl as the Italic's), 54.98 across (b's
+    # bowl top at the junction), top 1470; the junction hairline 829-883.98 from the stem to the top
+    # of b's inner bowl curve (623, 829), tangent to it and to the loop's floor; b's arch cut away, the
+    # counter's wall on the stem's inner line (404.59 at 1149.5, leaning as b's: 406.5 at 900) down to
+    # 264.5, then one arc (r 340) into b's inner curve at (465.84, 80), tangent where it turns 32.9
+    # degrees (a straight wall run on into b's long curve drifts: stem_lines' bend)
+    "в.loclBGR": ("attach", "b", ("x", [(-BIG, 1149.5, BIG, BIG), (400, 80, 623, 1149.5)],
+                                  [("curl", {"at": ("pt", 269.75, 1149.5, 269.6), "dir": 90, "turn": "cw",
+                                             "r": (272.4, 293.01), "sweep": 270, "ball": "end",
+                                             "t": (269.6, 54.98)}, (0, 0), (1, 1, 0, 0)),
+                                   ("line", ((300, 856.49), (623, 856.49), 54.98), (0, 0), (1, 1, 0, 0)),
+                                   ("poly", [(380, 1149.5), (404.59, 1149.5), (411.37, 264.5),
+                                             ((411.37, 199.0), (430.29, 134.95), (465.84, 80)),
+                                             (465.84, 70), (420, 70), (380, 300)], (0, 0), (1, 1, 0, 0))])),
     # ₾: the Regular's (data_regular.lari) on the Bold Italic's C and L, the
     # bars 75, as ₴'s; the advance 1600, C's side bearings in sum (145 and 0
     # to C's 187 and -42: its ink stands 42 left of C's)
