@@ -2078,13 +2078,15 @@ def esh(font, source, band, bottom_model):
     return shifted(out, 40 - out.bounds[0])
 
 
-def superior(font, source, ref="zerosuperior"):
+def superior(font, source, ref="zerosuperior", gain=1.0):
     """A modifier letter (ʰ ⁿ ᵃ): the letter at the size and weight of the
     superior figures (0 -> ⁰ gives the scale and the stroke changes), on
-    their baseline; with ref "zeroinferior" a subscript (₊)."""
+    their baseline; with ref "zeroinferior" a subscript (₊). gain scales the
+    stroke changes: a style's own recipe whose small whites the full gain
+    closes (the Bold's ᶲ ᶽ ᶷ, phase 11)."""
     (b0, s0, h0), (b1, s1, h1) = strokes(font, "zero"), strokes(font, ref)
     k = ((b1[3] - b1[1]) - h1) / ((b0[3] - b0[1]) - h0)
-    ax, ay = s1 - k * s0, h1 - k * h0
+    ax, ay = gain * (s1 - k * s0), gain * (h1 - k * h0)
     rec = DecomposingRecordingPen(font)
     font[source].draw(TransformPen(rec, (k, 0, 0, k, 0, 0)))
     out = RecordingPen()
@@ -2836,8 +2838,8 @@ def build(font, ch, op, source, band, name=None):
             if op == "ezh" and a.name not in ("Bottom", "DotBelow", "Cedilla"):
                 g.appendAnchor({"name": a.name, "x": a.x, "y": a.y})
     elif op == "superior":
-        out, g.width = superior(font, source, *([band] if band else []))
-        draw_path(font, src, g, out, smooth=SMOOTH_SUPERIORS)
+        out, g.width = superior(font, source, *(band if isinstance(band, tuple) else [band] if band else []))
+        draw_path(font, src, g, out, smooth=SMOOTH_SUPERIORS or ch in ROUND_SMOOTHLY)
     elif op in ("enlarge", "stretch"):
         src_ref, dst_ref, *rest = band
         fit = tuple(v for v in rest if not isinstance(v, str)) or None

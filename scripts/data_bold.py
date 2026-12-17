@@ -64,6 +64,13 @@ BOLD_REBUILD = {
     "uni20A1": "₡: its own recipe (BOLD_RECIPES), straight slashes on the Bold C (emboldened whole left stubs, kinks, and wobbles)",
     "uni20BE": "₾: its own recipe (BOLD_RECIPES); emboldened whole, the bars thickened where they left the arm",
     "uni0290": "ʐ: the foot at the Bold's weight; emboldened whole it was much too fat",
+    # phase 11's modifier letters (the designer, 2026-12-17): emboldened whole
+    # at their size, their small whites closed; made small from the Bold's letter
+    "uni1DB7": "ᶷ: the Bold's ʊ made small; emboldened whole its top bar's two halves fused",
+    "uni1DBD": "ᶽ: the Bold's ʑ made small; emboldened whole its loop filled",
+    "uni1DBC": "ᶼ: the Bold's ʐ made small; emboldened whole its hook too fat (as ʐ)",
+    "uni1DB9": "ᶹ: the Bold's ʋ made small; emboldened whole the white inside its hook closed at the top",
+    "uni1DB2": "ᶲ: the Bold's ɸ made small at a tenth of the gain; emboldened whole its counters filled",
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",
     "uni0260": "ɠ: the hook at the Bold's weight overhangs 5 % further than emboldened (derive.SPACING)",
     "uni0291": "ʑ: its own recipe (BOLD_RECIPES); emboldened, the loop's counter closed",
@@ -192,6 +199,7 @@ def spur_bold_c(l, r, t):
 # frame), where the source's recipe scaled up does not fit (a hook's or a
 # loop's counter closes, its turn too tight for a stroke twice as heavy):
 # used as given, nothing scaled
+GAIN = 0.4
 BOLD_RECIPES = {
     # в (Bulgarian): the Regular's construction (data_regular, 2026-12-17) on the Bold's b at its
     # weights: the loop rising from the stem's middle (337.28, 260.56 wide) at 1163.23 on an ellipse
@@ -343,6 +351,15 @@ BOLD_RECIPES = {
                            ("curl", {"at": ("pt", 608, 171, 306), "dir": 270, "turn": "cw", "r": (208, 169),
                                      "sweep": 312, "ball": "end", "t": (306, 60), "lead": 0}, (0, 0), (1, 1, 0, 0)),
                            ("poly", [(483, 220), (595, 374), (933, 68), (877, -10)], (0, 0), (1, 1, 0, 0))])),
+    # phase 11's modifier letters (2026-12-17): the Bold's letter made small at
+    # part of the superiors' stroke gain (derive.superior's gain): at the full
+    # gain (34 across at 0.56) their small whites closed
+    "ᶷ": ("superior", "ʊ", ("zerosuperior", GAIN)),
+    "ᶽ": ("superior", "ʑ", ("zerosuperior", GAIN)),
+    "ᶼ": ("superior", "ʐ", ("zerosuperior", GAIN)),
+    "ᶹ": ("superior", "ʋ", ("zerosuperior", GAIN)),
+    # ᶲ: its counters, beside the thick stem, open only up to a tenth of the gain
+    "ᶲ": ("superior", "ɸ", ("zerosuperior", 0.1)),
 }
 
 # Capitals with f's hook mirrored on their stem (up-left): the stem's outer

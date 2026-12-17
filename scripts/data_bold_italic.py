@@ -984,6 +984,12 @@ ITALIC_BOLD_RECIPES = {
     # ɕ: the Italic's, its loop and tail at the Bold Italic's weight, c cut
     # at the tail, the loop alone the bottom (as ʑ)
     "ɕ": ("attach", "c", Stroke("c", 600, loop_c, across=True, pick=0, frame="x")),
+    # phase 11's modifier letters (the designer, 2026-12-17): ᶷ, the Bold
+    # Italic's ʊ made small without the superiors' stroke gain
+    # (derive.superior's gain): with it the top bar's halves fused; the gap
+    # then widened by hand (scripts/p11_modifier_fixes.py, drawn), as ᶹ was
+    # made again there (rederived its left stem broke)
+    "ᶷ": ("superior", "ʊ", ("zerosuperior", 0.0)),
 }
 ITALIC_BOLD_KEEP_WHOLE = {
     "uni0191": "Ƒ: the tail far lighter than the stem",

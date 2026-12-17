@@ -21,11 +21,10 @@ EXTRA = {"‐", "‑"}  # hyphen, non-breaking hyphen: the hyphen-minus's shape
 def test_recipes_make_wanted_characters():
     import coverage
     import derive
-    import glyphsets
 
     wanted = set()
     for name in coverage.TARGET:
-        wanted |= set(glyphsets.unicodes_per_glyphset(name))
+        wanted |= set(coverage.unicodes(name))
     regular = ufoLib2.Font.open(SOURCES / "MyiaDidot-Regular.ufo")
     have = {u for g in regular for u in g.unicodes}
 

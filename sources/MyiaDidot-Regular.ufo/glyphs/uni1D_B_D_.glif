@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni1DBD" format="2">
+	<unicode hex="1DBD"/>
+	<advance width="509"/>
+	<outline>
+		<contour>
+			<point x="46" y="972" type="line"/>
+			<point x="59" y="1149" type="line"/>
+			<point x="449" y="1149" type="line"/>
+			<point x="449" y="1113" type="line"/>
+			<point x="283" y="824" type="line"/>
+			<point x="303" y="845"/>
+			<point x="334" y="858"/>
+			<point x="366" y="858" type="curve" smooth="yes"/>
+			<point x="427" y="858"/>
+			<point x="476" y="811"/>
+			<point x="476" y="755" type="curve" smooth="yes"/>
+			<point x="476" y="708"/>
+			<point x="447" y="675"/>
+			<point x="403" y="654" type="curve"/>
+			<point x="343" y="651" type="line"/>
+			<point x="343" y="468" type="line"/>
+			<point x="257" y="468" type="line"/>
+			<point x="257" y="651" type="line"/>
+			<point x="66" y="651" type="line"/>
+			<point x="66" y="688" type="line"/>
+			<point x="311" y="1113" type="line"/>
+			<point x="216" y="1113" type="line" smooth="yes"/>
+			<point x="177" y="1113"/>
+			<point x="157" y="1104"/>
+			<point x="132" y="1074" type="curve" smooth="yes"/>
+			<point x="112" y="1049"/>
+			<point x="101" y="1007"/>
+			<point x="94" y="972" type="curve"/>
+		</contour>
+		<contour>
+			<point x="343" y="690" type="line"/>
+			<point x="346" y="690"/>
+			<point x="376" y="712"/>
+			<point x="386" y="721" type="curve"/>
+			<point x="388" y="727"/>
+			<point x="390" y="742"/>
+			<point x="390" y="755" type="curve" smooth="yes"/>
+			<point x="390" y="791"/>
+			<point x="373" y="817"/>
+			<point x="366" y="817" type="curve" smooth="yes"/>
+			<point x="360" y="817"/>
+			<point x="344" y="792"/>
+			<point x="343" y="756" type="curve" smooth="yes"/>
+		</contour>
+		<contour>
+			<point x="260" y="785" type="curve"/>
+			<point x="204" y="687" type="line"/>
+			<point x="257" y="687" type="line"/>
+			<point x="258" y="766" type="line" smooth="yes"/>
+			<point x="258" y="773"/>
+			<point x="259" y="779"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.builtFrom</key>
+			<dict>
+				<key>uni0291</key>
+				<string>71a61af3f782</string>
+				<key>zero</key>
+				<string>9f09a0843036</string>
+				<key>zerosuperior</key>
+				<string>2274633108ba</string>
+			</dict>
+		</dict>
+	</lib>
+</glyph>

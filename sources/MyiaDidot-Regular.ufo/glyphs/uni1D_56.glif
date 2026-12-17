@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni1D56" format="2">
+	<unicode hex="1D56"/>
+	<advance width="655"/>
+	<outline>
+		<contour>
+			<point x="38" y="348" type="line"/>
+			<point x="116" y="348" type="line"/>
+			<point x="116" y="1113" type="line"/>
+			<point x="38" y="1113" type="line"/>
+			<point x="38" y="1149" type="line"/>
+			<point x="232" y="1149" type="line"/>
+			<point x="232" y="1076" type="line"/>
+			<point x="263" y="1120"/>
+			<point x="314" y="1158"/>
+			<point x="386" y="1158" type="curve" smooth="yes"/>
+			<point x="422" y="1158"/>
+			<point x="459" y="1150"/>
+			<point x="492" y="1130" type="curve" smooth="yes"/>
+			<point x="561" y="1087"/>
+			<point x="602" y="1010"/>
+			<point x="602" y="900" type="curve" smooth="yes"/>
+			<point x="602" y="790"/>
+			<point x="561" y="713"/>
+			<point x="492" y="670" type="curve" smooth="yes"/>
+			<point x="459" y="650"/>
+			<point x="422" y="642"/>
+			<point x="386" y="642" type="curve" smooth="yes"/>
+			<point x="314" y="642"/>
+			<point x="263" y="680"/>
+			<point x="232" y="724" type="curve"/>
+			<point x="232" y="348" type="line"/>
+			<point x="346" y="348" type="line"/>
+			<point x="346" y="312" type="line"/>
+			<point x="38" y="312" type="line"/>
+		</contour>
+		<contour>
+			<point x="232" y="900" type="curve" smooth="yes"/>
+			<point x="232" y="766"/>
+			<point x="300" y="685"/>
+			<point x="355" y="685" type="curve" smooth="yes"/>
+			<point x="440" y="685"/>
+			<point x="475" y="779"/>
+			<point x="475" y="900" type="curve" smooth="yes"/>
+			<point x="475" y="1021"/>
+			<point x="440" y="1115"/>
+			<point x="355" y="1115" type="curve" smooth="yes"/>
+			<point x="300" y="1115"/>
+			<point x="232" y="1034"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.builtFrom</key>
+			<dict>
+				<key>p</key>
+				<string>fa9602bc0aaa</string>
+				<key>zero</key>
+				<string>9f09a0843036</string>
+				<key>zerosuperior</key>
+				<string>2274633108ba</string>
+			</dict>
+		</dict>
+	</lib>
+</glyph>

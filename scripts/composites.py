@@ -638,15 +638,14 @@ def main():
 
     cps = [parse_cp(s) for s in args.add]
     if args.add_missing:
-        import glyphsets
         from fontTools.ttLib import TTFont
 
         sys.path.insert(0, "scripts")
-        from coverage import TARGET, classify
+        from coverage import TARGET, classify, unicodes
 
         have = set(TTFont(args.add_missing).getBestCmap())
         for gs in TARGET:
-            for u in glyphsets.unicodes_per_glyphset(gs):
+            for u in unicodes(gs):
                 if u not in have and u not in cps and classify(u, have)[0] == "compose":
                     cps.append(u)
     if cps:

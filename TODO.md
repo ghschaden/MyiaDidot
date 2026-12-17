@@ -708,6 +708,15 @@ points, IPA and phonetic 133 of 368).
       with ǟ ǡ in a's group the italics' Ɐ a went from -112 to -78 (Ɐ á æ
       ą ... with it; accepted by the designer 2026-11-14, Ɐ is rare). The
       tall member should take its own exception instead.
+- [ ] Easy wins from Myia's own glyphs (begun 2026-12-17, FONTLOG: 59
+      modifier letters on data_regular's superior recipe, coverage's
+      OWN_SETS "Myia_Modifiers"). Left, each a set in OWN_SETS when taken
+      up: the subscripts (ₐ ₑ ₒ ... ᵦ-ᵪ ₍ ₎: superior with
+      "zeroinferior"), the capital modifiers (ᴬ-ᵂ ⱽ ꟲ-ꟹ), extIPA's
+      (U+10781-107B8 on letters Myia has), ʞ Ʞ (turn), ⁽ ⁾, the roman
+      numerals Ⅰ-ⅿ. In the bolds a small white may close at the
+      superiors' full gain: a style's own recipe with a lower gain
+      (data_bold.BOLD_RECIPES), else by hand (p11_modifier_fixes.py).
 - [ ] Letters derived like ɢ ʙ: the Uralic small capitals ᴀ ᴄ ᴆ ᴇ ...;
       then the rest of IPA, extIPA and the phonetic blocks, in the
       Regular first, each style from its own final base.

@@ -65,9 +65,9 @@ def target_unicodes():
         data = json.loads(CACHE.read_text())
         if data.get("sets") == TARGET:
             return data["sets"], {k: set(v) for k, v in data["unicodes"].items()}
-    import glyphsets
+    from coverage import unicodes
 
-    sets = {gs: sorted(glyphsets.unicodes_per_glyphset(gs)) for gs in TARGET}
+    sets = {gs: sorted(unicodes(gs)) for gs in TARGET}
     CACHE.parent.mkdir(exist_ok=True)
     CACHE.write_text(json.dumps({"sets": TARGET, "unicodes": sets}))
     return TARGET, {k: set(v) for k, v in sets.items()}

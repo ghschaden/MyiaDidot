@@ -26,6 +26,42 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-17 Phase 11: 59 modifier letters made of Myia's own letters
+  - The first of phase 11's easy wins: the modifier letters Charis SIL
+    has whose letter Myia has (ʱ ʳ ʴ ʵ ʶ ˢ ˣ ˤ ᵄ ᵅ ᵇ ᵈ ᵊ ᵌ ᵏ ᵐ ᵑ ᵖ ᵗ ᵚ ᵛ
+    ᵝ-ᵡ ᶛ-ᶾ ꟹ ꭞ ꭩ; ᶟ an alias of ᵌ, both ɜ), each one line of
+    data_regular.py's "superior" recipe, made in every style from its own
+    letter. coverage.py's TARGET takes a set of Myia's own beside GF's
+    (OWN_SETS "Myia_Modifiers": no GF set holds them), read through
+    coverage.unicodes() by status.py, composites.py and test_recipes.
+  - derive.superior takes a gain on the stroke change it adds (default
+    1, nothing else moves), for a style's own recipe whose small whites
+    the full gain closes; the superior op rounds smoothly what is in
+    ROUND_SMOOTHLY (ʳ ʴ ʵ ᵟ ᵠ ᵡ ᶾ: smooth nodes 2-3 degrees off).
+  - Mended, the designer's sheets (proofs/2026-12/p11-modifiers-*,
+    p11-modifier-candidates-*, p11-bold-phi-*): the Regular's ᵠ (the
+    hook's tip 6 left, the slit to the stem opened) and ᵡ (the
+    hairline's lower edges slid along the thick stroke into line with
+    the upper, 4-5 units off). The Bold (BOLD_REBUILD, BOLD_RECIPES at
+    0.4 of the gain): ᶽ's loop open, ᶼ's hook lighter (as ʐ), ᶹ open
+    at the top, ᶲ's counters open (0.1: from 0.2 they notch, at the
+    full gain slits). By hand (scripts/p11_modifier_fixes.py, drawn):
+    ᶷ's top gap in both bolds (7 and 12 units widened to 17 and 22),
+    the Bold's ᶹ (its right stem's top lowered 15, the hook's white
+    open under the arc as ʋ's), the Bold Italic's ᶹ made from its own
+    ʋ in the slanted frame (made again unslanted its left stem broke);
+    the Bold Italic's ᶰ, whose stem stepped 2.6 units in at its top
+    serif (stem_joins' fillet left a stub that degenerate's mend undid),
+    filleted again on the saved outline (p11_modifier_fixes.py fillet).
+  - The rest approved as drawn: the superior serif steps, wobbles and
+    stubs of ʰ ⁿ ʷ's kind, the Bold's widths (1.2 of the Regular's, as
+    ˡ), the Italic's shoulder bends (as ⁿ), listed (236 lines, all the
+    new letters). Shaping: 0 of HEAD's strings changed in any style,
+    the corpus 2422321 -> 2610177; cmap +59 (1724).
+  - Left of the easy wins (TODO.md): the subscripts, the capital
+    modifiers, extIPA's modifiers (U+107xx), ʞ Ʞ, the Uralic small
+    capitals, the roman numerals.
+
 2026-12-17 The CTAN package prepared
   - make ctan (scripts/ctan.sh) writes build/ctan/myiadidot.zip, the
     upload, with myiadidot.tds.zip: the OTFs, and for pdfLaTeX Type 1

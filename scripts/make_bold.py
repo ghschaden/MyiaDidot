@@ -74,6 +74,7 @@ from data_bold import (
     BOLD_SIDEBEARINGS,
     BOLD_STRAIGHT_HOOK,
     BOLD_WEIGHT_RANGE,
+    GAIN,  # noqa: F401  (re-exported from data_bold)
     KX,
     LINING_FIGURES,  # noqa: F401  (re-exported from data_bold)
     MARK_AX,

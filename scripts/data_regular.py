@@ -343,6 +343,66 @@ RECIPES = [
     ("ᵓ", "superior", "ɔ", None),
     ("ᶤ", "superior", "ɨ", None),
     ("ᶶ", "superior", "ʉ", None),
+    # Phase 11 (2026-12-17): the rest of Charis's modifier letters on Myia's own letters
+    ("ʱ", "superior", "ɦ", None),
+    ("ʳ", "superior", "r", None),
+    ("ʴ", "superior", "ɹ", None),
+    ("ʵ", "superior", "ɻ", None),
+    ("ʶ", "superior", "ʁ", None),
+    ("ˢ", "superior", "s", None),
+    ("ˣ", "superior", "x", None),
+    ("ˤ", "superior", "ʕ", None),
+    ("ᵄ", "superior", "ɐ", None),
+    ("ᵅ", "superior", "ɑ", None),
+    ("ᵇ", "superior", "b", None),
+    ("ᵈ", "superior", "d", None),
+    ("ᵊ", "superior", "ə", None),
+    ("ᵌ", "superior", "ɜ", None),
+    ("ᵏ", "superior", "k", None),
+    ("ᵐ", "superior", "m", None),
+    ("ᵑ", "superior", "ŋ", None),
+    ("ᵖ", "superior", "p", None),
+    ("ᵗ", "superior", "t", None),
+    ("ᵚ", "superior", "ɯ", None),
+    ("ᵛ", "superior", "v", None),
+    ("ᵝ", "superior", "β", None),
+    ("ᵞ", "superior", "γ", None),
+    ("ᵟ", "superior", "δ", None),
+    ("ᵠ", "superior", "φ", None),
+    ("ᵡ", "superior", "χ", None),
+    ("ᶛ", "superior", "ɒ", None),
+    ("ᶜ", "superior", "c", None),
+    ("ᶝ", "superior", "ɕ", None),
+    ("ᶞ", "superior", "ð", None),
+    ("ᶟ", "alias", "ᵌ", None),  # both <super> ɜ
+    ("ᶠ", "superior", "f", None),
+    ("ᶡ", "superior", "ɟ", None),
+    ("ᶢ", "superior", "ɡ", None),
+    ("ᶣ", "superior", "ɥ", None),
+    ("ᶥ", "superior", "ɩ", None),
+    ("ᶦ", "superior", "ɪ", None),
+    ("ᶧ", "superior", "ᵻ", None),
+    ("ᶨ", "superior", "ʝ", None),
+    ("ᶩ", "superior", "ɭ", None),
+    ("ᶫ", "superior", "ʟ", None),
+    ("ᶬ", "superior", "ɱ", None),
+    ("ᶭ", "superior", "ɰ", None),
+    ("ᶮ", "superior", "ɲ", None),
+    ("ᶯ", "superior", "ɳ", None),
+    ("ᶰ", "superior", "ɴ", None),
+    ("ᶱ", "superior", "ɵ", None),
+    ("ᶲ", "superior", "ɸ", None),
+    ("ᶳ", "superior", "ʂ", None),
+    ("ᶴ", "superior", "ʃ", None),
+    ("ᶷ", "superior", "ʊ", None),
+    ("ᶹ", "superior", "ʋ", None),
+    ("ᶺ", "superior", "ʌ", None),
+    ("ᶼ", "superior", "ʐ", None),
+    ("ᶽ", "superior", "ʑ", None),
+    ("ᶾ", "superior", "ʒ", None),
+    ("ꟹ", "superior", "œ", None),
+    ("ꭞ", "superior", "ɫ", None),
+    ("ꭩ", "superior", "ʍ", None),
     # hooks placed by hand: (band, cut boxes, pieces, [width]); F_TOP is the
     # top of f from its straight stem (centre 312 at y 1000), J_TAIL the
     # descender of ȷ (stem centre 320 at y 100)
@@ -807,7 +867,9 @@ SMOOTH_CURVES = {"Ƭ": (1300, 1400), "ⱳ.sc": (900, 960)}
 # attach recipes rounded smoothly (derive.draw_path's smooth): ₾'s C is
 # scaled onto the baseline, and rounded point by point the Bold Italic's
 # 15-unit handle after the arm's inner line turned 2.1 degrees off it
-ROUND_SMOOTHLY = {"₾"}
+# and the modifier letters whose smooth nodes the scaling turned 2-3
+# degrees off (phase 11, 2026-12-17)
+ROUND_SMOOTHLY = {"₾", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ"}
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):
 # scaled into the fit band as the plain letter would be, not by its own ink
 ENLARGE_LIKE = {"ʛ": "g.sc"}

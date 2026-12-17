@@ -33,7 +33,21 @@ TARGET = [
     "GF_Greek_Plus",
     "GF_Greek_Pro",
     "GF_Cyrillic_Core",
+    "Myia_Modifiers",
 ]
+
+# Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
+# letters whose letter Myia has, made by derive.py's superior recipe
+OWN_SETS = {
+    "Myia_Modifiers": "ʱʳʴʵʶˢˣˤᵄᵅᵇᵈᵊᵌᵏᵐᵑᵖᵗᵚᵛᵝᵞᵟᵠᵡᶛᶜᶝᶞᶟᶠᶡᶢᶣᶥᶦᶧᶨᶩᶫᶬᶭᶮᶯᶰᶱᶲᶳᶴᶷᶹᶺᶼᶽᶾꟹꭞꭩ",
+}
+
+
+def unicodes(gs):
+    """The code points of a target set, GF's or our own."""
+    if gs in OWN_SETS:
+        return [ord(c) for c in OWN_SETS[gs]]
+    return glyphsets.unicodes_per_glyphset(gs)
 
 
 def classify(cp, have):
@@ -60,7 +74,7 @@ def main():
     totals = defaultdict(int)
     missing_marks = defaultdict(set)
     for gs in args.sets:
-        wanted = [u for u in glyphsets.unicodes_per_glyphset(gs) if u not in seen]
+        wanted = [u for u in unicodes(gs) if u not in seen]
         seen.update(wanted)
         missing = sorted(u for u in wanted if u not in have)
         buckets = defaultdict(list)
