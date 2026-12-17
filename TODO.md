@@ -688,8 +688,7 @@ Model: Sonnet.
         Italic's Ҳ has no recipe of its own (as қ Қ Җ ҳ have).
       - The small caps' hist forms 2-3 sizes off the small-cap zone at
         v35 (hint-zones*: candidates).
-      - The Bold Э's top curl, to be looked at as the review of
-        2026-12-16 asked.
+      - (The Bold Э's curls kept as drawn, 2026-12-17, FONTLOG.)
 - [ ] README: status paragraph, known limitations rewritten to what is
       true after the phases before it, download link.
 - [ ] DEVELOPMENT.md's publication items: contributor documentation,
