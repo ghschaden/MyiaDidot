@@ -9,7 +9,7 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 
 from data_regular import RECIPES as _REG_RECIPES
 from data_regular import lari
-from recipe_bands import BIG, Stroke
+from recipe_bands import BIG, Stroke, didot_retroflex_poly, retroflex_tail, retroflex_tail_stroke
 
 KX = 1.04  # widening, so the counters keep their light
 AX, AY = 90, 8  # stems 164 -> 254 (lowercase), 208 -> 298 (capitals); hairlines +8
@@ -90,6 +90,10 @@ BOLD_REBUILD = {
     # Bold's own final bases
     **{f"uni{ord(c):04X}": f"{c}: phase 11 phonetic single made from Bold's own final base"
        for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻ"},
+    # phase 11 retroflex hooks (2026-12-18): built from Bold's own final bases
+    # at Bold's weight (curved bases match ʂ; right-stem hooks keep drawn bases)
+    **{f"uni{ord(c):04X}": f"{c}: phase 11 retroflex hook made from Bold's own final base"
+       for c in "ᶏᶐᶑᶒᶓᶔᶕᶖᶗᶘᶙᶚ"},
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",
     "uni0260": "ɠ: the hook at the Bold's weight overhangs 5 % further than emboldened (derive.SPACING)",
     "uni0291": "ʑ: its own recipe (BOLD_RECIPES); emboldened, the loop's counter closed",
@@ -396,6 +400,22 @@ BOLD_RECIPES = {
     "ᵸ": ("superior", "uni043D", ("zerosuperior", GAIN)),
     "ᵼ": ("bar", "ɩ", ("x", None, "all", (90, 120), 64)),
     "ᵿ": ("bar", "ʊ", ("x", None, "all", (85, 85), 64)),
+    # Phase 11 retroflex hooks (2026-12-18): ᶏ ᶐ ᶑ prolong the stem above Bold's
+    # foot serif (cut=64); ᶖ ᶙ attach to the right end of their bottom serif; ᶕ
+    # exits ə's crossing stroke; ᶗ drops from ɔ's left; all tails use the smooth
+    # Didot teardrop polygon (bold=True, rx_in/ry_in > w_stem/2).
+    "ᶏ": ("hook", "a", ("x", "down-right", "last", 200, 0, 260)),
+    "ᶐ": ("hook", "ɑ", ("x", "down-right", "last", 64, 0, 200)),
+    "ᶑ": ("hook", "ɗ", ("x", "down-right", "last", 64, 0, 200)),
+    "ᶒ": ("attach", "e", Stroke("e", 600, retroflex_tail_stroke("right", 600, 280, w_stem=190, rx_in=145, ry_in=105, y_bot=-420, hook_depth=280, sx=0.82, bold=True), across=True, pick=0, frame="x")),
+    "ᶓ": ("attach", "uni025B", Stroke("uni025B", 580, retroflex_tail_stroke("right", 580, 300, w_stem=190, rx_in=145, ry_in=105, y_bot=-420, hook_depth=280, sx=0.82, bold=True), across=True, pick=0, frame="x")),
+    "ᶔ": ("attach", "uni025C", Stroke("uni025C", 400, retroflex_tail_stroke("left", 400, 300, w_stem=190, rx_in=145, ry_in=105, y_bot=-420, hook_depth=280, sx=0.82, bold=True), across=True, pick=0, frame="x")),
+    "ᶕ": ("attach", "uni0259", retroflex_tail(930, 380.5, 55, "right", w_stem=190, rx_in=190, ry_in=120, y_bot=-420, hook_depth=290, sx=0.82, bold=True)),
+    "ᶖ": ("attach", "i", retroflex_tail(590, 28, 54, "right", w_stem=190, rx_in=135, ry_in=105, y_bot=-420, hook_depth=280, sx=0.82, bold=True, cuts=[(595, -BIG, BIG, 100)])),
+    "ᶗ": ("attach", "uni0254", ("x", [], [("poly", didot_retroflex_poly(115, 305, 210, 0, 420, sx=0.82, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶘ": ("attach", "uni0283", Stroke("uni0283", 160, retroflex_tail_stroke("left", 160, -200, w_stem=185, rx_in=165, ry_in=110, y_bot=-935, hook_depth=215, sx=0.78, bold=True), across=True, pick=0, frame="x")),
+    "ᶙ": ("attach", "u", retroflex_tail(1165, 28, 54, "right", w_stem=190, rx_in=135, ry_in=105, y_bot=-420, hook_depth=280, sx=0.82, bold=True, cuts=[(1170, -BIG, BIG, 100)])),
+    "ᶚ": ("attach", "uni0292", Stroke("uni0292", 640, retroflex_tail_stroke("left", 640, 200, w_stem=190, rx_in=155, ry_in=110, y_bot=-845, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
     # ᴊ: stretch horizontally instead of uniform enlarge so the ball-to-stem gap
     # stays open (~32 u, matching Bold j.sc's 33 u, vs 0 u under enlarge)
     "ᴊ": ("stretch", "j.sc", ("o.sc", "o", "i.sc", "n")),

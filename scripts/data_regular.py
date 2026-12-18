@@ -9,6 +9,8 @@ modules, italic_geometry and the standard library
 """
 
 
+from recipe_bands import didot_retroflex_poly, retroflex_tail
+
 BIG = 10000
 # parts of f and ȷ used as hooks by "attach"
 F_TOP = (-BIG, 1000, BIG, BIG)
@@ -995,6 +997,23 @@ RECIPES = [
     ("ᵕ", "superior", "ᴗ", None),
     ("ᵙ", "superior", "ᴝ", None),
     ("ᵸ", "superior", "uni043D", None),
+    # Phase 11 (2026-12-18): Phonetic Extensions Supplement retroflex hooks
+    # (U+1D8F-1D9A): ᶏ ᶐ ᶑ prolong the right stem via hook (as ɖ ɭ ɳ); ᶖ ᶙ keep
+    # their full bottom serif and drop retroflex_tail from its right end; ᶕ
+    # exits the right end of ə's crossing stroke; ᶗ keeps ɔ's lower-left curve
+    # and drops the hook from the left; ᶒ ᶓ ᶔ ᶘ ᶚ turn down via retroflex_tail.
+    ("ᶏ", "hook", "a", ("x", "down-right", "last", 200, 0, 260)),
+    ("ᶐ", "hook", "ɑ", ("x", "down-right", "last", 48, 0, 200)),
+    ("ᶑ", "hook", "ɗ", ("x", "down-right", "last", 48, 0, 200)),
+    ("ᶒ", "attach", "e", retroflex_tail(560, 16.5, 63, "right", rx_in=120, ry_in=96, y_bot=-420, cuts=[(560, -BIG, BIG, 280)])),
+    ("ᶓ", "attach", "ɛ", retroflex_tail(540, 8, 48, "right", rx_in=120, ry_in=90, y_bot=-420, cuts=[(540, -BIG, BIG, 300)])),
+    ("ᶔ", "attach", "ɜ", retroflex_tail(360, 8, 48, "left", rx_in=120, ry_in=90, y_bot=-420, cuts=[(-BIG, -BIG, 360, 300)])),
+    ("ᶕ", "attach", "ə", retroflex_tail(810, 380, 48, "right", w_stem=130, rx_in=145, ry_in=100, y_bot=-420, hook_depth=280, cuts=[])),
+    ("ᶖ", "attach", "i", retroflex_tail(500, 24, 48, "right", w_stem=135, rx_in=105, ry_in=90, y_bot=-420, cuts=[(505, -BIG, BIG, 100)])),
+    ("ᶗ", "attach", "ɔ", ("x", [], [("poly", didot_retroflex_poly(120, 250, 200, 0, 420, sx=0.80), (0, 0), (1, 1, 0, 0))])),
+    ("ᶘ", "attach", "uni0283", retroflex_tail(120, -604.5, 47, "left", w_stem=135, rx_in=115, ry_in=85, y_bot=-920, hook_depth=220, sx=0.78, cuts=[(-BIG, -BIG, 120, -200)])),
+    ("ᶙ", "attach", "u", retroflex_tail(1055, 24, 48, "right", w_stem=135, rx_in=105, ry_in=90, y_bot=-420, cuts=[(1060, -BIG, BIG, 100)])),
+    ("ᶚ", "attach", "uni0292", retroflex_tail(600, -410.5, 47, "left", w_stem=135, rx_in=130, ry_in=85, y_bot=-840, hook_depth=260, sx=0.80, cuts=[(-BIG, -BIG, 600, 200)])),
 ]
 
 # sidebearing changes (left, right) after the recipe, where what it added
@@ -1020,6 +1039,10 @@ SPACING = {
     # (the designer, 2026-11-27, T12): room for both
     "ɉ": (0, 60), "ᵽ": (0, 60), "Ɲ": (110, 0), "ɫ": (45, 45),
     "ᵿ": (15, 15),
+    # Phase 11 retroflex hooks (2026-12-18): restore base advance widths so the
+    # right-hanging hook overhangs like ɖ/ɭ/ɳ (and matches Charis SIL)
+    "ᶏ": (0, -180), "ᶐ": (0, -212), "ᶒ": (0, -152), "ᶓ": (0, -210),
+    "ᶕ": (0, -280), "ᶖ": (0, -270), "ᶙ": (0, -270),
 }
 
 # letters made from a wider base whose bowl, left of the last stem, is

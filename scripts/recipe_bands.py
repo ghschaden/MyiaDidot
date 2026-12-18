@@ -460,3 +460,85 @@ class Lines:
 
     def __call__(self, up, source, name):
         return (self.frame, *self.make(*(self.edge(up, *r) for r in self.reads)))
+
+
+def didot_retroflex_poly(l, r, y_top, y_base, depth, sx=0.80, bold=False):
+    """Smooth Didot teardrop retroflex hook polygon (same contour geometry as
+    data_italic.retroflex_didot_italic / data_bold_italic.retroflex_taper_bi),
+    straight down from y_top, thinning continuously to y_base - depth."""
+    sy = depth / 420.0
+    if bold:
+        x_bot = round(r + 87 * sx, 1)
+        x_h1 = round(l + (x_bot - l) * 0.50, 1)
+        return [
+            (l, y_top),
+            (r, y_top),
+            (r, round(y_base - 115 * sy, 1)),
+            ((r, round(y_base - 265 * sy, 1)), (r, round(y_base - 366 * sy, 1)), (round(r + 69 * sx, 1), round(y_base - 366 * sy, 1))),
+            ((round(r + 136 * sx, 1), round(y_base - 366 * sy, 1)), (round(r + 162 * sx, 1), round(y_base - 330 * sy, 1)), (round(r + 162 * sx, 1), round(y_base - 283 * sy, 1))),
+            ((round(r + 162 * sx, 1), round(y_base - 264 * sy, 1)), (round(r + 159 * sx, 1), round(y_base - 240 * sy, 1)), (round(r + 149 * sx, 1), round(y_base - 203 * sy, 1))),
+            ((round(r + 139 * sx, 1), round(y_base - 166 * sy, 1)), (round(r + 137 * sx, 1), round(y_base - 148 * sy, 1)), (round(r + 137 * sx, 1), round(y_base - 130 * sy, 1))),
+            ((round(r + 137 * sx, 1), round(y_base - 72 * sy, 1)), (round(r + 180 * sx, 1), round(y_base - 46 * sy, 1)), (round(r + 236 * sx, 1), round(y_base - 46 * sy, 1))),
+            ((round(r + 305 * sx, 1), round(y_base - 46 * sy, 1)), (round(r + 366 * sx, 1), round(y_base - 90 * sy, 1)), (round(r + 366 * sx, 1), round(y_base - 188 * sy, 1))),
+            ((round(r + 366 * sx, 1), round(y_base - 329 * sy, 1)), (round(r + 195 * sx, 1), round(y_base - depth, 1)), (x_bot, round(y_base - depth, 1))),
+            ((x_h1, round(y_base - depth, 1)), (l, round(y_base - 242 * sy, 1)), (l, round(y_base + 56 * sy, 1))),
+        ]
+    x_bot = round(r + 127 * sx, 1)
+    x_h1 = round(l + (x_bot - l) * 0.40, 1)
+    return [
+        (l, y_top),
+        (r, y_top),
+        (r, round(y_base - 119 * sy, 1)),
+        ((r, round(y_base - 268 * sy, 1)), (round(r + 20 * sx, 1), round(y_base - 374 * sy, 1)), (round(r + 110 * sx, 1), round(y_base - 374 * sy, 1))),
+        ((round(r + 172 * sx, 1), round(y_base - 374 * sy, 1)), (round(r + 196 * sx, 1), round(y_base - 333 * sy, 1)), (round(r + 196 * sx, 1), round(y_base - 279 * sy, 1))),
+        ((round(r + 196 * sx, 1), round(y_base - 262 * sy, 1)), (round(r + 191 * sx, 1), round(y_base - 230 * sy, 1)), (round(r + 186 * sx, 1), round(y_base - 208 * sy, 1))),
+        ((round(r + 181 * sx, 1), round(y_base - 187 * sy, 1)), (round(r + 177 * sx, 1), round(y_base - 160 * sy, 1)), (round(r + 177 * sx, 1), round(y_base - 144 * sy, 1))),
+        ((round(r + 177 * sx, 1), round(y_base - 92 * sy, 1)), (round(r + 210 * sx, 1), round(y_base - 69 * sy, 1)), (round(r + 253 * sx, 1), round(y_base - 69 * sy, 1))),
+        ((round(r + 305 * sx, 1), round(y_base - 69 * sy, 1)), (round(r + 352 * sx, 1), round(y_base - 108 * sy, 1)), (round(r + 352 * sx, 1), round(y_base - 195 * sy, 1))),
+        ((round(r + 352 * sx, 1), round(y_base - 332 * sy, 1)), (round(r + 245 * sx, 1), round(y_base - depth, 1)), (x_bot, round(y_base - depth, 1))),
+        ((x_h1, round(y_base - depth, 1)), (l, round(y_base - 246 * sy, 1)), (l, round(y_base + 48 * sy, 1))),
+    ]
+
+
+def retroflex_tail(x, y, t, side, w_stem=140, rx_in=120, ry_in=90, y_bot=-420,
+                   hook_depth=260, sx=0.80, bold=False, cuts=(), width=None):
+    """Retroflex tail (2026-12-18): a 90° turn down from the base's hairline
+    (x, y, thickness t) to the right (cw) or left (ccw) into an upright stem of
+    width w_stem, ending in didot_retroflex_poly (no curl ball-to-ring tooth)."""
+    if side == "right":
+        d_in, t_in, xs = 0, "cw", x + rx_in
+    else:
+        d_in, t_in, xs = 180, "ccw", x - rx_in
+    y_stem_top = round(y - ry_in + 6, 1)
+    y_base = y_bot + hook_depth
+    pad = (56 if bold else 48) * (hook_depth / 420.0)
+    if y_base + pad > y_stem_top - 4:
+        y_base = round(y_stem_top - 4 - pad, 1)
+        hook_depth = max(120.0, y_base - y_bot)
+    l, r = round(xs - w_stem / 2, 1), round(xs + w_stem / 2, 1)
+    pieces = [
+        ("curl", {"at": ("pt", x, y, t), "dir": d_in, "turn": t_in,
+                  "r": (rx_in, ry_in), "sweep": 90, "ball": min(40, round(t * 0.8)),
+                  "t": (w_stem, t)}, (0, 0), (1, 1, 0, 0)),
+        ("poly", didot_retroflex_poly(l, r, y_stem_top, y_base, hook_depth, sx=sx, bold=bold),
+         (0, 0), (1, 1, 0, 0)),
+    ]
+    return ("x", list(cuts), pieces) if width is None else ("x", list(cuts), pieces, width)
+
+
+def retroflex_tail_stroke(side, x_cut, cut_top=None, cuts=None, **kw):
+    """Stroke callback wrapping retroflex_tail so generated styles measure (y, t)
+    from their own base's hairline at x_cut (across=True, pick=0)."""
+    def _build(l, r, t):
+        y = round((l + r) / 2, 1)
+        if cuts is not None:
+            cs = list(cuts)
+        elif cut_top is None:
+            cs = []
+        elif side == "right":
+            cs = [(x_cut, -BIG, BIG, cut_top)]
+        else:
+            cs = [(-BIG, -BIG, x_cut, cut_top)]
+        _, _, pieces = retroflex_tail(x_cut, y, t, side, **kw)
+        return cs, pieces
+    return _build

@@ -13,7 +13,18 @@ from functools import partial
 
 from data_regular import BIG, lari
 from italic_geometry import SLANT
-from recipe_bands import Graft, Lezh, Lines, Run, Stroke, Tail, Twice
+from recipe_bands import (
+    Graft,
+    Lezh,
+    Lines,
+    Run,
+    Stroke,
+    Tail,
+    Twice,
+    didot_retroflex_poly,
+    retroflex_tail,
+    retroflex_tail_stroke,
+)
 
 KX = 1.98  # across: between the x-height (1.939) and cap-height (2.014) scales
 
@@ -94,7 +105,8 @@ NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ
                  "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɓ", "ɖ", "ɗ", "ɭ", "Ɽ",
                  "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɲ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "𐞔", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
                  "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR",
-                 "₾"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
+                 "₾",
+                 "ᶐ", "ᶑ", "ᶒ", "ᶓ", "ᶔ", "ᶕ", "ᶖ", "ᶗ", "ᶘ", "ᶙ", "ᶚ"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
 TRANSPLANT = set()  # other recipes better transplanted
 
 # small caps left to FontForge's drafts of the Italic's capitals (as the
@@ -658,7 +670,7 @@ CLICK_GAP = 120
 # around it (Old Standard's ʀ stood lower and lighter)
 # ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned
 OWN_RECIPE = {"ʀ", "ɑ"}
-KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ"}
+KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ", "ᶏ"}
 # The currency signs' strokes (recipe_bands.Lines, family 8, 2026-12-01:
 # proofs/2026-12/currency-measured-2026-12-01.pdf), each placed on the edges
 # it reads. ₵ and ₲ share one offset (cent_line) right of the letter's middle
@@ -958,6 +970,22 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # the tail on the stem (its foot serif cut away), as ɽ's
                   "Ɽ": ("attach", "R", Stroke("R", 200, partial(retroflex_didot_italic, y_cut=150, cut_l=-10000, cut_r=10000, cut_right=407, depth=402, sx=1.0), pick=0, frame="c")),
                   "ɳ": ("attach", "n", Stroke("n", 440, partial(retroflex_didot_italic, y_cut=440, cut_l=-140, cut_r=140), pick=1, frame="x")),
+                  # Phase 11 retroflex hooks (2026-12-18): ᶏ stays in KEPT_SLOPED
+                  # (two-storey, distinct from ᶐ); ᶐ ᶑ prolong the right stem via
+                  # retroflex_didot_italic; ᶖ ᶙ attach to the right end of their
+                  # curved foot; ᶕ exits ə's crossing stroke; ᶗ drops from ɔ's left;
+                  # all tails use the smooth Didot teardrop polygon (y_bot=-402).
+                  "ᶐ": ("attach", "uni0251", Stroke("uni0251", 260, partial(retroflex_didot_italic, y_cut=260, cut_l=-55, cut_r=130), pick=1, frame="x")),
+                  "ᶑ": ("attach", "uni0257", Stroke("uni0257", 260, partial(retroflex_didot_italic, y_cut=260, cut_l=-100, cut_r=130), pick=1, frame="x")),
+                  "ᶒ": ("attach", "e", Stroke("e", 460, retroflex_tail_stroke("right", 460, 280, w_stem=115, rx_in=105, ry_in=85, y_bot=-402, hook_depth=260, sx=0.78), across=True, pick=0, frame="x")),
+                  "ᶓ": ("attach", "uni025B", Stroke("uni025B", 520, retroflex_tail_stroke("right", 520, 280, w_stem=115, rx_in=105, ry_in=85, y_bot=-402, hook_depth=260, sx=0.78), across=True, pick=0, frame="x")),
+                  "ᶔ": ("attach", "uni025C", Stroke("uni025C", 310, retroflex_tail_stroke("left", 310, 280, w_stem=115, rx_in=115, ry_in=85, y_bot=-402, hook_depth=260, sx=0.78), across=True, pick=0, frame="x")),
+                  "ᶕ": ("attach", "uni0259", retroflex_tail(670, 401.5, 49, "right", w_stem=115, rx_in=145, ry_in=100, y_bot=-402, hook_depth=280, sx=0.78)),
+                  "ᶖ": ("attach", "i", Stroke("i", 455, retroflex_tail_stroke("right", 455, 360, w_stem=115, rx_in=105, ry_in=85, y_bot=-402, hook_depth=260, sx=0.78), across=True, pick=0, frame="x")),
+                  "ᶗ": ("attach", "uni0254", ("x", [], [("poly", didot_retroflex_poly(145, 260, 180, 0, 402, sx=0.78), (0, 0), (1, 1, 0, 0))])),
+                  "ᶘ": ("attach", "uni0283", Stroke("uni0283", 245, retroflex_tail_stroke("left", 245, -150, w_stem=115, rx_in=100, ry_in=78, y_bot=-820, hook_depth=240, sx=0.76), across=True, pick=0, frame="x")),
+                  "ᶙ": ("attach", "u", Stroke("u", 975, retroflex_tail_stroke("right", 975, 360, w_stem=115, rx_in=105, ry_in=85, y_bot=-402, hook_depth=260, sx=0.78), across=True, pick=0, frame="x")),
+                  "ᶚ": ("attach", "uni0292", Stroke("uni0292", 440, retroflex_tail_stroke("left", 440, 0, w_stem=115, rx_in=115, ry_in=85, y_bot=-830, hook_depth=260, sx=0.78), across=True, pick=0, frame="x")),
                   "ɽ": ("attach", "r", Tail("r", 100, 100, (), **LOWER_TAIL)),
                   # ɽ.sc ʈ.sc: the tail on the stem (its foot serif cut away),
                   # at the small caps' depth (-360, matching Regular & Bold)
@@ -1295,7 +1323,13 @@ ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
                        "uni0257": (0, -119),
                        # ɦ.sc (from Ɦ): the least white before its hook as h.sc h.sc's
                        # (107; Ɦ's advance kept, it stood 145, the draft's -19)
-                       "uni0266.sc": (-38, 0)}
+                       "uni0266.sc": (-38, 0),
+                       # Phase 11 retroflex hooks (2026-12-18): restore base
+                       # advance widths (and uni0283/uni0257's own offsets)
+                       "uni1D90": (0, -118), "uni1D91": (0, -120),
+                       "uni1D92": (0, -122), "uni1D93": (0, -166),
+                       "uni1D95": (0, -281), "uni1D96": (0, -67),
+                       "uni1D98": (-215, -135), "uni1D99": (0, -119)}
 # the low quotes are the high one moved straight down (the Regular's
 # offsets), and the high one is placed for its height, leaning right of its
 # advance: at the baseline they stood right of the comma's place and

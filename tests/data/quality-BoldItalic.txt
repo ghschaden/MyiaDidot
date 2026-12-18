@@ -382,6 +382,22 @@ uni1D76 stroke 1                 # designed (as the Italic's line) stroke weight
 uni1D78 wobble 1                 # candidate Phase 11 phonetic ext singles: 1 against 0: 678,692 8 degrees
 uni1D7C zone 1                   # candidate Phase 11 phonetic ext singles: top -23 from 884
 uni1D7F zone 1                   # candidate Phase 11 phonetic ext singles: top -16 from 884
+uni1D8F wobble 1                 # candidate baseline: 1 against 0: 900,582 5 degrees
+uni1D8F zone 1                   # candidate baseline: top +16 from 884
+uni1D92 kink 1                   # candidate baseline: 640,-91 3.0 degrees
+uni1D93 kink 1                   # candidate baseline: 670,-88 3.4 degrees
+uni1D93 smooth 1                 # candidate baseline: 460,47 2.5 degrees
+uni1D95 kink 1                   # candidate baseline: 1003,274 3.1 degrees
+uni1D96 kink 2                   # candidate baseline: 470,380 6.5 degrees; 450,324 4.5 degrees
+uni1D96 slant 1                  # candidate baseline: 24.1 degrees, not 15.2
+uni1D98 kink 3                   # candidate baseline: 262,895 4.0 degrees; 269,915 4.8 degrees; -474,-568 2.1 degrees
+uni1D98 smooth 1                 # candidate baseline: -169,-425 2.2 degrees
+uni1D99 kink 1                   # candidate baseline: 1121,-84 3.4 degrees
+uni1D99 slant 1                  # candidate baseline: 19.9 degrees, not 15.2
+uni1D9A kink 1                   # candidate baseline: -57,-542 2.5 degrees
+uni1D9A slant 1                  # candidate baseline: 17.3 degrees, not 15.2
+uni1D9A stroke 1                 # candidate baseline: lc 88 against 269 (0.33, lighter)
+uni1D9A zone 1                   # candidate baseline: top +10 from 884
 uni1DA0 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
 uni1DA1 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 526,989 2.0 degrees
 uni1DA2 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a

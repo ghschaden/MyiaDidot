@@ -42,6 +42,7 @@ TARGET = [
     "Myia_Livonian",
     "Myia_UralicSmallCaps",
     "Myia_PhoneticExtSingles",
+    "Myia_RetroflexHooks",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -66,6 +67,8 @@ OWN_SETS = {
     # Phonetic Extensions derived singles (U+1D00-1D7F plus ⱻ U+2C7B; 9
     # deferred: ᴕ ᴯ ᴽ awaiting Ȣ/Ƀ, ᴤ ᴥ ᵜ ᵹ new drawing, ᵫ ᵺ ligatures; 2026-12-18)
     "Myia_PhoneticExtSingles": "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻ",
+    # Phonetic Extensions Supplement retroflex hooks (U+1D8F-1D9A; 2026-12-18)
+    "Myia_RetroflexHooks": "ᶏᶐᶑᶒᶓᶔᶕᶖᶗᶘᶙᶚ",
 }
 
 

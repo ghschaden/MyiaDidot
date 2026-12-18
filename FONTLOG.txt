@@ -26,6 +26,48 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 Phase 11: Phonetic Extensions Supplement retroflex hooks (12 glyphs) + coverage_refs.py
+  - Added `coverage.OWN_SETS` / `TARGET` set `Myia_RetroflexHooks` — 12 encoded
+    glyphs (`ᶏᶐᶑᶒᶓᶔᶕᶖᶗᶘᶙᶚ`, `U+1D8F–1D9A`) across all four styles (2,609 glyphs
+    per style; cmap +12, now 1,916; 17 left in `U+1D80–1DBF`: palatal hooks).
+  - Added shared helpers `didot_retroflex_poly`, `retroflex_tail`, and
+    `retroflex_tail_stroke` in `scripts/recipe_bands.py`, using the smooth
+    Didot teardrop contour geometry from `retroflex_didot_italic` /
+    `retroflex_taper_bi` (eliminating `derive.curl`'s inner ball-to-ring tooth
+    and aligning all x-height retroflex tails to `yMin = -420` upright /
+    `-402` italic; deepest overall `yMin = -935` on Bold `ᶘ`, within existing
+    `openTypeOS2WinDescent = 946`).
+  - Recipes (`scripts/data_{regular,italic,bold,bold_italic}.py`):
+    - `ᶏ ᶐ ᶑ`: prolong the right stem (`hook(..., "down-right")` in Regular/
+      Bold; `retroflex_didot_italic` / `retroflex_taper_bi` in Italic/BI with
+      tightened `cut_l` on `ᶐ`). `ᶏ` stays in `KEPT_SLOPED` and out of
+      `ITALIC_BOLD_REBUILD` to retain two-storey `a` (distinct from `ᶐ`).
+    - `ᶕ`: exits the right end of `ə`'s crossing stroke (`y ≈ 380–401`) and
+      descends beside the lower-right bowl.
+    - `ᶖ ᶙ`: keep the full bottom serif (Regular/Bold) or curved exit foot
+      (Italic/BI) intact and attach `retroflex_tail` to its right end rather
+      than prolonging the stem.
+    - `ᶗ`: keeps `ɔ`'s full lower-left curve and terminal intact and drops
+      `didot_retroflex_poly` from the left side.
+    - `ᶒ ᶓ ᶔ ᶘ ᶚ`: `retroflex_tail` (with `rx_in`/`ry_in > w_stem/2` on
+      Bold/BI `ᶘ` to avoid a pinched upper-left turn; `x_cut=245` on Italic `ᶘ`
+      for `uni0283`'s pre-sidebearing upright frame).
+  - Spacing, features & kerning: added `SPACING` entries in Regular and
+    `ITALIC_SIDEBEARINGS` in Italic/BoldItalic; added `uni1D96` (`ᶖ`) to
+    `@ShortFBefore` in Regular's `features.fea` (propagated via `make
+    generate`); `kern_clear` added only new pairs for `uni1D8F–uni1D9A`
+    (R +42, I +48, B +44, BI +46; 0 existing modified or removed).
+  - Added `scripts/coverage_refs.py` to compare encoded coverage against
+    Charis SIL and Libertinus Serif (pinned `build/refs/` by default, or
+    `--system-refs` for `/usr/share/fonts`, with `--plus`, `--include-target`,
+    `--missing`, and `--all-blocks`).
+  - Baselines: `cmap.txt` +12; `glyph-lint*.txt` R+1/I+2/B+1/BI+1;
+    `quality*.txt` R+8/I+13/B+8/BI+16 (also clearing 2 stale `width 1` lines
+    in `quality-Bold.txt` for `uni02B5`, `uni1D9D`); `curvature-extremes*.txt`
+    B+12/BI+12; `stem-lines*.txt` I+5/BI+7; `shaping-digest*.txt` 3,223,799 ->
+    3,267,179 (+43,380 strings; 0 diffs on existing strings across all 4
+    styles). Proof approved: `proofs/2026-12/p11-retroflex-hooks-2026-12-18.pdf`.
+
 2026-12-18 Phase 11: Phonetic Extensions derived singles (22 glyphs)
   - Added `coverage.OWN_SETS` / `TARGET` set `Myia_PhoneticExtSingles` — 22
     encoded glyphs across all four styles (2,597 glyphs per style; cmap +22,

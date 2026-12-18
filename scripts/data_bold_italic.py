@@ -11,7 +11,18 @@ from functools import partial
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS, belt_bold_L, belt_bold_l
 from data_italic import hook_n_stem, run_j_loop_low
 from data_regular import lari
-from recipe_bands import BIG, Graft, Lines, Run, RunOn, Stroke, Tail
+from recipe_bands import (
+    BIG,
+    Graft,
+    Lines,
+    Run,
+    RunOn,
+    Stroke,
+    Tail,
+    didot_retroflex_poly,
+    retroflex_tail,
+    retroflex_tail_stroke,
+)
 
 # the Bold Italic's, from the Italic's lighter stems (data_italic.WEIGHT 10):
 # its stems 0.96 of the Bold's, as the Italic's of the Regular's (reference
@@ -131,6 +142,10 @@ ITALIC_BOLD_REBUILD = {
     # double-storey KEPT_SLOPED ᵷ)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 phonetic single made from Bold Italic's own final base"
        for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵸᵼᵿⱻ"},
+    # phase 11 retroflex hooks (2026-12-18): built from Bold Italic's own final
+    # bases (excl. ᶏ, kept emboldened from Italic's two-storey KEPT_SLOPED ᶏ)
+    **{f"uni{ord(c):04X}": f"{c}: phase 11 retroflex hook made from Bold Italic's own final base"
+       for c in "ᶐᶑᶒᶓᶔᶕᶖᶗᶘᶙᶚ"},
     "uni0432.loclBGR": "Bulgarian в: the loop and the junction hairline at the Bold Italic's weights (2026-12-17); emboldened whole the junction thickened",
     "uni20BE": "₾: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the bars stood 10 off their line across the arm",
     "uni029D.sc": "ʝ.sc: its tail run on past the emboldened stem (ITALIC_BOLD_RECIPES, 2026-11-30)",
@@ -974,6 +989,21 @@ ITALIC_BOLD_RECIPES = {
     "ɳ": ("attach", "n", Stroke("n", 400, partial(retroflex_taper_bi, y_cut=400, cut_l=-188, cut_r=182), pick=1, frame="x")),
     # (260 kept d's foot; at 200 it curved in: a notch of 8)
     "ɖ": ("attach", "d", Stroke("d", 260, partial(retroflex_taper_bi, y_cut=260, cut_l=-127, cut_r=163), pick=1, frame="x")),
+    # Phase 11 retroflex hooks (2026-12-18): ᶏ stays emboldened from Italic's
+    # two-storey KEPT_SLOPED ᶏ; ᶐ ᶑ reuse retroflex_taper_bi; ᶖ ᶙ attach to
+    # their curved foot; ᶕ exits ə's crossing stroke; ᶗ drops from ɔ's left;
+    # all tails use the smooth Didot teardrop polygon (bold=True, y_bot=-402).
+    "ᶐ": ("attach", "uni0251", Stroke("uni0251", 260, partial(retroflex_taper_bi, y_cut=260, cut_l=-80, cut_r=163), pick=1, frame="x")),
+    "ᶑ": ("attach", "uni0257", Stroke("uni0257", 260, partial(retroflex_taper_bi, y_cut=260, cut_l=-127, cut_r=163), pick=1, frame="x")),
+    "ᶒ": ("attach", "e", Stroke("e", 550, retroflex_tail_stroke("right", 550, 280, w_stem=195, rx_in=150, ry_in=110, y_bot=-402, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
+    "ᶓ": ("attach", "uni025B", Stroke("uni025B", 580, retroflex_tail_stroke("right", 580, 280, w_stem=195, rx_in=150, ry_in=110, y_bot=-402, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
+    "ᶔ": ("attach", "uni025C", Stroke("uni025C", 340, retroflex_tail_stroke("left", 340, 280, w_stem=195, rx_in=150, ry_in=110, y_bot=-402, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
+    "ᶕ": ("attach", "uni0259", retroflex_tail(755, 393.5, 61, "right", w_stem=195, rx_in=215, ry_in=125, y_bot=-402, hook_depth=280, sx=0.82, bold=True)),
+    "ᶖ": ("attach", "i", Stroke("i", 500, retroflex_tail_stroke("right", 500, 380, w_stem=195, rx_in=140, ry_in=110, y_bot=-402, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
+    "ᶗ": ("attach", "uni0254", ("x", [], [("poly", didot_retroflex_poly(145, 340, 190, 0, 402, sx=0.82, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶘ": ("attach", "uni0283", Stroke("uni0283", 85, retroflex_tail_stroke("left", 85, -140, w_stem=195, rx_in=170, ry_in=120, y_bot=-885, hook_depth=255, sx=0.80, bold=True), across=True, pick=0, frame="x")),
+    "ᶙ": ("attach", "u", Stroke("u", 1045, retroflex_tail_stroke("right", 1045, 380, w_stem=195, rx_in=140, ry_in=110, y_bot=-402, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
+    "ᶚ": ("attach", "uni0292", Stroke("uni0292", 480, retroflex_tail_stroke("left", 480, 0, w_stem=195, rx_in=155, ry_in=115, y_bot=-870, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
     # ɻ Ɽ Ʈ ʈ ɭ ɽ.sc ʈ.sc (2026-12-12): unified with ɖ / ɳ on Bold's
     # continuous left-tapering Didot retroflex hook
     "ɻ": ("attach", "uni0279", Stroke("uni0279", 250, partial(retroflex_taper_bi, y_cut=250, cut_l=-108, cut_r=118, y_exit_lo=200, y_exit_hi=450), pick=1, frame="x")),
@@ -1156,6 +1186,11 @@ ITALIC_SIDEBEARINGS = {
                        "uni04B3": (0, -65), "uni049A": (0, -60), "uni0198": (0, 15), "uni0496": (0, -55),
                        "uni01A5": (-60, 0), "uni0497": (0, -50), "uni04B6": (0, -45),
                        "uni01B4": (22, 80), "uni01A6": (0, 100), "uni01B7": (-45, -60),
+                       # Phase 11 retroflex hooks (2026-12-18): restore base advance widths
+                       "uni1D90": (0, -46), "uni1D91": (0, 105),
+                       "uni1D92": (0, -69), "uni1D93": (0, -98),
+                       "uni1D95": (0, 49), "uni1D96": (0, -106),
+                       "uni1D98": (215, 135), "uni1D99": (0, -47),
                        # punctuation sidebearings (Phase 8 step 4, 2026-12-12; period (-35, -25) keeps
                        # period/ellipsis within 0.05 of comma inside public.kern2.comma at the same width;
                        # quotedblbase/quotesinglbase follow comma's -18L per ITALIC_STANDS_AS)
