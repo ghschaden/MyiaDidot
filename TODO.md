@@ -698,11 +698,6 @@ Aim: full IPA and Latin as wide as Charis SIL's (Latin 654 of 980 code
 points, IPA and phonetic 133 of 368).
 
 - [ ] Add the next set to `scripts/coverage.py` TARGET before drawing.
-- [ ] kern_clear's guard: a guarded letter's exception to a group is set by
-      the group's tightest member, so a new tall member loosens all of it:
-      with ǟ ǡ in a's group the italics' Ɐ a went from -112 to -78 (Ɐ á æ
-      ą ... with it; accepted by the designer 2026-11-14, Ɐ is rare). The
-      tall member should take its own exception instead.
 - [ ] Left of easy wins from Myia's own glyphs (done 2026-12-18, FONTLOG:
       `Myia_Modifiers`, `Myia_Subscripts`, `Myia_CapModifiers`,
       `Myia_ExtIPA_Modifiers`, `Myia_TurnedK`, `Myia_RomanNumerals`):

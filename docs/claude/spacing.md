@@ -473,4 +473,7 @@ d e o in c's left-side one, n in i's).
   (`-80 -> -50` via `kern_set.py`), approved on Page 5 of
   `proofs/2026-12/bi-spacing-kerning-trial-2026-12-11.pdf`: `kern-accent.txt`,
   `kern-accent-Bold.txt`, and `kern-accent-BoldItalic.txt` are now empty, and
-  `kern-accent-Italic.txt` holds only the `uni1EA6` `kern_clear` guard.
+  `kern-accent-Italic.txt` held only the `uni1EA6` `kern_clear` guard
+  (cleared 2026-12-18 once `guard()` measured group exceptions on
+  `italic_kerning.representative` alone, so taller/wider members take their
+  own glyph-pair exception; all four `kern-accent*.txt` files are now empty).

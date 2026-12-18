@@ -274,7 +274,59 @@ def test_guard_white_held(ufo_path):
 BI_FOLLOWS = 12  # the Bold Italic's offset follows the Italic's (tx_offset), its comma its own
 
 
+def test_guard_tall_member_gets_own_exception():
+    """guard() measures a group exception on its representative alone: a taller
+    member gets its own glyph-pair exception instead of loosening the group."""
+    def add_rects(font, name, width, rects):
+        g = font.newGlyph(name)
+        g.width = width
+        pen = g.getPen()
+        for x0, y0, x1, y1 in rects:
+            pen.moveTo((x0, y0))
+            pen.lineTo((x0, y1))
+            pen.lineTo((x1, y1))
+            pen.lineTo((x1, y0))
+            pen.closePath()
+
+    guard = kern_clear.GUARD
+    font = ufoLib2.Font()
+    # Left-guarded G1: clear of model a at -100, overlaps atall in y=600..800
+    add_rects(font, "G0", 200, [(0, 0, 50, 500)])
+    add_rects(font, "G1", 200, [(0, 0, 50, 500), (150, 600, 200, 800)])
+    # Left-guarded G2: touches model a at -100 (gap 0 -> needs guard) and atall even worse (gap -50)
+    add_rects(font, "G2", 200, [(0, 0, 150, 500), (150, 600, 200, 800)])
+    add_rects(font, "a", 200, [(50, 0, 150, 500)])
+    add_rects(font, "atall", 200, [(50, 0, 150, 800)])
+    # Right-guarded R1: clear of model A at -100, overlaps Atall in y=600..800
+    add_rects(font, "A", 200, [(50, 0, 150, 500)])
+    add_rects(font, "Atall", 200, [(50, 0, 150, 800)])
+    add_rects(font, "R0", 200, [(150, 0, 200, 500)])
+    add_rects(font, "R1", 200, [(150, 0, 200, 500), (0, 600, 50, 800)])
+
+    font.groups["public.kern1.G0"] = ["G0", "G1", "G2"]
+    font.groups["public.kern2.a"] = ["a", "atall"]
+    font.groups["public.kern1.A"] = ["A", "Atall"]
+    font.groups["public.kern2.R0"] = ["R0", "R1"]
+    font.lib[kern_clear.GUARD_KEY] = {"G1": [1], "G2": [1], "R1": [2]}
+    font.kerning[("public.kern1.G0", "public.kern2.a")] = -100
+    font.kerning[("public.kern1.A", "public.kern2.R0")] = -100
+
+    record = {}
+    kern_clear.guard(font, record)
+
+    # G1: model a stays on the group pair (-100); only atall gets its own exception
+    assert ("G1", "public.kern2.a") not in font.kerning
+    assert font.kerning[("G1", "atall")] == -50 + guard
+    # G2: group exception matches model a (-100 + guard); atall gets its own looser exception
+    assert font.kerning[("G2", "public.kern2.a")] == -100 + guard
+    assert font.kerning[("G2", "atall")] == -50 + guard
+    # R1 (side 2): model A stays on the group pair (-100); only Atall gets its own exception
+    assert ("public.kern1.A", "R1") not in font.kerning
+    assert font.kerning[("Atall", "R1")] == -50 + guard
+
+
 def test_low_quotes_stand_as_the_comma(ufo_path):
+
     """„ and ‚ are the high quote moved down, and the high quote leans right
     of its advance: in the italics they are set where the comma stands, and
     do not overhang what follows (kern_clear mended that letter by letter)."""

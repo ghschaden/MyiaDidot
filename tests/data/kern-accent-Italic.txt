@@ -1,4 +1,3 @@
 # Accented right-side kerning groups tighter than their base group (docs/claude/spacing.md, point 5).
 # Format: left_key base_group acc_group  # base vs acc: reason
 # Fixing one = deleting its line.
-uni1EA6 public.kern2.c public.kern2.egrave  # +49 vs 0: measured since 2026-12-11 (kern_clear guard on Ầ before c-group, spacing.md point 5)

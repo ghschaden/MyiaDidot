@@ -25,7 +25,10 @@ accent too near (lib GUARD_KEY: Ά Ǎ ǐ Ľ ...; and their small caps) are
 guarded: each of the group's pairs that would leave less than GUARD units
 of white between their ink and the other letter's (kern_coverage's gap)
 gets an exception for that letter, as tight as GUARD allows (looser than
-unkerned where even that is too near). A guarded member that an entry's
+unkerned where even that is too near). When the other side is a group, that
+exception is measured on the group's representative glyph alone, so a taller
+or wider member takes its own glyph-pair exception instead of loosening the
+whole group. A guarded member that an entry's
 group decides gets its own exception where the group's value leaves it
 touching. Idempotent.
 """
@@ -639,8 +642,13 @@ def clear(font, log=None):
         for a in members(font, left):
             for b in members(font, right):
                 mine = (a, right) if a in held[1] and left != a else (left, b) if b in held[2] and right != b else None
-                if mine is not None and (mine not in font.kerning or mine in by_guard) \
-                        and entry(a, b) in ((left, right), mine):
+                if mine is None:
+                    continue
+                e = entry(a, b)
+                # guard() now emits glyph-pair exceptions for members taller than their group's model
+                if e == (a, b) and e in by_guard:
+                    own.setdefault(e, []).append((a, b))
+                elif (mine not in font.kerning or mine in by_guard) and e in ((left, right), mine):
                     own.setdefault(mine, []).append((a, b))
         for mine, its in own.items():
             # measured from the entry's value, as without guard(); the pair
@@ -690,7 +698,15 @@ def guarded_all(font):
 
 def guard(font, record, log=None):
     """Exceptions for the guarded letters where their group's pairs bring
-    them nearer than GUARD (added to record, and returned)."""
+    them nearer than GUARD (added to record, and returned).
+
+    When the other side is a group, the group's exception is measured on its
+    representative glyph alone (spacing.md point 1), so a single taller or
+    wider member (e.g. ǟ ǡ in a's group) takes its own glyph-pair exception
+    instead of loosening the whole group.
+    """
+    from italic_kerning import representative
+
     _, entry = kern_lookup(font)
     prof = Profiles(font)
     added = {}
@@ -710,20 +726,37 @@ def guard(font, record, log=None):
             key = (name, other) if s == 1 else (other, name)
             if key in font.kerning or key in added:
                 continue
-            need = None
+            needs = {}
             for o in members(font, other):
                 a, b = (name, o) if s == 1 else (o, name)
                 if entry(a, b) != (left, right):
                     continue  # decided by a more specific entry
                 gap = prof.gap(a, b, v)
                 if gap is not None and gap < GUARD:
-                    need = max(need or v, v + math.ceil(GUARD - gap))
-            if need is not None:
+                    needs[o] = v + math.ceil(GUARD - gap)
+            if not needs:
+                continue
+            if other not in font.groups:
                 # loosened past unkerned where even that is too near (the
                 # italics' Ľ's apostrophe in V's arm)
-                added[key] = need
+                added[key] = needs[other]
                 if log is not None:
-                    log.append(f"kern_clear: guard {key[0]} {key[1]} {v} -> {need}")
+                    log.append(f"kern_clear: guard {key[0]} {key[1]} {v} -> {needs[other]}")
+            else:
+                model = representative(font, other)
+                mod_need = needs.get(model)
+                base = v if mod_need is None else mod_need
+                if mod_need is not None:
+                    added[key] = mod_need
+                    if log is not None:
+                        log.append(f"kern_clear: guard {key[0]} {key[1]} {v} -> {mod_need}")
+                for o, need in needs.items():
+                    if need > base:
+                        own = (name, o) if s == 1 else (o, name)
+                        if own not in added:
+                            added[own] = need
+                            if log is not None:
+                                log.append(f"kern_clear: guard {own[0]} {own[1]} {base} -> {need}")
         # on the right side, (letter, group) would override the group's own
         # exceptions for single letters of that group: carried over as they are
         if s == 1:

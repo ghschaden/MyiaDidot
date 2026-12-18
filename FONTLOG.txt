@@ -26,6 +26,31 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 Phase 11: kern_clear.guard() representative-based group exceptions
+  - Updated `scripts/kern_clear.py`'s `guard()` to measure group exceptions
+    against `italic_kerning.representative` alone (spacing.md point 1),
+    emitting individual glyph-pair exceptions only for taller or wider
+    members whose required clearance exceeds the representative's, so a single
+    tall member no longer loosens the whole group (e.g. Italic Ɐ before
+    a-group returns -86 -> -112 while ȁ/ẵ/ǡ stay guarded; Italic Ầ before
+    c-group returns +49 -> -35 while ễ/ỗ stay guarded; Regular/Bold Ľ before
+    V-group return -52 -> -88 / -76 -> -113 while Ɐ stays guarded). Updated
+    `clear()`'s final Ink pass to handle glyph-pair guard entries on
+    group-group PAIRS entries, and added a unit test in
+    `tests/test_collisions.py` (`test_guard_tall_member_gets_own_exception`).
+  - Regenerated all four styles (0 loosened group keys; `drawn stale` 0/317,
+    0/101, 0/258): Regular 2,498 -> 2,834 kerning entries (92 restored, 360
+    new glyph-pair exceptions), Italic 6,178 -> 6,718 (98 / 563), Bold
+    2,600 -> 2,929 (93 / 353), Bold Italic 4,743 -> 5,140 (103 / 413).
+  - Cleared the sole remaining entry in `tests/data/kern-accent-Italic.txt`
+    (`uni1EA6 public.kern2.c public.kern2.egrave`); all four
+    `kern-accent*.txt` lists are now empty.
+  - Updated the four `tests/data/shaping-digest*.txt` baselines (3,021,677
+    strings each; 0 golden/cmap/lookup/accepted diffs; every diff is a pure
+    2-glyph kerning tightening, looser=0: Regular 567, Italic 681, Bold 659,
+    Bold Italic 594).
+  - Proof approved: `proofs/2026-12/p11-kern-clear-guard-2026-12-18.pdf`.
+
 2026-12-18 Phase 11: Livonian Ḑ/ḑ (U+1E10–U+1E11) and locl LIV
   - Added 2 encoded glyphs (uni1E10 Ḑ, uni1E11 ḑ) plus 4 unencoded glyphs
     (uni1E11.sc, uni1E10.loclLIV, uni1E11.loclLIV, uni1E11.loclLIV.sc) across
@@ -10654,6 +10679,13 @@ From "Phase 9: screen and print proof" (done 2026-12-17, the designer's printed 
       `ḑ.sc` pure composites, plus `locl LIV` comma-below variants
       (`uni1E10.loclLIV`, `uni1E11.loclLIV`, `uni1E11.loclLIV.sc`, `Ţ`/`ţ` →
       `uni021A`/`uni021B`). Proof: `proofs/2026-12/p11-livonian-2026-12-18.pdf`.
+- [x] `kern_clear`'s guard (done 2026-12-18): `guard()` now measures group
+      exceptions on `italic_kerning.representative` alone, emitting
+      glyph-pair exceptions for taller/wider members instead of loosening the
+      whole group (restoring Italic `Ɐ a` `-86 → -112`, Italic `Ầ c/e/o`
+      `+49 → -35`, clearing the last line of `kern-accent-Italic.txt`, and
+      restoring 92–103 group keys per style with 0 loosened). Proof:
+      `proofs/2026-12/p11-kern-clear-guard-2026-12-18.pdf`.
 
 Acknowledgements
 ----------------
