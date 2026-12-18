@@ -250,6 +250,11 @@ uni1D6A smooth 1                 # designed phase 11 subscripts (27, 2026-12-17)
 uni1D74 stroke 1                 # designed reviewed 2026-12-07 by the designer, fine as it is (stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 203 against 261 (0.78, lighter)
 uni1D78 step 4                   # candidate Phase 11 phonetic ext singles: 344,1105 67 units aside; 442,1104 67 units aside; 375,681 67 units aside; 277,681 67 units aside
 uni1D7C stroke 1                 # candidate Phase 11 phonetic ext singles: lc 210 against 261 (0.80, lighter)
+uni1D83 stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 201 against 261 (0.77, lighter)
+uni1D8A stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 219 against 261 (0.84, lighter)
+uni1D8C step 1                   # candidate phase 11 palatal hooks (2026-12-18): 539,-18 61 units aside
+uni1D8D smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 1026,63 2.2 degrees
+uni1D8E.sc stroke 1              # candidate phase 11 palatal hooks + U+A7C6 + uni1D8E.sc (2026-12-18): sc 234 against 273 (0.86, lighter)
 uni1D8F kink 1                   # candidate baseline: 1068,-60 3.6 degrees
 uni1D90 kink 1                   # candidate baseline: 1163,-50 5.0 degrees
 uni1D92 kink 1                   # candidate baseline: 821,-79 4.6 degrees
@@ -310,7 +315,6 @@ uni208E width 1                  # designed phase 11 subscripts (27, 2026-12-17)
 uni2090 width 1                  # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1.20 of the Regular's, usually 1.08
 uni2090 wobble 1                 # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 3 against 1: 264,-275 81 degrees; 265,-334 5 degrees; 323,-196 32 degr
 uni2091 width 1                  # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1.20 of the Regular's, usually 1.08
-uni2092 width 1                  # candidate Phase 11 Uralic small caps (unchanged subscript; Bold/Regular median width ratio shifted): 1.19 of the Regular's, usually 1.08
 uni2094 width 1                  # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1.20 of the Regular's, usually 1.08
 uni2095 step 2                   # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 411,-433 59 units aside; 318,-433 60 units aside
 uni2095 wobble 1                 # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1 against 0: 351,-87 4 degrees

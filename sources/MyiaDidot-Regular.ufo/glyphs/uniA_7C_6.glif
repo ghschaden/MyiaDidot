@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uniA7C6" format="2">
+	<unicode hex="A7C6"/>
+	<advance width="1360"/>
+	<outline>
+		<contour>
+			<point x="140" y="921" type="line"/>
+			<point x="182" y="1434" type="line"/>
+			<point x="1204" y="1434" type="line"/>
+			<point x="1204" y="1390" type="line"/>
+			<point x="411" y="52" type="line"/>
+			<point x="802" y="52" type="line" smooth="yes"/>
+			<point x="924" y="52"/>
+			<point x="1046" y="114"/>
+			<point x="1108" y="208" type="curve" smooth="yes"/>
+			<point x="1184" y="322"/>
+			<point x="1200" y="372"/>
+			<point x="1230" y="513" type="curve"/>
+			<point x="1282" y="513" type="line"/>
+			<point x="1250" y="0" type="line" smooth="yes"/>
+			<point x="1230" y="-265"/>
+			<point x="1143" y="-420"/>
+			<point x="1016" y="-420" type="curve" smooth="yes"/>
+			<point x="924" y="-420"/>
+			<point x="840" y="-332"/>
+			<point x="840" y="-195" type="curve" smooth="yes"/>
+			<point x="840" y="-108"/>
+			<point x="877" y="-69"/>
+			<point x="918" y="-69" type="curve" smooth="yes"/>
+			<point x="951" y="-69"/>
+			<point x="977" y="-92"/>
+			<point x="977" y="-144" type="curve" smooth="yes"/>
+			<point x="977" y="-160"/>
+			<point x="974" y="-187"/>
+			<point x="970" y="-208" type="curve" smooth="yes"/>
+			<point x="966" y="-230"/>
+			<point x="962" y="-262"/>
+			<point x="962" y="-279" type="curve" smooth="yes"/>
+			<point x="962" y="-333"/>
+			<point x="981" y="-374"/>
+			<point x="1029" y="-374" type="curve" smooth="yes"/>
+			<point x="1099" y="-374"/>
+			<point x="1115" y="-268"/>
+			<point x="1115" y="-119" type="curve" smooth="yes"/>
+			<point x="1115" y="0" type="line"/>
+			<point x="154" y="0" type="line"/>
+			<point x="154" y="48" type="line"/>
+			<point x="947" y="1382" type="line"/>
+			<point x="594" y="1382" type="line" smooth="yes"/>
+			<point x="472" y="1382"/>
+			<point x="383" y="1342"/>
+			<point x="315" y="1242" type="curve" smooth="yes"/>
+			<point x="251" y="1148"/>
+			<point x="223" y="1065"/>
+			<point x="192" y="921" type="curve"/>
+		</contour>
+	</outline>
+	<anchor name="DotBelow" x="726" y="-20"/>
+	<anchor name="Bottom" x="726" y="0"/>
+	<anchor name="TopCap" x="726" y="1580"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.builtFrom</key>
+			<dict>
+				<key>Z</key>
+				<string>f1fed046c1e1</string>
+			</dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+		</dict>
+	</lib>
+</glyph>

@@ -21,7 +21,10 @@ from recipe_bands import (
     Stroke,
     Tail,
     Twice,
+    didot_palatal_poly,
     didot_retroflex_poly,
+    palatal_tail,
+    palatal_tail_stroke,
     retroflex_tail,
     retroflex_tail_stroke,
 )
@@ -106,7 +109,8 @@ NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ
                  "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɲ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "𐞔", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
                  "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR",
                  "₾",
-                 "ᶐ", "ᶑ", "ᶒ", "ᶓ", "ᶔ", "ᶕ", "ᶖ", "ᶗ", "ᶘ", "ᶙ", "ᶚ"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
+                 "ᶐ", "ᶑ", "ᶒ", "ᶓ", "ᶔ", "ᶕ", "ᶖ", "ᶗ", "ᶘ", "ᶙ", "ᶚ",
+                 "ƫ", "ᶀ", "ᶁ", "ᶂ", "ᶃ", "ᶄ", "ᶅ", "ᶆ", "ᶇ", "ᶈ", "ᶉ", "ᶊ", "ᶋ", "ᶌ", "ᶍ", "ᶎ", "Ᶎ", "ᶎ.sc"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
 TRANSPLANT = set()  # other recipes better transplanted
 
 # small caps left to FontForge's drafts of the Italic's capitals (as the
@@ -986,6 +990,27 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   "ᶘ": ("attach", "uni0283", Stroke("uni0283", 245, retroflex_tail_stroke("left", 245, -150, w_stem=92, rx_in=74, ry_in=66, y_bot=-820, hook_depth=240, sx=0.66), across=True, pick=0, frame="x")),
                   "ᶙ": ("attach", "u", Stroke("u", 945, retroflex_tail_stroke("right", 945, 360, w_stem=92, rx_in=62, ry_in=64, y_bot=-402, hook_depth=255, sx=0.68), across=True, pick=0, frame="x")),
                   "ᶚ": ("attach", "uni0292", Stroke("uni0292", 440, retroflex_tail_stroke("left", 440, 0, w_stem=92, rx_in=78, ry_in=68, y_bot=-830, hook_depth=255, sx=0.68), across=True, pick=0, frame="x")),
+                  # Phase 11 palatal hooks (2026-12-18): left-curling Didot
+                  # teardrop harmonized with retroflex hooks (w_stem=92,
+                  # sx=0.68, y_bot=-402). ᶪ ᶵ rebuild automatically as superiors.
+                  "ᶀ": ("attach", "b", ("x", [], [("poly", didot_palatal_poly(737, 829, 200, 0, 402, sx=0.68), (0, 0), (1, 1, 0, 0))])),
+                  "ᶁ": ("attach", "d", Stroke("d", 925, palatal_tail_stroke(925, 360, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68), across=True, pick=0, frame="x")),
+                  "ᶂ": ("attach", "f", palatal_tail(605, 24, 48, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68, x_from=240)),
+                  "ᶃ": ("attach", "g", palatal_tail(1085, 24, 48, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68, x_from=760)),
+                  "ᶄ": ("attach", "k", Stroke("k", 780, palatal_tail_stroke(780, 360, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68), across=True, pick=0, frame="x")),
+                  "ᶅ": ("attach", "l", Stroke("l", 395, palatal_tail_stroke(395, 360, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68), across=True, pick=0, frame="x")),
+                  "ᶆ": ("attach", "m", Stroke("m", 1490, palatal_tail_stroke(1490, 360, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68), across=True, pick=0, frame="x")),
+                  "ᶇ": ("attach", "n", Stroke("n", 995, palatal_tail_stroke(995, 360, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68), across=True, pick=0, frame="x")),
+                  "ᶈ": ("attach", "p", ("x", [], [("poly", didot_palatal_poly(905, 997, 320, 0, 330, sx=0.62), (0, 0), (1, 1, 0, 0))])),
+                  "ᶉ": ("attach", "r", palatal_tail(405, 24, 48, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68, x_from=330)),
+                  "ᶊ": ("attach", "s", ("x", [], [("poly", didot_palatal_poly(641, 733, 200, 0, 402, sx=0.68), (0, 0), (1, 1, 0, 0))])),
+                  "ᶋ": ("attach", "uni0283", palatal_tail(835, 24, 48, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68, x_from=470)),
+                  "ƫ": ("attach", "t", Stroke("t", 410, palatal_tail_stroke(410, 360, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68), across=True, pick=0, frame="x")),
+                  "ᶌ": ("attach", "v", palatal_tail(540, 12, 44, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68, x_from=470)),
+                  "ᶍ": ("attach", "x", Stroke("x", 868, palatal_tail_stroke(868, 360, w_stem=92, rx_in=60, ry_in=60, y_bot=-402, hook_depth=310, sx=0.68), across=True, pick=0, frame="x")),
+                  "ᶎ": ("attach", "z", ("x", [], [("poly", didot_palatal_poly(623, 715, 110, 0, 402, sx=0.68), (0, 0), (1, 1, 0, 0))])),
+                  "Ᶎ": ("attach", "Z", ("c", [], [("poly", didot_palatal_poly(1101, 1213, 120, 0, 402, sx=0.76), (0, 0), (1, 1, 0, 0))])),
+                  "ᶎ.sc": ("attach", "z.sc", ("s", [], [("poly", didot_palatal_poly(795, 893, 100, 0, 402, sx=0.70), (0, 0), (1, 1, 0, 0))])),
                   "ɽ": ("attach", "r", Tail("r", 100, 100, (), **LOWER_TAIL)),
                   # ɽ.sc ʈ.sc: the tail on the stem (its foot serif cut away),
                   # at the small caps' depth (-360, matching Regular & Bold)
@@ -1329,7 +1354,10 @@ ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
                        "uni1D90": (0, -140), "uni1D91": (0, -120),
                        "uni1D92": (0, -30), "uni1D93": (0, -75),
                        "uni1D95": (0, -290), "uni1D96": (0, -80),
-                       "uni1D98": (-215, -135), "uni1D99": (0, -140)}
+                       "uni1D98": (-215, -135), "uni1D99": (0, -140),
+                       # Phase 11 palatal hooks (2026-12-18): carry uni0283's offset
+                       # and tighten ᶃ's excess right bearing
+                       "uni1D83": (0, -180), "uni1D8B": (-215, -135)}
 # the low quotes are the high one moved straight down (the Regular's
 # offsets), and the high one is placed for its height, leaning right of its
 # advance: at the baseline they stood right of the comma's place and

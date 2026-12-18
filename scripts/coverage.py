@@ -43,6 +43,7 @@ TARGET = [
     "Myia_UralicSmallCaps",
     "Myia_PhoneticExtSingles",
     "Myia_RetroflexHooks",
+    "Myia_PalatalHooks",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -69,6 +70,9 @@ OWN_SETS = {
     "Myia_PhoneticExtSingles": "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻ",
     # Phonetic Extensions Supplement retroflex hooks (U+1D8F-1D9A; 2026-12-18)
     "Myia_RetroflexHooks": "ᶏᶐᶑᶒᶓᶔᶕᶖᶗᶘᶙᶚ",
+    # Phonetic Extensions Supplement palatal hooks (U+1D80-1D8E, U+1DAA, U+1DB5)
+    # plus ƫ (U+01AB, base of ᶵ) and Ᶎ (U+A7C6, uppercase of ᶎ; 2026-12-18)
+    "Myia_PalatalHooks": "ƫᶀᶁᶂᶃᶄᶅᶆᶇᶈᶉᶊᶋᶌᶍᶎᶪᶵꟆ",
 }
 
 

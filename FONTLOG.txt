@@ -26,6 +26,40 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 Phase 11: add Phonetic Ext Supplement palatal hooks (19 encoded + 1 .sc)
+  - Add coverage set `Myia_PalatalHooks` across all four styles (2,629 glyphs
+    per style; cmap +19 to 1,935; 0 existing `.glif` files modified; 0 stale
+    drawn glyphs), completing Phonetic Extensions Supplement (`U+1D80–1DBF`) at
+    64/64 (100%):
+    - `ᶀ ᶁ ᶂ ᶃ ᶄ ᶅ ᶆ ᶇ ᶈ ᶉ ᶊ ᶋ ᶌ ᶍ ᶎ` (`U+1D80–1D8E`, 15 lowercase palatal hooks)
+    - `ƫ` (`U+01AB`, Latin Extended-B, base of `ᶵ`)
+    - `ᶪ ᶵ` (`U+1DAA`, `U+1DB5`, superior modifiers of `ᶅ` and `ƫ`)
+    - `Ᶎ` (`U+A7C6`, Latin Extended-D, Unicode uppercase counterpart of `ᶎ`,
+      satisfying `fontbakery` `case_mapping`) plus matching small cap `ᶎ.sc`
+      (`uni1D8E.sc`, mapped in `smcp`/`c2sc` across all four styles so
+      `styles-agree` stays at 0 findings).
+  - Shared helpers in `scripts/recipe_bands.py`: `didot_palatal_poly`
+    (winding-preserving left-curling mirror of `didot_retroflex_poly`),
+    `palatal_tail` (with optional `x_from` horizontal bridge to clear
+    descenders), and `palatal_tail_stroke`. Harmonized with the retroflex hooks
+    (`w_stem` 105/92/148/150 u lowercase, `sx` 0.70/0.68/0.72/0.72, `yMin` −420
+    upright / −402 italic, `hook_depth` 310–330).
+  - Designer-reviewed refinements (`proofs/2026-12/p11-palatal-hooks-2026-12-18.pdf`):
+    - Regular `ƫ`: moved attachment to `x=460, y=27.5, t=83` (matching `t`'s
+      flat horizontal bottom tangent) and tightened `SPACING["ƫ"]` to `(0, -80)`.
+    - Italic/Bold Italic `ᶈ` (Option A): flush outer-bowl drop lifted to
+      `yMin=-330` (I) / `-325` (BI) with `sx=0.62` to clear `p`'s wide foot
+      serif at `y=-405..-462`.
+    - `ᶎ` (all 4 styles), `Ᶎ` (on `Z`), and `ᶎ.sc` (on `z.sc`): flush
+      `didot_palatal_poly` drop continuing straight down from the right
+      flag/swash edge (keeping base advance widths).
+  - Added `\uni1D80 \uni1D84 \uni1D85` (`ᶀ ᶄ ᶅ`) to `@ShortFBefore` in
+    `features.fea` across all four styles; updated `tests/data/` baselines (0
+    diffs across all 3,267,179 existing shaping-digest strings; +69,274 new
+    strings to 3,336,453); `sync_check.py` clean.
+  - Also pruned `TODO.md` to open future tasks only, retitled
+    `ROADMAP TOWARDS 1.000 RELEASE`.
+
 2026-12-18 Phase 11: compact and harmonize retroflex hooks (11 glyphs)
   - Follow-up to `37bd8cc44` based on designer review: switched `ᶏ` (`U+1D8F`)
     and `ᶐ` (`U+1D90`) from stem-prolonging hooks to serif/exit-foot-attached

@@ -9,7 +9,7 @@ modules, italic_geometry and the standard library
 """
 
 
-from recipe_bands import didot_retroflex_poly, retroflex_tail
+from recipe_bands import didot_palatal_poly, didot_retroflex_poly, palatal_tail, retroflex_tail
 
 BIG = 10000
 # parts of f and ȷ used as hooks by "attach"
@@ -1014,6 +1014,31 @@ RECIPES = [
     ("ᶘ", "attach", "uni0283", retroflex_tail(120, -604.5, 47, "left", w_stem=105, rx_in=85, ry_in=74, y_bot=-920, hook_depth=220, sx=0.68, cuts=[(-BIG, -BIG, 120, -200)])),
     ("ᶙ", "attach", "u", retroflex_tail(980, 24, 48, "right", w_stem=105, rx_in=65, ry_in=68, y_bot=-420, sx=0.70, cuts=[(985, -BIG, BIG, 100)])),
     ("ᶚ", "attach", "uni0292", retroflex_tail(600, -410.5, 47, "left", w_stem=105, rx_in=90, ry_in=74, y_bot=-840, hook_depth=260, sx=0.70, cuts=[(-BIG, -BIG, 600, 200)])),
+    # Phase 11 palatal hooks (U+01AB ƫ, U+1D80-1D8E ᶀ-ᶎ, U+1DAA ᶪ, U+1DB5 ᶵ;
+    # 2026-12-18): left-curling Didot teardrop harmonized with retroflex hooks
+    # (w_stem=105, sx=0.70, y_bot=-420). ᶀ ᶈ ᶊ drop straight from the lower-
+    # right bowl; ᶃ ᶋ bridge right from the stem/link to clear descenders; the
+    # rest turn down from the bottom-right serif/exit foot; ᶪ ᶵ are superiors.
+    ("ᶀ", "attach", "b", ("x", [], [("poly", didot_palatal_poly(878, 983, 210, 0, 420, sx=0.70), (0, 0), (1, 1, 0, 0))])),
+    ("ᶁ", "attach", "d", palatal_tail(945, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(950, -BIG, BIG, 100)])),
+    ("ᶂ", "attach", "f", palatal_tail(415, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(420, -BIG, BIG, 100)])),
+    ("ᶃ", "attach", "g", palatal_tail(1235, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, x_from=790)),
+    ("ᶄ", "attach", "k", palatal_tail(985, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(990, -BIG, BIG, 100)])),
+    ("ᶅ", "attach", "l", palatal_tail(410, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(415, -BIG, BIG, 100)])),
+    ("ᶆ", "attach", "m", palatal_tail(1525, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(1530, -BIG, BIG, 100)])),
+    ("ᶇ", "attach", "n", palatal_tail(995, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(1000, -BIG, BIG, 100)])),
+    ("ᶈ", "attach", "p", ("x", [], [("poly", didot_palatal_poly(868, 973, 210, 0, 420, sx=0.70), (0, 0), (1, 1, 0, 0))])),
+    ("ᶉ", "attach", "r", palatal_tail(415, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(420, -BIG, BIG, 100)])),
+    ("ᶊ", "attach", "s", ("x", [], [("poly", didot_palatal_poly(623, 728, 210, 0, 420, sx=0.70), (0, 0), (1, 1, 0, 0))])),
+    ("ᶋ", "attach", "uni0283", palatal_tail(720, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, x_from=350)),
+    ("ƫ", "attach", "t", palatal_tail(460, 27.5, 83, w_stem=105, rx_in=80, ry_in=76, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(460, -BIG, BIG, 280)])),
+    ("ᶌ", "attach", "v", palatal_tail(515, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, x_from=475)),
+    ("ᶍ", "attach", "x", palatal_tail(960, 28, 56, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(965, -BIG, BIG, 100)])),
+    ("ᶎ", "attach", "z", ("x", [], [("poly", didot_palatal_poly(715, 820, 100, 0, 420, sx=0.70), (0, 0), (1, 1, 0, 0))])),
+    ("Ᶎ", "attach", "Z", ("c", [], [("poly", didot_palatal_poly(1135, 1260, 120, 0, 420, sx=0.78), (0, 0), (1, 1, 0, 0))])),
+    ("ᶎ.sc", "attach", "z.sc", ("s", [], [("poly", didot_palatal_poly(808, 918, 100, 0, 420, sx=0.72), (0, 0), (1, 1, 0, 0))])),
+    ("ᶪ", "superior", "ᶅ", None),
+    ("ᶵ", "superior", "ƫ", None),
 ]
 
 # sidebearing changes (left, right) after the recipe, where what it added
@@ -1043,6 +1068,8 @@ SPACING = {
     # right-hanging hook overhangs like ɖ/ɭ/ɳ (and matches Charis SIL)
     "ᶏ": (0, -260), "ᶐ": (0, -255), "ᶒ": (0, -40), "ᶓ": (0, -100),
     "ᶕ": (0, -260), "ᶖ": (0, -255), "ᶙ": (0, -255),
+    # Phase 11 palatal hooks (2026-12-18): tighten ƫ after cutting t's exit tail
+    "ƫ": (0, -80), "ᶃ": (0, -50),
 }
 
 # letters made from a wider base whose bowl, left of the last stem, is

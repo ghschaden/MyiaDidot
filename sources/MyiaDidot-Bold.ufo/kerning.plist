@@ -81,6 +81,12 @@
 			<integer>40</integer>
 			<key>uni1D6C</key>
 			<integer>40</integer>
+			<key>uni1D80</key>
+			<integer>40</integer>
+			<key>uni1D84</key>
+			<integer>40</integer>
+			<key>uni1D85</key>
+			<integer>40</integer>
 			<key>uni1E03</key>
 			<integer>40</integer>
 			<key>uni1E05</key>
@@ -467,6 +473,8 @@
 			<integer>32</integer>
 			<key>uni04EF</key>
 			<integer>32</integer>
+			<key>uni1D8B</key>
+			<integer>118</integer>
 			<key>uni1E8F</key>
 			<integer>32</integer>
 			<key>uni1E99</key>
@@ -563,6 +571,8 @@
 			<integer>4</integer>
 			<key>uni04EF</key>
 			<integer>4</integer>
+			<key>uni1D8B</key>
+			<integer>96</integer>
 			<key>uni1E8F</key>
 			<integer>4</integer>
 			<key>uni1E99</key>
@@ -631,6 +641,8 @@
 			<integer>100</integer>
 			<key>uni029D</key>
 			<integer>138</integer>
+			<key>uni1D8B</key>
+			<integer>90</integer>
 		</dict>
 		<key>f</key>
 		<dict>
@@ -1151,6 +1163,8 @@
 			<integer>22</integer>
 			<key>uni04EF</key>
 			<integer>22</integer>
+			<key>uni1D8B</key>
+			<integer>100</integer>
 			<key>uni1E8F</key>
 			<integer>22</integer>
 			<key>uni1E99</key>
@@ -2516,6 +2530,12 @@
 			<integer>34</integer>
 			<key>uni1D6C</key>
 			<integer>34</integer>
+			<key>uni1D80</key>
+			<integer>34</integer>
+			<key>uni1D84</key>
+			<integer>34</integer>
+			<key>uni1D85</key>
+			<integer>34</integer>
 			<key>uni1E03</key>
 			<integer>34</integer>
 			<key>uni1E05</key>
@@ -2792,6 +2812,12 @@
 			<integer>18</integer>
 			<key>uni1D6C</key>
 			<integer>18</integer>
+			<key>uni1D80</key>
+			<integer>18</integer>
+			<key>uni1D84</key>
+			<integer>18</integer>
+			<key>uni1D85</key>
+			<integer>18</integer>
 			<key>uni1E03</key>
 			<integer>18</integer>
 			<key>uni1E05</key>
@@ -3033,6 +3059,12 @@
 			<key>uni04BB</key>
 			<integer>24</integer>
 			<key>uni1D6C</key>
+			<integer>24</integer>
+			<key>uni1D80</key>
+			<integer>24</integer>
+			<key>uni1D84</key>
+			<integer>24</integer>
+			<key>uni1D85</key>
 			<integer>24</integer>
 			<key>uni1E03</key>
 			<integer>24</integer>
@@ -4124,6 +4156,8 @@
 			<integer>46</integer>
 			<key>uni029D</key>
 			<integer>60</integer>
+			<key>uni1D8B</key>
+			<integer>36</integer>
 		</dict>
 		<key>quotedblbase</key>
 		<dict>
@@ -4310,6 +4344,12 @@
 			<integer>10</integer>
 			<key>uni1D6C</key>
 			<integer>10</integer>
+			<key>uni1D80</key>
+			<integer>10</integer>
+			<key>uni1D84</key>
+			<integer>10</integer>
+			<key>uni1D85</key>
+			<integer>10</integer>
 			<key>uni1E03</key>
 			<integer>10</integer>
 			<key>uni1E05</key>
@@ -4468,6 +4508,12 @@
 			<key>uni026E</key>
 			<integer>40</integer>
 			<key>uni1D6C</key>
+			<integer>40</integer>
+			<key>uni1D80</key>
+			<integer>40</integer>
+			<key>uni1D84</key>
+			<integer>40</integer>
+			<key>uni1D85</key>
 			<integer>40</integer>
 			<key>uni1E03</key>
 			<integer>40</integer>
@@ -5340,6 +5386,76 @@
 			<integer>20</integer>
 			<key>zerosuperior</key>
 			<integer>36</integer>
+		</dict>
+		<key>uni1D82</key>
+		<dict>
+			<key>asterisk</key>
+			<integer>60</integer>
+			<key>braceright</key>
+			<integer>38</integer>
+			<key>bracketright</key>
+			<integer>30</integer>
+			<key>eightsuperior</key>
+			<integer>136</integer>
+			<key>exclam</key>
+			<integer>86</integer>
+			<key>fivesuperior</key>
+			<integer>66</integer>
+			<key>foursuperior</key>
+			<integer>10</integer>
+			<key>ninesuperior</key>
+			<integer>144</integer>
+			<key>ordfeminine</key>
+			<integer>56</integer>
+			<key>ordmasculine</key>
+			<integer>80</integer>
+			<key>parenright</key>
+			<integer>46</integer>
+			<key>question</key>
+			<integer>44</integer>
+			<key>quotedblleft</key>
+			<integer>46</integer>
+			<key>quotedblright</key>
+			<integer>108</integer>
+			<key>quoteright</key>
+			<integer>108</integer>
+			<key>sevensuperior</key>
+			<integer>114</integer>
+			<key>sixsuperior</key>
+			<integer>84</integer>
+			<key>threesuperior</key>
+			<integer>130</integer>
+			<key>twosuperior</key>
+			<integer>142</integer>
+			<key>zerosuperior</key>
+			<integer>126</integer>
+		</dict>
+		<key>uni1D8B</key>
+		<dict>
+			<key>eightsuperior</key>
+			<integer>72</integer>
+			<key>exclam</key>
+			<integer>20</integer>
+			<key>fivesuperior</key>
+			<integer>2</integer>
+			<key>ninesuperior</key>
+			<integer>80</integer>
+			<key>ordmasculine</key>
+			<integer>16</integer>
+			<key>quotedblright</key>
+			<integer>42</integer>
+			<key>quoteright</key>
+			<integer>42</integer>
+			<key>sevensuperior</key>
+			<integer>50</integer>
+			<key>sixsuperior</key>
+			<integer>20</integer>
+			<key>threesuperior</key>
+			<integer>66</integer>
+			<key>twosuperior</key>
+			<integer>76</integer>
+			<key>zerosuperior</key>
+			<integer>60</integer>
 		</dict>
 		<key>uni1D8F</key>
 		<dict>

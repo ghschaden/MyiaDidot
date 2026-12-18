@@ -382,6 +382,16 @@ uni1D76 stroke 1                 # designed (as the Italic's line) stroke weight
 uni1D78 wobble 1                 # candidate Phase 11 phonetic ext singles: 1 against 0: 678,692 8 degrees
 uni1D7C zone 1                   # candidate Phase 11 phonetic ext singles: top -23 from 884
 uni1D7F zone 1                   # candidate Phase 11 phonetic ext singles: top -16 from 884
+uni1D80 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 612,9 2.2 degrees
+uni1D84 wobble 1                 # candidate phase 11 palatal hooks (2026-12-18): 1 against 0: 659,113 109 degrees
+uni1D85 wobble 1                 # candidate phase 11 palatal hooks (2026-12-18): 1 against 0: 253,85 134 degrees
+uni1D86 slant 1                  # candidate phase 11 palatal hooks (2026-12-18): 18.4 degrees, not 15.2
+uni1D86 wobble 1                 # candidate phase 11 palatal hooks (2026-12-18): 1 against 0: 1401,87 151 degrees
+uni1D87 slant 1                  # candidate phase 11 palatal hooks (2026-12-18): 19.9 degrees, not 15.2
+uni1D8B kink 2                   # candidate phase 11 palatal hooks (2026-12-18): 262,895 4.0 degrees; 269,915 4.8 degrees
+uni1D8C slant 1                  # candidate phase 11 palatal hooks (2026-12-18): 24.2 degrees, not 15.2
+uni1D8E stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 156 against 269 (0.58, lighter)
+uni1D8E.sc slant 1               # candidate phase 11 palatal hooks + U+A7C6 (2026-12-18): 19.0 degrees, not 15.2
 uni1D8F wobble 1                 # candidate baseline: 1 against 0: 900,582 5 degrees
 uni1D8F zone 1                   # candidate baseline: top +16 from 884
 uni1D90 kink 1                   # candidate baseline: 989,-61 4.2 degrees
@@ -415,6 +425,8 @@ uni1DA3 wobble 1                 # candidate phase 11 modifier letters (59, 2026
 uni1DA8 step 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 361
 uni1DA8 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
 uni1DA9 kink 2                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 364,1447 3.7 degrees; 350,536 5.6 degrees
+uni1DAA kink 1                   # candidate phase 11 palatal hooks (2026-12-18): 364,1447 3.7 degrees
+uni1DAA wobble 1                 # candidate phase 11 palatal hooks (2026-12-18): 1 against 0: 318,705 23 degrees
 uni1DAB step 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 542,1119 59 units aside
 uni1DAC wobble 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 1 against 0: 795,566 7 degrees
 uni1DAD kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 545,739 3.9 degrees
@@ -467,6 +479,7 @@ uniA7B5.sc kink 1                # designed 2026-11-30 family 4 (recipe_bands.Ru
 uniA7B5.sc step 1                # designed (judged with its family, FONTLOG 2026-12-10) BI small caps gain 0.8 (TODO 3a): 248,-294 54 units aside
 uniA7B6 extreme 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-12-01 reweight batch 2 (scripts/reweight.py): Regular Σ Ɩ ϟ Ϟ heavier, G Ɠ ω ϖ ϡ lighter, Italic q β ω 2 З Э lighter, to the references' range (proofs/2026-12/weight-trial-batch2-2026-12-01.pdf,
 uniA7B7.sc stroke 1              # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+uniA7C6 slant 1                  # candidate phase 11 palatal hooks + U+A7C6 (2026-12-18): 19.1 degrees, not 15.2
 uniA7F4 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 761,610 2.1 degrees
 uniA7F4 wobble 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 1 against 0: 421,752 4 degrees
 uniA7FA smooth 1                 # candidate Phase 11 Uralic small caps: 265,800 2.0 degrees

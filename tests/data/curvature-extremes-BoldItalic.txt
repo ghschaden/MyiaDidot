@@ -128,6 +128,7 @@ uni019B extremes 1               # 2026-12-11 Bold Italic pre-spacing Batch A (p
 uni01A5 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.5x at 494,31 r 159|62
 uni01A5.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 2.0x at 954,821 r 464|913
 uni01A6 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 1079,-339 r 219|397
+uni01AB extremes 1               # phase 11 palatal hooks (2026-12-18): 2.6x at 162,-362 r 128|49
 uni01AE extremes 1               # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 2.6x at 689,-350 r 76|198
 uni01E4 extremes 1               # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 22.2x at 1446,1313 r 258|12
 uni01E5 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1.7x at 150,-388 r 97|58
@@ -279,6 +280,22 @@ uni1D75 extremes 1               # 2026-12-15 the tilde centred on the stem (TOD
 uni1D76 extremes 2               # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 4.2x at 172,431 r 434|104 ; 1.9x at 230,27 r 68|37
 uni1D77 extremes 2               # Phase 11 phonetic ext singles: 30.6x at 134,63 r 1|37 ; 1.7x at 953,1446 r 758|453
 uni1D7D extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1.9x at 317,810 r 24|46
+uni1D80 extremes 2               # phase 11 palatal hooks (2026-12-18): 2.6x at 501,-350 r 102|39 ; 1.8x at 98,272 r 346|631
+uni1D81 extremes 1               # phase 11 palatal hooks (2026-12-18): 2.5x at 706,-362 r 128|51
+uni1D82 extremes 2               # phase 11 palatal hooks (2026-12-18): 2.5x at 494,-362 r 123|49 ; 2.0x at 815,1429 r 138|69
+uni1D83 extremes 2               # phase 11 palatal hooks (2026-12-18): 2.5x at 975,-362 r 123|49 ; 1.7x at 156,-388 r 97|58
+uni1D84 extremes 2               # phase 11 palatal hooks (2026-12-18): 2.9x at 707,684 r 48|17 ; 2.7x at 523,-363 r 138|51
+uni1D85 extremes 1               # phase 11 palatal hooks (2026-12-18): 2.6x at 134,-362 r 133|51
+uni1D86 extremes 2               # phase 11 palatal hooks (2026-12-18): 2.7x at 827,818 r 32|87 ; 2.7x at 1293,-363 r 138|51
+uni1D87 extremes 1               # phase 11 palatal hooks (2026-12-18): 2.7x at 773,-363 r 138|51
+uni1D88 extremes 2               # phase 11 palatal hooks (2026-12-18): 2.5x at 702,-283 r 90|36 ; 1.9x at 323,810 r 24|46
+uni1D89 extremes 1               # phase 11 palatal hooks (2026-12-18): 2.5x at 214,-362 r 123|49
+uni1D8A extremes 2               # phase 11 palatal hooks (2026-12-18): 2.6x at 400,-350 r 102|39 ; 1.9x at 395,698 r 176|341
+uni1D8B extremes 3               # phase 11 palatal hooks (2026-12-18): 2.5x at 474,-362 r 123|49 ; 2.4x at -213,-398 r 119|50 ; 1.8x at 825,1512 r 390|223
+uni1D8C extremes 1               # phase 11 palatal hooks (2026-12-18): 2.8x at 293,-363 r 144|52
+uni1D8D extremes 2               # phase 11 palatal hooks (2026-12-18): 4.2x at 197,41 r 67|16 ; 2.6x at 639,-362 r 133|51
+uni1D8E extremes 2               # phase 11 palatal hooks (2026-12-18): 2.6x at 361,-350 r 102|39 ; 1.9x at 236,27 r 68|37
+uni1D8E.sc extremes 1            # phase 11 palatal hooks + U+A7C6 + uni1D8E.sc (2026-12-18): 2.7x at 513,-350 r 110|41
 uni1D8F extremes 1               # baseline: 2.1x at 595,900 r 368|756
 uni1D90 extremes 1               # baseline: 2.6x at 793,-350 r 76|198
 uni1D91 extremes 2               # baseline: 2.6x at 792,-350 r 76|198 ; 1.9x at 1355,1512 r 466|245
@@ -295,11 +312,13 @@ uni1D9B extremes 1               # phase 11 modifier letters (59, 2026-12-17): a
 uni1D9C extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2.2x at 539,1
 uni1D9E extremes 3               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 13.3x at 765,
 uni1DA9 extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 4.5x at 273,3
+uni1DAA extremes 1               # phase 11 palatal hooks (2026-12-18): 6.0x at 238,443 r 61|10
 uni1DAC extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 4.5x at 751,3
 uni1DAE extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 4.5x at 122,3
 uni1DAF extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 4.5x at 686,3
 uni1DB3 extremes 2               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.7x at 225,383 r 265|97 ; 1.8x at 209,990 r 84|148
 uni1DB4 extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1.8x at 782,1
+uni1DB5 extremes 1               # phase 11 palatal hooks (2026-12-18): 6.5x at 257,443 r 57|9
 uni1DB6 extremes 2               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.0x at 379,1103 r 123|25 ; 3.5x at 717,696 r 19|5
 uni1DB7 extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 35.2x at 576,918 r 164|5766
 uni1DBB extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.3x at 434,633 r 281|124
@@ -335,6 +354,7 @@ uniA7AF extremes 2               # Phase 11 Uralic small caps: 10.8x at 460,30 r
 uniA7B0 extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.0x at 446,119 r 81|39
 uniA7B2 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 464,28 r 12|31
 uniA7B7.sc extremes 3            # BI small caps gain 0.8 (TODO 3a): 1.9x at 1643,689 r 436|834 ; 1.9x at 334,254 r 422|794 ; 1.7x at 69,338 r 444|747
+uniA7C6 extremes 1               # phase 11 palatal hooks + U+A7C6 (2026-12-18): 2.7x at 834,-350 r 129|47
 uniA7F4 extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.4x at 415,786 r 747|117
 uniAB5E extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.8x at 461,912 r 88|32
 uniAB65 extremes 2               # Phase 11 Uralic small caps: 3.8x at 366,414 r 402|1527 ; 3.0x at 827,649 r 549|1647

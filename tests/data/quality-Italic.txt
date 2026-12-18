@@ -99,6 +99,7 @@ uni0199 kink 1                   # designed approved by the designer 2026-12-15 
 uni019D stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): uc 163 against 209 (0.78, lighter)
 uni01A5 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): 2026-12-13 ƥ ɓ ɗ retroflex top hook, b's corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): ƥ on today's p, its stroke p's own: lc 189 against 171 (1.11, darker)
 uni01A5.sc smooth 1              # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+uni01AB smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 239,-180 2.4 degrees
 uni01AD kink 1                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 811,1412 3.8 degrees
 uni01B4 slant 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 17.8 degrees, not 15.2
 uni01B7 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): T12 (2026-11-29): Ʒ's bowl lowered 240 along the diagonal; the measure's rows (20-60 % of the zone) now cross the diagonal, not the bowl, the strokes unchanged: uc 161 against 185 (0.87, lighter)
@@ -292,6 +293,27 @@ uni1D7C stroke 1                 # candidate Phase 11 phonetic ext singles: lc 1
 uni1D7C zone 1                   # candidate Phase 11 phonetic ext singles: top -23 from 884
 uni1D7F smooth 1                 # candidate Phase 11 phonetic ext singles: 923,722 2.0 degrees
 uni1D7F zone 1                   # candidate Phase 11 phonetic ext singles: top -16 from 884
+uni1D81 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 754,-180 2.4 degrees
+uni1D82 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 434,-180 2.3 degrees
+uni1D83 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 914,-180 2.3 degrees
+uni1D84 kink 1                   # candidate phase 11 palatal hooks (2026-12-18): 611,207 1.5 degrees
+uni1D84 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 609,-180 2.3 degrees
+uni1D85 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 224,-180 2.5 degrees
+uni1D86 slant 1                  # candidate phase 11 palatal hooks (2026-12-18): 18.3 degrees, not 15.2
+uni1D86 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 1319,-180 2.3 degrees
+uni1D87 slant 1                  # candidate phase 11 palatal hooks (2026-12-18): 19.7 degrees, not 15.2
+uni1D87 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 824,-180 2.4 degrees
+uni1D88 stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 188 against 171 (1.10, darker)
+uni1D89 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 234,-180 2.3 degrees
+uni1D8A stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 145 against 167 (0.87, lighter)
+uni1D8B smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 449,-180 2.3 degrees
+uni1D8C kink 1                   # candidate phase 11 palatal hooks (2026-12-18): 342,29 3.4 degrees
+uni1D8C slant 1                  # candidate phase 11 palatal hooks (2026-12-18): 23.8 degrees, not 15.2
+uni1D8C smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 369,-180 2.5 degrees
+uni1D8D smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 697,-180 2.3 degrees
+uni1D8E stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 75 against 167 (0.45, lighter)
+uni1D8E.sc slant 1               # candidate phase 11 palatal hooks + U+A7C6 (2026-12-18): 18.8 degrees, not 15.2
+uni1D8E.sc stroke 1              # candidate phase 11 palatal hooks + U+A7C6 (2026-12-18): sc 193 against 173 (1.12, darker)
 uni1D8F kink 1                   # candidate baseline: 803,-48 2.4 degrees
 uni1D8F zone 1                   # candidate baseline: top +16 from 884
 uni1D90 kink 1                   # candidate baseline: 723,-118 4.8 degrees
@@ -314,8 +336,10 @@ uni1D9D step 1                   # candidate Phase 11 cap modifiers, extIPA, tur
 uni1D9E kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 636
 uni1DA6 step 4                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 123,696 66 units aside; 307,1130 66 units aside; 482,1130 66 units aside; 298,696 66 units aside
 uni1DA8 step 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 312
+uni1DAA smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 263,563 2.3 degrees
 uni1DAB step 3                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 123,696 66 units aside; 307,1130 66 units aside; 482,1130 66 units aside
 uni1DB2 step 2                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 514,1471 57 units aside; 680,1471 57 units aside
+uni1DB5 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 272,563 2.8 degrees
 uni1DB8 step 2                   # candidate Phase 11 Uralic small caps: 483,1129 66 units aside; 307,1129 66 units aside
 uni1DBA step 3                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 196,697 69 units aside; 89,697 60 units aside; 546,697 69 units aside
 uni1E9E stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): uc 299 against 222 (1.35, darker)
@@ -345,6 +369,7 @@ uniA7B2 style 1                  # designed T12 (2026-11-29): Ʝ on the Regular
 uniA7B5.sc extreme 1             # designed 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uniA7B6 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 245 against 222 (1.10, darker)
 uniA7B7.sc stroke 1              # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+uniA7C6 slant 1                  # candidate phase 11 palatal hooks + U+A7C6 (2026-12-18): 18.7 degrees, not 15.2
 uniA7FA base 1                   # candidate Phase 11 Uralic small caps: 33% of uni1D0D kept (turn)
 uniA7FA style 1                  # candidate Phase 11 Uralic small caps: closer to the Regular's uniA7FA (1.00) than to uni1D0D (0.68)
 uniA7FA zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884

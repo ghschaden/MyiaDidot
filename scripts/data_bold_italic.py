@@ -19,7 +19,10 @@ from recipe_bands import (
     RunOn,
     Stroke,
     Tail,
+    didot_palatal_poly,
     didot_retroflex_poly,
+    palatal_tail,
+    palatal_tail_stroke,
     retroflex_tail,
     retroflex_tail_stroke,
 )
@@ -146,6 +149,10 @@ ITALIC_BOLD_REBUILD = {
     # bases (excl. ᶏ, kept emboldened from Italic's two-storey KEPT_SLOPED ᶏ)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 retroflex hook made from Bold Italic's own final base"
        for c in "ᶐᶑᶒᶓᶔᶕᶖᶗᶘᶙᶚ"},
+    # phase 11 palatal hooks (2026-12-18): built from Bold Italic's own final bases
+    **{f"uni{ord(c):04X}": f"{c}: phase 11 palatal hook made from Bold Italic's own final base"
+       for c in "ƫᶀᶁᶂᶃᶄᶅᶆᶇᶈᶉᶊᶋᶌᶍᶎᶪᶵꟆ"},
+    "uni1D8E.sc": "ᶎ.sc: phase 11 palatal hook small cap made from Bold Italic's own z.sc",
     "uni0432.loclBGR": "Bulgarian в: the loop and the junction hairline at the Bold Italic's weights (2026-12-17); emboldened whole the junction thickened",
     "uni20BE": "₾: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the bars stood 10 off their line across the arm",
     "uni029D.sc": "ʝ.sc: its tail run on past the emboldened stem (ITALIC_BOLD_RECIPES, 2026-11-30)",
@@ -1004,6 +1011,26 @@ ITALIC_BOLD_RECIPES = {
     "ᶘ": ("attach", "uni0283", Stroke("uni0283", 85, retroflex_tail_stroke("left", 85, -140, w_stem=150, rx_in=130, ry_in=96, y_bot=-885, hook_depth=255, sx=0.70, bold=True), across=True, pick=0, frame="x")),
     "ᶙ": ("attach", "u", Stroke("u", 1040, retroflex_tail_stroke("right", 1040, 380, w_stem=150, rx_in=90, ry_in=86, y_bot=-402, hook_depth=260, sx=0.72, bold=True), across=True, pick=0, frame="x")),
     "ᶚ": ("attach", "uni0292", Stroke("uni0292", 480, retroflex_tail_stroke("left", 480, 0, w_stem=150, rx_in=115, ry_in=94, y_bot=-870, hook_depth=260, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    # Phase 11 palatal hooks (2026-12-18): left-curling Didot teardrop (bold=True,
+    # w_stem=150, sx=0.72, y_bot=-402) harmonized with retroflex hooks.
+    "ᶀ": ("attach", "b", ("x", [], [("poly", didot_palatal_poly(784, 934, 200, 0, 402, sx=0.72, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶁ": ("attach", "d", Stroke("d", 975, palatal_tail_stroke(975, 380, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶂ": ("attach", "f", palatal_tail(775, 30, 60, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True, x_from=360)),
+    "ᶃ": ("attach", "g", palatal_tail(1245, 30, 60, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True, x_from=860)),
+    "ᶄ": ("attach", "k", Stroke("k", 805, palatal_tail_stroke(805, 380, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶅ": ("attach", "l", Stroke("l", 415, palatal_tail_stroke(415, 380, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶆ": ("attach", "m", Stroke("m", 1575, palatal_tail_stroke(1575, 380, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶇ": ("attach", "n", Stroke("n", 1055, palatal_tail_stroke(1055, 380, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶈ": ("attach", "p", ("x", [], [("poly", didot_palatal_poly(960, 1110, 330, 0, 325, sx=0.62, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶉ": ("attach", "r", palatal_tail(495, 30, 60, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True, x_from=400)),
+    "ᶊ": ("attach", "s", ("x", [], [("poly", didot_palatal_poly(679, 829, 200, 0, 402, sx=0.72, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶋ": ("attach", "uni0283", palatal_tail(755, 30, 60, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True, x_from=340)),
+    "ƫ": ("attach", "t", Stroke("t", 443, palatal_tail_stroke(443, 380, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶌ": ("attach", "v", palatal_tail(575, 16, 56, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True, x_from=500)),
+    "ᶍ": ("attach", "x", Stroke("x", 920, palatal_tail_stroke(920, 380, w_stem=150, rx_in=80, ry_in=78, y_bot=-402, hook_depth=320, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶎ": ("attach", "z", ("x", [], [("poly", didot_palatal_poly(644, 794, 120, 0, 402, sx=0.72, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "Ᶎ": ("attach", "Z", ("c", [], [("poly", didot_palatal_poly(1128, 1300, 120, 0, 402, sx=0.80, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶎ.sc": ("attach", "z.sc", ("s", [], [("poly", didot_palatal_poly(803, 959, 100, 0, 402, sx=0.74, bold=True), (0, 0), (1, 1, 0, 0))])),
     # ɻ Ɽ Ʈ ʈ ɭ ɽ.sc ʈ.sc (2026-12-12): unified with ɖ / ɳ on Bold's
     # continuous left-tapering Didot retroflex hook
     "ɻ": ("attach", "uni0279", Stroke("uni0279", 250, partial(retroflex_taper_bi, y_cut=250, cut_l=-108, cut_r=118, y_exit_lo=200, y_exit_hi=450), pick=1, frame="x")),
@@ -1191,6 +1218,8 @@ ITALIC_SIDEBEARINGS = {
                        "uni1D92": (0, -44), "uni1D93": (0, -74),
                        "uni1D95": (0, 49), "uni1D96": (0, -106),
                        "uni1D98": (215, 135), "uni1D99": (0, -47),
+                       # Phase 11 palatal hooks (2026-12-18): cancel Italic's uni0283 offset on ᶋ
+                       "uni1D8B": (215, 135),
                        # punctuation sidebearings (Phase 8 step 4, 2026-12-12; period (-35, -25) keeps
                        # period/ellipsis within 0.05 of comma inside public.kern2.comma at the same width;
                        # quotedblbase/quotesinglbase follow comma's -18L per ITALIC_STANDS_AS)

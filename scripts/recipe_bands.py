@@ -542,3 +542,79 @@ def retroflex_tail_stroke(side, x_cut, cut_top=None, cuts=None, **kw):
         _, _, pieces = retroflex_tail(x_cut, y, t, side, **kw)
         return cs, pieces
     return _build
+
+
+def didot_palatal_poly(l, r, y_top, y_base, depth, sx=0.70, bold=False):
+    """Left-curling Didot teardrop palatal hook polygon: horizontal mirror of
+    didot_retroflex_poly around the stem centre (l + r) / 2, reversed so the
+    winding order matches didot_retroflex_poly."""
+    cx = l + r
+
+    def mx(pt):
+        return (round(cx - pt[0], 1), pt[1])
+
+    pts = didot_retroflex_poly(l, r, y_top, y_base, depth, sx=sx, bold=bold)
+    segs = []
+    cur = pts[0]
+    for item in pts[1:]:
+        if isinstance(item[0], (tuple, list)):
+            c1, c2, end = item
+            segs.append(("c", cur, c1, c2, end))
+            cur = end
+        else:
+            segs.append(("l", cur, item))
+            cur = item
+    if cur != pts[0]:
+        segs.append(("l", cur, pts[0]))
+    rev = [mx(pts[0])]
+    for seg in reversed(segs):
+        if seg[0] == "l":
+            rev.append(mx(seg[1]))
+        else:
+            _, p0, c1, c2, _ = seg
+            rev.append((mx(c2), mx(c1), mx(p0)))
+    return rev
+
+
+def palatal_tail(x, y, t, w_stem=105, rx_in=65, ry_in=68, y_bot=-420,
+                 hook_depth=260, sx=0.70, bold=False, cuts=(), width=None,
+                 x_from=None):
+    """Palatal hook tail (2026-12-18): optional horizontal bridge from x_from
+    to x, then a 90° cw turn down from the base's hairline (x, y, thickness t)
+    into an upright stem of width w_stem, ending in didot_palatal_poly."""
+    xs = x + rx_in
+    y_stem_top = round(y - ry_in + 6, 1)
+    y_base = y_bot + hook_depth
+    pad = (56 if bold else 48) * (hook_depth / 420.0)
+    if y_base + pad > y_stem_top - 4:
+        y_base = round(y_stem_top - 4 - pad, 1)
+        hook_depth = max(120.0, y_base - y_bot)
+    l, r = round(xs - w_stem / 2, 1), round(xs + w_stem / 2, 1)
+    pieces = []
+    if x_from is not None and x_from < x:
+        pieces.append(("rect", (x_from, round(y - t / 2, 1), x + 2, round(y + t / 2, 1)),
+                       (0, 0), (1, 1, 0, 0)))
+    pieces.extend([
+        ("curl", {"at": ("pt", x, y, t), "dir": 0, "turn": "cw",
+                  "r": (rx_in, ry_in), "sweep": 90, "ball": min(40, round(t * 0.8)),
+                  "t": (w_stem, t)}, (0, 0), (1, 1, 0, 0)),
+        ("poly", didot_palatal_poly(l, r, y_stem_top, y_base, hook_depth, sx=sx, bold=bold),
+         (0, 0), (1, 1, 0, 0)),
+    ])
+    return ("x", list(cuts), pieces) if width is None else ("x", list(cuts), pieces, width)
+
+
+def palatal_tail_stroke(x_cut, cut_top=None, cuts=None, **kw):
+    """Stroke callback wrapping palatal_tail so generated styles measure (y, t)
+    from their own base's hairline at x_cut (across=True, pick=0)."""
+    def _build(l, r, t):
+        y = round((l + r) / 2, 1)
+        if cuts is not None:
+            cs = list(cuts)
+        elif cut_top is None:
+            cs = []
+        else:
+            cs = [(x_cut, -BIG, BIG, cut_top)]
+        _, _, pieces = palatal_tail(x_cut, y, t, **kw)
+        return cs, pieces
+    return _build

@@ -9,7 +9,16 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 
 from data_regular import RECIPES as _REG_RECIPES
 from data_regular import lari
-from recipe_bands import BIG, Stroke, didot_retroflex_poly, retroflex_tail, retroflex_tail_stroke
+from recipe_bands import (
+    BIG,
+    Stroke,
+    didot_palatal_poly,
+    didot_retroflex_poly,
+    palatal_tail,
+    palatal_tail_stroke,
+    retroflex_tail,
+    retroflex_tail_stroke,
+)
 
 KX = 1.04  # widening, so the counters keep their light
 AX, AY = 90, 8  # stems 164 -> 254 (lowercase), 208 -> 298 (capitals); hairlines +8
@@ -94,6 +103,10 @@ BOLD_REBUILD = {
     # at Bold's weight (curved bases match ʂ; right-stem hooks keep drawn bases)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 retroflex hook made from Bold's own final base"
        for c in "ᶏᶐᶑᶒᶓᶔᶕᶖᶗᶘᶙᶚ"},
+    # phase 11 palatal hooks (2026-12-18): built from Bold's own final bases
+    **{f"uni{ord(c):04X}": f"{c}: phase 11 palatal hook made from Bold's own final base"
+       for c in "ƫᶀᶁᶂᶃᶄᶅᶆᶇᶈᶉᶊᶋᶌᶍᶎᶪᶵꟆ"},
+    "uni1D8E.sc": "ᶎ.sc: phase 11 palatal hook small cap made from Bold's own z.sc",
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",
     "uni0260": "ɠ: the hook at the Bold's weight overhangs 5 % further than emboldened (derive.SPACING)",
     "uni0291": "ʑ: its own recipe (BOLD_RECIPES); emboldened, the loop's counter closed",
@@ -416,6 +429,28 @@ BOLD_RECIPES = {
     "ᶘ": ("attach", "uni0283", Stroke("uni0283", 160, retroflex_tail_stroke("left", 160, -200, w_stem=148, rx_in=125, ry_in=94, y_bot=-930, hook_depth=215, sx=0.70, bold=True), across=True, pick=0, frame="x")),
     "ᶙ": ("attach", "u", retroflex_tail(1090, 28, 54, "right", w_stem=148, rx_in=88, ry_in=84, y_bot=-420, hook_depth=270, sx=0.72, bold=True, cuts=[(1095, -BIG, BIG, 100)])),
     "ᶚ": ("attach", "uni0292", Stroke("uni0292", 640, retroflex_tail_stroke("left", 640, 200, w_stem=148, rx_in=115, ry_in=92, y_bot=-845, hook_depth=265, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    # Phase 11 palatal hooks (2026-12-18): left-curling Didot teardrop (bold=True,
+    # w_stem=148, sx=0.72, y_bot=-420) harmonized with retroflex hooks.
+    "ᶀ": ("attach", "b", ("x", [], [("poly", didot_palatal_poly(932, 1080, 210, 0, 420, sx=0.72, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶁ": ("attach", "d", palatal_tail(1030, 28, 54, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True, cuts=[(1035, -BIG, BIG, 100)])),
+    "ᶂ": ("attach", "f", palatal_tail(470, 28, 54, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True, cuts=[(475, -BIG, BIG, 100)])),
+    "ᶃ": ("attach", "g", palatal_tail(1365, 28, 54, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True, x_from=900)),
+    "ᶄ": ("attach", "k", palatal_tail(1070, 28, 54, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True, cuts=[(1075, -BIG, BIG, 100)])),
+    "ᶅ": ("attach", "l", palatal_tail(465, 28, 54, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True, cuts=[(470, -BIG, BIG, 100)])),
+    "ᶆ": ("attach", "m", palatal_tail(1625, 28, 54, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True, cuts=[(1630, -BIG, BIG, 100)])),
+    "ᶇ": ("attach", "n", palatal_tail(1075, 28, 54, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True, cuts=[(1080, -BIG, BIG, 100)])),
+    "ᶈ": ("attach", "p", ("x", [], [("poly", didot_palatal_poly(922, 1070, 210, 0, 420, sx=0.72, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶉ": ("attach", "r", palatal_tail(470, 28, 54, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True, cuts=[(475, -BIG, BIG, 100)])),
+    "ᶊ": ("attach", "s", ("x", [], [("poly", didot_palatal_poly(652, 800, 210, 0, 420, sx=0.72, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶋ": ("attach", "uni0283", palatal_tail(825, 28, 54, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True, x_from=420)),
+    "ƫ": ("attach", "t", Stroke("t", 540, palatal_tail_stroke(540, 280, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶌ": ("attach", "v", palatal_tail(555, 28, 54, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True, x_from=500)),
+    "ᶍ": ("attach", "x", palatal_tail(1040, 31, 62, w_stem=148, rx_in=78, ry_in=76, y_bot=-420, hook_depth=330, sx=0.72, bold=True, cuts=[(1045, -BIG, BIG, 100)])),
+    "ᶎ": ("attach", "z", ("x", [], [("poly", didot_palatal_poly(736, 884, 100, 0, 420, sx=0.72, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "Ᶎ": ("attach", "Z", ("c", [], [("poly", didot_palatal_poly(1189, 1359, 120, 0, 420, sx=0.80, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶎ.sc": ("attach", "z.sc", ("s", [], [("poly", didot_palatal_poly(829, 983, 100, 0, 420, sx=0.74, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶪ": ("superior", "ᶅ", ("zerosuperior", GAIN)),
+    "ᶵ": ("superior", "ƫ", ("zerosuperior", GAIN)),
     # ᴊ: stretch horizontally instead of uniform enlarge so the ball-to-stem gap
     # stays open (~32 u, matching Bold j.sc's 33 u, vs 0 u under enlarge)
     "ᴊ": ("stretch", "j.sc", ("o.sc", "o", "i.sc", "n")),
