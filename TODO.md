@@ -1,6 +1,6 @@
 # Plan to the 0.900 release and after
 
-Next: **Phase 9 (screen proof)**: the designer's read on Windows at 9-16 px (ClearType/DirectWrite); the printed reads (text-sizes.pdf, udhr-quarto.pdf) done 2026-12-17, nothing found. Then Phase 10: `make release`, the clean-machine install, the tag.
+Next: **Phase 11 (coverage)** — `v0.900` was tagged and published on GitHub (2026-12-18, `9cf7d5a22`). Remaining Phase 9/10 follow-ups: the designer's screen read on Windows at 9-16 px (ClearType/DirectWrite), the remaining clean-machine install checks (OTF in LuaLaTeX/LibreOffice, WOFF2 in a browser), and the line-by-line README feature-table check.
 
 ## Open tasks before Phase 9
 
@@ -678,13 +678,17 @@ Model: Sonnet.
       - (The small caps' hist forms on the small-cap zone, hinted in
         c2sc, 2026-12-17, FONTLOG.)
       - (The Bold Э's curls kept as drawn, 2026-12-17, FONTLOG.)
-- [ ] Left of README (status paragraph and character count brought up
+- [x] Left of README (status paragraph and character count brought up
       to date, known limitations checked against FONT-DESIGN.md: still
-      true, 2026-12-17): the download link, once the release exists.
-- [ ] `make release`; install the archive on a clean machine (OTF in
-      LuaLaTeX and LibreOffice, TTF on Windows, WOFF2 in a browser);
+      true, 2026-12-17): download link, status, `webfonts/`, character
+      count (1,751 / 2,439), and CTAN release-asset note added (2026-12-18).
+- [ ] `make release` (done 2026-12-18 for v0.900); install the archive on a clean machine (OTF in
+      LuaLaTeX and LibreOffice, ~~TTF on Windows~~ done 2026-12-17, WOFF2 in a browser);
       features table of README tested line by line.
-- [ ] Tag v0.900, publish, FONTLOG entry.
+- [x] Tag v0.900, publish, FONTLOG entry (done 2026-12-18, `9cf7d5a22`,
+      https://github.com/ghschaden/MyiaDidot/releases/tag/v0.900; CTAN
+      `myiadidot.tds.zip`, `myiadidot-doc.pdf`, and `myiadidot-specimen.pdf`
+      also attached).
 
 ## Phase 11: coverage (after the release, FONT-DESIGN.md's order)
 

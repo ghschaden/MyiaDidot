@@ -26,6 +26,14 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 Release v0.900
+  - Tagged v0.900 at 9cf7d5a22 and published the first public release on
+    GitHub (MyiaDidot-0.900.zip with otf/, ttf/, webfonts/, specimen.pdf,
+    INSTALL.txt, OFL.txt, FONTLOG.txt, and SHA256SUMS, plus the CTAN
+    myiadidot.tds.zip, myiadidot-doc.pdf, and myiadidot-specimen.pdf).
+  - Updated README.md (status, v0.900 download link, webfonts/ folder
+    name, 1,751/2,439 counts, CTAN assets note) and TODO.md.
+
 2026-12-18 CTAN documentation, specimen book page, and italic Catalan ŀ/Ŀ
   - Replaced ctan/myiadidot-lualatex.tex with ctan/myiadidot-doc.tex
     (11 pages, A4, LuaLaTeX) styled after linguexx-doc.tex: integrates

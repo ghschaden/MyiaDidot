@@ -12,23 +12,25 @@ It is free software under the [SIL Open Font License](OFL.txt): you may
 use it for any purpose, embed it in documents and web pages, and modify
 and redistribute it under the same license.
 
-> **Status:** version 0.900, in its last proofing before the first
-> release. Every glyph in all four styles has been drawn and reviewed,
-> the spacing, kerning and hinting have been checked in every style, and
-> the fonts are complete for the scripts below. What remains is reading
-> printed and on-screen proofs for faults.
+> **Status:** version 0.900 is the first public release. Every glyph in
+> all four styles has been drawn and reviewed, and spacing, kerning and
+> hinting have been checked across the family. The long-term goal is
+> parity with SIL's Charis (Charis SIL) in Latin-script coverage, with
+> complete coverage of the IPA.
 
 ## Download and installation
 
-Releases will be published on the
-[GitHub releases page](https://github.com/ghschaden/MyiaDidot/releases).
-Each archive contains the fonts in three formats:
+Download the latest release from the
+[GitHub releases page](https://github.com/ghschaden/MyiaDidot/releases)
+([v0.900](https://github.com/ghschaden/MyiaDidot/releases/tag/v0.900)).
+The font archive (`MyiaDidot-0.900.zip`) contains the fonts in three
+formats:
 
 - `otf/`: OpenType (CFF) fonts. Use these for desktop publishing and
   LaTeX (LuaLaTeX and XeLaTeX via `fontspec`).
 - `ttf/`: TrueType fonts. These are hinted for screens and are the better
   choice on Windows.
-- `woff2/`: web fonts, for use with `@font-face`.
+- `webfonts/`: WOFF2 web fonts, for use with `@font-face`.
 
 To install the fonts:
 
@@ -40,7 +42,9 @@ To install the fonts:
 Install only one format, OTF or TTF. If both are installed, applications
 may pick either one.
 
-Until the first release, you can build the fonts from source; see
+For TeX/LaTeX users, `myiadidot.tds.zip` (along with the full manual
+`myiadidot-doc.pdf` and type specimen `myiadidot-specimen.pdf`) is also
+attached to the release. To build the fonts from source instead, see
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Languages and scripts
@@ -56,7 +60,7 @@ Until the first release, you can build the fonts from source; see
 - **Cyrillic:** Russian, Ukrainian, Belarusian, Bulgarian, Serbian and
   Macedonian.
 
-In all, there are about 1,660 characters in each style.
+In version 0.900, there are 1,751 encoded characters (2,439 glyphs) in each style.
 
 ## OpenType features
 
