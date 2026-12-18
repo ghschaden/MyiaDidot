@@ -715,12 +715,15 @@ points, IPA and phonetic 133 of 368).
 - [ ] Easy wins from Myia's own glyphs (begun 2026-12-17, FONTLOG: 59
       modifier letters on data_regular's superior recipe, coverage's
       OWN_SETS "Myia_Modifiers"; the 25 subscripts and ⁽ ⁾,
-      "Myia_Subscripts", 2026-12-17). Left, each a set in OWN_SETS when
-      taken up: the capital modifiers (ᴬ-ᵂ ⱽ ꟲ-ꟹ), extIPA's
-      (U+10781-107B8 on letters Myia has), ʞ Ʞ (turn), the roman
-      numerals Ⅰ-ⅿ. In the bolds a small white may close at the
+      "Myia_Subscripts", 2026-12-17; 25 capital modifiers "Myia_CapModifiers"
+      excluding ᴯ ᴻ ᴽ which await bases, 35 extIPA modifiers
+      "Myia_ExtIPA_Modifiers" on bases Myia has, and ʞ Ʞ plus ʞ.sc in
+      "Myia_TurnedK", 2026-12-18). Left, as a set in OWN_SETS when taken up:
+      the roman numerals Ⅰ-ⅿ. In the bolds a small white may close at the
       superiors' full gain: a style's own recipe with a lower gain
       (data_bold.BOLD_RECIPES), else by hand (p11_modifier_fixes.py).
+      Optional follow-up: unify Regular/Bold ɠ.sc/ʛ with u10794's rising
+      hook, and align Bold Italic base ː/ˑ triangles with Bold weight.
 - [ ] Letters derived like ɢ ʙ: the Uralic small capitals ᴀ ᴄ ᴆ ᴇ ...;
       then the rest of IPA, extIPA and the phonetic blocks, in the
       Regular first, each style from its own final base.

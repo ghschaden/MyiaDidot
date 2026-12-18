@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="u107AA" format="2">
+	<unicode hex="107AA"/>
+	<advance width="708"/>
+	<outline>
+		<contour>
+			<point x="137" y="650" type="line"/>
+			<point x="156" y="685" type="line"/>
+			<point x="197" y="685" type="line" smooth="yes"/>
+			<point x="204" y="685"/>
+			<point x="210" y="692"/>
+			<point x="212" y="699" type="curve" smooth="yes"/>
+			<point x="319" y="1105" type="line" smooth="yes"/>
+			<point x="321" y="1113"/>
+			<point x="317" y="1120"/>
+			<point x="311" y="1120" type="curve" smooth="yes"/>
+			<point x="267" y="1120" type="line"/>
+			<point x="277" y="1158" type="line"/>
+			<point x="527" y="1158" type="line" smooth="yes"/>
+			<point x="615" y="1158"/>
+			<point x="700" y="1119"/>
+			<point x="701" y="1029" type="curve" smooth="yes"/>
+			<point x="701" y="1014"/>
+			<point x="698" y="1005"/>
+			<point x="697" y="1000" type="curve"/>
+			<point x="685" y="961"/>
+			<point x="599" y="911"/>
+			<point x="576" y="900" type="curve"/>
+			<point x="599" y="885"/>
+			<point x="626" y="846"/>
+			<point x="626" y="807" type="curve" smooth="yes"/>
+			<point x="626" y="785"/>
+			<point x="621" y="763"/>
+			<point x="615" y="747" type="curve" smooth="yes"/>
+			<point x="609" y="731"/>
+			<point x="602" y="712"/>
+			<point x="602" y="701" type="curve" smooth="yes"/>
+			<point x="602" y="696"/>
+			<point x="602" y="693"/>
+			<point x="604" y="693" type="curve" smooth="yes"/>
+			<point x="623" y="693"/>
+			<point x="646" y="756"/>
+			<point x="651" y="774" type="curve"/>
+			<point x="708" y="766" type="line"/>
+			<point x="686" y="697"/>
+			<point x="669" y="646"/>
+			<point x="581" y="646" type="curve" smooth="yes"/>
+			<point x="527" y="646"/>
+			<point x="479" y="667"/>
+			<point x="479" y="713" type="curve" smooth="yes"/>
+			<point x="479" y="730"/>
+			<point x="485" y="758"/>
+			<point x="492" y="780" type="curve" smooth="yes"/>
+			<point x="499" y="803"/>
+			<point x="509" y="826"/>
+			<point x="509" y="848" type="curve" smooth="yes"/>
+			<point x="509" y="870"/>
+			<point x="502" y="888"/>
+			<point x="479" y="888" type="curve" smooth="yes"/>
+			<point x="414" y="888" type="line"/>
+			<point x="363" y="698" type="line" smooth="yes"/>
+			<point x="361" y="691"/>
+			<point x="365" y="685"/>
+			<point x="370" y="685" type="curve" smooth="yes"/>
+			<point x="429" y="685" type="line"/>
+			<point x="424" y="650" type="line"/>
+		</contour>
+		<contour>
+			<point x="427" y="922" type="line"/>
+			<point x="477" y="922" type="line" smooth="yes"/>
+			<point x="552" y="922"/>
+			<point x="561" y="980"/>
+			<point x="561" y="1049" type="curve" smooth="yes"/>
+			<point x="561" y="1085"/>
+			<point x="556" y="1120"/>
+			<point x="516" y="1120" type="curve" smooth="yes"/>
+			<point x="487" y="1120" type="line" smooth="yes"/>
+			<point x="480" y="1120"/>
+			<point x="473" y="1113"/>
+			<point x="471" y="1104" type="curve" smooth="yes"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-18</string>
+				<key>source</key>
+				<string>5ff0e35fc315</string>
+				<key>why</key>
+				<string>phase 11: superior made in Bold Italic slanted frame at gain=0.5 (scripts/p11_modifier_fixes.py remake); unslanted rederive recessed/ate serifs</string>
+			</dict>
+			<key>org.myiadidot.italicSource</key>
+			<string>derived</string>
+		</dict>
+	</lib>
+</glyph>

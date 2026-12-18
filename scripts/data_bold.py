@@ -7,6 +7,7 @@ through make_bold. This module imports only other data modules,
 italic_geometry and the standard library (tests/test_data_modules.py).
 """
 
+from data_regular import RECIPES as _REG_RECIPES
 from data_regular import lari
 from recipe_bands import BIG, Stroke
 
@@ -71,6 +72,15 @@ BOLD_REBUILD = {
     "uni1DBC": "ᶼ: the Bold's ʐ made small; emboldened whole its hook too fat (as ʐ)",
     "uni1DB9": "ᶹ: the Bold's ʋ made small; emboldened whole the white inside its hook closed at the top",
     "uni1DB2": "ᶲ: the Bold's ɸ made small at a tenth of the gain; emboldened whole its counters filled",
+    # phase 11 cap & extIPA modifiers (2026-12-18): built from Bold's own final
+    # letter at reduced gain instead of emboldening the tiny Regular outline
+    # (which bloated ʛ's hook, bit ɢ/ʛ stems, ate ɬ's belt, indented ø, fused ʏ, fattened ɶ)
+    **{(f"u{ord(c):04X}" if ord(c) > 0xFFFF else f"uni{ord(c):04X}"):
+       f"{c}: phase 11 modifier made from Bold's own letter (BOLD_RECIPES)"
+       for c in (
+           "ᴬᴭᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ"
+           "𐞁𐞂𐞃𐞄𐞅𐞋𐞌𐞎𐞏𐞑𐞒𐞓𐞔𐞕𐞖𐞗𐞘𐞛𐞞𐞠𐞢𐞣𐞥𐞦𐞨𐞩𐞪𐞯𐞲𐞳𐞴𐞵𐞶𐞷𐞸"
+       )},
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",
     "uni0260": "ɠ: the hook at the Bold's weight overhangs 5 % further than emboldened (derive.SPACING)",
     "uni0291": "ʑ: its own recipe (BOLD_RECIPES); emboldened, the loop's counter closed",
@@ -360,6 +370,29 @@ BOLD_RECIPES = {
     "ᶹ": ("superior", "ʋ", ("zerosuperior", GAIN)),
     # ᶲ: its counters, beside the thick stem, open only up to a tenth of the gain
     "ᶲ": ("superior", "ɸ", ("zerosuperior", 0.1)),
+    # phase 11 cap & extIPA modifiers (2026-12-18): Bold's own letter at GAIN
+    **{ch: ("superior", src, ("zerosuperior", GAIN))
+       for ch, op, src, _ in _REG_RECIPES
+       if op == "superior" and ch in (
+           "ᴬᴭᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ"
+           "𐞁𐞂𐞃𐞄𐞅𐞋𐞌𐞎𐞏𐞑𐞒𐞓𐞕𐞖𐞗𐞘𐞛𐞞𐞠𐞢𐞣𐞥𐞦𐞨𐞩𐞪𐞯𐞲𐞳𐞴𐞵𐞶𐞸"
+       )},
+    # 𐞔 (2026-12-18, designer Option C): rising hook on Bold 𐞒 (u10792) with a
+    # concave bridge, matching BI ɠ.sc's open hook instead of the low sideways curl
+    "𐞔": ("attach", "u10792", ("x", [(455, 1105, BIG, BIG)], [
+        ("poly", [(435, 1080), (539, 1080), (539, 1150), (501, 1150),
+                  ((501, 1118), (470, 1118), (435, 1122))],
+         (0, 0), (1, 1, 0, 0)),
+        ("curl", {"at": ("pt", 520, 1150, 38), "dir": 90, "turn": "cw",
+                  "r": (70, 62), "sweep": 205, "ball": 42, "t": (38, 30), "lead": 4},
+         (0, 0), (1, 1, 0, 0)),
+    ], 735)),
+    # 𐞷 (2026-12-18): two bars matching Bold 𐞶 (103 u wide) with a 48 u gap
+    # (from Bold ǁ scaled at GAIN=0.4 the gap narrowed to 25 u)
+    "𐞷": ("attach", "space", ("x", [], [
+        ("rect", (105, 645, 208, 1445), (0, 0), (1, 1, 0, 0)),
+        ("rect", (256, 645, 359, 1445), (0, 0), (1, 1, 0, 0)),
+    ], 464)),
 }
 
 # Capitals with f's hook mirrored on their stem (up-left): the stem's outer

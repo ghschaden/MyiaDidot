@@ -35,6 +35,9 @@ TARGET = [
     "GF_Cyrillic_Core",
     "Myia_Modifiers",
     "Myia_Subscripts",
+    "Myia_CapModifiers",
+    "Myia_ExtIPA_Modifiers",
+    "Myia_TurnedK",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -43,6 +46,12 @@ OWN_SETS = {
     "Myia_Modifiers": "ʱʳʴʵʶˢˣˤᵄᵅᵇᵈᵊᵌᵏᵐᵑᵖᵗᵚᵛᵝᵞᵟᵠᵡᶛᶜᶝᶞᶟᶠᶡᶢᶣᶥᶦᶧᶨᶩᶫᶬᶭᶮᶯᶰᶱᶲᶳᶴᶷᶹᶺᶼᶽᶾꟹꭞꭩ",
     # the subscripts (2026-12-17): the same recipe on the inferior figures; ⁽ ⁾ with them
     "Myia_Subscripts": "⁽⁾₍₎ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢᵣᵤᵥⱼᵦᵧᵨᵩᵪ",
+    # capital modifier letters whose base Myia has (2026-12-18; excludes ᴯ ᴻ ᴽ)
+    "Myia_CapModifiers": "ᴬᴭᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ",
+    # extIPA modifier letters U+10781-107B8 whose base Myia has (2026-12-18)
+    "Myia_ExtIPA_Modifiers": "𐞁𐞂𐞃𐞄𐞅𐞋𐞌𐞎𐞏𐞑𐞒𐞓𐞔𐞕𐞖𐞗𐞘𐞛𐞞𐞠𐞢𐞣𐞥𐞦𐞨𐞩𐞪𐞯𐞲𐞳𐞴𐞵𐞶𐞷𐞸",
+    # turned k case pair (2026-12-18)
+    "Myia_TurnedK": "ʞꞰ",
 }
 
 

@@ -111,6 +111,8 @@ RECIPES = [
     ("Ɯ", "twin", "U", 1000),
     ("⅄", "turn", "Y", "c"),
     ("ɔ", "turn", "c", "x"),  # not mirrored: the ball low, as Charis and Libertinus
+    ("ʞ", "turn", "k", "x"),
+    ("Ʞ", "turn", "K", "c"),
     # mirrored
     ("Ɔ", "mirror", "C", None),
     ("Ǝ", "mirror", "E", None),
@@ -756,6 +758,7 @@ RECIPES = [
     ("ǝ.sc", "mirror", "e.sc", None),
     ("ɐ.sc", "turn", "a.sc", "s"),
     ("ʌ.sc", "turn", "v.sc", "s"),
+    ("ʞ.sc", "turn", "k.sc", "s"),
     ("ɯ.sc", "twin", "u.sc", 500),
     ("ɪ.sc", "alias", "i.sc", None),
     ("ɨ.sc", "bar", "i.sc", ("s",)),
@@ -855,6 +858,80 @@ RECIPES = [
     # the IPA small capitals with a stroke are those small caps
     ("ᵻ", "alias", "ɨ.sc", None),
     ("ᵾ", "alias", "ʉ.sc", None),
+    # Phase 11 (2026-12-18): capital modifiers whose base Myia has (at the
+    # superior figures' scale and baseline, matching Charis SIL and Myia_Modifiers;
+    # ᴯ ᴻ ᴽ have no base letter in Myia)
+    ("ᴬ", "superior", "A", None),
+    ("ᴭ", "superior", "AE", None),
+    ("ᴮ", "superior", "B", None),
+    ("ᴰ", "superior", "D", None),
+    ("ᴱ", "superior", "E", None),
+    ("ᴲ", "superior", "Ǝ", None),
+    ("ᴳ", "superior", "G", None),
+    ("ᴴ", "superior", "H", None),
+    ("ᴵ", "superior", "I", None),
+    ("ᴶ", "superior", "J", None),
+    ("ᴷ", "superior", "K", None),
+    ("ᴸ", "superior", "L", None),
+    ("ᴹ", "superior", "M", None),
+    ("ᴺ", "superior", "N", None),
+    ("ᴼ", "superior", "O", None),
+    ("ᴾ", "superior", "P", None),
+    ("ᴿ", "superior", "R", None),
+    ("ᵀ", "superior", "T", None),
+    ("ᵁ", "superior", "U", None),
+    ("ᵂ", "superior", "W", None),
+    ("ⱽ", "superior", "V", None),
+    ("ꟲ", "superior", "C", None),
+    ("ꟳ", "superior", "F", None),
+    ("ꟴ", "superior", "Q", None),
+    ("ꟸ", "superior", "Hbar", None),
+    # Phase 11 (2026-12-18): extIPA modifiers U+10781-107B8 whose base Myia has
+    # (placed after ʛ so every derived base is already built)
+    ("𐞁", "superior", "uni02D0", None),
+    ("𐞂", "superior", "uni02D1", None),
+    ("𐞃", "superior", "ae", None),
+    ("𐞄", "superior", "ʙ", None),
+    ("𐞅", "superior", "ɓ", None),
+    ("𐞋", "superior", "ɖ", None),
+    ("𐞌", "superior", "ɗ", None),
+    ("𐞎", "superior", "ɘ", None),
+    ("𐞏", "superior", "ɞ", None),
+    ("𐞑", "superior", "ɤ", None),
+    ("𐞒", "superior", "ɢ", None),
+    ("𐞓", "superior", "ɠ", None),
+    # 𐞔 (2026-12-18, designer): rising hook with concave bridge on 𐞒 (u10792),
+    # matching Bold and Bold Italic instead of the low sideways curl on ʛ
+    ("𐞔", "attach", "u10792", ("x", [(432, 1115, BIG, BIG)], [
+        ("poly", [(414, 1085), (503, 1085), (503, 1160), (471, 1160),
+                  ((471, 1128), (446, 1126), (414, 1131))],
+         (0, 0), (1, 1, 0, 0)),
+        ("curl", {"at": ("pt", 487, 1160, 32), "dir": 90, "turn": "cw",
+                  "r": (70, 62), "sweep": 205, "ball": 38, "t": (32, 26), "lead": 4},
+         (0, 0), (1, 1, 0, 0)),
+    ], 700)),
+    ("𐞕", "superior", "hbar", None),
+    ("𐞖", "superior", "ʜ", None),
+    ("𐞗", "superior", "ɧ", None),
+    ("𐞘", "superior", "ʄ", None),
+    ("𐞛", "superior", "ɬ", None),
+    ("𐞞", "superior", "ɮ", None),
+    ("𐞠", "superior", "ʎ", None),
+    ("𐞢", "superior", "oslash", None),
+    ("𐞣", "superior", "ɶ", None),
+    ("𐞥", "superior", "q", None),
+    ("𐞦", "superior", "ɺ", None),
+    ("𐞨", "superior", "ɽ", None),
+    ("𐞩", "superior", "ɾ", None),
+    ("𐞪", "superior", "ʀ", None),
+    ("𐞯", "superior", "ʈ", None),
+    ("𐞲", "superior", "ʏ", None),
+    ("𐞳", "superior", "ʡ", None),
+    ("𐞴", "superior", "ʢ", None),
+    ("𐞵", "superior", "ʘ", None),
+    ("𐞶", "superior", "ǀ", None),
+    ("𐞷", "superior", "ǁ", None),
+    ("𐞸", "superior", "ǂ", None),
 ]
 
 # sidebearing changes (left, right) after the recipe, where what it added
@@ -896,8 +973,9 @@ SMOOTH_CURVES = {"Ƭ": (1300, 1400), "ⱳ.sc": (900, 960)}
 # scaled onto the baseline, and rounded point by point the Bold Italic's
 # 15-unit handle after the arm's inner line turned 2.1 degrees off it
 # and the modifier letters whose smooth nodes the scaling turned 2-3
-# degrees off (phase 11, 2026-12-17), their subscripts ᵣ ᵩ ᵪ with them
-ROUND_SMOOTHLY = {"₾", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "ᵣ", "ᵩ", "ᵪ"}
+# degrees off (phase 11, 2026-12-17), their subscripts ᵣ ᵩ ᵪ and extIPA
+# modifiers 𐞑 𐞒 𐞞 𐞣 𐞦 𐞨 (2026-12-18) with them
+ROUND_SMOOTHLY = {"₾", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "ᵣ", "ᵩ", "ᵪ", "𐞑", "𐞒", "𐞞", "𐞣", "𐞦", "𐞨"}
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):
 # scaled into the fit band as the plain letter would be, not by its own ink
 ENLARGE_LIKE = {"ʛ": "g.sc"}

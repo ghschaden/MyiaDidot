@@ -2252,6 +2252,41 @@ def stand_as(font, table=ITALIC_STANDS_AS):
     return shifts
 
 
+SUPERIOR_FIGURES = (
+    "zerosuperior", "onesuperior", "twosuperior", "threesuperior", "foursuperior",
+    "fivesuperior", "sixsuperior", "sevensuperior", "eightsuperior", "ninesuperior",
+)
+
+
+def fit_superiors(font, regular):
+    """Scale and raise Old Standard's superior figures (523..1408) onto the
+    Regular's zerosuperior band (642..1462), moving along SLANT. Runs before
+    derive_stage so all italic superior/inferior figures, fractions, and
+    modifier/subscript letters match the Regular's height and baseline
+    (2026-12-18; drawn 2 5 7 8 9 transformed to match in the Italic UFO)."""
+    if "zerosuperior" not in font or "zerosuperior" not in regular:
+        return
+    rb = regular["zerosuperior"].getBounds(regular)
+    ib = font["zerosuperior"].getBounds(font)
+    if not rb or not ib or ib[3] <= ib[1]:
+        return
+    k = (rb[3] - rb[1]) / (ib[3] - ib[1])
+    dy = rb[1] - ib[1] * k
+    dx = dy * SLANT
+    for name in SUPERIOR_FIGURES:
+        if name not in font:
+            continue
+        g = font[name]
+        for c in g.contours:
+            for p in c.points:
+                p.x = p.x * k + dx
+                p.y = p.y * k + dy
+        for a in g.anchors:
+            a.x = a.x * k + dx
+            a.y = a.y * k + dy
+        g.width = round(g.width * k)
+
+
 def slant_composites(font, table=ITALIC_SLANT_COMPOSITES):
     """Shears vertically offset punctuation and inferior/denominator composites
     along the italic slant (Option B, 2026-12-11). Runs before alias width
@@ -2470,6 +2505,7 @@ def main():
     step("mirror_zhe", mirror_zhe, font)
     step("lean_as", lean_as, font)
     step("lower_along", lower_along, font)
+    step("fit_superiors", fit_superiors, font, regular)
     # what was drawn in the Italic stays (drawn.py), whatever the settings
     # (and the Italic's own: ʀ.sc, drafted from its Ʀ, is not in the Regular)
     kept = kept_names(previous, font)

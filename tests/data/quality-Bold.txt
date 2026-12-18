@@ -62,6 +62,25 @@ theta stroke 1                   # designed (judged with its family, FONTLOG 202
 thetasymbolgreek stroke 1        # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 200 against 261 (0.77, lighter)
 threeoldstyle stroke 1           # accepted Roman old-style set: balanced optical Bold contrast and spacing; see docs/2026-10/roman-oldstyle-redesign-2026-10-25.md: lc 220 against 261 (0.84, lighter)
 two stroke 1                     # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 226 against 306 (0.74, lighter)
+u10781 width 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 1.35 of the Regular's, usually 1.08
+u10782 width 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 1.36 of the Regular's, usually 1.08
+u10784 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k: 47,680 64 units aside; 111,1105 64 units aside
+u10785 smooth 1                  # candidate Phase 11 cap modifiers, extIPA, turned k: 532,664 2.2 degrees
+u1078B smooth 1                  # candidate Phase 11 cap modifiers, extIPA, turned k: 170,664 2.2 degrees
+u1078C smooth 1                  # candidate Phase 11 cap modifiers, extIPA, turned k: 170,664 2.2 degrees
+u10792 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k: 402,812 34 units aside; 616,813 50 units aside
+u10793 smooth 2                  # candidate Phase 11 cap modifiers, extIPA, turned k: 429,1122 2.4 degrees; 170,664 2.2 degrees
+u10794 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k: 402,812 34 units aside; 616,813 50 units aside
+u10795 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k: 383,681 67 units aside; 275,681 67 units aside
+u10796 step 8                    # candidate Phase 11 cap modifiers, extIPA, turned k: 44,680 63 units aside; 107,1105 63 units aside; 319,1105 53 units aside; 395,1105 52 units aside; 618,1105 64 units aside; 554,680 64 units aside; 3
+u10797 step 1                    # candidate Phase 11 cap modifiers, extIPA, turned k: 274,681 67 units aside
+u10798 kink 1                    # candidate Phase 11 cap modifiers, extIPA, turned k: 57,419 3.3 degrees
+u107A0 smooth 1                  # candidate Phase 11 cap modifiers, extIPA, turned k: 362,1114 2.1 degrees
+u107A0 step 1                    # candidate Phase 11 cap modifiers, extIPA, turned k: 548,681 67 units aside
+u107A5 step 1                    # candidate Phase 11 cap modifiers, extIPA, turned k: 645,1104 57 units aside
+u107AA step 3                    # candidate Phase 11 cap modifiers, extIPA, turned k: 47,687 63 units aside; 110,1105 63 units aside; 269,687 63 units aside
+u107AF kink 1                    # candidate Phase 11 cap modifiers, extIPA, turned k: 345,534 3.3 degrees
+u107B2 step 4                    # candidate Phase 11 cap modifiers, extIPA, turned k: 349,1105 68 units aside; 421,680 64 units aside; 199,680 63 units aside; 118,1105 69 units aside
 u1D459 zone 1                    # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): bottom -4 from 0
 u1D510 zone 1                    # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): top +20 from 1434
 u1D513 wobble 1                  # designed 2026-12-08 the flag-side curve mended (drawn); 2 left, reviewed with the kept family (the designer): 991,152 4 degrees; 1089,1269 8 degrees
@@ -171,6 +190,9 @@ uni0474 wobble 1                 # designed 2026-12-08 approved (the designer); 
 uni04A3 kink 1                   # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1178,1 1.7 degrees
 uni04B3.sc stroke 1              # designed (as the Regular's line) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: sc 237 against 273 (0.87, lighter)
 uni04B7 kink 2                   # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1097,1 1.7 degrees; 595,0 1.5 degrees
+uni1D2D smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k: 1003,986 2.0 degrees
+uni1D31 kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 519,986 3.1 degrees
+uni1D33 kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 660,1435 3.7 degrees
 uni1D43 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 7 against 1: 318,924 32 degrees; 537,691 97 degrees; 554,686 13 degrees; 559,686 4 degrees; 564,684 3
 uni1D44 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
 uni1D4B width 1                  # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.23 of the Regular's, usually 1.09

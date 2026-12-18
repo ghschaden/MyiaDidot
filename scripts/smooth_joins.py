@@ -89,7 +89,8 @@ JOINS = {
     # one curve there, no node to align), nor п's (uni043F, 316,690) since п
     # was redrawn onto clean nodes (2026-12-11)
     "uni1D43": [(422, 1046)],
-    "uni1DA4": [(387, 615)],
+    # uni1DA4 (ᶤ) shifted into the 642..1462 band when italic zerosuperior was
+    # harmonized with Regular (2026-12-18); old node (387, 615) no longer exists
     # Ɠ: G's top beak curve into the hook (2026-12-11, after G redrawn onto
     # clean nodes: short incoming handle turned 8 degrees off the hook's start,
     # leaving a 6-degree micro-wobble at 1524,1442)

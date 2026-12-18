@@ -13,14 +13,23 @@ eng runs 1                       # 2026-11-27: accepted by the designer from the
 longs_j runs 1                   # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
 longs_longs_j runs 1             # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
 onehalf runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.96 at 1661,727 r 329/50
+onethird runs 1                  # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -1.00 at 1388,664 r 44/253
 q.sc runs 1                      # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 tbar.sc runs 1                   # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+three.dnom runs 1                # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -1.02 at 340,664 r 44/253
+threeeighths runs 1              # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -1.00 at 466,1320 r 44/253
+threeinferior runs 1             # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -1.02 at 248,192 r 44/253
+threequarters runs 1             # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -1.00 at 466,1320 r 44/253
+threesuperior runs 1             # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -1.02 at 466,1320 r 44/253
 two runs 1                       # 2026-11-27: accepted by the designer from the curvature sheets: -0.70 at 33,68 r 170/403
 two.dnom runs 1                  # 2026-11-27: accepted by the designer from the curvature sheets: +0.97 at 475,727 r 329/50
 two.tf runs 1                    # 2026-11-27: accepted by the designer from the curvature sheets: -0.71 at 89,68 r 170/403
 twoinferior runs 1               # 2026-11-27: accepted by the designer from the curvature sheets: +0.97 at 480,255 r 329/50
 twosuperior runs 1               # 2026-11-27: accepted by the designer from the curvature sheets: +0.97 at 468,1383 r 329/50
-twothirds runs 1                 # 2026-11-27: accepted by the designer from the curvature sheets: +0.96 at 468,1383 r 329/50
+twothirds runs 2                 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -1.00 at 1423,664 r 44/253 ; +0.91 at 480,1440 r 307/48
+u10792 runs 1                    # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: +0.76 at 347,807 r 767/332
+u10793 runs 1                    # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -0.78 at 297,490 r 37/504
+u1079E runs 2                    # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -0.87 at 309,489 r 27/226 ; +0.71 at 735,630 r 236/57
 uni0193 runs 1                   # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): -0.75 at 945,1393 r 350/476
 uni01AC runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: -0.79 at 1159,1351 r 208/563
 uni01AE runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 742,1352 r 78/441 ; -0.76 at 1152,1351 r 208/563
@@ -36,7 +45,6 @@ uni0260 runs 1                   # 2026-12-10 Bold Italic lowercase redrawn onto
 uni026E runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.88 at 1002,-33 r 408/94
 uni0283 runs 1                   # 2026-12-11 Italic & Bold Italic f / f-ligatures upper-stem alignment (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf): -0.78 at -129,-287 r 60/713
 uni028B.sc runs 1                # BI small caps gain 0.8 (TODO 3a): -2.33 at 972,851 r 75/2000
-uni02E3 runs 1                   # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): -1.35 at 739,
 uni03DE runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.71 at 506,1220 r 468/131
 uni03E1.sc runs 1                # 2026-11-27: accepted by the designer from the curvature sheets: -0.81 at 347,151 r 68/400
 uni0409 runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.89 at 839,1192 r 703/214
@@ -48,16 +56,21 @@ uni0452.sc runs 2                # BI small caps gain 0.8 (TODO 3a); the ball ne
 uni045B.sc runs 1                # BI small caps gain 0.8 (TODO 3a): -0.87 at 513,970 r 59/324
 uni0497.sc runs 1                # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 uni04B3 runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.16 at 203,80 r 43/687 ; -0.96 at 276,126 r 125/496
+uni1D33 runs 1                   # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -1.44 at 747,1447 r 277/949
+uni1D40 runs 1                   # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -0.82 at 590,1424 r 48/240
+uni1D49 runs 1                   # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -0.83 at 676,985 r 96/338
+uni1D4C runs 1                   # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: +0.86 at 586,948 r 467/104
+uni1D9F runs 1                   # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: +0.86 at 586,948 r 467/104
 uni1E6A runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 738,1352 r 79/441 ; -0.79 at 1148,1351 r 208/563
 uni1E6C runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 738,1352 r 79/441 ; -0.79 at 1148,1351 r 208/563
 uni1E6E runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 738,1352 r 79/441 ; -0.79 at 1148,1351 r 208/563
 uni1E70 runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.04 at 738,1352 r 79/441 ; -0.79 at 1148,1351 r 208/563
 uni1E8B runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.35 at 966,786 r 56/674 ; -1.18 at 201,80 r 43/687
 uni1E8D runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.35 at 966,786 r 56/674 ; -1.18 at 201,80 r 43/687
-uni2093 runs 1                   # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): -1.22 at 439,-90 r 8/422
 uni20AE runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -1.09 at 761,1351 r 72/441 ; -0.79 at 1172,1350 r 200/563
 uni20B8 runs 2                   # 2026-11-27: accepted by the designer from the curvature sheets: -0.80 at 1189,1351 r 208/563 ; +0.72 at 469,1130 r 1338/668
 uni2135 runs 2                   # 2026-12-12 Phase 5 remaining Italic glyphs (Euro Option B, dollar, zero, trademark, uni2135) + Bold Italic uni2135 & uni0474 (proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf): -0.92 at 190,782 r
 uni2135.sc runs 2                # 2026-12-12 Phase 5 remaining Italic glyphs (Euro Option B, dollar, zero, trademark, uni2135) + Bold Italic uni2135 & uni0474 (proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf): -0.92 at 196,805 r
 uni2156 runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: +0.96 at 468,1383 r 329/50
+uni2157 runs 1                   # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: -1.00 at 466,1320 r 44/253
 x runs 2                         # 2026-11-27: accepted by the designer from the curvature sheets: -1.35 at 966,786 r 56/674 ; -1.18 at 201,80 r 43/687

@@ -135,6 +135,22 @@ threesuperior extremes 2         # 2026-12-10: accepted, not seen (sheet bi-extr
 two extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.5x at 171,1023 r 421|122
 twooldstyle extremes 2           # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.9x at 612,618 r 725|2091 ; 1.9x at 150,627 r 174|91
 twosuperior extremes 2           # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.8x at 321,1202 r 44|121 ; 1.6x at 93,1218 r 486|296
+u10783 extremes 2                # Phase 11 cap modifiers, extIPA, turned k: 7.0x at 219,1065 r 131|19 ; 1.8x at 833,958 r 113|64
+u10784 extremes 1                # Phase 11 cap modifiers, extIPA, turned k: 1.6x at 549,785 r 73|117
+u10785 extremes 2                # Phase 11 cap modifiers, extIPA, turned k: 1.9x at 359,1452 r 134|72 ; 1.8x at 530,1384 r 72|127
+u1078B extremes 1                # Phase 11 cap modifiers, extIPA, turned k: 3.7x at 619,449 r 23|86
+u1078C extremes 2                # Phase 11 cap modifiers, extIPA, turned k: 1.7x at 844,1384 r 72|124 ; 1.7x at 673,1452 r 127|75
+u10791 extremes 1                # Phase 11 cap modifiers, extIPA, turned k: 1.7x at 151,1160 r 122|212
+u10793 extremes 3                # Phase 11 cap modifiers, extIPA, turned k: 2.5x at 100,534 r 118|47 ; 1.9x at 671,1426 r 120|64 ; 1.7x at 840,1351 r 86|151
+u10797 extremes 3                # Phase 11 cap modifiers, extIPA, turned k: 3.5x at 418,332 r 86|24 ; 1.9x at 359,1452 r 134|72 ; 1.8x at 530,1384 r 72|127
+u10798 extremes 3                # Phase 11 cap modifiers, extIPA, turned k: 3.5x at 94,332 r 86|25 ; 1.8x at 537,1344 r 70|127 ; 1.8x at 368,1412 r 127|72
+u1079E extremes 3                # Phase 11 cap modifiers, extIPA, turned k: 9.8x at 452,882 r 47|456 ; 3.8x at 217,606 r 205|54 ; 1.9x at 339,721 r 79|150
+u107A0 extremes 1                # Phase 11 cap modifiers, extIPA, turned k: 3.7x at 342,1164 r 165|44
+u107A3 extremes 2                # Phase 11 cap modifiers, extIPA, turned k: 6.7x at 334,1116 r 28|188 ; 6.5x at 334,670 r 200|31
+u107A6 extremes 1                # Phase 11 cap modifiers, extIPA, turned k: 5.4x at 178,677 r 9|50
+u107A8 extremes 1                # Phase 11 cap modifiers, extIPA, turned k: 4.0x at 308,447 r 23|91
+u107A9 extremes 2                # Phase 11 cap modifiers, extIPA, turned k: 1.8x at 362,1113 r 127|72 ; 1.8x at 531,1045 r 72|127
+u107AF extremes 1                # Phase 11 cap modifiers, extIPA, turned k: 3.8x at 308,447 r 23|86
 u1D510 extremes 2                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 11.7x at 337,1234 r 3490|297 ; 1.7x at 1549,385 r 1055|634
 u1D513 extremes 2                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.0x at 1272,248 r 1354|270 ; 3.0x at 311,1234 r 814|268
 u1D516 extremes 1                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.4x at 574,760 r 460|195
@@ -286,6 +302,8 @@ uni0496 extremes 1               # 2026-12-16 ц щ spur, Theano's swash as .his
 uni0497 extremes 2               # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 5.0x at 1321,831 r 48|10 ; 4.8x at 250,831 r 9|42
 uni0497.sc extremes 2            # designed (as its base uni0436.sc, accepted 2026-12-10) 2026-12-17 Bold җ.sc on the Bold's ж.sc (derive.tail_path): 1.8x at 358,886 r 29|53 ; 1.8x at 1309,886 r 52|29
 uni049B extremes 1               # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 4.2x at 900,831 r 34|8
+uni1D33 extremes 3               # Phase 11 cap modifiers, extIPA, turned k: 36.0x at 709,1423 r 169|5 ; 4.0x at 732,683 r 7|27 ; 1.7x at 494,1461 r 368|632
+uni1D36 extremes 1               # Phase 11 cap modifiers, extIPA, turned k: 2.0x at 206,635 r 284|141
 uni1D43 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 304,1158 r 197|334
 uni1D44 extremes 2               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2.6x at 370,6
 uni1D4B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 25.8x at 385,1077 r 5|127
@@ -354,6 +372,7 @@ uniA7B5.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extr
 uniA7B6 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.4x at 1076,752 r 1951|447
 uniA7B7.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.3x at 898,547 r 1010|236
 uniA7CB extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 31.5x at 379,1268 r 284|9
+uniA7F4 extremes 1               # Phase 11 cap modifiers, extIPA, turned k: 2.9x at 859,417 r 131|384
 uogonek extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 856,-259 r 156|272
 upsilon extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 7.0x at 164,346 r 361|2522 ; 4.9x at 344,754 r 162|33 ; 3.5x at 927,480 r 183|640
 upsilon.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.3x at 861,950 r 187|57

@@ -2658,7 +2658,7 @@ def build(font, ch, op, source, band, name=None):
         g.width = w
         cy = band_middle(font, band)
         draw_transformed(font, src, g, (-1, 0, 0, -1, w, 2 * cy), reverse=False)
-        if band != "x" or source not in ("h", "y"):  # ascender <-> descender: no anchor fits
+        if band != "x" or source not in ("h", "y", "k"):  # ascender <-> descender: no anchor fits
             mirrored_anchors(src, g, w)
     elif op == "mirror":
         g.width = w

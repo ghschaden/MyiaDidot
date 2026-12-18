@@ -1,54 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni1DBF" format="2">
 	<unicode hex="1DBF"/>
-	<advance width="656"/>
+	<advance width="617"/>
 	<outline>
 		<contour>
-			<point x="600" y="1499" type="curve" smooth="yes"/>
-			<point x="755" y="1499"/>
-			<point x="757" y="1266"/>
-			<point x="757" y="1153" type="curve" smooth="yes"/>
-			<point x="756" y="1106"/>
-			<point x="756" y="1083"/>
-			<point x="742" y="1029" type="curve" smooth="yes"/>
-			<point x="703" y="872"/>
-			<point x="574" y="523"/>
-			<point x="363" y="523" type="curve" smooth="yes"/>
-			<point x="221" y="523"/>
-			<point x="199" y="683"/>
-			<point x="200" y="818" type="curve" smooth="yes"/>
-			<point x="200" y="879"/>
-			<point x="205" y="947"/>
-			<point x="218" y="1005" type="curve" smooth="yes"/>
-			<point x="250" y="1150"/>
-			<point x="401" y="1499"/>
+			<point x="592" y="1547" type="curve" smooth="yes"/>
+			<point x="736" y="1547"/>
+			<point x="739" y="1331"/>
+			<point x="739" y="1226" type="curve" smooth="yes"/>
+			<point x="738" y="1182"/>
+			<point x="738" y="1161"/>
+			<point x="726" y="1111" type="curve" smooth="yes"/>
+			<point x="688" y="964"/>
+			<point x="569" y="641"/>
+			<point x="373" y="641" type="curve" smooth="yes"/>
+			<point x="241" y="641"/>
+			<point x="221" y="789"/>
+			<point x="221" y="914" type="curve" smooth="yes"/>
+			<point x="221" y="971"/>
+			<point x="226" y="1034"/>
+			<point x="238" y="1088" type="curve" smooth="yes"/>
+			<point x="268" y="1223"/>
+			<point x="408" y="1547"/>
 		</contour>
 		<contour>
-			<point x="288" y="702" type="curve" smooth="yes"/>
-			<point x="288" y="661"/>
-			<point x="301" y="622"/>
-			<point x="332" y="622" type="curve" smooth="yes"/>
-			<point x="422" y="622"/>
-			<point x="536" y="928"/>
-			<point x="566" y="1012" type="curve"/>
-			<point x="388" y="1012" type="line"/>
-			<point x="384" y="1001"/>
-			<point x="374" y="977"/>
-			<point x="365" y="955" type="curve" smooth="yes"/>
-			<point x="328" y="870"/>
-			<point x="287" y="770"/>
+			<point x="301" y="805" type="curve" smooth="yes"/>
+			<point x="302" y="768"/>
+			<point x="314" y="730"/>
+			<point x="343" y="730" type="curve" smooth="yes"/>
+			<point x="428" y="730"/>
+			<point x="534" y="1016"/>
+			<point x="563" y="1096" type="curve"/>
+			<point x="396" y="1096" type="line"/>
+			<point x="390" y="1083"/>
+			<point x="383" y="1064"/>
+			<point x="374" y="1042" type="curve" smooth="yes"/>
+			<point x="341" y="963"/>
+			<point x="301" y="870"/>
 		</contour>
 		<contour>
-			<point x="407" y="1056" type="curve"/>
-			<point x="585" y="1056" type="line"/>
-			<point x="620" y="1155"/>
-			<point x="641" y="1218"/>
-			<point x="641" y="1273" type="curve" smooth="yes"/>
-			<point x="641" y="1303"/>
-			<point x="611" y="1389"/>
-			<point x="601" y="1389" type="curve" smooth="yes"/>
-			<point x="575" y="1389"/>
-			<point x="417" y="1081"/>
+			<point x="413" y="1134" type="curve"/>
+			<point x="579" y="1134" type="line"/>
+			<point x="613" y="1230"/>
+			<point x="631" y="1286"/>
+			<point x="631" y="1338" type="curve" smooth="yes"/>
+			<point x="631" y="1367"/>
+			<point x="605" y="1448"/>
+			<point x="595" y="1448" type="curve" smooth="yes"/>
+			<point x="569" y="1448"/>
+			<point x="422" y="1160"/>
 		</contour>
 	</outline>
 	<lib>
@@ -56,11 +56,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-11</string>
+				<string>2026-12-18</string>
 				<key>glyph</key>
-				<string>cc224b21d391</string>
+				<string>4762901e257a</string>
 				<key>review</key>
-				<string>2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-che-, -gk-cyr-followers-, approved by the designer)</string>
+				<string>proofs/2026-12/p11-cap-extipa-turnedk-2026-12-18.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

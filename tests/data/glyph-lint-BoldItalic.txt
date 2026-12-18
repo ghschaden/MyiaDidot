@@ -1,22 +1,32 @@
 # Known glyph_lint.py findings (glyph kind count); fixing one = deleting its line.
 scedilla step 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-12-01 reweight (scripts/reweight.py): Regular α ρ φ ψ thick strokes to the references' range, Italic s 6 a; what follows in the bolds (Bold ψ wobble, Bold Italic s_p s_t wobbles from the stroker
+u10792 stub 1                    # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 536,846
+u10794 stub 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 559,844 ; 561,847
+u1079E stub 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 507,836 ; 516,837
+u107A3 stub 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 630,684 ; 631,680
+u107A6 stub 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 268,703 ; 270,698
+u107A8 stub 1                    # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 576,1108
+u107A9 ledge 2                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 247,681 30 units; 455,681 31 units
 uni023A notch 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 453,287 75 px
 uni0268 stub 2                   # designed 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 378,884 ; 335,-15
 uni027A stub 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 153,79
 uni02B0 stub 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 379,1417
 uni02B3 stub 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 581
 uni02B4 stub 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 249
-uni02B5 stub 2                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 270
 uni0359 stub 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): -514,-446
 uni04B7 stub 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 186,-164
 uni1D4D notch 1                  # designed 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 506,590 38 px
-uni1D63 stub 1                   # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 280,-108 
+uni1D63 stub 1                   # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 280,-108
+uni1D9D stub 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 395,637
+uni1D9E stub 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 560,1268
 uni1DA2 notch 1                  # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 506
-uni1DA6 stub 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 360
-uni1DAB stub 4                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 317
+uni1DAB stub 3                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 328,1110 ; 327,1121 ; 487,1105
+uni1DAC stub 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 354,1112
+uni1DB0 stub 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 654,1082
 uni1DB3 notch 1                  # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 198
-uni1DB7 stub 2                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 713
+uni1DB7 notch 1                  # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 521,1082 228 px
 uni1DB9 stub 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 691
+uni1DBB stub 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 559,1020
 uni1DBD notch 1                  # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 557
 uni1DBD stub 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 502
 uni20B1 stub 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1453,1286

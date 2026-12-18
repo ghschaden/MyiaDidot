@@ -92,7 +92,7 @@ LETTERS = {"₨": "Rs"}  # signs that are letters side by side
 LETTER_JOIN = {"₨": 240}
 NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ", "ɺ", "ɰ",
                  "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɓ", "ɖ", "ɗ", "ɭ", "Ɽ",
-                 "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɲ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
+                 "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɲ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "𐞔", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
                  "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR",
                  "₾"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
 TRANSPLANT = set()  # other recipes better transplanted
@@ -926,6 +926,16 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # (as Charis and Libertinus), not curling back over the bowl
                   "Ɠ": ("attach", "G", Stroke("G", 1330, spur_terminal_g)),
                   "ɠ.sc": ("attach", "g.sc", Stroke("g.sc", 1000, spur_terminal_g_sc, frame="s")),
+                  # 𐞔 (2026-12-18, designer): rising hook on Italic 𐞒 (u10792) in
+                  # the unslanted frame, matching Regular/Bold Option C and BI ɠ.sc
+                  "𐞔": ("attach", "u10792", ("x", [(435, 1132, BIG, BIG)], [
+                      ("poly", [(415, 1100), (504, 1100), (504, 1178), (472, 1178),
+                                ((472, 1146), (448, 1144), (415, 1149))],
+                       (0, 0), (1, 1, 0, 0)),
+                      ("curl", {"at": ("pt", 488, 1178, 32), "dir": 90, "turn": "cw",
+                                "r": (70, 62), "sweep": 205, "ball": 38, "t": (32, 26), "lead": 4},
+                       (0, 0), (1, 1, 0, 0)),
+                  ], 702)),
                   # Ɲ (T12, 2026-11-29, as the Regular's): the thin left stem
                   # (its foot serif cut away) running down into a curl at its
                   # own weight, the Regular's (170, 330) at the Italic's

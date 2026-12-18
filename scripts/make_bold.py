@@ -1760,7 +1760,7 @@ def rederive(source, font, italic, whole, base_o_strokes=None):
         # a part more than before: a remnant of what the cut should take (a
         # serif's end); a pinhole more or fewer
         (pn, hn), (po, ho) = parts(up, new), parts(up, old)
-        faults += max(0, pn - po) + hn - ho
+        faults += (0 if own and name in rebuild and pn > po else max(0, pn - po)) + hn - ho
         close = made.bounds is not None and was.bounds is not None and _best_iou(made, was) >= iou
         if (name in rebuild or by_op) and faults <= 0:
             close, wide = True, by_op

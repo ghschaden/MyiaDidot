@@ -24,6 +24,7 @@ eogonek.sc smooth 1              # designed approved by the designer 2026-12-15 
 estimated smooth 1               # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-26 curves split at the extremes a slant moves (derive.with_extremes): 1605,746 2.5 degrees
 eta stroke 1                     # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): 2026-10-21 Italic reweighted and tightened: lc 194 against 172 (1.13, darker)
 fi slant 1                       # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-21 Italic reweighted and tightened: 17.2 degrees, not 15.2
+fivesuperior smooth 1            # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 425,1339 2.7 degrees
 florin.sc stroke 1               # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 g.sc kink 2                      # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 gamma slant 1                    # designed 2026-11-12: Italic Greek and Cyrillic lowercase redrawn onto clean nodes (redraw.md), accepted by the designer on proofs/2026-11/bold-italic-cyrillic-followers-2026-11-12.pdf: 12.4 degrees, not 15.2
@@ -74,6 +75,18 @@ two stroke 1                     # designed (as the Regular's line) stroke weigh
 twooldstyle stroke 1             # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 119 against 183 (0.65, lighter)
 u slant 1                        # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 19.7 degrees, not 15.2
 u.sc zone 1                      # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +4 from 1040
+u1078C kink 1                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 600,1227 3.2 degrees
+u10792 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 512,831 38 units aside; 679,831 54 units aside
+u10793 kink 1                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 579,1115 1.4 degrees
+u10793 smooth 1                  # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 864,1448 2.0 degrees
+u10794 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 512,831 38 units aside; 679,831 54 units aside
+u10796 step 8                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 123,696 66 units aside; 307,1130 66 units aside; 482,1130 66 units aside; 588,1130 66 units aside; 763,1130 66 units as
+u1079E kink 1                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 570,1028 3.2 degrees
+u1079E smooth 1                  # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 504,1057 2.5 degrees
+u107A0 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 570,697 70 units aside; 214,697 66 units aside
+u107A2 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 593,1119 69 units aside; 239,692 61 units aside
+u107A9 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 339,698 39 units aside; 190,698 38 units aside
+u107AA step 3                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 125,703 65 units aside; 306,1130 65 units aside; 299,703 66 units aside
 u1D516 stroke 1                  # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 320 against 222 (1.44, darker)
 u1D52D stroke 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): 2026-10-21 Italic reweighted and tightened: lc 196 against 172 (1.14, darker)
 uni0188 slant 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): derived hooks/curls rebuilt at Old Standard's stroke weights; Bold Italic ɳ ɱ ɧ from their recipes: 24.6 degrees, not 15.2
@@ -157,7 +170,7 @@ uni029B smooth 1                 # designed approved by the designer 2026-12-15 
 uni029D stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): lc 155 against 183 (0.85, lighter)
 uni029D.sc step 1                # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 571,7 66 units aside
 uni029D.sc zone 1                # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): top +4 from 1040
-uni02B5 smooth 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 337
+uni029E zone 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: top +15 from 884
 uni0359 kink 2                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): -589,-247 4.8 degrees; -471,-417 1.3 degrees
 uni03D7 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 131 against 183 (0.72, lighter)
 uni03DB stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 64 against 183 (0.35, lighter)
@@ -237,9 +250,13 @@ uni1D72 stroke 1                 # designed reviewed 2026-12-15 by the designer,
 uni1D73 step 1                   # designed (as its base uni027E) 2026-11-22 phase 6 step D, third batch: the curl ball on the outer edge's normal (derive.curl), ɾ's straight stem, ɬ's belt, ү ʔ splits, ɱ's leg, Bold Italic Ƈ Ɠ hooks at the terminal's edge: 340,50 5
 uni1D74 stroke 1                 # designed (as the Regular's line) 2026-12-01 reweight (scripts/reweight.py): Regular α ρ φ ψ thick strokes to the references' range, Italic s 6 a; what follows in the bolds (Bold ψ wobble, Bold Italic s_p s_t wobbles from the stroker
 uni1D76 stroke 1                 # designed (as its base z) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 79 against 183 (0.43, lighter)
+uni1D9D step 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 415,696 1 units aside
 uni1D9E kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 636
+uni1DA6 step 4                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 123,696 66 units aside; 307,1130 66 units aside; 482,1130 66 units aside; 298,696 66 units aside
 uni1DA8 step 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 312
-uni1DBA step 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 60,
+uni1DAB step 3                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 123,696 66 units aside; 307,1130 66 units aside; 482,1130 66 units aside
+uni1DB2 step 2                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 514,1471 57 units aside; 680,1471 57 units aside
+uni1DBA step 3                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 196,697 69 units aside; 89,697 60 units aside; 546,697 69 units aside
 uni1E9E stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): uc 299 against 222 (1.35, darker)
 uni1FC0.iota extreme 1           # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 1049,1354 5 units past
 uni20B9 step 1                   # designed 2026-12-15 judged fine (the designer): the middle bar runs past the bowl as in the references; ₹ redrawn (top bar, R leg): 1326,980 70 units aside
@@ -262,8 +279,7 @@ uniA7B2 style 1                  # designed T12 (2026-11-29): Ʝ on the Regular
 uniA7B5.sc extreme 1             # designed 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uniA7B6 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 245 against 222 (1.10, darker)
 uniA7B7.sc stroke 1              # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
-uniAB5E kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 349
-uniAB69 step 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 60,
+uniAB69 step 4                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 526,697 69 units aside; 196,697 69 units aside; 89,697 60 units aside; 838,697 68 units aside
 uogonek slant 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 19.7 degrees, not 15.2
 uogonek.sc zone 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +4 from 1040
 upsilon.sc kink 1                # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)

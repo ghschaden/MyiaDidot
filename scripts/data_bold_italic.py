@@ -120,6 +120,8 @@ ITALIC_BOLD_HAIR_KEPT = {"x.sc", "O", "Q", "S"}  # O Q: the stem gain of ITALIC_
 # notch at that size, kept as stroked)
 ITALIC_BOLD_REBUILD_OPS = {"superior": "a modifier letter: the Bold Italic's letter made small"}
 ITALIC_BOLD_REBUILD = {
+    "u10794": "𐞔: keep superior of Bold Italic ʛ (which already has the rising spur_terminal_c_sc hook)",
+    "u107B7": "𐞷: two bars separated by 52 u (ITALIC_BOLD_RECIPES); emboldened whole the bars fused into one contour",
     "uni0432.loclBGR": "Bulgarian в: the loop and the junction hairline at the Bold Italic's weights (2026-12-17); emboldened whole the junction thickened",
     "uni20BE": "₾: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the bars stood 10 off their line across the arm",
     "uni029D.sc": "ʝ.sc: its tail run on past the emboldened stem (ITALIC_BOLD_RECIPES, 2026-11-30)",
@@ -990,6 +992,24 @@ ITALIC_BOLD_RECIPES = {
     # then widened by hand (scripts/p11_modifier_fixes.py, drawn), as ᶹ was
     # made again there (rederived its left stem broke)
     "ᶷ": ("superior", "ʊ", ("zerosuperior", 0.0)),
+    # 𐞔 (2026-12-18): keep superior of BI ʛ (already carries the rising hook)
+    "𐞔": ("superior", "ʛ", None),
+    # 𐞁 𐞂 (2026-12-18): BI's base ː/ˑ barely grew over Italic (224x235 vs Bold
+    # 350x345), so draw the superscript triangles at Bold weight (200x188) in
+    # the unslanted frame; make_bold shears them to SLANT
+    "𐞁": ("attach", "space", ("x", [], [
+        ("poly", [(70, 645), (270, 645), (170, 833)], (0, 0), (1, 1, 0, 0)),
+        ("poly", [(70, 1149), (170, 961), (270, 1149)], (0, 0), (1, 1, 0, 0)),
+    ], 340)),
+    "𐞂": ("attach", "space", ("x", [], [
+        ("poly", [(70, 1149), (170, 961), (270, 1149)], (0, 0), (1, 1, 0, 0)),
+    ], 340)),
+    # 𐞷 (2026-12-18): two bars matching BI 𐞶 (121 u wide) with a 52 u gap in
+    # the unslanted frame (make_bold shears them to SLANT)
+    "𐞷": ("attach", "space", ("x", [], [
+        ("rect", (123, 645, 244, 1477), (0, 0), (1, 1, 0, 0)),
+        ("rect", (296, 645, 417, 1477), (0, 0), (1, 1, 0, 0)),
+    ], 550)),
 }
 ITALIC_BOLD_KEEP_WHOLE = {
     "uni0191": "Ƒ: the tail far lighter than the stem",

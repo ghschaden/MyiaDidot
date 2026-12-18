@@ -69,6 +69,7 @@ bend m 299,598 # 11.4
 bend m 814,598 # 4.4
 bend mugreek 852,208 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 bend n 297,600 # 10.9
+bend ordfeminine 673,968 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.6
 bend pi 651,294 # 14.6
 bend pi 877,213 # 4.9
 bend r 300,600 # 11.9
@@ -88,6 +89,12 @@ bend u 311,613 # 7
 bend u 953,261 # 10.9
 bend u.sc 133,329 # BI small caps gain 0.8 (TODO 3a): 8
 bend u.sc.horn 133,329 # BI small caps gain 0.8 (TODO 3a): 8
+bend u1078B 626,585 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.4
+bend u1078C 683,794 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 12.1
+bend u10797 463,1233 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 11.7
+bend u10798 572,1167 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5
+bend u107A8 328,993 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.9
+bend u107AF 294,585 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.8
 bend u1D513 1097,914 # 14.2
 bend uni0187 1588,1305 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 5.2
 bend uni0193 1558,1320 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 9.2
@@ -140,12 +147,12 @@ bend uni028B.sc 451,298 # BI small caps gain 0.8 (TODO 3a): 7.9
 bend uni028E 736,790 # 5.7
 bend uni0295 363,599 # 6.5
 bend uni029D 373,614 # 10.9
-bend uni02B2 360,912 # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes, followers approved by the designer (proofs/2026-12/bi-core-lc1-stemlines-2026-12-10.pdf): 9
-bend uni02B3 317,904 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 9.6
-bend uni02B4 513,708 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 8.6
-bend uni02B5 458,465 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 8.5
-bend uni02B7 711,663 # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
-bend uni02E1 347,700 # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): 9.8
+bend uni02B2 371,1002 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.6
+bend uni02B3 328,994 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.4
+bend uni02B4 515,812 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.6
+bend uni02B5 523,623 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.4
+bend uni02B7 696,770 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.5
+bend uni02E1 357,804 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.7
 bend uni03DE 1198,801 # 22.3
 bend uni03DE 275,576 # 60.5
 bend uni03DF.sc 146,420 # BI small caps gain 0.8 (TODO 3a): 50.2
@@ -194,32 +201,31 @@ bend uni04B6 617,919 # 12.2
 bend uni04B7.sc 452,667 # BI small caps gain 0.8 (TODO 3a): 9.9
 bend uni04BA 1036,515 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 bend uni04BB.sc 743,373 # BI small caps gain 0.8 (TODO 3a): 9.5
-bend uni1D43 684,958 # 2026-12-12 Phase 5 remaining Italic glyphs (Euro Option B, dollar, zero, trademark, uni2135) + Bold Italic uni2135 & uni0474 (proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf): 6
-bend uni1D44 223,742 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 6.9
-bend uni1D45 707,689 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 8.5
-bend uni1D48 695,689 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 13.4
-bend uni1D50 316,902 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 9.4
-bend uni1D51 315,909 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 6
-bend uni1D51 640,938 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 6
-bend uni1D57 337,663 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 9.6
-bend uni1D5A 1046,710 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 8.4
-bend uni1D63 15,-224 # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 8.3
-bend uni1D64 439,-434 # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 8
+bend uni1D41 470,884 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.9
+bend uni1D44 242,843 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.2
+bend uni1D45 691,793 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.3
+bend uni1D48 683,794 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 12.7
+bend uni1D50 328,993 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.3
+bend uni1D51 326,999 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.6
+bend uni1D51 758,942 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 10.6
+bend uni1D57 347,770 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.8
+bend uni1D5A 1009,813 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8
+bend uni1D63 27,-134 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.4
+bend uni1D64 422,-329 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.9
 bend uni1D6D 886,252 # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 21.2
 bend uni1D73 147,319 # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 4.4
-bend uni1D9B 304,923 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 7.2
-bend uni1DA5 189,714 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 10.1
-bend uni1DA8 361,913 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 6.2
-bend uni1DA9 280,465 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 7.8
-bend uni1DAC 316,902 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 9.6
-bend uni1DAE 315,904 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 9
-bend uni1DAF 317,904 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 8.7
-bend uni207F 317,904 # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes, followers approved by the designer (proofs/2026-12/bi-core-lc1-stemlines-2026-12-10.pdf): 9.2
-bend uni2090 407,-439 # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 7.2
-bend uni2097 48,-428 # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 10.5
-bend uni2098 15,-226 # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 9.4
-bend uni2099 15,-224 # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 7.9
-bend uni209C 37,-465 # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 10.2
+bend uni1D9B 320,1012 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.5
+bend uni1DA0 146,632 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.2
+bend uni1DA8 370,1002 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.4
+bend uni1DA9 296,585 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.8
+bend uni1DAC 330,993 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.9
+bend uni1DAF 329,994 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.8
+bend uni207F 336,994 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.8
+bend uni2090 392,-335 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.1
+bend uni2097 56,-324 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 9.2
+bend uni2098 26,-135 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.4
+bend uni2099 27,-134 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.8
+bend uni209C 46,-358 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 9.2
 bend uni20AB 872,252 # 10.4
 bend uni20BC 1124,714 # 9.3
 bend uni20BC 1422,717 # 6.7
@@ -233,7 +239,7 @@ bend uni2C73 201,373 # 9.2
 bend uni2C73 315,626 # 7.4
 bend uni2C73 403,212 # 8.9
 bend uni2C73 908,226 # 5.1
-bend uni2C7C 61,-216 # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 8
+bend uni2C7C 72,-126 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.2
 bend uniA78B 609,1210 # 12.8
 bend uniA78C 465,662 # 11
 bend uniA78C.sc 264,817 # BI small caps gain 0.8 (TODO 3a): 8.9
@@ -250,6 +256,16 @@ knee n.sc 989,876 # BI small caps gain 0.8 (TODO 3a): 5.6
 knee n.sc 992,886 # BI small caps gain 0.8 (TODO 3a): 13.3
 knee oneoldstyle 179,86 # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes, followers approved by the designer (proofs/2026-12/bi-core-lc1-stemlines-2026-12-10.pdf): 2.7
 knee thorn 492,1388 # 3.4
+knee u10784 221,695 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.8
+knee u10784 329,1104 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.3
+knee u10792 690,833 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 30.1
+knee u10792 691,837 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 18.4
+knee u10794 695,834 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.9
+knee u10796 318,1102 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.5
+knee u10796 786,1104 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.5
+knee u1079E 368,1467 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 14
+knee u107A5 568,444 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 10.8
+knee u107A6 527,1447 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7
 knee uni0199.sc 129,92 # BI small caps gain 0.8 (TODO 3a): 3.4
 knee uni0199.sc 678,123 # BI small caps gain 0.8 (TODO 3a): 5
 knee uni0280.sc 349,87 # BI small caps gain 0.8 (TODO 3a): 11 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 5.9
@@ -265,14 +281,20 @@ knee uni0497.sc 865,946 # BI small caps gain 0.8 (TODO 3a): 3.4
 knee uni0497.sc 917,105 # BI small caps gain 0.8 (TODO 3a): 10.8
 knee uni04B1.sc 485,936 # BI small caps gain 0.8 (TODO 3a): 4.6
 knee uni04B2 833,1248 # 2
-knee uni1D48 707,1409 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 45
-knee uni1D4F 356,1391 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 5.8
-knee uni1D4F 362,1410 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 21
-knee uni1DAB 187,586 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 6.8
-knee uni1DB0 348,1024 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 3.6
-knee uni1DB0 393,610 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 6.3
-knee uni2096 56,263 # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 3.2
-knee uni2096 63,282 # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 39.5
+knee uni1D34 439,1395 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.1
+knee uni1D37 694,738 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.5
+knee uni1D37 698,720 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 12.3
+knee uni1D42 387,1395 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.1
+knee uni1DA6 211,697 # Phase 11: add 63 cap/extIPA/turned-k glyphs; harmonize BoldItalic superiors/inferiors/modifiers to Regular band 642..1462; remake uni1DA6 in slanted frame: 3.6
+knee uni1DA6 319,1104 # Phase 11: add 63 cap/extIPA/turned-k glyphs; harmonize BoldItalic superiors/inferiors/modifiers to Regular band 642..1462; remake uni1DA6 in slanted frame: 2.3
+knee uni1DA6 480,1104 # Phase 11: add 63 cap/extIPA/turned-k glyphs; harmonize BoldItalic superiors/inferiors/modifiers to Regular band 642..1462; remake uni1DA6 in slanted frame: 2.4
+knee uni1DAB 378,692 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.5
+knee uni1DAB 487,1105 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 14.8
+knee uni1DB0 356,1106 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.6
+knee uni1DB0 397,720 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.3
+knee uni1DB0 653,1077 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 10.9
+knee uni1DB0 654,1082 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 12.5
+knee uni209A 42,-684 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.5
 knee x.sc 744,128 # BI small caps gain 0.8 (TODO 3a): 3.2
 knee y.sc 485,917 # BI small caps gain 0.8 (TODO 3a): 12.3
 knee y.sc 485,936 # BI small caps gain 0.8 (TODO 3a): 4.6
@@ -336,6 +358,20 @@ offset tbar 166,595 # 10.8
 offset tbar 403,595 # 10.8
 offset thorn.sc 393,268 # BI small caps gain 0.8 (TODO 3a): 8.4
 offset thorn.sc 521,722 # BI small caps gain 0.8 (TODO 3a): 6
+offset u10783 517,901 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.3
+offset u10784 429,890 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.6
+offset u10795 337,1294 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.2
+offset u10795 488,1294 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 9.5
+offset u10796 423,883 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.5
+offset u10796 568,883 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.2
+offset u10798 338,882 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.5
+offset u10798 497,884 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.9
+offset u1079B 260,983 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.3
+offset u1079E 338,756 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.4
+offset u1079E 389,944 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2
+offset u107A3 695,882 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.4
+offset u107AA 414,888 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.6
+offset u107AF 435,1105 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.2
 offset uni0198 609,614 # 10
 offset uni01A6 718,1028 # 6.3
 offset uni01AD 230,799 # 10.6
@@ -358,8 +394,8 @@ offset uni0280.sc 416,343 # BI small caps gain 0.8 (TODO 3a): 9.4 ; moved, 3a ba
 offset uni0284 186,410 # 4.6
 offset uni0284 431,410 # 3.6
 offset uni028D 750,213 # 8.7
-offset uni02B5 521,695 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 3.1
-offset uni02B6 448,829 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 3.9
+offset uni029E.sc 755,502 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.9
+offset uni02B6 453,926 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.4
 offset uni03CF 614,613 # 10.6
 offset uni03D7.sc 457,462 # BI small caps gain 0.8 (TODO 3a): 6.5
 offset uni03DD 284,213 # 6.1
@@ -410,10 +446,12 @@ offset uni0E3F 606,0 # 6
 offset uni0E3F 667,695 # 2.7
 offset uni0E3F 702,0 # 4.8
 offset uni0E3F 980,1355 # 4.3
-offset uni1D44 417,761 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 4
+offset uni1D2D 699,916 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6
+offset uni1D37 521,1000 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.8
+offset uni1D57 438,1105 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.2
 offset uni1D7D.sc 135,228 # BI small caps gain 0.8 (TODO 3a): 5
 offset uni1D7D.sc 381,228 # BI small caps gain 0.8 (TODO 3a): 6.2
-offset uni1DA7 267,828 # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1.9
+offset uni1DA7 284,925 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.2
 offset uni207C 706,885 # 2
 offset uni20A6 1035,834 # 9.2
 offset uni20A6 105,596 # 4.4
@@ -446,6 +484,11 @@ offset uni2C65.sc 653,337 # BI small caps gain 0.8 (TODO 3a): 10.3
 offset uni2C6D 1293,1294 # 6.8
 offset uni2C6F 728,895 # 11.9
 offset uni2C72 1038,953 # 4.2
+offset uniA7B0 1091,683 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 10
+offset uniA7F8 1063,1214 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3
+offset uniA7F8 541,1034 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.2
+offset uniA7F8 831,1034 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.3
+offset uniAB5E 224,890 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.1
 offset xi.sc 427,404 # BI small caps gain 0.8 (TODO 3a): 9.6
 offset xi.sc 746,404 # BI small caps gain 0.8 (TODO 3a): 8.7
 offset xi.sc 77,-48 # BI small caps gain 0.8 (TODO 3a): 4.5

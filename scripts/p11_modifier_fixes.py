@@ -87,7 +87,8 @@ def main():
             widen(f[name], moves)
     elif step == "remake":
         f = fonts.setdefault("BoldItalic", ufoLib2.Font.open("sources/MyiaDidot-BoldItalic.ufo"))
-        remake(f, "ᶹ", "ʋ", 0.5)
+        for ch, base in (("ᶹ", "ʋ"), ("ᶦ", "ɪ"), ("𐞨", "ɽ"), ("𐞄", "ʙ"), ("𐞩", "ɾ"), ("𐞖", "ʜ"), ("𐞪", "ʀ")):
+            remake(f, ch, base, 0.5)
     elif step == "fillet":
         import degenerate
         import stem_joins

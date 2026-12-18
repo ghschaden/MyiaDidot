@@ -26,6 +26,31 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 Phase 11: capital & extIPA modifiers, turned k, italic superior alignment
+  - Added 62 encoded glyphs (63 with uni029E.sc) across all four styles:
+    Myia_CapModifiers (25: ᴬᴭᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ; ᴯ ᴻ ᴽ await bases),
+    Myia_ExtIPA_Modifiers (35: U+10781–107B8 on bases Myia has), and
+    Myia_TurnedK (ʞ, Ʞ, plus ʞ.sc). cmap +62 (1,813). Winmetrics unchanged
+    (usWinAscent 2248, usWinDescent 946).
+  - Harmonized Italic and Bold Italic zerosuperior–ninesuperior (and all
+    derived inferiors, denominators, fractions, and superior modifiers) from
+    Old Standard's larger/lower band (523..1408) onto Regular's band
+    (642..1462) in make_italic.py (fit_superiors), scaled the 5 existing drawn
+    Italic superior figures and 4 drawn Bold Italic modifiers to match, and
+    removed the stale uni1DA4 coordinate from smooth_joins.py.
+  - Rebuilt all 60 new cap and extIPA modifiers in Bold from Bold's own final
+    letters (BOLD_REBUILD/BOLD_RECIPES, gain 0.4), gave u10794 a compact
+    rising hook with concave bridge on u10792 in Regular, Italic (NO_TRANSPLANT),
+    and Bold matching Bold Italic's rising hook, gave u107B7 explicit twin bars
+    in Bold (48 u gap) and Bold Italic (52 u gap; exempted explicit rebuild
+    contour splits in make_bold.py), added Bold Italic poly triangles for
+    u10781/u10782, and remade 7 Bold Italic modifiers (uni1DA6, uni1DB9, u10784,
+    u10796, u107A8, u107A9, u107AA) in the slanted frame at gain 0.5 (drawn-marked).
+  - Proof sheet: proofs/2026-12/p11-cap-extipa-turnedk-2026-12-18.pdf.
+    Shaping: Regular and Bold 0 of 2,698,187 HEAD strings changed; Italic
+    392,057 and Bold Italic 460,255 changed (all containing harmonized
+    superiors/inferiors/fractions/modifiers; 0 unexpected).
+
 2026-12-18 Release v0.900
   - Tagged v0.900 at 9cf7d5a22 and published the first public release on
     GitHub (MyiaDidot-0.900.zip with otf/, ttf/, webfonts/, specimen.pdf,
