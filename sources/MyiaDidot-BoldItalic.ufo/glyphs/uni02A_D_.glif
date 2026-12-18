@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni02AD" format="2">
+	<unicode hex="02AD"/>
+	<advance width="1161"/>
+	<outline>
+		<contour>
+			<point x="-80" y="0" type="line"/>
+			<point x="41" y="446" type="line"/>
+			<point x="967" y="446" type="line"/>
+			<point x="846" y="0" type="line"/>
+			<point x="662" y="0" type="line"/>
+			<point x="751" y="328" type="line"/>
+			<point x="192" y="328" type="line"/>
+			<point x="103" y="0" type="line"/>
+		</contour>
+		<contour>
+			<point x="190" y="992" type="line"/>
+			<point x="310" y="1434" type="line"/>
+			<point x="1236" y="1434" type="line"/>
+			<point x="1115" y="992" type="line"/>
+			<point x="932" y="992" type="line"/>
+			<point x="1022" y="1324" type="line"/>
+			<point x="463" y="1324" type="line"/>
+			<point x="373" y="992" type="line"/>
+		</contour>
+	</outline>
+	<anchor name="DotBelow" x="716" y="-20"/>
+	<anchor name="Bottom" x="721" y="0"/>
+	<anchor name="TopCap" x="1138" y="1580"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+			<key>org.myiadidot.italicSource</key>
+			<string>derived</string>
+		</dict>
+	</lib>
+</glyph>

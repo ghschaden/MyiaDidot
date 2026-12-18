@@ -136,10 +136,15 @@ bend uni0273 297,600 # 2026-12-13, n's own (n 297,600): 10.9
 bend uni0279 603,284 # 11.9
 bend uni027A 593,284 # 11.1
 bend uni027B 496,-110 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 11.1
+bend uni027C 300,600 # p11-ipa-extensions: 18.6
 bend uni027D 300,600 # 11.9
 bend uni027D.sc 300,-99 # BI small caps gain 0.8 (TODO 3a): 10.6
+bend uni027F 671,319 # p11-ipa-extensions: 22.4
 bend uni0284 311,900 # 7.8
 bend uni0284 562,900 # 4.9
+bend uni0285 559,-76 # p11-ipa-extensions: 24.2
+bend uni0286 450,80 # p11-ipa-extensions: 7.7
+bend uni0287 355,673 # p11-ipa-extensions: 15.5
 bend uni0288 211,-110 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 11.1
 bend uni0288.sc 517,-99 # BI small caps gain 0.8 (TODO 3a): 10.6
 bend uni028B 311,613 # 7
@@ -148,6 +153,23 @@ bend uni028B.sc 451,298 # BI small caps gain 0.8 (TODO 3a): 7.9
 bend uni028E 736,790 # 5.7
 bend uni0295 363,599 # 6.5
 bend uni029D 373,614 # 10.9
+bend uni02A3 898,252 # p11-ipa-extensions: 15.6
+bend uni02A4 888,252 # p11-ipa-extensions: 10.5
+bend uni02A5 898,252 # p11-ipa-extensions: 15.5
+bend uni02A6 320,214 # p11-ipa-extensions: 12.8
+bend uni02A7 321,214 # p11-ipa-extensions: 12.9
+bend uni02A9 1199,647 # p11-ipa-extensions: 4.9
+bend uni02A9 1376,499 # p11-ipa-extensions: 17.1
+bend uni02A9 657,596 # p11-ipa-extensions: 8.8
+bend uni02AA 342,270 # p11-ipa-extensions: 17.6
+bend uni02AB 342,280 # p11-ipa-extensions: 13.7
+bend uni02AC 200,449 # p11-ipa-extensions: 9.8
+bend uni02AC 275,156 # p11-ipa-extensions: 9.5
+bend uni02AC 423,1271 # p11-ipa-extensions: 9.8
+bend uni02AC 499,978 # p11-ipa-extensions: 9.1
+bend uni02AC 613,156 # p11-ipa-extensions: 7.2
+bend uni02AC 837,978 # p11-ipa-extensions: 7
+bend uni02AE 474,236 # p11-ipa-extensions: 13.5
 bend uni02B2 371,1002 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.6
 bend uni02B3 328,994 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.4
 bend uni02B4 515,812 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.6
@@ -288,6 +310,10 @@ knee u107A6 527,1447 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic supe
 knee uni0199.sc 129,92 # BI small caps gain 0.8 (TODO 3a): 3.4
 knee uni0199.sc 678,123 # BI small caps gain 0.8 (TODO 3a): 5
 knee uni0280.sc 349,87 # BI small caps gain 0.8 (TODO 3a): 11 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 5.9
+knee uni02A0 712,-355 # p11-ipa-extensions: 4.8
+knee uni02A3 937,1388 # p11-ipa-extensions: 2.8
+knee uni02A4 938,1427 # p11-ipa-extensions: 21.8
+knee uni02A5 937,1388 # p11-ipa-extensions: 2.8
 knee uni0436.sc 861,923 # BI small caps gain 0.8 (TODO 3a): 6.5
 knee uni0436.sc 865,946 # BI small caps gain 0.8 (TODO 3a): 3.4
 knee uni0436.sc 917,105 # BI small caps gain 0.8 (TODO 3a): 10.8
@@ -427,6 +453,8 @@ offset uni0284 186,410 # 4.6
 offset uni0284 431,410 # 3.6
 offset uni028D 750,213 # 8.7
 offset uni029E.sc 755,502 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.9
+offset uni02A6 205,799 # p11-ipa-extensions: 11.5
+offset uni02A7 369,7 # p11-ipa-extensions: 11.4
 offset uni02B6 453,926 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.4
 offset uni03CF 614,613 # 10.6
 offset uni03D7.sc 457,462 # BI small caps gain 0.8 (TODO 3a): 6.5

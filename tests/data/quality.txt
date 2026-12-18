@@ -102,15 +102,28 @@ uni0269.sc kink 1                # designed reviewed 2026-12-15 by the designer,
 uni0269.sc smooth 1              # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 464,175 2.5 degrees
 uni0269.sc stroke 1              # designed (as its base iota,uni0196) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 135 against 176 (0.77, lighter)
 uni0276 smooth 1                 # accepted 2026-11-09 ɶ ᴅ at the x-height from oe.sc d.sc (derive enlarge), accepted with the letters: docs/2026-11/ipa-oe-d-smallcaps-review-2026-11-09.md: 623,-7 2.3 degrees
+uni0277 base 1                   # candidate p11-ipa-extensions: 28% of omega kept (attach)
 uni027B smooth 1                 # designed Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-r2-2026-12-12.pdf): 474,48 2.3 degrees
 uni027D.sc kink 2                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 207,48 5.1 degrees; 588,-132 3.5 degrees
 uni027E base 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): reviewed 2026-11-04: ɾ a fishhook (r's stem and slab under f's hook, the stem above cut away; Italic stem made as heavy as r's), ᵳ from it: 54% of r kept (attach)
+uni027F base 1                   # candidate p11-ipa-extensions: 34% of p kept (attach)
+uni0285 base 1                   # candidate p11-ipa-extensions: 28% of uni0283 kept (attach)
 uni0288.sc kink 2                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-11-27: shown once the zero segment that hid it was mended (degenerate.py); for the glyph's own pass: 881,-132 3.5 degrees; 500,48 5.1 degrees
 uni028A kink 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 158,730 5.0 degrees
 uni028B zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +6 from 884
+uni0296 zone 1                   # candidate p11-ipa-extensions: bottom -28 from 0
+uni0297 stroke 1                 # candidate p11-ipa-extensions: lc 184 against 164 (1.12, darker)
 uni0298 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 207 against 182 (1.14, darker)
 uni0298 zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): bottom -28 from 0
+uni029A stroke 1                 # candidate p11-ipa-extensions: lc 182 against 164 (1.11, darker)
 uni029B step 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (as the Bold 2026-12-07): 2026-11-08 ʛ at the x-height, made from ɠ.sc as ɢ from g.sc: ɢ's own findings (G's spur, curl slant): 701,304 67 units aside
+uni02AC base 1                   # candidate p11-ipa-extensions: 4% of w kept (attach)
+uni02AC stroke 1                 # candidate p11-ipa-extensions: lc 143 against 164 (0.87, lighter)
+uni02AD base 1                   # candidate p11-ipa-extensions: 4% of H kept (attach)
+uni02AD stroke 1                 # candidate p11-ipa-extensions: lc 116 against 164 (0.71, lighter)
+uni02AE kink 1                   # candidate p11-ipa-extensions: 446,560 3.2 degrees
+uni02AF kink 1                   # candidate p11-ipa-extensions: 446,560 3.2 degrees
+uni02AF smooth 2                 # candidate p11-ipa-extensions: 1197,-414 2.1 degrees; 862,-210 2.3 degrees
 uni02B5 smooth 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 273
 uni02B7 step 4                   # designed reviewed 2026-12-15 by the designer, fine as it is (serif overhangs; the Bold's fused tops parted the same day): 2026-10-27 step check added (checks.py step): a candidate to review: 397,1113 69 units aside; 719,1113 67 units aside; 833,1113 60 units aside; 91,1113 69 units aside
 uni02B8 step 2                   # designed reviewed 2026-12-15 by the designer, fine as it is (serif overhangs; the Bold's fused tops parted the same day): 2026-10-27 step check added (checks.py step): a candidate to review: 91,1113 69 units aside; 438,1113 63 units aside

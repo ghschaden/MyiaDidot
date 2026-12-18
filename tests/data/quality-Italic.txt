@@ -145,14 +145,22 @@ uni0272 slant 1                  # designed reviewed 2026-12-15 by the designer,
 uni0272.sc stroke 1              # designed (as its base uni019D) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 121 against 178 (0.68, lighter)
 uni0274 stroke 1                 # designed (as its base n.sc) 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: lc 96 against 167 (0.57, lighter)
 uni0276 zone 1                   # accepted 2026-11-09 ɶ ᴅ at the x-height from oe.sc d.sc (derive enlarge), accepted with the letters: docs/2026-11/ipa-oe-d-smallcaps-review-2026-11-09.md: top +20 from 884
+uni0277 base 1                   # candidate p11-ipa-extensions: 53% of omega kept (attach)
+uni0277 kink 1                   # candidate p11-ipa-extensions: 1278,440 6.5 degrees
 uni0278 style 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-21 Italic reweighted and tightened: closer to the Regular's uni0278 (0.63) than to o (0.49)
 uni027B style 1                  # designed Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): closer to the Regular's uni027B (0.70) than to uni0279 (0.58)
+uni027C kink 4                   # candidate p11-ipa-extensions: 400,350 8.0 degrees; 286,-50 3.0 degrees; 111,-100 1.4 degrees; 235,355 2.1 degrees
 uni027E step 1                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 251,50 5
+uni027F base 1                   # candidate p11-ipa-extensions: 24% of p kept (attach)
+uni027F kink 2                   # candidate p11-ipa-extensions: 387,292 3.8 degrees; 401,376 5.0 degrees
 uni0280 extreme 1                # designed 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni0280.sc kink 2                # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 912,642 4.7 degrees; 613,-38 5.6 degrees
 uni0282 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): lc 123 against 183 (0.68, lighter)
 uni0283 kink 2                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 280,900 1.5 degrees; 286,920 1.6 degrees
 uni0284 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): lc 157 against 183 (0.86, lighter)
+uni0285 base 1                   # candidate p11-ipa-extensions: 27% of uni0283 kept (attach)
+uni0286 kink 2                   # candidate p11-ipa-extensions: 171,116 2.2 degrees; 178,140 1.0 degrees
+uni0287 zone 2                   # candidate p11-ipa-extensions: bottom -29 from -461; top +15 from 884
 uni0288 style 1                  # designed Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): closer to the Regular's uni0288 (0.76) than to t (0.63)
 uni0289.sc zone 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +3 from 1040
 uni028A zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top -21 from 884
@@ -165,6 +173,13 @@ uni0290 stroke 1                 # designed approved by the designer 2026-12-15 
 uni0291 stroke 1                 # designed (as its base z) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 63 against 183 (0.35, lighter)
 uni0292 slant 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-21 Italic reweighted and tightened: 17.2 degrees, not 15.2
 uni0292 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 109 against 183 (0.60, lighter)
+uni0293 kink 1                   # candidate p11-ipa-extensions: 480,706 3.9 degrees
+uni0293 slant 1                  # candidate p11-ipa-extensions: 17.2 degrees, not 15.2
+uni0293 stroke 1                 # candidate p11-ipa-extensions: lc 108 against 167 (0.64, lighter)
+uni0296 zone 1                   # candidate p11-ipa-extensions: bottom -28 from 0
+uni0297 base 1                   # candidate p11-ipa-extensions: 48% of c kept (attach)
+uni0297 kink 3                   # candidate p11-ipa-extensions: -25,20 7.6 degrees; 99,474 3.1 degrees; 148,25 4.2 degrees
+uni0297 smooth 1                 # candidate p11-ipa-extensions: 269,470 2.6 degrees
 uni0298 zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni029B kink 1                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 938,872 7.6 degrees; 927,778 1.3 degrees
 uni029B smooth 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 737,63 3.7 degrees
@@ -172,6 +187,24 @@ uni029D stroke 1                 # designed approved by the designer 2026-12-15 
 uni029D.sc step 1                # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 571,7 66 units aside
 uni029D.sc zone 1                # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): top +4 from 1040
 uni029E zone 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: top +15 from 884
+uni02A0 kink 2                   # candidate p11-ipa-extensions: 770,860 2.2 degrees; 815,1000 2.9 degrees
+uni02A3 kink 1                   # candidate p11-ipa-extensions: 1039,112 2.6 degrees
+uni02A4 kink 1                   # candidate p11-ipa-extensions: 1240,706 3.9 degrees
+uni02A5 kink 2                   # candidate p11-ipa-extensions: 1056,175 1.1 degrees; 1039,112 2.2 degrees
+uni02A5 stroke 1                 # candidate p11-ipa-extensions: lc 190 against 171 (1.11, darker)
+uni02A7 kink 1                   # candidate p11-ipa-extensions: 600,900 1.7 degrees
+uni02A7 smooth 1                 # candidate p11-ipa-extensions: 434,290 2.1 degrees
+uni02A7 style 1                  # candidate p11-ipa-extensions: closer to the Regular's uni02A7 (0.59) than to its same-style attachment recipe (0.48)
+uni02A9 kink 1                   # candidate p11-ipa-extensions: 628,860 7.8 degrees
+uni02AB kink 1                   # candidate p11-ipa-extensions: 505,112 2.6 degrees
+uni02AC base 1                   # candidate p11-ipa-extensions: 3% of w kept (attach)
+uni02AC stroke 1                 # candidate p11-ipa-extensions: lc 133 against 167 (0.79, lighter)
+uni02AD base 1                   # candidate p11-ipa-extensions: 3% of H kept (attach)
+uni02AD stroke 1                 # candidate p11-ipa-extensions: lc 110 against 167 (0.66, lighter)
+uni02AD style 1                  # candidate p11-ipa-extensions: closer to the Regular's uni02AD (0.82) than to H (0.20)
+uni02AE kink 2                   # candidate p11-ipa-extensions: 268,384 3.2 degrees; 304,480 7.2 degrees
+uni02AF kink 6                   # candidate p11-ipa-extensions: 779,-210 3.0 degrees; 738,-331 3.1 degrees; 609,-175 3.4 degrees; 651,-50 2.6 degrees; 268,384 3.2 degrees; 304,480 7.2 degrees
+uni02AF smooth 1                 # candidate p11-ipa-extensions: 882,-414 2.7 degrees
 uni0359 kink 2                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): -589,-247 4.8 degrees; -471,-417 1.3 degrees
 uni03D7 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 131 against 183 (0.72, lighter)
 uni03DB stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 64 against 183 (0.35, lighter)

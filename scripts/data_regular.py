@@ -9,7 +9,15 @@ modules, italic_geometry and the standard library
 """
 
 
-from recipe_bands import didot_palatal_poly, didot_retroflex_poly, palatal_tail, retroflex_tail
+from recipe_bands import (
+    didot_esh_curl_pieces,
+    didot_fishhook_top,
+    didot_omega_cap,
+    didot_palatal_poly,
+    didot_retroflex_poly,
+    palatal_tail,
+    retroflex_tail,
+)
 
 BIG = 10000
 # parts of f and ȷ used as hooks by "attach"
@@ -1039,6 +1047,82 @@ RECIPES = [
     ("ᶎ.sc", "attach", "z.sc", ("s", [], [("poly", didot_palatal_poly(808, 918, 100, 0, 420, sx=0.72), (0, 0), (1, 1, 0, 0))])),
     ("ᶪ", "superior", "ᶅ", None),
     ("ᶵ", "superior", "ƫ", None),
+    # Phase 11 IPA Extensions (U+0250-02AF remaining 24 + Ʇ U+A7B1 + ʇ.sc; 2026-12-18)
+    ("ʇ", "turn", "t", "x"),
+    ("Ʇ", "turn", "T", "c"),
+    ("ʇ.sc", "turn", "t.sc", "s"),
+    ("ʖ", "turn", "ʕ", "c"),
+    ("ʚ", "mirror", "ɞ", None),
+    ("ʠ", "hook", "q", ("x", "up-right", "last", 800, 0, 200)),
+    ("ɼ", "attach", "r", ("x", [(-BIG, -BIG, BIG, 150)],
+                          [("p", (-BIG, -BIG, 600, -100), (210, 0), (1, 1, 226, 0)),
+                           ("rect", (226, -150, 390, 200), (0, 0), (1, 1, 0, 0))])),
+    ("ɿ", "attach", "p", ("x", [(-BIG, -100, BIG, BIG)],
+                          [("rect", (210, -150, 374, 318), (0, 0), (1, 1, 0, 0)),
+                           ("f", (-BIG, 920, BIG, BIG), (394, 1512), (-1, 1, 210, 900))], 660)),
+    ("ʅ", "attach", "uni0283", ("x", [(-BIG, -BIG, BIG, BIG)],
+                                [("uni0283", (-BIG, 884, BIG, BIG), (411, 1512), (-1, 1, 490, 900)),
+                                 ("uni0283", (-BIG, -BIG, BIG, 280), (411, 0), (-1, 1, 490, 0))], 1060)),
+    ("ʗ", "attach", "c", ("x", [(-BIG, -BIG, BIG, 430)],
+                          [("c", (-BIG, -BIG, BIG, 432), (0, 0), (1, 1, 0, -596)),
+                           ("rect", (96, -168, 280.5, 434), (0, 0), (1, 1, 0, 0))])),
+    ("ɷ", "attach", "omega", ("x", [(-BIG, 440, 460, BIG), (643, -BIG, BIG, BIG), (-BIG, 680, BIG, BIG)],
+                              [("omega", (-BIG, -BIG, 645, 445), (643, 0), (-1, 1, 643, 0)),
+                               ("omega", (460, 440, 645, 680), (643, 0), (-1, 1, 643, 0)),
+                               ("poly", didot_omega_cap(92.3, 242.9, 1043.1, 1193.7, 440, 900, 48),
+                                (0, 0), (1, 1, 0, 0))], 1286)),
+    ("ʆ", "attach", "uni0283", ("x", [(-BIG, -BIG, BIG, -80)],
+                                didot_esh_curl_pieces(247, 411, -80, y_bot=-328, y_top=40, rx_left=240,
+                                                      x_exit_dx=175, y_exit=-330, hair=54, t_left=110, t_exit=96), 800)),
+    ("ʓ", "attach", "uni0292", ("x", [(-BIG, -450, 580, 120)],
+                                [("curl", {"at": ("pt", 580, -396, 76), "dir": 180, "turn": "cw",
+                                           "r": (175, 145), "sweep": 185, "ball": 0, "t": (110, 56)},
+                                  (0, 0), (1, 1, 0, 0)),
+                                 ("curl", {"at": ("pt", 580, -106, 56), "dir": 0, "turn": "cw",
+                                           "r": (350, 430), "sweep": 88, "ball": 0, "t": (110, 56), "lead": 10},
+                                  (0, 0), (1, 1, 0, 0))])),
+    ("ʮ", "attach", "uni0265", ("x", [(-BIG, 560, 540, BIG)],
+                                [("poly", didot_fishhook_top(202, 366, 560, 900, sx=0.80),
+                                  (0, 0), (1, 1, 0, 0))])),
+    ("ʯ", "attach", "ʮ", ("x", [(640, -BIG, BIG, -210)],
+                          [("poly", didot_retroflex_poly(882, 1046, -50, -220, 392, sx=0.92),
+                            (0, 0), (1, 1, 0, 0))], 1400)),
+    ("ʬ", "attach", "w", ("x", [(-BIG, -BIG, BIG, BIG)],
+                          [("uni02B7", (-BIG, -BIG, BIG, BIG), (22, 641), (1.20, 1.20, 80, 0)),
+                           ("uni02B7", (-BIG, -BIG, BIG, BIG), (22, 1149), (1.20, 1.20, 80, 1434))], 1134)),
+    ("ʭ", "attach", "H", ("c", [(-BIG, -BIG, BIG, BIG)],
+                          [("rect", (90, 338, 950, 434), (0, 0), (1, 1, 0, 0)),
+                           ("rect", (90, 0, 206, 342), (0, 0), (1, 1, 0, 0)),
+                           ("rect", (834, 0, 950, 342), (0, 0), (1, 1, 0, 0)),
+                           ("rect", (90, 1338, 950, 1434), (0, 0), (1, 1, 0, 0)),
+                           ("rect", (90, 1000, 206, 1342), (0, 0), (1, 1, 0, 0)),
+                           ("rect", (834, 1000, 950, 1342), (0, 0), (1, 1, 0, 0))], 1040)),
+    ("ʣ", "attach", "d", ("x", [(930, -BIG, BIG, 100)],
+                          [("z", (-BIG, -BIG, BIG, BIG), (104, 0), (1, 1, 895, 0))], 895 + 830)),
+    ("ʤ", "attach", "d", ("x", [(930, -BIG, BIG, 100)],
+                          [("uni0292", (-BIG, -BIG, BIG, BIG), (248, 0), (1, 1, 875, 0))], 875 + 862)),
+    ("ʥ", "attach", "d", ("x", [(930, -BIG, BIG, 100)],
+                          [("uni0291", (-BIG, -BIG, BIG, BIG), (104, 0), (1, 1, 895, 0))], 895 + 771)),
+    ("ʦ", "attach", "t", ("x", [(600, -BIG, BIG, 300)],
+                          [("s", (-BIG, -BIG, BIG, BIG), (126, 0), (1, 1, 588, 0))], 588 + 714)),
+    ("ʧ", "attach", "t", ("x", [],
+                          [("uni0283", (-BIG, -BIG, BIG, BIG), (247, 0), (1, 1, 625, 0)),
+                           ("rect", (540, 836, 660, 884), (0, 0), (1, 1, 0, 0))], 625 + 504)),
+    ("ʨ", "attach", "t", ("x", [],
+                          [("c", (-BIG, -BIG, 595, BIG), (96, 0), (1, 1, 625, 0)),
+                           ("c", (590, 400, BIG, BIG), (96, 0), (1, 1, 625, 0)),
+                           ("curl", {"at": ("pt", 625 + 600 - 96, 18, 56), "dir": 0, "turn": "ccw",
+                                     "r": (120, 150), "sweep": 270, "ball": 40, "t": (110, 56), "lead": 8},
+                            (0, 0), (1, 1, 0, 0)),
+                           ("line", ((625 + 480 - 96, 200), (625 + 480 - 96, -330), 110),
+                            (0, 0), (1, 1, 0, 0))], 625 + 773)),
+    ("ʩ", "attach", "f", ("x", [(394, -BIG, BIG, 100)],
+                          [("eng", (-BIG, -BIG, BIG, BIG), (226, 0), (1, 1, 730, 0)),
+                           ("rect", (540, 836, 750, 884), (0, 0), (1, 1, 0, 0))], 730 + 868)),
+    ("ʪ", "attach", "l", ("x", [(475, -BIG, BIG, 100)],
+                          [("s", (-BIG, -BIG, BIG, BIG), (126, 0), (1, 1, 455, 0))], 455 + 714)),
+    ("ʫ", "attach", "l", ("x", [(384, -BIG, BIG, 100)],
+                          [("z", (-BIG, -BIG, BIG, BIG), (104, 0), (1, 1, 355, 0))], 355 + 830)),
 ]
 
 # sidebearing changes (left, right) after the recipe, where what it added
@@ -1070,6 +1154,8 @@ SPACING = {
     "ᶕ": (0, -260), "ᶖ": (0, -255), "ᶙ": (0, -255),
     # Phase 11 palatal hooks (2026-12-18): tighten ƫ after cutting t's exit tail
     "ƫ": (0, -80), "ᶃ": (0, -50),
+    # Phase 11 IPA Extensions (2026-12-18)
+    "ʠ": (0, -250), "ɿ": (290, 0), "ʮ": (100, 0), "ʯ": (0, -140),
 }
 
 # letters made from a wider base whose bowl, left of the last stem, is

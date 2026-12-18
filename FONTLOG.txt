@@ -26,6 +26,37 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 Phase 11: add remaining IPA Extensions (25 encoded + 1 .sc)
+  - Add coverage set `Myia_IPAExtensions` across all four styles (2,655 glyphs
+    per style; cmap +25 to 1,960; 0 existing `.glif` files modified; 0 stale
+    drawn glyphs), completing IPA Extensions (`U+0250–02AF`) at 96/96 (100%):
+    - 15 singles & percussives: `ɷ ɼ ɿ ʅ ʆ ʇ ʓ ʖ ʗ ʚ ʠ ʬ ʭ ʮ ʯ`
+      (`U+0277`, `U+027C`, `U+027F`, `U+0285–0287`, `U+0293`, `U+0296–0297`,
+      `U+029A`, `U+02A0`, `U+02AC–02AF`)
+    - 9 IPA digraphs: `ʣ ʤ ʥ ʦ ʧ ʨ ʩ ʪ ʫ` (`U+02A3–02AB`)
+    - `Ʇ` (`U+A7B1`, Latin Extended-D, Unicode uppercase counterpart of `ʇ`,
+      satisfying `fontbakery` `case_mapping`) plus matching small cap `ʇ.sc`
+      (`uni0287.sc`, mapped in `smcp`/`c2sc` across all four styles so
+      `styles-agree` stays at 0 findings).
+  - Shared helpers in `scripts/recipe_bands.py`: `didot_omega_cap` (smooth
+    Didot hairline arch closing `ω` into `ɷ` at each style's wall thickness),
+    `didot_fishhook_top` (vertical-mirror Didot teardrop top-left fishhook for
+    `ʮ`/`ʯ` with straight left arms), and `didot_esh_curl_pieces` /
+    `didot_esh_curl_stroke` (live `Stroke`-measured bottom curl loop for `ʆ`).
+  - Style-native recipes in `scripts/data_{regular,italic,bold,bold_italic}.py`:
+    ruler-straight descender stems on `ɼ` (cutting Italic/BI `r` at `y = 350`
+    above its baseline pinch with uncut `p` foot serif, and relative-shifted
+    `p` slices in Bold), `ɗ`'s tapered top-right hook grafted onto uncut `q`
+    for Italic/BI `ʠ`, touching baseline serif joins for Regular/Bold digraphs,
+    and flowing calligraphic cursive joins for Italic/BI digraphs.
+  - Added `\uni02AA \uni02AB \uni02AC \uni02AD` (`ʪ ʫ ʬ ʭ`) to `@ShortFBefore`
+    in all four `features.fea` files (`test_f_short.py` passes).
+  - Designer review proof: `proofs/2026-12/p11-ipa-extensions-2026-12-18.pdf`
+    (3 pages, all four styles vs. Charis SIL).
+  - Updated test baselines (`tests/data/*`: `cmap.txt` 1,935 -> 1,960;
+    `styles-agree*.txt` 0 findings; `shaping-digest*.txt` 3,336,453 ->
+    3,428,703 with 0 diffs on existing strings).
+
 2026-12-18 Phase 11: add Phonetic Ext Supplement palatal hooks (19 encoded + 1 .sc)
   - Add coverage set `Myia_PalatalHooks` across all four styles (2,629 glyphs
     per style; cmap +19 to 1,935; 0 existing `.glif` files modified; 0 stale

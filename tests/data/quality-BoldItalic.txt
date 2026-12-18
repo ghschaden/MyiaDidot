@@ -179,11 +179,20 @@ uni0272 slant 1                  # designed (judged with its family, FONTLOG 202
 uni0272.sc stroke 1              # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 143 against 282 (0.51, lighter)
 uni0274 stroke 1                 # designed (as the Italic's line) 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: lc 144 against 269 (0.53, lighter)
 uni0276 zone 1                   # accepted 2026-11-09 ɶ ᴅ at the x-height from oe.sc d.sc (derive enlarge), accepted with the letters: docs/2026-11/ipa-oe-d-smallcaps-review-2026-11-09.md: top +20 from 884
+uni0277 kink 2                   # candidate p11-ipa-extensions: 1400,440 6.5 degrees; 331,440 6.6 degrees
 uni0278 base 1                   # designed approved 2026-10-25: bowl 5% wider with equal inner/outer expansion, smoothed counters; 45% exact/covered overlap with unexpanded o
 uni0278 style 1                  # designed approved 2026-10-25: o plus lighter through-stem and wider counters; whole silhouette closer to roman phi (0.72) than o (0.46)
+uni027C kink 4                   # candidate p11-ipa-extensions: 481,350 6.3 degrees; 368,-50 2.8 degrees; 98,-100 1.6 degrees; 222,355 2.4 degrees
 uni027E step 2                   # designed (as the Italic's line) 2026-12-09: ɾ ᵳ right foot serif (the step check flags a serif top as the left one; ᵳ's stem bend moved 141,319 4.1 to 140,319 5.8 by rounding), ɾ drawn, not emboldened whole: 353,57 55 units aside; 1
+uni027F base 1                   # candidate p11-ipa-extensions: 26% of p kept (attach)
+uni027F kink 1                   # candidate p11-ipa-extensions: 386,279 4.4 degrees
+uni027F stem 1                   # candidate p11-ipa-extensions: at -126 274 against p's 257
 uni0282 stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 184 against 279 (0.66, lighter)
 uni0283 kink 2                   # designed (as the Italic's line) derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 257,895 1.4 degrees; 263,915 2.2 degrees
+uni0285 base 1                   # candidate p11-ipa-extensions: 27% of uni0283 kept (attach)
+uni0285 kink 1                   # candidate p11-ipa-extensions: 437,452 1.1 degrees
+uni0286 kink 2                   # candidate p11-ipa-extensions: 405,895 4.0 degrees; 412,915 4.8 degrees
+uni0287 zone 2                   # candidate p11-ipa-extensions: bottom -28 from -462; top +15 from 884
 uni0289 slant 1                  # designed (as its base u) the Italic's b-z redrawn, f's hook, followers (2026-11-11): 19.0 degrees, not 15.2
 uni0289.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +3 from 1040
 uni028A zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top -21 from 884
@@ -201,6 +210,12 @@ uni0291 stroke 1                 # designed (as the Italic's line) stroke weight
 uni0292 slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-21 Italic reweighted and tightened: 17.3 degrees, not 15.2
 uni0292 stroke 1                 # designed (judged with its family, FONTLOG 2026-12-10) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 144 against 279 (0.52, lighter)
 uni0292 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: top +10 from 884
+uni0293 slant 1                  # candidate p11-ipa-extensions: 17.3 degrees, not 15.2
+uni0293 stroke 1                 # candidate p11-ipa-extensions: lc 88 against 269 (0.33, lighter)
+uni0293 zone 1                   # candidate p11-ipa-extensions: top +10 from 884
+uni0296 zone 1                   # candidate p11-ipa-extensions: bottom -28 from 0
+uni0297 base 1                   # candidate p11-ipa-extensions: 60% of c kept (attach)
+uni0297 kink 1                   # candidate p11-ipa-extensions: 234,10 3.6 degrees
 uni0298 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni029D step 2                   # designed reviewed 2026-11-04: ʝ's crossbar end, designed: -204,-397 64 units aside; -273,-377 47 units aside
 uni029D stroke 1                 # designed (as the Italic's line) 2026-10-28: whole arcs faired in the Bold Italic (fair_arcs); round_smoothly moves both handles: lc 242 against 269 (0.90, lighter)
@@ -208,6 +223,37 @@ uni029D.sc kink 1                # designed 2026-11-30 family 4 (recipe_bands.Ru
 uni029D.sc wobble 1              # designed (judged with its family, FONTLOG 2026-12-10) BI small caps gain 0.8 (TODO 3a): 1 against 0: 370,247 7 degrees
 uni029D.sc zone 1                # designed (as the Italic's line) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040
 uni029E zone 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: top +15 from 884
+uni02A0 kink 2                   # candidate p11-ipa-extensions: 787,854 3.4 degrees; 827,996 6.9 degrees
+uni02A3 smooth 1                 # candidate p11-ipa-extensions: 937,1388 2.8 degrees
+uni02A3 wobble 1                 # candidate p11-ipa-extensions: 5 against 1: 838,71 25 degrees; 857,156 29 degrees; 884,64 197 degrees; 1062,135 140 degrees; 1068,356 15 degrees
+uni02A4 step 1                   # candidate p11-ipa-extensions: 1024,515 65 units aside
+uni02A4 wobble 1                 # candidate p11-ipa-extensions: 1 against 0: 833,65 4 degrees
+uni02A5 smooth 1                 # candidate p11-ipa-extensions: 937,1388 2.8 degrees
+uni02A5 wobble 1                 # candidate p11-ipa-extensions: 4 against 1: 837,65 9 degrees; 886,67 180 degrees; 1061,136 140 degrees; 1068,356 15 degrees
+uni02A6 stem 1                   # candidate p11-ipa-extensions: at 332 273 against t's 251
+uni02A6 wobble 1                 # candidate p11-ipa-extensions: 3 against 2: 66,198 4 degrees; 310,184 15 degrees; 316,198 4 degrees
+uni02A7 kink 1                   # candidate p11-ipa-extensions: 599,896 1.7 degrees
+uni02A7 stem 1                   # candidate p11-ipa-extensions: at 332 271 against t's 251
+uni02A7 wobble 1                 # candidate p11-ipa-extensions: 3 against 0: 70,259 5 degrees; 304,168 9 degrees; 310,181 5 degrees
+uni02A8 smooth 2                 # candidate p11-ipa-extensions: 958,719 2.3 degrees; 930,829 2.9 degrees
+uni02A8 stem 1                   # candidate p11-ipa-extensions: at 680 276 against t's 253
+uni02A8 wobble 1                 # candidate p11-ipa-extensions: 6 against 2: 272,112 3 degrees; 820,75 61 degrees; 835,146 10 degrees; 843,173 5 degrees; 849,197 6 degrees; 952,713 37 degrees
+uni02A9 smooth 1                 # candidate p11-ipa-extensions: 1113,849 2.1 degrees
+uni02A9 wobble 1                 # candidate p11-ipa-extensions: 1 against 0: 695,711 23 degrees
+uni02AA kink 1                   # candidate p11-ipa-extensions: 101,63 3.8 degrees
+uni02AA stem 1                   # candidate p11-ipa-extensions: at 740 274 against l's 252
+uni02AA wobble 1                 # candidate p11-ipa-extensions: 1 against 0: 74,286 3 degrees
+uni02AB smooth 1                 # candidate p11-ipa-extensions: 93,80 2.7 degrees
+uni02AB stem 1                   # candidate p11-ipa-extensions: at 740 271 against l's 252
+uni02AB wobble 1                 # candidate p11-ipa-extensions: 7 against 1: 70,196 6 degrees; 290,135 4 degrees; 404,207 18 degrees; 497,368 15 degrees; 498,136 139 degrees; 505,372 12 degrees; 542,390 10 degrees
+uni02AC base 1                   # candidate p11-ipa-extensions: 2% of w kept (attach)
+uni02AC stroke 1                 # candidate p11-ipa-extensions: lc 205 against 269 (0.76, lighter)
+uni02AD base 1                   # candidate p11-ipa-extensions: 4% of H kept (attach)
+uni02AD stroke 1                 # candidate p11-ipa-extensions: lc 184 against 269 (0.68, lighter)
+uni02AD style 1                  # candidate p11-ipa-extensions: closer to the Regular's uni02AD (0.72) than to H (0.28)
+uni02AE kink 2                   # candidate p11-ipa-extensions: 268,386 3.9 degrees; 303,480 7.5 degrees
+uni02AE smooth 1                 # candidate p11-ipa-extensions: 335,620 2.1 degrees
+uni02AF kink 3                   # candidate p11-ipa-extensions: 917,-149 3.2 degrees; 686,-47 2.7 degrees; 307,503 8.0 degrees
 uni02B0 smooth 2                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 385,1448 3.2 degrees; 590,1022 2.1 degrees
 uni02B0 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) the Italic's b-z redrawn, f's hook, followers (2026-11-11): 4 against 0: 473,707 7 degrees; 583,968 10 degrees; 590,987 29 degrees; 595,1028 8 degrees
 uni02B1 kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 287

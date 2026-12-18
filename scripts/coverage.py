@@ -44,6 +44,7 @@ TARGET = [
     "Myia_PhoneticExtSingles",
     "Myia_RetroflexHooks",
     "Myia_PalatalHooks",
+    "Myia_IPAExtensions",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -73,6 +74,9 @@ OWN_SETS = {
     # Phonetic Extensions Supplement palatal hooks (U+1D80-1D8E, U+1DAA, U+1DB5)
     # plus ƫ (U+01AB, base of ᶵ) and Ᶎ (U+A7C6, uppercase of ᶎ; 2026-12-18)
     "Myia_PalatalHooks": "ƫᶀᶁᶂᶃᶄᶅᶆᶇᶈᶉᶊᶋᶌᶍᶎᶪᶵꟆ",
+    # Remaining IPA Extensions (U+0250-02AF, 24 glyphs) plus Ʇ (U+A7B1,
+    # uppercase of ʇ; 2026-12-18)
+    "Myia_IPAExtensions": "ɷɼɿʅʆʇꞱʓʖʗʚʠʬʭʮʯʣʤʥʦʧʨʩʪʫ",
 }
 
 

@@ -604,6 +604,138 @@ def palatal_tail(x, y, t, w_stem=105, rx_in=65, ry_in=68, y_bot=-420,
     return ("x", list(cuts), pieces) if width is None else ("x", list(cuts), pieces, width)
 
 
+def didot_omega_cap(x_lo, x_li, x_ri, x_ro, y_base=440, y_top=900, hair=48, overlap=8):
+    """Smooth Didot top arch closing ω into ɷ (U+0277): outer and inner cubic
+    half-ellipses leave vertically at (x_lo, x_li, x_ri, x_ro) so they join ω's
+    walls with 0 step and 0 kink, tapering smoothly to hairline `hair` at y_top."""
+    k = 0.5523
+    yb = round(y_base - overlap, 1)
+    xmo = round((x_lo + x_ro) / 2, 1)
+    xmi = round((x_li + x_ri) / 2, 1)
+    rxo = (x_ro - x_lo) / 2
+    rxi = (x_ri - x_li) / 2
+    ryo = y_top - y_base
+    yi_top = y_top - hair
+    ryi = yi_top - y_base
+    return [
+        (round(x_lo, 1), yb),
+        (round(x_lo, 1), round(y_base, 1)),
+        ((round(x_lo, 1), round(y_base + k * ryo, 1)),
+         (round(xmo - k * rxo, 1), round(y_top, 1)),
+         (xmo, round(y_top, 1))),
+        ((round(xmo + k * rxo, 1), round(y_top, 1)),
+         (round(x_ro, 1), round(y_base + k * ryo, 1)),
+         (round(x_ro, 1), round(y_base, 1))),
+        (round(x_ro, 1), yb),
+        (round(x_ri, 1), yb),
+        (round(x_ri, 1), round(y_base, 1)),
+        ((round(x_ri, 1), round(y_base + k * ryi, 1)),
+         (round(xmi + k * rxi, 1), round(yi_top, 1)),
+         (xmi, round(yi_top, 1))),
+        ((round(xmi - k * rxi, 1), round(yi_top, 1)),
+         (round(x_li, 1), round(y_base + k * ryi, 1)),
+         (round(x_li, 1), round(y_base, 1))),
+        (round(x_li, 1), yb),
+    ]
+
+
+def didot_fishhook_top(l, r, y_bot, y_top, sx=0.80, bold=False, overlap=40):
+    """Top-left Didot fishhook rising straight out of stem [l, r] at y_bot up to
+    y_top (vertical mirror of didot_palatal_poly): straight vertical stem at bottom,
+    smooth taper into a Didot teardrop ball curling left at top."""
+    depth = y_top - y_bot
+    raw = didot_palatal_poly(l, r, y_top=depth + overlap, y_base=depth, depth=depth, sx=sx, bold=bold)
+
+    def flip(pt):
+        return (pt[0], round(y_top - pt[1], 1))
+
+    out = []
+    for item in raw:
+        if isinstance(item[0], tuple):
+            out.append((flip(item[0]), flip(item[1]), flip(item[2])))
+        else:
+            out.append(flip(item))
+    return out
+
+
+def didot_esh_curl_pieces(l, r, y_join, y_bot=-328, y_top=40, rx_left=240,
+                          x_exit_dx=175, y_exit=-330, hair=54, t_left=110,
+                          t_exit=96, overlap=60):
+    """Smooth Didot bottom loop + crossing tail for ʆ (U+0286): leaves stem
+    [l, r] vertically at y_join with exact stem width (0 step), tapers around
+    an open loop and crosses back through the stem into a tapered exit tail."""
+    k = 0.5523
+    x_bot = round(l - rx_left * 0.48, 1)
+    x_lo = round(l - rx_left, 1)
+    x_li = round(x_lo + t_left, 1)
+    ym = round((y_bot + y_top) / 2, 1)
+    x_top = round((x_lo + r) / 2 - 10, 1)
+    ry_b = y_join - y_bot
+    ry_bi = y_join - (y_bot + hair)
+    ry_lo_b = ym - y_bot
+    ry_lo_t = y_top - ym
+    ry_li_b = ym - (y_bot + hair)
+    ry_li_t = (y_top - hair) - ym
+    y_st = round(y_join + overlap, 1)
+
+    p_loop = [
+        (round(l, 1), y_st),
+        (round(r, 1), y_st),
+        (round(r, 1), round(y_join, 1)),
+        ((round(r, 1), round(y_join - k * ry_b, 1)),
+         (round(x_bot + k * (r - x_bot), 1), round(y_bot, 1)),
+         (x_bot, round(y_bot, 1))),
+        ((round(x_bot - k * (x_bot - x_lo), 1), round(y_bot, 1)),
+         (x_lo, round(ym - k * ry_lo_b, 1)),
+         (x_lo, ym)),
+        ((x_lo, round(ym + k * ry_lo_t, 1)),
+         (round(x_top - k * (x_top - x_lo), 1), round(y_top, 1)),
+         (x_top, round(y_top, 1))),
+        (round(x_top + 6, 1), round(y_top, 1)),
+        (round(x_top + 6, 1), round(y_top - hair, 1)),
+        (x_top, round(y_top - hair, 1)),
+        ((round(x_top - k * (x_top - x_li), 1), round(y_top - hair, 1)),
+         (x_li, round(ym + k * ry_li_t, 1)),
+         (x_li, ym)),
+        ((x_li, round(ym - k * ry_li_b, 1)),
+         (round(x_bot - k * (x_bot - x_li), 1), round(y_bot + hair, 1)),
+         (x_bot, round(y_bot + hair, 1))),
+        ((round(x_bot + k * (l - x_bot), 1), round(y_bot + hair, 1)),
+         (round(l, 1), round(y_join - k * ry_bi, 1)),
+         (round(l, 1), round(y_join, 1))),
+    ]
+    x_ex_o = round(r + x_exit_dx, 1)
+    x_ex_i = round(x_ex_o - t_exit, 1)
+    dx_o = x_ex_o - x_top
+    dy_o = y_top - y_exit
+    dx_i = x_ex_i - x_top
+    dy_i = (y_top - hair) - y_exit
+    p_exit = [
+        (round(x_top - 4, 1), round(y_top, 1)),
+        (x_top, round(y_top, 1)),
+        ((round(x_top + k * dx_o, 1), round(y_top, 1)),
+         (x_ex_o, round(y_exit + k * dy_o, 1)),
+         (x_ex_o, round(y_exit, 1))),
+        (x_ex_i, round(y_exit, 1)),
+        ((x_ex_i, round(y_exit + k * dy_i, 1)),
+         (round(x_top + k * dx_i, 1), round(y_top - hair, 1)),
+         (x_top, round(y_top - hair, 1))),
+        (round(x_top - 4, 1), round(y_top - hair, 1)),
+    ]
+    return [("poly", p_loop, (0, 0), (1, 1, 0, 0)),
+            ("poly", p_exit, (0, 0), (1, 1, 0, 0))]
+
+
+def didot_esh_curl_stroke(y_join=80, **kw):
+    """Stroke callback wrapping didot_esh_curl_pieces so Italic/BoldItalic
+    measure uni0283's live stem (l, r) at y_join before sidebearing shifts."""
+    def _build(l, r, t):
+        cuts = [(-BIG, -BIG, BIG, y_join)]
+        pieces = didot_esh_curl_pieces(l, r, y_join=y_join, **kw)
+        return cuts, pieces
+    return _build
+
+
 def palatal_tail_stroke(x_cut, cut_top=None, cuts=None, **kw):
     """Stroke callback wrapping palatal_tail so generated styles measure (y, t)
     from their own base's hairline at x_cut (across=True, pick=0)."""
