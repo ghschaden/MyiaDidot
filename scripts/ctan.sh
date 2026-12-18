@@ -29,6 +29,14 @@ cp "$ROOT"/fonts/otf/MyiaDidot-*.otf "$OUT/work/"
 STY=$TDS/tex/latex/myiadidot/MyiaDidot.sty
 sed -i 's/^\\edef\\MyiaDidot@figurestyle{OsF}$/\\edef\\MyiaDidot@figurestyle{LF}/' "$STY"
 grep -q '^\\edef\\MyiaDidot@figurestyle{LF}$' "$STY"
+sed -i "s|^\(    \[[0-9]\{4\}/[0-9]\{2\}/[0-9]\{2\} \)(autoinst)|\1v$VER (autoinst)|" "$STY"
+grep -q "v$VER (autoinst)" "$STY"
+{
+    printf '%% MyiaDidot.sty -- LaTeX support for the Myia Didot typeface.\n'
+    printf '%% Copyright 2026 The Myia Didot Project Authors.\n'
+    printf '%% Licensed under the LaTeX Project Public License 1.3c or later.\n'
+    cat "$STY"
+} > "$STY.tmp" && mv "$STY.tmp" "$STY"
 
 mkdir -p "$TDS/fonts/opentype/public/myiadidot" "$TDS/doc/fonts/myiadidot"
 cp "$ROOT"/fonts/otf/MyiaDidot-*.otf "$TDS/fonts/opentype/public/myiadidot/"
@@ -82,6 +90,7 @@ cp "$TDS"/fonts/enc/dvips/myiadidot/* "$PKG/enc/"
 cp "$TDS"/fonts/map/dvips/myiadidot/* "$PKG/map/"
 cp "$TDS"/tex/latex/myiadidot/* "$PKG/latex/"
 
+chmod -R u=rwX,go=rX "$PKG" "$TDS"
 (cd "$TDS" && zip -qrX "$OUT/myiadidot.tds.zip" doc fonts tex)
 (cd "$OUT" && zip -qrX myiadidot.zip myiadidot myiadidot.tds.zip)
 echo "ctan: $OUT/myiadidot.zip"
