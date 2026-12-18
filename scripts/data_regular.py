@@ -970,6 +970,31 @@ RECIPES = [
     ("ꭥ", "enlarge", "omega.sc", ("o.sc", "o", "o.sc", "o")),
     ("ᶸ", "superior", "ᴜ", None),
     ("ᴻ", "superior", "uni0418", None),
+    # Phase 11 (2026-12-18): Phonetic Extensions derived singles (U+1D00-1D7F,
+    # plus ⱻ U+2C7B; 9 deferred: ᴕ ᴯ ᴽ awaiting Ȣ/Ƀ, ᴤ ᴥ ᵜ ᵹ new drawing,
+    # ᵫ ᵺ ligatures/digraphs)
+    ("ᴂ", "turn", "ae", "x"),
+    ("ᴈ", "turn", "ɛ", "x"),
+    ("ᴉ", "turn", "i", "x"),
+    ("ᴔ", "turn", "oe", "x"),
+    ("ᵷ", "turn", "g", "x"),
+    ("ⱻ", "turn", "ᴇ", "x"),
+    ("ᴑ", "sideways", "o", "x"),
+    ("ᴒ", "sideways", "ɔ", "x"),
+    ("ᴓ", "sideways", "oslash", "x"),
+    ("ᴝ", "sideways", "u", "x"),
+    ("ᴞ", "sideways", "udieresis", "x"),
+    ("ᴟ", "sideways", "ɯ", "x"),
+    ("ᴖ", "attach", "o", ("x", [(-BIG, -BIG, BIG, 442)], [])),
+    ("ᴗ", "turn", "ᴖ", "x"),
+    ("ᵼ", "bar", "ɩ", ("x", None, "all", (80, 110))),
+    ("ᵿ", "bar", "ʊ", ("x", None, "all", (85, 85))),
+    ("ᵆ", "superior", "ᴂ", None),
+    ("ᵎ", "superior", "ᴉ", None),
+    ("ᵔ", "superior", "ᴖ", None),
+    ("ᵕ", "superior", "ᴗ", None),
+    ("ᵙ", "superior", "ᴝ", None),
+    ("ᵸ", "superior", "uni043D", None),
 ]
 
 # sidebearing changes (left, right) after the recipe, where what it added
@@ -994,6 +1019,7 @@ SPACING = {
     # standing out right as in Charis and Noto, Ɲ's hook grown left
     # (the designer, 2026-11-27, T12): room for both
     "ɉ": (0, 60), "ᵽ": (0, 60), "Ɲ": (110, 0), "ɫ": (45, 45),
+    "ᵿ": (15, 15),
 }
 
 # letters made from a wider base whose bowl, left of the last stem, is

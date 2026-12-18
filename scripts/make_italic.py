@@ -600,7 +600,7 @@ def sc_late(source, band):
     by hand until 2026-11-12, ɛ.sc ɩ.sc ꞷ.sc ɤ.sc ә.sc were left out and
     measured a stand-in o.sc (1230 wide, hairline 45 for the draft's 59);
     it showed when o.sc was kept and stood there early."""
-    return source.endswith(".sc") or (isinstance(band, tuple) and any(
+    return source.endswith(".sc") or source == "uni1D07" or (isinstance(band, tuple) and any(
         isinstance(n, str) and n.endswith(".sc") for n in band))
 
 

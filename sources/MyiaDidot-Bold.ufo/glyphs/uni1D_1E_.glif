@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni1D1E" format="2">
+	<unicode hex="1D1E"/>
+	<advance width="1434"/>
+	<outline>
+		<contour>
+			<point x="155" y="98" type="curve" smooth="yes"/>
+			<point x="94" y="98"/>
+			<point x="50" y="142"/>
+			<point x="50" y="203" type="curve" smooth="yes"/>
+			<point x="50" y="264"/>
+			<point x="94" y="308"/>
+			<point x="155" y="308" type="curve" smooth="yes"/>
+			<point x="216" y="308"/>
+			<point x="260" y="264"/>
+			<point x="260" y="203" type="curve" smooth="yes"/>
+			<point x="260" y="142"/>
+			<point x="216" y="98"/>
+		</contour>
+		<contour>
+			<point x="155" y="502" type="curve" smooth="yes"/>
+			<point x="94" y="502"/>
+			<point x="50" y="546"/>
+			<point x="50" y="607" type="curve" smooth="yes"/>
+			<point x="50" y="668"/>
+			<point x="94" y="712"/>
+			<point x="155" y="712" type="curve" smooth="yes"/>
+			<point x="216" y="712"/>
+			<point x="260" y="668"/>
+			<point x="260" y="607" type="curve" smooth="yes"/>
+			<point x="260" y="546"/>
+			<point x="216" y="502"/>
+		</contour>
+		<contour>
+			<point x="534" y="-131" type="line"/>
+			<point x="480" y="-131" type="line"/>
+			<point x="479" y="271" type="line"/>
+			<point x="1121" y="271" type="line" smooth="yes"/>
+			<point x="1214" y="271"/>
+			<point x="1300" y="271"/>
+			<point x="1300" y="396" type="curve" smooth="yes"/>
+			<point x="1300" y="493"/>
+			<point x="1213" y="559"/>
+			<point x="1181" y="579" type="curve" smooth="yes"/>
+			<point x="1130" y="611"/>
+			<point x="1074" y="613"/>
+			<point x="1018" y="613" type="curve" smooth="yes"/>
+			<point x="534" y="613" type="line"/>
+			<point x="534" y="473" type="line"/>
+			<point x="480" y="473" type="line"/>
+			<point x="479" y="874" type="line"/>
+			<point x="1308" y="874" type="line"/>
+			<point x="1308" y="1015" type="line"/>
+			<point x="1362" y="1015" type="line"/>
+			<point x="1363" y="613" type="line"/>
+			<point x="1245" y="613" type="line"/>
+			<point x="1331" y="541"/>
+			<point x="1379" y="433"/>
+			<point x="1379" y="322" type="curve" smooth="yes"/>
+			<point x="1379" y="234"/>
+			<point x="1350" y="139"/>
+			<point x="1293" y="90" type="curve" smooth="yes"/>
+			<point x="1229" y="35"/>
+			<point x="1158" y="10"/>
+			<point x="1086" y="10" type="curve" smooth="yes"/>
+			<point x="534" y="10" type="line"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+		</dict>
+	</lib>
+</glyph>

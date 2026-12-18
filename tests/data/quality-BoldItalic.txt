@@ -318,14 +318,28 @@ uni04B7 wobble 1                 # designed (judged with its family, FONTLOG 202
 uni04E8 smooth 1                 # designed 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 1257,1207 2.2 degrees
 uni04E9.sc kink 3                # designed (judged with its family, FONTLOG 2026-12-10) BI small caps gain 0.8 (TODO 3a): 373,125 5.6 degrees; 902,936 4.0 degrees; 931,631 4.2 degrees
 uni1D00 stroke 1                 # candidate Phase 11 Uralic small caps: lc 237 against 269 (0.88, lighter)
+uni1D02 smooth 1                 # candidate Phase 11 phonetic ext singles: 1092,133 3.0 degrees
+uni1D02 zone 1                   # candidate Phase 11 phonetic ext singles: top +16 from 884
 uni1D04 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
 uni1D07 smooth 1                 # candidate Phase 11 Uralic small caps: 274,791 2.1 degrees
+uni1D08 zone 1                   # candidate Phase 11 phonetic ext singles: top +15 from 884
+uni1D09 slant 1                  # candidate Phase 11 phonetic ext singles: 24.1 degrees, not 15.2
+uni1D09 zone 1                   # candidate Phase 11 phonetic ext singles: top +15 from 884
 uni1D0D smooth 1                 # candidate Phase 11 Uralic small caps: 1198,84 2.0 degrees
 uni1D0D zone 1                   # candidate Phase 11 Uralic small caps: bottom -7 from 0
 uni1D0F zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
 uni1D10 wobble 1                 # candidate Phase 11 Uralic small caps: 1 against 0: 89,204 4 degrees
 uni1D10 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D11 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 68 against 269 (0.25, lighter)
+uni1D11 zone 1                   # candidate Phase 11 phonetic ext singles: top +10 from 884
+uni1D13 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 68 against 269 (0.25, lighter)
+uni1D13 zone 1                   # candidate Phase 11 phonetic ext singles: top +10 from 884
+uni1D14 zone 1                   # candidate Phase 11 phonetic ext singles: top +15 from 884
+uni1D16 base 1                   # candidate Phase 11 phonetic ext singles: 48% of o kept (attach)
 uni1D18 smooth 1                 # candidate Phase 11 Uralic small caps: 270,791 2.2 degrees
+uni1D1D stroke 1                 # candidate Phase 11 phonetic ext singles: lc 56 against 269 (0.21, lighter)
+uni1D1E stroke 1                 # candidate Phase 11 phonetic ext singles: lc 187 against 269 (0.69, lighter)
+uni1D1F stroke 1                 # candidate Phase 11 phonetic ext singles: lc 62 against 269 (0.23, lighter)
 uni1D20 kink 2                   # candidate Phase 11 Uralic small caps: 539,769 2.4 degrees; 811,641 2.1 degrees
 uni1D20 stroke 1                 # candidate Phase 11 Uralic small caps: lc 225 against 269 (0.84, lighter)
 uni1D21 kink 1                   # candidate Phase 11 Uralic small caps: 927,768 3.6 degrees
@@ -348,6 +362,7 @@ uni1D3F wobble 1                 # candidate Phase 11 cap modifiers, extIPA, tur
 uni1D41 kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 284,853 3.0 degrees
 uni1D42 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 387,1395 3.1 degrees
 uni1D44 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
+uni1D46 wobble 1                 # candidate Phase 11 phonetic ext singles: 1 against 0: 340,805 7 degrees
 uni1D48 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a
 uni1D4C kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 416,1062 1.4 degrees
 uni1D4D wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-02: modifier letters made small from the Bold Italic's own letters (make_bold ITALIC_BOLD_REBUILD_OPS), reviewed on before/after proofs, taken as is; ˠ ᶶ inherit the Bold Italic'
@@ -356,6 +371,7 @@ uni1D51 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, tur
 uni1D51 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 6 a
 uni1D58 smooth 2                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 503,980 2.5 degrees; 486,932 2.5 degrees
 uni1D58 wobble 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 1 against 0: 387,704 4 degrees
+uni1D59 wobble 1                 # candidate Phase 11 phonetic ext singles: 2 against 0: 678,819 9 degrees; 758,1132 24 degrees
 uni1D5A kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 546,739 2.6 degrees
 uni1D5B smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 621,1017 2.2 degrees
 uni1D64 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 80,-438 3.0 degrees
@@ -363,6 +379,9 @@ uni1D64 wobble 1                 # designed phase 11 subscripts (27, 2026-12-17)
 uni1D73 step 2                   # designed (as the Italic's line) 2026-12-09: ɾ ᵳ right foot serif (the step check flags a serif top as the left one; ᵳ's stem bend moved 141,319 4.1 to 140,319 5.8 by rounding), ɾ drawn, not emboldened whole: 357,57 55 units aside; 1
 uni1D75 stroke 1                 # designed reviewed 2026-12-15 by the designer (proofs/2026-12/lint-followups-2026-12-15.pdf): the tilde centred on the stem, the measure's rows now cross it: lc 233 against 269 (0.87, lighter)
 uni1D76 stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 130 against 279 (0.47, lighter)
+uni1D78 wobble 1                 # candidate Phase 11 phonetic ext singles: 1 against 0: 678,692 8 degrees
+uni1D7C zone 1                   # candidate Phase 11 phonetic ext singles: top -23 from 884
+uni1D7F zone 1                   # candidate Phase 11 phonetic ext singles: top -16 from 884
 uni1DA0 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
 uni1DA1 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 526,989 2.0 degrees
 uni1DA2 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a
@@ -408,6 +427,7 @@ uni2C72 stroke 1                 # designed (judged with its family, FONTLOG 202
 uni2C73 slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 19.9 degrees, not 15.2
 uni2C73.sc stem 1                # designed (judged with its family, FONTLOG 2026-12-10) BI small caps gain 0.8 (TODO 3a): at 256 280 against w.sc's 259
 uni2C73.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040
+uni2C7B smooth 1                 # candidate Phase 11 phonetic ext singles: 724,93 2.1 degrees
 uniA730 smooth 1                 # candidate Phase 11 Uralic small caps: 274,791 2.1 degrees
 uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 207 against 269 (0.77, lighter)
 uniA731 wobble 1                 # candidate Phase 11 Uralic small caps: 1 against 0: 296,747 5 degrees

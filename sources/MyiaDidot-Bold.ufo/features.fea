@@ -5173,10 +5173,11 @@ lookup caltShortF {
     \uni01CE \uni01D0 \uni01DF \uni01E1 \uni01E9 \uni01F0 \uni0201 \uni0203
     \uni0205 \uni0209 \uni020B \uni020D \uni0211 \uni0215 \uni021F \uni0249
     \uni0268 \uni026B \uni026C \uni026D \uni026E \uni0295 \uni029D \uni02A1
-    \uni02A2 \uni1D6C \uni1E03 \uni1E05 \uni1E07 \uni1E23 \uni1E25 \uni1E27
-    \uni1E29 \uni1E2B \uni1E2D \uni1E2F \uni1E31 \uni1E33 \uni1E35 \uni1E37
-    \uni1E39 \uni1E3B \uni1E3D \uni1E67 \uni1E96 \uni1E97 \uni1EAF \uni1EB1
-    \uni1EB3 \uni1EB5 \uni1EB7 \uni1EC9 \uni1ECB \uni1EE1 \uniA7B5 \zcaron
+    \uni02A2 \uni1D1F \uni1D6C \uni1D77 \uni1E03 \uni1E05 \uni1E07 \uni1E23
+    \uni1E25 \uni1E27 \uni1E29 \uni1E2B \uni1E2D \uni1E2F \uni1E31 \uni1E33
+    \uni1E35 \uni1E37 \uni1E39 \uni1E3B \uni1E3D \uni1E67 \uni1E96 \uni1E97
+    \uni1EAF \uni1EB1 \uni1EB3 \uni1EB5 \uni1EB7 \uni1EC9 \uni1ECB \uni1EE1
+    \uniA7B5 \zcaron
     ];
     sub \f' @ShortFBefore by \f.short;
     sub \ff' @ShortFBefore by \ff.short;

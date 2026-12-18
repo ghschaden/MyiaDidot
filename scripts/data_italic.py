@@ -658,7 +658,7 @@ CLICK_GAP = 120
 # around it (Old Standard's ʀ stood lower and lighter)
 # ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned
 OWN_RECIPE = {"ʀ", "ɑ"}
-KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ"}
+KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ"}
 # The currency signs' strokes (recipe_bands.Lines, family 8, 2026-12-01:
 # proofs/2026-12/currency-measured-2026-12-01.pdf), each placed on the edges
 # it reads. ₵ and ₲ share one offset (cent_line) right of the letter's middle

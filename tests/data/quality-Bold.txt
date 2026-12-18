@@ -149,6 +149,7 @@ uni02B4 extreme 1                # candidate phase 11 modifier letters (59, 2026
 uni02B4 width 1                  # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1.2
 uni02B4 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 3 a
 uni02B5 extreme 1                # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 215
+uni02B5 width 1                  # candidate Phase 11 phonetic ext singles: 1.19 of the Regular's, usually 1.08
 uni02B5 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 3 a
 uni02B6 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a
 uni02B7 step 4                   # designed 2026-12-15 the Bold's superior top serifs parted (keep_gaps at the superiors' scale; ʸ by hand), approved by the designer (proofs/2026-12/bold-superior-serif-gaps-2026-12-15.pdf): serif overhangs as t
@@ -192,9 +193,24 @@ uni04B3.sc stroke 1              # designed (as the Regular's line) contrast-awa
 uni04B7 kink 2                   # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 1097,1 1.7 degrees; 595,0 1.5 degrees
 uni1D03 kink 1                   # candidate Phase 11 Uralic small caps: 576,448 5.5 degrees
 uni1D04 wobble 1                 # candidate Phase 11 Uralic small caps: 2 against 0: 804,856 59 degrees; 807,27 58 degrees
+uni1D09 zone 1                   # candidate Phase 11 phonetic ext singles: bottom +9 from -611
 uni1D0A smooth 1                 # candidate Phase 11 Uralic small caps: 278,93 2.8 degrees
 uni1D0D step 1                   # candidate Phase 11 Uralic small caps: 1277,827 58 units aside
+uni1D11 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 66 against 261 (0.25, lighter)
+uni1D11 width 1                  # candidate Phase 11 phonetic ext singles: 0.96 of the Regular's, usually 1.08
+uni1D12 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 90 against 261 (0.35, lighter)
+uni1D12 width 1                  # candidate Phase 11 phonetic ext singles: 0.96 of the Regular's, usually 1.08
+uni1D12 zone 2                   # candidate Phase 11 phonetic ext singles: bottom +5 from 0; top -6 from 884
+uni1D13 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 67 against 261 (0.26, lighter)
+uni1D13 width 1                  # candidate Phase 11 phonetic ext singles: 0.96 of the Regular's, usually 1.08
+uni1D16 base 1                   # candidate Phase 11 phonetic ext singles: 50% of o kept (attach)
+uni1D16 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 301 against 261 (1.15, darker)
 uni1D18 smooth 1                 # candidate Phase 11 Uralic small caps: 598,811 2.5 degrees
+uni1D1D stroke 1                 # candidate Phase 11 phonetic ext singles: lc 82 against 261 (0.31, lighter)
+uni1D1D width 1                  # candidate Phase 11 phonetic ext singles: 0.96 of the Regular's, usually 1.08
+uni1D1E stroke 1                 # candidate Phase 11 phonetic ext singles: lc 172 against 261 (0.66, lighter)
+uni1D1F stroke 1                 # candidate Phase 11 phonetic ext singles: lc 61 against 261 (0.23, lighter)
+uni1D1F width 1                  # candidate Phase 11 phonetic ext singles: 0.96 of the Regular's, usually 1.08
 uni1D22 stroke 1                 # candidate Phase 11 Uralic small caps: lc 230 against 261 (0.88, lighter)
 uni1D23 smooth 1                 # candidate Phase 11 Uralic small caps: 99,80 2.0 degrees
 uni1D26 smooth 1                 # candidate Phase 11 Uralic small caps: 724,732 2.3 degrees
@@ -205,6 +221,7 @@ uni1D31 kink 1                   # candidate Phase 11 cap modifiers, extIPA, tur
 uni1D33 kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 660,1435 3.7 degrees
 uni1D43 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 7 against 1: 318,924 32 degrees; 537,691 97 degrees; 554,686 13 degrees; 559,686 4 degrees; 564,684 3
 uni1D44 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
+uni1D46 smooth 1                 # candidate Phase 11 phonetic ext singles: 642,748 2.1 degrees
 uni1D4B width 1                  # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.23 of the Regular's, usually 1.09
 uni1D4C width 1                  # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1.1
 uni1D4C wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
@@ -215,6 +232,8 @@ uni1D50 wobble 1                 # candidate phase 11 modifier letters (59, 2026
 uni1D51 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a
 uni1D57 width 1                  # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1.2
 uni1D58 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 427,760 4 degrees
+uni1D59 smooth 1                 # candidate Phase 11 phonetic ext singles: 434,967 2.3 degrees
+uni1D59 width 1                  # candidate Phase 11 phonetic ext singles: 0.95 of the Regular's, usually 1.08
 uni1D5A wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
 uni1D5B step 2                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 357
 uni1D61 smooth 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 246
@@ -230,7 +249,10 @@ uni1D68 width 1                  # designed phase 11 subscripts (27, 2026-12-17)
 uni1D68 wobble 1                 # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1 against 0: 205,-494 34 degrees
 uni1D6A smooth 1                 # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 255,-766 2.4 degrees
 uni1D74 stroke 1                 # designed reviewed 2026-12-07 by the designer, fine as it is (stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 203 against 261 (0.78, lighter)
+uni1D78 step 4                   # candidate Phase 11 phonetic ext singles: 344,1105 67 units aside; 442,1104 67 units aside; 375,681 67 units aside; 277,681 67 units aside
+uni1D7C stroke 1                 # candidate Phase 11 phonetic ext singles: lc 210 against 261 (0.80, lighter)
 uni1D9D kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 393
+uni1D9D width 1                  # candidate Phase 11 phonetic ext singles: 1.19 of the Regular's, usually 1.08
 uni1DA0 step 2                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 84,
 uni1DA0 width 1                  # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1.2
 uni1DA1 step 4                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 142

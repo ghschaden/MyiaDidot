@@ -26,6 +26,51 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 Phase 11: Phonetic Extensions derived singles (22 glyphs)
+  - Added `coverage.OWN_SETS` / `TARGET` set `Myia_PhoneticExtSingles` — 22
+    encoded glyphs across all four styles (2,597 glyphs per style; cmap +22,
+    now 1,904): 21 in `U+1D00–U+1D7F` plus `ⱻ` (`U+2C7B`), leaving 9 deferred
+    in `U+1D00–U+1D7F` (`ᴕ ᴯ ᴽ` awaiting `Ȣ`/`Ƀ`, `ᴤ ᴥ ᵜ ᵹ` new drawing,
+    `ᵫ ᵺ` ligatures).
+  - Extended `scripts/derive.py`: added `sideways` op (exact 90° CCW integer
+    rotation `(0, 1, -1, 0, tx, ty)` with `reverse=False`, centered vertically
+    on `band_middle(font, band)`, using `o`'s sidebearings; kept outside
+    `TRANSFORMS` so `make_bold.py` rederives from each style's own upright
+    base); excluded `"i"` and `"g"` from `mirrored_anchors` in `turn`.
+  - Regular (`scripts/data_regular.py`): 6 turned (`ᴂ ᴈ ᴉ ᴔ ᵷ ⱻ`), 6 sideways
+    (`ᴑ ᴒ ᴓ ᴝ ᴞ ᴟ` from `o ɔ ø u ü ɯ`), 2 half-`o` (`ᴖ` cut at `y=442`, `ᴗ`
+    turned `ᴖ`), 2 barred (`ᵼ` on `ɩ` `("x", None, "all", (80, 110))`, `ᵿ` on
+    `ʊ` `("x", None, "all", (85, 85))`), and 6 superiors (`ᵆ ᵎ ᵔ ᵕ ᵙ ᵸ`);
+    added `SPACING["ᵿ"] = (15, 15)`.
+  - Italic (`scripts/make_italic.py`, `scripts/data_italic.py`): added
+    `source == "uni1D07"` to `sc_late` so `ⱻ` builds in the late pass on
+    Italic's own `ᴇ`; added `ᵷ` to `KEPT_SLOPED` to retain the turned
+    double-storey `g` (matching `ɐ`/`ᵃ`).
+  - Bold (`scripts/data_bold.py`): all 22 in `BOLD_REBUILD`; `BOLD_RECIPES`
+    overrides for the 6 superiors (`GAIN`), `ᵼ` (`(90, 120), 64`), and `ᵿ`
+    (`(85, 85), 64`).
+  - Bold Italic (`scripts/data_bold_italic.py`): 21 in `ITALIC_BOLD_REBUILD`
+    (excluding `ᵷ`, kept emboldened from Italic's double-storey `KEPT_SLOPED`
+    `ᵷ`); `ITALIC_BOLD_RECIPES` overrides for `ᵼ` (`(80, 110), 56 + AY`) and
+    `ᵿ` (`(85, 85), 56 + AY`). Six new kerning pairs from `kern_clear`: Italic
+    `questiondown uni1D1F +6`, `quotedblbase uni1D77 +10`; Bold `uni01B3
+    uni1D1F +8`, `uni2C72 uni1D1F +66`; Bold Italic `questiondown uni1D1F +48`,
+    `quotedblbase uni1D77 +8` (0 existing pairs modified).
+  - Features (`sources/MyiaDidot-Regular.ufo/features.fea`, propagated via
+    `make generate`): added `uni1D1F` (`ᴟ`) and `uni1D77` (`ᵷ`) to
+    `@ShortFBefore` (`caltShortF`), as Bold's `f` hook comes within
+    `ACCENT_CLEAR` of both.
+  - Updated `tests/data/` baselines (`cmap.txt` +22; `quality*.txt`
+    +13/+20/+22/+20 including unchanged `uni02B5` and `uni1D9D` crossing Bold's
+    median width ratio threshold; `stem-lines*.txt` +0/+4/+4/+5;
+    `curvature*.txt` Bold `uni1D02`, Bold Italic `uni1D77`;
+    `curvature-extremes*.txt` +5/+3; `glyph-lint-{Bold,BoldItalic}.txt` +1/+1
+    (`uni1D7F` stub inherited from `ʊ`); `shaping-digest*.txt` updated from
+    3,145,017 to 3,223,799 strings, +78,782 new strings, with 0 diffs on the
+    3,145,017 existing strings across all 4 styles). `sync_check.py` 0 findings;
+    `accepted.py` 0 changed accepted glyphs; 0 existing `.glif` files modified.
+  - Proof approved: `proofs/2026-12/p11-phonetic-ext-2026-12-18.pdf`.
+
 2026-12-18 Phase 11: Uralic & phonetic small capitals (35 glyphs)
   - Added `coverage.OWN_SETS` / `TARGET` set `Myia_UralicSmallCaps` — 35
     encoded glyphs across all four styles (2,575 glyphs per style; cmap +35,

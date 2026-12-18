@@ -41,6 +41,7 @@ TARGET = [
     "Myia_RomanNumerals",
     "Myia_Livonian",
     "Myia_UralicSmallCaps",
+    "Myia_PhoneticExtSingles",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -62,6 +63,9 @@ OWN_SETS = {
     # Uralic / phonetic small capitals (U+1D00-1D2B excl. ᴕ awaiting Ȣ, plus
     # Latin Ext-D/E small caps from .sc and modifiers ᶸ ᴻ; 2026-12-18)
     "Myia_UralicSmallCaps": "ᴀᴁᴃᴄᴆᴇᴊᴋᴌᴍᴎᴏᴐᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴧᴨᴩᴪᴫᶸᴻꜰꜱꞯꟺꭥ",
+    # Phonetic Extensions derived singles (U+1D00-1D7F plus ⱻ U+2C7B; 9
+    # deferred: ᴕ ᴯ ᴽ awaiting Ȣ/Ƀ, ᴤ ᴥ ᵜ ᵹ new drawing, ᵫ ᵺ ligatures; 2026-12-18)
+    "Myia_PhoneticExtSingles": "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻ",
 }
 
 

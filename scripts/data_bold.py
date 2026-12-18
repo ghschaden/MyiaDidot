@@ -86,6 +86,10 @@ BOLD_REBUILD = {
     # by the main stroker + bold_flags rather than uniform enlarge thickening)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 small capital made from Bold's own final base"
        for c in "ᴀᴁᴃᴆᴇᴊᴋᴌᴍᴎᴏᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴧᴨᴩᴪᴫᶸᴻꜰꞯꟺꭥ"},
+    # phase 11 Phonetic Extensions derived singles (2026-12-18): built from
+    # Bold's own final bases
+    **{f"uni{ord(c):04X}": f"{c}: phase 11 phonetic single made from Bold's own final base"
+       for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻ"},
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",
     "uni0260": "ɠ: the hook at the Bold's weight overhangs 5 % further than emboldened (derive.SPACING)",
     "uni0291": "ʑ: its own recipe (BOLD_RECIPES); emboldened, the loop's counter closed",
@@ -384,6 +388,14 @@ BOLD_RECIPES = {
        )},
     "ᶸ": ("superior", "ᴜ", ("zerosuperior", GAIN)),
     "ᴻ": ("superior", "uni0418", ("zerosuperior", GAIN)),
+    "ᵆ": ("superior", "ᴂ", ("zerosuperior", GAIN)),
+    "ᵎ": ("superior", "ᴉ", ("zerosuperior", GAIN)),
+    "ᵔ": ("superior", "ᴖ", ("zerosuperior", GAIN)),
+    "ᵕ": ("superior", "ᴗ", ("zerosuperior", GAIN)),
+    "ᵙ": ("superior", "ᴝ", ("zerosuperior", GAIN)),
+    "ᵸ": ("superior", "uni043D", ("zerosuperior", GAIN)),
+    "ᵼ": ("bar", "ɩ", ("x", None, "all", (90, 120), 64)),
+    "ᵿ": ("bar", "ʊ", ("x", None, "all", (85, 85), 64)),
     # ᴊ: stretch horizontally instead of uniform enlarge so the ball-to-stem gap
     # stays open (~32 u, matching Bold j.sc's 33 u, vs 0 u under enlarge)
     "ᴊ": ("stretch", "j.sc", ("o.sc", "o", "i.sc", "n")),

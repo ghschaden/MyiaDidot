@@ -246,15 +246,31 @@ uni04B3.sc smooth 1              # candidate 2026-12-16 ц щ spur, Theano's swa
 uni04B3.sc stroke 1              # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 141 against 178 (0.79, lighter)
 uni04B7 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 162 against 183 (0.89, lighter)
 uni1D00 kink 1                   # candidate Phase 11 Uralic small caps: 302,174 2.3 degrees
+uni1D02 zone 1                   # candidate Phase 11 phonetic ext singles: top +16 from 884
 uni1D04 kink 1                   # candidate Phase 11 Uralic small caps: 790,847 3.1 degrees
 uni1D04 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D08 zone 1                   # candidate Phase 11 phonetic ext singles: top +15 from 884
+uni1D09 slant 1                  # candidate Phase 11 phonetic ext singles: 23.8 degrees, not 15.2
+uni1D09 zone 1                   # candidate Phase 11 phonetic ext singles: top +15 from 884
 uni1D0D zone 1                   # candidate Phase 11 Uralic small caps: bottom -7 from 0
 uni1D0E kink 2                   # candidate Phase 11 Uralic small caps: 832,796 7.2 degrees; 290,79 6.3 degrees
 uni1D0F zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
 uni1D10 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D11 extreme 1                # candidate Phase 11 phonetic ext singles: 963,459 5 units past
+uni1D11 kink 1                   # candidate Phase 11 phonetic ext singles: 937,310 6.4 degrees
+uni1D11 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 58 against 167 (0.35, lighter)
+uni1D12 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 96 against 167 (0.57, lighter)
+uni1D13 kink 1                   # candidate Phase 11 phonetic ext singles: 937,310 6.3 degrees
+uni1D13 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 56 against 167 (0.33, lighter)
+uni1D14 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 194 against 171 (1.14, darker)
+uni1D14 zone 1                   # candidate Phase 11 phonetic ext singles: top +15 from 884
+uni1D16 base 1                   # candidate Phase 11 phonetic ext singles: 49% of o kept (attach)
+uni1D16 style 1                  # candidate Phase 11 phonetic ext singles: closer to the Regular's uni1D16 (0.60) than to o (0.49)
 uni1D19 style 1                  # candidate Phase 11 Uralic small caps: closer to the Regular's uni1D19 (1.00) than to uni0280 (0.81)
 uni1D1A base 1                   # candidate Phase 11 Uralic small caps: 52% of uni0280 kept (turn)
 uni1D1A style 1                  # candidate Phase 11 Uralic small caps: closer to the Regular's uni1D1A (1.00) than to uni0280 (0.79)
+uni1D1D stroke 1                 # candidate Phase 11 phonetic ext singles: lc 52 against 167 (0.31, lighter)
+uni1D1F stroke 1                 # candidate Phase 11 phonetic ext singles: lc 57 against 167 (0.34, lighter)
 uni1D20 stroke 1                 # candidate Phase 11 Uralic small caps: lc 145 against 167 (0.87, lighter)
 uni1D21 kink 2                   # candidate Phase 11 Uralic small caps: 705,786 5.8 degrees; 1056,645 3.8 degrees
 uni1D21 slant 1                  # candidate Phase 11 Uralic small caps: 6.1 degrees, not 15.2
@@ -272,6 +288,10 @@ uni1D72 stroke 1                 # designed reviewed 2026-12-15 by the designer,
 uni1D73 step 1                   # designed (as its base uni027E) 2026-11-22 phase 6 step D, third batch: the curl ball on the outer edge's normal (derive.curl), ɾ's straight stem, ɬ's belt, ү ʔ splits, ɱ's leg, Bold Italic Ƈ Ɠ hooks at the terminal's edge: 340,50 5
 uni1D74 stroke 1                 # designed (as the Regular's line) 2026-12-01 reweight (scripts/reweight.py): Regular α ρ φ ψ thick strokes to the references' range, Italic s 6 a; what follows in the bolds (Bold ψ wobble, Bold Italic s_p s_t wobbles from the stroker
 uni1D76 stroke 1                 # designed (as its base z) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 79 against 183 (0.43, lighter)
+uni1D7C stroke 1                 # candidate Phase 11 phonetic ext singles: lc 146 against 167 (0.87, lighter)
+uni1D7C zone 1                   # candidate Phase 11 phonetic ext singles: top -23 from 884
+uni1D7F smooth 1                 # candidate Phase 11 phonetic ext singles: 923,722 2.0 degrees
+uni1D7F zone 1                   # candidate Phase 11 phonetic ext singles: top -16 from 884
 uni1D9D step 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 415,696 1 units aside
 uni1D9E kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 636
 uni1DA6 step 4                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 123,696 66 units aside; 307,1130 66 units aside; 482,1130 66 units aside; 298,696 66 units aside

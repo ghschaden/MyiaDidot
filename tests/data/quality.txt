@@ -141,10 +141,22 @@ uni04D8 stroke 1                 # designed approved by the designer 2026-12-15 
 uni1D01 smooth 2                 # candidate Phase 11 Uralic small caps: 1273,775 2.0 degrees; 1125,549 2.2 degrees
 uni1D03 kink 1                   # candidate Phase 11 Uralic small caps: 531,452 6.3 degrees
 uni1D07 smooth 2                 # candidate Phase 11 Uralic small caps: 712,775 2.0 degrees; 564,549 2.2 degrees
+uni1D11 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 61 against 164 (0.37, lighter)
+uni1D11 zone 2                   # candidate Phase 11 phonetic ext singles: bottom +18 from 0; top -18 from 884
+uni1D12 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 90 against 164 (0.55, lighter)
+uni1D13 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 61 against 164 (0.37, lighter)
+uni1D13 zone 2                   # candidate Phase 11 phonetic ext singles: bottom +10 from 0; top -10 from 884
+uni1D14 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 205 against 182 (1.12, darker)
+uni1D16 base 1                   # candidate Phase 11 phonetic ext singles: 50% of o kept (attach)
+uni1D16 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 184 against 164 (1.12, darker)
+uni1D1D stroke 1                 # candidate Phase 11 phonetic ext singles: lc 75 against 164 (0.46, lighter)
+uni1D1F stroke 1                 # candidate Phase 11 phonetic ext singles: lc 49 against 164 (0.30, lighter)
 uni1D33 step 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 638,934 70 units aside
 uni1D5B step 3                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 432
 uni1D65 step 3                   # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 432,-15 66 units aside; 547,-15 60 units aside; 91,-15 69 units aside
 uni1D74 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 140 against 164 (0.85, lighter)
+uni1D7C stroke 1                 # candidate Phase 11 phonetic ext singles: lc 138 against 164 (0.84, lighter)
+uni1D7F kink 1                   # candidate Phase 11 phonetic ext singles: 173,730 5.0 degrees
 uni1DA6 step 4                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 53,
 uni1DA8 step 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 278
 uni1DAB step 3                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 53,
@@ -163,6 +175,7 @@ uni2136 stroke 1                 # designed approved by the designer 2026-12-15 
 uni2C65.sc step 2                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-27 step check added (checks.py step): a candidate to review: 330,44 50 units aside; 202,-43 50 units aside
 uni2C6D step 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (as the Bold 2026-12-07): 2026-10-27 step check added (checks.py step): a candidate to review: 1040,0 47 units aside
 uni2C72 smooth 1                 # designed 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 1882,1260 2.1 degrees
+uni2C7B smooth 2                 # candidate Phase 11 phonetic ext singles: 239,109 2.0 degrees; 387,335 2.2 degrees
 uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 138 against 164 (0.84, lighter)
 uniA78C stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 112 against 164 (0.68, lighter)
 uniA78C.sc stroke 1              # designed (as its base uniA78C) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 105 against 176 (0.60, lighter)

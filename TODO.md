@@ -706,9 +706,12 @@ points, IPA and phonetic 133 of 368).
       Bold Italic base `ː`/`ˑ` triangles with Bold weight.
 - [ ] Letters derived like ɢ ʙ: Uralic small capitals done 2026-12-18 (FONTLOG:
       `Myia_UralicSmallCaps`, 35 glyphs: 28 in `U+1D00–1D2B`, `ᶸ`, `ᴻ`, and
-      `ꜰ ꜱ ꞯ ꟺ ꭥ`; `ᴕ` awaits `Ȣ`); remaining: the rest of IPA, extIPA and
-      the phonetic blocks, in the Regular first, each style from its own final
-      base.
+      `ꜰ ꜱ ꞯ ꟺ ꭥ`; `ᴕ` awaits `Ȣ`); Phonetic Extensions derived singles done
+      2026-12-18 (FONTLOG: `Myia_PhoneticExtSingles`, 22 glyphs: 21 in
+      `U+1D00–1D7F` plus `ⱻ` `U+2C7B`; 9 deferred in `U+1D00–1D7F`: `ᴕ ᴯ ᴽ`
+      awaiting `Ȣ`/`Ƀ`, `ᴤ ᴥ ᵜ ᵹ` new drawing, `ᵫ ᵺ` ligatures); remaining: the
+      rest of IPA, extIPA and the phonetic blocks, in the Regular first, each
+      style from its own final base.
 - [ ] Latin Extended-D and -E (medievalist, Germanist): new drawing,
       last.
 - [ ] The construction manifest (base, transform, operations per derived

@@ -2664,7 +2664,7 @@ def build(font, ch, op, source, band, name=None):
         g.width = w
         cy = band_middle(font, band)
         draw_transformed(font, src, g, (-1, 0, 0, -1, w, 2 * cy), reverse=False)
-        if band != "x" or source not in ("h", "y", "k"):  # ascender <-> descender: no anchor fits
+        if band != "x" or source not in ("h", "y", "k", "i", "g"):  # ascender <-> descender: no anchor fits
             mirrored_anchors(src, g, w)
     elif op == "mirror":
         g.width = w
@@ -2690,6 +2690,16 @@ def build(font, ch, op, source, band, name=None):
         g.width = w
         cy = band_middle(font, band)
         draw_transformed(font, src, g, (1, 0, 0, -1, 0, 2 * cy), reverse=True)
+    elif op == "sideways":
+        # outlines rotated 90 deg CCW, centred vertically on the band and set
+        # with o's horizontal sidebearings
+        x0, y0, x1, y1 = ink_bounds(font, source)
+        m0, _, m1, _ = ink_bounds(font, "o")
+        lsb, rsb = m0, font["o"].width - m1
+        cy = band_middle(font, band)
+        tx, ty = round(lsb + y1), round(cy - (x0 + x1) / 2)
+        g.width = round(lsb + (y1 - y0) + rsb)
+        draw_transformed(font, src, g, (0, 1, -1, 0, tx, ty), reverse=False)
     elif op == "nodot":
         g.width = w
         rec = DecomposingRecordingPen(font)
