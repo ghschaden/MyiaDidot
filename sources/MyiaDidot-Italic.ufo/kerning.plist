@@ -2779,7 +2779,7 @@
 			<key>uni1D75</key>
 			<integer>28</integer>
 			<key>uni1D98</key>
-			<integer>60</integer>
+			<integer>40</integer>
 			<key>uni1E1F</key>
 			<integer>194</integer>
 			<key>uni1E2D.sc</key>
@@ -7501,7 +7501,7 @@
 			<key>uni1D75</key>
 			<integer>68</integer>
 			<key>uni1D98</key>
-			<integer>26</integer>
+			<integer>10</integer>
 			<key>uni1E1F</key>
 			<integer>308</integer>
 			<key>uni1E2D.sc</key>
@@ -11048,17 +11048,21 @@
 		</dict>
 		<key>uni1D8F</key>
 		<dict>
+			<key>braceright</key>
+			<integer>62</integer>
 			<key>bracketright</key>
-			<integer>104</integer>
+			<integer>218</integer>
 			<key>parenright</key>
-			<integer>58</integer>
+			<integer>174</integer>
+			<key>semicolon</key>
+			<integer>44</integer>
 		</dict>
 		<key>uni1D90</key>
 		<dict>
 			<key>bracketright</key>
-			<integer>52</integer>
+			<integer>112</integer>
 			<key>parenright</key>
-			<integer>6</integer>
+			<integer>68</integer>
 		</dict>
 		<key>uni1D91</key>
 		<dict>
@@ -11099,31 +11103,19 @@
 			<key>zerosuperior</key>
 			<integer>110</integer>
 		</dict>
-		<key>uni1D92</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>76</integer>
-			<key>parenright</key>
-			<integer>30</integer>
-		</dict>
-		<key>uni1D93</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>88</integer>
-			<key>parenright</key>
-			<integer>42</integer>
-		</dict>
 		<key>uni1D95</key>
 		<dict>
 			<key>bracketright</key>
-			<integer>46</integer>
+			<integer>58</integer>
+			<key>parenright</key>
+			<integer>14</integer>
 		</dict>
 		<key>uni1D96</key>
 		<dict>
 			<key>bracketright</key>
-			<integer>102</integer>
+			<integer>118</integer>
 			<key>parenright</key>
-			<integer>58</integer>
+			<integer>74</integer>
 		</dict>
 		<key>uni1D98</key>
 		<dict>
@@ -11161,9 +11153,9 @@
 		<key>uni1D99</key>
 		<dict>
 			<key>bracketright</key>
-			<integer>92</integer>
+			<integer>116</integer>
 			<key>parenright</key>
-			<integer>48</integer>
+			<integer>72</integer>
 		</dict>
 		<key>uni1E1F</key>
 		<dict>

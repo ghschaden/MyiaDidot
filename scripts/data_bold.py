@@ -404,18 +404,18 @@ BOLD_RECIPES = {
     # foot serif (cut=64); ᶖ ᶙ attach to the right end of their bottom serif; ᶕ
     # exits ə's crossing stroke; ᶗ drops from ɔ's left; all tails use the smooth
     # Didot teardrop polygon (bold=True, rx_in/ry_in > w_stem/2).
-    "ᶏ": ("hook", "a", ("x", "down-right", "last", 200, 0, 260)),
-    "ᶐ": ("hook", "ɑ", ("x", "down-right", "last", 64, 0, 200)),
+    "ᶏ": ("attach", "a", retroflex_tail(925, 18.5, 69, "right", w_stem=148, rx_in=88, ry_in=84, y_bot=-420, hook_depth=270, sx=0.72, bold=True, cuts=[(930, -BIG, BIG, 120)])),
+    "ᶐ": ("attach", "uni0251", retroflex_tail(1020, 28, 54, "right", w_stem=148, rx_in=88, ry_in=84, y_bot=-420, hook_depth=270, sx=0.72, bold=True, cuts=[(1025, -BIG, BIG, 100)])),
     "ᶑ": ("hook", "ɗ", ("x", "down-right", "last", 64, 0, 200)),
-    "ᶒ": ("attach", "e", Stroke("e", 600, retroflex_tail_stroke("right", 600, 280, w_stem=190, rx_in=145, ry_in=105, y_bot=-420, hook_depth=280, sx=0.82, bold=True), across=True, pick=0, frame="x")),
-    "ᶓ": ("attach", "uni025B", Stroke("uni025B", 580, retroflex_tail_stroke("right", 580, 300, w_stem=190, rx_in=145, ry_in=105, y_bot=-420, hook_depth=280, sx=0.82, bold=True), across=True, pick=0, frame="x")),
-    "ᶔ": ("attach", "uni025C", Stroke("uni025C", 400, retroflex_tail_stroke("left", 400, 300, w_stem=190, rx_in=145, ry_in=105, y_bot=-420, hook_depth=280, sx=0.82, bold=True), across=True, pick=0, frame="x")),
-    "ᶕ": ("attach", "uni0259", retroflex_tail(930, 380.5, 55, "right", w_stem=190, rx_in=190, ry_in=120, y_bot=-420, hook_depth=290, sx=0.82, bold=True)),
-    "ᶖ": ("attach", "i", retroflex_tail(590, 28, 54, "right", w_stem=190, rx_in=135, ry_in=105, y_bot=-420, hook_depth=280, sx=0.82, bold=True, cuts=[(595, -BIG, BIG, 100)])),
-    "ᶗ": ("attach", "uni0254", ("x", [], [("poly", didot_retroflex_poly(115, 305, 210, 0, 420, sx=0.82, bold=True), (0, 0), (1, 1, 0, 0))])),
-    "ᶘ": ("attach", "uni0283", Stroke("uni0283", 160, retroflex_tail_stroke("left", 160, -200, w_stem=185, rx_in=165, ry_in=110, y_bot=-935, hook_depth=215, sx=0.78, bold=True), across=True, pick=0, frame="x")),
-    "ᶙ": ("attach", "u", retroflex_tail(1165, 28, 54, "right", w_stem=190, rx_in=135, ry_in=105, y_bot=-420, hook_depth=280, sx=0.82, bold=True, cuts=[(1170, -BIG, BIG, 100)])),
-    "ᶚ": ("attach", "uni0292", Stroke("uni0292", 640, retroflex_tail_stroke("left", 640, 200, w_stem=190, rx_in=155, ry_in=110, y_bot=-845, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
+    "ᶒ": ("attach", "e", Stroke("e", 570, retroflex_tail_stroke("right", 570, 280, w_stem=148, rx_in=100, ry_in=88, y_bot=-420, hook_depth=270, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶓ": ("attach", "uni025B", Stroke("uni025B", 555, retroflex_tail_stroke("right", 555, 300, w_stem=148, rx_in=100, ry_in=88, y_bot=-420, hook_depth=270, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶔ": ("attach", "uni025C", Stroke("uni025C", 400, retroflex_tail_stroke("left", 400, 300, w_stem=148, rx_in=105, ry_in=88, y_bot=-420, hook_depth=270, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶕ": ("attach", "uni0259", retroflex_tail(930, 380.5, 55, "right", w_stem=148, rx_in=148, ry_in=100, y_bot=-420, hook_depth=280, sx=0.72, bold=True)),
+    "ᶖ": ("attach", "i", retroflex_tail(520, 28, 54, "right", w_stem=148, rx_in=88, ry_in=84, y_bot=-420, hook_depth=270, sx=0.72, bold=True, cuts=[(525, -BIG, BIG, 100)])),
+    "ᶗ": ("attach", "uni0254", ("x", [], [("poly", didot_retroflex_poly(122, 270, 210, 0, 420, sx=0.72, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶘ": ("attach", "uni0283", Stroke("uni0283", 160, retroflex_tail_stroke("left", 160, -200, w_stem=148, rx_in=125, ry_in=94, y_bot=-930, hook_depth=215, sx=0.70, bold=True), across=True, pick=0, frame="x")),
+    "ᶙ": ("attach", "u", retroflex_tail(1090, 28, 54, "right", w_stem=148, rx_in=88, ry_in=84, y_bot=-420, hook_depth=270, sx=0.72, bold=True, cuts=[(1095, -BIG, BIG, 100)])),
+    "ᶚ": ("attach", "uni0292", Stroke("uni0292", 640, retroflex_tail_stroke("left", 640, 200, w_stem=148, rx_in=115, ry_in=92, y_bot=-845, hook_depth=265, sx=0.72, bold=True), across=True, pick=0, frame="x")),
     # ᴊ: stretch horizontally instead of uniform enlarge so the ball-to-stem gap
     # stays open (~32 u, matching Bold j.sc's 33 u, vs 0 u under enlarge)
     "ᴊ": ("stretch", "j.sc", ("o.sc", "o", "i.sc", "n")),

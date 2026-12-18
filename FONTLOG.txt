@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 Phase 11: compact and harmonize retroflex hooks (11 glyphs)
+  - Follow-up to `37bd8cc44` based on designer review: switched `ᶏ` (`U+1D8F`)
+    and `ᶐ` (`U+1D90`) from stem-prolonging hooks to serif/exit-foot-attached
+    `retroflex_tail` / `retroflex_tail_stroke` (keeping `ᶏ` two-storey in
+    Italic/Bold Italic), matching Charis SIL and Noto Serif.
+  - Harmonized all 11 tail/hook glyphs (`ᶏᶐᶒᶓᶔᶕᶖᶗᶘᶙᶚ`; `ᶑ` unchanged at full
+    stem weight like `ɖ`) to a thinner hook stem (`w_stem` 105/92/148/150 u in
+    R/I/B/BI) and compact horizontal scale (`sx` 0.70/0.68/0.72/0.72;
+    0.68/0.66/0.70/0.70 on `ᶘ`).
+  - Pulled serif attachment inward (~35–40 u past the right stem edge instead
+    of the far serif tip) and tightened `rx_in` and `SPACING` /
+    `ITALIC_SIDEBEARINGS` so Regular/Italic `ᶏᶐᶒᶓᶖᶙ` stay near base advance
+    width and Bold/Bold Italic remain compact.
+  - Regenerated all four styles (44 `.glif` files modified; `uni1D_91.glif` and
+    all other glyphs untouched; `kerning.plist` and `lib.plist` `kern_clear`
+    updated only for `uni1D8F–uni1D9A`).
+  - Updated `tests/data/` baselines (all diffs confined to `uni1D8F–uni1D9A`):
+    `glyph-lint` R +1/-1, I +1/-2, B +3/-1, BI +3/-1; `quality` R +4/-1,
+    I +9/-4, B +4/-1, BI +11/-1; `stem-lines` I +2/-3, BI +2/-3;
+    `shaping-digest` updated (25,340/25,342/25,340/25,342 of 3,267,179 strings
+    differed, all containing `U+1D8F–1D9A`).
+  - Refreshed `proofs/2026-12/p11-retroflex-hooks-2026-12-18.pdf` from the
+    generated sources.
+
 2026-12-18 Phase 11: Phonetic Extensions Supplement retroflex hooks (12 glyphs) + coverage_refs.py
   - Added `coverage.OWN_SETS` / `TARGET` set `Myia_RetroflexHooks` — 12 encoded
     glyphs (`ᶏᶐᶑᶒᶓᶔᶕᶖᶗᶘᶙᶚ`, `U+1D8F–1D9A`) across all four styles (2,609 glyphs

@@ -292,18 +292,23 @@ uni1D7C stroke 1                 # candidate Phase 11 phonetic ext singles: lc 1
 uni1D7C zone 1                   # candidate Phase 11 phonetic ext singles: top -23 from 884
 uni1D7F smooth 1                 # candidate Phase 11 phonetic ext singles: 923,722 2.0 degrees
 uni1D7F zone 1                   # candidate Phase 11 phonetic ext singles: top -16 from 884
+uni1D8F kink 1                   # candidate baseline: 803,-48 2.4 degrees
 uni1D8F zone 1                   # candidate baseline: top +16 from 884
+uni1D90 kink 1                   # candidate baseline: 723,-118 4.8 degrees
+uni1D90 smooth 1                 # candidate baseline: 849,-37 2.4 degrees
 uni1D91 stroke 1                 # candidate baseline: lc 190 against 171 (1.11, darker)
-uni1D92 smooth 1                 # candidate baseline: 344,-79 2.3 degrees
-uni1D94 kink 1                   # candidate baseline: 103,-71 4.9 degrees
+uni1D92 kink 2                   # candidate baseline: 303,-118 6.3 degrees; 313,-59 7.5 degrees
+uni1D93 kink 1                   # candidate baseline: 363,-118 5.5 degrees
+uni1D94 smooth 1                 # candidate baseline: 82,-219 2.1 degrees
 uni1D96 kink 1                   # candidate baseline: 336,-112 7.6 degrees
 uni1D96 slant 1                  # candidate baseline: 23.8 degrees, not 15.2
+uni1D96 smooth 1                 # candidate baseline: 281,97 2.3 degrees
 uni1D97 kink 1                   # candidate baseline: 21,46 5.7 degrees
-uni1D98 kink 1                   # candidate baseline: -288,-535 5.8 degrees
 uni1D99 kink 1                   # candidate baseline: 856,-112 7.1 degrees
 uni1D99 slant 1                  # candidate baseline: 19.7 degrees, not 15.2
-uni1D9A kink 2                   # candidate baseline: 480,706 3.9 degrees; 110,-523 4.9 degrees
+uni1D9A kink 1                   # candidate baseline: 480,706 3.9 degrees
 uni1D9A slant 1                  # candidate baseline: 17.2 degrees, not 15.2
+uni1D9A smooth 2                 # candidate baseline: 96,-647 2.2 degrees; 32,-546 2.5 degrees
 uni1D9A stroke 1                 # candidate baseline: lc 108 against 167 (0.64, lighter)
 uni1D9D step 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 415,696 1 units aside
 uni1D9E kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 636

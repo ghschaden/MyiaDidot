@@ -993,17 +993,17 @@ ITALIC_BOLD_RECIPES = {
     # two-storey KEPT_SLOPED ᶏ; ᶐ ᶑ reuse retroflex_taper_bi; ᶖ ᶙ attach to
     # their curved foot; ᶕ exits ə's crossing stroke; ᶗ drops from ɔ's left;
     # all tails use the smooth Didot teardrop polygon (bold=True, y_bot=-402).
-    "ᶐ": ("attach", "uni0251", Stroke("uni0251", 260, partial(retroflex_taper_bi, y_cut=260, cut_l=-80, cut_r=163), pick=1, frame="x")),
+    "ᶐ": ("attach", "uni0251", Stroke("uni0251", 970, retroflex_tail_stroke("right", 970, 360, w_stem=150, rx_in=90, ry_in=86, y_bot=-402, hook_depth=265, sx=0.72, bold=True), across=True, pick=0, frame="x")),
     "ᶑ": ("attach", "uni0257", Stroke("uni0257", 260, partial(retroflex_taper_bi, y_cut=260, cut_l=-127, cut_r=163), pick=1, frame="x")),
-    "ᶒ": ("attach", "e", Stroke("e", 550, retroflex_tail_stroke("right", 550, 280, w_stem=195, rx_in=150, ry_in=110, y_bot=-402, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
-    "ᶓ": ("attach", "uni025B", Stroke("uni025B", 580, retroflex_tail_stroke("right", 580, 280, w_stem=195, rx_in=150, ry_in=110, y_bot=-402, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
-    "ᶔ": ("attach", "uni025C", Stroke("uni025C", 340, retroflex_tail_stroke("left", 340, 280, w_stem=195, rx_in=150, ry_in=110, y_bot=-402, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
-    "ᶕ": ("attach", "uni0259", retroflex_tail(755, 393.5, 61, "right", w_stem=195, rx_in=215, ry_in=125, y_bot=-402, hook_depth=280, sx=0.82, bold=True)),
-    "ᶖ": ("attach", "i", Stroke("i", 500, retroflex_tail_stroke("right", 500, 380, w_stem=195, rx_in=140, ry_in=110, y_bot=-402, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
-    "ᶗ": ("attach", "uni0254", ("x", [], [("poly", didot_retroflex_poly(145, 340, 190, 0, 402, sx=0.82, bold=True), (0, 0), (1, 1, 0, 0))])),
-    "ᶘ": ("attach", "uni0283", Stroke("uni0283", 85, retroflex_tail_stroke("left", 85, -140, w_stem=195, rx_in=170, ry_in=120, y_bot=-885, hook_depth=255, sx=0.80, bold=True), across=True, pick=0, frame="x")),
-    "ᶙ": ("attach", "u", Stroke("u", 1045, retroflex_tail_stroke("right", 1045, 380, w_stem=195, rx_in=140, ry_in=110, y_bot=-402, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
-    "ᶚ": ("attach", "uni0292", Stroke("uni0292", 480, retroflex_tail_stroke("left", 480, 0, w_stem=195, rx_in=155, ry_in=115, y_bot=-870, hook_depth=265, sx=0.82, bold=True), across=True, pick=0, frame="x")),
+    "ᶒ": ("attach", "e", Stroke("e", 530, retroflex_tail_stroke("right", 530, 280, w_stem=150, rx_in=102, ry_in=90, y_bot=-402, hook_depth=260, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶓ": ("attach", "uni025B", Stroke("uni025B", 560, retroflex_tail_stroke("right", 560, 280, w_stem=150, rx_in=102, ry_in=90, y_bot=-402, hook_depth=260, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶔ": ("attach", "uni025C", Stroke("uni025C", 340, retroflex_tail_stroke("left", 340, 280, w_stem=150, rx_in=105, ry_in=90, y_bot=-402, hook_depth=260, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶕ": ("attach", "uni0259", retroflex_tail(755, 393.5, 61, "right", w_stem=150, rx_in=172, ry_in=108, y_bot=-402, hook_depth=275, sx=0.72, bold=True)),
+    "ᶖ": ("attach", "i", Stroke("i", 505, retroflex_tail_stroke("right", 505, 380, w_stem=150, rx_in=90, ry_in=86, y_bot=-402, hook_depth=260, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶗ": ("attach", "uni0254", ("x", [], [("poly", didot_retroflex_poly(152, 302, 190, 0, 402, sx=0.72, bold=True), (0, 0), (1, 1, 0, 0))])),
+    "ᶘ": ("attach", "uni0283", Stroke("uni0283", 85, retroflex_tail_stroke("left", 85, -140, w_stem=150, rx_in=130, ry_in=96, y_bot=-885, hook_depth=255, sx=0.70, bold=True), across=True, pick=0, frame="x")),
+    "ᶙ": ("attach", "u", Stroke("u", 1040, retroflex_tail_stroke("right", 1040, 380, w_stem=150, rx_in=90, ry_in=86, y_bot=-402, hook_depth=260, sx=0.72, bold=True), across=True, pick=0, frame="x")),
+    "ᶚ": ("attach", "uni0292", Stroke("uni0292", 480, retroflex_tail_stroke("left", 480, 0, w_stem=150, rx_in=115, ry_in=94, y_bot=-870, hook_depth=260, sx=0.72, bold=True), across=True, pick=0, frame="x")),
     # ɻ Ɽ Ʈ ʈ ɭ ɽ.sc ʈ.sc (2026-12-12): unified with ɖ / ɳ on Bold's
     # continuous left-tapering Didot retroflex hook
     "ɻ": ("attach", "uni0279", Stroke("uni0279", 250, partial(retroflex_taper_bi, y_cut=250, cut_l=-108, cut_r=118, y_exit_lo=200, y_exit_hi=450), pick=1, frame="x")),
@@ -1188,7 +1188,7 @@ ITALIC_SIDEBEARINGS = {
                        "uni01B4": (22, 80), "uni01A6": (0, 100), "uni01B7": (-45, -60),
                        # Phase 11 retroflex hooks (2026-12-18): restore base advance widths
                        "uni1D90": (0, -46), "uni1D91": (0, 105),
-                       "uni1D92": (0, -69), "uni1D93": (0, -98),
+                       "uni1D92": (0, -44), "uni1D93": (0, -74),
                        "uni1D95": (0, 49), "uni1D96": (0, -106),
                        "uni1D98": (215, 135), "uni1D99": (0, -47),
                        # punctuation sidebearings (Phase 8 step 4, 2026-12-12; period (-35, -25) keeps

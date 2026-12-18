@@ -1614,7 +1614,7 @@
 			<key>uni1D75</key>
 			<integer>10</integer>
 			<key>uni1D98</key>
-			<integer>88</integer>
+			<integer>56</integer>
 			<key>uni1E1F</key>
 			<integer>204</integer>
 			<key>uni1E2D.sc</key>
@@ -6056,8 +6056,6 @@
 			<integer>136</integer>
 			<key>uni1D75</key>
 			<integer>52</integer>
-			<key>uni1D94</key>
-			<integer>32</integer>
 			<key>uni1E1F</key>
 			<integer>292</integer>
 			<key>uni1E2D.sc</key>
@@ -8754,15 +8752,21 @@
 		</dict>
 		<key>uni1D8F</key>
 		<dict>
+			<key>braceright</key>
+			<integer>68</integer>
 			<key>bracketright</key>
-			<integer>90</integer>
+			<integer>194</integer>
 			<key>parenright</key>
-			<integer>52</integer>
+			<integer>158</integer>
+			<key>semicolon</key>
+			<integer>8</integer>
 		</dict>
 		<key>uni1D90</key>
 		<dict>
 			<key>bracketright</key>
-			<integer>22</integer>
+			<integer>92</integer>
+			<key>parenright</key>
+			<integer>54</integer>
 		</dict>
 		<key>uni1D91</key>
 		<dict>
@@ -8795,35 +8799,26 @@
 			<key>zerosuperior</key>
 			<integer>78</integer>
 		</dict>
-		<key>uni1D92</key>
+		<key>uni1D93</key>
 		<dict>
 			<key>bracketright</key>
-			<integer>90</integer>
-			<key>parenright</key>
-			<integer>52</integer>
+			<integer>28</integer>
 		</dict>
-		<key>uni1D93</key>
+		<key>uni1D95</key>
 		<dict>
 			<key>braceright</key>
 			<integer>12</integer>
 			<key>bracketright</key>
 			<integer>140</integer>
 			<key>parenright</key>
-			<integer>100</integer>
-		</dict>
-		<key>uni1D95</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>126</integer>
-			<key>parenright</key>
-			<integer>86</integer>
+			<integer>102</integer>
 		</dict>
 		<key>uni1D96</key>
 		<dict>
 			<key>bracketright</key>
-			<integer>84</integer>
+			<integer>96</integer>
 			<key>parenright</key>
-			<integer>44</integer>
+			<integer>58</integer>
 		</dict>
 		<key>uni1D98</key>
 		<dict>
@@ -8861,9 +8856,9 @@
 		<key>uni1D99</key>
 		<dict>
 			<key>bracketright</key>
-			<integer>72</integer>
+			<integer>98</integer>
 			<key>parenright</key>
-			<integer>34</integer>
+			<integer>60</integer>
 		</dict>
 		<key>uni1E14</key>
 		<dict>

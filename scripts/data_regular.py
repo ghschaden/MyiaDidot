@@ -1002,18 +1002,18 @@ RECIPES = [
     # their full bottom serif and drop retroflex_tail from its right end; ᶕ
     # exits the right end of ə's crossing stroke; ᶗ keeps ɔ's lower-left curve
     # and drops the hook from the left; ᶒ ᶓ ᶔ ᶘ ᶚ turn down via retroflex_tail.
-    ("ᶏ", "hook", "a", ("x", "down-right", "last", 200, 0, 260)),
-    ("ᶐ", "hook", "ɑ", ("x", "down-right", "last", 48, 0, 200)),
+    ("ᶏ", "attach", "a", retroflex_tail(835, 14, 62, "right", w_stem=105, rx_in=65, ry_in=68, y_bot=-420, hook_depth=260, sx=0.70, cuts=[(840, -BIG, BIG, 120)])),
+    ("ᶐ", "attach", "ɑ", retroflex_tail(918, 24, 48, "right", w_stem=105, rx_in=65, ry_in=68, y_bot=-420, hook_depth=260, sx=0.70, cuts=[(923, -BIG, BIG, 100)])),
     ("ᶑ", "hook", "ɗ", ("x", "down-right", "last", 48, 0, 200)),
-    ("ᶒ", "attach", "e", retroflex_tail(560, 16.5, 63, "right", rx_in=120, ry_in=96, y_bot=-420, cuts=[(560, -BIG, BIG, 280)])),
-    ("ᶓ", "attach", "ɛ", retroflex_tail(540, 8, 48, "right", rx_in=120, ry_in=90, y_bot=-420, cuts=[(540, -BIG, BIG, 300)])),
-    ("ᶔ", "attach", "ɜ", retroflex_tail(360, 8, 48, "left", rx_in=120, ry_in=90, y_bot=-420, cuts=[(-BIG, -BIG, 360, 300)])),
-    ("ᶕ", "attach", "ə", retroflex_tail(810, 380, 48, "right", w_stem=130, rx_in=145, ry_in=100, y_bot=-420, hook_depth=280, cuts=[])),
-    ("ᶖ", "attach", "i", retroflex_tail(500, 24, 48, "right", w_stem=135, rx_in=105, ry_in=90, y_bot=-420, cuts=[(505, -BIG, BIG, 100)])),
-    ("ᶗ", "attach", "ɔ", ("x", [], [("poly", didot_retroflex_poly(120, 250, 200, 0, 420, sx=0.80), (0, 0), (1, 1, 0, 0))])),
-    ("ᶘ", "attach", "uni0283", retroflex_tail(120, -604.5, 47, "left", w_stem=135, rx_in=115, ry_in=85, y_bot=-920, hook_depth=220, sx=0.78, cuts=[(-BIG, -BIG, 120, -200)])),
-    ("ᶙ", "attach", "u", retroflex_tail(1055, 24, 48, "right", w_stem=135, rx_in=105, ry_in=90, y_bot=-420, cuts=[(1060, -BIG, BIG, 100)])),
-    ("ᶚ", "attach", "uni0292", retroflex_tail(600, -410.5, 47, "left", w_stem=135, rx_in=130, ry_in=85, y_bot=-840, hook_depth=260, sx=0.80, cuts=[(-BIG, -BIG, 600, 200)])),
+    ("ᶒ", "attach", "e", retroflex_tail(530, 16, 60, "right", w_stem=105, rx_in=80, ry_in=76, y_bot=-420, sx=0.70, cuts=[(530, -BIG, BIG, 280)])),
+    ("ᶓ", "attach", "ɛ", retroflex_tail(520, 8, 48, "right", w_stem=105, rx_in=80, ry_in=76, y_bot=-420, sx=0.70, cuts=[(520, -BIG, BIG, 300)])),
+    ("ᶔ", "attach", "ɜ", retroflex_tail(360, 8, 48, "left", w_stem=105, rx_in=85, ry_in=76, y_bot=-420, sx=0.70, cuts=[(-BIG, -BIG, 360, 300)])),
+    ("ᶕ", "attach", "ə", retroflex_tail(810, 380, 48, "right", w_stem=105, rx_in=115, ry_in=85, y_bot=-420, hook_depth=280, sx=0.70, cuts=[])),
+    ("ᶖ", "attach", "i", retroflex_tail(425, 24, 48, "right", w_stem=105, rx_in=65, ry_in=68, y_bot=-420, sx=0.70, cuts=[(430, -BIG, BIG, 100)])),
+    ("ᶗ", "attach", "ɔ", ("x", [], [("poly", didot_retroflex_poly(125, 230, 200, 0, 420, sx=0.70), (0, 0), (1, 1, 0, 0))])),
+    ("ᶘ", "attach", "uni0283", retroflex_tail(120, -604.5, 47, "left", w_stem=105, rx_in=85, ry_in=74, y_bot=-920, hook_depth=220, sx=0.68, cuts=[(-BIG, -BIG, 120, -200)])),
+    ("ᶙ", "attach", "u", retroflex_tail(980, 24, 48, "right", w_stem=105, rx_in=65, ry_in=68, y_bot=-420, sx=0.70, cuts=[(985, -BIG, BIG, 100)])),
+    ("ᶚ", "attach", "uni0292", retroflex_tail(600, -410.5, 47, "left", w_stem=105, rx_in=90, ry_in=74, y_bot=-840, hook_depth=260, sx=0.70, cuts=[(-BIG, -BIG, 600, 200)])),
 ]
 
 # sidebearing changes (left, right) after the recipe, where what it added
@@ -1041,8 +1041,8 @@ SPACING = {
     "ᵿ": (15, 15),
     # Phase 11 retroflex hooks (2026-12-18): restore base advance widths so the
     # right-hanging hook overhangs like ɖ/ɭ/ɳ (and matches Charis SIL)
-    "ᶏ": (0, -180), "ᶐ": (0, -212), "ᶒ": (0, -152), "ᶓ": (0, -210),
-    "ᶕ": (0, -280), "ᶖ": (0, -270), "ᶙ": (0, -270),
+    "ᶏ": (0, -260), "ᶐ": (0, -255), "ᶒ": (0, -40), "ᶓ": (0, -100),
+    "ᶕ": (0, -260), "ᶖ": (0, -255), "ᶙ": (0, -255),
 }
 
 # letters made from a wider base whose bowl, left of the last stem, is
