@@ -8,6 +8,7 @@
 # Compiles all three documents against the built tree and fails unless every
 # font embedded in each PDF is one of the expected fonts.
 set -eu
+umask 022
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=$ROOT/build/ctan
 TDS=$OUT/tds
@@ -67,6 +68,12 @@ sed -e 's|Path=../fonts/otf/, ||' \
     "$ROOT/proofs/specimen.tex" > "$SPEC"
 grep -q '^\\defaultfontfeatures{Renderer=HarfBuzz}$' "$SPEC"
 grep -q "^\\\\def\\\\buildinfo{version $VER}\$" "$SPEC"
+{
+    printf '%% myiadidot-specimen.tex -- Type specimen for the Myia Didot typeface.\n'
+    printf '%% Copyright 2026 The Myia Didot Project Authors.\n'
+    printf '%% Licensed under the LaTeX Project Public License 1.3c or later.\n'
+    cat "$SPEC"
+} > "$SPEC.tmp" && mv "$SPEC.tmp" "$SPEC"
 for pass in 1 2; do
     (cd "$OUT/work" && TEXMFHOME="$TDS" lualatex -halt-on-error \
         -interaction=nonstopmode myiadidot-specimen.tex >/dev/null) \
