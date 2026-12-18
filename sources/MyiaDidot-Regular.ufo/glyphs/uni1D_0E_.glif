@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni1D0E" format="2">
+	<unicode hex="1D0E"/>
+	<advance width="1067"/>
+	<outline>
+		<contour>
+			<point x="76" y="0" type="line"/>
+			<point x="76" y="49" type="line"/>
+			<point x="194" y="49" type="line"/>
+			<point x="194" y="835" type="line"/>
+			<point x="76" y="835" type="line"/>
+			<point x="76" y="884" type="line"/>
+			<point x="477" y="884" type="line"/>
+			<point x="477" y="835" type="line"/>
+			<point x="358" y="835" type="line"/>
+			<point x="355" y="166" type="line"/>
+			<point x="708" y="799" type="line"/>
+			<point x="708" y="835" type="line"/>
+			<point x="590" y="835" type="line"/>
+			<point x="590" y="884" type="line"/>
+			<point x="991" y="884" type="line"/>
+			<point x="991" y="835" type="line"/>
+			<point x="872" y="835" type="line"/>
+			<point x="872" y="49" type="line"/>
+			<point x="991" y="49" type="line"/>
+			<point x="991" y="0" type="line"/>
+			<point x="590" y="0" type="line"/>
+			<point x="590" y="49" type="line"/>
+			<point x="708" y="49" type="line"/>
+			<point x="712" y="718" type="line"/>
+			<point x="358" y="85" type="line"/>
+			<point x="358" y="49" type="line"/>
+			<point x="477" y="49" type="line"/>
+			<point x="477" y="0" type="line"/>
+		</contour>
+	</outline>
+	<anchor name="Top" x="534" y="1000"/>
+	<anchor name="Acute" x="534" y="980"/>
+	<anchor name="Grave" x="534" y="980"/>
+	<anchor name="Dotaccent" x="534" y="1020"/>
+	<anchor name="Bottom" x="534" y="0"/>
+	<anchor name="DotBelow" x="534" y="-20"/>
+	<anchor name="Horn" x="813" y="774"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.builtFrom</key>
+			<dict>
+				<key>i.sc</key>
+				<string>eb71fe5a1011</string>
+				<key>n</key>
+				<string>b5dd67de5ea2</string>
+				<key>o</key>
+				<string>bd1ee14c1fea</string>
+				<key>o.sc</key>
+				<string>bd52ff6d74e4</string>
+				<key>uni0438.sc</key>
+				<string>a47d2733939c</string>
+			</dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+		</dict>
+	</lib>
+</glyph>

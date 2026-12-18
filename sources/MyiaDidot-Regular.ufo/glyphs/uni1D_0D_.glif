@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni1D0D" format="2">
+	<unicode hex="1D0D"/>
+	<advance width="1334"/>
+	<outline>
+		<contour>
+			<point x="76" y="0" type="line"/>
+			<point x="76" y="49" type="line"/>
+			<point x="214" y="49" type="line"/>
+			<point x="214" y="835" type="line"/>
+			<point x="76" y="835" type="line"/>
+			<point x="76" y="884" type="line"/>
+			<point x="427" y="884" type="line"/>
+			<point x="684" y="224" type="line"/>
+			<point x="930" y="884" type="line"/>
+			<point x="1223" y="884" type="line"/>
+			<point x="1223" y="835" type="line"/>
+			<point x="1129" y="835" type="line"/>
+			<point x="1129" y="49" type="line"/>
+			<point x="1258" y="49" type="line"/>
+			<point x="1258" y="0" type="line"/>
+			<point x="825" y="0" type="line"/>
+			<point x="825" y="49" type="line"/>
+			<point x="965" y="49" type="line"/>
+			<point x="965" y="805" type="line"/>
+			<point x="962" y="805" type="line"/>
+			<point x="632" y="-17" type="line"/>
+			<point x="584" y="-17" type="line"/>
+			<point x="272" y="799" type="line" smooth="yes"/>
+			<point x="268" y="809"/>
+			<point x="264" y="831"/>
+			<point x="264" y="841" type="curve"/>
+			<point x="264" y="49" type="line"/>
+			<point x="412" y="49" type="line"/>
+			<point x="412" y="0" type="line"/>
+		</contour>
+	</outline>
+	<anchor name="Top" x="667" y="1000"/>
+	<anchor name="Acute" x="667" y="980"/>
+	<anchor name="Grave" x="667" y="980"/>
+	<anchor name="Dotaccent" x="667" y="1020"/>
+	<anchor name="Bottom" x="667" y="0"/>
+	<anchor name="DotBelow" x="667" y="-20"/>
+	<anchor name="Horn" x="1014" y="774"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.builtFrom</key>
+			<dict>
+				<key>i.sc</key>
+				<string>eb71fe5a1011</string>
+				<key>m.sc</key>
+				<string>ea1a7889503c</string>
+				<key>n</key>
+				<string>b5dd67de5ea2</string>
+				<key>o</key>
+				<string>bd1ee14c1fea</string>
+				<key>o.sc</key>
+				<string>bd52ff6d74e4</string>
+			</dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+		</dict>
+	</lib>
+</glyph>

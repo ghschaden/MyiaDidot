@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni1D21" format="2">
+	<unicode hex="1D21"/>
+	<advance width="1511"/>
+	<outline>
+		<contour>
+			<point x="55" y="828" type="line"/>
+			<point x="55" y="883" type="line"/>
+			<point x="515" y="883" type="line"/>
+			<point x="515" y="828" type="line"/>
+			<point x="414" y="827" type="line"/>
+			<point x="607" y="264" type="line"/>
+			<point x="745" y="666" type="line"/>
+			<point x="689" y="827" type="line"/>
+			<point x="598" y="828" type="line"/>
+			<point x="598" y="883" type="line"/>
+			<point x="1058" y="883" type="line"/>
+			<point x="1058" y="828" type="line"/>
+			<point x="947" y="827" type="line"/>
+			<point x="1127" y="285" type="line"/>
+			<point x="1283" y="827" type="line"/>
+			<point x="1153" y="827" type="line"/>
+			<point x="1153" y="884" type="line"/>
+			<point x="1456" y="884" type="line"/>
+			<point x="1456" y="827" type="line"/>
+			<point x="1360" y="827" type="line"/>
+			<point x="1094" y="-17" type="line"/>
+			<point x="999" y="-17" type="line"/>
+			<point x="781" y="594" type="line"/>
+			<point x="561" y="-17" type="line"/>
+			<point x="471" y="-16" type="line"/>
+			<point x="153" y="827" type="line"/>
+		</contour>
+	</outline>
+	<anchor name="Top" x="785" y="1000"/>
+	<anchor name="Acute" x="785" y="980"/>
+	<anchor name="Grave" x="785" y="980"/>
+	<anchor name="Dotaccent" x="785" y="1020"/>
+	<anchor name="Bottom" x="785" y="0"/>
+	<anchor name="DotBelow" x="785" y="-20"/>
+	<anchor name="Horn" x="1179" y="774"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+		</dict>
+	</lib>
+</glyph>

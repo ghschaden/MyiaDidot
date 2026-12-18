@@ -201,6 +201,7 @@ bend uni04B6 617,919 # 12.2
 bend uni04B7.sc 452,667 # BI small caps gain 0.8 (TODO 3a): 9.9
 bend uni04BA 1036,515 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 bend uni04BB.sc 743,373 # BI small caps gain 0.8 (TODO 3a): 9.5
+bend uni1D1C 394,254 # Phase 11 Uralic small caps: 8.5
 bend uni1D41 470,884 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.9
 bend uni1D44 242,843 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.2
 bend uni1D45 691,793 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.3
@@ -281,6 +282,16 @@ knee uni0497.sc 865,946 # BI small caps gain 0.8 (TODO 3a): 3.4
 knee uni0497.sc 917,105 # BI small caps gain 0.8 (TODO 3a): 10.8
 knee uni04B1.sc 485,936 # BI small caps gain 0.8 (TODO 3a): 4.6
 knee uni04B2 833,1248 # 2
+knee uni1D07 274,791 # Phase 11 Uralic small caps: 2.1
+knee uni1D0B 582,76 # Phase 11 Uralic small caps: 4.2
+knee uni1D0B 583,106 # Phase 11 Uralic small caps: 5.3
+knee uni1D0D 1198,84 # Phase 11 Uralic small caps: 2
+knee uni1D18 270,791 # Phase 11 Uralic small caps: 2.2
+knee uni1D20 539,769 # Phase 11 Uralic small caps: 2.4
+knee uni1D21 505,768 # Phase 11 Uralic small caps: 2.3
+knee uni1D21 927,768 # Phase 11 Uralic small caps: 3.6
+knee uni1D28 789,791 # Phase 11 Uralic small caps: 2.1
+knee uni1D29 270,791 # Phase 11 Uralic small caps: 2.2
 knee uni1D34 439,1395 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.1
 knee uni1D37 694,738 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.5
 knee uni1D37 698,720 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 12.3
@@ -295,6 +306,8 @@ knee uni1DB0 397,720 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic supe
 knee uni1DB0 653,1077 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 10.9
 knee uni1DB0 654,1082 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 12.5
 knee uni209A 42,-684 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.5
+knee uniA730 274,791 # Phase 11 Uralic small caps: 2.1
+knee uniA7FA 265,800 # Phase 11 Uralic small caps: 2
 knee x.sc 744,128 # BI small caps gain 0.8 (TODO 3a): 3.2
 knee y.sc 485,917 # BI small caps gain 0.8 (TODO 3a): 12.3
 knee y.sc 485,936 # BI small caps gain 0.8 (TODO 3a): 4.6
@@ -446,6 +459,12 @@ offset uni0E3F 606,0 # 6
 offset uni0E3F 667,695 # 2.7
 offset uni0E3F 702,0 # 4.8
 offset uni0E3F 980,1355 # 4.3
+offset uni1D01 584,287 # Phase 11 Uralic small caps: 8.4
+offset uni1D03 477,423 # Phase 11 Uralic small caps: 7.3
+offset uni1D0B 432,393 # Phase 11 Uralic small caps: 10.6
+offset uni1D19 650,420 # Phase 11 Uralic small caps: 5.5
+offset uni1D1A 643,408 # Phase 11 Uralic small caps: 5.1
+offset uni1D2A 814,272 # Phase 11 Uralic small caps: 5.8
 offset uni1D2D 699,916 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6
 offset uni1D37 521,1000 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.8
 offset uni1D57 438,1105 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.2

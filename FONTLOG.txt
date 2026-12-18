@@ -26,6 +26,47 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 Phase 11: Uralic & phonetic small capitals (35 glyphs)
+  - Added `coverage.OWN_SETS` / `TARGET` set `Myia_UralicSmallCaps` — 35
+    encoded glyphs across all four styles (2,575 glyphs per style; cmap +35,
+    now 1,882): 28 small capitals in `U+1D00–U+1D2B` (`ᴀ ᴁ ᴃ ᴄ ᴆ ᴇ ᴊ ᴋ ᴌ ᴍ ᴎ
+    ᴏ ᴐ ᴘ ᴙ ᴚ ᴛ ᴜ ᴠ ᴡ ᴢ ᴣ ᴦ ᴧ ᴨ ᴩ ᴪ ᴫ`; `ᴕ` `U+1D15` deferred awaiting `Ȣ`),
+    1 modifier small capital (`ᶸ` `U+1DB8`), 1 capital modifier (`ᴻ` `U+1D3B`,
+    leaving `ᴯ ᴽ` awaiting their bases), and 5 Latin Ext-D/E small capitals
+    (`ꜰ` `U+A730`, `ꜱ` `U+A731`, `ꞯ` `U+A7AF`, `ꟺ` `U+A7FA`, `ꭥ` `U+AB65`).
+    No `.sc` variants added (all 35 have `ch.upper() == ch`).
+  - Extended `scripts/derive.py` `enlarge()` so `o.sc -> o` with `fit=None`
+    scales about the baseline (`k = xHeight / sc_h = 0.85`), preserving
+    flat edges on `0`/`884` and proportional overshoots/descenders without
+    touching the 11 existing explicit-`fit` recipes; moved `rezone()` outside
+    the `if stretch: ... else:` branch so `stretch` recipes also re-snap flat
+    edges (0 existing `stretch` recipes use `on_baseline=True`).
+  - Regular (`scripts/data_regular.py`): 21 straight-stem `enlarge` and 7
+    round-stem `enlarge` from `.sc` bases, `ᴍ` via `stretch` (avoiding a
+    hairpin-miter split in `m.sc`), `ᴃ` via `bar` on `ʙ` (`y=480`,
+    `(150, 260)`), `ᴙ`/`ᴚ` mirror/turn of `ʀ`, `ꟺ` turned `ᴍ`, and `ᶸ`/`ᴻ`
+    `superior` of `ᴜ`/`uni0418`. Following designer review, `ᴎ` and `ᴻ` draw
+    from Cyrillic `uni0438.sc` / `uni0418` for proper Didot contrast (heavy
+    vertical stems, thin rising diagonal) rather than mirrored `ɴ`/`ᴺ`.
+  - Bold (`scripts/data_bold.py`): 32 in `BOLD_REBUILD` (excluding `ᴄ ᴐ ꜱ` so
+    `bold_flags` keeps their vertical flags thin); `BOLD_RECIPES` overrides
+    for `ᶸ`/`ᴻ` (`GAIN`), `ᴃ` (`(150, 320), t=64`), and `stretch` on `ᴊ`
+    (ball-to-stem gap `0 u -> ~31 u`) and `ꭥ` (bottom opening `29 u -> ~86 u`).
+  - Bold Italic (`scripts/data_bold_italic.py`): 34 in `ITALIC_BOLD_REBUILD`
+    (excluding `ᴧ`, cleanly emboldened from Italic); `ITALIC_BOLD_RECIPES`
+    override for `ᴃ` (`y=465, (150, 260), t=56+AY`). One new kerning pair
+    from `kern_clear`: Bold Italic `quotedblbase uniA7FA +2`.
+  - Updated `tests/data/` baselines (`cmap.txt` +35; `quality*.txt`
+    +5/+33/+18/+35 including unchanged `uni2092` crossing Bold's median width
+    ratio threshold; `stem-lines*.txt` +3/+23/+3/+19; `curvature*.txt` Bold
+    `uni1D0A`, Bold Italic `uniAB65`; `curvature-extremes*.txt` +6/+9;
+    `glyph-lint-{Bold,BoldItalic}.txt` +1/+2 entries; `stem-retreats-BoldItalic.txt`
+    still empty; `shaping-digest*.txt` updated from 3,021,677 to 3,145,017
+    strings, +123,340 new strings, with 0 diffs on the 3,021,677 existing
+    strings across all 4 styles). `sync_check.py` 0 findings; `accepted.py` 0
+    changed accepted glyphs; 0 existing `.glif` files modified.
+  - Proof approved: `proofs/2026-12/p11-uralic-smallcaps-2026-12-18.pdf`.
+
 2026-12-18 Phase 11: kern_clear.guard() representative-based group exceptions
   - Updated `scripts/kern_clear.py`'s `guard()` to measure group exceptions
     against `italic_kerning.representative` alone (spacing.md point 1),
@@ -10686,6 +10727,14 @@ From "Phase 9: screen and print proof" (done 2026-12-17, the designer's printed 
       `+49 → -35`, clearing the last line of `kern-accent-Italic.txt`, and
       restoring 92–103 group keys per style with 0 loosened). Proof:
       `proofs/2026-12/p11-kern-clear-guard-2026-12-18.pdf`.
+- [x] Uralic & phonetic small capitals (done 2026-12-18): `Myia_UralicSmallCaps`
+      (35 encoded glyphs: 28 in `U+1D00–U+1D2B`, `ᶸ`, `ᴻ`, and `ꜰ ꜱ ꞯ ꟺ ꭥ`;
+      `ᴕ` awaits `Ȣ`, leaving `ᴯ ᴽ` of the deferred cap modifiers). `ᴎ`/`ᴻ`
+      from Cyrillic `uni0438.sc`/`uni0418` for Didot contrast; Bold `ᴊ`/`ꭥ`
+      via `stretch` for open counters; 0 existing `.glif` files or accepted
+      glyphs changed; `shaping-digest*.txt` 3,021,677 → 3,145,017 strings (0
+      diffs on existing strings). Proof:
+      `proofs/2026-12/p11-uralic-smallcaps-2026-12-18.pdf`.
 
 Acknowledgements
 ----------------

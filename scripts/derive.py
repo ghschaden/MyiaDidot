@@ -1450,12 +1450,18 @@ def enlarge(font, source, src_ref, dst_ref, fit=None, stretch=False, stems=None,
     if stems:
         s0, s1 = (straight_stem(font, name) for name in stems)
     k = ((b1[3] - b1[1]) - h1) / ((b0[3] - b0[1]) - h0)
-    # a capital made a small cap: scaled about the baseline from the cap height
-    # to the small caps' (its flat edges on 0 and that height, not on O's
-    # overshoots)
-    on_baseline = src_ref == "O" and dst_ref.endswith(".sc")
+    # a capital made a small cap, or a small cap scaled to x-height (no fit):
+    # scaled about the baseline between flat zone heights so flat edges stay on
+    # 0 and the target height while overshoots and descenders (ᴣ ꞯ) scale with
+    on_baseline = (src_ref == "O" and dst_ref.endswith(".sc")) or (
+        src_ref == "o.sc" and dst_ref == "o" and fit is None
+    )
     if on_baseline:
-        k = font.lib.get("org.myiadidot.smallcapHeight", 1040) / (font.info.capHeight or 1434)
+        sc_h = font.lib.get("org.myiadidot.smallcapHeight", 1040)
+        if src_ref == "O":
+            k = sc_h / (font.info.capHeight or 1434)
+        else:
+            k = (font.info.xHeight or 884) / sc_h
     if fit:
         sb = ink_bounds(font, like or source)
         k = (fit[1] - fit[0]) / (sb[3] - sb[1])
@@ -1473,8 +1479,8 @@ def enlarge(font, source, src_ref, dst_ref, fit=None, stretch=False, stems=None,
     else:
         font[source].draw(TransformPen(rec, (k, 0, 0, k, 0, 0)))
         glyph = embolden(rec, s1 - k * s0, h1 - k * h0)
-        if on_baseline:  # its flat edges back on the zones
-            glyph = rezone(glyph, h1 - k * h0)
+    if on_baseline:  # its flat edges back on the zones
+        glyph = rezone(glyph, h1 - k * h0)
     out = RecordingPen()
     glyph.draw(out)
     bp = BoundsPen(None)

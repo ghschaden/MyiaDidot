@@ -245,6 +245,28 @@ uni04B2 stroke 1                 # designed approved by the designer 2026-12-15 
 uni04B3.sc smooth 1              # candidate 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 872,830 2.2 degrees
 uni04B3.sc stroke 1              # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 141 against 178 (0.79, lighter)
 uni04B7 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 162 against 183 (0.89, lighter)
+uni1D00 kink 1                   # candidate Phase 11 Uralic small caps: 302,174 2.3 degrees
+uni1D04 kink 1                   # candidate Phase 11 Uralic small caps: 790,847 3.1 degrees
+uni1D04 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D0D zone 1                   # candidate Phase 11 Uralic small caps: bottom -7 from 0
+uni1D0E kink 2                   # candidate Phase 11 Uralic small caps: 832,796 7.2 degrees; 290,79 6.3 degrees
+uni1D0F zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D10 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D19 style 1                  # candidate Phase 11 Uralic small caps: closer to the Regular's uni1D19 (1.00) than to uni0280 (0.81)
+uni1D1A base 1                   # candidate Phase 11 Uralic small caps: 52% of uni0280 kept (turn)
+uni1D1A style 1                  # candidate Phase 11 Uralic small caps: closer to the Regular's uni1D1A (1.00) than to uni0280 (0.79)
+uni1D20 stroke 1                 # candidate Phase 11 Uralic small caps: lc 145 against 167 (0.87, lighter)
+uni1D21 kink 2                   # candidate Phase 11 Uralic small caps: 705,786 5.8 degrees; 1056,645 3.8 degrees
+uni1D21 slant 1                  # candidate Phase 11 Uralic small caps: 6.1 degrees, not 15.2
+uni1D21 stroke 1                 # candidate Phase 11 Uralic small caps: lc 145 against 167 (0.87, lighter)
+uni1D22 slant 1                  # candidate Phase 11 Uralic small caps: 18.8 degrees, not 15.2
+uni1D22 stroke 1                 # candidate Phase 11 Uralic small caps: lc 187 against 167 (1.12, darker)
+uni1D23 stroke 1                 # candidate Phase 11 Uralic small caps: lc 117 against 167 (0.70, lighter)
+uni1D23 zone 1                   # candidate Phase 11 Uralic small caps: top +9 from 884
+uni1D27 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D2A kink 7                   # candidate Phase 11 Uralic small caps: 191,768 2.1 degrees; 379,439 3.6 degrees; 930,411 4.0 degrees; 1145,716 3.7 degrees; 1079,747 3.6 degrees; 1124,511 2.5 degrees; 226,438 3.3 degrees
+uni1D2A smooth 2                 # candidate Phase 11 Uralic small caps: 507,798 2.1 degrees; 439,781 3.5 degrees
+uni1D2A zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
 uni1D71 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf, the tilde centred the same day: italic-p-tilde-2026-12-15.pdf): 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni1D72 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 209 against 185 (1.13, darker)
 uni1D73 step 1                   # designed (as its base uni027E) 2026-11-22 phase 6 step D, third batch: the curl ball on the outer edge's normal (derive.curl), ɾ's straight stem, ɬ's belt, ү ʔ splits, ɱ's leg, Bold Italic Ƈ Ɠ hooks at the terminal's edge: 340,50 5
@@ -256,6 +278,7 @@ uni1DA6 step 4                   # candidate Phase 11 cap modifiers, extIPA, tur
 uni1DA8 step 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 312
 uni1DAB step 3                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 123,696 66 units aside; 307,1130 66 units aside; 482,1130 66 units aside
 uni1DB2 step 2                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 514,1471 57 units aside; 680,1471 57 units aside
+uni1DB8 step 2                   # candidate Phase 11 Uralic small caps: 483,1129 66 units aside; 307,1129 66 units aside
 uni1DBA step 3                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 196,697 69 units aside; 89,697 60 units aside; 546,697 69 units aside
 uni1E9E stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): uc 299 against 222 (1.35, darker)
 uni1FC0.iota extreme 1           # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 1049,1354 5 units past
@@ -272,13 +295,23 @@ uni2C73 slant 1                  # designed reviewed 2026-12-15 by the designer,
 uni2C73 zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): derived hooks/curls rebuilt at Old Standard's stroke weights; Bold Italic ɳ ɱ ɧ from their recipes: top +7 from 884
 uni2C73.sc slant 1               # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): uncrossed W (two narrowed Vs) and lighter a: the narrowed V's thick diagonal (5 degrees) read as a stem; W's joins: 5.6 degrees, not 15.2
 uni2C73.sc zone 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +4 from 1040
+uniA731 smooth 1                 # candidate Phase 11 Uralic small caps: 655,242 2.7 degrees
+uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 144 against 167 (0.86, lighter)
+uniA731 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
 uniA78C stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 112 against 183 (0.61, lighter)
 uniA78C.sc stroke 1              # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 136 against 178 (0.77, lighter)
 uniA7AD smooth 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 145,735 2.3 degrees
+uniA7AF kink 1                   # candidate Phase 11 Uralic small caps: 605,-39 4.9 degrees
+uniA7AF zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
 uniA7B2 style 1                  # designed T12 (2026-11-29): Ʝ on the Regular's one stroke by design (the Regular's form, as Charis): closer to the Regular's uniA7B2 (0.77) than to J (0.63)
 uniA7B5.sc extreme 1             # designed 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uniA7B6 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 245 against 222 (1.10, darker)
 uniA7B7.sc stroke 1              # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+uniA7FA base 1                   # candidate Phase 11 Uralic small caps: 33% of uni1D0D kept (turn)
+uniA7FA style 1                  # candidate Phase 11 Uralic small caps: closer to the Regular's uniA7FA (1.00) than to uni1D0D (0.68)
+uniA7FA zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uniAB65 stroke 1                 # candidate Phase 11 Uralic small caps: lc 142 against 167 (0.85, lighter)
+uniAB65 zone 1                   # candidate Phase 11 Uralic small caps: top +12 from 884
 uniAB69 step 4                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 526,697 69 units aside; 196,697 69 units aside; 89,697 60 units aside; 838,697 68 units aside
 uogonek slant 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 19.7 degrees, not 15.2
 uogonek.sc zone 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +4 from 1040

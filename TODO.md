@@ -700,13 +700,15 @@ points, IPA and phonetic 133 of 368).
 - [ ] Add the next set to `scripts/coverage.py` TARGET before drawing.
 - [ ] Left of easy wins from Myia's own glyphs (done 2026-12-18, FONTLOG:
       `Myia_Modifiers`, `Myia_Subscripts`, `Myia_CapModifiers`,
-      `Myia_ExtIPA_Modifiers`, `Myia_TurnedK`, `Myia_RomanNumerals`):
-      `ᴯ ᴻ ᴽ` await their bases; optional follow-up to unify Regular/Bold
-      `ɠ.sc`/`ʛ` with `u10794`'s rising hook and align Bold Italic base
-      `ː`/`ˑ` triangles with Bold weight.
-- [ ] Letters derived like ɢ ʙ: the Uralic small capitals ᴀ ᴄ ᴆ ᴇ ...;
-      then the rest of IPA, extIPA and the phonetic blocks, in the
-      Regular first, each style from its own final base.
+      `Myia_ExtIPA_Modifiers`, `Myia_TurnedK`, `Myia_RomanNumerals`, plus `ᴻ`
+      in `Myia_UralicSmallCaps`): `ᴯ ᴽ` await their bases; optional follow-up
+      to unify Regular/Bold `ɠ.sc`/`ʛ` with `u10794`'s rising hook and align
+      Bold Italic base `ː`/`ˑ` triangles with Bold weight.
+- [ ] Letters derived like ɢ ʙ: Uralic small capitals done 2026-12-18 (FONTLOG:
+      `Myia_UralicSmallCaps`, 35 glyphs: 28 in `U+1D00–1D2B`, `ᶸ`, `ᴻ`, and
+      `ꜰ ꜱ ꞯ ꟺ ꭥ`; `ᴕ` awaits `Ȣ`); remaining: the rest of IPA, extIPA and
+      the phonetic blocks, in the Regular first, each style from its own final
+      base.
 - [ ] Latin Extended-D and -E (medievalist, Germanist): new drawing,
       last.
 - [ ] The construction manifest (base, transform, operations per derived

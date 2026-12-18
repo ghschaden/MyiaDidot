@@ -317,6 +317,32 @@ uni04B6 kink 1                   # designed (judged with its family, FONTLOG 202
 uni04B7 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 9 against 0: 525,781 3 degrees; 511,542 18 degrees; 498,501 24 degrees; 460,412 24 degrees; 452,367 6
 uni04E8 smooth 1                 # designed 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 1257,1207 2.2 degrees
 uni04E9.sc kink 3                # designed (judged with its family, FONTLOG 2026-12-10) BI small caps gain 0.8 (TODO 3a): 373,125 5.6 degrees; 902,936 4.0 degrees; 931,631 4.2 degrees
+uni1D00 stroke 1                 # candidate Phase 11 Uralic small caps: lc 237 against 269 (0.88, lighter)
+uni1D04 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D07 smooth 1                 # candidate Phase 11 Uralic small caps: 274,791 2.1 degrees
+uni1D0D smooth 1                 # candidate Phase 11 Uralic small caps: 1198,84 2.0 degrees
+uni1D0D zone 1                   # candidate Phase 11 Uralic small caps: bottom -7 from 0
+uni1D0F zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D10 wobble 1                 # candidate Phase 11 Uralic small caps: 1 against 0: 89,204 4 degrees
+uni1D10 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D18 smooth 1                 # candidate Phase 11 Uralic small caps: 270,791 2.2 degrees
+uni1D20 kink 2                   # candidate Phase 11 Uralic small caps: 539,769 2.4 degrees; 811,641 2.1 degrees
+uni1D20 stroke 1                 # candidate Phase 11 Uralic small caps: lc 225 against 269 (0.84, lighter)
+uni1D21 kink 1                   # candidate Phase 11 Uralic small caps: 927,768 3.6 degrees
+uni1D21 slant 1                  # candidate Phase 11 Uralic small caps: 5.6 degrees, not 15.2
+uni1D21 smooth 1                 # candidate Phase 11 Uralic small caps: 505,768 2.3 degrees
+uni1D21 stroke 1                 # candidate Phase 11 Uralic small caps: lc 227 against 269 (0.85, lighter)
+uni1D21 zone 1                   # candidate Phase 11 Uralic small caps: bottom -5 from 0
+uni1D22 slant 1                  # candidate Phase 11 Uralic small caps: 19.4 degrees, not 15.2
+uni1D23 stroke 1                 # candidate Phase 11 Uralic small caps: lc 215 against 269 (0.80, lighter)
+uni1D23 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D27 stroke 1                 # candidate Phase 11 Uralic small caps: lc 236 against 269 (0.88, lighter)
+uni1D27 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D28 smooth 1                 # candidate Phase 11 Uralic small caps: 789,791 2.1 degrees
+uni1D29 smooth 1                 # candidate Phase 11 Uralic small caps: 270,791 2.2 degrees
+uni1D2A smooth 1                 # candidate Phase 11 Uralic small caps: 1501,730 2.6 degrees
+uni1D2A zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D2B wobble 1                 # candidate Phase 11 Uralic small caps: 3 against 0: 199,50 19 degrees; 203,64 8 degrees; 218,83 51 degrees
 uni1D34 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 439,1395 3.1 degrees
 uni1D3F wobble 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2 against 0: 853,714 6 degrees; 857,758 14 degrees
 uni1D41 kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 284,853 3.0 degrees
@@ -382,15 +408,24 @@ uni2C72 stroke 1                 # designed (judged with its family, FONTLOG 202
 uni2C73 slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 19.9 degrees, not 15.2
 uni2C73.sc stem 1                # designed (judged with its family, FONTLOG 2026-12-10) BI small caps gain 0.8 (TODO 3a): at 256 280 against w.sc's 259
 uni2C73.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040
+uniA730 smooth 1                 # candidate Phase 11 Uralic small caps: 274,791 2.1 degrees
+uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 207 against 269 (0.77, lighter)
+uniA731 wobble 1                 # candidate Phase 11 Uralic small caps: 1 against 0: 296,747 5 degrees
+uniA731 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
 uniA78C stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 201 against 279 (0.72, lighter)
 uniA78C.sc stroke 1              # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 226 against 273 (0.83, lighter)
 uniA7AA kink 1                   # designed (judged with its family, FONTLOG 2026-12-10) g.sc made from G, ɦ.sc from Ɦ (Italic) and its own curl on h.sc (Bold Italic), Bold Italic Ɦ as its Ɓ: 782,1290 1.3 degrees
+uniA7AF wobble 1                 # candidate Phase 11 Uralic small caps: 1 against 0: 295,142 11 degrees
+uniA7AF zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
 uniA7B5.sc kink 1                # designed 2026-11-30 family 4 (recipe_bands.Run, RunOn): run-on stems read their bases; sheet approved by the designer, proofs/2026-11/runon-stems-measured-2026-11-30.pdf: 82,87 2.8 degrees
 uniA7B5.sc step 1                # designed (judged with its family, FONTLOG 2026-12-10) BI small caps gain 0.8 (TODO 3a): 248,-294 54 units aside
 uniA7B6 extreme 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-12-01 reweight batch 2 (scripts/reweight.py): Regular Σ Ɩ ϟ Ϟ heavier, G Ɠ ω ϖ ϡ lighter, Italic q β ω 2 З Э lighter, to the references' range (proofs/2026-12/weight-trial-batch2-2026-12-01.pdf,
 uniA7B7.sc stroke 1              # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 uniA7F4 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 761,610 2.1 degrees
 uniA7F4 wobble 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 1 against 0: 421,752 4 degrees
+uniA7FA smooth 1                 # candidate Phase 11 Uralic small caps: 265,800 2.0 degrees
+uniA7FA zone 1                   # candidate Phase 11 Uralic small caps: top +7 from 884
+uniAB65 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
 uniAB69 step 4                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 697,683 68 units aside; 609,683 55 units aside; 365,683 68 units aside; 940,683 56 units aside
 uogonek slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 20.0 degrees, not 15.2
 uogonek.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040

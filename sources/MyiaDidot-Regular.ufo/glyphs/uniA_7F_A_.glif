@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uniA7FA" format="2">
+	<unicode hex="A7FA"/>
+	<advance width="1334"/>
+	<outline>
+		<contour>
+			<point x="1258" y="884" type="line"/>
+			<point x="1258" y="835" type="line"/>
+			<point x="1120" y="835" type="line"/>
+			<point x="1120" y="49" type="line"/>
+			<point x="1258" y="49" type="line"/>
+			<point x="1258" y="0" type="line"/>
+			<point x="907" y="0" type="line"/>
+			<point x="650" y="660" type="line"/>
+			<point x="404" y="0" type="line"/>
+			<point x="111" y="0" type="line"/>
+			<point x="111" y="49" type="line"/>
+			<point x="205" y="49" type="line"/>
+			<point x="205" y="835" type="line"/>
+			<point x="76" y="835" type="line"/>
+			<point x="76" y="884" type="line"/>
+			<point x="509" y="884" type="line"/>
+			<point x="509" y="835" type="line"/>
+			<point x="369" y="835" type="line"/>
+			<point x="369" y="79" type="line"/>
+			<point x="372" y="79" type="line"/>
+			<point x="702" y="901" type="line"/>
+			<point x="750" y="901" type="line"/>
+			<point x="1062" y="85" type="line" smooth="yes"/>
+			<point x="1066" y="75"/>
+			<point x="1070" y="53"/>
+			<point x="1070" y="43" type="curve"/>
+			<point x="1070" y="835" type="line"/>
+			<point x="922" y="835" type="line"/>
+			<point x="922" y="884" type="line"/>
+		</contour>
+	</outline>
+	<anchor name="Top" x="667" y="1000"/>
+	<anchor name="Acute" x="667" y="980"/>
+	<anchor name="Grave" x="667" y="980"/>
+	<anchor name="Dotaccent" x="667" y="1020"/>
+	<anchor name="Bottom" x="667" y="0"/>
+	<anchor name="DotBelow" x="667" y="-20"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.builtFrom</key>
+			<dict>
+				<key>uni1D0D</key>
+				<string>9994f930867d</string>
+			</dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+		</dict>
+	</lib>
+</glyph>

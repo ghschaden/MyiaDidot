@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni1D1B" format="2">
+	<unicode hex="1D1B"/>
+	<advance width="964"/>
+	<outline>
+		<contour>
+			<point x="100" y="0" type="line"/>
+			<point x="121" y="58" type="line"/>
+			<point x="232" y="58" type="line" smooth="yes"/>
+			<point x="255" y="58"/>
+			<point x="270" y="68"/>
+			<point x="276" y="90" type="curve" smooth="yes"/>
+			<point x="460" y="781" type="line" smooth="yes"/>
+			<point x="466" y="803"/>
+			<point x="455" y="817"/>
+			<point x="443" y="817" type="curve" smooth="yes"/>
+			<point x="412" y="817" type="line" smooth="yes"/>
+			<point x="267" y="817"/>
+			<point x="228" y="534"/>
+			<point x="232" y="522" type="curve"/>
+			<point x="89" y="522" type="line"/>
+			<point x="188" y="884" type="line"/>
+			<point x="1030" y="884" type="line"/>
+			<point x="948" y="522" type="line"/>
+			<point x="800" y="522" type="line"/>
+			<point x="827" y="549"/>
+			<point x="848" y="584"/>
+			<point x="848" y="681" type="curve" smooth="yes"/>
+			<point x="848" y="750"/>
+			<point x="833" y="815"/>
+			<point x="772" y="815" type="curve" smooth="yes"/>
+			<point x="753" y="815" type="line" smooth="yes"/>
+			<point x="741" y="815"/>
+			<point x="721" y="803"/>
+			<point x="718" y="791" type="curve" smooth="yes"/>
+			<point x="531" y="90" type="line" smooth="yes"/>
+			<point x="526" y="70"/>
+			<point x="550" y="58"/>
+			<point x="559" y="58" type="curve" smooth="yes"/>
+			<point x="676" y="58" type="line"/>
+			<point x="657" y="0" type="line"/>
+		</contour>
+	</outline>
+	<anchor name="Top" x="646" y="1000"/>
+	<anchor name="Acute" x="640" y="980"/>
+	<anchor name="Grave" x="640" y="980"/>
+	<anchor name="Dotaccent" x="652" y="1020"/>
+	<anchor name="Bottom" x="409" y="0"/>
+	<anchor name="DotBelow" x="406" y="-20"/>
+	<anchor name="Horn" x="808" y="759"/>
+	<anchor name="Cedilla" x="409" y="0"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+			<key>org.myiadidot.italicSource</key>
+			<string>derived</string>
+		</dict>
+	</lib>
+</glyph>

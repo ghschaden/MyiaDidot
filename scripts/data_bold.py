@@ -81,6 +81,11 @@ BOLD_REBUILD = {
            "ᴬᴭᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ"
            "𐞁𐞂𐞃𐞄𐞅𐞋𐞌𐞎𐞏𐞑𐞒𐞓𐞔𐞕𐞖𐞗𐞘𐞛𐞞𐞠𐞢𐞣𐞥𐞦𐞨𐞩𐞪𐞯𐞲𐞳𐞴𐞵𐞶𐞷𐞸"
        )},
+    # phase 11 Uralic & phonetic small capitals (2026-12-18): built from Bold's
+    # own final bases (excl. ᴄ ᴐ ꜱ, whose vertical flag terminals are kept thin
+    # by the main stroker + bold_flags rather than uniform enlarge thickening)
+    **{f"uni{ord(c):04X}": f"{c}: phase 11 small capital made from Bold's own final base"
+       for c in "ᴀᴁᴃᴆᴇᴊᴋᴌᴍᴎᴏᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴧᴨᴩᴪᴫᶸᴻꜰꞯꟺꭥ"},
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",
     "uni0260": "ɠ: the hook at the Bold's weight overhangs 5 % further than emboldened (derive.SPACING)",
     "uni0291": "ʑ: its own recipe (BOLD_RECIPES); emboldened, the loop's counter closed",
@@ -377,6 +382,16 @@ BOLD_RECIPES = {
            "ᴬᴭᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ"
            "𐞁𐞂𐞃𐞄𐞅𐞋𐞌𐞎𐞏𐞑𐞒𐞓𐞕𐞖𐞗𐞘𐞛𐞞𐞠𐞢𐞣𐞥𐞦𐞨𐞩𐞪𐞯𐞲𐞳𐞴𐞵𐞶𐞸"
        )},
+    "ᶸ": ("superior", "ᴜ", ("zerosuperior", GAIN)),
+    "ᴻ": ("superior", "uni0418", ("zerosuperior", GAIN)),
+    # ᴊ: stretch horizontally instead of uniform enlarge so the ball-to-stem gap
+    # stays open (~32 u, matching Bold j.sc's 33 u, vs 0 u under enlarge)
+    "ᴊ": ("stretch", "j.sc", ("o.sc", "o", "i.sc", "n")),
+    # ꭥ: stretch horizontally so the bottom opening stays open (~86 u, matching
+    # Bold omega.sc's 90 u, vs 29 u under uniform enlarge)
+    "ꭥ": ("stretch", "omega.sc", ("o.sc", "o", "i.sc", "n")),
+    # ᴃ: wider right overhang on Bold's wider ʙ so the bar protrudes equally (~36 u) past both sides
+    "ᴃ": ("bar", "ʙ", ("x", 480, "all", (150, 320), 64)),
     # 𐞔 (2026-12-18, designer Option C): rising hook on Bold 𐞒 (u10792) with a
     # concave bridge, matching BI ɠ.sc's open hook instead of the low sideways curl
     "𐞔": ("attach", "u10792", ("x", [(455, 1105, BIG, BIG)], [

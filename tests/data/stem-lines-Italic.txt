@@ -166,6 +166,7 @@ bend uni04B7.sc 380,669 # 6.9
 bend uni04BA 1013,511 # 7
 bend uni04BA 1197,529 # 6.8
 bend uni04BB.sc 721,371 # 7.9
+bend uni1D1C 340,254 # Phase 11 Uralic small caps: 7.4
 bend uni1D41 283,924 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 6.7
 bend uni1D41 394,895 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 5.8
 bend uni1D45 595,805 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 6.4
@@ -241,7 +242,16 @@ knee uni043A.sc 314,938 # approved by the designer 2026-12-15 (TODO 3a, proofs/2
 knee uni044F.sc 824,92 # 5.5
 knee uni04AF 177,-381 # 5
 knee uni04B3.sc 531,903 # 3.9
+knee uni1D03 302,78 # Phase 11 Uralic small caps: 2.5
 knee uni1D05 302,79 # 2.4
+knee uni1D0B 602,101 # Phase 11 Uralic small caps: 2.5
+knee uni1D20 496,811 # Phase 11 Uralic small caps: 5.4
+knee uni1D21 468,773 # Phase 11 Uralic small caps: 6.2
+knee uni1D26 291,79 # Phase 11 Uralic small caps: 6.8
+knee uni1D27 606,80 # Phase 11 Uralic small caps: 2.2
+knee uni1D28 290,79 # Phase 11 Uralic small caps: 6.8
+knee uni1D28 785,79 # Phase 11 Uralic small caps: 5.5
+knee uni1D2A 675,796 # Phase 11 Uralic small caps: 4.3
 knee uni1D37 657,747 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 3.9
 knee uni1D48 659,1467 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 45
 knee uni1D4F 358,1450 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 3.2
@@ -459,6 +469,18 @@ offset uni04B7.sc 707,507 # approved by the designer 2026-12-15 (TODO 3a, proofs
 offset uni04BA 535,674 # 2.8
 offset uni04BB.sc 382,486 # 2.1
 offset uni0E3F 556,702 # 2.1
+offset uni1D00 625,288 # Phase 11 Uralic small caps: 6.2
+offset uni1D01 813,416 # Phase 11 Uralic small caps: 4.3
+offset uni1D03 396,427 # Phase 11 Uralic small caps: 7.4
+offset uni1D06 228,419 # Phase 11 Uralic small caps: 6.1
+offset uni1D06 401,419 # Phase 11 Uralic small caps: 5.5
+offset uni1D07 384,416 # Phase 11 Uralic small caps: 1.9
+offset uni1D0C 208,371 # Phase 11 Uralic small caps: 3.1
+offset uni1D0C 389,434 # Phase 11 Uralic small caps: 2.6
+offset uni1D18 376,388 # Phase 11 Uralic small caps: 2.8
+offset uni1D29 384,388 # Phase 11 Uralic small caps: 2.8
+offset uni1D2A 540,282 # Phase 11 Uralic small caps: 4.9
+offset uni1D2A 709,282 # Phase 11 Uralic small caps: 2.9
 offset uni1D2D 811,1043 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 1.7
 offset uni1D2E 456,1054 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 2.3
 offset uni1D32 688,1043 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 1.6
@@ -494,6 +516,7 @@ offset uni2C64 536,690 # 2
 offset uni2C66 229,806 # 9.9
 offset uni2C66 396,806 # 9.9
 offset uni2C66.sc 337,190 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+offset uniA730 384,416 # Phase 11 Uralic small caps: 1.9
 offset uniA7AD 395,851 # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 8.9
 offset uniA7B0 1076,744 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 1.6
 offset uniA7B4 540,702 # 2.1

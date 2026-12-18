@@ -122,6 +122,10 @@ ITALIC_BOLD_REBUILD_OPS = {"superior": "a modifier letter: the Bold Italic's let
 ITALIC_BOLD_REBUILD = {
     "u10794": "𐞔: keep superior of Bold Italic ʛ (which already has the rising spur_terminal_c_sc hook)",
     "u107B7": "𐞷: two bars separated by 52 u (ITALIC_BOLD_RECIPES); emboldened whole the bars fused into one contour",
+    # phase 11 Uralic & phonetic small capitals (2026-12-18): built from Bold
+    # Italic's own final bases (excl. ᴧ, kept emboldened from Italic ᴧ with 0 lint)
+    **{f"uni{ord(c):04X}": f"{c}: phase 11 small capital made from Bold Italic's own final base"
+       for c in "ᴀᴁᴃᴄᴆᴇᴊᴋᴌᴍᴎᴏᴐᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴨᴩᴪᴫᶸᴻꜰꜱꞯꟺꭥ"},
     "uni0432.loclBGR": "Bulgarian в: the loop and the junction hairline at the Bold Italic's weights (2026-12-17); emboldened whole the junction thickened",
     "uni20BE": "₾: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the bars stood 10 off their line across the arm",
     "uni029D.sc": "ʝ.sc: its tail run on past the emboldened stem (ITALIC_BOLD_RECIPES, 2026-11-30)",
@@ -617,6 +621,9 @@ ITALIC_BOLD_RECIPES = {
     # long as emboldened, as ɨ's: the Italic's 56 and AY, its overhang
     # less by about half of AX (the stems are wider)
     "ʉ": ("bar", "u", ("x", None, None, 143, 56 + AY)),
+    # ᴃ: sit on Bold Italic ʙ's crossbar at y=465 (at 480 it straddled the bowl
+    # gap and failed union), at Bold Italic's x-bar thickness
+    "ᴃ": ("bar", "ʙ", ("x", 465, "all", (150, 260), 56 + AY)),
     # ǥ.sc: the bar on the Bold Italic's g.sc (ITALIC_BOLD_REBUILD) at the
     # Italic's 60 and AY, as heavy as emboldened (69; at 60 it stood lighter
     # than g.sc's own bar, 64, as Ǥ's does not: 76 against G's 73)

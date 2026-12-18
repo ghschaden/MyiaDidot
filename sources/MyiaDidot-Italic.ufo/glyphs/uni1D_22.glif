@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni1D22" format="2">
+	<unicode hex="1D22"/>
+	<advance width="907"/>
+	<outline>
+		<contour>
+			<point x="44" y="0" type="line"/>
+			<point x="36" y="46" type="line"/>
+			<point x="631" y="830" type="line"/>
+			<point x="457" y="830" type="line" smooth="yes"/>
+			<point x="291" y="830"/>
+			<point x="186" y="605"/>
+			<point x="188" y="572" type="curve"/>
+			<point x="137" y="572" type="line"/>
+			<point x="243" y="884" type="line"/>
+			<point x="833" y="884" type="line"/>
+			<point x="843" y="840" type="line"/>
+			<point x="248" y="49" type="line"/>
+			<point x="472" y="49" type="line" smooth="yes"/>
+			<point x="621" y="49"/>
+			<point x="709" y="190"/>
+			<point x="758" y="324" type="curve"/>
+			<point x="810" y="324" type="line"/>
+			<point x="700" y="0" type="line"/>
+		</contour>
+	</outline>
+	<anchor name="Top" x="617" y="1000"/>
+	<anchor name="Acute" x="611" y="980"/>
+	<anchor name="Grave" x="611" y="980"/>
+	<anchor name="Dotaccent" x="623" y="1020"/>
+	<anchor name="Bottom" x="379" y="0"/>
+	<anchor name="DotBelow" x="376" y="-20"/>
+	<anchor name="Horn" x="773" y="759"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+			<key>org.myiadidot.italicSource</key>
+			<string>derived</string>
+		</dict>
+	</lib>
+</glyph>

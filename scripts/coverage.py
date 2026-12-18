@@ -40,6 +40,7 @@ TARGET = [
     "Myia_TurnedK",
     "Myia_RomanNumerals",
     "Myia_Livonian",
+    "Myia_UralicSmallCaps",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -58,6 +59,9 @@ OWN_SETS = {
     "Myia_RomanNumerals": "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅬⅭⅮⅯⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻⅼⅽⅾⅿ",
     # Livonian d/D with cedilla (U+1E10-U+1E11, 2026-12-18; deferred from 2026-11-14)
     "Myia_Livonian": "Ḑḑ",
+    # Uralic / phonetic small capitals (U+1D00-1D2B excl. ᴕ awaiting Ȣ, plus
+    # Latin Ext-D/E small caps from .sc and modifiers ᶸ ᴻ; 2026-12-18)
+    "Myia_UralicSmallCaps": "ᴀᴁᴃᴄᴆᴇᴊᴋᴌᴍᴎᴏᴐᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴧᴨᴩᴪᴫᶸᴻꜰꜱꞯꟺꭥ",
 }
 
 
