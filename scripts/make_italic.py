@@ -53,7 +53,7 @@ import arithmetic  # noqa: F401  (first: one thread, AVX2 at most, before numpy 
 import case_forms
 import derive
 import kern_clear
-from composites import SPECIAL, Builder, stack_anchors
+from composites import ROMAN_NUMERALS, SPECIAL, Builder, rebuild_sequences, stack_anchors
 from data_italic import (
     ANCHOR_NUDGE,
     ANCHOR_SOURCES,
@@ -2713,6 +2713,7 @@ def main():
         for pair in ITALIC_UNKERNED:
             font.kerning.pop(pair, None)
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
+    rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
     write(font, Path(args.italic), plain=ROUND_PLAIN)
     if only_ctx:
         sys.exit(only_ctx.finish())  # smallcaps.py --glyphs-only on the work font, the check, --out

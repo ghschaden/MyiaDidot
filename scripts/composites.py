@@ -61,9 +61,13 @@ HORN_FIT = 24
 
 
 # the Latin digraphs (Croatian, Serbian Latin, Slovak/Macedonian dz) made of
-# their two letters (Builder.digraph); IJ ij stay as drawn
+# their two letters (Builder.sequence); IJ ij stay as drawn
 DIGRAPHS = {0x01C4, 0x01C5, 0x01C6, 0x01C7, 0x01C8, 0x01C9, 0x01CA, 0x01CB, 0x01CC,
             0x01F1, 0x01F2, 0x01F3}
+
+# Roman numerals Ⅰ-ⅿ (U+2160-U+217F): made of their NFKC Latin letters
+# side by side as they set in text (Builder.sequence, as DIGRAPHS)
+ROMAN_NUMERALS = set(range(0x2160, 0x2180))
 
 
 @dataclass
@@ -186,9 +190,9 @@ class Builder:
 
     def recipe(self, cp):
         """The composite for code point cp, from its canonical decomposition
-        (a DIGRAPHS letter: from its compatibility one, digraph())."""
-        if cp in DIGRAPHS:
-            return self.digraph(cp)
+        (DIGRAPHS and ROMAN_NUMERALS: from their compatibility one, sequence())."""
+        if cp in DIGRAPHS or cp in ROMAN_NUMERALS:
+            return self.sequence(cp)
         nfd = unicodedata.normalize("NFD", chr(cp))
         if len(nfd) < 2:
             raise ValueError(f"U+{cp:04X} has no decomposition")
@@ -202,23 +206,32 @@ class Builder:
             marks.append(self.cmap[ord(m)])
         return self.compose(f"uni{cp:04X}", cp, base, marks, label=f"U+{cp:04X}")
 
-    def digraph(self, cp):
-        """Ǆ ǅ ǆ Ǉ ... ǳ: its two letters (NFKC) side by side as they set
-        in text, the second at the first's advance plus their kerning in
-        this font (so each style places them by its own widths and
-        kerning), as IJ and ij are made."""
-        a, b = (self.cmap.get(ord(c)) for c in unicodedata.normalize("NFKC", chr(cp)))
-        if a is None or b is None:
-            raise ValueError(f"U+{cp:04X}: a letter of its digraph is missing")
-        if self._kern is None:
+    def sequence(self, cp):
+        """A compatibility sequence (DIGRAPHS, ROMAN_NUMERALS): its NFKC
+        letters side by side as they set in text, each at the previous
+        letter's advance plus their kerning in this font (so each style
+        places them by its own widths and kerning), as IJ and ij are made."""
+        parts = [self.cmap.get(ord(c)) for c in unicodedata.normalize("NFKC", chr(cp))]
+        if not parts or any(p is None for p in parts):
+            raise ValueError(f"U+{cp:04X}: a letter of its sequence is missing")
+        if len(parts) > 1 and self._kern is None:
             from kern_clear import kern_lookup
 
             self._kern = kern_lookup(self.font)[0]
-        k = next((self.font.kerning[x] for x in self._kern(a, b) if x in self.font.kerning), 0)
-        dx = self.font[a].width + k
-        r = Recipe(f"uni{cp:04X}", cp, a, dx + self.font[b].width)
-        r.components += [Placed(a, 0, 0), Placed(b, dx, 0)]
+        dx = 0
+        comps = []
+        for i, p in enumerate(parts):
+            if i:
+                prev = parts[i - 1]
+                dx += self.font[prev].width + next(
+                    (self.font.kerning[x] for x in self._kern(prev, p) if x in self.font.kerning), 0
+                )
+            comps.append(Placed(p, dx, 0))
+        r = Recipe(f"uni{cp:04X}", cp, parts[0], dx + self.font[parts[-1]].width)
+        r.components += comps
         return r
+
+    digraph = sequence
 
     def compose(self, name, cp, base, marks, label=None, upper=None):
         """A composite of base glyph + combining mark glyphs (any base, encoded or not).
@@ -363,6 +376,29 @@ class Builder:
             self.font.glyphOrder = [*self.font.glyphOrder, r.name]
         cats = self.font.lib.setdefault("public.openTypeCategories", {})
         cats[r.name] = "base"
+
+
+def rebuild_sequences(font, cps, skip=()):
+    """Rebuild compatibility-sequence composites (e.g. ROMAN_NUMERALS) from
+    font's current widths and kerning, keeping each glyph's lib and order.
+    Skips code points absent from font (e.g. --only) or named in skip."""
+    b = Builder(font)
+    n = 0
+    for cp in sorted(cps):
+        name = b.cmap.get(cp)
+        if name is None or name not in font or name in skip:
+            continue
+        try:
+            r = b.sequence(cp)
+        except ValueError:
+            continue
+        r.name = name
+        lib = dict(font[name].lib)
+        del font[name]
+        b.write(r)
+        font[name].lib.update(lib)
+        n += 1
+    return n
 
 
 class _Points(BasePen):

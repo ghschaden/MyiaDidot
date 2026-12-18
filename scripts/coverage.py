@@ -38,6 +38,7 @@ TARGET = [
     "Myia_CapModifiers",
     "Myia_ExtIPA_Modifiers",
     "Myia_TurnedK",
+    "Myia_RomanNumerals",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -52,6 +53,8 @@ OWN_SETS = {
     "Myia_ExtIPA_Modifiers": "𐞁𐞂𐞃𐞄𐞅𐞋𐞌𐞎𐞏𐞑𐞒𐞓𐞔𐞕𐞖𐞗𐞘𐞛𐞞𐞠𐞢𐞣𐞥𐞦𐞨𐞩𐞪𐞯𐞲𐞳𐞴𐞵𐞶𐞷𐞸",
     # turned k case pair (2026-12-18)
     "Myia_TurnedK": "ʞꞰ",
+    # roman numerals Ⅰ-ⅿ (U+2160-U+217F, 2026-12-18)
+    "Myia_RomanNumerals": "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅬⅭⅮⅯⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻⅼⅽⅾⅿ",
 }
 
 

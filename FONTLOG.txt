@@ -26,6 +26,26 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 Phase 11: roman numerals Ⅰ–ⅿ (U+2160–U+217F)
+  - Added 32 encoded glyphs across all four styles (2,534 glyphs per style;
+    cmap +32, now 1,845): coverage.OWN_SETS "Myia_RomanNumerals" (Ⅰ–Ⅿ, ⅰ–ⅿ).
+    Winmetrics unchanged (usWinAscent 2248, usWinDescent 946). Finishes the
+    "Easy wins from Myia's own glyphs" step (moved to the appendix of finished
+    steps; remaining optional follow-ups kept in TODO.md).
+  - Built in scripts/composites.py as pure NFKC component sequences of
+    I V X L C D M and i v x l c d m (Builder.digraph generalized to
+    Builder.sequence; ROMAN_NUMERALS + rebuild_sequences). make_italic.py and
+    make_bold.py call rebuild_sequences after kern_clear.clear so each style
+    places components on its own final widths and kerning.
+  - Added uni2160–uni217F to kern_groups.ALIKE using (last, first) letters;
+    33 outer sides joined their letter kerning groups (0 guarded, 0 misses
+    across all four styles).
+  - Proof sheet: proofs/2026-12/p11-roman-numerals-2026-12-18.pdf (approved).
+    Curvature baseline: +4 lines in curvature-BoldItalic.txt (uni2178–uni217B
+    runs 2, inherited from already-accepted x runs 2). Shaping: 2,906,445 HEAD
+    strings -> 3,014,701 current; 0 of 2,906,445 existing strings changed in
+    any style.
+
 2026-12-18 Phase 11: capital & extIPA modifiers, turned k, italic superior alignment
   - Added 62 encoded glyphs (63 with uni029E.sc) across all four styles:
     Myia_CapModifiers (25: ᴬᴭᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ; ᴯ ᴻ ᴽ await bases),
@@ -10604,6 +10624,10 @@ From "Phase 9: screen and print proof" (done 2026-12-17, the designer's printed 
       Bold and Bold Italic about equal, a clear step between them;
       left: the read for faults.
 - [x] `make udhr` read through once per script for stray pairs.
+- [x] Easy wins from Myia's own glyphs (done 2026-12-18): `Myia_Modifiers` (59),
+      `Myia_Subscripts` (25 subscripts + `⁽ ⁾`), `Myia_CapModifiers` (25),
+      `Myia_ExtIPA_Modifiers` (35), `Myia_TurnedK` (`ʞ Ʞ` + `ʞ.sc`), and
+      `Myia_RomanNumerals` (32, `Ⅰ–ⅿ`, `U+2160–U+217F`).
 
 Acknowledgements
 ----------------

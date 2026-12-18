@@ -25,6 +25,7 @@ Idempotent: letters already in a group are left alone. Then smallcaps.py
 
 import argparse
 import sys
+import unicodedata
 from pathlib import Path
 
 import ufoLib2
@@ -152,6 +153,11 @@ ALIKE = {
     "uni044C.loclBGR": ("uni044C", "b"),  # ь: with an ascender
     "uni044E.loclBGR": ("uni044E", "b"),  # ю: with an ascender
 }
+# the roman numerals Ⅰ-ⅿ (composites.ROMAN_NUMERALS): right side (kern1) the
+# last letter's, left side (kern2) the first's
+for _cp in range(0x2160, 0x2180):
+    _seq = unicodedata.normalize("NFKC", chr(_cp))
+    ALIKE[f"uni{_cp:04X}"] = (_seq[-1], _seq[0])
 
 
 def clear(fonts, name, model, group, s):

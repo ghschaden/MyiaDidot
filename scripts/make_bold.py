@@ -52,7 +52,7 @@ import derive
 import italic_inside
 import kern_clear
 import stroke_cache
-from composites import SPECIAL, Builder, stack_anchors
+from composites import ROMAN_NUMERALS, SPECIAL, Builder, rebuild_sequences, stack_anchors
 from data_bold import (
     ANCHOR_NUDGE,
     AX,
@@ -2490,6 +2490,7 @@ def main():
                     font.kerning[pair] = value
     if not only_ctx:  # (--only: the kerning stays the target's, said in the run's output)
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
+    rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
     write(font, Path(args.bold), separate_stacks=True, kept=kept)
     if parted:
         print("  serifs kept apart:", " ".join(parted))

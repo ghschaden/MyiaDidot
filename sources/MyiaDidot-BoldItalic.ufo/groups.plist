@@ -132,6 +132,7 @@
 			<string>Cdotaccent</string>
 			<string>Ccaron</string>
 			<string>uni1E08</string>
+			<string>uni216D</string>
 		</array>
 		<key>public.kern1.C.sc</key>
 		<array>
@@ -166,6 +167,7 @@
 			<string>uni1E0E</string>
 			<string>uni1E12</string>
 			<string>uniA7C7</string>
+			<string>uni216E</string>
 		</array>
 		<key>public.kern1.D.sc</key>
 		<array>
@@ -332,6 +334,7 @@
 			<string>Lcaron</string>
 			<string>uni1E38</string>
 			<string>uni1E3A</string>
+			<string>uni216C</string>
 		</array>
 		<key>public.kern1.L.sc</key>
 		<array>
@@ -799,6 +802,8 @@
 			<string>uni1E7C</string>
 			<string>uni1E7E</string>
 			<string>uni2C6F</string>
+			<string>uni2163</string>
+			<string>uni2164</string>
 		</array>
 		<key>public.kern1.V.sc</key>
 		<array>
@@ -832,6 +837,8 @@
 			<string>X</string>
 			<string>uni1E8A</string>
 			<string>uni1E8C</string>
+			<string>uni2168</string>
+			<string>uni2169</string>
 		</array>
 		<key>public.kern1.X.sc</key>
 		<array>
@@ -1501,12 +1508,16 @@
 			<string>uni1E89</string>
 			<string>uni1E87</string>
 			<string>uni1E98</string>
+			<string>uni2173</string>
+			<string>uni2174</string>
 		</array>
 		<key>public.kern1.x</key>
 		<array>
 			<string>x</string>
 			<string>uni1E8B</string>
 			<string>uni1E8D</string>
+			<string>uni2178</string>
+			<string>uni2179</string>
 		</array>
 		<key>public.kern1.xi</key>
 		<array>
@@ -1657,6 +1668,7 @@
 			<string>uni1E20</string>
 			<string>uni01F4</string>
 			<string>uni1E08</string>
+			<string>uni216D</string>
 		</array>
 		<key>public.kern2.C.sc</key>
 		<array>
@@ -2021,6 +2033,10 @@
 			<string>uni2C6F</string>
 			<string>uni2C72</string>
 			<string>uni1E86</string>
+			<string>uni2164</string>
+			<string>uni2165</string>
+			<string>uni2166</string>
+			<string>uni2167</string>
 		</array>
 		<key>public.kern2.V.sc</key>
 		<array>
@@ -2042,6 +2058,9 @@
 			<string>X</string>
 			<string>uni1E8A</string>
 			<string>uni1E8C</string>
+			<string>uni2169</string>
+			<string>uni216A</string>
+			<string>uni216B</string>
 		</array>
 		<key>public.kern2.X.sc</key>
 		<array>
@@ -2217,6 +2236,8 @@
 			<string>uni1E4F</string>
 			<string>uni01C6</string>
 			<string>uni01F3</string>
+			<string>uni217D</string>
+			<string>uni217E</string>
 		</array>
 		<key>public.kern2.chi</key>
 		<array>
@@ -2351,6 +2372,11 @@
 			<string>uni1EC9</string>
 			<string>uni020B</string>
 			<string>uni01CC</string>
+			<string>uni2170</string>
+			<string>uni2171</string>
+			<string>uni2172</string>
+			<string>uni2173</string>
+			<string>uni2178</string>
 		</array>
 		<key>public.kern2.iota</key>
 		<array>
@@ -2823,12 +2849,19 @@
 			<string>uni2C73</string>
 			<string>uni1E87</string>
 			<string>uni1E98</string>
+			<string>uni2174</string>
+			<string>uni2175</string>
+			<string>uni2176</string>
+			<string>uni2177</string>
 		</array>
 		<key>public.kern2.x</key>
 		<array>
 			<string>x</string>
 			<string>uni1E8B</string>
 			<string>uni1E8D</string>
+			<string>uni2179</string>
+			<string>uni217A</string>
+			<string>uni217B</string>
 		</array>
 		<key>public.kern2.xi</key>
 		<array>
