@@ -77,7 +77,7 @@ release: fonts
 	$(PY) scripts/release.py
 
 # The CTAN upload, prepared only: build/ctan/myiadidot.zip (the OTFs and
-# pdfLaTeX support from autoinst; the samples compiled with pdflatex and lualatex)
+# pdfLaTeX support from autoinst; manual, specimen and pdfLaTeX sample)
 ctan: otf
 	scripts/ctan.sh
 

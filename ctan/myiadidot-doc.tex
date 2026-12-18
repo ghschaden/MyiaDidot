@@ -1,0 +1,747 @@
+%% BUILD THIS WITH LUALATEX (recommended) or XeLaTeX, not pdfLaTeX.
+%%
+%% Myia Didot ships OpenType fonts (.otf) carrying all of its scripts and
+%% OpenType features; this manual exercises those features directly and loads
+%% languages through babel's `provide*=*' mechanism.  Run:
+%%   lualatex myiadidot-doc
+%%   lualatex myiadidot-doc
+%% (twice for the table of contents and cross-references).
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \PackageError{myiadidot-doc}{Build this manual with lualatex or xelatex}
+    {This manual sets the OpenType fonts of Myia Didot directly and demonstrates
+     OpenType features and multilingual Unicode text.  Run: lualatex myiadidot-doc}
+\fi
+
+\usepackage[margin=30mm]{geometry}
+\usepackage{fontspec}
+\usepackage[polytonicgreek, russian, bulgarian, serbian-cyrillic, romanian,
+            dutch, catalan, french, vietnamese, english,
+            provide*=*]{babel}
+
+% By file name: found in the TeX tree once installed, or add
+% `Path = ./fonts/,' when compiling against a local folder.
+\babelfont{rm}[
+  Extension      = .otf,
+  Renderer       = HarfBuzz,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-Italic,
+  BoldFont       = *-Bold,
+  BoldItalicFont = *-BoldItalic,
+]{MyiaDidot}
+% New Computer Modern Mono Regular (in TeX Live) matches Myia Didot's x-height
+% and stroke weight and covers Latin, polytonic Greek, Cyrillic and IPA.
+\setmonofont{NewCMMono10-Regular.otf}[Scale=MatchLowercase]
+\newfontlanguage{IPA}{IPPH}
+
+\usepackage{unicode-math}
+\setmathfont{OldStandard-Math.otf}
+
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hologo}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyvrb}
+\usepackage[colorlinks,linkcolor=blue!50!black,urlcolor=blue!50!black,
+            pdftitle={The MyiaDidot font family},
+            pdfauthor={Gerhard Schaden}]{hyperref}
+
+\emergencystretch=3em
+
+% --- documentation helpers --------------------------------------------------
+\newcommand{\cs}[1]{\texttt{\textbackslash #1}}
+\newcommand{\pkg}[1]{\texttt{#1}}
+\newcommand{\opt}[1]{\texttt{#1}}
+\newcommand{\feat}[1]{\texttt{#1}}
+\newcommand{\meta}[1]{\textrm{\itshape\textlangle#1\textrangle}}
+\newcommand{\marg}[1]{\penalty300 \texttt{\{}\meta{#1}\texttt{\}}}
+\newcommand{\oarg}[1]{\penalty300 \texttt{[}\meta{#1}\texttt{]}}
+
+\DefineVerbatimEnvironment{code}{Verbatim}
+  {frame=leftline,framerule=1pt,rulecolor=\color{gray!40},
+   xleftmargin=8pt,fontsize=\small,samepage=true}
+
+\newcommand{\rendered}{\par\medskip\noindent\textcolor{gray!70}{\small renders as:}\par\nobreak\smallskip}
+\newcommand{\afterex}{\par\addvspace{\medskipamount}}
+
+% \demo|code|: one row showing the input as typed and the rendered result.
+\ExplSyntaxOn
+\NewDocumentCommand \demo { v }
+  { {\footnotesize\ttfamily #1} & \tl_rescan:nn { } {#1} \\ }
+\ExplSyntaxOff
+
+\newenvironment{demos}
+  {\par\medskip\noindent
+   \renewcommand{\arraystretch}{1.18}%
+   \begin{tabular}{@{}>{\raggedright}p{.60\linewidth}
+                      >{\raggedright\arraybackslash}p{.36\linewidth}@{}}
+   \toprule \emph{code} & \emph{result}\\ \midrule}
+  {\bottomrule\end{tabular}\par\medskip}
+
+\title{The \pkg{MyiaDidot} font family\\[4pt]
+  \large A Didot typeface in four styles for Latin, Greek, Cyrillic\\
+  and phonetic text}
+\author{Gerhard Schaden\\\texttt{gerhard.schaden@univ-lille.fr}}
+\date{Version 0.900 --- \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Myia Didot is a Didot typeface for Latin, Greek and Cyrillic text in four
+styles --- Regular, \textit{Italic}, \textbf{Bold} and \textbf{\textit{Bold
+Italic}} --- each with true \textsc{small capitals}. It continues Alexey
+Kryukov's Theano Didot, whose Regular forms its base; the italics are adapted
+from his Old Standard Italic.
+
+In version~0.900, each style holds about 1,750~encoded characters (over
+2,400~glyphs), covering the Latin alphabets of Europe, Turkish, Azerbaijani,
+Vietnamese and Pan-African orthographies, essential IPA and Americanist
+phonetics, monotonic and full polytonic Greek, and Slavic Cyrillic, together
+with standard and discretionary ligatures, long~s, old-style and tabular
+figures, fractions, stylistic sets and localized forms. The long-term goal of
+the project is to reach parity with SIL's Charis (Charis~SIL) in Latin-script
+coverage, with complete coverage of the International Phonetic Alphabet (IPA).
+
+This package provides OpenType (\texttt{.otf}) fonts for \hologo{LuaLaTeX} and
+\hologo{XeLaTeX} (recommended), as well as \pkg{autoinst}-generated Type~1
+support for \hologo{pdfLaTeX}. The fonts are free software under the SIL Open
+Font License~1.1; the \LaTeX{} support files are under the \LaTeX{} Project
+Public License~1.3c or later. Version~0.900 is the first public release.
+\end{abstract}
+
+\tableofcontents
+
+% ===========================================================================
+\section{A quick tour \& recommended usage}\label{sec:tour}
+% ===========================================================================
+
+The recommended way to use Myia Didot is with \hologo{LuaLaTeX} (or
+\hologo{XeLaTeX}) and \pkg{fontspec}, loading the OpenType fonts. They carry
+the full Unicode repertoire, all OpenType features and the localized forms of
+each language. A minimal multilingual preamble is:
+
+\begin{code}
+\documentclass{article}
+\usepackage{fontspec}
+\usepackage[polytonicgreek, russian, english, provide*=*]{babel}
+\babelfont{rm}[Numbers = OldStyle]{Myia Didot}
+
+\begin{document}
+\section{On Myia}
+A \textbf{letter} to Phyllis \textit{(on the care of a newborn)} has
+come down under Myia's name, beginning
+\foreignlanguage{polytonicgreek}{Μυῖα Φυλλίδι χαίρειν}; it is printed
+in \textsc{Thesleff}'s edition of 1965.
+\end{document}
+\end{code}
+
+\rendered
+\noindent A \textbf{letter} to Phyllis \textit{(on the care of a newborn)} has
+come down under Myia's name, beginning
+\foreignlanguage{polytonicgreek}{Μυῖα Φυλλίδι χαίρειν}; it is printed in
+\textsc{Thesleff}'s edition of {\addfontfeatures{Numbers=OldStyle}1965}.
+\afterex
+
+\noindent When the fonts are installed only in the \TeX{} tree (for instance
+from \textsc{ctan} / \TeX{}~Live) rather than as system fonts, load them by
+file name as shown in Section~\ref{sec:lualatex}. For documents that must run
+under \hologo{pdfLaTeX}, load the package directly:
+
+\begin{code}
+\usepackage[T1]{fontenc}
+\usepackage{MyiaDidot}
+\end{code}
+
+\noindent The companion files in this package's \texttt{doc/} directory show
+the font visually without the explanatory prose: \texttt{myiadidot-specimen.pdf}
+is a seven-page type specimen (display sizes, text waterfall, OpenType feature
+comparisons, scripts and a two-column book page), and
+\texttt{myiadidot-sample.pdf} is a short one-page sample compiled with
+\hologo{pdfLaTeX} and the Type~1 fonts.
+
+% ===========================================================================
+\section{Origins, the name, and long-term goals}\label{sec:origins}
+% ===========================================================================
+
+Myia Didot brings the sharp contrast and vertical stress of the classic French
+and Greek Didot faces to modern multilingual documents. It is built directly on
+two earlier free typefaces, with new weights, small capitals, extended scripts
+and OpenType features added around them.
+
+\paragraph{Theano Didot (Alexey Kryukov, 2007--2011).} The base of the Regular
+style is Alexey Kryukov's Theano Didot
+(\url{https://github.com/akryukov/theano}), released under the SIL Open Font
+License~1.1. Myia Didot continues its Regular and extends its character set,
+small capitals, spacing, kerning and OpenType layout.
+
+\paragraph{Old Standard Italic (Alexey Kryukov, 2006--2008).} Theano Didot had
+only an upright Regular. Myia Didot's italic letterforms are adapted from
+Alexey Kryukov's Old Standard Italic, then brought into proportion and extended
+to match the Regular's repertoire and metrics.
+
+\paragraph{Libertinus Project Authors.} The four mathematical Fraktur letters
+𝔐 𝔓 𝔖 𝔭 come from the Libertinus Project.
+
+\paragraph{The name.} Alexey Kryukov named his Theano Classical Fonts after
+Theano, the ancient Greek philosopher who was first a student of Pythagoras
+and, by tradition, became his wife (see his \texttt{FONTLOG} in
+\texttt{sources/upstream/} of the repository). Myia
+(\foreignlanguage{polytonicgreek}{Μυῖα}), according to the same tradition, was
+their daughter, a Pythagorean herself: a letter on the care of a newborn child,
+addressed to a woman named Phyllis, has come down under her name. Because
+``Theano'' is a Reserved Font Name under the upstream font's license, a
+derivative may not carry it; this family is therefore named after her daughter.
+
+\paragraph{Parity with Charis~SIL and complete IPA.} The end goal of the
+project is to reach parity with SIL's Charis (Charis~SIL) in Latin-script
+coverage, together with complete coverage of the International Phonetic
+Alphabet (IPA), including the Extensions to the IPA (extIPA) and the phonetic
+modifier and extension blocks, while keeping its broader Greek coverage.
+Version~0.900 already covers the core European, Turkish, Azerbaijani,
+Vietnamese and Pan-African Latin alphabets, monotonic and polytonic Greek,
+Slavic Cyrillic, and the essential IPA and Americanist phonetic sets; the
+remaining phonetic and extended Latin blocks are being added incrementally in
+subsequent releases.
+
+\paragraph{Status, contributors, and license.} Version~0.900 is the first
+public release: every glyph in all four styles has been
+drawn and reviewed, and spacing, kerning and hinting have been checked across
+the family. The full history of changes is recorded in \texttt{FONTLOG.txt}.
+The project repository is at \url{https://github.com/ghschaden/MyiaDidot}.
+
+Myia Didot is copyright 2026 the Myia Didot Project Authors; the extensions,
+scripts and documentation have been developed with generative AI (Claude,
+Anthropic) under the instruction and supervision of Gerhard Schaden. The fonts
+are licensed under the SIL Open Font License~1.1 (see \texttt{OFL.txt}); you
+may use them for any purpose, embed them in documents and web pages, and modify
+and redistribute them under the same license. The \LaTeX{} support files are
+licensed under the \LaTeX{} Project Public License~1.3c or later.
+
+% ===========================================================================
+\section{Download and installation}\label{sec:install}
+% ===========================================================================
+
+\subsection{For \TeX{} and \LaTeX{}}
+
+The package is distributed on \textsc{ctan} as \pkg{myiadidot} and includes
+both the OpenType fonts and the \hologo{pdfLaTeX} support files.
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{\TeX{} Live / MiK\TeX{}:} install \pkg{myiadidot} through your
+  distribution's package manager, then load the fonts by file
+  name (Section~\ref{sec:lualatex}) or via \cs{usepackage}\marg{MyiaDidot}
+  (Section~\ref{sec:pdflatex}).
+\item \textbf{Manual install into a personal \TeX{} tree:} unpack
+  \texttt{myiadidot.tds.zip} into the directory printed by
+  \texttt{kpsewhich -var-value TEXMFHOME}, then run \texttt{texhash}. If you
+  also want to use the Type~1 fonts with \hologo{pdfLaTeX}, enable the map
+  file:
+\begin{code}
+updmap-user --enable Map=MyiaDidot.map
+\end{code}
+\item \textbf{In a folder next to the document:} copy the four \texttt{.otf}
+  files into a subfolder such as \texttt{fonts/} and pass
+  \opt{Path = ./fonts/,} to \pkg{fontspec}.
+\end{itemize}
+
+\subsection{System and web installation (GitHub releases)}
+
+Standalone font archives are published on the GitHub releases page
+(\url{https://github.com/ghschaden/MyiaDidot/releases}). Each archive contains
+the fonts in three formats:
+
+\begin{itemize}[itemsep=2pt]
+\item \texttt{otf/}: OpenType (CFF) fonts, for desktop publishing and
+  \hologo{LuaLaTeX}/\hologo{XeLaTeX} via \pkg{fontspec}.
+\item \texttt{ttf/}: TrueType fonts, hinted for screens; the better choice on
+  Windows.
+\item \texttt{woff2/}: web fonts, for use with \texttt{@font-face}.
+\end{itemize}
+
+\noindent To install the fonts for your operating system:
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Windows:} right-click the \texttt{.otf} or \texttt{.ttf} files
+  and choose \emph{Install}.
+\item \textbf{macOS:} double-click a file and click \emph{Install Font} in Font
+  Book.
+\item \textbf{Linux:} copy the files to \texttt{\textasciitilde/.local/share/fonts/},
+  then run \texttt{fc-cache -f}.
+\end{itemize}
+
+\noindent Install \emph{only one} format, OTF or TTF. If both are installed
+side by side, applications may pick either one. Instructions for building the
+fonts from source live in \texttt{CONTRIBUTING.md} in the repository.
+
+% ===========================================================================
+\section{Using Myia Didot with \hologo{LuaLaTeX} and \hologo{XeLaTeX}}
+\label{sec:lualatex}
+% ===========================================================================
+
+Everything below was tested with \hologo{LuaLaTeX} (\TeX{}~Live~2026),
+\pkg{fontspec}, and \pkg{babel} or \pkg{polyglossia}, using the OpenType
+(\texttt{.otf}) fonts. \hologo{XeLaTeX} works the same way for the font setup;
+the language snippets below are written for \hologo{LuaLaTeX}.
+
+\subsection{Loading the font}
+
+If the fonts are installed on the system, load the family by name;
+\pkg{fontspec} finds all four styles automatically:
+
+\begin{code}
+\usepackage{fontspec}
+\setmainfont{Myia Didot}
+\end{code}
+
+\noindent When the fonts live only in the \TeX{} tree (or in a local folder
+next to the document), load them by file name; add \opt{Path = ./fonts/,} for a
+local folder:
+
+\begin{code}
+\usepackage{fontspec}
+\setmainfont{MyiaDidot}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-Italic,
+  BoldFont       = *-Bold,
+  BoldItalicFont = *-BoldItalic,
+  Numbers        = OldStyle,      % optional: whole-document features
+  Ligatures      = Rare,
+]
+\end{code}
+
+\noindent Any OpenType option from Section~\ref{sec:features} can be placed in
+those brackets for the whole document, separated by commas, or applied locally
+to a passage with \cs{addfontfeatures}\marg{options}.
+
+\subsection{Several languages: \pkg{babel}}
+
+For Greek, Cyrillic or other languages with localized forms, let \pkg{babel}
+load languages from its \texttt{.ini} files (\opt{provide*=*}) and set the font
+with \cs{babelfont} instead of \cs{setmainfont}. \pkg{babel} then passes the
+language tag of each passage to the font so that localized forms (Bulgarian and
+Serbian Cyrillic, Romanian \textit{ș ț}, Dutch \textit{ÍJ}, Catalan
+\textit{ŀl}) activate automatically:
+
+\begin{code}
+\usepackage{fontspec}
+\usepackage[polytonicgreek, russian, bulgarian, serbian-cyrillic,
+            english, provide*=*]{babel}
+\babelfont{rm}[
+  Extension      = .otf,
+  UprightFont    = *-Regular,
+  ItalicFont     = *-Italic,
+  BoldFont       = *-Bold,
+  BoldItalicFont = *-BoldItalic,
+]{MyiaDidot}
+% With system-installed fonts: \babelfont{rm}{Myia Didot}
+\end{code}
+
+\noindent The last language in the list is the main one. Switch inline with
+\cs{foreignlanguage}\marg{lang}\marg{text} or across paragraphs with the
+\texttt{otherlanguage} environment:
+
+\begin{code}
+\foreignlanguage{polytonicgreek}{Ἐν ἀρχῇ ἦν ὁ λόγος}
+\foreignlanguage{bulgarian}{\textit{вдигнете ръце}}
+\foreignlanguage{serbian-cyrillic}{\textit{бгдпт}}
+\end{code}
+
+\noindent Do not use \pkg{babel}'s older standalone options alone, such as
+\cs{usepackage}\texttt{[bulgarian,\allowbreak russian]\{babel\}}: with those,
+Bulgarian alongside Russian fails to compile, and the language tag is not
+forwarded to the font.
+
+\subsection{Several languages: \pkg{polyglossia}}
+
+\pkg{polyglossia} works equally well; use it or \pkg{babel}, not both. Set the
+font with \cs{setmainfont}; \pkg{polyglossia} passes each passage's language to
+the font on its own:
+
+\begin{code}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\setotherlanguage[variant=polytonic]{greek}
+\setotherlanguages{russian, bulgarian, dutch, catalan, romanian}
+\setotherlanguage[script=cyrillic]{serbian}
+\setmainfont{Myia Didot}   % or by file name / Path = ... as above
+\end{code}
+
+\noindent Switch languages with the commands or environments
+\pkg{polyglossia} defines:
+
+\begin{code}
+\textgreek{Ἐν ἀρχῇ ἦν ὁ λόγος}
+\textbulgarian{\textit{вдигнете ръце}}
+\textserbian{\textit{бгдпт}}
+\begin{catalan} col·legi \end{catalan}
+\end{code}
+
+\noindent Serbian's option is \opt{script=cyrillic} in lowercase (also its
+default); \opt{script=Cyrillic} is not recognized. \pkg{polyglossia} shapes
+text with HarfBuzz, so copying text out of the PDF preserves the characters you
+typed (\texttt{l·l}, \texttt{ÍJ}) rather than the substituted glyphs.
+
+\subsection{Companion fonts: mathematics and monospace}\label{sec:companions}
+
+Myia Didot is a text family with no companion mathematics or monospace font of
+its own. Its x-height is 0.432\,em (cap height 0.700\,em), so it pairs best
+with other Didone (Modern) designs of similar x-height and moderate stem
+weight.
+
+\paragraph{Mathematics (\pkg{unicode-math}).}
+The closest match is \pkg{OldStandard-Math} (included in \TeX{}~Live): it is
+built from Alexey Kryukov's Old Standard, the very typeface from which Myia
+Didot's italics are adapted, so its italic variables, Didone contrast, weight
+and x-height (0.431\,em) match directly without scaling:
+
+\begin{code}
+\usepackage{unicode-math}
+\setmathfont{OldStandard-Math.otf}
+\end{code}
+
+\noindent If you prefer Knuth's classic math shapes, \texttt{NewCMMath-Book.otf}
+(from \pkg{newcomputermodern}) sits close in weight and keeps the same
+0.431\,em x-height; \texttt{latinmodern-math.otf} also shares the Modern class
+but looks noticeably lighter next to Myia Didot.
+
+\paragraph{Monospace (\cs{texttt}).}
+For inline code and listings, \texttt{NewCMMono10-Regular.otf} (from
+\pkg{newcomputermodern}) is the primary recommendation --- it is the font used
+for \cs{texttt} throughout this manual. It shares the Modern/Didone character
+and 0.431\,em x-height, matches Myia Didot's colour without looking heavy
+(prefer \texttt{Regular} over \texttt{Book}, which is too dark beside Myia
+Didot's hairlines), and covers polytonic Greek, Cyrillic and IPA:
+
+\begin{code}
+\setmonofont{NewCMMono10-Regular.otf}[Scale=MatchLowercase]
+\end{code}
+
+\noindent Good alternatives are \texttt{Inconsolatazi4-Regular.otf} (a crisp,
+understated sans monospace) or \texttt{LibertinusMono-Regular.otf} (a light
+serif monospace) for Latin-only code, and \texttt{DejaVuSansMono.ttf} or
+\texttt{JuliaMono-Regular.ttf} when even broader Unicode coverage (such as
+extIPA or technical symbols) is needed --- always with
+\opt{Scale=MatchLowercase}.
+
+\rendered
+\noindent Let $f(x) = \int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$, where
+$\alpha, \beta \in \mathbb{R}$, paired with \textit{x, f, a} in prose and
+\texttt{\textbackslash addfontfeatures\{Numbers=OldStyle\}} (\texttt{Λόγος},
+\texttt{Москва}, \texttt{[ðə]}).
+\afterex
+
+% ===========================================================================
+\section{OpenType features}\label{sec:features}
+% ===========================================================================
+
+All features below work in \hologo{LuaLaTeX} and \hologo{XeLaTeX} via
+\pkg{fontspec}, as well as in other OpenType-aware applications such as
+LibreOffice, Adobe InDesign, and web browsers (via CSS
+\texttt{font-feature-settings}). A complete summary table of tags and
+\pkg{fontspec} keys appears in Section~\ref{sec:reference}.
+
+\subsection{Ligatures and historic forms}\label{sec:ligatures}
+
+\textbf{Standard ligatures} (\feat{liga}) are enabled by default:
+{\addfontfeatures{Ligatures=NoCommon}fi fl ff ffi ffl}, together with
+{\addfontfeatures{Ligatures=NoCommon}fb fh fj fk ft} and
+{\addfontfeatures{Ligatures=NoCommon}ffb ffh ffj ffk fft} for words such as
+\emph{Aufbau}, \emph{Hofhund}, \emph{Kafka} and \emph{Schaft}. Disable them
+with \opt{Ligatures=NoCommon}, or break a single ligature with \cs{/} or
+\cs{kern0pt} (\texttt{Auf\textbackslash /lage}); in German with \pkg{babel},
+the shorthand \texttt{"|} does the same (\texttt{Auf"|lage}).
+
+\textbf{Discretionary ligatures} (\feat{dlig}) are decorative and off by
+default: ct, st and sp (joined by a curl); Qu (the Q's tail drawn under the u
+as a swash); Th (the T's crossbar running into the h); th (joined by the t's
+crossbar in the uprights and by an arch from the t's top to the h's in the
+italics); and tt (two t's sharing a crossbar). Enable them with
+\opt{Ligatures=Rare}; they combine freely with \opt{NoCommon}
+(\opt{Ligatures=\{Rare,NoCommon\}}).
+
+\textbf{Historic forms} (\feat{hist}) are selected with \opt{Style=Historic}
+--- \emph{not} \opt{Ligatures=Historic}, which requests \feat{hlig} (unused by
+this font). It does two things:
+\begin{itemize}[itemsep=2pt]
+\item It replaces \texttt{s} before another letter with the long~s (ſ, U+017F),
+  whose ligatures (ſt ſſ ſi ſl ſh ſk ſb ſſi ſſl) are part of \feat{liga} and
+  also appear whenever ſ is typed directly. Because the rule is purely
+  positional, German texts that place ſ according to morpheme boundaries are
+  better typed with ſ directly.
+\item In the upright styles, it restores Theano Didot's swash tail under
+  \foreignlanguage{russian}{Ц ц Щ щ} (including their small capitals and
+  Bulgarian forms).
+\end{itemize}
+
+\begin{demos}
+\demo|office, Aufbau, Kafka|
+\demo|Auf\/lage, of\/fice|
+\demo|{\addfontfeatures{Ligatures=NoCommon} office, Kafka}|
+\demo|{\addfontfeatures{Ligatures=Rare} the strict act, aspect}|
+\demo|{\addfontfeatures{Ligatures=Rare} Quixote, Thebes, attempt}|
+\demo|{\addfontfeatures{Ligatures=Rare}\itshape the strict act, Quixote}|
+\demo|{\addfontfeatures{Ligatures={Rare,NoCommon}} the first act}|
+\demo|{\addfontfeatures{Style=Historic} Wissenschaft, Unsinn}|
+\demo|{\addfontfeatures{Style=Historic}\itshape Wissenschaft, Kunst}|
+\demo|Wiſſenſchaft, Kunſt|
+\demo|\foreignlanguage{russian}{Цц Щщ {\addfontfeatures{Style=Historic}Цц Щщ}}|
+\end{demos}
+
+\subsection{Capitals and small capitals}\label{sec:capitals}
+
+All four styles include true small capitals (\feat{smcp}), in Greek and
+Cyrillic as well as Latin. Greek small capitals drop their accents and
+breathings in accordance with Greek typographic convention. Use
+\opt{Letters=UppercaseSmallCaps} (\feat{c2sc}) to turn capitals into small
+capitals, and \opt{StylisticSet=2} (\feat{ss02}) to set \texttt{ß} and
+\texttt{ẞ} as \textsc{ss} in small capitals instead of small-cap eszett.
+Case-sensitive punctuation (\feat{case}) is enabled when requested (and by
+default in supporting engines); \feat{cpsp} adds capital spacing for all-caps
+text.
+
+\begin{demos}
+\demo|\textsc{Small Capitals 1789}|
+\demo|\textit{\textsc{Small Capitals}}|
+\demo|\textbf{\textsc{Small Capitals}}|
+\demo|{\addfontfeatures{Letters=UppercaseSmallCaps} UNESCO} and NATO|
+\demo|\textsc{Straße}|
+\demo|{\addfontfeatures{StylisticSet=2}\textsc{Straße}}|
+\demo|\foreignlanguage{polytonicgreek}{\textsc{Λόγος, ἀρχή}}|
+\demo|\foreignlanguage{russian}{\textsc{Москва, Пётр}}|
+\end{demos}
+
+\subsection{Figures, fractions, and vertical positions}\label{sec:figures}
+
+The default figures are \textbf{proportional lining} (proportional became the
+default in version~0.900). Old-style (\feat{onum}), tabular (\feat{tnum}),
+slashed zero (\feat{zero}), fractions (\feat{frac}), numerators and
+denominators (\feat{numr}, \feat{dnom}), superiors (\feat{sups}), inferiors
+(\feat{subs}, \feat{sinf}) and ordinals (\feat{ordn}) are all available:
+
+\begin{demos}
+\demo|0123456789|
+\demo|{\addfontfeatures{Numbers=OldStyle} 0123456789}|
+\demo|{\addfontfeatures{Numbers=Monospaced} 1111 / 8888}|
+\demo|{\addfontfeatures{Numbers=SlashedZero} 2000, 0.05}|
+\demo|{\addfontfeatures{Fractions=On} 1/2 3/4 15/16}|
+\demo|x{\addfontfeatures{VerticalPosition=Superior}2}|
+\demo|H{\addfontfeatures{VerticalPosition=Inferior}2}O|
+\demo|{\addfontfeatures{VerticalPosition=Ordinal} 1a 2o No}|
+\end{demos}
+
+\subsection{Localized forms and stylistic sets}\label{sec:locl}
+
+Localized forms (\feat{locl}) activate automatically when the passage carries
+the appropriate language tag (via \pkg{babel} or \pkg{polyglossia}). The
+supported localizations are Bulgarian Cyrillic; Serbian and Macedonian Cyrillic
+(\foreignlanguage{russian}{б г д п т ѓ}); Romanian and Moldovan comma-below
+letters (also reachable without changing the language via
+\opt{StylisticSet=1}); Catalan \textit{ŀl}; Dutch accented \textit{ÍJ}; and a
+two-storey IPA \textit{a} in italics for text tagged \texttt{und-fonipa}
+(OpenType language \texttt{IPPH}), keeping it distinct from \textit{ɑ}.
+\opt{StylisticSet=11} (\feat{ss11}) toggles Greek contextual theta forms.
+
+Each row below shows the default form first, followed by the localized or
+stylistic-set form:
+
+\begin{demos}
+\demo|\textit{вдигнете} \foreignlanguage{bulgarian}{\textit{вдигнете}}|
+\demo|\textit{бгдпт} \foreignlanguage{serbian-cyrillic}{\textit{бгдпт}}|
+\demo|şcoală \foreignlanguage{romanian}{şcoală}|
+\demo|ÍJssel \foreignlanguage{dutch}{ÍJssel}|
+\demo|col·legi \foreignlanguage{catalan}{col·legi}|
+\demo|\textit{a ɑ} {\addfontfeatures{Language=IPA}\textit{a ɑ}}|
+\demo|ţară {\addfontfeatures{StylisticSet=1} ţară}|
+\demo|\foreignlanguage{polytonicgreek}{θεός {\addfontfeatures{StylisticSet=11}θεός}}|
+\end{demos}
+
+\noindent To use \opt{Language=IPA} in \pkg{fontspec}, register the OpenType
+tag once in your preamble with \cs{newfontlanguage}\texttt{\{IPA\}\{IPPH\}} (as
+this manual does).
+
+% ===========================================================================
+\section{Languages and scripts}\label{sec:scripts}
+% ===========================================================================
+
+In version~0.900, each of the four styles contains 1,751~encoded Unicode
+characters (2,439~glyphs in total):
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Latin:} Western, Central and Eastern European languages, Turkish
+  and Azerbaijani, Vietnamese, and Pan-African orthographies, including their
+  capital forms (Ɛ Ɔ Ŋ Ƴ \dots). Coverage follows Google Fonts' Latin Core,
+  Plus, Vietnamese, African and Beyond sets.
+\item \textbf{Phonetics:} the core IPA and the Americanist phonetic alphabet.
+  As noted in Section~\ref{sec:origins}, the end goal is complete IPA coverage
+  (including extIPA) and parity with Charis~SIL across Latin.
+\item \textbf{Greek:} monotonic and full polytonic Greek, including archaic
+  letters and numerals.
+\item \textbf{Cyrillic:} Russian, Ukrainian, Belarusian, Bulgarian, Serbian and
+  Macedonian.
+\end{itemize}
+
+\noindent A few short samples, each in the font's own OpenType outlines:
+
+\begin{demos}
+\demo|\foreignlanguage{vietnamese}{Tất cả mọi người}|
+\demo|\foreignlanguage{polytonicgreek}{Ἐν ἀρχῇ ἦν ὁ λόγος}|
+\demo|\foreignlanguage{russian}{Все люди \textit{рождаются}}|
+\demo|{\addfontfeatures{Language=IPA}[ðə ˈnɔɹθ ˌwɪnd]}|
+\end{demos}
+
+\noindent For full-page visual showcases --- all four styles side by side, a
+72\,pt-to-7\,pt waterfall, extended Latin/Greek/Cyrillic/IPA paragraphs and a
+two-column book page --- see \texttt{myiadidot-specimen.pdf} in the
+\texttt{doc/} directory.
+
+% ===========================================================================
+\section{Using Myia Didot with \hologo{pdfLaTeX}}\label{sec:pdflatex}
+% ===========================================================================
+
+When a document must compile with \hologo{pdfLaTeX}, load \pkg{MyiaDidot}:
+
+\begin{code}
+\usepackage[T1]{fontenc}
+\usepackage{MyiaDidot}
+\end{code}
+
+\noindent The Type~1 fonts, metrics, encodings, map file and \texttt{.sty}
+wrapper are generated from the OpenType fonts with \pkg{autoinst}
+(\pkg{fontools}). The package supports the encodings \texttt{OT1},
+\texttt{T1} (default), \texttt{LY1}, \texttt{TS1}, \texttt{T5} (Vietnamese),
+\texttt{LGR} (Greek, with \pkg{babel}'s \opt{greek}), and \texttt{T2A},
+\texttt{T2B}, \texttt{T2C} (Cyrillic).
+
+\subsection{Package options and commands}
+
+\begin{itemize}[itemsep=2pt]
+\item \opt{lining} (default) or \opt{oldstyle}: lining or old-style figures.
+\item \opt{proportional} (default) or \opt{tabular}: proportional or tabular
+  figures.
+\item \opt{scale=}\meta{factor} or \opt{scaled=}\meta{factor}: scale the font;
+  also accepts \opt{MatchLowercase}.
+\item \opt{mainfont}: explicitly select Myia Didot as \cs{familydefault}.
+\end{itemize}
+
+\noindent Small capitals are selected with \cs{textsc}. When
+\pkg{figureversions} is available (loaded automatically), superior and inferior
+figures are provided by \cs{textsup} and \cs{textinf} (as well as
+\cs{textsuperscript}, \cs{textsubscript} and \cs{textfigures}).
+
+\subsection{Limits compared with \hologo{LuaLaTeX}}
+
+The \hologo{pdfLaTeX} support offers the four styles, small capitals, figure
+styles, superiors and inferiors across the encodings above. It does \emph{not}
+provide OpenType localized forms (Bulgarian/Serbian Cyrillic, Romanian
+comma-below, Catalan \textit{ŀl}, Dutch \textit{ÍJ}, IPA \textit{a}),
+discretionary ligatures, historic long~s or Cyrillic swash tails, stylistic
+sets, or the full Unicode repertoire beyond those 8-bit encodings. Prefer
+\hologo{LuaLaTeX} or \hologo{XeLaTeX} wherever possible. See
+\texttt{myiadidot-sample.pdf} (and \texttt{myiadidot-sample.tex}) for a working
+\hologo{pdfLaTeX} example.
+
+For companion fonts under \hologo{pdfLaTeX}, load \pkg{mlmodern} (darkened
+Computer Modern, closer in weight to Myia Didot than standard \pkg{lmodern})
+\emph{before} \pkg{MyiaDidot} so that Myia Didot remains the roman text font;
+for \cs{texttt}, \cs{usepackage[scaled=0.92]\{inconsolata\}} pairs cleanly with
+Latin text, or keep \pkg{lmodern}'s typewriter face.
+
+% ===========================================================================
+\section{Known limitations}\label{sec:limitations}
+% ===========================================================================
+
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Generated styles:} the Bold and Bold Italic are derived from the
+  Regular and Italic, then corrected by hand. A few details still differ from a
+  fully hand-drawn bold; the open points are listed in \texttt{FONT-DESIGN.md}
+  in the repository.
+\item \textbf{Hinting:} hinting is automatic (\texttt{ttfautohint} and
+  \texttt{otfautohint}). At very small screen sizes, a few round or hooked tops
+  can sit a fraction of a pixel off the line.
+\item \textbf{Cyrillic \foreignlanguage{russian}{й} on screen:} the breve keeps
+  Theano Didot's ball ends. Below about 15\,px its thin middle greys out, and
+  \foreignlanguage{russian}{й} can look like \foreignlanguage{russian}{ӥ}.
+  Print is not affected.
+\item \textbf{Cyrillic coverage:} only the basic Slavic set is included;
+  non-Slavic Cyrillic orthographies are not covered.
+\item \textbf{No variable font:} the four styles are separate static fonts.
+\end{itemize}
+
+\clearpage
+% ===========================================================================
+\section{Feature reference}\label{sec:reference}
+% ===========================================================================
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTpre}{\medskipamount}\setlength{\LTpost}{\medskipamount}
+\begin{longtable}{@{}>{\ttfamily\raggedright\arraybackslash}p{0.17\linewidth}
+                     >{\ttfamily\footnotesize\raggedright\arraybackslash}p{0.34\linewidth}
+                     p{0.44\linewidth}@{}}
+\toprule
+\normalfont Tag & \normalfont \pkg{fontspec} / command & \normalfont Effect \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\normalfont\footnotesize\itshape continued on the next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{@{}l}{\normalfont\itshape Capitals and case} \\
+smcp & \textbackslash textsc\{\meta{text}\} & True small capitals from lowercase (Latin, Greek, Cyrillic). \\
+c2sc & Letters=UppercaseSmallCaps & Capitals as small capitals. \\
+case & \normalfont (by default / engine) & Case-sensitive punctuation for all-caps text. \\
+cpsp & \normalfont RawFeature=+cpsp & Extra capital spacing for all-caps text. \\
+\addlinespace
+\multicolumn{3}{@{}l}{\normalfont\itshape Figures and fractions} \\
+lnum & Numbers=Lining & Lining figures (default). \\
+onum & Numbers=OldStyle & Old-style figures. \\
+pnum & Numbers=Proportional & Proportional figures (default since 0.900). \\
+tnum & Numbers=Monospaced & Tabular figures for tables. \\
+zero & Numbers=SlashedZero & Slashed zero. \\
+frac & Fractions=On & Diagonal fractions (\texttt{1/2} → ½). \\
+numr, dnom & \normalfont RawFeature=+numr/+dnom & Numerators and denominators. \\
+sups & VerticalPosition=Superior & Superior figures. \\
+subs, sinf & VerticalPosition=Inferior & Inferior / scientific inferior figures. \\
+ordn & VerticalPosition=Ordinal & Ordinals (\texttt{1a}, \texttt{2o}, \texttt{No}). \\
+\addlinespace
+\multicolumn{3}{@{}l}{\normalfont\itshape Ligatures and historic forms} \\
+liga & Ligatures=Common & Standard f-ligatures and long-s ligatures (default). \\
+---  & Ligatures=NoCommon & Disable standard ligatures. \\
+dlig & Ligatures=Rare & Discretionary ligatures: ct, st, sp, Qu, Th, th, tt. \\
+hist & Style=Historic & Long~s (ſ) before a letter; Theano Didot's swash tail under upright \foreignlanguage{russian}{Ц ц Щ щ}. \\
+\addlinespace
+\multicolumn{3}{@{}l}{\normalfont\itshape Localization and alternates} \\
+locl & \normalfont via \pkg{babel} / \pkg{polyglossia} & Bulgarian, Serbian/Macedonian, Romanian/Moldovan, Catalan, Dutch, and IPA forms. \\
+ss01 & StylisticSet=1 & Romanian comma-below Ș ș Ț ț without switching language. \\
+ss02 & StylisticSet=2 & \textsc{ss} in small capitals for ß and ẞ. \\
+ss11, calt & StylisticSet=11 & Greek contextual theta forms; short-f contextual forms (\feat{calt}). \\
+salt & \normalfont RawFeature=+salt & Stylistic alternates. \\
+\end{longtable}
+\endgroup
+
+\vfill
+\noindent\small
+Myia Didot continues Alexey Kryukov's Theano Didot, with italics adapted from
+his Old Standard Italic and four mathematical Fraktur glyphs from the
+Libertinus Project. Fonts: SIL Open Font License~1.1 (\texttt{OFL.txt}).
+\LaTeX{} support: LPPL~1.3c or later.
+Source and issue tracker: \url{https://github.com/ghschaden/MyiaDidot}.
+
+\end{document}
+
+%%% Local Variables:
+%%% mode: LaTeX
+%%% TeX-master: t
+%%% TeX-engine: luatex
+%%% End:

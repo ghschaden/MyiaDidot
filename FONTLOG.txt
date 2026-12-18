@@ -26,6 +26,34 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 CTAN documentation, specimen book page, and italic Catalan ŀ/Ŀ
+  - Replaced ctan/myiadidot-lualatex.tex with ctan/myiadidot-doc.tex
+    (11 pages, A4, LuaLaTeX) styled after linguexx-doc.tex: integrates
+    README.md and LuaLaTeX/XeLaTeX/pdfLaTeX usage, states the end goal of
+    Charis SIL parity with complete IPA/extIPA coverage, recommends
+    companion fonts (Old Standard Math and New Computer Modern Mono
+    Regular, plus alternatives), and shows live OpenType feature tables
+    and a closing feature reference. Updated ctan/README.md and
+    scripts/ctan.sh (plus Makefile comment) to pack myiadidot-doc,
+    myiadidot-specimen (derived from proofs/specimen.tex in place of
+    embedded raw text dumps), and myiadidot-sample, reading the version
+    from fontinfo.plist.
+  - Updated proofs/specimen.tex: fixed the tabular-figure row (tnum, as
+    proportional figures are default in 0.900) and expanded the two-column
+    "A book page" section with the continuation of the Didot essay from
+    proofs/textpages.tex so page 7 fills both columns cleanly.
+  - Fixed Catalan ldot (ŀ), Ldot (Ŀ), and ldot.sc in Italic and Bold
+    Italic: added a "shift" branch in make_italic.py's slant_composites
+    and entries in data_italic.py's ITALIC_SLANT_COMPOSITES (ldot
+    dotaccent -258, Ldot period +68). Previously ldot's lowered dotaccent
+    snapped to DotBelow instead of compensating slant at dotaccent height,
+    and Ldot's raised period was unshifted. Regenerated Italic and Bold
+    Italic UFOs; ldot.sc and its l.sc/periodcentered kerning followed
+    automatically. Shaping: 10 of 2698187 strings changed in Italic and 10
+    in Bold Italic (ŀª ŀ² ŀ³ ŀº ŀ⁰ ŀ⁴ ŀ⁵ ŀ⁶ ŀ⁸ ŀ⁹, whose positive
+    kern_clear kerning dropped to 0 now that dotaccent no longer protrudes
+    past ldot's right edge); Regular unchanged (0 diffs).
+
 2026-12-17 Phase 11: the subscript letters and the superior parentheses
   - The second of phase 11's easy wins: the 25 subscripts (₍ ₎ ₐ ₑ ₒ ₓ ₔ
     ₕ ₖ ₗ ₘ ₙ ₚ ₛ ₜ ᵢ ᵣ ᵤ ᵥ ⱼ ᵦ ᵧ ᵨ ᵩ ᵪ) on data_regular.py's "superior"

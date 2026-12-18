@@ -1317,6 +1317,12 @@ ITALIC_SLANT_COMPOSITES = {
     **{f"{d}{sfx}": ("lower", 0.72)
        for d in ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
        for sfx in ("inferior", ".dnom")},
+    # Catalan punt volat: ldot's dotaccent sits at y=716 (between the two l's),
+    # so attach() grabs l's DotBelow (y=-20) instead of dotaccent's own slant
+    # at y=1206 (leaving it colliding with the second l); Ldot's period is
+    # lifted by +720 without slant shear.
+    "ldot": ("shift", "dotaccent", -258),
+    "Ldot": ("shift", "period", 68),
 }
 # the vertical caron of a SPECIAL composite (no anchor, so the rules cannot
 # follow its letter): letter, the caron's offset from the right edge of the

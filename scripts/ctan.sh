@@ -1,12 +1,12 @@
 #!/bin/sh
 # ctan.sh: the CTAN upload, prepared, not published (make ctan).
 #
-# Writes build/ctan/myiadidot.zip: myiadidot/ (README, OFL, the OTFs, the
-# pdfLaTeX support made by autoinst: Type 1, TFM/VF, enc, map, .fd, .sty,
-# and the samples in doc/: pdfLaTeX, and LuaLaTeX's features) and
+# Writes build/ctan/myiadidot.zip: myiadidot/ (README, OFL, FONTLOG, the OTFs,
+# the pdfLaTeX support made by autoinst: Type 1, TFM/VF, enc, map, .fd, .sty,
+# and the documentation in doc/: manual, specimen, and pdfLaTeX sample) and
 # myiadidot.tds.zip for TeX distributions.
-# Ends by compiling the sample with pdflatex against the built tree and
-# failing unless every font in it is an embedded Type 1 MyiaDidot.
+# Compiles all three documents against the built tree and fails unless every
+# font embedded in each PDF is one of the expected fonts.
 set -eu
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=$ROOT/build/ctan
@@ -14,6 +14,8 @@ TDS=$OUT/tds
 PKG=$OUT/myiadidot
 rm -rf "$OUT"
 mkdir -p "$TDS" "$PKG/doc" "$OUT/work"
+
+VER=$("$ROOT/.venv/bin/python" -I -c "import plistlib; d=plistlib.load(open('$ROOT/sources/MyiaDidot-Regular.ufo/fontinfo.plist','rb')); print(f\"{d['versionMajor']}.{d['versionMinor']:03d}\")")
 
 # The encodings: Latin (T1 last = the default, OT1, LY1, Vietnamese T5),
 # Greek (LGR), Cyrillic (T2A-C); TS1 for textcomp.
@@ -31,7 +33,7 @@ grep -q '^\\edef\\MyiaDidot@figurestyle{LF}$' "$STY"
 mkdir -p "$TDS/fonts/opentype/public/myiadidot" "$TDS/doc/fonts/myiadidot"
 cp "$ROOT"/fonts/otf/MyiaDidot-*.otf "$TDS/fonts/opentype/public/myiadidot/"
 
-# The sample, compiled with pdflatex on the built tree only.
+# The pdfLaTeX sample, compiled on the built tree only.
 cp "$ROOT/ctan/myiadidot-sample.tex" "$OUT/work/"
 (cd "$OUT/work" && TEXMFHOME="$TDS" pdflatex -halt-on-error \
     -interaction=nonstopmode -jobname=myiadidot-sample \
@@ -40,20 +42,38 @@ cp "$ROOT/ctan/myiadidot-sample.tex" "$OUT/work/"
 fonts=$(pdffonts "$OUT/work/myiadidot-sample.pdf" | tail -n +3)
 echo "$fonts" | awk '$2 != "Type" || $3 != "1" || $1 !~ /\+MyiaDidot-/ || $(NF-3) != "yes" {bad=1; print "ctan: not an embedded MyiaDidot Type 1: " $0} END {exit bad}'
 
-# The LuaLaTeX features sheet, on the OTFs; \texttt may be Latin Modern Mono.
-cp "$ROOT/ctan/myiadidot-lualatex.tex" "$OUT/work/"
-(cd "$OUT/work" && TEXMFHOME="$TDS" lualatex -halt-on-error \
-    -interaction=nonstopmode myiadidot-lualatex.tex >/dev/null) \
-    || { grep -A3 '^!' "$OUT/work/myiadidot-lualatex.log"; exit 1; }
-pdffonts "$OUT/work/myiadidot-lualatex.pdf" | tail -n +3 | awk '$1 !~ /\+(MyiaDidot|DejaVuSansMono)/ || $(NF-3) != "yes" {bad=1; print "ctan: unexpected font: " $0} END {exit bad}'
+# The full manual, compiled three times with LuaLaTeX (for TOC, longtable and cross-references).
+cp "$ROOT/ctan/myiadidot-doc.tex" "$OUT/work/"
+for pass in 1 2 3; do
+    (cd "$OUT/work" && TEXMFHOME="$TDS" lualatex -halt-on-error \
+        -interaction=nonstopmode myiadidot-doc.tex >/dev/null) \
+        || { grep -A3 '^!' "$OUT/work/myiadidot-doc.log"; exit 1; }
+done
+pdffonts "$OUT/work/myiadidot-doc.pdf" | tail -n +3 | awk '$1 !~ /\+(MyiaDidot|NewCMMono|OldStandard)/ || $(NF-3) != "yes" {bad=1; print "ctan: unexpected font in doc: " $0} END {exit bad}'
+
+# The standalone type specimen, derived from proofs/specimen.tex so it builds
+# from the installed TeX tree with no repository-relative paths.
+SPEC="$OUT/work/myiadidot-specimen.tex"
+sed -e 's|Path=../fonts/otf/, ||' \
+    -e "s|\\\\InputIfFileExists{../build/proofs/buildinfo.tex}{}{\\\\def\\\\buildinfo{unversioned build}}|\\\\def\\\\buildinfo{version $VER}|" \
+    "$ROOT/proofs/specimen.tex" > "$SPEC"
+grep -q '^\\defaultfontfeatures{Renderer=HarfBuzz}$' "$SPEC"
+grep -q "^\\\\def\\\\buildinfo{version $VER}\$" "$SPEC"
+for pass in 1 2; do
+    (cd "$OUT/work" && TEXMFHOME="$TDS" lualatex -halt-on-error \
+        -interaction=nonstopmode myiadidot-specimen.tex >/dev/null) \
+        || { grep -A3 '^!' "$OUT/work/myiadidot-specimen.log"; exit 1; }
+done
+pdffonts "$OUT/work/myiadidot-specimen.pdf" | tail -n +3 | awk '$1 !~ /\+(MyiaDidot|LMMono)/ || $(NF-3) != "yes" {bad=1; print "ctan: unexpected font in specimen: " $0} END {exit bad}'
 
 cp "$ROOT/ctan/README.md" "$ROOT/OFL.txt" "$ROOT/FONTLOG.txt" "$TDS/doc/fonts/myiadidot/"
-cp "$OUT/work/myiadidot-sample.tex" "$OUT/work/myiadidot-sample.pdf" "$TDS/doc/fonts/myiadidot/"
-cp "$OUT/work/myiadidot-lualatex.tex" "$OUT/work/myiadidot-lualatex.pdf" "$TDS/doc/fonts/myiadidot/"
+for doc in myiadidot-doc myiadidot-specimen myiadidot-sample; do
+    cp "$OUT/work/$doc.tex" "$OUT/work/$doc.pdf" "$TDS/doc/fonts/myiadidot/"
+done
 
 # The package folder: the same files, flat by kind, as CTAN lists them.
 cp "$TDS"/doc/fonts/myiadidot/* "$PKG/"
-mv "$PKG"/myiadidot-sample.* "$PKG"/myiadidot-lualatex.* "$PKG/doc/"
+mv "$PKG"/myiadidot-doc.* "$PKG"/myiadidot-specimen.* "$PKG"/myiadidot-sample.* "$PKG/doc/"
 for kind in opentype type1 tfm vf; do
     mkdir -p "$PKG/$kind"; cp -r "$TDS/fonts/$kind/public/myiadidot/." "$PKG/$kind/"
 done
