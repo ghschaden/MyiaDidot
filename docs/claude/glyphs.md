@@ -102,6 +102,13 @@ Moved from CLAUDE.md (its ground rules apply).
   test_languages_keep_script_defaults); their groups: ALIKE in
   kern_groups.py, run after the styles have the glyphs (make generate,
   kern_groups.py, make generate).
+- Livonian (languagesystem latn LIV, BCP 47 liv, 2026-12-18): default Ḑ/ḑ
+  (U+1E10–U+1E11) use cedilla on d's bowl-bottom Cedilla anchor; lookup
+  loclLivonian (before small caps, after loclss01RomanianVariantForms) maps
+  Ḑ/ḑ to unencoded comma-below composites uni1E10.loclLIV/uni1E11.loclLIV
+  (on Bottom, matching ḍ/ļ/ņ/ț) and Ţ/ţ to uni021A/uni021B. smallcaps.py
+  maps the .loclLIV pair to uni1E11.loclLIV.sc; make_bold.py resets all
+  three onto their base's final width and Bottom anchor after respace.
 - Inherited accents resized at the same weight (the Latin breve):
   `scripts/adjust_accents.py` (idempotent; then `composites.py
   --stack-anchors --rebuild-stacked`).

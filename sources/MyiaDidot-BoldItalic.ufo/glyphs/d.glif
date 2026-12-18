@@ -65,23 +65,24 @@
 	<anchor name="Dotaccent" x="601" y="1020"/>
 	<anchor name="DotBelow" x="490" y="-20"/>
 	<anchor name="Bottom" x="494" y="0"/>
+	<anchor name="Cedilla" x="370" y="-8"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-13</string>
+				<string>2026-12-18</string>
 				<key>glyph</key>
-				<string>16140493f01e</string>
+				<string>1f8415e9ade8</string>
 				<key>review</key>
-				<string>proofs/2026-12/bi-loosen-greek-latin-cyrillic-2026-12-13.pdf</string>
+				<string>the designer, 2026-12-18: anchor-only Cedilla carry from d (proofs/2026-12/p11-livonian-2026-12-18.pdf)</string>
 			</dict>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
 				<string>2026-12-11</string>
 				<key>source</key>
-				<string>ec45529001bd</string>
+				<string>e49243755d9d</string>
 				<key>why</key>
 				<string>C3 long-downstroke trim (-22u on l/t/h/k/f/longs/f-ligs, -12u on d; proofs/2026-12/bi-longstems-trial-2026-12-11.pdf)</string>
 			</dict>

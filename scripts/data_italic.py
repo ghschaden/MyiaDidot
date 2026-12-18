@@ -1362,6 +1362,10 @@ ANCHOR_SOURCES = {
 # anchors moved a little from there (dx, dy): the cedilla's top corner, from
 # Old Standard's Bottom of c, would poke out into the counter
 ANCHOR_NUDGE = {("c", "Cedilla"): (0, -4), ("e", "Cedilla"): (0, -10),
+                # d's Cedilla sits at the bowl's bottom (320, -8) rather than
+                # Old Standard's Bottom (443, between bowl and exit), keeping
+                # cedilla's top buried inside the thin bowl.
+                ("d", "Cedilla"): (-123, -8),
                 # The Roman t dot rose 59 units after the italic family was
                 # reviewed. Retain its recipe anchor for hooked/tailed t;
                 # t_dot_anchor sets the plain italic t independently below.

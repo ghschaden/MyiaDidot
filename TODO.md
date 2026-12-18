@@ -698,15 +698,6 @@ Aim: full IPA and Latin as wide as Charis SIL's (Latin 654 of 980 code
 points, IPA and phonetic 133 of 368).
 
 - [ ] Add the next set to `scripts/coverage.py` TARGET before drawing.
-- [ ] ḑ (Livonian; U+1E11) left out of that batch (the designer,
-      2026-11-14): on d's Bottom anchor (between bowl and stem) the
-      cedilla's square top steps out of the bowl's thin bottom (5-23 units
-      in every style); a Cedilla anchor at the bowl's lowest point mends
-      the Regular, but the Italic takes its anchors from Old Standard's
-      Bottom (data_italic.ANCHOR_SOURCES) and the Bold's bowl still lets
-      the corner out. Needs d's own Cedilla anchor in every style and the
-      cedilla's top fitted to the bowl. Ḑ waits with it (fontbakery's
-      case_mapping: a capital without its lowercase).
 - [ ] kern_clear's guard: a guarded letter's exception to a group is set by
       the group's tightest member, so a new tall member loosens all of it:
       with ǟ ǡ in a's group the italics' Ɐ a went from -112 to -78 (Ɐ á æ

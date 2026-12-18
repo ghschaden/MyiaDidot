@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-18 Phase 11: Livonian Ḑ/ḑ (U+1E10–U+1E11) and locl LIV
+  - Added 2 encoded glyphs (uni1E10 Ḑ, uni1E11 ḑ) plus 4 unencoded glyphs
+    (uni1E11.sc, uni1E10.loclLIV, uni1E11.loclLIV, uni1E11.loclLIV.sc) across
+    all four styles (2,540 glyphs per style; cmap +2, now 1,847):
+    coverage.OWN_SETS "Myia_Livonian". Pure component composites (0 contours).
+  - Placed d's Cedilla anchor at the bowl's bottom in every style — Regular
+    (470, 0), Italic (320, -8; drawn + data_italic.ANCHOR_NUDGE), Bold
+    (512, 0; scaled from Regular), Bold Italic (370, -8; drawn) — keeping
+    cedilla's top fully buried inside d's bowl (0 poke-through in all four
+    styles). D and d.sc use their existing Bottom anchor (matching E/H/Ḍ).
+    Added sub D uni0327 by uni1E10 and sub d uni0327 by uni1E11 to
+    ccmpComposeAsDrawn via nfd_compose.py.
+  - Added languagesystem latn LIV (BCP 47 liv) and lookup loclLivonian
+    (before small caps), mapping Ḑ/ḑ to comma-below uni1E10.loclLIV /
+    uni1E11.loclLIV (on Bottom) and Ţ/ţ to uni021A/uni021B, with smcp/c2sc
+    mappings to uni1E11.loclLIV.sc in scripts/smallcaps.py, kerning group
+    aliases in scripts/kern_groups.py, cpsp update, and final-anchor sync in
+    scripts/make_bold.py. Added two liv cases to shaping-corpus.txt.
+  - Proof sheet: proofs/2026-12/p11-livonian-2026-12-18.pdf (approved
+    2026-12-18).
+
 2026-12-18 Phase 11: roman numerals Ⅰ–ⅿ (U+2160–U+217F)
   - Added 32 encoded glyphs across all four styles (2,534 glyphs per style;
     cmap +32, now 1,845): coverage.OWN_SETS "Myia_RomanNumerals" (Ⅰ–Ⅿ, ⅰ–ⅿ).
@@ -10628,6 +10649,11 @@ From "Phase 9: screen and print proof" (done 2026-12-17, the designer's printed 
       `Myia_Subscripts` (25 subscripts + `⁽ ⁾`), `Myia_CapModifiers` (25),
       `Myia_ExtIPA_Modifiers` (35), `Myia_TurnedK` (`ʞ Ʞ` + `ʞ.sc`), and
       `Myia_RomanNumerals` (32, `Ⅰ–ⅿ`, `U+2160–U+217F`).
+- [x] Livonian `ḑ`/`Ḑ` (`U+1E11`/`U+1E10`) (done 2026-12-18): `d`'s `Cedilla`
+      anchor at the bowl's bottom in every style (0 poke-through), `Ḑ`/`ḑ`/
+      `ḑ.sc` pure composites, plus `locl LIV` comma-below variants
+      (`uni1E10.loclLIV`, `uni1E11.loclLIV`, `uni1E11.loclLIV.sc`, `Ţ`/`ţ` →
+      `uni021A`/`uni021B`). Proof: `proofs/2026-12/p11-livonian-2026-12-18.pdf`.
 
 Acknowledgements
 ----------------

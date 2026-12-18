@@ -601,6 +601,12 @@ def smcp_map(font):
     # drawing through either small-cap feature explicitly.
     if "uni2135.sc" in font:
         smcp["uni2135"] = c2sc["uni2135"] = "uni2135.sc"
+    # Livonian locl variants (D/d with comma below) map to their small cap
+    if "uni1E11.loclLIV.sc" in font:
+        if "uni1E11.loclLIV" in font:
+            smcp["uni1E11.loclLIV"] = "uni1E11.loclLIV.sc"
+        if "uni1E10.loclLIV" in font:
+            c2sc["uni1E10.loclLIV"] = "uni1E11.loclLIV.sc"
     return smcp, c2sc, multi_lo, multi_up
 
 

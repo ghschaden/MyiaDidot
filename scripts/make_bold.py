@@ -2491,6 +2491,13 @@ def main():
     if not only_ctx:  # (--only: the kerning stays the target's, said in the run's output)
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
+    for _name, _base in (("uni1E10.loclLIV", "D"), ("uni1E11.loclLIV", "d"), ("uni1E11.loclLIV.sc", "d.sc")):
+        if _name in font and _base in font and "commaaccent" in font and _name not in kept:
+            _bg, _g = font[_base], font[_name]
+            _bx = next(a.x for a in _bg.anchors if a.name == "Bottom")
+            _g.width = _bg.width
+            for _c in _g.components:
+                _c.transformation = (1, 0, 0, 1, 0 if _c.baseGlyph == _base else _bx - 440, 0)
     write(font, Path(args.bold), separate_stacks=True, kept=kept)
     if parted:
         print("  serifs kept apart:", " ".join(parted))

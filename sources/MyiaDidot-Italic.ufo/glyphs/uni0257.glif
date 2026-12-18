@@ -90,16 +90,17 @@
 	<anchor name="Dotaccent" x="557" y="1020"/>
 	<anchor name="DotBelow" x="439" y="-20"/>
 	<anchor name="Bottom" x="443" y="0"/>
+	<anchor name="Cedilla" x="320" y="-8"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-13</string>
+				<string>2026-12-18</string>
 				<key>glyph</key>
-				<string>56e07ed961c3</string>
+				<string>ec4f84169b22</string>
 				<key>review</key>
-				<string>proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf</string>
+				<string>the designer, 2026-12-18: anchor-only Cedilla carry from d (proofs/2026-12/p11-livonian-2026-12-18.pdf)</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

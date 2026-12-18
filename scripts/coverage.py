@@ -39,6 +39,7 @@ TARGET = [
     "Myia_ExtIPA_Modifiers",
     "Myia_TurnedK",
     "Myia_RomanNumerals",
+    "Myia_Livonian",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -55,6 +56,8 @@ OWN_SETS = {
     "Myia_TurnedK": "ʞꞰ",
     # roman numerals Ⅰ-ⅿ (U+2160-U+217F, 2026-12-18)
     "Myia_RomanNumerals": "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅬⅭⅮⅯⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻⅼⅽⅾⅿ",
+    # Livonian d/D with cedilla (U+1E10-U+1E11, 2026-12-18; deferred from 2026-11-14)
+    "Myia_Livonian": "Ḑḑ",
 }
 
 

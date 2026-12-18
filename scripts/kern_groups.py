@@ -152,6 +152,9 @@ ALIKE = {
     "uni044A.loclBGR": ("uni044A", None),  # ъ: its arm raised
     "uni044C.loclBGR": ("uni044C", "b"),  # ь: with an ascender
     "uni044E.loclBGR": ("uni044E", "b"),  # ю: with an ascender
+    "uni1E10.loclLIV": ("D", "D"),  # Livonian Ḑ with comma below
+    "uni1E11.loclLIV": ("d", "d"),  # Livonian ḑ with comma below
+    "uni1E11.loclLIV.sc": ("d.sc", "d.sc"),
 }
 # the roman numerals Ⅰ-ⅿ (composites.ROMAN_NUMERALS): right side (kern1) the
 # last letter's, left side (kern2) the first's
