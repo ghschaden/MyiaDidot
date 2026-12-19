@@ -28,6 +28,8 @@ from recipe_bands import (
     palatal_tail_stroke,
     retroflex_tail,
     retroflex_tail_stroke,
+    spacing_mod_geometric,
+    spacing_mod_mark_recipes,
 )
 
 # the Bold Italic's, from the Italic's lighter stems (data_italic.WEIGHT 10):
@@ -156,6 +158,10 @@ ITALIC_BOLD_REBUILD = {
     **{f"uni{ord(c):04X}": f"{c}: phase 11 palatal hook made from Bold Italic's own final base"
        for c in "ƫᶀᶁᶂᶃᶄᶅᶆᶇᶈᶉᶊᶋᶌᶍᶎᶪᶵꟆ"},
     "uni1D8E.sc": "ᶎ.sc: phase 11 palatal hook small cap made from Bold Italic's own z.sc",
+    # phase 11 Spacing Modifier Letters (2026-12-19): built from Bold Italic's
+    # own unslanted marks and uniform Bold geometric strokes
+    **{f"uni{ord(c):04X}": f"{c}: phase 11 spacing modifier made at Bold Italic's weight (ITALIC_BOLD_RECIPES)"
+       for c in "ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿"},
     "uni0432.loclBGR": "Bulgarian в: the loop and the junction hairline at the Bold Italic's weights (2026-12-17); emboldened whole the junction thickened",
     "uni20BE": "₾: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the bars stood 10 off their line across the arm",
     "uni029D.sc": "ʝ.sc: its tail run on past the emboldened stem (ITALIC_BOLD_RECIPES, 2026-11-30)",
@@ -1105,6 +1111,9 @@ ITALIC_BOLD_RECIPES = {
     "ʫ": ("attach", "l", ("x", [(475, 185, BIG, 360)],
                           [("z", (355, -BIG, BIG, BIG), (116, 0), (1, 1, 439, 0)),
                            ("z", (-BIG, 120, 360, BIG), (116, 0), (1, 1, 439, 0))], 1245)),
+    # Phase 11 Spacing Modifier Letters (2026-12-19): built on Bold Italic's own marks & weight
+    **spacing_mod_mark_recipes(bold=True),
+    **spacing_mod_geometric(bold=True),
     # ɻ Ɽ Ʈ ʈ ɭ ɽ.sc ʈ.sc (2026-12-12): unified with ɖ / ɳ on Bold's
     # continuous left-tapering Didot retroflex hook
     "ɻ": ("attach", "uni0279", Stroke("uni0279", 250, partial(retroflex_taper_bi, y_cut=250, cut_l=-108, cut_r=118, y_exit_lo=200, y_exit_hi=450), pick=1, frame="x")),

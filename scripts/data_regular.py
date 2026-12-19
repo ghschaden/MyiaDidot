@@ -17,6 +17,7 @@ from recipe_bands import (
     didot_retroflex_poly,
     palatal_tail,
     retroflex_tail,
+    spacing_mod_geometric,
 )
 
 BIG = 10000
@@ -1123,6 +1124,24 @@ RECIPES = [
                           [("s", (-BIG, -BIG, BIG, BIG), (126, 0), (1, 1, 455, 0))], 455 + 714)),
     ("ʫ", "attach", "l", ("x", [(384, -BIG, BIG, 100)],
                           [("z", (-BIG, -BIG, BIG, BIG), (104, 0), (1, 1, 355, 0))], 355 + 830)),
+    # Phase 11 Spacing Modifier Letters (U+02B0-02FF, 36 glyphs; 2026-12-19)
+    ("ʺ", "double", "uni0374", -60),
+    ("ʾ", "attach", "space", ("x", [], [("ring", (440, -BIG, BIG, BIG), (555, 1028), (1.14, 1.14, 220, 920))], 440)),
+    ("ʿ", "attach", "space", ("x", [], [("ring", (-BIG, -BIG, 440, BIG), (325, 1028), (1.14, 1.14, 220, 920))], 440)),
+    ("˒", "attach", "space", ("x", [], [("ring", (440, -BIG, BIG, BIG), (555, 1258), (1.10, 1.10, 220, 442))], 440)),
+    ("˓", "attach", "space", ("x", [], [("ring", (-BIG, -BIG, 440, BIG), (325, 1258), (1.10, 1.10, 220, 442))], 440)),
+    ("ˍ", "attach", "space", ("x", [], [("macron", (-BIG, -BIG, BIG, BIG), (440, 1178), (1.0, 1.0, 370, -216))], 740)),
+    ("ˎ", "attach", "space", ("x", [], [("grave", (-BIG, -BIG, BIG, BIG), (399, 1054), (0.90, 0.90, 230, -440))], 460)),
+    ("ˏ", "attach", "space", ("x", [], [("acute", (-BIG, -BIG, BIG, BIG), (481, 1054), (0.90, 0.90, 230, -440))], 460)),
+    ("˴", "attach", "space", ("x", [], [("grave", (-BIG, -BIG, BIG, BIG), (399, 1054), (0.90, 0.90, 230, 550))], 460)),
+    ("˵", "attach", "space", ("x", [], [("grave", (-BIG, -BIG, BIG, BIG), (399, 1054), (0.90, 0.90, 221.3, 550)),
+                                        ("grave", (-BIG, -BIG, BIG, BIG), (399, 1054), (0.90, 0.90, 478.7, 550))], 700)),
+    ("˶", "attach", "space", ("x", [], [("hungarumlaut", (-BIG, -BIG, BIG, BIG), (550, 1056), (0.90, 0.90, 350, 550))], 700)),
+    ("˷", "attach", "space", ("x", [], [("tilde", (-BIG, -BIG, BIG, BIG), (440, 1181), (0.90, 0.90, 360, -188))], 720)),
+    ("ˬ", "attach", "space", ("x", [], [("caron", (-BIG, -BIG, BIG, BIG), (439, 1060), (0.90, 0.90, 340, -440))], 680)),
+    ("˸", "attach", "space", ("x", [], [("period", (-BIG, -BIG, BIG, BIG), (264, -24), (1, 1, 264, 480)),
+                                        ("period", (-BIG, -BIG, BIG, BIG), (264, 232), (1, 1, 264, 1434))], 528)),
+    *((ch, op, src, band) for ch, (op, src, band) in spacing_mod_geometric(bold=False).items()),
 ]
 
 # sidebearing changes (left, right) after the recipe, where what it added
@@ -1175,7 +1194,8 @@ SMOOTH_CURVES = {"Ƭ": (1300, 1400), "ⱳ.sc": (900, 960)}
 # and the modifier letters whose smooth nodes the scaling turned 2-3
 # degrees off (phase 11, 2026-12-17), their subscripts ᵣ ᵩ ᵪ and extIPA
 # modifiers 𐞑 𐞒 𐞞 𐞣 𐞦 𐞨 (2026-12-18) with them
-ROUND_SMOOTHLY = {"₾", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "ᵣ", "ᵩ", "ᵪ", "𐞑", "𐞒", "𐞞", "𐞣", "𐞦", "𐞨"}
+ROUND_SMOOTHLY = {"₾", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "ᵣ", "ᵩ", "ᵪ", "𐞑", "𐞒", "𐞞", "𐞣", "𐞦", "𐞨",
+                  "ʾ", "ʿ", "˒", "˓"}
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):
 # scaled into the fit band as the plain letter would be, not by its own ink
 ENLARGE_LIKE = {"ʛ": "g.sc"}

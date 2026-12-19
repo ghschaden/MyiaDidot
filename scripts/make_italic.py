@@ -2429,7 +2429,7 @@ def main():
         if g.unicode is not None and (keeps_upright(g.unicode) or g.unicode in ROMAN_SIGNS
                                       or chr(g.unicode) in OWN_RECIPE):
             osname = None  # Myia's own, upright or sloped (below)
-        if g.name in marks:
+        if g.name in marks and (g.unicode is None or chr(g.unicode) not in OWN_RECIPE):
             # Myia's accents, sloped about the height they sit at
             t = sloped(0)
             if g.name in ITALIC_HORN:

@@ -30,6 +30,8 @@ from recipe_bands import (
     palatal_tail_stroke,
     retroflex_tail,
     retroflex_tail_stroke,
+    spacing_mod_geometric,
+    spacing_mod_mark_recipes,
 )
 
 KX = 1.98  # across: between the x-height (1.939) and cap-height (2.014) scales
@@ -115,7 +117,9 @@ NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ
                  "ᶐ", "ᶑ", "ᶒ", "ᶓ", "ᶔ", "ᶕ", "ᶖ", "ᶗ", "ᶘ", "ᶙ", "ᶚ",
                  "ƫ", "ᶀ", "ᶁ", "ᶂ", "ᶃ", "ᶄ", "ᶅ", "ᶆ", "ᶇ", "ᶈ", "ᶉ", "ᶊ", "ᶋ", "ᶌ", "ᶍ", "ᶎ", "Ᶎ", "ᶎ.sc",
                  "ʠ", "ɼ", "ɿ", "ʅ", "ʗ", "ɷ", "ʆ", "ʓ", "ʮ", "ʯ", "ʬ", "ʭ",
-                 "ʣ", "ʤ", "ʥ", "ʦ", "ʧ", "ʨ", "ʩ", "ʪ", "ʫ"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
+                 "ʣ", "ʤ", "ʥ", "ʦ", "ʧ", "ʨ", "ʩ", "ʪ", "ʫ",
+                 "ʾ", "ʿ", "˂", "˃", "˄", "˅", "ˍ", "ˎ", "ˏ", "˒", "˓", "˔", "˕", "˖", "˟",
+                 "˪", "˫", "ˬ", "˭", "˯", "˰", "˱", "˲", "˴", "˵", "˶", "˷", "˸", "˹", "˺", "˻", "˼", "˽", "˾", "˿"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
 TRANSPLANT = set()  # other recipes better transplanted
 
 # small caps left to FontForge's drafts of the Italic's capitals (as the
@@ -678,7 +682,8 @@ CLICK_GAP = 120
 # Old Standard has it, but derive.py's recipe matches the IPA small capitals
 # around it (Old Standard's ʀ stood lower and lighter)
 # ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned
-OWN_RECIPE = {"ʀ", "ɑ"}
+OWN_RECIPE = {"ʀ", "ɑ",
+              *"ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿"}
 KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ", "ᶏ"}
 # The currency signs' strokes (recipe_bands.Lines, family 8, 2026-12-01:
 # proofs/2026-12/currency-measured-2026-12-01.pdf), each placed on the edges
@@ -1089,6 +1094,9 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   "ʫ": ("attach", "l", ("x", [(455, 185, BIG, 340)],
                                         [("z", (305, -BIG, BIG, BIG), (124, 0), (1, 1, 425, 0)),
                                          ("z", (-BIG, 110, 310, BIG), (124, 0), (1, 1, 425, 0))], 1150)),
+                  # Phase 11 Spacing Modifier Letters (2026-12-19): built on Italic's own unslanted marks
+                  **spacing_mod_mark_recipes(bold=False),
+                  **spacing_mod_geometric(bold=False),
                   "ɽ": ("attach", "r", Tail("r", 100, 100, (), **LOWER_TAIL)),
                   # ɽ.sc ʈ.sc: the tail on the stem (its foot serif cut away),
                   # at the small caps' depth (-360, matching Regular & Bold)

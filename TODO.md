@@ -4,11 +4,10 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 ## Next: coverage (Phase 11)
 
-Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: Latin 765/980, Phonetic 375/481; see `scripts/coverage_refs.py`). Add each target set to `scripts/coverage.py` before drawing, build Regular first with each style derived from its own final base, and pass collision, kerning-group, and pair tests as each batch lands.
+Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: Latin 765/980, Phonetic 411/481; see `scripts/coverage_refs.py`). Add each target set to `scripts/coverage.py` before drawing, build Regular first with each style derived from its own final base, and pass collision, kerning-group, and pair tests as each batch lands.
 
 - [ ] **Phonetic Extensions (`U+1D00–1D7F`)**: 9 deferred — `ᴕ ᴯ ᴽ` (awaiting `Ȣ`/`Ƀ`), `ᴤ ᴥ ᵜ ᵹ` (new drawing), `ᵫ ᵺ` (ligatures).
 - [ ] **Remaining IPA, extIPA, and phonetic blocks**:
-  - Spacing Modifier Letters (`U+02B0–02FF`, 36 missing vs. Charis SIL)
   - Modifier Tone Letters (`U+A700–A71F`, 30 missing vs. Charis SIL)
   - Latin Extended-G (`U+1DF00–1DFFF`, 31 missing vs. Charis SIL)
 - [ ] **Remaining Latin blocks** (new drawing last):

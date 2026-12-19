@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni02D2" format="2">
+	<unicode hex="02D2"/>
+	<advance width="480"/>
+	<outline>
+		<contour>
+			<point x="175" y="699" type="line"/>
+			<point x="301" y="699"/>
+			<point x="384" y="624"/>
+			<point x="385" y="515" type="curve" smooth="yes"/>
+			<point x="385" y="492"/>
+			<point x="382" y="468"/>
+			<point x="375" y="442" type="curve" smooth="yes"/>
+			<point x="335" y="295"/>
+			<point x="189" y="185"/>
+			<point x="35" y="185" type="curve"/>
+			<point x="54" y="255" type="line"/>
+			<point x="153" y="255"/>
+			<point x="251" y="338"/>
+			<point x="280" y="442" type="curve" smooth="yes"/>
+			<point x="285" y="461"/>
+			<point x="287" y="476"/>
+			<point x="287" y="494" type="curve" smooth="yes"/>
+			<point x="287" y="573"/>
+			<point x="239" y="629"/>
+			<point x="156" y="629" type="curve"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+			<key>org.myiadidot.italicSource</key>
+			<string>derived</string>
+		</dict>
+	</lib>
+</glyph>

@@ -45,6 +45,7 @@ TARGET = [
     "Myia_RetroflexHooks",
     "Myia_PalatalHooks",
     "Myia_IPAExtensions",
+    "Myia_SpacingModifiers",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -77,6 +78,8 @@ OWN_SETS = {
     # Remaining IPA Extensions (U+0250-02AF, 24 glyphs) plus Ʇ (U+A7B1,
     # uppercase of ʇ; 2026-12-18)
     "Myia_IPAExtensions": "ɷɼɿʅʆʇꞱʓʖʗʚʠʬʭʮʯʣʤʥʦʧʨʩʪʫ",
+    # Remaining Spacing Modifier Letters (U+02B0-02FF, 36 glyphs; 2026-12-19)
+    "Myia_SpacingModifiers": "ʺʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿",
 }
 
 

@@ -26,6 +26,35 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-19 Phase 11: add remaining Spacing Modifier Letters (36 encoded)
+  - Add coverage set `Myia_SpacingModifiers` across all four styles (2,691
+    glyphs per style; cmap +36 to 1,996; 0 existing `.glif` files modified;
+    0 stale drawn glyphs), completing Spacing Modifier Letters (`U+02B0–02FF`)
+    at 80/80 (100%):
+    - Double prime: `ʺ` (`U+02BA`, doubled `uni0374` matching `ʹ`).
+    - Half rings: `ʾ ʿ ˒ ˓` (`U+02BE–02BF`, `U+02D2–02D3`, upper and centred
+      halves of each style's own `ring`).
+    - Raised & low arrowheads: `˂ ˃ ˄ ˅ ˯ ˰ ˱ ˲` (`U+02C2–02C5`, `U+02EF–02F2`,
+      7-point blunt-miter chevrons matching `less`/`greater`).
+    - Low & middle accents: `ˍ ˎ ˏ ˴ ˵ ˶ ˷ ˬ` (`U+02CD–02CF`, `U+02EC`,
+      `U+02F4–02F7`, placed from each style's own `macron`, `grave`, `acute`,
+      `hungarumlaut`, `tilde`, and `caron`).
+    - Tacks, plus, cross, unaspirated: `˔ ˕ ˖ ˟ ˭` (`U+02D4–02D6`, `U+02DF`,
+      `U+02ED`, harmonised with `˗` at mid x-height and upper cap zone).
+    - Departing tones, tone corners, raised colon, shelves, low left arrow:
+      `˪ ˫ ˸ ˹ ˺ ˻ ˼ ˽ ˾ ˿` (`U+02EA–02EB`, `U+02F8–02FF`, with round `period`
+      dots aligned along the italic axis for `˸` and a 7-point low arrow
+      matching `←` for `˿`).
+  - Shared helpers in `scripts/recipe_bands.py`: `didot_chevron_poly`,
+    `didot_cross_poly`, `didot_left_arrow_poly`, `spacing_mod_geometric`,
+    `ShiftMark`, `DoubleMark`, `RaisedColon`, and `spacing_mod_mark_recipes`.
+  - Guard `make_italic.py`'s `marks` branch against `OWN_RECIPE` so spacing
+    modifiers with Unicode category `Sk` rebuild in the upright frame and
+    slant about mid-x-height (`y=442`) rather than `y=0`, preserving round
+    `period` dots in `˸` and avoiding Old Standard's `ʾ`/`ʿ`.
+  - Visual proof approved by the designer:
+    `proofs/2026-12/p11-spacing-modifiers-2026-12-19.pdf`.
+
 2026-12-18 Phase 11: add remaining IPA Extensions (25 encoded + 1 .sc)
   - Add coverage set `Myia_IPAExtensions` across all four styles (2,655 glyphs
     per style; cmap +25 to 1,960; 0 existing `.glif` files modified; 0 stale

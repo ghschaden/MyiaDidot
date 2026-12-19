@@ -750,3 +750,298 @@ def palatal_tail_stroke(x_cut, cut_top=None, cuts=None, **kw):
         _, _, pieces = palatal_tail(x_cut, y, t, **kw)
         return cs, pieces
     return _build
+
+
+def didot_chevron_poly(direction, cx, cy, w, h, t):
+    """Crisp 7-point geometric chevron matching Myia's less/greater: exact
+    perpendicular arm thickness t, flat mitered tip (no needle), perpendicular
+    open ends, outer bounding box [cx - w/2, cx + w/2] x [cy - h/2, cy + h/2]."""
+    import math
+
+    # Build canonical left-pointing chevron centred at (0, 0) with box (bw, bh)
+    bw, bh = (w, h) if direction in ("left", "right") else (h, w)
+    hh = bh / 2
+    th0 = math.atan2(hh, bw)
+    dx = bw - (t / 2) * math.sin(th0)
+    dy = hh - (t / 2) * math.cos(th0)
+    L = math.hypot(dx, dy)
+    ux, uy = dx / L, dy / L
+    x_tip = -bw / 2
+    d_tip = (t / 2) / ux
+    x_in = x_tip + (t / 2) / uy
+    pts = [
+        (x_tip, -d_tip),
+        (x_tip, d_tip),
+        (x_tip + dx - (t / 2) * uy, dy + (t / 2) * ux),
+        (x_tip + dx + (t / 2) * uy, dy - (t / 2) * ux),
+        (x_in, 0.0),
+        (x_tip + dx + (t / 2) * uy, -dy + (t / 2) * ux),
+        (x_tip + dx - (t / 2) * uy, -dy - (t / 2) * ux),
+    ]
+    if direction == "left":
+        out = [(cx + x, cy + y) for x, y in pts]
+    elif direction == "right":
+        out = [(cx - x, cy + y) for x, y in pts]
+    elif direction == "up":
+        out = [(cx + y, cy - x) for x, y in pts]
+    elif direction == "down":
+        out = [(cx - y, cy + x) for x, y in pts]
+    else:
+        raise ValueError(f"unknown chevron direction: {direction}")
+    return [(round(x, 1), round(y, 1)) for x, y in out]
+
+
+def didot_cross_poly(cx, cy, size, t):
+    """Exact 12-point 45-degree diagonal cross polygon with perpendicular arm
+    width t and outer bounding box [cx - size/2, cx + size/2] x [cy - size/2, cy + size/2]."""
+    import math
+
+    s = t / math.sqrt(2)
+    h = s / 2
+    r = size / 2 - h
+    pts = [
+        (cx, cy + s),
+        (cx + r - h, cy + r + h),
+        (cx + r + h, cy + r - h),
+        (cx + s, cy),
+        (cx + r + h, cy - r + h),
+        (cx + r - h, cy - r - h),
+        (cx, cy - s),
+        (cx - r + h, cy - r - h),
+        (cx - r - h, cy - r + h),
+        (cx - s, cy),
+        (cx - r - h, cy + r - h),
+        (cx - r + h, cy + r + h),
+    ]
+    return [(round(x, 1), round(y, 1)) for x, y in pts]
+
+
+def didot_left_arrow_poly(x_tip, x_end, cy, head_w, head_hh, shaft_t, barb_back=0.835):
+    """7-point left arrow polygon matching Myia's uni2190 (←) proportions."""
+    ht = shaft_t / 2
+    x_barb = x_tip + head_w * barb_back
+    x_wing = x_tip + head_w
+    pts = [
+        (x_end, cy + ht),
+        (x_end, cy - ht),
+        (x_barb, cy - ht),
+        (x_wing, cy - head_hh),
+        (x_tip, cy),
+        (x_wing, cy + head_hh),
+        (x_barb, cy + ht),
+    ]
+    return [(round(x, 1), round(y, 1)) for x, y in pts]
+
+
+def spacing_mod_geometric(bold=False):
+    """Pure geometric Spacing Modifier Letters (22 glyphs) at the style's
+    uniform stroke weight so Bold/BoldItalic keep horizontal and vertical
+    bars equal and Italic/BoldItalic slant cleanly from the upright frame."""
+    def _rect(x0, y0, x1, y1):
+        return ("rect", (round(x0, 1), round(y0, 1), round(x1, 1), round(y1, 1)), (0, 0), (1, 1, 0, 0))
+
+    def _poly(pts):
+        return ("poly", pts, (0, 0), (1, 1, 0, 0))
+
+    def _make(pieces, adv):
+        return ("attach", "space", ("x", [], pieces, adv))
+
+    # Stroke weights & advances scaled cleanly for Regular/Italic vs Bold/BoldItalic
+    t_arr = 92 if bold else 68
+    t_larr = 76 if bold else 58
+    t_tack = 88 if bold else 64
+    t_cross = 98 if bold else 72
+    t_dep = 102 if bold else 76
+    t_eq = 92 if bold else 68
+    t_cor = 98 if bold else 72
+    t_shf = 94 if bold else 68
+    t_la = 88 if bold else 64
+
+    w_ah = 840 if bold else 800       # ˂ ˃
+    w_av = 780 if bold else 740       # ˄ ˅
+    w_lav = 540 if bold else 500      # ˯ ˰
+    w_lah = 580 if bold else 540      # ˱ ˲
+    w_tk = 600 if bold else 560       # ˔ ˕ ˖
+    w_cr = 720 if bold else 680       # ˟
+    w_dp = 680 if bold else 640       # ˪ ˫
+    w_eq = 700 if bold else 660       # ˭
+    w_co = 580 if bold else 540       # ˹ ˺ ˻ ˼
+    w_sh = 820 if bold else 780       # ˽ ˾
+    w_la = 980 if bold else 960       # ˿
+
+    tk_l, tk_r = (80, w_tk - 80)
+    tk_cx = w_tk / 2
+    tk_b, tk_t = (246, 646)
+    tk_cy = (tk_b + tk_t) / 2
+
+    dp_l, dp_r = (100, w_dp - 100)
+    dp_b, dp_t = (160, 724)
+    dp_cy = (dp_b + dp_t) / 2
+
+    eq_l, eq_r = (80, w_eq - 80)
+
+    co_l, co_r = (80, w_co - 80)
+    hi_b, hi_t = (860, 1360)
+    lo_b, lo_t = (-220, 280)
+
+    sh_l, sh_r = (80, w_sh - 80)
+    sh_b, sh_t = (-320, -60)
+
+    return {
+        # Raised arrowheads (U+02C2-02C5)
+        "˂": _make([_poly(didot_chevron_poly("left", w_ah / 2, 1130, 620, 560, t_arr))], w_ah),
+        "˃": _make([_poly(didot_chevron_poly("right", w_ah / 2, 1130, 620, 560, t_arr))], w_ah),
+        "˄": _make([_poly(didot_chevron_poly("up", w_av / 2, 1140, 560, 580, t_arr))], w_av),
+        "˅": _make([_poly(didot_chevron_poly("down", w_av / 2, 1140, 560, 580, t_arr))], w_av),
+        # Low arrowheads (U+02EF-02F2)
+        "˯": _make([_poly(didot_chevron_poly("down", w_lav / 2, -270, 340, 340, t_larr))], w_lav),
+        "˰": _make([_poly(didot_chevron_poly("up", w_lav / 2, -270, 340, 340, t_larr))], w_lav),
+        "˱": _make([_poly(didot_chevron_poly("left", w_lah / 2, -270, 380, 300, t_larr))], w_lah),
+        "˲": _make([_poly(didot_chevron_poly("right", w_lah / 2, -270, 380, 300, t_larr))], w_lah),
+        # Tacks and plus (U+02D4-02D6), harmonised with ˗ (U+02D7) at y=446
+        "˔": _make([_rect(tk_l, tk_b, tk_r, tk_b + t_tack),
+                    _rect(tk_cx - t_tack / 2, tk_b, tk_cx + t_tack / 2, tk_t)], w_tk),
+        "˕": _make([_rect(tk_l, tk_t - t_tack, tk_r, tk_t),
+                    _rect(tk_cx - t_tack / 2, tk_b, tk_cx + t_tack / 2, tk_t)], w_tk),
+        "˖": _make([_rect(tk_l, tk_cy - t_tack / 2, tk_r, tk_cy + t_tack / 2),
+                    _rect(tk_cx - t_tack / 2, tk_b, tk_cx + t_tack / 2, tk_t)], w_tk),
+        # Cross accent (U+02DF)
+        "˟": _make([_poly(didot_cross_poly(w_cr / 2, 1170, 480, t_cross))], w_cr),
+        # Yin/Yang departing tone marks (U+02EA-02EB)
+        "˪": _make([_rect(dp_l, dp_b, dp_l + t_dep, dp_t),
+                    _rect(dp_l, dp_b, dp_r, dp_b + t_dep)], w_dp),
+        "˫": _make([_rect(dp_l, dp_b, dp_l + t_dep, dp_t),
+                    _rect(dp_l, dp_cy - t_dep / 2, dp_r, dp_cy + t_dep / 2)], w_dp),
+        # Unaspirated (U+02ED): high short equals
+        "˭": _make([_rect(eq_l, 960, eq_r, 960 + t_eq),
+                    _rect(eq_l, 1240 - t_eq, eq_r, 1240)], w_eq),
+        # High/low tone corner brackets (U+02F9-02FC)
+        "˹": _make([_rect(co_l, hi_b, co_l + t_cor, hi_t),
+                    _rect(co_l, hi_t - t_cor, co_r, hi_t)], w_co),
+        "˺": _make([_rect(co_r - t_cor, hi_b, co_r, hi_t),
+                    _rect(co_l, hi_t - t_cor, co_r, hi_t)], w_co),
+        "˻": _make([_rect(co_l, lo_b, co_l + t_cor, lo_t),
+                    _rect(co_l, lo_b, co_r, lo_b + t_cor)], w_co),
+        "˼": _make([_rect(co_r - t_cor, lo_b, co_r, lo_t),
+                    _rect(co_l, lo_b, co_r, lo_b + t_cor)], w_co),
+        # Shelf and open shelf (U+02FD-02FE)
+        "˽": _make([_rect(sh_l, sh_b, sh_r, sh_b + t_shf),
+                    _rect(sh_l, sh_b, sh_l + t_shf, sh_t),
+                    _rect(sh_r - t_shf, sh_b, sh_r, sh_t)], w_sh),
+        "˾": _make([_rect(sh_l, sh_b, sh_r, sh_b + t_shf),
+                    _rect(sh_l, sh_b, sh_l + t_shf, sh_t)], w_sh),
+        # Low left arrow (U+02FF)
+        "˿": _make([_poly(didot_left_arrow_poly(70, w_la - 70, -250,
+                                                290 if bold else 260,
+                                                190 if bold else 170, t_la))], w_la),
+    }
+
+
+@dataclass(frozen=True)
+class ShiftMark:
+    """Measure `glyph`'s live ink bounds in the current style's upright frame,
+    optionally clip left/right half at its horizontal centre, scale by `scale`,
+    centre horizontally in `advance`, and place vertically by `y_bot` or `y_mid`."""
+
+    glyph: str
+    advance: float
+    scale: float = 1.0
+    y_bot: float | None = None
+    y_mid: float | None = None
+    clip_half: str | None = None  # "left" or "right"
+
+    def __call__(self, up, source=None, name=None):
+        import derive
+
+        x0, y0, x1, y1 = derive.ink_bounds(up, self.glyph)
+        cx = (x0 + x1) / 2
+        if self.clip_half == "right":
+            clip = (cx, -BIG, BIG, BIG)
+            px = (cx + x1) / 2
+        elif self.clip_half == "left":
+            clip = (-BIG, -BIG, cx, BIG)
+            px = (x0 + cx) / 2
+        else:
+            clip = (-BIG, -BIG, BIG, BIG)
+            px = cx
+        if self.y_bot is not None:
+            py, ty = y0, self.y_bot
+        else:
+            py, ty = (y0 + y1) / 2, self.y_mid
+        piece = (self.glyph, clip, (round(px, 1), round(py, 1)),
+                 (self.scale, self.scale, round(self.advance / 2, 1), round(ty, 1)))
+        return ("x", [], [piece], self.advance)
+
+
+@dataclass(frozen=True)
+class DoubleMark:
+    """Two copies of `glyph` (matching hungarumlaut's pitch) scaled and centred
+    horizontally in `advance`, bottom at `y_bot`."""
+
+    glyph: str
+    advance: float
+    pitch: float
+    scale: float = 0.90
+    y_bot: float = 550
+
+    def __call__(self, up, source=None, name=None):
+        import derive
+
+        x0, y0, x1, _ = derive.ink_bounds(up, self.glyph)
+        cx = (x0 + x1) / 2
+        half = self.pitch * self.scale / 2
+        mid = self.advance / 2
+        clip = (-BIG, -BIG, BIG, BIG)
+        pieces = [
+            (self.glyph, clip, (round(cx, 1), round(y0, 1)),
+             (self.scale, self.scale, round(mid - half, 1), round(self.y_bot, 1))),
+            (self.glyph, clip, (round(cx, 1), round(y0, 1)),
+             (self.scale, self.scale, round(mid + half, 1), round(self.y_bot, 1))),
+        ]
+        return ("x", [], pieces, self.advance)
+
+
+@dataclass(frozen=True)
+class RaisedColon:
+    """Modifier letter raised colon (U+02F8): two copies of the style's own
+    period centred horizontally in `advance` (or period's width), bottom dot
+    bottom at y_bot and top dot top at y_top."""
+
+    y_bot: float = 480
+    y_top: float = 1434
+    advance: float | None = None
+
+    def __call__(self, up, source=None, name=None):
+        import derive
+
+        x0, y0, x1, y1 = derive.ink_bounds(up, "period")
+        cx = (x0 + x1) / 2
+        w = self.advance if self.advance is not None else up["period"].width
+        clip = (-BIG, -BIG, BIG, BIG)
+        pieces = [
+            ("period", clip, (round(cx, 1), round(y0, 1)), (1, 1, round(w / 2, 1), round(self.y_bot, 1))),
+            ("period", clip, (round(cx, 1), round(y1, 1)), (1, 1, round(w / 2, 1), round(self.y_top, 1))),
+        ]
+        return ("x", [], pieces, w)
+
+
+def spacing_mod_mark_recipes(bold=False):
+    """Callable-band recipes for the 13 mark-derived Spacing Modifier Letters
+    (Italic, Bold, BoldItalic), measuring each style's own unslanted marks."""
+    dw = 40 if bold else 0
+    return {
+        "ʾ": ("attach", "space", ShiftMark("ring", 440 + dw, scale=1.14, y_bot=920, clip_half="right")),
+        "ʿ": ("attach", "space", ShiftMark("ring", 440 + dw, scale=1.14, y_bot=920, clip_half="left")),
+        "˒": ("attach", "space", ShiftMark("ring", 440 + dw, scale=1.10, y_mid=442, clip_half="right")),
+        "˓": ("attach", "space", ShiftMark("ring", 440 + dw, scale=1.10, y_mid=442, clip_half="left")),
+        "ˍ": ("attach", "space", ShiftMark("macron", 740 + dw, scale=1.0, y_mid=-216)),
+        "ˎ": ("attach", "space", ShiftMark("grave", 460 + dw, scale=0.90, y_bot=-440)),
+        "ˏ": ("attach", "space", ShiftMark("acute", 460 + dw, scale=0.90, y_bot=-440)),
+        "˴": ("attach", "space", ShiftMark("grave", 460 + dw, scale=0.90, y_bot=550)),
+        "˵": ("attach", "space", DoubleMark("grave", 700 + dw, pitch=295 if bold else 286, scale=0.90, y_bot=550)),
+        "˶": ("attach", "space", ShiftMark("hungarumlaut", 700 + dw, scale=0.90, y_bot=550)),
+        "˷": ("attach", "space", ShiftMark("tilde", 720 + dw, scale=0.90, y_mid=-188)),
+        "ˬ": ("attach", "space", ShiftMark("caron", 680 + dw, scale=0.90, y_bot=-440)),
+        "˸": ("attach", "space", RaisedColon(y_bot=480, y_top=1450 if bold else 1434,
+                                             advance=576 if bold else None)),
+    }

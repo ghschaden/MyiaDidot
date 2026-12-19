@@ -21,6 +21,8 @@ from recipe_bands import (
     palatal_tail_stroke,
     retroflex_tail,
     retroflex_tail_stroke,
+    spacing_mod_geometric,
+    spacing_mod_mark_recipes,
 )
 
 KX = 1.04  # widening, so the counters keep their light
@@ -110,6 +112,10 @@ BOLD_REBUILD = {
     **{f"uni{ord(c):04X}": f"{c}: phase 11 palatal hook made from Bold's own final base"
        for c in "ƫᶀᶁᶂᶃᶄᶅᶆᶇᶈᶉᶊᶋᶌᶍᶎᶪᶵꟆ"},
     "uni1D8E.sc": "ᶎ.sc: phase 11 palatal hook small cap made from Bold's own z.sc",
+    # phase 11 Spacing Modifier Letters (2026-12-19): built from Bold's own
+    # marks and uniform Bold geometric strokes (emboldening whole thins bars)
+    **{f"uni{ord(c):04X}": f"{c}: phase 11 spacing modifier made at Bold's weight (BOLD_RECIPES)"
+       for c in "ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿"},
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",
     "uni0260": "ɠ: the hook at the Bold's weight overhangs 5 % further than emboldened (derive.SPACING)",
     "uni0291": "ʑ: its own recipe (BOLD_RECIPES); emboldened, the loop's counter closed",
@@ -525,6 +531,9 @@ BOLD_RECIPES = {
                           [("s", (-BIG, -BIG, BIG, BIG), (94, 0), (1, 1, 515, 0))], 515 + 765)),
     "ʫ": ("attach", "l", ("x", [(449, -BIG, BIG, 100)],
                           [("z", (-BIG, -BIG, BIG, BIG), (68, 0), (1, 1, 420, 0))], 420 + 889)),
+    # Phase 11 Spacing Modifier Letters (2026-12-19): built on Bold's own marks & weight
+    **spacing_mod_mark_recipes(bold=True),
+    **spacing_mod_geometric(bold=True),
     # ᴊ: stretch horizontally instead of uniform enlarge so the ball-to-stem gap
     # stays open (~32 u, matching Bold j.sc's 33 u, vs 0 u under enlarge)
     "ᴊ": ("stretch", "j.sc", ("o.sc", "o", "i.sc", "n")),

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni02F8" format="2">
+	<unicode hex="02F8"/>
+	<advance width="554"/>
+	<outline>
+		<contour>
+			<point x="192" y="600" type="curve" smooth="yes"/>
+			<point x="193" y="673"/>
+			<point x="251" y="720"/>
+			<point x="321" y="720" type="curve" smooth="yes"/>
+			<point x="392" y="720"/>
+			<point x="447" y="672"/>
+			<point x="447" y="600" type="curve" smooth="yes"/>
+			<point x="447" y="528"/>
+			<point x="391" y="480"/>
+			<point x="320" y="480" type="curve" smooth="yes"/>
+			<point x="250" y="480"/>
+			<point x="192" y="527"/>
+		</contour>
+		<contour>
+			<point x="386" y="1314" type="curve" smooth="yes"/>
+			<point x="387" y="1387"/>
+			<point x="445" y="1434"/>
+			<point x="515" y="1434" type="curve" smooth="yes"/>
+			<point x="586" y="1434"/>
+			<point x="641" y="1386"/>
+			<point x="641" y="1314" type="curve" smooth="yes"/>
+			<point x="641" y="1242"/>
+			<point x="585" y="1194"/>
+			<point x="514" y="1194" type="curve" smooth="yes"/>
+			<point x="444" y="1194"/>
+			<point x="386" y="1241"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+			<key>org.myiadidot.italicSource</key>
+			<string>derived</string>
+		</dict>
+	</lib>
+</glyph>
