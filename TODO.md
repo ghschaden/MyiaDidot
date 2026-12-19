@@ -10,10 +10,15 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
 - [ ] **Remaining IPA, extIPA, and phonetic blocks**:
   - Modifier Tone Letters (`U+A700–A71F`, 30 missing vs. Charis SIL)
   - Latin Extended-G (`U+1DF00–1DFFF`, 31 missing vs. Charis SIL)
+- [ ] **IPA chart shaping & glyph notes** (per [official IPA chart font notes](https://www.internationalphoneticassociation.org/content/full-ipa-chart)):
+  - Labiodental flap `ⱱ` (`U+2C71`, sole missing official IPA chart consonant; in Latin Extended-C) — model proportion/hook after Doulos SIL rather than DejaVu Sans.
+  - Chao tone-bar OpenType shaping (`˥ ˦ ˧ ˨ ˩`, `U+02E5–02E9`): add contextual contour joins (`calt`) for multi-tone sequences (e.g. `˩˥`, `˥˩`, `˧˦˨`) on a single staff.
+  - Laminal diacritic `◌̻` (`U+033B`): widen from near-square (`300×270`) to a clear horizontal rectangle (per IPA Kiel) so it stays distinct from the voiceless ring `◌̥` (`U+0325`).
+  - Retracted diacritic `◌̠` (`U+0320`): check `64 u` bar thickness at small print sizes.
 - [ ] **Remaining Latin blocks** (new drawing last):
   - Latin Extended Additional (`U+1E00–1EFF`, 10 missing)
   - Latin Extended-B (`U+0180–024F`, 45 missing)
-  - Latin Extended-C (`U+2C60–2C7F`, 20 missing vs. Charis SIL)
+  - Latin Extended-C (`U+2C60–2C7F`, 20 missing vs. Charis SIL; includes `ⱱ`)
   - Latin Extended-D and -E (`U+A720–A7FF`, `U+AB30–AB6F`: medievalist, Germanist)
 - [ ] **Construction manifest**: build on `main` (base, transform, operations per derived letter) before the largest derived batches so they remain checkable.
 - [ ] **Optional coverage follow-ups**:
