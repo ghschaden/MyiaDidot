@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uniA707" format="2">
+	<unicode hex="A707"/>
+	<advance width="500"/>
+	<outline>
+		<contour>
+			<point x="-11" y="180" type="line"/>
+			<point x="189" y="180" type="line" smooth="yes"/>
+			<point x="272" y="180"/>
+			<point x="326" y="123"/>
+			<point x="326" y="47" type="curve" smooth="yes"/>
+			<point x="326" y="32"/>
+			<point x="324" y="15"/>
+			<point x="320" y="0" type="curve" smooth="yes"/>
+			<point x="294" y="-98"/>
+			<point x="190" y="-180"/>
+			<point x="91" y="-180" type="curve" smooth="yes"/>
+			<point x="-109" y="-180" type="line"/>
+			<point x="-89" y="-106" type="line"/>
+			<point x="111" y="-106" type="line" smooth="yes"/>
+			<point x="170" y="-106"/>
+			<point x="230" y="-58"/>
+			<point x="246" y="0" type="curve" smooth="yes"/>
+			<point x="262" y="59"/>
+			<point x="228" y="106"/>
+			<point x="169" y="106" type="curve" smooth="yes"/>
+			<point x="-31" y="106" type="line"/>
+		</contour>
+		<contour>
+			<point x="-158" y="-360" type="line"/>
+			<point x="-139" y="-290" type="line"/>
+			<point x="217" y="-290" type="line"/>
+			<point x="198" y="-360" type="line"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+			<key>org.myiadidot.italicSource</key>
+			<string>derived</string>
+		</dict>
+	</lib>
+</glyph>

@@ -948,6 +948,8 @@ class ShiftMark:
     scale: float = 1.0
     y_bot: float | None = None
     y_mid: float | None = None
+    y_top: float | None = None
+    dx: float = 0.0
     clip_half: str | None = None  # "left" or "right"
 
     def __call__(self, up, source=None, name=None):
@@ -966,10 +968,12 @@ class ShiftMark:
             px = cx
         if self.y_bot is not None:
             py, ty = y0, self.y_bot
+        elif self.y_top is not None:
+            py, ty = y1, self.y_top
         else:
             py, ty = (y0 + y1) / 2, self.y_mid
         piece = (self.glyph, clip, (round(px, 1), round(py, 1)),
-                 (self.scale, self.scale, round(self.advance / 2, 1), round(ty, 1)))
+                 (self.scale, self.scale, round(self.advance / 2 + self.dx, 1), round(ty, 1)))
         return ("x", [], [piece], self.advance)
 
 
@@ -1044,4 +1048,217 @@ def spacing_mod_mark_recipes(bold=False):
         "ˬ": ("attach", "space", ShiftMark("caron", 680 + dw, scale=0.90, y_bot=-440)),
         "˸": ("attach", "space", RaisedColon(y_bot=480, y_top=1450 if bold else 1434,
                                              advance=576 if bold else None)),
+    }
+
+
+def didot_circle_poly(cx, cy, r):
+    """4-point cubic circle centred at (cx, cy) with radius r and exact extrema."""
+    k = 0.5523 * r
+    return [
+        (round(cx, 1), round(cy - r, 1)),
+        ((round(cx + k, 1), round(cy - r, 1)),
+         (round(cx + r, 1), round(cy - k, 1)),
+         (round(cx + r, 1), round(cy, 1))),
+        ((round(cx + r, 1), round(cy + k, 1)),
+         (round(cx + k, 1), round(cy + r, 1)),
+         (round(cx, 1), round(cy + r, 1))),
+        ((round(cx - k, 1), round(cy + r, 1)),
+         (round(cx - r, 1), round(cy + k, 1)),
+         (round(cx - r, 1), round(cy, 1))),
+        ((round(cx - r, 1), round(cy - k, 1)),
+         (round(cx - k, 1), round(cy - r, 1)),
+         (round(cx, 1), round(cy - r, 1))),
+    ]
+
+
+def didot_tone_c_poly(side, x0, x1, y0, y1, t):
+    """Uniform-stroke sideways U (⊂ for side='left', ⊃ for side='right') for
+    Chinese corner tone marks (U+A700-A707), with exact cubic semicircles and
+    flat vertical caps."""
+    k = 0.5523
+    cy = (y0 + y1) / 2
+    ro = (y1 - y0) / 2
+    ri = ro - t
+    xc = x0 + ro
+    pts = [
+        (x1, y1),
+        (xc, y1),
+        ((xc - k * ro, y1), (x0, cy + k * ro), (x0, cy)),
+        ((x0, cy - k * ro), (xc - k * ro, y0), (xc, y0)),
+        (x1, y0),
+        (x1, y0 + t),
+        (xc, y0 + t),
+        ((xc - k * ri, y0 + t), (x0 + t, cy - k * ri), (x0 + t, cy)),
+        ((x0 + t, cy + k * ri), (xc - k * ri, y1 - t), (xc, y1 - t)),
+        (x1, y1 - t),
+    ]
+    if side == "right":
+        mx = x0 + x1
+
+        def flip(pt):
+            return (round(mx - pt[0], 1), round(pt[1], 1))
+
+        out = []
+        for item in pts:
+            if isinstance(item[0], tuple):
+                out.append((flip(item[0]), flip(item[1]), flip(item[2])))
+            else:
+                out.append(flip(item))
+        return out
+    out = []
+    for item in pts:
+        if isinstance(item[0], tuple):
+            out.append(tuple((round(p[0], 1), round(p[1], 1)) for p in item))
+        else:
+            out.append((round(item[0], 1), round(item[1], 1)))
+    return out
+
+
+def didot_diag_bar_poly(cx, cy, length, t, angle_deg=45):
+    """Exact 4-point rotated rectangle centred at (cx, cy) with perpendicular
+    width t and flat perpendicular ends."""
+    import math
+
+    rad = math.radians(angle_deg)
+    ux, uy = math.cos(rad), math.sin(rad)
+    nx, ny = -uy, ux
+    hl, ht = length / 2, t / 2
+    pts = [
+        (cx - hl * ux - ht * nx, cy - hl * uy - ht * ny),
+        (cx + hl * ux - ht * nx, cy + hl * uy - ht * ny),
+        (cx + hl * ux + ht * nx, cy + hl * uy + ht * ny),
+        (cx - hl * ux + ht * nx, cy - hl * uy + ht * ny),
+    ]
+    return [(round(x, 1), round(y, 1)) for x, y in pts]
+
+
+def modifier_tone_geometric(bold=False, tone_bar_dx=0.0, include_tone_bars=True):
+    """Pure geometric Modifier Tone Letters (U+A700-A71A, 27 glyphs):
+    Chinese tone corner marks (꜀-꜇), dotted and left-stem Chao tone bars
+    (꜈-꜖, harmonized with tone_bars.py's ˥-˩), and Chinantec marks (ꜗ-ꜚ).
+    `tone_bar_dx` offsets ꜈-꜖ horizontally in the upright frame before Bold
+    Italic's shear about XH/2 so they land on the exact y=0 slant of ˥-˩."""
+    def _rect(x0, y0, x1, y1):
+        return ("rect", (round(x0, 1), round(y0, 1), round(x1, 1), round(y1, 1)), (0, 0), (1, 1, 0, 0))
+
+    def _poly(pts):
+        return ("poly", pts, (0, 0), (1, 1, 0, 0))
+
+    def _make(pieces, adv):
+        return ("attach", "space", ("x", [], pieces, adv))
+
+    out = {}
+
+    # 1. Chinese tone corner marks (U+A700-A707): harmonized with ˹ ˺ ˻ ˼
+    w_cn = 540 if bold else 500
+    t_cn = 96 if bold else 74
+    t_cb = 90 if bold else 70
+    cx0, cx1 = (70, w_cn - 70) if bold else (60, w_cn - 60)
+    lo_y0, lo_y1 = (-195, 195) if bold else (-180, 180)
+    hi_y0, hi_y1 = (1070, 1460) if bold else (1099, 1459)
+    gap_cb = 100 if bold else 110
+    inset_cb = 24
+    for ch, side, y0, y1, yang in (
+        ("꜀", "left", lo_y0, lo_y1, False),
+        ("꜁", "left", lo_y0, lo_y1, True),
+        ("꜂", "left", hi_y0, hi_y1, False),
+        ("꜃", "left", hi_y0, hi_y1, True),
+        ("꜄", "right", hi_y0, hi_y1, False),
+        ("꜅", "right", hi_y0, hi_y1, True),
+        ("꜆", "right", lo_y0, lo_y1, False),
+        ("꜇", "right", lo_y0, lo_y1, True),
+    ):
+        pieces = [_poly(didot_tone_c_poly(side, cx0, cx1, y0, y1, t_cn))]
+        if yang:
+            bx0 = cx0 + inset_cb if side == "left" else cx0
+            bx1 = cx1 if side == "left" else cx1 - inset_cb
+            by1 = y0 - gap_cb
+            pieces.append(_rect(bx0, by1 - t_cb, bx1, by1))
+        out[ch] = _make(pieces, w_cn)
+
+    # 2. Dotted & left-stem Chao tone bars (U+A708-A716), matching tone_bars.py
+    if include_tone_bars:
+        w_tb = 560
+        if bold:
+            tb_l, tb_r, tb_b, tb_t, tb_w = (105, 499, -4, 1438, 140)
+            dot_r, dot_gap = (95, 96)
+        else:
+            tb_l, tb_r, tb_b, tb_t, tb_w = (120, 484, 0, 1434, 98)
+            dot_r, dot_gap = (76, 130)
+        dx = tone_bar_dx
+        # Right-stem x = [tb_r - tb_w, tb_r]; left-stem exact mirror in w_tb
+        rs_x0, rs_x1 = (tb_r - tb_w + dx, tb_r + dx)
+        ls_x0, ls_x1 = (w_tb - tb_r + dx, w_tb - tb_r + tb_w + dx)
+        lbar_x1 = w_tb - tb_l + dx
+        dot_rx = rs_x0 - dot_gap - dot_r
+        dot_lx = ls_x1 + dot_gap + dot_r
+        dot_step = ((tb_t - dot_r) - (tb_b + dot_r)) / 4
+        bar_step = (tb_t - tb_b - tb_w) / 4
+        for i in range(5):
+            dy_c = (tb_t - dot_r) - i * dot_step
+            by0 = round(tb_t - tb_w - i * bar_step)
+            out[chr(0xA708 + i)] = _make([
+                _rect(rs_x0, tb_b, rs_x1, tb_t),
+                _poly(didot_circle_poly(dot_rx, dy_c, dot_r)),
+            ], w_tb)
+            out[chr(0xA70D + i)] = _make([
+                _rect(ls_x0, tb_b, ls_x1, tb_t),
+                _poly(didot_circle_poly(dot_lx, dy_c, dot_r)),
+            ], w_tb)
+            out[chr(0xA712 + i)] = _make([
+                _rect(ls_x0, tb_b, ls_x1, tb_t),
+                _rect(ls_x0 + tb_w / 2, by0, lbar_x1, by0 + tb_w),
+            ], w_tb)
+
+    # 3. Chinantec tone marks (U+A717-A71A): shared dot radius with ꜈-꜑
+    t_ch = 126 if bold else 92
+    r_ch = 95 if bold else 76
+    gap_ch = 75 if bold else 90
+    # ꜗ (U+A717) DOT VERTICAL BAR
+    w_17 = 530 if bold else 480
+    span_17 = 2 * r_ch + gap_ch + t_ch
+    x_dot_17 = (w_17 - span_17) / 2 + r_ch
+    x_bar_17 = x_dot_17 + r_ch + gap_ch
+    out["ꜗ"] = _make([
+        _poly(didot_circle_poly(x_dot_17, 1220, r_ch)),
+        _rect(x_bar_17, 940, x_bar_17 + t_ch, 1500),
+    ], w_17)
+    # ꜘ (U+A718) DOT SLASH
+    w_18 = 660 if bold else 620
+    off_18 = (t_ch / 2 + (80 if bold else 90) + r_ch) / 1.41421356
+    out["ꜘ"] = _make([
+        _poly(didot_diag_bar_poly(w_18 / 2, 1220, 560, t_ch, 45)),
+        _poly(didot_circle_poly(w_18 / 2 - off_18, 1220 + off_18, r_ch)),
+    ], w_18)
+    # ꜙ (U+A719) DOT HORIZONTAL BAR
+    w_19 = 740 if bold else 700
+    hb_l, hb_r = (80, w_19 - 80) if bold else (70, w_19 - 70)
+    hb_y0 = 1020 if bold else 1040
+    hb_y1 = hb_y0 + t_ch
+    out["ꜙ"] = _make([
+        _rect(hb_l, hb_y0, hb_r, hb_y1),
+        _poly(didot_circle_poly(w_19 / 2, hb_y1 + gap_ch + r_ch, r_ch)),
+    ], w_19)
+    # ꜚ (U+A71A) LOWER RIGHT CORNER ANGLE
+    out["ꜚ"] = _make([
+        _rect(hb_l, hb_y0, hb_r, hb_y1),
+        _rect(hb_r - t_ch, hb_y0, hb_r, 1450 if bold else 1440),
+    ], w_19)
+
+    return out
+
+
+def modifier_tone_mark_recipes(bold=False, italic=False):
+    """Callable-band recipes for the 3 exclamation-derived Modifier Tone
+    Letters (U+A71D-A71F: ꜝ ꜞ ꜟ), measuring each style's own unslanted
+    exclam / exclamdown. In slanted styles, horizontal compensation keeps the
+    raised/low ink optically centred inside its advance box."""
+    adv = 500 if bold else 440
+    return {
+        "ꜝ": ("attach", "space", ShiftMark("exclam", adv, scale=0.58, y_bot=650,
+                                            dx=-45 if italic else 0)),
+        "ꜞ": ("attach", "space", ShiftMark("exclamdown", adv, scale=0.58, y_bot=535,
+                                            dx=-30 if italic else 0)),
+        "ꜟ": ("attach", "space", ShiftMark("exclamdown", adv, scale=0.58, y_top=180,
+                                            dx=120 if italic else 0)),
     }

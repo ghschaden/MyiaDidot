@@ -11,6 +11,7 @@ from functools import partial
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS, belt_bold_L, belt_bold_l
 from data_italic import hook_n_stem, run_j_loop_low
 from data_regular import lari
+from italic_geometry import SLANT, XH
 from recipe_bands import (
     BIG,
     Graft,
@@ -24,6 +25,8 @@ from recipe_bands import (
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    modifier_tone_geometric,
+    modifier_tone_mark_recipes,
     palatal_tail,
     palatal_tail_stroke,
     retroflex_tail,
@@ -162,6 +165,9 @@ ITALIC_BOLD_REBUILD = {
     # own unslanted marks and uniform Bold geometric strokes
     **{f"uni{ord(c):04X}": f"{c}: phase 11 spacing modifier made at Bold Italic's weight (ITALIC_BOLD_RECIPES)"
        for c in "ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿"},
+    # phase 11 Modifier Tone Letters (2026-12-19): built at Bold Italic's weight
+    **{f"uni{ord(c):04X}": f"{c}: phase 11 modifier tone made at Bold Italic's weight (ITALIC_BOLD_RECIPES)"
+       for c in "꜀꜁꜂꜃꜄꜅꜆꜇꜈꜉꜊꜋꜌꜍꜎꜏꜐꜑꜒꜓꜔꜕꜖ꜗꜘꜙꜚꜝꜞꜟ"},
     "uni0432.loclBGR": "Bulgarian в: the loop and the junction hairline at the Bold Italic's weights (2026-12-17); emboldened whole the junction thickened",
     "uni20BE": "₾: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the bars stood 10 off their line across the arm",
     "uni029D.sc": "ʝ.sc: its tail run on past the emboldened stem (ITALIC_BOLD_RECIPES, 2026-11-30)",
@@ -1114,6 +1120,10 @@ ITALIC_BOLD_RECIPES = {
     # Phase 11 Spacing Modifier Letters (2026-12-19): built on Bold Italic's own marks & weight
     **spacing_mod_mark_recipes(bold=True),
     **spacing_mod_geometric(bold=True),
+    # Phase 11 Modifier Tone Letters (2026-12-19): built on Bold Italic's own marks & weight;
+    # tone_bar_dx aligns ꜈-꜖ onto the y=0 slant of ˥-˩
+    **modifier_tone_mark_recipes(bold=True, italic=True),
+    **modifier_tone_geometric(bold=True, tone_bar_dx=round(SLANT * XH / 2, 1)),
     # ɻ Ɽ Ʈ ʈ ɭ ɽ.sc ʈ.sc (2026-12-12): unified with ɖ / ɳ on Bold's
     # continuous left-tapering Didot retroflex hook
     "ɻ": ("attach", "uni0279", Stroke("uni0279", 250, partial(retroflex_taper_bi, y_cut=250, cut_l=-108, cut_r=118, y_exit_lo=200, y_exit_hi=450), pick=1, frame="x")),

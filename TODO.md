@@ -4,11 +4,10 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 ## Next: coverage (Phase 11)
 
-Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: Latin 765/980, Phonetic 411/481; see `scripts/coverage_refs.py`). Add each target set to `scripts/coverage.py` before drawing, build Regular first with each style derived from its own final base, and pass collision, kerning-group, and pair tests as each batch lands.
+Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: Latin 765/980, Phonetic 441/481; see `scripts/coverage_refs.py`). Add each target set to `scripts/coverage.py` before drawing, build Regular first with each style derived from its own final base, and pass collision, kerning-group, and pair tests as each batch lands.
 
 - [ ] **Phonetic Extensions (`U+1D00–1D7F`)**: 9 deferred — `ᴕ ᴯ ᴽ` (awaiting `Ȣ`/`Ƀ`), `ᴤ ᴥ ᵜ ᵹ` (new drawing), `ᵫ ᵺ` (ligatures).
 - [ ] **Remaining IPA, extIPA, and phonetic blocks**:
-  - Modifier Tone Letters (`U+A700–A71F`, 30 missing vs. Charis SIL)
   - Latin Extended-G (`U+1DF00–1DFFF`, 31 missing vs. Charis SIL)
 - [ ] **IPA chart shaping & glyph notes** (per [official IPA chart font notes](https://www.internationalphoneticassociation.org/content/full-ipa-chart)):
   - Labiodental flap `ⱱ` (`U+2C71`, sole missing official IPA chart consonant; in Latin Extended-C) — model proportion/hook after Doulos SIL rather than DejaVu Sans.
@@ -64,7 +63,7 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
   | `i_bar_dot` | FP | It B BI | `ɨ ɉ ʝ ⁱ ʲ ᶤ` (BI: `ɨ`) | — | — |
   | `symbol_joins` | FP | B | `№` | `test_symbol_joins` | — |
   | `glottal_modifier` | FP | B | `ˀ` | `test_glottal_modifier` | — |
-  | `bold_signs` | FP | B | `! ¡` | — | — |
+  | `bold_signs` | FP | B | `! ¡ ꜝ ꜞ ꜟ` | — | — |
   | `phi_drawing` | FP | BI | `ɸ` | `test_phi_drawing` | — |
   | `r_hook.finish_shoulders` | FP | It BI | `r ɍ ɹ ɺ ɻ ɾ ᵲ ᵳ` | `test_r_hook` | `r` It |
   | `r_hook.finish_turned_r_top` | FP | BI | `ɺ` | `test_r_hook` | — |

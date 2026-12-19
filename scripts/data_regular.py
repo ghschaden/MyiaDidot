@@ -15,6 +15,7 @@ from recipe_bands import (
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    modifier_tone_geometric,
     palatal_tail,
     retroflex_tail,
     spacing_mod_geometric,
@@ -1142,6 +1143,11 @@ RECIPES = [
     ("˸", "attach", "space", ("x", [], [("period", (-BIG, -BIG, BIG, BIG), (264, -24), (1, 1, 264, 480)),
                                         ("period", (-BIG, -BIG, BIG, BIG), (264, 232), (1, 1, 264, 1434))], 528)),
     *((ch, op, src, band) for ch, (op, src, band) in spacing_mod_geometric(bold=False).items()),
+    # Phase 11 Modifier Tone Letters (U+A700-A71F excl. ꜛ ꜜ, 30 glyphs; 2026-12-19)
+    ("ꜝ", "attach", "space", ("x", [], [("exclam", (-BIG, -BIG, BIG, BIG), (282, -24), (0.58, 0.58, 220, 650))], 440)),
+    ("ꜞ", "attach", "space", ("x", [], [("exclamdown", (-BIG, -BIG, BIG, BIG), (282, -479), (0.58, 0.58, 220, 535))], 440)),
+    ("ꜟ", "attach", "space", ("x", [], [("exclamdown", (-BIG, -BIG, BIG, BIG), (282, 943), (0.58, 0.58, 220, 180))], 440)),
+    *((ch, op, src, band) for ch, (op, src, band) in modifier_tone_geometric(bold=False).items()),
 ]
 
 # sidebearing changes (left, right) after the recipe, where what it added
@@ -1195,7 +1201,7 @@ SMOOTH_CURVES = {"Ƭ": (1300, 1400), "ⱳ.sc": (900, 960)}
 # degrees off (phase 11, 2026-12-17), their subscripts ᵣ ᵩ ᵪ and extIPA
 # modifiers 𐞑 𐞒 𐞞 𐞣 𐞦 𐞨 (2026-12-18) with them
 ROUND_SMOOTHLY = {"₾", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "ᵣ", "ᵩ", "ᵪ", "𐞑", "𐞒", "𐞞", "𐞣", "𐞦", "𐞨",
-                  "ʾ", "ʿ", "˒", "˓"}
+                  "ʾ", "ʿ", "˒", "˓", "ꜝ", "ꜞ", "ꜟ"}
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):
 # scaled into the fit band as the plain letter would be, not by its own ink
 ENLARGE_LIKE = {"ʛ": "g.sc"}

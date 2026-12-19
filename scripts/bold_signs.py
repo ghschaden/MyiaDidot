@@ -11,13 +11,15 @@ curve's handle is put on the line's direction, its length kept.
 
 import math
 
-NAMES = ("exclam", "exclamdown")
+NAMES = ("exclam", "exclamdown", "uniA71D", "uniA71E", "uniA71F")
 
 
 def finish(font):
     if font.info.styleName != "Bold":
         return
     for name in NAMES:
+        if name not in font:
+            continue
         for contour in font[name].contours:
             P = contour.points
             n = len(P)

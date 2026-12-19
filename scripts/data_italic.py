@@ -26,6 +26,8 @@ from recipe_bands import (
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    modifier_tone_geometric,
+    modifier_tone_mark_recipes,
     palatal_tail,
     palatal_tail_stroke,
     retroflex_tail,
@@ -683,7 +685,8 @@ CLICK_GAP = 120
 # around it (Old Standard's ʀ stood lower and lighter)
 # ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned
 OWN_RECIPE = {"ʀ", "ɑ",
-              *"ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿"}
+              *"ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿",
+              *"꜀꜁꜂꜃꜄꜅꜆꜇ꜗꜘꜙꜚꜝꜞꜟ"}
 KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ", "ᶏ"}
 # The currency signs' strokes (recipe_bands.Lines, family 8, 2026-12-01:
 # proofs/2026-12/currency-measured-2026-12-01.pdf), each placed on the edges
@@ -1097,6 +1100,10 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # Phase 11 Spacing Modifier Letters (2026-12-19): built on Italic's own unslanted marks
                   **spacing_mod_mark_recipes(bold=False),
                   **spacing_mod_geometric(bold=False),
+                  # Phase 11 Modifier Tone Letters (2026-12-19): Chinese/Chinantec/exclam
+                  # sheared about XH/2; dotted/left-stem tone bars ꜈-꜖ inherit sloped(0) like ˥-˩
+                  **modifier_tone_mark_recipes(bold=False, italic=True),
+                  **modifier_tone_geometric(bold=False, include_tone_bars=False),
                   "ɽ": ("attach", "r", Tail("r", 100, 100, (), **LOWER_TAIL)),
                   # ɽ.sc ʈ.sc: the tail on the stem (its foot serif cut away),
                   # at the small caps' depth (-360, matching Regular & Bold)

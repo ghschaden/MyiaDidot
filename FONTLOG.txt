@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-19 Phase 11: add remaining Modifier Tone Letters (30 encoded)
+  - Add coverage set `Myia_ModifierTones` across all four styles (2,721
+    glyphs per style; cmap +30 to 2,026; 0 existing `.glif` files modified;
+    0 stale drawn glyphs), completing Modifier Tone Letters (`U+A700–A71F`)
+    at 32/32 (100%):
+    - Chinese tone corner marks: `꜀ ꜁ ꜂ ꜃ ꜄ ꜅ ꜆ ꜇` (`U+A700–A707`, half-circles
+      and squared corner rings with Yin/Yang strokes in upper and lower bands).
+    - Dotted and left-stem Chao tone bars: `꜈ ꜉ ꜊ ꜋ ꜌ ꜍ ꜎ ꜏ ꜐ ꜑ ꜒ ꜓ ꜔ ꜕ ꜖`
+      (`U+A708–A716`, matching `˥–˩` `U+02E5–02E9` stem geometry and `y=0`
+      italic slant axis so dotted, left-stem, and right-stem bars align).
+    - Chinantec tone marks: `ꜗ ꜘ ꜙ ꜚ` (`U+A717–A71A`, vertical bar, slash,
+      dot, and dotted slash sharing the tone-bar dot radius).
+    - Raised and low exclamation tone marks: `ꜝ ꜞ ꜟ` (`U+A71D–A71F`, scaled
+      from each style's own `exclam`/`exclamdown` via `ShiftMark`, with Bold
+      handle alignment in `scripts/bold_signs.py` and italic `dx` centering).
+  - Shared helpers in `scripts/recipe_bands.py`: `didot_circle_poly`,
+    `didot_tone_c_poly`, `didot_diag_bar_poly`, `modifier_tone_geometric`,
+    `modifier_tone_mark_recipes`, and `ShiftMark` `y_top`/`dx` support.
+  - Visual proof approved by the designer:
+    `proofs/2026-12/p11-modifier-tones-2026-12-19.pdf`.
+
 2026-12-19 Phase 11: add remaining Spacing Modifier Letters (36 encoded)
   - Add coverage set `Myia_SpacingModifiers` across all four styles (2,691
     glyphs per style; cmap +36 to 1,996; 0 existing `.glif` files modified;

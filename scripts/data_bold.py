@@ -17,6 +17,8 @@ from recipe_bands import (
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    modifier_tone_geometric,
+    modifier_tone_mark_recipes,
     palatal_tail,
     palatal_tail_stroke,
     retroflex_tail,
@@ -116,6 +118,9 @@ BOLD_REBUILD = {
     # marks and uniform Bold geometric strokes (emboldening whole thins bars)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 spacing modifier made at Bold's weight (BOLD_RECIPES)"
        for c in "ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿"},
+    # phase 11 Modifier Tone Letters (2026-12-19): built at Bold's uniform weight
+    **{f"uni{ord(c):04X}": f"{c}: phase 11 modifier tone made at Bold's weight (BOLD_RECIPES)"
+       for c in "꜀꜁꜂꜃꜄꜅꜆꜇꜈꜉꜊꜋꜌꜍꜎꜏꜐꜑꜒꜓꜔꜕꜖ꜗꜘꜙꜚꜝꜞꜟ"},
     "uni026E": "ɮ: its own recipe (BOLD_RECIPES); by the Regular's numbers the ʒ's spur stood inside the stem",
     "uni0260": "ɠ: the hook at the Bold's weight overhangs 5 % further than emboldened (derive.SPACING)",
     "uni0291": "ʑ: its own recipe (BOLD_RECIPES); emboldened, the loop's counter closed",
@@ -534,6 +539,9 @@ BOLD_RECIPES = {
     # Phase 11 Spacing Modifier Letters (2026-12-19): built on Bold's own marks & weight
     **spacing_mod_mark_recipes(bold=True),
     **spacing_mod_geometric(bold=True),
+    # Phase 11 Modifier Tone Letters (2026-12-19): built on Bold's own marks & weight
+    **modifier_tone_mark_recipes(bold=True),
+    **modifier_tone_geometric(bold=True),
     # ᴊ: stretch horizontally instead of uniform enlarge so the ball-to-stem gap
     # stays open (~32 u, matching Bold j.sc's 33 u, vs 0 u under enlarge)
     "ᴊ": ("stretch", "j.sc", ("o.sc", "o", "i.sc", "n")),
