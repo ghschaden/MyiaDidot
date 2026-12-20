@@ -906,11 +906,12 @@ RECIPES = [
     ("ᵾ", "alias", "ʉ.sc", None),
     # Phase 11 (2026-12-18): capital modifiers whose base Myia has (at the
     # superior figures' scale and baseline, matching Charis SIL and Myia_Modifiers;
-    # ᴯ ᴻ ᴽ have no base letter in Myia)
+    # ᴻ has no base letter in Myia; ᴯ ᴽ since Ƀ Ȣ, 2026-12-20)
     ("ᴬ", "superior", "A", None),
     ("ᴭ", "superior", "AE", None),
     ("ᴮ", "superior", "B", None),
     ("ᴯ", "superior", "Ƀ", None),
+    ("ᴽ", "superior", "Ȣ", None),
     ("ᴰ", "superior", "D", None),
     ("ᴱ", "superior", "E", None),
     ("ᴲ", "superior", "Ǝ", None),
@@ -981,11 +982,12 @@ RECIPES = [
     ("𐞸", "superior", "ǂ", None),
     # Phase 11 (2026-12-18): Uralic & phonetic small capitals at x-height
     # (scaled about the baseline from each style's own .sc glyph, keeping flat
-    # edges on 0/884 and proportional overshoots/descenders; ᴕ awaits Ȣ)
+    # edges on 0/884 and proportional overshoots/descenders; ᴕ on ȣ.sc 2026-12-20)
     ("ᴀ", "enlarge", "a.sc", ("o.sc", "o", "i.sc", "n")),
     ("ᴁ", "enlarge", "ae.sc", ("o.sc", "o", "i.sc", "n")),
     ("ᴃ", "bar", "ʙ", ("x", 480, "all", (150, 260))),
     ("ᴄ", "enlarge", "c.sc", ("o.sc", "o", "o.sc", "o")),
+    ("ᴕ", "enlarge", "uni0223.sc", ("o.sc", "o", "o.sc", "o")),
     ("ᴆ", "enlarge", "eth.sc", ("o.sc", "o", "i.sc", "n")),
     ("ᴇ", "enlarge", "e.sc", ("o.sc", "o", "i.sc", "n")),
     ("ᴊ", "enlarge", "j.sc", ("o.sc", "o", "i.sc", "n")),
@@ -1018,7 +1020,7 @@ RECIPES = [
     ("ᶸ", "superior", "ᴜ", None),
     ("ᴻ", "superior", "uni0418", None),
     # Phase 11 (2026-12-18): Phonetic Extensions derived singles (U+1D00-1D7F,
-    # plus ⱻ U+2C7B; 9 deferred: ᴕ ᴯ ᴽ awaiting Ȣ/Ƀ, ᴤ ᴥ ᵜ ᵹ new drawing,
+    # plus ⱻ U+2C7B; 6 deferred (ᴕ ᴯ ᴽ since added on Ȣ Ƀ): ᴤ ᴥ ᵜ ᵹ new drawing,
     # ᵫ ᵺ ligatures/digraphs)
     ("ᴂ", "turn", "ae", "x"),
     ("ᴈ", "turn", "ɛ", "x"),
@@ -1301,7 +1303,7 @@ SMOOTH_CURVES = {"Ƭ": (1300, 1400), "ⱳ.sc": (900, 960)}
 # modifiers 𐞑 𐞒 𐞞 𐞣 𐞦 𐞨 (2026-12-18) with them
 ROUND_SMOOTHLY = {"₾", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "ᵣ", "ᵩ", "ᵪ", "𐞑", "𐞒", "𐞞", "𐞣", "𐞦", "𐞨",
                   "ʾ", "ʿ", "˒", "˓", "ꜝ", "ꜞ", "ꜟ",
-                  "Ȣ", "ȣ"}  # Ȣ ȣ: the 8 stretched, the line into the ball 15 units (2.2 degrees off rounded)
+                  "Ȣ", "ȣ", "ᴽ"}  # Ȣ ȣ ᴽ: the 8 stretched, the line into the ball 15 units (2.2 degrees off rounded)
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):
 # scaled into the fit band as the plain letter would be, not by its own ink
 ENLARGE_LIKE = {"ʛ": "g.sc"}

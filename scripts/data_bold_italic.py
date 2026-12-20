@@ -148,7 +148,7 @@ ITALIC_BOLD_REBUILD = {
     # phase 11 Uralic & phonetic small capitals (2026-12-18): built from Bold
     # Italic's own final bases (excl. ᴧ, kept emboldened from Italic ᴧ with 0 lint)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 small capital made from Bold Italic's own final base"
-       for c in "ᴀᴁᴃᴄᴆᴇᴊᴋᴌᴍᴎᴏᴐᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴨᴩᴪᴫᶸᴻꜰꜱꞯꟺꭥ"},
+       for c in "ᴀᴁᴃᴄᴕᴆᴇᴊᴋᴌᴍᴎᴏᴐᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴨᴩᴪᴫᶸᴻꜰꜱꞯꟺꭥ"},
     # phase 11 Phonetic Extensions derived singles (2026-12-18): built from
     # Bold Italic's own final bases (excl. ᵷ, kept emboldened from Italic's
     # double-storey KEPT_SLOPED ᵷ)

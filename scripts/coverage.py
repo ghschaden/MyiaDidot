@@ -57,8 +57,8 @@ OWN_SETS = {
     "Myia_Modifiers": "ʱʳʴʵʶˢˣˤᵄᵅᵇᵈᵊᵌᵏᵐᵑᵖᵗᵚᵛᵝᵞᵟᵠᵡᶛᶜᶝᶞᶟᶠᶡᶢᶣᶥᶦᶧᶨᶩᶫᶬᶭᶮᶯᶰᶱᶲᶳᶴᶷᶹᶺᶼᶽᶾꟹꭞꭩ",
     # the subscripts (2026-12-17): the same recipe on the inferior figures; ⁽ ⁾ with them
     "Myia_Subscripts": "⁽⁾₍₎ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢᵣᵤᵥⱼᵦᵧᵨᵩᵪ",
-    # capital modifier letters whose base Myia has (2026-12-18; ᴯ 2026-12-20; excludes ᴻ ᴽ)
-    "Myia_CapModifiers": "ᴬᴭᴮᴯᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ",
+    # capital modifier letters whose base Myia has (2026-12-18; ᴯ ᴽ 2026-12-20; excludes ᴻ)
+    "Myia_CapModifiers": "ᴬᴭᴮᴯᴽᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ",
     # extIPA modifier letters U+10781-107B8 whose base Myia has (2026-12-18)
     "Myia_ExtIPA_Modifiers": "𐞁𐞂𐞃𐞄𐞅𐞋𐞌𐞎𐞏𐞑𐞒𐞓𐞔𐞕𐞖𐞗𐞘𐞛𐞞𐞠𐞢𐞣𐞥𐞦𐞨𐞩𐞪𐞯𐞲𐞳𐞴𐞵𐞶𐞷𐞸",
     # turned k case pair (2026-12-18)
@@ -67,11 +67,11 @@ OWN_SETS = {
     "Myia_RomanNumerals": "ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅬⅭⅮⅯⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻⅼⅽⅾⅿ",
     # Livonian d/D with cedilla (U+1E10-U+1E11, 2026-12-18; deferred from 2026-11-14)
     "Myia_Livonian": "Ḑḑ",
-    # Uralic / phonetic small capitals (U+1D00-1D2B excl. ᴕ awaiting Ȣ, plus
+    # Uralic / phonetic small capitals (U+1D00-1D2B, ᴕ 2026-12-20, plus
     # Latin Ext-D/E small caps from .sc and modifiers ᶸ ᴻ; 2026-12-18)
-    "Myia_UralicSmallCaps": "ᴀᴁᴃᴄᴆᴇᴊᴋᴌᴍᴎᴏᴐᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴧᴨᴩᴪᴫᶸᴻꜰꜱꞯꟺꭥ",
+    "Myia_UralicSmallCaps": "ᴀᴁᴃᴄᴕᴆᴇᴊᴋᴌᴍᴎᴏᴐᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴧᴨᴩᴪᴫᶸᴻꜰꜱꞯꟺꭥ",
     # Phonetic Extensions derived singles (U+1D00-1D7F plus ⱻ U+2C7B; 9
-    # deferred, ᴯ since added under Myia_CapModifiers: ᴕ ᴽ awaiting Ȣ, ᴤ ᴥ ᵜ ᵹ new drawing, ᵫ ᵺ ligatures; 2026-12-18)
+    # deferred, ᴯ ᴽ ᴕ since added under Myia_CapModifiers/UralicSmallCaps: ᴤ ᴥ ᵜ ᵹ new drawing, ᵫ ᵺ ligatures; 2026-12-18)
     "Myia_PhoneticExtSingles": "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻ",
     # Phonetic Extensions Supplement retroflex hooks (U+1D8F-1D9A; 2026-12-18)
     "Myia_RetroflexHooks": "ᶏᶐᶑᶒᶓᶔᶕᶖᶗᶘᶙᶚ",

@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-20 Phase 11: ᴕ ᴽ (small capital and modifier capital OU)
+  - Proof: `proofs/2026-12/p11-ou-modifiers-2026-12-20.pdf` (the new
+    letters beside Ȣ ȣ.sc in the four styles, then in text at 12, 18 and
+    36 pt).
+  - New: ᴕ (U+1D15) ȣ.sc enlarged to x-height (as ᴏ ᴄ), ᴽ (U+1D3D) the
+    superior of Ȣ (as ᴮ ᴼ); Phonetic Extensions 122/128 against Charis.
+  - Regular ᴽ: in ROUND_SMOOTHLY, and one handle at the waist set in line
+    with its 64-unit line by hand (2.1 degrees off after the scaling;
+    Ȣ's own is 0.8 off). A fresh derive brings the 2.1 back.
+  - Bold: ᴽ from the Bold's own Ȣ at GAIN; ᴕ emboldened from the
+    Regular's, as ᴄ ᴐ ꜱ (rebuilt from the Bold's ȣ.sc by enlarge its balls
+    came out flattened and it stood heavier than ȣ.sc). Bold Italic: ᴕ from
+    its own ȣ.sc; ᴽ emboldened whole, as its Ȣ.
+  - Lists: lines inherited from ȣ.sc and Ȣ in each style (the figures'
+    weight, the top under the zone, Bold kinks, curvature at extremes);
+    new kinds only in the Bold Italic, ᴕ smooth 2.4 and ᴽ wobble 4
+    degrees, as candidates.
+  - Shaping: 0 of 3,814,397 existing strings changed in any style.
+
 2026-12-20 Phase 11: Ȣ ȣ ȣ.sc (OU), the 8 opened into ball terminals
   - Approved proofs: `proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf`
     (option B) and `p11-ou-four-styles-sloped-2026-12-20.pdf` (the four

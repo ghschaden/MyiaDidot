@@ -6,7 +6,7 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: Latin 767/980, Phonetic 473/481; see `scripts/coverage_refs.py`). Add each target set to `scripts/coverage.py` before drawing, build Regular first with each style derived from its own final base, and pass collision, kerning-group, and pair tests as each batch lands.
 
-- [ ] **Phonetic Extensions (`U+1D00–1D7F`)**: 8 deferred — `ᴕ ᴽ` (next: from `Ȣ ȣ`, added 2026-12-20; ᴕ likely ȣ.sc), `ᴤ ᴥ ᵜ ᵹ` (new drawing), `ᵫ ᵺ` (ligatures).
+- [ ] **Phonetic Extensions (`U+1D00–1D7F`)**: 6 deferred — `ᴤ ᴥ ᵜ ᵹ` (new drawing), `ᵫ ᵺ` (ligatures).
 - [ ] **IPA chart shaping & glyph notes** (per [official IPA chart font notes](https://www.internationalphoneticassociation.org/content/full-ipa-chart)):
   - Labiodental flap `ⱱ` (`U+2C71`, sole missing official IPA chart consonant; in Latin Extended-C) — model proportion/hook after Doulos SIL rather than DejaVu Sans.
   - Chao tone-bar OpenType shaping (`˥ ˦ ˧ ˨ ˩`, `U+02E5–02E9`): add contextual contour joins (`calt`) for multi-tone sequences (e.g. `˩˥`, `˥˩`, `˧˦˨`) on a single staff.

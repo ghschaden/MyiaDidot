@@ -96,11 +96,11 @@ BOLD_REBUILD = {
     **{(f"u{ord(c):04X}" if ord(c) > 0xFFFF else f"uni{ord(c):04X}"):
        f"{c}: phase 11 modifier made from Bold's own letter (BOLD_RECIPES)"
        for c in (
-           "ᴬᴭᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ"
+           "ᴬᴭᴮᴽᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ"
            "𐞁𐞂𐞃𐞄𐞅𐞋𐞌𐞎𐞏𐞑𐞒𐞓𐞔𐞕𐞖𐞗𐞘𐞛𐞞𐞠𐞢𐞣𐞥𐞦𐞨𐞩𐞪𐞯𐞲𐞳𐞴𐞵𐞶𐞷𐞸"
        )},
     # phase 11 Uralic & phonetic small capitals (2026-12-18): built from Bold's
-    # own final bases (excl. ᴄ ᴐ ꜱ, whose vertical flag terminals are kept thin
+    # own final bases (excl. ᴄ ᴐ ꜱ ᴕ, whose flag and ball terminals are kept
     # by the main stroker + bold_flags rather than uniform enlarge thickening)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 small capital made from Bold's own final base"
        for c in "ᴀᴁᴃᴆᴇᴊᴋᴌᴍᴎᴏᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴧᴨᴩᴪᴫᶸᴻꜰꞯꟺꭥ"},
@@ -434,7 +434,7 @@ BOLD_RECIPES = {
     **{ch: ("superior", src, ("zerosuperior", GAIN))
        for ch, op, src, _ in _REG_RECIPES
        if op == "superior" and ch in (
-           "ᴬᴭᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ"
+           "ᴬᴭᴮᴽᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ"
            "𐞁𐞂𐞃𐞄𐞅𐞋𐞌𐞎𐞏𐞑𐞒𐞓𐞕𐞖𐞗𐞘𐞛𐞞𐞠𐞢𐞣𐞥𐞦𐞨𐞩𐞪𐞯𐞲𐞳𐞴𐞵𐞶𐞸"
        )},
     "ᶸ": ("superior", "ᴜ", ("zerosuperior", GAIN)),
