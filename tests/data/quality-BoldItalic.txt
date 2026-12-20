@@ -424,7 +424,7 @@ uni1D13 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 6
 uni1D13 zone 1                   # candidate Phase 11 phonetic ext singles: top +10 from 884
 uni1D14 zone 1                   # candidate Phase 11 phonetic ext singles: top +15 from 884
 uni1D15 smooth 1                 # candidate ᴕ ᴽ 2026-12-20: inherited from ȣ.sc and Ȣ (proofs/2026-12/p11-ou-four-styles-sloped-2026-12-20.pdf); Bold Italic ᴕ smooth 2.4 and ᴽ wobble 4 degrees new, minor: 440,547 2.4 degrees
-uni1D15 stroke 1                 # candidate ᴕ ᴽ 2026-12-20: inherited from ȣ.sc and Ȣ (proofs/2026-12/p11-ou-four-styles-sloped-2026-12-20.pdf); Bold Italic ᴕ smooth 2.4 and ᴽ wobble 4 degrees new, minor: lc 196 against 269 
+uni1D15 stroke 1                 # candidate ᴕ ᴽ 2026-12-20: inherited from ȣ.sc and Ȣ (proofs/2026-12/p11-ou-four-styles-sloped-2026-12-20.pdf); Bold Italic ᴕ smooth 2.4 and ᴽ wobble 4 degrees new, minor: lc 196 against 269
 uni1D15 wobble 1                 # candidate ᴕ ᴽ 2026-12-20: inherited from ȣ.sc and Ȣ (proofs/2026-12/p11-ou-four-styles-sloped-2026-12-20.pdf); Bold Italic ᴕ smooth 2.4 and ᴽ wobble 4 degrees new, minor: 4 against 2: 192,20
 uni1D16 base 1                   # candidate Phase 11 phonetic ext singles: 48% of o kept (attach)
 uni1D18 smooth 1                 # candidate Phase 11 Uralic small caps: 270,791 2.2 degrees
@@ -456,6 +456,7 @@ uni1D42 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, tur
 uni1D44 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
 uni1D46 wobble 1                 # candidate Phase 11 phonetic ext singles: 1 against 0: 340,805 7 degrees
 uni1D48 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a
+uni1D49 smooth 1                 # candidate ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 346,72
 uni1D4C kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 416,1062 1.4 degrees
 uni1D4D wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-02: modifier letters made small from the Bold Italic's own letters (make_bold ITALIC_BOLD_REBUILD_OPS), reviewed on before/after proofs, taken as is; ˠ ᶶ inherit the Bold Italic'
 uni1D4F wobble 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 1 against 0: 552,726 19 degrees
@@ -468,6 +469,7 @@ uni1D5A kink 1                   # candidate Phase 11 cap modifiers, extIPA, tur
 uni1D5B smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 621,1017 2.2 degrees
 uni1D64 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 80,-438 3.0 degrees
 uni1D64 wobble 1                 # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 2 against 0: 55,-153 38 degrees; 66,-108 4 degrees
+uni1D6B slant 1                  # candidate ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 24.2 d
 uni1D73 step 2                   # designed (as the Italic's line) 2026-12-09: ɾ ᵳ right foot serif (the step check flags a serif top as the left one; ᵳ's stem bend moved 141,319 4.1 to 140,319 5.8 by rounding), ɾ drawn, not emboldened whole: 357,57 55 units aside; 1
 uni1D75 stroke 1                 # designed reviewed 2026-12-15 by the designer (proofs/2026-12/lint-followups-2026-12-15.pdf): the tilde centred on the stem, the measure's rows now cross it: lc 233 against 269 (0.87, lighter)
 uni1D76 stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 130 against 279 (0.47, lighter)
@@ -489,7 +491,7 @@ uni1D8F zone 1                   # candidate baseline: top +16 from 884
 uni1D90 kink 1                   # candidate baseline: 989,-61 4.2 degrees
 uni1D90 smooth 1                 # candidate baseline: 1041,-265 2.5 degrees
 uni1D92 kink 1                   # candidate baseline: 640,-91 3.0 degrees
-uni1D92 smooth 1                 # candidate baseline: 609,-268 2.5 degrees
+uni1D92 smooth 2                 # candidate ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 410,40
 uni1D93 kink 1                   # candidate baseline: 670,-88 3.4 degrees
 uni1D93 smooth 1                 # candidate baseline: 460,47 2.5 degrees
 uni1D94 kink 1                   # candidate baseline: 13,-68 5.4 degrees

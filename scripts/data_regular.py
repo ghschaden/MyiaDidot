@@ -1020,8 +1020,8 @@ RECIPES = [
     ("ᶸ", "superior", "ᴜ", None),
     ("ᴻ", "superior", "uni0418", None),
     # Phase 11 (2026-12-18): Phonetic Extensions derived singles (U+1D00-1D7F,
-    # plus ⱻ U+2C7B; 6 deferred (ᴕ ᴯ ᴽ since added on Ȣ Ƀ): ᴤ ᴥ ᵜ ᵹ new drawing,
-    # ᵫ ᵺ ligatures/digraphs)
+    # plus ⱻ U+2C7B; 5 deferred (ᴕ ᴯ ᴽ since added on Ȣ Ƀ, ᵫ below): ᴤ ᴥ ᵜ ᵹ
+    # new drawing, ᵺ)
     ("ᴂ", "turn", "ae", "x"),
     ("ᴈ", "turn", "ɛ", "x"),
     ("ᴉ", "turn", "i", "x"),
@@ -1044,6 +1044,11 @@ RECIPES = [
     ("ᵕ", "superior", "ᴗ", None),
     ("ᵙ", "superior", "ᴝ", None),
     ("ᵸ", "superior", "uni043D", None),
+    # ᵫ (2026-12-20, after Charis; the designer: the whole u seen,
+    # unbroken): e's left bowl against u's right stem, only the foot
+    # serif's right arm cut
+    ("ᵫ", "attach", "u", ("x", [(926, -BIG, BIG, 49)],
+                          [("e", (-BIG, -BIG, BIG, BIG), (0, 0), (1, 1, 804, 0))], 804 + 922)),
     # Phase 11 (2026-12-18): Phonetic Extensions Supplement retroflex hooks
     # (U+1D8F-1D9A): ᶏ ᶐ ᶑ prolong the right stem via hook (as ɖ ɭ ɳ); ᶖ ᶙ keep
     # their full bottom serif and drop retroflex_tail from its right end; ᶕ

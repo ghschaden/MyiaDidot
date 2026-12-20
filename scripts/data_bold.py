@@ -77,6 +77,7 @@ BOLD_KEEP_WHOLE = {
 # ... and those made again though they differ from the emboldened letter
 # more than rederive allows: the difference is the point (reviewed)
 BOLD_REBUILD = {
+    "uni1D6B": "ᵫ: its own recipe on the Bold's u and e (BOLD_RECIPES, 2026-12-20); emboldened whole the overlap of e on u's stem thickened",
     "uni0432.loclBGR": "Bulgarian в: the loop and the junction hairline at the Bold's weights (2026-12-17); emboldened whole the junction thickened",
     "cent": "¢: the hairline on the drawn Bold c (2026-12-06); emboldened whole it kept the old c",
     "uni20BF": "₿: its own recipe (BOLD_RECIPES); emboldened whole, the left ticks ran through the counter",
@@ -556,6 +557,9 @@ BOLD_RECIPES = {
                           [("s", (-BIG, -BIG, BIG, BIG), (94, 0), (1, 1, 515, 0))], 515 + 765)),
     "ʫ": ("attach", "l", ("x", [(449, -BIG, BIG, 100)],
                           [("z", (-BIG, -BIG, BIG, BIG), (68, 0), (1, 1, 420, 0))], 420 + 889)),
+    # ᵫ as the Regular's, on the Bold's own letters (2026-12-20)
+    "ᵫ": ("attach", "u", ("x", [(1033, -BIG, BIG, 56)],
+                          [("e", (-BIG, -BIG, BIG, BIG), (0, 0), (1, 1, 928, 0))], 928 + 1001)),
     # Phase 11 Spacing Modifier Letters (2026-12-19): built on Bold's own marks & weight
     **spacing_mod_mark_recipes(bold=True),
     **spacing_mod_geometric(bold=True),

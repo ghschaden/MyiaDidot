@@ -120,7 +120,7 @@ NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ
                  "ᶐ", "ᶑ", "ᶒ", "ᶓ", "ᶔ", "ᶕ", "ᶖ", "ᶗ", "ᶘ", "ᶙ", "ᶚ",
                  "ƫ", "ᶀ", "ᶁ", "ᶂ", "ᶃ", "ᶄ", "ᶅ", "ᶆ", "ᶇ", "ᶈ", "ᶉ", "ᶊ", "ᶋ", "ᶌ", "ᶍ", "ᶎ", "Ᶎ", "ᶎ.sc",
                  "ʠ", "ɼ", "ɿ", "ʅ", "ʗ", "ɷ", "ʆ", "ʓ", "ʮ", "ʯ", "ʬ", "ʭ",
-                 "ʣ", "ʤ", "ʥ", "ʦ", "ʧ", "ʨ", "ʩ", "ʪ", "ʫ",
+                 "ʣ", "ʤ", "ʥ", "ʦ", "ʧ", "ʨ", "ʩ", "ʪ", "ʫ", "ᵫ",
                  "ʾ", "ʿ", "˂", "˃", "˄", "˅", "ˍ", "ˎ", "ˏ", "˒", "˓", "˔", "˕", "˖", "˟",
                  "˪", "˫", "ˬ", "˭", "˯", "˰", "˱", "˲", "˴", "˵", "˶", "˷", "˸", "˹", "˺", "˻", "˼", "˽", "˾", "˿",
                  "𝼀", "𝼄", "𝼅", "𝼆", "𝼈", "𝼉", "𝼊", "𝼋", "𝼌", "𝼍", "𝼎", "𝼏", "𝼑",
@@ -998,7 +998,7 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # all tails use the smooth Didot teardrop polygon (y_bot=-402).
                   "ᶐ": ("attach", "uni0251", Stroke("uni0251", 875, retroflex_tail_stroke("right", 875, 360, w_stem=92, rx_in=62, ry_in=64, y_bot=-402, hook_depth=255, sx=0.68), across=True, pick=0, frame="x")),
                   "ᶑ": ("attach", "uni0257", Stroke("uni0257", 260, partial(retroflex_didot_italic, y_cut=260, cut_l=-100, cut_r=130), pick=1, frame="x")),
-                  "ᶒ": ("attach", "e", Stroke("e", 445, retroflex_tail_stroke("right", 445, 280, w_stem=92, rx_in=72, ry_in=68, y_bot=-402, hook_depth=255, sx=0.68), across=True, pick=0, frame="x")),
+                  "ᶒ": ("attach", "e", Stroke("e", 435, retroflex_tail_stroke("right", 435, 280, w_stem=92, rx_in=72, ry_in=68, y_bot=-402, hook_depth=255, sx=0.68), across=True, pick=0, frame="x")),
                   "ᶓ": ("attach", "uni025B", Stroke("uni025B", 505, retroflex_tail_stroke("right", 505, 280, w_stem=92, rx_in=72, ry_in=68, y_bot=-402, hook_depth=255, sx=0.68), across=True, pick=0, frame="x")),
                   "ᶔ": ("attach", "uni025C", Stroke("uni025C", 310, retroflex_tail_stroke("left", 310, 280, w_stem=92, rx_in=78, ry_in=68, y_bot=-402, hook_depth=255, sx=0.68), across=True, pick=0, frame="x")),
                   "ᶕ": ("attach", "uni0259", retroflex_tail(670, 401.5, 49, "right", w_stem=92, rx_in=112, ry_in=82, y_bot=-402, hook_depth=275, sx=0.68)),
@@ -1101,6 +1101,13 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   "ʫ": ("attach", "l", ("x", [(455, 185, BIG, 340)],
                                         [("z", (305, -BIG, BIG, BIG), (124, 0), (1, 1, 425, 0)),
                                          ("z", (-BIG, 110, 310, BIG), (124, 0), (1, 1, 425, 0))], 1150)),
+                  # ᵫ (2026-12-20; the designer: e meeting u's stem, no stray
+                  # curve of u below it): the stem from the crotch rightwards cut
+                  # below e's bar (heel and exit), every cut edge inside e's ink,
+                  # u's bowl running into e's, e's left side on the stem's (nearer,
+                  # it stood as a bump on the stem's left side)
+                  "ᵫ": ("attach", "u", ("x", [(780, -BIG, BIG, 430), (750, -BIG, BIG, 265)],
+                                        [("e", (-BIG, -BIG, BIG, BIG), (0, 0), (1, 1, 630, 0))], 630 + 780)),
                   # Phase 11 Spacing Modifier Letters (2026-12-19): built on Italic's own unslanted marks
                   **spacing_mod_mark_recipes(bold=False),
                   **spacing_mod_geometric(bold=False),
@@ -1335,6 +1342,18 @@ LOWER_ALONG = {"uni01B7": (850, 240)}
 # (docs/claude/spacing.md, "What stays a hand exception"): f, its top
 # hanging over, closer to the letters with a stem
 ITALIC_KERNING = {
+    # W e, Y e 30 tighter than their group (the designer, 2026-12-20, after
+    # e was slanted 3 degrees more: its top stands further from the arms);
+    # kern_clear loosens any whose mark would meet
+    # (the e's in the round group, public.kern2.c, then in egrave's: marks above)
+    **{(left, n): v
+       for names, values in ((("e", "eacute", "uni0229", "uni1E15", "uni1E17", "uni1E1B", "uni1EB9", "uni1EBB",
+                               "uni1EBD", "uni1EBF", "uni1EC1", "uni1EC3", "uni1EC5", "uni1EC7", "uni0205",
+                               "uni0207", "uni1E19", "uni1E1D"),
+                              (("public.kern1.W", -170), ("public.kern1.Y", -234))),
+                             (("egrave", "ecircumflex", "edieresis", "emacron", "ebreve", "edotaccent", "ecaron"),
+                              (("public.kern1.W", -66), ("public.kern1.Y", -198))))
+       for left, v in values for n in names},
     # ƒ a/c/g/q/s: the Italic's cursive ƒ keeps its hanging tail and needs its
     # own kerning after the upright ƒ was loosened for its new upright tail
     # (2026-12-08 / 2026-12-12); g stays at -186 (0.014 inside refs)

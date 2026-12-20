@@ -954,8 +954,6 @@
 			<string>added</string>
 			<key>Icircumflex uni1E97</key>
 			<string>added</string>
-			<key>Icircumflex uni1EC5</key>
-			<string>added</string>
 			<key>Idieresis b</key>
 			<string>added</string>
 			<key>Idieresis h</key>
@@ -1521,8 +1519,6 @@
 			<key>Itilde uni1E97</key>
 			<string>added</string>
 			<key>Jcircumflex uni1E39</key>
-			<string>added</string>
-			<key>Jcircumflex uni1EC5</key>
 			<string>added</string>
 			<key>Jcircumflex uni1F36</key>
 			<string>added</string>
@@ -2902,6 +2898,12 @@
 			<string>added</string>
 			<key>chi parenright</key>
 			<string>added</string>
+			<key>ecircumflex ordfeminine</key>
+			<string>added</string>
+			<key>ecircumflex zerosuperior</key>
+			<string>added</string>
+			<key>edieresis zerosuperior</key>
+			<string>added</string>
 			<key>eightoldstyle eightsuperior</key>
 			<string>added</string>
 			<key>eightoldstyle fivesuperior</key>
@@ -2917,6 +2919,8 @@
 			<key>eightoldstyle twosuperior</key>
 			<string>added</string>
 			<key>eightoldstyle zerosuperior</key>
+			<string>added</string>
+			<key>emacron zerosuperior</key>
 			<string>added</string>
 			<key>eta bracketright</key>
 			<string>added</string>
@@ -3336,8 +3340,6 @@
 			<string>added</string>
 			<key>ff.short zerosuperior</key>
 			<string>added</string>
-			<key>florin uni0205</key>
-			<string>added</string>
 			<key>fouroldstyle bracketright</key>
 			<string>added</string>
 			<key>fouroldstyle parenright</key>
@@ -3475,8 +3477,6 @@
 			<key>lcaron.sc zerosuperior</key>
 			<string>added</string>
 			<key>longs bracketright</key>
-			<string>added</string>
-			<key>longs edieresis</key>
 			<string>added</string>
 			<key>longs eightsuperior</key>
 			<string>added</string>
@@ -5363,7 +5363,7 @@
 			<key>public.kern1.W uni01E9</key>
 			<string>added</string>
 			<key>public.kern1.W uni0205</key>
-			<string>added</string>
+			<integer>-170</integer>
 			<key>public.kern1.W uni0209</key>
 			<string>added</string>
 			<key>public.kern1.W uni020D</key>
@@ -5442,7 +5442,7 @@
 			<string>added</string>
 			<key>public.kern1.Y b</key>
 			<string>added</string>
-			<key>public.kern1.Y ecaron</key>
+			<key>public.kern1.Y ccaron</key>
 			<string>added</string>
 			<key>public.kern1.Y h</key>
 			<string>added</string>
@@ -5493,7 +5493,7 @@
 			<key>public.kern1.Y uni0201</key>
 			<string>added</string>
 			<key>public.kern1.Y uni0205</key>
-			<string>added</string>
+			<integer>-234</integer>
 			<key>public.kern1.Y uni0209</key>
 			<string>added</string>
 			<key>public.kern1.Y uni020D</key>
@@ -5535,8 +5535,6 @@
 			<key>public.kern1.Y uni1E05</key>
 			<string>added</string>
 			<key>public.kern1.Y uni1E07</key>
-			<string>added</string>
-			<key>public.kern1.Y uni1E1D</key>
 			<string>added</string>
 			<key>public.kern1.Y uni1E23</key>
 			<string>added</string>
@@ -5701,8 +5699,6 @@
 			<key>public.kern1.uni0408 uni04BB</key>
 			<string>added</string>
 			<key>public.kern1.uni0423 uni0431.loclSRB</key>
-			<string>added</string>
-			<key>public.kern1.uni0423 uni0450</key>
 			<string>added</string>
 			<key>public.kern1.uni0423 uni04BB</key>
 			<string>added</string>
@@ -7309,8 +7305,6 @@
 			<key>uni0187 uni01E9</key>
 			<string>added</string>
 			<key>uni0187 uni01F0</key>
-			<string>added</string>
-			<key>uni0187 uni0205</key>
 			<string>added</string>
 			<key>uni0187 uni0209</key>
 			<string>added</string>
@@ -8924,6 +8918,8 @@
 			<string>added</string>
 			<key>uni01F0.sc bracketright</key>
 			<string>added</string>
+			<key>uni0207 zerosuperior</key>
+			<string>added</string>
 			<key>uni0208 b</key>
 			<string>added</string>
 			<key>uni0208 h</key>
@@ -9564,6 +9560,8 @@
 			<string>added</string>
 			<key>uni0433.loclSRB uni0459</key>
 			<string>added</string>
+			<key>uni0451 zerosuperior</key>
+			<string>added</string>
 			<key>uni0453.loclSRB public.kern2.uni043B</key>
 			<string>added</string>
 			<key>uni0453.loclSRB public.kern2.uni046B</key>
@@ -9745,6 +9743,10 @@
 			<key>uni1D99 bracketright</key>
 			<string>added</string>
 			<key>uni1D99 parenright</key>
+			<string>added</string>
+			<key>uni1E15 zerosuperior</key>
+			<string>added</string>
+			<key>uni1E17 zerosuperior</key>
 			<string>added</string>
 			<key>uni1E1F bracketright</key>
 			<string>added</string>
@@ -11010,11 +11012,19 @@
 			<string>added</string>
 			<key>uni1EA9.sc zerosuperior</key>
 			<string>added</string>
+			<key>uni1EBD zerosuperior</key>
+			<string>added</string>
 			<key>uni1EBE uni01E9</key>
 			<string>added</string>
 			<key>uni1EBF bracketright</key>
 			<string>added</string>
+			<key>uni1EBF eightsuperior</key>
+			<string>added</string>
 			<key>uni1EBF fivesuperior</key>
+			<string>added</string>
+			<key>uni1EBF ninesuperior</key>
+			<string>added</string>
+			<key>uni1EBF ordfeminine</key>
 			<string>added</string>
 			<key>uni1EBF parenright</key>
 			<string>added</string>
@@ -11028,6 +11038,8 @@
 			<string>added</string>
 			<key>uni1EBF twosuperior</key>
 			<string>added</string>
+			<key>uni1EBF zerosuperior</key>
+			<string>added</string>
 			<key>uni1EBF.sc bracketright</key>
 			<string>added</string>
 			<key>uni1EBF.sc sevensuperior</key>
@@ -11035,6 +11047,8 @@
 			<key>uni1EC0 uni1E39</key>
 			<string>added</string>
 			<key>uni1EC0 uni1E6B</key>
+			<string>added</string>
+			<key>uni1EC1 braceright</key>
 			<string>added</string>
 			<key>uni1EC1 bracketright</key>
 			<string>added</string>
@@ -11151,6 +11165,14 @@
 			<key>uni1EC3.sc parenright</key>
 			<string>added</string>
 			<key>uni1EC3.sc sevensuperior</key>
+			<string>added</string>
+			<key>uni1EC5 ordfeminine</key>
+			<string>added</string>
+			<key>uni1EC5 zerosuperior</key>
+			<string>added</string>
+			<key>uni1EC7 ordfeminine</key>
+			<string>added</string>
+			<key>uni1EC7 zerosuperior</key>
 			<string>added</string>
 			<key>uni1EC8 b</key>
 			<string>added</string>
@@ -16543,6 +16565,7 @@
 			<string>uni0223.sc</string>
 			<string>uni1D3D</string>
 			<string>uni1D15</string>
+			<string>uni1D6B</string>
 			<string>zero.tf</string>
 			<string>one.tf</string>
 			<string>two.tf</string>
@@ -20028,6 +20051,8 @@
 			<key>uni1D69</key>
 			<string>base</string>
 			<key>uni1D6A</key>
+			<string>base</string>
+			<key>uni1D6B</key>
 			<string>base</string>
 			<key>uni1D6C</key>
 			<string>base</string>

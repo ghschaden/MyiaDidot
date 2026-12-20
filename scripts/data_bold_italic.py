@@ -143,6 +143,7 @@ ITALIC_BOLD_HAIR_KEPT = {"x.sc", "O", "Q", "S"}  # O Q: the stem gain of ITALIC_
 # notch at that size, kept as stroked)
 ITALIC_BOLD_REBUILD_OPS = {"superior": "a modifier letter: the Bold Italic's letter made small"}
 ITALIC_BOLD_REBUILD = {
+    "uni1D6B": "ᵫ: its own recipe on the Bold Italic's u and e (ITALIC_BOLD_RECIPES, 2026-12-20); emboldened whole the cut stem thickened",
     "u10794": "𐞔: keep superior of Bold Italic ʛ (which already has the rising spur_terminal_c_sc hook)",
     "u107B7": "𐞷: two bars separated by 52 u (ITALIC_BOLD_RECIPES); emboldened whole the bars fused into one contour",
     # phase 11 Uralic & phonetic small capitals (2026-12-18): built from Bold
@@ -1152,6 +1153,9 @@ ITALIC_BOLD_RECIPES = {
     "ʫ": ("attach", "l", ("x", [(475, 185, BIG, 360)],
                           [("z", (355, -BIG, BIG, BIG), (116, 0), (1, 1, 439, 0)),
                            ("z", (-BIG, 120, 360, BIG), (116, 0), (1, 1, 439, 0))], 1245)),
+    # ᵫ as the Italic's, on the Bold Italic's own letters (2026-12-20)
+    "ᵫ": ("attach", "u", ("x", [(811, -BIG, BIG, 400), (781, -BIG, BIG, 240)],
+                          [("e", (-BIG, -BIG, BIG, BIG), (0, 0), (1, 1, 665, 0))], 665 + 934)),
     # Phase 11 Spacing Modifier Letters (2026-12-19): built on Bold Italic's own marks & weight
     **spacing_mod_mark_recipes(bold=True),
     **spacing_mod_geometric(bold=True),

@@ -3606,8 +3606,6 @@
 			<string>added</string>
 			<key>public.kern1.V uni01E9</key>
 			<string>added</string>
-			<key>public.kern1.V uni0205</key>
-			<string>added</string>
 			<key>public.kern1.V uni0209</key>
 			<string>added</string>
 			<key>public.kern1.V uni020D</key>
@@ -3713,7 +3711,7 @@
 			<key>public.kern1.W uni01E9</key>
 			<string>added</string>
 			<key>public.kern1.W uni0205</key>
-			<string>added</string>
+			<integer>-177</integer>
 			<key>public.kern1.W uni0209</key>
 			<string>added</string>
 			<key>public.kern1.W uni020D</key>
@@ -3825,7 +3823,7 @@
 			<key>public.kern1.Y uni0201</key>
 			<string>added</string>
 			<key>public.kern1.Y uni0205</key>
-			<string>added</string>
+			<integer>-243</integer>
 			<key>public.kern1.Y uni0209</key>
 			<string>added</string>
 			<key>public.kern1.Y uni020D</key>
@@ -5896,8 +5894,6 @@
 			<string>added</string>
 			<key>uni01C7 uni01F0</key>
 			<string>added</string>
-			<key>uni01C7 uni0205</key>
-			<string>added</string>
 			<key>uni01C7 uni0209</key>
 			<string>added</string>
 			<key>uni01C7 uni020B</key>
@@ -6151,8 +6147,6 @@
 			<key>uni01CA uni01F0</key>
 			<string>added</string>
 			<key>uni01CA uni0201</key>
-			<string>added</string>
-			<key>uni01CA uni0205</key>
 			<string>added</string>
 			<key>uni01CA uni0209</key>
 			<string>added</string>
@@ -7822,6 +7816,10 @@
 			<string>added</string>
 			<key>uni1EBE uni1D6C</key>
 			<string>added</string>
+			<key>uni1EBF bracketright</key>
+			<string>added</string>
+			<key>uni1EBF sevensuperior</key>
+			<string>added</string>
 			<key>uni1EC0 uni1D6C</key>
 			<string>added</string>
 			<key>uni1EC0 uni1E39</key>
@@ -7832,7 +7830,11 @@
 			<string>added</string>
 			<key>uni1EC1 exclam</key>
 			<string>added</string>
+			<key>uni1EC1 fivesuperior</key>
+			<string>added</string>
 			<key>uni1EC1 ninesuperior</key>
+			<string>added</string>
+			<key>uni1EC1 onesuperior</key>
 			<string>added</string>
 			<key>uni1EC1 ordfeminine</key>
 			<string>added</string>
@@ -7841,6 +7843,8 @@
 			<key>uni1EC1 parenright</key>
 			<string>added</string>
 			<key>uni1EC1 question</key>
+			<string>added</string>
+			<key>uni1EC1 quotedblleft</key>
 			<string>added</string>
 			<key>uni1EC1 quotedblright</key>
 			<string>added</string>
@@ -7903,6 +7907,10 @@
 			<key>uni1EC3 ordmasculine</key>
 			<string>added</string>
 			<key>uni1EC3 parenright</key>
+			<string>added</string>
+			<key>uni1EC3 question</key>
+			<string>added</string>
+			<key>uni1EC3 quotedblleft</key>
 			<string>added</string>
 			<key>uni1EC3 quotedblright</key>
 			<string>added</string>
@@ -12863,6 +12871,7 @@
 			<string>uni0223.sc</string>
 			<string>uni1D3D</string>
 			<string>uni1D15</string>
+			<string>uni1D6B</string>
 			<string>zero.tf</string>
 			<string>one.tf</string>
 			<string>two.tf</string>
@@ -16348,6 +16357,8 @@
 			<key>uni1D69</key>
 			<string>base</string>
 			<key>uni1D6A</key>
+			<string>base</string>
+			<key>uni1D6B</key>
 			<string>base</string>
 			<key>uni1D6C</key>
 			<string>base</string>

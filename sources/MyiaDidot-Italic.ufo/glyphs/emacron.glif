@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="emacron" format="2">
 	<unicode hex="0113"/>
-	<advance width="780"/>
+	<advance width="779"/>
 	<outline>
 		<component base="e"/>
-		<component base="macron" xOffset="-109"/>
+		<component base="macron" xOffset="-73"/>
 	</outline>
-	<anchor name="DotBelow" x="341" y="-20"/>
-	<anchor name="Bottom" x="344" y="0"/>
-	<anchor name="Cedilla" x="344" y="-2"/>
+	<anchor name="DotBelow" x="324" y="-20"/>
+	<anchor name="Bottom" x="328" y="0"/>
+	<anchor name="Cedilla" x="328" y="-2"/>
 </glyph>

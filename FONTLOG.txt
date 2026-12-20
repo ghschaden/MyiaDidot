@@ -26,6 +26,47 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-20 Phase 11: ᵫ (ue); the italic e 3 degrees more slanted
+  - Approved proofs: `proofs/2026-12/p11-ue-ligature-2026-12-20.pdf` (the
+    four styles beside Charis Regular, Italic and Bold Italic, then in text
+    at 12, 18 and 36 pt), `p11-italic-e-slant-trial-2026-12-20.pdf` (the
+    italic e as it was and 3 degrees more, in text),
+    `p11-italic-e-kerning-2026-12-20.pdf` (the italics at HEAD and now) and
+    `italic-e-slant-redraw-2026-12-20.pdf` (the slanted e onto clean nodes).
+  - New: ᵫ (U+1D6B), Phonetic Extensions 123/128 against Charis. Regular and
+    Bold: the whole u, e's left bowl against its right stem, only the foot
+    serif's right arm cut (the designer: the u seen whole, unbroken). Italic
+    and Bold Italic: u's stem cut from the crotch rightwards below e's bar
+    (its heel and exit), every cut edge inside e's ink, u's bowl running into
+    e's (the designer: no stray curve of u below e, e meeting the stem).
+    Kerning: its left side in u's group (kern_groups.ALIKE), its right side
+    kerned on its own as e. The Bold and the Bold Italic make it of their own
+    recipe (BOLD_REBUILD, ITALIC_BOLD_REBUILD; emboldened whole the overlap
+    thickened).
+  - The italic e: Old Standard's leaned 12.8 degrees on its axis, the stems
+    15.6, so ᵫ's e stood off u's stem; the drawn e of the Italic and the Bold
+    Italic slanted 3 degrees more about mid x-height (anchors with it, one
+    moved back in its advance to its old sidebearings (Italic 780 -> 779,
+    Bold Italic 934 -> 928), then redrawn onto clean nodes (redraw.py: the
+    Italic 14 -> 12 nodes at tolerance 4, the Bold Italic 12 at 2.2), marked
+    drawn again. All built on e follows: ɘ ᵉ accepted again; Italic ᶒ's hook
+    10 units left (445 -> 435: its edge met e's bottom extreme in a stub).
+  - Kerning: the Latin pairs from shape unchanged; kern_clear loosened the
+    accented e's whose marks moved right (ề ể before quotes, superiors and
+    brackets, ȅ after V W Y; Italic 87 pairs, Bold Italic 46). Italic W e
+    and Y e 30 tighter than their group (ITALIC_KERNING, the designer).
+  - ᵺ (U+1D7A) tried and put off: the Regular's and Bold's t_h with a slash
+    to h's top line were approved, the italics' (t and h without t_h's arch)
+    not yet.
+  - Lists: ᵫ's measures where e lies on u's stem as candidates (Regular
+    stroke 331 against 182; the italics' stem and bowl taken for one stroke,
+    slant 23.8 and 24.2, the Italic's step at the stem's top; Bold kink at the
+    cut foot serif, Bold Italic bend); Bold Italic curvature at e's new
+    extremes and ᶒ smooth 2.8 and 2.5 as candidates.
+  - Shaping: Regular and Bold 0 of 3,822,239 existing strings changed;
+    Italic 128,506 and Bold Italic 128,374, all e's advance, the marks on it
+    and the kerning against it.
+
 2026-12-20 Phase 11: ᴕ ᴽ (small capital and modifier capital OU)
   - Proof: `proofs/2026-12/p11-ou-modifiers-2026-12-20.pdf` (the new
     letters beside Ȣ ȣ.sc in the four styles, then in text at 12, 18 and
