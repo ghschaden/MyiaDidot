@@ -325,6 +325,7 @@ ITALIC_BOLD_REBUILD = {
     "u1DF11": "𝼑: BI l with BI r fishhook shoulder (ITALIC_BOLD_RECIPES)",
     "u1DF12": "𝼒: BI ʤ with BI palatal hook (ITALIC_BOLD_RECIPES)",
     "u1DF14": "𝼔: BI ŋ with BI palatal hook (ITALIC_BOLD_RECIPES)",
+    "u1DF16": "𝼖: BI ɾ (keeping drawn bottom foot serif) with BI palatal hook on right serif (ITALIC_BOLD_RECIPES)",
     "u1DF17": "𝼗: BI ʧ with BI palatal hook (ITALIC_BOLD_RECIPES)",
     "u1DF18": "𝼘: BI ʒ with BI palatal hook (ITALIC_BOLD_RECIPES)",
     "u1DF1B": "𝼛: BI o with BI retroflex hook (ITALIC_BOLD_RECIPES)",
@@ -1379,7 +1380,12 @@ ITALIC_ANCHOR_NUDGE = {("u", "Horn"): 45, ("e", "Dotaccent"): 93, ("z", "Dotacce
                        # ḩ.sc: the cedilla's top centred in the gap between
                        # h.sc's foot serifs (446-572) as in the other styles;
                        # at 521 it met the right serif (a ledge, 2026-12-15)
-                       ("h.sc", "Bottom"): -11}
+                       ("h.sc", "Bottom"): -11,
+                       # u1DF16 rebuilt on BI uni027E (which has Italic's -90 shift, unlike
+                       # Italic u1DF16): align anchors onto BI uni027E's ink position
+                       ("u1DF16", "Top"): -91, ("u1DF16", "Dotaccent"): -92,
+                       ("u1DF16", "Grave"): -92, ("u1DF16", "Acute"): -92,
+                       ("u1DF16", "DotBelow"): -91, ("u1DF16", "Bottom"): -91}
 # Bold Italic optical-pair corrections from the pinned-reference spacing
 # comparison (scripts/quality/pairs.py). Values are final Bold Italic kern
 # values in font units; they are applied after the source kerning is scaled

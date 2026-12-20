@@ -209,6 +209,7 @@ BOLD_REBUILD = {
     "u1DF11": "𝼑: Bold l with Bold r fishhook shoulder (BOLD_RECIPES)",
     "u1DF12": "𝼒: Bold ʤ with Bold palatal hook (BOLD_RECIPES)",
     "u1DF14": "𝼔: Bold ŋ with Bold palatal hook (BOLD_RECIPES)",
+    "u1DF16": "𝼖: Bold ɾ with Bold palatal hook attached to right foot serif (BOLD_RECIPES)",
     "u1DF17": "𝼗: Bold ʧ with Bold palatal hook (BOLD_RECIPES)",
     "u1DF18": "𝼘: Bold ʒ with Bold palatal hook (BOLD_RECIPES)",
     "u1DF1B": "𝼛: Bold o with Bold retroflex hook (BOLD_RECIPES)",

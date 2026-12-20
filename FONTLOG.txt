@@ -26,6 +26,20 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-20 Phase 11: refine Bold and Bold Italic 𝼖 (U+1DF16)
+  - Rebuild Bold and Bold Italic `u1DF16` (`𝼖`, fishhook r with palatal hook)
+    directly on each style's own `uni027E` (`ɾ`) via `BOLD_REBUILD` and
+    `ITALIC_BOLD_REBUILD`, restoring `uni027E`'s drawn bottom foot serif in
+    Bold Italic and attaching the palatal hook cleanly to the right foot serif
+    rather than the stem (`Bold r+70`, `BI r+75`, `rx_in=92`, `ball=0`;
+    approved proof `proofs/2026-12/p11-u1df16-bold-bi-2026-12-20.pdf`, Option B).
+  - Align Bold Italic `u1DF16` anchors onto `uni027E`'s ink position via
+    `ITALIC_ANCHOR_NUDGE`.
+  - Clears `emboldened-whole-Bold`, `quality-Bold` (`kink 1`, `wobble 1`),
+    `glyph-lint-BoldItalic` (`stub 1`), and `quality-BoldItalic` (`kink 3`,
+    `stem 1`, `stroke 1`; leaving only the inherited left foot-serif `step 1`
+    and `smooth 1`).
+
 2026-12-20 Phase 11: complete Latin Extended-G (+2 encoded: 𝼆, 𝼞)
   - Add the two remaining Latin Extended-G phonetic letters across all four
     styles (2,752 glyphs per style; cmap +2 to 2,057; 0 existing `.glif` files

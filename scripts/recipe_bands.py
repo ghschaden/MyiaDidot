@@ -578,7 +578,7 @@ def didot_palatal_poly(l, r, y_top, y_base, depth, sx=0.70, bold=False):
 
 def palatal_tail(x, y, t, w_stem=105, rx_in=65, ry_in=68, y_bot=-420,
                  hook_depth=260, sx=0.70, bold=False, cuts=(), width=None,
-                 x_from=None):
+                 x_from=None, ball=None):
     """Palatal hook tail (2026-12-18): optional horizontal bridge from x_from
     to x, then a 90° cw turn down from the base's hairline (x, y, thickness t)
     into an upright stem of width w_stem, ending in didot_palatal_poly."""
@@ -594,9 +594,10 @@ def palatal_tail(x, y, t, w_stem=105, rx_in=65, ry_in=68, y_bot=-420,
     if x_from is not None and x_from < x:
         pieces.append(("rect", (x_from, round(y - t / 2, 1), x + 2, round(y + t / 2, 1)),
                        (0, 0), (1, 1, 0, 0)))
+    ball_r = min(40, round(t * 0.8)) if ball is None else ball
     pieces.extend([
         ("curl", {"at": ("pt", x, y, t), "dir": 0, "turn": "cw",
-                  "r": (rx_in, ry_in), "sweep": 90, "ball": min(40, round(t * 0.8)),
+                  "r": (rx_in, ry_in), "sweep": 90, "ball": ball_r,
                   "t": (w_stem, t)}, (0, 0), (1, 1, 0, 0)),
         ("poly", didot_palatal_poly(l, r, y_stem_top, y_base, hook_depth, sx=sx, bold=bold),
          (0, 0), (1, 1, 0, 0)),
@@ -2113,12 +2114,12 @@ def latin_ext_g_recipes(bold=False, italic=False):
                 if base == "uni027E":
                     l, r = derive.stems_at(up, base, 100)[0]
                     if bold:
-                        # BI ɾ: keep native foot serif uncut, bridge smoothly right (as BI ᶉ)
+                        # BI ɾ: keep native foot serif uncut, attach hook on right serif (r + 75)
                         yc, t = _vrun_mid(up, base, round(r + 25, 1))
-                        return palatal_tail(round(r + 95, 1), yc, t, w_stem=w_stem,
-                                            rx_in=rx_p, ry_in=ry_p, y_bot=y_bot,
+                        return palatal_tail(round(r + 75, 1), yc, t, w_stem=w_stem,
+                                            rx_in=92, ry_in=ry_p, y_bot=y_bot,
                                             hook_depth=p_depth, sx=sx, bold=True,
-                                            x_from=round(r - 30, 1))
+                                            x_from=round(r - 30, 1), ball=0)
                     # Italic ɾ: cut right serif tip and turn smoothly down
                     x_att = round(r + 35, 1)
                     yc, t = _vrun_mid(up, base, x_att)
@@ -2145,6 +2146,13 @@ def latin_ext_g_recipes(bold=False, italic=False):
                                     sx=sx, bold=bold, cuts=[(x_att, -BIG, BIG, 360)])
             # Bold upright: attach cleanly out on right foot serif, measuring (yc, t) live
             l, r = derive.stems_at(up, base, 200)[-1]
+            if base == "uni027E":
+                x_att = round(r + 70, 1)
+                yc, t = _vrun_mid(up, base, round(r + 25, 1))
+                return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=92,
+                                    ry_in=ry_p, y_bot=-420, hook_depth=p_depth,
+                                    sx=sx, bold=True,
+                                    cuts=[(round(x_att + 2, 1), -BIG, BIG, 100)], ball=0)
             x_att = round(r + (18 if base == "uni026C" else 55 if base == "uni0279" else 22), 1)
             yc, t = _vrun_mid(up, base, x_att)
             return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=rx_p,
