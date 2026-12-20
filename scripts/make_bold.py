@@ -1735,6 +1735,11 @@ def rederive(source, font, italic, whole, base_o_strokes=None):
             was, now = serif_top(source, base, pick), serif_top(up, base, pick)
             if was is not None and now is not None and was <= cut <= was + 15:
                 band = (sband, kind, pick, cut + now - was, *rest)
+        if op == "bar" and not own and len(band) < 5:
+            # a bar made again at the bold's hairline gain, as the bars emboldened
+            # whole (Regular 64/56/60 -> 72/64/68); at the Regular's own it stood
+            # light beside them (ɍ ƀ Ƀ, 2026-12-20)
+            band = (*band, *(None,) * (4 - len(band)), derive.BARS[band[0]][0] + AY)
         tmp = f"_rederived.{name}"
         order, cats = up.glyphOrder, dict(up.lib.get("public.openTypeCategories", {}))
         try:

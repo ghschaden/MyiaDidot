@@ -26,6 +26,40 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-20 Phase 11: Ƀ ƀ ƀ.sc ᴯ; bars one construction in all styles
+  - Approved proof: `proofs/2026-12/p11-bars-2026-12-20.pdf` (the designer).
+  - New: Ƀ (U+0243) the bar across B's stem at 360 (as Ɍ Ᵽ), ƀ (U+0180)
+    across b's ascender at ħ's height (1132), ƀ.sc at 260 (as ɍ.sc), ᴯ
+    (U+1D2F) the superior of Ƀ; kerned as B and b on their right side.
+    The Italic makes Ƀ ƀ on its own B b (OWN_RECIPE, NO_TRANSPLANT: Old
+    Standard's ƀ stood 61 short of b's ascender); ƀ joins @ShortFBefore
+    (f's hook met its bar). Coverage vs. Charis SIL: Latin 767/980,
+    Phonetic 473/481; Latin Extended-B 43 missing.
+  - Bolds: a bar made again on the style's own letter is drawn at the
+    Regular's bar plus the hairline gain AY (72/64/68 for caps, lowercase,
+    small caps), as the bars emboldened whole (make_bold); before, it
+    kept the Regular's 64/56/60 (Bold Ɉ ɉ ɍ ʉ ʡ ʢ, Bold Italic Ƀ ƀ ƀ.sc Ǥ
+    Ꟈ ꟈ ғ ө ɍ ʡ ʢ).
+  - Italic Ð Đ Ħ Ŧ ħ đ: the Regular's bars on the Italic's own letters
+    (new Regular recipes reproducing its drawn bars, overhangs included;
+    the Regular keeps its drawings), not Old Standard's 70-78 thick ones;
+    drawn marks on ħ đ Ŧ Ð released. Advances now their bases' (Ð 1449 ->
+    1593 = D, Ħ 1584 -> 1552, ħ 982 -> 1016, đ 1017 -> 1057); small caps,
+    Ɖ ᴆ ₫ ꟸ 𐞕 follow. The Bold Italic makes them again as the bar on its
+    own letters (ITALIC_BOLD_REBUILD; emboldened whole they had stubs): its
+    ħ đ Đ from 86-92 to 64/72.
+  - Lists: lines inherited from the bases (Ƀ B's extreme, ƀ b's, Ŧ T's
+    runs, đ ħ d's and h's bends) or re-measured; candidates left: Bold
+    Italic tbar.sc step 13 u, eth.sc 2.7 degree smooth, 𐞕 9 degree wobble.
+  - Shaping (3,806,563 strings): Regular and Bold 0 of the existing strings
+    changed; Italic 38,964, Bold Italic 42,808, every one holding a glyph of
+    this batch, advances only. Digests: Regular ef7ac9685d85f861e1fbf54276a622dce9a6d627b4b886f7425c25ac2250f70a,
+    Italic 298bd3575100e6ce45f04ee1de6b2eaa9906bdf54f5c6c351bacff983ee55074
+    (report 93cbe5cb61565ab2c5af5b0667e02e201b8c2430b654c78cfc544810f76eb5a4),
+    Bold aa446974e929906e99cf6c813f9d39b80c9301a7d5936ee9d71b0abbd4f49b99,
+    Bold Italic 2f30933c48fd27c643c90a50a338f27aabb433cce9f978d9812222a46dce48ea
+    (report 6f6508ed0256cd098bb1b8c6b7245c945736f432a19696e837b1433e663991de).
+
 2026-12-20 Phase 11: Latin Extended-G follow-ups (𝼅 𝼒 𝼓 𝼕 𝼙 𝼚 𝼝, ʤ)
   - Approved proofs: `proofs/2026-12/p11-ext-g-followups-2026-12-20.pdf`
     (the options), `p11-ext-g-landing-2026-12-20.pdf` (as generated, page 1),

@@ -89,6 +89,8 @@ ALIKE = {
     "uni0181": ("B", None),  # Ɓ
     "uni0182": ("uni0411", None),  # Ƃ
     "uni0183": ("b", None),  # ƃ
+    "uni0243": ("B", None),  # Ƀ
+    "uni0180": ("b", None),  # ƀ
     "uni1D6C": ("b", None),  # ᵬ
     "uni01A4": ("P", None),  # Ƥ
     "uni2C63": ("P", None),  # Ᵽ

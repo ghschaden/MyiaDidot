@@ -48,6 +48,7 @@ TARGET = [
     "Myia_SpacingModifiers",
     "Myia_ModifierTones",
     "Myia_LatinExtG",
+    "Myia_LatinExtB",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -56,8 +57,8 @@ OWN_SETS = {
     "Myia_Modifiers": "ʱʳʴʵʶˢˣˤᵄᵅᵇᵈᵊᵌᵏᵐᵑᵖᵗᵚᵛᵝᵞᵟᵠᵡᶛᶜᶝᶞᶟᶠᶡᶢᶣᶥᶦᶧᶨᶩᶫᶬᶭᶮᶯᶰᶱᶲᶳᶴᶷᶹᶺᶼᶽᶾꟹꭞꭩ",
     # the subscripts (2026-12-17): the same recipe on the inferior figures; ⁽ ⁾ with them
     "Myia_Subscripts": "⁽⁾₍₎ₐₑₒₓₔₕₖₗₘₙₚₛₜᵢᵣᵤᵥⱼᵦᵧᵨᵩᵪ",
-    # capital modifier letters whose base Myia has (2026-12-18; excludes ᴯ ᴻ ᴽ)
-    "Myia_CapModifiers": "ᴬᴭᴮᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ",
+    # capital modifier letters whose base Myia has (2026-12-18; ᴯ 2026-12-20; excludes ᴻ ᴽ)
+    "Myia_CapModifiers": "ᴬᴭᴮᴯᴰᴱᴲᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾᴿᵀᵁᵂⱽꟲꟳꟴꟸ",
     # extIPA modifier letters U+10781-107B8 whose base Myia has (2026-12-18)
     "Myia_ExtIPA_Modifiers": "𐞁𐞂𐞃𐞄𐞅𐞋𐞌𐞎𐞏𐞑𐞒𐞓𐞔𐞕𐞖𐞗𐞘𐞛𐞞𐞠𐞢𐞣𐞥𐞦𐞨𐞩𐞪𐞯𐞲𐞳𐞴𐞵𐞶𐞷𐞸",
     # turned k case pair (2026-12-18)
@@ -70,7 +71,7 @@ OWN_SETS = {
     # Latin Ext-D/E small caps from .sc and modifiers ᶸ ᴻ; 2026-12-18)
     "Myia_UralicSmallCaps": "ᴀᴁᴃᴄᴆᴇᴊᴋᴌᴍᴎᴏᴐᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴧᴨᴩᴪᴫᶸᴻꜰꜱꞯꟺꭥ",
     # Phonetic Extensions derived singles (U+1D00-1D7F plus ⱻ U+2C7B; 9
-    # deferred: ᴕ ᴯ ᴽ awaiting Ȣ/Ƀ, ᴤ ᴥ ᵜ ᵹ new drawing, ᵫ ᵺ ligatures; 2026-12-18)
+    # deferred, ᴯ since added under Myia_CapModifiers: ᴕ ᴽ awaiting Ȣ, ᴤ ᴥ ᵜ ᵹ new drawing, ᵫ ᵺ ligatures; 2026-12-18)
     "Myia_PhoneticExtSingles": "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻ",
     # Phonetic Extensions Supplement retroflex hooks (U+1D8F-1D9A; 2026-12-18)
     "Myia_RetroflexHooks": "ᶏᶐᶑᶒᶓᶔᶕᶖᶗᶘᶙᶚ",
@@ -85,6 +86,8 @@ OWN_SETS = {
     # Remaining Modifier Tone Letters (U+A700-A71F excl. existing ꜛ ꜜ, 30 glyphs; 2026-12-19)
     "Myia_ModifierTones": "꜀꜁꜂꜃꜄꜅꜆꜇꜈꜉꜊꜋꜌꜍꜎꜏꜐꜑꜒꜓꜔꜕꜖ꜗꜘꜙꜚꜝꜞꜟ",
     # Latin Extended-G (U+1DF00-1DF1E, 31 glyphs; 2026-12-19..20)
+    # Latin Extended-B letters added in phase 11 (2026-12-20)
+    "Myia_LatinExtB": "Ƀƀ",
     "Myia_LatinExtG": "𝼀𝼁𝼂𝼃𝼄𝼅𝼆𝼇𝼈𝼉𝼊𝼋𝼌𝼍𝼎𝼏𝼐𝼑𝼒𝼓𝼔𝼕𝼖𝼗𝼘𝼙𝼚𝼛𝼜𝼝𝼞",
 }
 

@@ -20,7 +20,7 @@ bend aogonek 883,252 # 11.6
 bend at 1254,499 # 8.1
 bend c_t 1141,211 # 14.9
 bend d 886,252 # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): 21.3
-bend dcroat 839,252 # 10.6
+bend dcroat 886,252 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 21.3
 bend eng 1018,499 # 17.1
 bend eng 300,599 # 11.3
 bend eng 841,647 # 4.6
@@ -41,6 +41,7 @@ bend f_t 849,211 # 16
 bend ffl 1469,270 # 17.3
 bend fl 872,270 # 17.1
 bend h 809,213 # 15.4
+bend hbar 787,213 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 15.4
 bend iogonek.dotless 523,497 # 8.6
 bend iota 306,206 # 4
 bend kgreenlandic 296,592 # 11.1
@@ -291,7 +292,7 @@ bend uni2097 56,-324 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic supe
 bend uni2098 26,-135 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.4
 bend uni2099 27,-134 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.8
 bend uni209C 46,-358 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 9.2
-bend uni20AB 872,252 # 10.4
+bend uni20AB 916,252 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 21.3
 bend uni20BC 1124,714 # 9.3
 bend uni20BC 1422,717 # 6.7
 bend uni20BC 470,714 # 35.4
@@ -316,6 +317,7 @@ bend uogonek.sc 133,327 # BI small caps gain 0.8 (TODO 3a): 7.1
 bend w 906,211 # 11.3
 bend y 327,607 # 9.5
 knee aogonek.sc 657,94 # BI small caps gain 0.8 (TODO 3a): 3.1
+knee eth.sc 90,96 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 2.7
 knee n.sc 379,150 # BI small caps gain 0.8 (TODO 3a): 2
 knee n.sc 989,876 # BI small caps gain 0.8 (TODO 3a): 5.6
 knee n.sc 992,886 # BI small caps gain 0.8 (TODO 3a): 13.3
@@ -384,10 +386,6 @@ knee y.sc 485,936 # BI small caps gain 0.8 (TODO 3a): 4.6
 offset A 928,468 # 11.9
 offset Aogonek 928,468 # 11.9
 offset Aringacute 928,468 # 11.9
-offset Hbar 1258,988 # 2.3
-offset Hbar 1548,988 # 4.1
-offset Hbar 437,988 # 2.2
-offset Hbar 723,988 # 1.9
 offset K 609,614 # 10
 offset Lslash 302,544 # 4.5
 offset Lslash 625,690 # 5.7
@@ -407,9 +405,7 @@ offset ae 628,447 # 7.3
 offset ae.sc 639,338 # BI small caps gain 0.8 (TODO 3a): 11.6
 offset aogonek.sc 653,337 # BI small caps gain 0.8 (TODO 3a): 9.7
 offset aringacute.sc 622,338 # BI small caps gain 0.8 (TODO 3a): 9.2
-offset dcroat 842,1126 # 5.2
 offset equal 89,422 # 1.5
-offset eth.sc 200,490 # BI small caps gain 0.8 (TODO 3a): 7.7
 offset f_f_t 1352,799 # 10.5
 offset f_f_t 1605,799 # 9.9
 offset f_t 1009,799 # 10
@@ -417,12 +413,11 @@ offset f_t 756,799 # 10.5
 offset four 475,396 # 2.9
 offset four 778,396 # 7.6
 offset fouroldstyle 708,-4 # 10.1
-offset hbar 316,1127 # 9
-offset hbar.sc 1154,705 # BI small caps gain 0.8 (TODO 3a): 4.1
-offset hbar.sc 272,705 # BI small caps gain 0.8 (TODO 3a): 5.5
-offset hbar.sc 469,486 # BI small caps gain 0.8 (TODO 3a): 7.9
-offset hbar.sc 842,486 # BI small caps gain 0.8 (TODO 3a): 10.1
-offset hbar.sc 896,705 # BI small caps gain 0.8 (TODO 3a): 8.2
+offset hbar 145,1164 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 7
+offset hbar.sc 1294,798 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 5.4
+offset hbar.sc 146,798 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 6.2
+offset hbar.sc 260,733 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 8.7
+offset hbar.sc 890,733 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 8.2
 offset k.sc 451,462 # BI small caps gain 0.8 (TODO 3a): 6.9
 offset longs_longs_t 1352,799 # 10.5
 offset longs_t 756,799 # 10.5
@@ -443,8 +438,6 @@ offset thorn.sc 393,268 # BI small caps gain 0.8 (TODO 3a): 8.4
 offset thorn.sc 521,722 # BI small caps gain 0.8 (TODO 3a): 6
 offset u10783 517,901 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.3
 offset u10784 429,890 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.6
-offset u10795 337,1294 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.2
-offset u10795 488,1294 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 9.5
 offset u10796 423,883 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.5
 offset u10796 568,883 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.2
 offset u10798 338,882 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.5
@@ -464,11 +457,12 @@ offset u1DF0C 56,140 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/202
 offset u1DF10 729,386 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 6.3
 offset u1DF17 209,799 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 10.2
 offset u1DF1C 209,799 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 10.2
+offset uni0180 145,1164 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 9
 offset uni0198 609,614 # 10
 offset uni01A6 718,1028 # 6.3
 offset uni01AD 230,799 # 10.6
 offset uni01C2 371,554 # 1.9
-offset uni01E4 1490,292 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 3.7
+offset uni01E4 1491,296 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 3.7
 offset uni023A 928,468 # 11.9
 offset uni0249.sc 699,486 # BI small caps gain 0.8 (TODO 3a): 1.7
 offset uni024C -11,69 # 9.4
@@ -548,6 +542,7 @@ offset uni1D19 650,420 # Phase 11 Uralic small caps: 5.5
 offset uni1D1A 643,408 # Phase 11 Uralic small caps: 5.1
 offset uni1D2A 814,272 # Phase 11 Uralic small caps: 5.8
 offset uni1D2D 699,916 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6
+offset uni1D2F 469,832 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 6.3
 offset uni1D37 521,1000 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.8
 offset uni1D46 689,868 # Phase 11 phonetic ext singles: 2.7
 offset uni1D57 438,1105 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.2
@@ -570,7 +565,6 @@ offset uni20A9 416,834 # 2
 offset uni20A9 656,521 # 3.7
 offset uni20A9 686,834 # 2.9
 offset uni20A9 70,596 # 4.4
-offset uni20AB 875,1126 # 4.2
 offset uni20AD 633,614 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 9.3
 offset uni20B1 1652,1110 # 2.5
 offset uni20BA 337,547 # 6.2
@@ -590,9 +584,8 @@ offset uni2C6D 1293,1294 # 6.8
 offset uni2C6F 728,895 # 11.9
 offset uni2C72 1038,953 # 4.2
 offset uniA7B0 1091,683 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 10
-offset uniA7F8 1063,1214 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3
-offset uniA7F8 541,1034 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.2
-offset uniA7F8 831,1034 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.3
+offset uniA7F8 546,1034 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 4.5
+offset uniA7F8 836,1034 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 5.4
 offset uniAB5E 224,890 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.1
 offset xi.sc 427,404 # BI small caps gain 0.8 (TODO 3a): 9.6
 offset xi.sc 746,404 # BI small caps gain 0.8 (TODO 3a): 8.7

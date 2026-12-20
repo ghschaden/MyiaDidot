@@ -21,7 +21,6 @@ c extremes 1                     # 2026-12-10 Bold Italic lowercase redrawn onto
 c_t extremes 1                   # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.4x at 664,787 r 78|32
 caroncommaaccent extremes 1      # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 196,1379 r 137|85
 cedilla extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 10.1x at 279,-430 r 684|68
-dcroat extremes 2                # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.8x at 568,829 r 188|68 ; 1.6x at 757,-15 r 197|307
 dollar extremes 3                # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
 e extremes 3                     # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.0x at 604,829 r 41|123 ; 1.7x at 438,40 r 698|409 ; 1.7x at 622,884 r 536|315
 eng extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.2x at 426,-397 r 52|16
@@ -141,6 +140,8 @@ u1DF1B extremes 1                # Phase 11 Latin Extended-G (29 glyphs, approve
 u1DF1C extremes 2                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2.7x at 35,-852 r 56|151 ; 1.9x at 1157,1512 r 413|223
 u1DF1D extremes 2                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2.7x at 507,-367 r 57|150 ; 2.4x at 668,787 r 76|32
 u1DF1E extremes 1                # Phase 11 Latin Extended-G completion (𝼆 𝼞, approved proofs/2026-12/p11-latin-ext-g-two-2026-12-20.pdf): 1.9x at 397,698 r 176|341
+uni0180 extremes 1               # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 1.8x at 98,272 r 346|631
+uni0180.sc extremes 1            # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 1.8x at 865,795 r 547|998
 uni0183 extremes 1               # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 1.8x at
 uni0187 extremes 3               # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 4.1x at 1839,1387 r 21|87 ; 2.9x at 1019,1462 r 3200|1102 ; 1.6x at 181,498 r 1141|72
 uni0190 extremes 2               # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 1.7x at 917,1462 r 601|347 ; 1.7x at 314,1021 r 216|363
@@ -374,7 +375,6 @@ uni2093 extremes 1               # Phase 11 cap modifiers, extIPA, turned k; Bol
 uni2094 extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.0x at 191,-65 r 252|1262
 uni2099 extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 122.0x at 50,-27 r 9151|75
 uni209B extremes 1               # phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 2.9x at 97,-162 r 111|326
-uni20AB extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 607,829 r 183|68
 uni20AD extremes 1               # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 2.0x at 1306,1315 r 81|39
 uni20AE extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 756,1352 r 110|203
 uni20B4 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.6x at 665,1330 r 9|40

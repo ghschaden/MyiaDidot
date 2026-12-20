@@ -116,7 +116,7 @@ NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ
                  "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɓ", "ɖ", "ɗ", "ɭ", "Ɽ",
                  "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɲ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "𐞔", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
                  "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR",
-                 "₾",
+                 "₾", "Ƀ", "ƀ", "ƀ.sc", "Ð", "Ħ", "Ŧ", "ħ", "đ",
                  "ᶐ", "ᶑ", "ᶒ", "ᶓ", "ᶔ", "ᶕ", "ᶖ", "ᶗ", "ᶘ", "ᶙ", "ᶚ",
                  "ƫ", "ᶀ", "ᶁ", "ᶂ", "ᶃ", "ᶄ", "ᶅ", "ᶆ", "ᶇ", "ᶈ", "ᶉ", "ᶊ", "ᶋ", "ᶌ", "ᶍ", "ᶎ", "Ᶎ", "ᶎ.sc",
                  "ʠ", "ɼ", "ɿ", "ʅ", "ʗ", "ɷ", "ʆ", "ʓ", "ʮ", "ʯ", "ʬ", "ʭ",
@@ -685,9 +685,9 @@ CLICK_GAP = 120
 # the roman's own, sloped, not remade on the italic letter: ʌ turned from the
 # italic v rounds its apex and reads as a (2026-11-01)
 # Old Standard has it, but derive.py's recipe matches the IPA small capitals
-# around it (Old Standard's ʀ stood lower and lighter)
+# around it (Old Standard's ʀ stood lower and lighter); Ƀ ƀ on the italic B b (Old Standard's ƀ is 61 short of b's ascender, 40 narrower); Ð Ħ Ŧ ħ đ the Regular's bars on the italic letters (Old Standard's 70-78 thick, 2026-12-20)
 # ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned
-OWN_RECIPE = {"ʀ", "ɑ",
+OWN_RECIPE = {"ʀ", "ɑ", "Ƀ", "ƀ", "Ð", "Ħ", "Ŧ", "ħ", "đ",
               *"ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿",
               *"꜀꜁꜂꜃꜄꜅꜆꜇ꜗꜘꜙꜚꜝꜞꜟ"}
 KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ", "ᶏ"}

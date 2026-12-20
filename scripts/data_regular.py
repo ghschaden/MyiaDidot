@@ -165,6 +165,19 @@ RECIPES = [
     ("Ɍ", "bar", "R", ("c", 360, "first")),
     ("ɍ", "bar", "r", ("x", None, "first")),
     ("Ᵽ", "bar", "P", ("c", 360)),
+    # the drawn bars as recipes (2026-12-20, the designer: one construction
+    # for the italics, where Old Standard's stood 70-78 thick): the
+    # Regular's own are kept as drawn; these numbers reproduce them
+    # (overhangs past the stems as drawn), for the styles that make them
+    ("Ð", "bar", "D", ("c", 745, "first", (210, 287))),
+    ("Ħ", "bar", "H", ("c", 1063, "all", (218, 218))),
+    ("Ŧ", "bar", "T", ("c", 745, "all", (276, 276))),
+    ("ħ", "bar", "h", ("x", 1132, "first", (166, 468))),
+    ("đ", "bar", "d", ("x", 1132, "last", (466, 168))),
+    # Ƀ across the stem below the bowls' waist, as Ɍ (Libertinus 375);
+    # ƀ across the ascender at ħ's bar (1132)
+    ("Ƀ", "bar", "B", ("c", 360, "first")),
+    ("ƀ", "bar", "b", ("x", 1132, "first")),
     # ᵽ: across the bowl at the bar height, as Charis and Noto (2026-11-27,
     # T12; it crossed the descender at -290)
     ("ᵽ", "bar", "p", ("x", None, "all", (120, 100))),
@@ -787,6 +800,7 @@ RECIPES = [
     ("ɉ.sc", "bar", "j.sc", ("s",)),
     ("ɍ.sc", "bar", "r.sc", ("s", 260, "first")),
     ("ᵽ.sc", "bar", "p.sc", ("s", 260)),
+    ("ƀ.sc", "bar", "b.sc", ("s", 260, "first")),
     ("ǥ.sc", "bar", "g.sc", ("s", 190, "last")),
     ("ғ.sc", "bar", "uni0433.sc", ("s", None, "first")),
     ("ө.sc", "bar", "o.sc", ("s", None, "inside")),
@@ -883,6 +897,7 @@ RECIPES = [
     ("ᴬ", "superior", "A", None),
     ("ᴭ", "superior", "AE", None),
     ("ᴮ", "superior", "B", None),
+    ("ᴯ", "superior", "Ƀ", None),
     ("ᴰ", "superior", "D", None),
     ("ᴱ", "superior", "E", None),
     ("ᴲ", "superior", "Ǝ", None),

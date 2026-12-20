@@ -9,7 +9,7 @@ bend a 783,250 # 13.6
 bend ampersand 702,254 # 7
 bend aogonek 773,250 # 13.6
 bend d 786,250 # 6.7
-bend dcroat 733,250 # 12.4
+bend dcroat 786,250 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 6.6
 bend eng 312,601 # 14.6
 bend eng 915,500 # 16.9
 bend eta 301,601 # 14.6
@@ -236,7 +236,7 @@ bend uni207F 312,1003 # Phase 11 cap modifiers, extIPA, turned k; Italic superio
 bend uni2090 288,-323 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 7.6
 bend uni2098 7,-126 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 9.4
 bend uni2099 6,-125 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 7.1
-bend uni20AB 749,250 # 12.4
+bend uni20AB 802,250 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 6.6
 bend uni2C64 316,-114 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 14.3
 bend uni2C65 783,250 # 13.5
 bend uni2C7C 46,-117 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 5.8
@@ -300,6 +300,7 @@ knee uni04AF 177,-381 # 5
 knee uni04B3.sc 531,903 # 3.9
 knee uni1D03 302,78 # Phase 11 Uralic small caps: 2.5
 knee uni1D05 302,79 # 2.4
+knee uni1D06 301,78 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 2.3
 knee uni1D0B 602,101 # Phase 11 Uralic small caps: 2.5
 knee uni1D20 496,811 # Phase 11 Uralic small caps: 5.4
 knee uni1D21 468,773 # Phase 11 Uralic small caps: 6.2
@@ -334,9 +335,6 @@ knee uni2C73.sc 435,932 # approved by the designer 2026-12-15 (TODO 3a, proofs/2
 knee uni2C73.sc 909,932 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 offset AE 1170,682 # 2.3
 offset B 540,702 # 2.1
-offset Eth 356,690 # 1.9
-offset Hbar 1427,996 # 2.9
-offset Hbar 455,996 # 2.9
 offset K 513,595 # 1.6
 offset Lslash 332,603 # 1.8
 offset Lslash 542,706 # 2.3
@@ -354,7 +352,6 @@ offset ae.sc 844,490 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-1
 offset b.sc 397,504 # 8.4
 offset cent 709,837 # 2.1
 offset cent 758,837 # 2.3
-offset dcroat 828,1139 # 2.7
 offset dollar 325,-14 # 1.7
 offset dollar 384,-27 # 2.4
 offset dollar 495,-29 # 4
@@ -368,8 +365,8 @@ offset dollar 748,1337 # 2.3
 offset dollar 919,1320 # 1.9
 offset e.sc 383,490 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 2.4
 offset eogonek.sc 383,490 # 3.2
-offset eth.sc 211,494 # 7.4
-offset eth.sc 394,494 # 5.6
+offset eth.sc 212,511 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 6
+offset eth.sc 396,511 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 6.2
 offset f.sc 383,490 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 2.4
 offset f_f_t 1220,806 # 9.2
 offset f_f_t 1387,806 # 8.9
@@ -381,14 +378,12 @@ offset foursuperior 470,861 # Phase 11 cap modifiers, extIPA, turned k; Italic s
 offset foursuperior 597,861 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 3.3
 offset h.sc 383,490 # 2.1
 offset h.sc 816,490 # 3
-offset hbar 337,1139 # 2.7
-offset hbar 480,1139 # 2.1
-offset hbar.sc 1056,713 # 1.7
-offset hbar.sc 284,713 # 1.7
-offset hbar.sc 395,490 # 6.3
-offset hbar.sc 452,713 # 2.7
-offset hbar.sc 828,490 # 7.2
-offset hbar.sc 885,713 # 3.7
+offset hbar.sc 1049,740 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 3.5
+offset hbar.sc 275,740 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 4.5
+offset hbar.sc 384,490 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 2.4
+offset hbar.sc 448,740 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 3.4
+offset hbar.sc 817,490 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 3.4
+offset hbar.sc 882,740 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 3.4
 offset k.sc 368,433 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 offset kgreenlandic 404,438 # 3.7
 offset longs_longs_t 1220,806 # 9.2
@@ -428,13 +423,11 @@ offset tbar 187,601 # 10.3
 offset tbar 245,806 # 4
 offset tbar 328,601 # 10.3
 offset tbar 386,806 # 4
-offset tbar.sc 421,494 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 3.4
-offset tbar.sc 589,494 # 3.2
+offset tbar.sc 421,511 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 2
+offset tbar.sc 591,511 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 1.8
 offset thorn.sc 448,731 # 4
 offset u10784 375,900 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 3.8
 offset u10795 270,736 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 8.8
-offset u10795 325,1300 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 2.2
-offset u10795 422,1300 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 1.5
 offset u10797 270,736 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 9.1
 offset u10798 417,892 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 1.8
 offset u107AF 264,1113 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 5.5
@@ -446,6 +439,7 @@ offset u1DF17 229,806 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/20
 offset u1DF17 396,806 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 9.9
 offset u1DF1C 229,806 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 9.9
 offset u1DF1C 396,806 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 9.9
+offset uni0180.sc 398,504 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 8.6
 offset uni0181 540,702 # 2.1
 offset uni018E 982,682 # 3.1
 offset uni0198 513,595 # 1.6
@@ -456,6 +450,8 @@ offset uni01AB 396,806 # phase 11 palatal hooks (2026-12-18): 9.9
 offset uni01AD 396,806 # 10.1
 offset uni01DD.sc 667,490 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 3.2
 offset uni01E4 1449,292 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 4.2
+offset uni0243 -20,62 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 7.4
+offset uni0243 540,702 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 2.1
 offset uni024C -20,62 # 7.4
 offset uni024C 536,690 # 2
 offset uni024D 259,414 # 1.6
@@ -547,8 +543,8 @@ offset uni0E3F 556,702 # 2.1
 offset uni1D00 625,288 # Phase 11 Uralic small caps: 6.2
 offset uni1D01 813,416 # Phase 11 Uralic small caps: 4.3
 offset uni1D03 396,427 # Phase 11 Uralic small caps: 7.4
-offset uni1D06 228,419 # Phase 11 Uralic small caps: 6.1
-offset uni1D06 401,419 # Phase 11 Uralic small caps: 5.5
+offset uni1D06 221,433 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 3.6
+offset uni1D06 395,433 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 4.9
 offset uni1D07 384,416 # Phase 11 Uralic small caps: 1.9
 offset uni1D0C 208,371 # Phase 11 Uralic small caps: 3.1
 offset uni1D0C 389,434 # Phase 11 Uralic small caps: 2.6
@@ -558,6 +554,8 @@ offset uni1D2A 540,282 # Phase 11 Uralic small caps: 4.9
 offset uni1D2A 709,282 # Phase 11 Uralic small caps: 2.9
 offset uni1D2D 811,1043 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 1.7
 offset uni1D2E 456,1054 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 2.3
+offset uni1D2F 398,844 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 6.9
+offset uni1D2F 456,1054 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 2.3
 offset uni1D32 688,1043 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 1.6
 offset uni1D34 781,1043 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 1.6
 offset uni1D37 442,997 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 3.1
@@ -582,7 +580,6 @@ offset uni20A6 1581,592 # 2.2
 offset uni20A6 81,592 # 2.2
 offset uni20A9 1818,592 # 2.2
 offset uni20A9 41,592 # 2.2
-offset uni20AB 844,1139 # 2.7
 offset uni20AD 529,595 # 3.1
 offset uni20AD 946,685 # 1.6
 offset uni20B4 113,652 # 2026-12-13 Bold list: ɮ ʒ lozenge mended in the Regular, Bold lower curves one arc, ₴ bars on both sides: 2.3
@@ -599,8 +596,8 @@ offset uniA7AD 395,851 # T12 reference-sides mends approved 2026-12-12 (proofs/2
 offset uniA7B0 1076,744 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 1.6
 offset uniA7B4 540,702 # 2.1
 offset uniA7B5.sc 396,504 # 9.4
-offset uniA7F8 463,1043 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 3.6
-offset uniA7F8 790,1043 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 3.6
+offset uniA7F8 454,1043 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 5.1
+offset uniA7F8 781,1043 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 4.2
 offset xi.sc 1016,842 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 offset xi.sc 301,842 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 offset xi.sc 375,422 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)

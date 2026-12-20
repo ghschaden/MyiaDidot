@@ -195,6 +195,16 @@ ITALIC_BOLD_REBUILD = {
     "uni0493": "ғ: the bar on the Bold Italic's г",
     "uni04E9": "ө: the bar on the Bold Italic's o",
     "uniA7C8": "ꟈ: the bar on the Bold Italic's d",
+    "uni0243": "Ƀ: the bar on the Bold Italic's B",
+    "uni0180": "ƀ: the bar on the Bold Italic's b (emboldened from the Italic's, it wobbled at b's redrawn foot)",
+    "uni0180.sc": "ƀ.sc: the bar on b.sc (emboldened from the Italic's, a stub at 344,85)",
+    # ħ đ Ŧ Ð: the Regular's bars on the Italic's letters since 2026-12-20;
+    # emboldened whole they came out with stubs, ħ's stem 295 to h's 273
+    "hbar": "ħ: the bar on the Bold Italic's h",
+    "dcroat": "đ: the bar on the Bold Italic's d",
+    "Tbar": "Ŧ: the bar on the Bold Italic's T",
+    "Eth": "Ð: the bar on the Bold Italic's D",
+    "Hbar": "Ħ: the bar on the Bold Italic's H",
     # ү: stroked from the Italic's ү after v's thin stroke was thinned (phase
     # 6 step A, 2026-11-26), a 10-degree wobble at the ball's neck that the
     # Bold Italic's own v does not have; descended from that v

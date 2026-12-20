@@ -12,7 +12,6 @@ Oslashacute accent 1             # designed (judged with its family, FONTLOG 202
 Q_u wobble 1                     # designed 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1 against 0: 2565,100 5 degrees
 R zone 1                         # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): bottom -23 from 0
 Sigma stroke 1                   # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 177 against 307 (0.58, lighter)
-Tbar step 1                      # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: whole arcs faired in the Bold Italic (fair_arcs); round_smoothly moves both handles: 747,1352 4 units aside
 Theta stroke 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 544 against 304 (1.79, darker)
 V stroke 1                       # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 261 against 292 (0.89, lighter)
 W stroke 1                       # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-12: the Italic's capitals A-Z redrawn onto clean nodes and what follows them: uc 263 against 293 (0.90, lighter)
@@ -32,6 +31,7 @@ eightoldstyle stroke 1           # designed (as the Italic's line) stroke weight
 eng.sc stroke 1                  # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 142 against 282 (0.50, lighter)
 eng.sc wobble 1                  # designed (as its base Eng) BI small caps gain 0.8 (TODO 3a): 2 against 0: 613,-241 4 degrees; 622,-221 29 degrees
 eogonek.sc smooth 1              # designed (as the Italic's line) BI small caps gain 0.8 (TODO 3a): 690,579 2.4 degrees
+eth.sc smooth 1                  # candidate 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 90,96 2.7 degrees
 f_f_t wobble 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-bolds-2026-12-15.pdf): 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
 fi slant 1                       # designed (judged with its family, FONTLOG 2026-12-10) Bold Italic entry strokes kept turning one way (stroke_bold.one_way); ɯ ᵯ ɰ to smooth further: 17.3 degrees, not 15.2
 fi wobble 1                      # designed (judged with its family, FONTLOG 2026-12-10) the Italic's b-z redrawn, f's hook, followers (2026-11-11): 1 against 0: 788,699 6 degrees
@@ -77,6 +77,7 @@ sigma1 stroke 1                  # designed (as the Italic's line) stroke weight
 sixsuperior kink 1               # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 732,1336 5.3 degrees
 sterling extreme 1               # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-03: crotches meet where the strokes cross (stroke_bold Strokes.crossing; & root 0.7; ξ split fit); reviewed in proofs (γ & ξ ү q.sc), new findings proofed: 839,578 13 units past
 tbar stroke 1                    # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-21 Italic reweighted and tightened: lc 237 against 267 (0.89, lighter)
+tbar.sc step 1                   # candidate 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 491,969 13 units aside
 theta zone 1                     # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: bottom +7 from -23
 three stroke 1                   # designed (judged with its family, FONTLOG 2026-12-10) the Italic's redraw of 2026-11-16 (phase 5's batches, family 2); new lines in the Bold Italic are the stroker's on the new nodes, for phase 8: uc 355 against 310 (1.15, darker)
 threesuperior wobble 1           # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 1 against 0: 290,675 18 degrees
