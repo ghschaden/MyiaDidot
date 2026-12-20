@@ -1213,6 +1213,8 @@ ITALIC_BOLD_RECIPES = {
     ], 550)),
 }
 ITALIC_BOLD_KEEP_WHOLE = {
+    "uni0222": "Ȣ: the Italic's (the Regular's sloped) emboldened whole: on the Bold Italic's own 8 it looked odd (the designer, 2026-12-20)",
+    "uni0223": "ȣ: as Ȣ",
     "uni0191": "Ƒ: the tail far lighter than the stem",
     "uni027E": "ɾ: the Italic's fishhook (r's stem under f's hook) emboldened whole, as the Italic built it",
     "uni044E.loclBGR": "Bulgarian ю: a spur of ю's entry stroke left under the cut",

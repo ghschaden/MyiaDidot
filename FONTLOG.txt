@@ -26,6 +26,45 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-20 Phase 11: Ȣ ȣ ȣ.sc (OU), the 8 opened into ball terminals
+  - Approved proofs: `proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf`
+    (option B) and `p11-ou-four-styles-sloped-2026-12-20.pdf` (the four
+    styles); the way there in `p11-ou-options-`, `-option-a-drops-`,
+    `-option-a-drop-ends-`, `-a1-round-open-`, `-ball-form-` and
+    `-four-styles-2026-12-20.pdf` (the designer: the open 8 of Charis and
+    Liberation; not drops hanging from hooks but the hairline thickening
+    into a ball along the stroke; opened up, bigger balls; the italics the
+    Regular's sloped).
+  - New: Ȣ (U+0222) on the 8, ȣ (U+0223) on the old-style 8 (1260 high,
+    under the ascender): the top hairline cut across the stroke at the
+    necks, each end running on along its tangent into a ball (the
+    stroke's top flush with the ball's, the 8's underside meeting it in
+    one crossing). Gap 240 / 195, ball radius 0.32 of I's stem / 0.355 of
+    l's (Regular 67 / 58); the 8 stretched 0.8 % about its top so its bowl
+    overshoots as O and o (the figures' -16 and -23 to -28 and -16).
+    recipe_bands.open_eight_* (the Regular's numbers measured on its 8s in
+    the undo frame, data_regular; the Bold measures its own); in
+    ROUND_SMOOTHLY (a 15-unit line into the ball came 2.2 degrees off
+    rounded). The Italic keeps the Regular's sloped (KEPT_SLOPED: built on
+    the Italic's own 8s they looked odd, the designer), the Bold Italic
+    emboldens that whole (ITALIC_BOLD_KEEP_WHOLE). ȣ.sc: FontForge's draft
+    of Ȣ (smallcaps_draft.py, 1040, stem 176). only.py: the band reads I O
+    l o. Coverage vs. Charis SIL: Latin 769/980; Latin Extended-B 41
+    missing.
+  - Weight: the figures' (Regular Ȣ 0.89 of the capitals' stem, ȣ 0.80 of
+    the lowercase's; Bold 0.76 / 0.69), as the designer approved for the
+    figures (2026-12-15); Ȣ's top is its balls, 20 under the cap height.
+  - Lists: those, and candidates: Bold ȣ kink 3.6 / smooth 2.5 degrees and
+    ȣ.sc kinks 3.2 / 5.6 (nodes smooth in the Bold's old-style 8, turned
+    after the recipe), Bold Italic ȣ ȣ.sc wobbles (emboldened); curvature
+    jumps at extremes in the bolds 1.6-2.3x (Ȣ's the Bold 8's own). cmap.txt
+    also takes Ƀ ƀ ᴯ, left out of it on 2026-12-20.
+  - Shaping (3,806,563 strings): 0 of the existing strings changed in any
+    style. Digests: Regular 3901b39ab387c736960addd44d4adc2a0d6d15f4d3363c9a0b0eba48de9f87e4,
+    Italic 520e7b4c2356e186bd4e8650cfd8fac49d8e2dcdd693fa21a8036e6640338350,
+    Bold 886b1d05442bb28dfe3e77e036caed8d60c8f5a00eadcd101db4f24bcd113dd3,
+    Bold Italic 351ba167d9b2e67f9b453c85157a139a675cd148b84fb29944a64ae702c7abaf.
+
 2026-12-20 Phase 11: Ƀ ƀ ƀ.sc ᴯ; bars one construction in all styles
   - Approved proof: `proofs/2026-12/p11-bars-2026-12-20.pdf` (the designer).
   - New: Ƀ (U+0243) the bar across B's stem at 360 (as Ɍ Ᵽ), ƀ (U+0180)

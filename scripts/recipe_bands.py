@@ -2312,3 +2312,172 @@ def latin_ext_g_recipes(bold=False, italic=False):
         "𝼗": ("attach", "uni02A7", AttachBand(_bridge_palatal("uni02A7", 0, -1))),
         "𝼘": ("attach", "uni0292", AttachBand(_bridge_palatal("uni0292", 0, -1))),
     }
+
+
+# Ȣ ȣ (2026-12-20, the designer's option A4 of proofs/2026-12/p11-ou-a1-round-open-2026-12-20.pdf):
+# the style's 8 (Ȣ: eight, ȣ: eightoldstyle), its top hairline cut open, each
+# end running into a drop with a round end hanging into the gap. The gap and
+# the ball (a radius, as a share of the case's stem: I, l) are the style's;
+# the 8 stretched about its top so its bowl overshoots as the case's round
+# letter (O, o), not as the figure (8 -16 to O's -28, the old-style 8 -23 to o's -16)
+OU = {"uni0222": ("eight", "I", "O", 240, 0.32), "uni0223": ("eightoldstyle", "l", "o", 195, 0.355)}
+OU_LEAD = 0.3    # the stroke's top runs on this many radii past the neck into the ball's top
+OU_THROUGH = 1.4  # the cut runs on across the stroke this share of its width past the underside
+OU_K = 0.55      # handles, of the span they cross
+
+
+def _arc(c, r, a0, a1):
+    """Cubic segments of a circle from angle a0 to a1 (degrees), split at the
+    axes so every extreme is a node."""
+    lo, hi = sorted((a0, a1))
+    axes = [m * 90 for m in range(math.ceil(lo / 90), math.floor(hi / 90) + 1) if lo < m * 90 < hi]
+    cuts = [a0, *(axes if a1 > a0 else axes[::-1]), a1]
+    segs = []
+    for u, v in zip(cuts, cuts[1:]):
+        ru, rv = math.radians(u), math.radians(v)
+        h = 4 / 3 * math.tan((rv - ru) / 4) * r
+        p0 = (c[0] + r * math.cos(ru), c[1] + r * math.sin(ru))
+        p1 = (c[0] + r * math.cos(rv), c[1] + r * math.sin(rv))
+        segs.append(((p0[0] - h * math.sin(ru), p0[1] + h * math.cos(ru)),
+                     (p1[0] + h * math.sin(rv), p1[1] - h * math.cos(rv)), p1))
+    return segs
+
+
+def ou_ball(sgn, top, under, r):
+    """One ball terminal of Ȣ ȣ (the designer, 2026-12-20: the stroke
+    thickening into a ball, aligned with the stroke): the 8's top hairline,
+    cut at the neck top = (x0, y0, slope), runs straight on along its tangent
+    into the ball's top; the ball's centre is a radius below that tangent,
+    OU_LEAD radii past the neck. The ball runs round through the gap side
+    and its bottom to its back, then the piece closes inside the stroke
+    behind the neck: the 8's own underside meets the ball in one crossing,
+    as on f and c (a swell curve to an underside point read across the
+    stroke folded back on the steep sides, ȣ's right ball came off). `under`
+    (x, y, slope) is where the neck's normal leaves the stroke's underside. Every extreme a node (the ball's
+    arcs split at the axes). Returns (points, the ball's centre)."""
+    x0, y0, s0 = top
+    xq, yq, _ = under
+    a = math.atan(s0)
+    ca, sa = math.cos(a), math.sin(a)
+
+    def turned(dx, dy):  # an offset from the neck in the stroke's frame (its top level)
+        return (x0 + dx * ca - dy * sa, y0 + dx * sa + dy * ca)
+    c = turned(-sgn * OU_LEAD * r, -r)
+    a0 = 90 + math.degrees(a)  # where the top's tangent touches the ball
+    a1 = a0 + sgn * 270  # its back, pointing along the stroke away from the gap
+    arcs = _arc(c, r, a0, a1)
+    # inside the stroke: half way across it, behind the neck (the 8 is cut
+    # across the stroke at the neck, open_eight_pieces)
+    ix = (x0 + xq) / 2 + sgn * OU_LEAD * r * ca
+    iy = (y0 + yq) / 2 + sgn * OU_LEAD * r * sa
+
+    def p(x, y):
+        return (round(x, 1), round(y, 1))
+    pts = [p(x0, y0), p(*turned(-sgn * OU_LEAD * r, 0))]
+    pts += [tuple(p(*q) for q in seg) for seg in arcs]
+    pts.append(p(ix, iy))
+    return pts, c
+
+
+def open_eight_pieces(sides, r, base, pivot, sy):
+    """derive.attach's (cuts, pieces) for Ȣ ȣ: the 8 (a piece stretched by sy
+    about the height pivot), its top taken out between the two necks across
+    the stroke (along each neck's normal: a vertical cut sliced along the
+    old-style 8's steep side), and a ball terminal (ou_ball) on each side
+    (sgn, top, under): the neck's point on the 8's top and where its normal
+    leaves the underside, each (x, y, slope)."""
+    pieces = [(base, (-BIG, -BIG, BIG, BIG), (0, pivot), (1, sy, 0, pivot))]
+    (_, (lx, ly, _), (lux, luy, _)), (_, (rx, ry, _), (rux, ruy, _)) = sorted(sides, key=lambda q: q[0])
+    k = OU_THROUGH
+    clear = [(lx, ly), (round(lx + (lux - lx) * k, 1), round(ly + (luy - ly) * k, 1)),
+             (round(rx + (rux - rx) * k, 1), round(ry + (ruy - ry) * k, 1)), (rx, ry),
+             (rx, pivot + 200), (lx, pivot + 200)]
+    pieces.append(("clear", clear, (0, 0), (1, 1, 0, 0)))
+    for sgn, top, under in sides:
+        pieces.append(("poly", ou_ball(sgn, top, under, r)[0], (0, 0), (1, 1, 0, 0)))
+    return [(-BIG, -BIG, BIG, BIG)], pieces
+
+
+def _edge_slope(glyph, x, y):
+    """dy/dx of the glyph's curve through (x, y), read off the curve itself
+    (a slab's ink bounds were 2 degrees off at ȣ's neck)."""
+    best = None
+    for c in glyph.contours:
+        pts = list(c.points)
+        on = [i for i, q in enumerate(pts) if q.type]
+        for k, i in enumerate(on):
+            j = on[(k + 1) % len(on)]
+            seg = [pts[(i + m) % len(pts)] for m in range((j - i) % len(pts) + 1)]
+            if len(seg) != 4:
+                continue
+            (x0, y0), (x1, y1), (x2, y2), (x3, y3) = ((q.x, q.y) for q in seg)
+            for n in range(401):
+                t = n / 400
+                u = 1 - t
+                bx = u**3 * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t**3 * x3
+                by = u**3 * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t**3 * y3
+                d = math.hypot(bx - x, by - y)
+                if best is None or d < best[0]:
+                    dx = 3 * (u * u * (x1 - x0) + 2 * u * t * (x2 - x1) + t * t * (x3 - x2))
+                    dy = 3 * (u * u * (y1 - y0) + 2 * u * t * (y2 - y1) + t * t * (y3 - y2))
+                    best = (d, dy / dx if dx else 0.0)
+    return best[1]
+
+
+def open_eight_measure(up, name):
+    """Ȣ ȣ's band on the style's own 8 (`up`, the recipes' upright frame), read
+    as the piece will stand: stretched by sy about its top."""
+    import derive
+
+    base, case, round_letter, gap, share = OU[name]
+    r = round(share * derive.strokes(up, case)[1], 1)
+    b = up[base].getBounds(up)
+    g = up[base]
+    ink = derive.to_path(up, g)
+
+    def run(x):
+        return derive.vertical_runs(up, base, x)[-1]
+
+    # the top's middle: the highest point of the outer curve
+    cx = max(range(round(b.xMin), round(b.xMax)), key=lambda x: run(x)[1])
+    pivot = round(run(cx)[1])
+    floor = derive.ink_bounds(up, round_letter)[1]
+    sy = round((pivot - floor) / (pivot - b.yMin), 4)
+
+    def stretched(x, y, s):
+        return (round(x, 1), round(pivot + (y - pivot) * sy, 1), round(s * sy, 4))
+
+    def top(x):
+        y = run(x)[1]
+        return x, y, _edge_slope(g, x, y)
+
+    def under(x0, y0, s0):
+        """where the neck's normal leaves the stroke's underside (on the steep
+        side a vertical line runs down the whole bowl)"""
+        a = math.atan(s0)
+        nx, ny = math.sin(a), -math.cos(a)
+        lo, hi = 1.0, 1.0
+        while ink.contains((x0 + nx * hi, y0 + ny * hi)):
+            lo, hi = hi, hi + 4
+        for _ in range(30):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if ink.contains((x0 + nx * mid, y0 + ny * mid)) else (lo, mid)
+        x, y = x0 + nx * lo, y0 + ny * lo
+        return x, y, _edge_slope(g, x, y)
+
+    sides = []
+    for sgn in (1, -1):
+        x0 = cx + sgn * (gap / 2 + r)
+        for _ in range(8):  # the neck moved until the ball's gap side stands at the gap
+            t = top(x0)
+            c = ou_ball(sgn, stretched(*t), stretched(*under(*t)), r)[1]
+            x0 += cx + sgn * (gap / 2 + r) - c[0]
+        t = top(x0)
+        sides.append((sgn, stretched(*t), stretched(*under(*t))))
+    return ("x", *open_eight_pieces(sides, r, base, pivot, sy))
+
+
+def open_eight_recipes():
+    """Ȣ ȣ in every style, each on that style's own 8 (OU)."""
+    return {chr(int(n[3:], 16)): ("attach", OU[n][0], AttachBand(lambda up, n=n: open_eight_measure(up, n)))
+            for n in OU}

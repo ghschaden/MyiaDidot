@@ -6,7 +6,7 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: Latin 767/980, Phonetic 473/481; see `scripts/coverage_refs.py`). Add each target set to `scripts/coverage.py` before drawing, build Regular first with each style derived from its own final base, and pass collision, kerning-group, and pair tests as each batch lands.
 
-- [ ] **Phonetic Extensions (`U+1D00–1D7F`)**: 8 deferred — `ᴕ ᴽ` (awaiting `Ȣ ȣ`, new drawing: options first), `ᴤ ᴥ ᵜ ᵹ` (new drawing), `ᵫ ᵺ` (ligatures).
+- [ ] **Phonetic Extensions (`U+1D00–1D7F`)**: 8 deferred — `ᴕ ᴽ` (next: from `Ȣ ȣ`, added 2026-12-20; ᴕ likely ȣ.sc), `ᴤ ᴥ ᵜ ᵹ` (new drawing), `ᵫ ᵺ` (ligatures).
 - [ ] **IPA chart shaping & glyph notes** (per [official IPA chart font notes](https://www.internationalphoneticassociation.org/content/full-ipa-chart)):
   - Labiodental flap `ⱱ` (`U+2C71`, sole missing official IPA chart consonant; in Latin Extended-C) — model proportion/hook after Doulos SIL rather than DejaVu Sans.
   - Chao tone-bar OpenType shaping (`˥ ˦ ˧ ˨ ˩`, `U+02E5–02E9`): add contextual contour joins (`calt`) for multi-tone sequences (e.g. `˩˥`, `˥˩`, `˧˦˨`) on a single staff.
@@ -15,7 +15,7 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
 - [ ] **Kerning for newly created letters**: check kerning and kerning groups for the newly created Phase 11 letters.
 - [ ] **Remaining Latin blocks** (new drawing last):
   - Latin Extended Additional (`U+1E00–1EFF`, 10 missing)
-  - Latin Extended-B (`U+0180–024F`, 43 missing; `Ȣ ȣ` next, for `ᴕ ᴽ`)
+  - Latin Extended-B (`U+0180–024F`, 41 missing)
   - Latin Extended-C (`U+2C60–2C7F`, 20 missing vs. Charis SIL; includes `ⱱ`)
   - Latin Extended-D and -E (`U+A720–A7FF`, `U+AB30–AB6F`: medievalist, Germanist)
 - [ ] **Construction manifest**: build on `main` (base, transform, operations per derived letter) before the largest derived batches so they remain checkable.

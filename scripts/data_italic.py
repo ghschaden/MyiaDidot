@@ -690,7 +690,8 @@ CLICK_GAP = 120
 OWN_RECIPE = {"ʀ", "ɑ", "Ƀ", "ƀ", "Ð", "Ħ", "Ŧ", "ħ", "đ",
               *"ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿",
               *"꜀꜁꜂꜃꜄꜅꜆꜇ꜗꜘꜙꜚꜝꜞꜟ"}
-KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ", "ᶏ"}
+# Ȣ ȣ the Regular's sloped: built on the Italic's own 8s they looked odd (the designer, 2026-12-20)
+KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ", "ᶏ", "Ȣ", "ȣ"}
 # The currency signs' strokes (recipe_bands.Lines, family 8, 2026-12-01:
 # proofs/2026-12/currency-measured-2026-12-01.pdf), each placed on the edges
 # it reads. ₵ and ₲ share one offset (cent_line) right of the letter's middle

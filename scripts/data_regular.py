@@ -23,6 +23,7 @@ from recipe_bands import (
     didot_smooth_curl_pieces,
     didot_turned_y_belt_pieces,
     modifier_tone_geometric,
+    open_eight_pieces,
     palatal_tail,
     retroflex_tail,
     spacing_mod_geometric,
@@ -178,6 +179,18 @@ RECIPES = [
     # ƀ across the ascender at ħ's bar (1132)
     ("Ƀ", "bar", "B", ("c", 360, "first")),
     ("ƀ", "bar", "b", ("x", 1132, "first")),
+    # Ȣ ȣ (2026-12-20, the designer's A4): 8 and the old-style 8, the top cut
+    # open, round-ended drops hanging into the gap (recipe_bands.OU); measured
+    # on them as recipe_bands.open_eight_measure reads them (undo frame):
+    # measure again if they change. The other styles measure their own
+    ("Ȣ", "attach", "eight", ("x", *open_eight_pieces([
+        (1, (791.2, 1398.1, -0.4977), (752.9, 1320.0, -0.9016)),
+        (-1, (319.8, 1388.9, 0.5761), (347.3, 1340.5, 0.7338))],
+        66.6, "eight", 1450, 1.0082))),
+    ("ȣ", "attach", "eightoldstyle", ("x", *open_eight_pieces([
+        (1, (655.4, 1203.0, -0.6633), (612.1, 1138.5, -1.203)),
+        (-1, (250.6, 1202.3, 0.6621), (278.6, 1160.6, 0.9521))],
+        58.2, "eightoldstyle", 1260, 0.9945))),
     # ᵽ: across the bowl at the bar height, as Charis and Noto (2026-11-27,
     # T12; it crossed the descender at -290)
     ("ᵽ", "bar", "p", ("x", None, "all", (120, 100))),
@@ -1287,7 +1300,8 @@ SMOOTH_CURVES = {"Ƭ": (1300, 1400), "ⱳ.sc": (900, 960)}
 # degrees off (phase 11, 2026-12-17), their subscripts ᵣ ᵩ ᵪ and extIPA
 # modifiers 𐞑 𐞒 𐞞 𐞣 𐞦 𐞨 (2026-12-18) with them
 ROUND_SMOOTHLY = {"₾", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "ᵣ", "ᵩ", "ᵪ", "𐞑", "𐞒", "𐞞", "𐞣", "𐞦", "𐞨",
-                  "ʾ", "ʿ", "˒", "˓", "ꜝ", "ꜞ", "ꜟ"}
+                  "ʾ", "ʿ", "˒", "˓", "ꜝ", "ꜞ", "ꜟ",
+                  "Ȣ", "ȣ"}  # Ȣ ȣ: the 8 stretched, the line into the ball 15 units (2.2 degrees off rounded)
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):
 # scaled into the fit band as the plain letter would be, not by its own ink
 ENLARGE_LIKE = {"ʛ": "g.sc"}

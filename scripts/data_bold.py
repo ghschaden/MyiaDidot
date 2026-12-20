@@ -20,6 +20,7 @@ from recipe_bands import (
     latin_ext_g_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
+    open_eight_recipes,
     palatal_tail,
     palatal_tail_stroke,
     retroflex_tail,
@@ -562,6 +563,7 @@ BOLD_RECIPES = {
     **modifier_tone_mark_recipes(bold=True),
     **modifier_tone_geometric(bold=True),
     **latin_ext_g_recipes(bold=True, italic=False),
+    **open_eight_recipes(),  # Ȣ ȣ on the Bold's own 8s (2026-12-20)
     # ᴊ: stretch horizontally instead of uniform enlarge so the ball-to-stem gap
     # stays open (~32 u, matching Bold j.sc's 33 u, vs 0 u under enlarge)
     "ᴊ": ("stretch", "j.sc", ("o.sc", "o", "i.sc", "n")),

@@ -87,7 +87,7 @@ OWN_SETS = {
     "Myia_ModifierTones": "꜀꜁꜂꜃꜄꜅꜆꜇꜈꜉꜊꜋꜌꜍꜎꜏꜐꜑꜒꜓꜔꜕꜖ꜗꜘꜙꜚꜝꜞꜟ",
     # Latin Extended-G (U+1DF00-1DF1E, 31 glyphs; 2026-12-19..20)
     # Latin Extended-B letters added in phase 11 (2026-12-20)
-    "Myia_LatinExtB": "Ƀƀ",
+    "Myia_LatinExtB": "ɃƀȢȣ",
     "Myia_LatinExtG": "𝼀𝼁𝼂𝼃𝼄𝼅𝼆𝼇𝼈𝼉𝼊𝼋𝼌𝼍𝼎𝼏𝼐𝼑𝼒𝼓𝼔𝼕𝼖𝼗𝼘𝼙𝼚𝼛𝼜𝼝𝼞",
 }
 

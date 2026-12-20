@@ -61,6 +61,9 @@ EXTRA = [
     ("s.sc", "H", "make_italic.level_gain"),
     ("n.sc", "h.sc", "make_italic.level_gain"), ("n.sc", "N", "make_italic.level_gain"),
     ("n.sc", "H", "make_italic.level_gain"),
+    # recipe_bands.open_eight_measure: the ball as a share of the case's stem, the bowl's overshoot as the case's round letter
+    ("uni0222", "I", "recipe_bands.open_eight_measure"), ("uni0222", "O", "recipe_bands.open_eight_measure"),
+    ("uni0223", "l", "recipe_bands.open_eight_measure"), ("uni0223", "o", "recipe_bands.open_eight_measure"),
 ]
 
 
