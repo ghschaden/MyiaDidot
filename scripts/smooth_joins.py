@@ -122,6 +122,14 @@ GAPS = {
     "uni028A": (554, 625, 90),
 }
 
+# glyph: [(x, y, radius)] of zero/tiny segments dropped before stem_joins.finish
+CRUMBS = {
+    # 𝼄 (U+1DF04): pathops.union + rounding leaves a zero-length line at
+    # (325, 813) inside uni029F's unmended top-left serif bracket, hiding the
+    # retreat from stem_joins.finish until degenerate.mend removes it later
+    "u1DF04": [(325, 813, 2)],
+}
+
 
 def _ons(contour):
     return [i for i, p in enumerate(contour.points) if p.type]
@@ -228,6 +236,11 @@ def finish(font):
         if absent(font, name):
             continue
         gap(font[name], cx, y0, width)
+    for name, spots in CRUMBS.items():
+        if absent(font, name):
+            continue
+        for x, y, r in spots:
+            crumbs(font[name], x, y, r)
     for name, spots in FILLETS.items():
         if absent(font, name):
             continue

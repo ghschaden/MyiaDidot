@@ -10,11 +10,15 @@ modules, italic_geometry and the standard library
 
 
 from recipe_bands import (
+    didot_double_bar_pieces,
     didot_esh_curl_pieces,
+    didot_feng_trill_pieces,
     didot_fishhook_top,
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    didot_s_curl_pieces,
+    didot_smooth_curl_pieces,
     modifier_tone_geometric,
     palatal_tail,
     retroflex_tail,
@@ -1148,6 +1152,61 @@ RECIPES = [
     ("ꜞ", "attach", "space", ("x", [], [("exclamdown", (-BIG, -BIG, BIG, BIG), (282, -479), (0.58, 0.58, 220, 535))], 440)),
     ("ꜟ", "attach", "space", ("x", [], [("exclamdown", (-BIG, -BIG, BIG, BIG), (282, 943), (0.58, 0.58, 220, 180))], 440)),
     *((ch, op, src, band) for ch, (op, src, band) in modifier_tone_geometric(bold=False).items()),
+    # Phase 11 Latin Extended-G (U+1DF00-1DF1D excl. deferred 𝼆 𝼞, 29 glyphs; 2026-12-19)
+    # Pure transforms: mirror / turn
+    ("𝼁", "mirror", "ɡ", None),
+    ("𝼂", "turn", "ɢ", "x"),
+    ("𝼃", "mirror", "k", None),
+    ("𝼇", "mirror", "ŋ", None),
+    ("𝼐", "turn", "ᴋ", "x"),
+    # Feng digraph with trill (U+1DF00): native f top-right arch+ball at wave 3
+    ("𝼀", "attach", "ʩ", ("x", [(594, 1150, BIG, BIG)],
+                          didot_feng_trill_pieces(595, 810, 1020, 1226,
+                                                  y_top=1512, y_dip=1375, hair=48,
+                                                  t_cusp=72, base="uni02A9"))),
+    # Belt addition: 𝼄 (ʟ with belt; 𝼆 deferred for redraw)
+    ("𝼄", "attach", "ʟ", ("x", [], [
+        ("curl", {"at": ("pt", 250, 440, 52), "dir": 180, "turn": "cw",
+                  "r": (155, 122), "sweep": 195, "ball": 26, "t": (82, 52), "lead": 0}, (0, 0), (1, 1, 0, 0)),
+        ("rect", (240, 414, 620, 466), (0, 0), (1, 1, 0, 0)),
+    ])),
+    # Double bars on esh (U+1DF0B-1DF0C)
+    ("𝼋", "attach", "uni0283", ("x", [], didot_double_bar_pieces(227, 391, 350, 560, over=168, t=56))),
+    ("𝼌", "attach", "uni0286", ("x", [], didot_double_bar_pieces(227, 391, 350, 560, over=168, t=56))),
+    # Curls: 𝼍 (ʇ), 𝼎 (ʖ), 𝼏 (ʗ) (𝼞 deferred)
+    ("𝼍", "attach", "uni0287", ("x", [(-BIG, -BIG, BIG, -90)],
+                                didot_smooth_curl_pieces(358, 520, -90, y_bot=-385, y_top=-55, rx_left=225,
+                                                         x_exit_dx=160, y_exit=-385, hair=52, t_left=105, t_exit=96))),
+    ("𝼎", "attach", "uni0296", ("x", [(-BIG, -100, 480, 460)],
+                                didot_s_curl_pieces(480, 3, 61, x_lo=133, x_exit_out=850,
+                                                    y_top=290, y_exit=-30, t_left=102, t_hair=52, t_exit=96))),
+    ("𝼏", "attach", "uni0297", ("x", [(600, -BIG, BIG, -196)],
+                                [("curl", {"at": ("pt", 600, -578, 56), "dir": 0, "turn": "ccw",
+                                           "r": (120, 145), "sweep": 270, "ball": 40, "t": (110, 56)},
+                                  (0, 0), (1, 1, 0, 0)),
+                                 ("line", ((480, -400), (480, -830), 110), (0, 0), (1, 1, 0, 0))])),
+    # L with fishhook (U+1DF11)
+    ("𝼑", "attach", "l", ("x", [],
+                          [("r", (350, 500, BIG, BIG), (370, 0), (1, 1, 364, 0))], 830)),
+    # Retroflex hooks (9 glyphs)
+    ("𝼅", "attach", "uni026E", retroflex_tail(707, -410.5, 47, "left", w_stem=105, rx_in=90, ry_in=74, y_bot=-840, hook_depth=260, sx=0.70, cuts=[(364, -BIG, 707, 160), (320, -BIG, 366, 0)])),
+    ("𝼈", "hook", "ɺ", ("x", "down-right", "last", 48, 0, 200)),
+    ("𝼉", "hook", "ƭ", ("x", "down-right", "first", 290, 20, 400)),
+    ("𝼊", "attach", "exclam", ("x", [],
+                               [("poly", didot_retroflex_poly(229.5, 334.5, 115, 0, 420, sx=0.72), (0, 0), (1, 1, 0, 0))], 540)),
+    ("𝼙", "attach", "uni02A4", retroflex_tail(1227, -410.5, 47, "left", w_stem=105, rx_in=90, ry_in=74, y_bot=-840, hook_depth=260, sx=0.70, cuts=[(910, -BIG, 1227, 160), (840, -BIG, 912, 0)])),
+    ("𝼚", "attach", "uni0268", retroflex_tail(425, 24, 48, "right", w_stem=105, rx_in=65, ry_in=68, y_bot=-420, sx=0.70, cuts=[(430, -BIG, BIG, 100)])),
+    ("𝼛", "attach", "o", ("x", [], [("poly", didot_retroflex_poly(120, 225, 220, 0, 420, sx=0.70), (0, 0), (1, 1, 0, 0))])),
+    ("𝼜", "attach", "uni02A7", retroflex_tail(498, -604.6, 45.4, "left", w_stem=105, rx_in=85, ry_in=74, y_bot=-925, hook_depth=215, sx=0.68, cuts=[(-BIG, -BIG, 498, -200)])),
+    ("𝼝", "attach", "c", retroflex_tail(540, 14, 56, "right", w_stem=105, rx_in=80, ry_in=76, y_bot=-420, sx=0.70, cuts=[(540, -BIG, BIG, 380)])),
+    # Palatal hooks (7 glyphs)
+    ("𝼒", "attach", "uni02A4", palatal_tail(1930, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, x_from=1560)),
+    ("𝼓", "attach", "uni026C", palatal_tail(410, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(415, -BIG, BIG, 100)])),
+    ("𝼔", "attach", "eng", palatal_tail(1275, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, x_from=900)),
+    ("𝼕", "attach", "uni0279", palatal_tail(685, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(690, -BIG, BIG, 100)])),
+    ("𝼖", "attach", "uni027E", palatal_tail(415, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(420, -BIG, BIG, 100)])),
+    ("𝼗", "attach", "uni02A7", palatal_tail(1098, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, x_from=728, width=1240)),
+    ("𝼘", "attach", "uni0292", palatal_tail(1303, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, x_from=933)),
 ]
 
 # sidebearing changes (left, right) after the recipe, where what it added
@@ -1181,6 +1240,8 @@ SPACING = {
     "ƫ": (0, -80), "ᶃ": (0, -50),
     # Phase 11 IPA Extensions (2026-12-18)
     "ʠ": (0, -250), "ɿ": (290, 0), "ʮ": (100, 0), "ʯ": (0, -140),
+    # Phase 11 Latin Extended-G (2026-12-19)
+    "𝼈": (0, -120), "𝼚": (0, -255), "𝼝": (0, -60),
 }
 
 # letters made from a wider base whose bowl, left of the last stem, is

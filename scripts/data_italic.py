@@ -26,6 +26,7 @@ from recipe_bands import (
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    latin_ext_g_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
     palatal_tail,
@@ -121,7 +122,9 @@ NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ
                  "ʠ", "ɼ", "ɿ", "ʅ", "ʗ", "ɷ", "ʆ", "ʓ", "ʮ", "ʯ", "ʬ", "ʭ",
                  "ʣ", "ʤ", "ʥ", "ʦ", "ʧ", "ʨ", "ʩ", "ʪ", "ʫ",
                  "ʾ", "ʿ", "˂", "˃", "˄", "˅", "ˍ", "ˎ", "ˏ", "˒", "˓", "˔", "˕", "˖", "˟",
-                 "˪", "˫", "ˬ", "˭", "˯", "˰", "˱", "˲", "˴", "˵", "˶", "˷", "˸", "˹", "˺", "˻", "˼", "˽", "˾", "˿"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
+                 "˪", "˫", "ˬ", "˭", "˯", "˰", "˱", "˲", "˴", "˵", "˶", "˷", "˸", "˹", "˺", "˻", "˼", "˽", "˾", "˿",
+                 "𝼀", "𝼄", "𝼅", "𝼈", "𝼉", "𝼊", "𝼋", "𝼌", "𝼍", "𝼎", "𝼏", "𝼑",
+                 "𝼒", "𝼓", "𝼔", "𝼕", "𝼖", "𝼗", "𝼘", "𝼙", "𝼚", "𝼛", "𝼜", "𝼝"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
 TRANSPLANT = set()  # other recipes better transplanted
 
 # small caps left to FontForge's drafts of the Italic's capitals (as the
@@ -1104,6 +1107,8 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # sheared about XH/2; dotted/left-stem tone bars ꜈-꜖ inherit sloped(0) like ˥-˩
                   **modifier_tone_mark_recipes(bold=False, italic=True),
                   **modifier_tone_geometric(bold=False, include_tone_bars=False),
+                  **latin_ext_g_recipes(bold=False, italic=True),
+                  "𝼉": ("attach", "uni01AD", Stroke("uni01AD", 350, partial(retroflex_didot_italic, y_cut=305, cut_l=-10000, cut_r=95, y_exit_hi=600), pick=0, frame="x")),
                   "ɽ": ("attach", "r", Tail("r", 100, 100, (), **LOWER_TAIL)),
                   # ɽ.sc ʈ.sc: the tail on the stem (its foot serif cut away),
                   # at the small caps' depth (-360, matching Regular & Bold)
@@ -1452,7 +1457,9 @@ ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
                        # and tighten ᶃ's excess right bearing
                        "uni1D83": (0, -180), "uni1D8B": (-215, -135),
                        # Phase 11 IPA Extensions (2026-12-18)
-                       "uni027F": (200, 0), "uni0286": (-110, -40), "uni02AD": (0, 140), "uni02AE": (80, 0), "uni02AF": (80, -140)}
+                       "uni027F": (200, 0), "uni0286": (-110, -40), "uni02AD": (0, 140), "uni02AE": (80, 0), "uni02AF": (80, -140),
+                       # Phase 11 Latin Extended-G (2026-12-19)
+                       "u1DF0B": (-215, -135), "u1DF0C": (-110, -40)}
 # the low quotes are the high one moved straight down (the Regular's
 # offsets), and the high one is placed for its height, leaning right of its
 # advance: at the baseline they stood right of the comma's place and

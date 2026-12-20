@@ -25,6 +25,7 @@ from recipe_bands import (
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    latin_ext_g_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
     palatal_tail,
@@ -315,6 +316,17 @@ ITALIC_BOLD_REBUILD = {
     "uni0256": "ɖ: its own recipe (ITALIC_BOLD_RECIPES); emboldened whole, the tail thin where it met the stem",
     "uni026C": "ɬ: its own recipe (ITALIC_BOLD_RECIPES), larger belt loop proportioned for Bold Italic l's stem",
     "uniA7AD": "Ɬ: its own recipe (ITALIC_BOLD_RECIPES), larger belt loop proportioned for Bold Italic L's stem",
+    # Phase 11 Latin Extended-G (2026-12-19): no-cut attach recipes rebuilt on BI bases
+    "u1DF04": "𝼄: BI ʟ with BI belt loop (ITALIC_BOLD_RECIPES)",
+    "u1DF0A": "𝼊: BI exclam keeping native dot + BI retroflex hook (ITALIC_BOLD_RECIPES)",
+    "u1DF0B": "𝼋: BI ʃ with BI double bar (ITALIC_BOLD_RECIPES)",
+    "u1DF0C": "𝼌: BI ʆ with BI double bar (ITALIC_BOLD_RECIPES)",
+    "u1DF11": "𝼑: BI l with BI r fishhook shoulder (ITALIC_BOLD_RECIPES)",
+    "u1DF12": "𝼒: BI ʤ with BI palatal hook (ITALIC_BOLD_RECIPES)",
+    "u1DF14": "𝼔: BI ŋ with BI palatal hook (ITALIC_BOLD_RECIPES)",
+    "u1DF17": "𝼗: BI ʧ with BI palatal hook (ITALIC_BOLD_RECIPES)",
+    "u1DF18": "𝼘: BI ʒ with BI palatal hook (ITALIC_BOLD_RECIPES)",
+    "u1DF1B": "𝼛: BI o with BI retroflex hook (ITALIC_BOLD_RECIPES)",
 }
 
 # the Bold Italic's curls over the top (ITALIC_BOLD_RECIPES): radii, turn and ball
@@ -1124,6 +1136,8 @@ ITALIC_BOLD_RECIPES = {
     # tone_bar_dx aligns ꜈-꜖ onto the y=0 slant of ˥-˩
     **modifier_tone_mark_recipes(bold=True, italic=True),
     **modifier_tone_geometric(bold=True, tone_bar_dx=round(SLANT * XH / 2, 1)),
+    **latin_ext_g_recipes(bold=True, italic=True),
+    "𝼉": ("attach", "uni01AD", Stroke("uni01AD", 350, partial(retroflex_taper_bi, y_cut=310, cut_l=-10000, cut_r=138, y_exit_hi=600), pick=0, frame="x")),
     # ɻ Ɽ Ʈ ʈ ɭ ɽ.sc ʈ.sc (2026-12-12): unified with ɖ / ɳ on Bold's
     # continuous left-tapering Didot retroflex hook
     "ɻ": ("attach", "uni0279", Stroke("uni0279", 250, partial(retroflex_taper_bi, y_cut=250, cut_l=-108, cut_r=118, y_exit_lo=200, y_exit_hi=450), pick=1, frame="x")),
@@ -1313,6 +1327,8 @@ ITALIC_SIDEBEARINGS = {
                        "uni1D98": (215, 135), "uni1D99": (0, -47),
                        # Phase 11 palatal hooks (2026-12-18): cancel Italic's uni0283 offset on ᶋ
                        "uni1D8B": (215, 135),
+                       # Phase 11 Latin Extended-G (2026-12-19): cancel Italic's uni0283/uni0286 offsets on 𝼋/𝼌
+                       "u1DF0B": (215, 135), "u1DF0C": (110, 40),
                        # punctuation sidebearings (Phase 8 step 4, 2026-12-12; period (-35, -25) keeps
                        # period/ellipsis within 0.05 of comma inside public.kern2.comma at the same width;
                        # quotedblbase/quotesinglbase follow comma's -18L per ITALIC_STANDS_AS)

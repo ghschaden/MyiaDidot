@@ -17,6 +17,7 @@ from recipe_bands import (
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    latin_ext_g_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
     palatal_tail,
@@ -199,6 +200,17 @@ BOLD_REBUILD = {
     "uni0188": "ƈ: its own recipe (BOLD_RECIPES), rising off Bold c's top arch to match Ɠ",
     "uni026C": "ɬ: its own recipe (BOLD_RECIPES), larger belt loop proportioned for Bold l's stem",
     "uniA7AD": "Ɬ: its own recipe (BOLD_RECIPES), larger belt loop proportioned for Bold L's stem",
+    # Phase 11 Latin Extended-G (2026-12-19): no-cut attach recipes rebuilt on Bold bases
+    "u1DF04": "𝼄: Bold ʟ with Bold belt loop (BOLD_RECIPES)",
+    "u1DF0A": "𝼊: Bold exclam keeping native dot + Bold retroflex hook (BOLD_RECIPES)",
+    "u1DF0B": "𝼋: Bold ʃ with Bold double bar (BOLD_RECIPES)",
+    "u1DF0C": "𝼌: Bold ʆ with Bold double bar (BOLD_RECIPES)",
+    "u1DF11": "𝼑: Bold l with Bold r fishhook shoulder (BOLD_RECIPES)",
+    "u1DF12": "𝼒: Bold ʤ with Bold palatal hook (BOLD_RECIPES)",
+    "u1DF14": "𝼔: Bold ŋ with Bold palatal hook (BOLD_RECIPES)",
+    "u1DF17": "𝼗: Bold ʧ with Bold palatal hook (BOLD_RECIPES)",
+    "u1DF18": "𝼘: Bold ʒ with Bold palatal hook (BOLD_RECIPES)",
+    "u1DF1B": "𝼛: Bold o with Bold retroflex hook (BOLD_RECIPES)",
 }
 
 
@@ -542,6 +554,7 @@ BOLD_RECIPES = {
     # Phase 11 Modifier Tone Letters (2026-12-19): built on Bold's own marks & weight
     **modifier_tone_mark_recipes(bold=True),
     **modifier_tone_geometric(bold=True),
+    **latin_ext_g_recipes(bold=True, italic=False),
     # ᴊ: stretch horizontally instead of uniform enlarge so the ball-to-stem gap
     # stays open (~32 u, matching Bold j.sc's 33 u, vs 0 u under enlarge)
     "ᴊ": ("stretch", "j.sc", ("o.sc", "o", "i.sc", "n")),
@@ -583,7 +596,7 @@ BOLD_HOOK_JOIN = ("ƙ", "ɓ", "ɗ", "ɦ")
 # ɕ ʑ: the loop's counter has a straight chord, 5 degrees off the vertical,
 # between the ring's end and its inner arc (a kink of 5.3 degrees at the
 # end): made one curve (make_bold.round_loop_chord).
-BOLD_LOOP_CHORD = ("ɕ", "ʑ")
+BOLD_LOOP_CHORD = ("ɕ", "ʑ", "𝼏")
 
 # Reviewed weight-aware choices: the rounder emboldening can lighten or
 # dent a body, and a local contour repair must not switch its construction.
