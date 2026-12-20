@@ -137,9 +137,9 @@ u1DF0E zone 1                    # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF0F kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 234,10 2.9 degrees
 u1DF0F wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1 against 0: 270,-463 8 degrees
 u1DF11 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 385,480 7.6 degrees
-u1DF12 step 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1139,884 49 units aside; 1024,515 65 units aside
-u1DF13 stem 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): at 1118 275 against uni026C's 253
-u1DF13 wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2 against 1: 301,166 5 degrees; 312,194 4 degrees
+u1DF12 step 1                    # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 1020,515 63 units aside
+u1DF13 smooth 1                  # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 329,-11 2.6 degrees
+u1DF15 kink 1                    # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 801,-9 4.0 degrees
 u1DF16 smooth 1                  # designed (approved proofs/2026-12/p11-u1df16-bold-bi-2026-12-20.pdf, Option B): 450,443 2.2 degrees
 u1DF16 step 1                    # designed (approved proofs/2026-12/p11-u1df16-bold-bi-2026-12-20.pdf, Option B; inherited BI uni027E left foot serif): 15,57 52 units aside
 u1DF17 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 598,896 4.4 degrees
@@ -148,13 +148,10 @@ u1DF18 slant 1                   # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF18 stroke 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): lc 88 against 269 (0.33, lighter)
 u1DF18 zone 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): top +10 from 884
 u1DF19 kink 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 821,-521 4.7 degrees; 1044,-402 6.3 degrees
-u1DF19 step 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1139,884 49 units aside; 1024,515 65 units aside
-u1DF1A base 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 58% of uni0268 kept (attach)
+u1DF19 step 1                    # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 1020,515 63 units aside
 u1DF1A smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 337,670 5.6 degrees
-u1DF1A wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1 against 0: 332,663 17 degrees
 u1DF1C kink 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 598,896 4.4 degrees; -78,-542 3.2 degrees
 u1DF1C wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2 against 0: 70,259 4 degrees; 409,209 5 degrees
-u1DF1D kink 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 540,-64 5.7 degrees; 594,-262 5.0 degrees
 u1DF1E stroke 1                  # candidate Phase 11 Latin Extended-G completion (𝼆 𝼞, approved proofs/2026-12/p11-latin-ext-g-two-2026-12-20.pdf): lc 221 against 269 (0.82, lighter)
 uni0187 wobble 1                 # designed G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 2 against 0: 1450,1325 48 degrees; 1470,1313 14 degrees
 uni0188 slant 1                  # designed 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 25.0 degrees, not 15.2
@@ -266,7 +263,6 @@ uni02A0 kink 2                   # candidate p11-ipa-extensions: 787,854 3.4 deg
 uni02A3 smooth 1                 # candidate p11-ipa-extensions: 937,1388 2.8 degrees
 uni02A3 wobble 1                 # candidate p11-ipa-extensions: 5 against 1: 838,71 25 degrees; 857,156 29 degrees; 884,64 197 degrees; 1062,135 140 degrees; 1068,356 15 degrees
 uni02A4 step 1                   # candidate p11-ipa-extensions: 1024,515 65 units aside
-uni02A4 wobble 1                 # candidate p11-ipa-extensions: 1 against 0: 833,65 4 degrees
 uni02A5 smooth 1                 # candidate p11-ipa-extensions: 937,1388 2.8 degrees
 uni02A5 wobble 1                 # candidate p11-ipa-extensions: 4 against 1: 837,65 9 degrees; 886,67 180 degrees; 1061,136 140 degrees; 1068,356 15 degrees
 uni02A6 stem 1                   # candidate p11-ipa-extensions: at 332 273 against t's 251

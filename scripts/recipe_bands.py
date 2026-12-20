@@ -500,16 +500,47 @@ def didot_retroflex_poly(l, r, y_top, y_base, depth, sx=0.80, bold=False):
     ]
 
 
+def _under_fillet(x, under, l, cy, t):
+    """A tilted curl's (rise) underside made again: from the exit stroke's
+    underside at x (under: its y and slope) along it, down into the hook
+    stem's left edge l at the ring's end cy, upright. The tilted ring's
+    inner ellipse (as narrow as the stem is wide against the radius) dipped
+    under the stroke there in a tooth (the Bold Italic's 𝼓 𝼕 𝼚, 2026-12-20).
+    Pieces: what lies below the curve cleared, above it filled. under may
+    name its own start (x, y, slope) back along the stroke, past the base's
+    last node there (at x itself the cut left that node a stub away).
+    """
+    if len(under) == 3:
+        x, yb, sb = under
+    else:
+        yb, sb = under
+    h = (l - x) * 0.5
+    fillet = ((round(x + h, 1), round(yb + sb * h, 1)), (l, round(cy + (yb - cy) * 0.5, 1)), (l, round(cy, 1)))
+    top = round(yb + t * 0.5, 1)
+    return [
+        ("clear", [(x, round(yb, 1)), fillet, (l, round(cy - 300, 1)), (x, round(cy - 300, 1))], (0, 0), (1, 1, 0, 0)),
+        ("poly", [(x, round(yb, 1)), fillet, (round(l + 5, 1), round(cy, 1)),
+                  (round(l + 5, 1), top), (x, top)], (0, 0), (1, 1, 0, 0)),
+    ]
+
+
 def retroflex_tail(x, y, t, side, w_stem=140, rx_in=120, ry_in=90, y_bot=-420,
-                   hook_depth=260, sx=0.80, bold=False, cuts=(), width=None):
+                   hook_depth=260, sx=0.80, bold=False, cuts=(), width=None,
+                   ball=None, lead=3, raw=False, rise=0, under=None):
     """Retroflex tail (2026-12-18): a 90° turn down from the base's hairline
     (x, y, thickness t) to the right (cw) or left (ccw) into an upright stem of
-    width w_stem, ending in didot_retroflex_poly (no curl ball-to-ring tooth)."""
+    width w_stem, ending in didot_retroflex_poly (no curl ball-to-ring tooth).
+    raw: the curl at t as measured (no style stroke scale, the Italic's);
+    rise: degrees the curl leaves upwards, along a rising exit stroke (right
+    side only; t then is the stroke's width across it); under: the stroke's
+    underside at x (y, slope), for the fillet that replaces the tilted
+    ring's underside (_under_fillet)."""
+    k = math.radians(rise)
     if side == "right":
-        d_in, t_in, xs = 0, "cw", x + rx_in
+        d_in, t_in, xs = rise, "cw", x + rx_in * (1 + math.sin(k))
     else:
         d_in, t_in, xs = 180, "ccw", x - rx_in
-    y_stem_top = round(y - ry_in + 6, 1)
+    y_stem_top = round(y - ry_in * math.cos(k) + 6, 1)
     y_base = y_bot + hook_depth
     pad = (56 if bold else 48) * (hook_depth / 420.0)
     if y_base + pad > y_stem_top - 4:
@@ -518,8 +549,10 @@ def retroflex_tail(x, y, t, side, w_stem=140, rx_in=120, ry_in=90, y_bot=-420,
     l, r = round(xs - w_stem / 2, 1), round(xs + w_stem / 2, 1)
     pieces = [
         ("curl", {"at": ("pt", x, y, t), "dir": d_in, "turn": t_in,
-                  "r": (rx_in, ry_in), "sweep": 90, "ball": min(40, round(t * 0.8)),
-                  "t": (w_stem, t)}, (0, 0), (1, 1, 0, 0)),
+                  "r": (rx_in, ry_in), "sweep": 90 + rise,
+                  "ball": min(40, round(t * 0.8)) if ball is None else ball,
+                  "lead": lead, "raw": raw, "t": (w_stem, t)}, (0, 0), (1, 1, 0, 0)),
+        *(_under_fillet(x, under, l, y_stem_top - 6, t) if under and side == "right" else ()),
         ("poly", didot_retroflex_poly(l, r, y_stem_top, y_base, hook_depth, sx=sx, bold=bold),
          (0, 0), (1, 1, 0, 0)),
     ]
@@ -542,6 +575,62 @@ def retroflex_tail_stroke(side, x_cut, cut_top=None, cuts=None, **kw):
         _, _, pieces = retroflex_tail(x_cut, y, t, side, **kw)
         return cs, pieces
     return _build
+
+
+def didot_c_hook(x, under, over, back, r_s, w_stem, y_bot, sx, bold=False, gap=0.8, k=0.55):
+    """𝼝 (2026-12-20): c's lower stroke turning down into a retroflex stem
+    hung straight below c's ball (r_s: the ball's right edge), so the letter
+    is no wider than c. Cut from c at x (gap stem widths left of the stem);
+    the stroke's underside and top edge there (under, over: y and slope;
+    back: both 12 u further in) each run on along their own slope in one
+    curve into the stem's left and right edges, upright, the handles
+    toward where the two tangents meet (no tilted ring: it lumped)."""
+    (yb, sb), (yt, st), (bb, bt) = under, over, back
+    l_s = round(r_s - w_stem, 1)
+    gi = l_s - x
+    pi = (l_s, yb + sb * gi)
+    y_s = round(pi[1] - gi, 1)
+    po = (r_s, yt + st * (r_s - x))
+
+    def lerp(a, b):
+        return (round(a[0] + (b[0] - a[0]) * k, 1), round(a[1] + (b[1] - a[1]) * k, 1))
+    def topped(a, b, c, d):
+        """the curve, split at its top when it rises past its ends (a node at the extreme)"""
+        from fontTools.misc.bezierTools import solveQuadratic, splitCubicAtT
+        ya, yb_, yc, yd = a[1], b[1], c[1], d[1]
+        ts = [t for t in solveQuadratic(3 * (-ya + 3 * yb_ - 3 * yc + yd), 6 * (ya - 2 * yb_ + yc), 3 * (yb_ - ya))
+              if 0.02 < t < 0.98]
+        if not ts:
+            return [(b, c, d)]
+        segs = splitCubicAtT(a, b, c, d, ts[0])
+        def r(q):
+            return (round(q[0], 1), round(q[1], 1))
+        top = r(segs[0][3])
+        # the handles either side of the top level with it (a smooth extreme)
+        return [(r(segs[0][1]), (r(segs[0][2])[0], top[1]), top),
+                ((r(segs[1][1])[0], top[1]), r(segs[1][2]), r(segs[1][3]))]
+    s_i, e_i, s_o, e_o = (x, round(yb, 1)), (l_s, y_s), (x, round(yt, 1)), (r_s, y_s)
+    turn = [(round(x - 12, 1), round(bb + 2, 1)), s_i, *topped(s_i, lerp(s_i, pi), lerp(e_i, pi), e_i),
+            (l_s, round(y_s - 10, 1)), (r_s, round(y_s - 10, 1)), e_o,
+            *topped(e_o, lerp(e_o, po), lerp(s_o, po), s_o), (round(x - 12, 1), round(bt - 2, 1))]
+    y_base = round(y_s - 64, 1)  # (the stem's left edge ends below its top: no doubling back)
+    return ("x", [(x, -BIG, BIG, 380)], [
+        ("poly", turn, (0, 0), (1, 1, 0, 0)),
+        ("poly", didot_retroflex_poly(l_s, r_s, round(y_s - 4, 1), y_base, round(y_base - y_bot, 1),
+                                      sx=sx, bold=bold), (0, 0), (1, 1, 0, 0)),
+    ])
+
+
+def c_hook_measure(font, w_stem, gap=0.8):
+    """didot_c_hook's arguments read off the font's c: (x, under, over, back, r_s)"""
+    import derive
+    r_s = round(max(p.x for c in font["c"] for p in c if p.y > 400), 1)
+    x = round(r_s - w_stem - gap * w_stem, 1)
+    run = {d: derive.vertical_runs(font, "c", x + d)[0] for d in (-12, -10, 0, 10)}
+    under = (round(run[0][0], 1), round((run[10][0] - run[-10][0]) / 20, 3))
+    over = (round(run[0][1], 1), round((run[10][1] - run[-10][1]) / 20, 3))
+    back = (round(run[-12][0], 1), round(run[-12][1], 1))
+    return x, under, over, back, r_s
 
 
 def didot_palatal_poly(l, r, y_top, y_base, depth, sx=0.70, bold=False):
@@ -578,12 +667,14 @@ def didot_palatal_poly(l, r, y_top, y_base, depth, sx=0.70, bold=False):
 
 def palatal_tail(x, y, t, w_stem=105, rx_in=65, ry_in=68, y_bot=-420,
                  hook_depth=260, sx=0.70, bold=False, cuts=(), width=None,
-                 x_from=None, ball=None):
+                 x_from=None, ball=None, raw=False, rise=0, under=None, lead=3):
     """Palatal hook tail (2026-12-18): optional horizontal bridge from x_from
     to x, then a 90° cw turn down from the base's hairline (x, y, thickness t)
-    into an upright stem of width w_stem, ending in didot_palatal_poly."""
-    xs = x + rx_in
-    y_stem_top = round(y - ry_in + 6, 1)
+    into an upright stem of width w_stem, ending in didot_palatal_poly.
+    raw, rise, under: as retroflex_tail's."""
+    k = math.radians(rise)
+    xs = x + rx_in * (1 + math.sin(k))
+    y_stem_top = round(y - ry_in * math.cos(k) + 6, 1)
     y_base = y_bot + hook_depth
     pad = (56 if bold else 48) * (hook_depth / 420.0)
     if y_base + pad > y_stem_top - 4:
@@ -596,9 +687,10 @@ def palatal_tail(x, y, t, w_stem=105, rx_in=65, ry_in=68, y_bot=-420,
                        (0, 0), (1, 1, 0, 0)))
     ball_r = min(40, round(t * 0.8)) if ball is None else ball
     pieces.extend([
-        ("curl", {"at": ("pt", x, y, t), "dir": 0, "turn": "cw",
-                  "r": (rx_in, ry_in), "sweep": 90, "ball": ball_r,
-                  "t": (w_stem, t)}, (0, 0), (1, 1, 0, 0)),
+        ("curl", {"at": ("pt", x, y, t), "dir": rise, "turn": "cw",
+                  "r": (rx_in, ry_in), "sweep": 90 + rise, "ball": ball_r, "lead": lead,
+                  "raw": raw, "t": (w_stem, t)}, (0, 0), (1, 1, 0, 0)),
+        *(_under_fillet(x, under, l, y_stem_top - 6, t) if under else ()),
         ("poly", didot_palatal_poly(l, r, y_stem_top, y_base, hook_depth, sx=sx, bold=bold),
          (0, 0), (1, 1, 0, 0)),
     ])
@@ -1730,7 +1822,6 @@ def latin_ext_g_recipes(bold=False, italic=False):
     w_stem = 150 if (bold and italic) else 148 if bold else 92 if italic else 105
     sx = 0.72 if bold else 0.68 if italic else 0.70
     y_bot = -402 if italic else -420
-    rx_r = 100 if (bold and not italic) else 80 if bold else 62 if italic else 65
     ry_r = 88 if (bold and not italic) else 78 if bold else 64 if italic else 68
     rx_p = 80 if (bold and italic) else 78 if bold else 60 if italic else 65
     ry_p = 78 if (bold and italic) else 76 if bold else 60 if italic else 64
@@ -1744,6 +1835,21 @@ def latin_ext_g_recipes(bold=False, italic=False):
         runs = derive.vertical_runs(up, base, x)
         y0, y1 = runs[pick]
         return round((y0 + y1) / 2.0, 1), round(y1 - y0, 1)
+
+    def _rising(up, base, x):
+        """(y, width across, degrees) of the exit stroke rising through x: a
+        hook leaving along it at its hairline, not across its taller
+        vertical run (the Bold Italic's 𝼓 𝼕 𝼚 swelled there, 2026-12-20)"""
+        import derive
+        y0, _ = _vrun_mid(up, base, x - 10)
+        y1, _ = _vrun_mid(up, base, x + 10)
+        yc, t = _vrun_mid(up, base, x)
+        a = math.atan2(y1 - y0, 20)
+        # the fillet from 25 u back along the underside (_under_fillet)
+        xf = x - 25
+        b0, bf, b1 = (derive.vertical_runs(up, base, xf + d)[0][0] for d in (-10, 0, 10))
+        under = (xf, round(bf, 1), round((b1 - b0) / 20, 3))
+        return yc, round(t * math.cos(a), 1), round(math.degrees(a), 1), under
 
     def _bottom_min_x(up, base, x_lo=-BIG, x_hi=BIG, y_hi=BIG):
         pts = [(p.x, p.y) for c in up[base] for p in c
@@ -1992,6 +2098,9 @@ def latin_ext_g_recipes(bold=False, italic=False):
             dx = _bottom_min_x(up, base) - _bottom_min_x(up, "uni0292")
             x_ezh_ref = 480 if (bold and italic) else 640 if bold else 440
             x_att = round(x_ezh_ref + dx, 1)
+            if italic and not bold and base == "uni026E":
+                # 𝼅: at ʒ's own bottom (its horizontal tangent), approved 2026-12-20
+                x_att = _bottom_min_x(up, base)
             yc, t = _vrun_mid(up, base, x_att)
             rx_ez = 115 if bold else 78
             ry_ez = 94 if (bold and italic) else 92 if bold else 68
@@ -2004,16 +2113,15 @@ def latin_ext_g_recipes(bold=False, italic=False):
             else:
                 left_pad = 165 if base == "uni02A4" else 65
                 cuts = [(x_keep, -BIG, x_att, 160), (round(x_keep - left_pad, 1), -BIG, round(x_keep + 2, 1), 0)]
-            band = retroflex_tail(x_att, yc, t, "left", w_stem=w_stem, rx_in=rx_ez,
+            # 𝼅 Italic (raw: unscaled, it swelled +27%) and 𝼙 Bold Italic: no
+            # ball at the turn (approved Option B, 2026-12-20)
+            plain = italic and (base == "uni02A4" if bold else base == "uni026E")
+            return retroflex_tail(x_att, yc, t, "left", w_stem=w_stem, rx_in=rx_ez,
                                   ry_in=ry_ez, y_bot=yb, hook_depth=hd, sx=sx,
-                                  bold=bold, cuts=cuts)
-            if bold and italic and base == "uni02A4":
-                # Bridge the tiny 3-6 u slit between d's stem and ʒ's top-left serif
-                r_d = derive.stems_at(up, "uni02A4", 840)[1][1]
-                band = (band[0], band[1], list(band[2]) + [
-                    ("rect", (round(r_d - 30, 1), 745, round(r_d + 45, 1), 872), (0, 0), (1, 1, 0, 0)),
-                ])
-            return band
+                                  bold=bold, cuts=cuts,
+                                  ball=0 if plain else None,
+                                  lead=2 if plain and not bold else 3,
+                                  raw=plain and not bold)
         return _fn
 
     def _long_r_retroflex(up):
@@ -2055,26 +2163,28 @@ def latin_ext_g_recipes(bold=False, italic=False):
     def _i_stroke_retroflex(up):
         import derive
         if italic:
-            if bold:
-                # Match approved BI ᶖ (uni1D96) 1-to-1: rx_in=90, ry_in=86, hook_depth=260
-                # at the exact same x relative to i's stem (505 in BI up frame)
-                x_att = 505
-                yc, t = _vrun_mid(up, "uni0268", x_att)
-                return retroflex_tail(x_att, yc, t, "right", w_stem=150, rx_in=90,
-                                      ry_in=86, y_bot=-402, hook_depth=260,
-                                      sx=0.72, bold=True, cuts=[(x_att, -BIG, BIG, 380)])
+            # Option B (2026-12-20): on the exit stroke, no ball; the Italic's raw
             _, r_st = derive.stems_at(up, "uni0268", 100)[0]
-            x_att = round(r_st + 60, 1)
+            if bold:
+                x_att = round(r_st + 60, 1)
+                yc, t, rise, under = _rising(up, "uni0268", x_att)
+                return retroflex_tail(x_att, yc, t, "right", w_stem=150, rx_in=92,
+                                      ry_in=86, y_bot=-402, hook_depth=260, sx=0.72,
+                                      bold=True, cuts=[(x_att, -BIG, BIG, 380)],
+                                      ball=0, rise=rise, under=under)
+            x_att = round(r_st + 50, 1)
             yc, t = _vrun_mid(up, "uni0268", x_att)
-            return retroflex_tail(x_att, yc, t, "right", w_stem=w_stem, rx_in=rx_r,
-                                  ry_in=ry_r, y_bot=y_bot, hook_depth=255,
-                                  sx=sx, bold=False, cuts=[(x_att, -BIG, BIG, 360)])
-        l, r = derive.stems_at(up, "uni0268", 300)[0]
-        x_att = round(r + 60, 1)
-        yc, t = _vrun_mid(up, "uni0268", x_att)
-        return retroflex_tail(x_att, yc, t, "right", w_stem=w_stem, rx_in=88, ry_in=84,
+            return retroflex_tail(x_att, yc, t, "right", w_stem=w_stem, rx_in=70,
+                                  ry_in=ry_r, y_bot=y_bot, hook_depth=255, sx=sx,
+                                  bold=False, cuts=[(x_att, -BIG, BIG, 360)],
+                                  ball=0, raw=True)
+        # Bold: out on the right foot serif (Option B, 2026-12-20)
+        _, r = derive.stems_at(up, "uni0268", 200)[-1]
+        x_att = round(r + 85, 1)
+        yc, t = _vrun_mid(up, "uni0268", round(r + 25, 1))
+        return retroflex_tail(x_att, yc, t, "right", w_stem=w_stem, rx_in=92, ry_in=84,
                               y_bot=-420, hook_depth=270, sx=sx, bold=True,
-                              cuts=[(round(x_att + 5, 1), -BIG, BIG, 100)])
+                              cuts=[(round(x_att + 2, 1), -BIG, BIG, 100)], ball=0)
 
     def _o_retroflex(up):
         import derive
@@ -2100,12 +2210,10 @@ def latin_ext_g_recipes(bold=False, italic=False):
                               bold=bold, cuts=[(-BIG, -BIG, x_att, -150)])
 
     def _c_retroflex(up):
-        # Attach at the true bottom minimum of c (horizontal tangent)
-        x_att = _bottom_min_x(up, "c")
-        yc, t = _vrun_mid(up, "c", x_att)
-        return retroflex_tail(x_att, yc, t, "right", w_stem=w_stem, rx_in=rx_r,
-                              ry_in=ry_r, y_bot=y_bot, hook_depth=270 if bold else 255,
-                              sx=sx, bold=bold, cuts=[(x_att, -BIG, BIG, 380)])
+        band = didot_c_hook(*c_hook_measure(up, w_stem), w_stem, y_bot, sx, bold=bold)
+        # sloped, the hook hangs within c's width: c's advance (the recipe's
+        # own counted the hook again, 231 u off the next letter in the Italic)
+        return band + (up["c"].width,) if italic else band
 
     def _foot_palatal(base):
         def _fn(up):
@@ -2127,37 +2235,34 @@ def latin_ext_g_recipes(bold=False, italic=False):
                                         ry_in=ry_p, y_bot=y_bot, hook_depth=p_depth,
                                         sx=sx, bold=False,
                                         cuts=[(round(x_att + 2, 1), -BIG, BIG, 120)])
-                if base == "uni026C":
-                    # Attach strictly right of l's stem on the exit curve (matching ᶅ),
-                    # never inside the stem
-                    _, r_st = derive.stems_at(up, base, 100)[0]
-                    x_att = round(r_st + (80 if bold else 85), 1)
-                    yc, t = _vrun_mid(up, base, x_att)
-                    return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=rx_p,
+                # ɬ: right of l's stem on the exit curve (as ᶅ); ɹ: right of
+                # its main right stem (runs[-2] at y=100). Option B
+                # (2026-12-20): no ball; the Italic's raw, the Bold Italic's
+                # along the rising exit stroke
+                _, r_st = derive.stems_at(up, base, 100)[0 if base == "uni026C" else -2]
+                ell = base == "uni026C"
+                if bold:
+                    x_att = round(r_st + (65 if ell else 50), 1)
+                    yc, t, rise, under = _rising(up, base, x_att)
+                    return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=92,
                                         ry_in=ry_p, y_bot=y_bot, hook_depth=p_depth,
-                                        sx=sx, bold=bold, cuts=[(x_att, -BIG, BIG, 360)])
-                # ɹ: attach strictly right of the main right stem (runs[-2] at y=100)
-                runs = derive.stems_at(up, base, 100)
-                _, r_st = runs[-2]
-                x_att = round(r_st + (45 if bold else 50), 1)
+                                        sx=sx, bold=True, ball=0, rise=rise, under=under,
+                                        cuts=[(x_att, -BIG, BIG, 380 if ell else 480)])
+                x_att = round(r_st + (40 if ell else 25), 1)
                 yc, t = _vrun_mid(up, base, x_att)
-                return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=rx_p,
+                return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=70,
                                     ry_in=ry_p, y_bot=y_bot, hook_depth=p_depth,
-                                    sx=sx, bold=bold, cuts=[(x_att, -BIG, BIG, 360)])
+                                    sx=sx, bold=False, ball=0, raw=True, lead=0,
+                                    cuts=[(x_att, -BIG, BIG, 360 if ell else 480)])
             # Bold upright: attach cleanly out on right foot serif, measuring (yc, t) live
+            # (𝼓 𝼕 Option B, 2026-12-20, as 𝼖)
             l, r = derive.stems_at(up, base, 200)[-1]
-            if base == "uni027E":
-                x_att = round(r + 70, 1)
-                yc, t = _vrun_mid(up, base, round(r + 25, 1))
-                return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=92,
-                                    ry_in=ry_p, y_bot=-420, hook_depth=p_depth,
-                                    sx=sx, bold=True,
-                                    cuts=[(round(x_att + 2, 1), -BIG, BIG, 100)], ball=0)
-            x_att = round(r + (18 if base == "uni026C" else 55 if base == "uni0279" else 22), 1)
-            yc, t = _vrun_mid(up, base, x_att)
-            return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=rx_p,
+            x_att = round(r + (70 if base == "uni027E" else 85), 1)
+            yc, t = _vrun_mid(up, base, round(r + 25, 1))
+            return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=92,
                                 ry_in=ry_p, y_bot=-420, hook_depth=p_depth,
-                                sx=sx, bold=True, cuts=[(round(x_att + 5, 1), -BIG, BIG, 100)])
+                                sx=sx, bold=True,
+                                cuts=[(round(x_att + 2, 1), -BIG, BIG, 100)], ball=0)
         return _fn
 
     def _bridge_palatal(base, y_stem, pick=-1):
@@ -2172,18 +2277,12 @@ def latin_ext_g_recipes(bold=False, italic=False):
             if base == "uni02A7":
                 # ʧ has negative rsb (esh overhang); ensure palatal stem fits inside advance
                 width = round(x_att + rx_p + w_stem / 2.0 + (75 if bold else 60))
-            band = palatal_tail(x_att, round(hair_p / 2, 1), hair_p,
+            # 𝼒 Bold Italic: no ball (Option B, 2026-12-20)
+            return palatal_tail(x_att, round(hair_p / 2, 1), hair_p,
                                 w_stem=w_stem, rx_in=rx_p, ry_in=ry_p,
                                 y_bot=y_bot, hook_depth=p_depth, sx=sx,
-                                bold=bold, x_from=x_from, width=width)
-            if bold and italic and base == "uni02A4":
-                # Bridge the tiny 3-6 u slit between d's stem and ʒ's top-left serif
-                r_d = derive.stems_at(up, "uni02A4", 840)[1][1]
-                pieces = list(band[2]) + [
-                    ("rect", (round(r_d - 30, 1), 745, round(r_d + 45, 1), 872), (0, 0), (1, 1, 0, 0)),
-                ]
-                band = (band[0], band[1], pieces) if len(band) == 3 else (band[0], band[1], pieces, band[3])
-            return band
+                                bold=bold, x_from=x_from, width=width,
+                                ball=0 if bold and italic and base == "uni02A4" else None)
         return _fn
 
     return {

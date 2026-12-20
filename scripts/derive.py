@@ -2147,20 +2147,26 @@ def attach(font, source, cuts, pieces):
                 redrawn.addPath(contour)
             out = redrawn
             continue
-        elif name == "poly":  # a filled polygon: its points (a stroke tapering);
-            # a triple of points is a curve to the last (two handles)
+        elif name in ("poly", "clear"):  # a filled polygon: its points (a stroke tapering);
+            # a triple of points is a curve to the last (two handles); "clear":
+            # the polygon taken out of what the pieces before it drew
             rec = RecordingPen()
             rec.moveTo(clip[0])
             for pt in clip[1:]:
                 rec.curveTo(*pt) if isinstance(pt[0], (tuple, list)) else rec.lineTo(pt)
             rec.closePath()
             part = to_path(None, rec=rec)
+            if name == "clear":
+                out = path_op(out, part, "DIFFERENCE")
+                continue
         elif name == "curl":  # a drawn hook ending in a ball: curl's arguments,
             # and optionally "cuts", boxes taken from it (so the ring's lead
             # does not stand out past the stroke it leaves)
             args = dict(clip)
             boxes = args.pop("cuts", ())
-            if (stems, hairs) != (1, 1):
+            # raw: drawn at the thickness the recipe measured on the style's own base
+            raw = args.pop("raw", False)
+            if (stems, hairs) != (1, 1) and not raw:
                 if args.get("t"):
                     args["t"] = tuple(thick(v) for v in args["t"])
                 if args.get("at", ("",))[0] == "pt" and len(args["at"]) > 3:

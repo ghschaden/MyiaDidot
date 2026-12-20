@@ -12,6 +12,7 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
   - Chao tone-bar OpenType shaping (`˥ ˦ ˧ ˨ ˩`, `U+02E5–02E9`): add contextual contour joins (`calt`) for multi-tone sequences (e.g. `˩˥`, `˥˩`, `˧˦˨`) on a single staff.
   - Laminal diacritic `◌̻` (`U+033B`): widen from near-square (`300×270`) to a clear horizontal rectangle (per IPA Kiel) so it stays distinct from the voiceless ring `◌̥` (`U+0325`).
   - Retracted diacritic `◌̠` (`U+0320`): check `64 u` bar thickness at small print sizes.
+- [ ] **Kerning for newly created letters**: check kerning and kerning groups for the newly created Phase 11 letters.
 - [ ] **Remaining Latin blocks** (new drawing last):
   - Latin Extended Additional (`U+1E00–1EFF`, 10 missing)
   - Latin Extended-B (`U+0180–024F`, 45 missing)

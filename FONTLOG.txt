@@ -26,6 +26,47 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-20 Phase 11: Latin Extended-G follow-ups (𝼅 𝼒 𝼓 𝼕 𝼙 𝼚 𝼝, ʤ)
+  - Approved proofs: `proofs/2026-12/p11-ext-g-followups-2026-12-20.pdf`
+    (the options), `p11-ext-g-landing-2026-12-20.pdf` (as generated, page 1),
+    `-v2-` (Bold Italic 𝼓 𝼕 𝼚) and `-v3-` (𝼝).
+  - Italic 𝼅 𝼓 𝼕 𝼚: hooks drawn at the thickness measured on the Italic's
+    own base (`raw`, a new opt-in on derive.attach's curl pieces: the
+    Italic's stroke scale had swelled them +27%), no ball; 𝼅 at ʒ's own
+    bottom, 𝼓 𝼕 𝼚 at r+40 / r+25 / r+50 with rx 70.
+  - Bold 𝼓 𝼕 𝼚 rebuilt (`BOLD_REBUILD`) with the hook on the right foot
+    serif (r+85, rx 92, no ball), as 𝼖.
+  - Bold Italic 𝼓 𝼕 𝼚 rebuilt (`ITALIC_BOLD_REBUILD`): the hook leaves
+    along the rising exit stroke (`rise`, 34-43 degrees) at its width across
+    it (55-61 u, the hairline), not horizontally across its 70-80 u vertical
+    run (it swelled); its underside made again as one fillet from the
+    stroke's underside into the stem (`_under_fillet`, with derive.attach's
+    new "clear" piece: the tilted ring dipped below it in a tooth). 𝼚 right
+    side bearing to ᶖ's (`ITALIC_SIDEBEARINGS` (0, -115)).
+  - Bold Italic ʤ now built by its recipe (`ITALIC_BOLD_REBUILD`; it was the
+    Italic's emboldened whole, 43 u off d's exit hook): ʒ at 1025 (was
+    1085), d cut at 1045 from y 200, a box filling the 0-3 u slit between
+    d's stem and ʒ's top serif; 𝼒 𝼙 (now rebuilt too) follow, without ball.
+  - 𝼝 in all four styles: c's lower stroke turns down into a retroflex stem
+    hung straight below c's ball, its underside and top edge each running
+    on along their own slope in one curve into the stem (`didot_c_hook`,
+    `c_hook_measure`; split at their tops for a node at the extreme); the
+    Italic's and Bold Italic's take c's advance. The Regular's recipe holds
+    c's numbers (undo frame): measure again if c changes.
+  - Lists: 36 lines out, 24 in (10 findings mended, among them the Bold
+    Italic ʤ notch and knees, 𝼓's stem and wobbles, 𝼚's base; the rest
+    re-measured on the new shapes, as candidates).
+  - Shaping baselines (3,794,827 strings per style; every changed string
+    holds a glyph of this batch: one advance's strings each, ~3,900):
+    Regular 3,908 changed, 292d3655c8fd7f65faaa188f0996417193db14494b99a9b96b7dd2f5bc677cb0
+    (report 3b870c1b5cd2a2a1e74e3460aec8ebb4dd02fb579eed92d5dfbf0a7147802cf9);
+    Italic 7,813, 6749871a0187ce1a46ab9b4a5c02de0c6f5eff2cc232252ec6c40be1dbe68ded
+    (report e35e0ac88545a68b7bdaee6703e8b64e4a72d104c29bb6b9b0b519da9915b23e);
+    Bold 15,620, 8224bd5c3e3d9eb11688932fc3a715ecde6d8c507a5aa806792ac2ab0dec77fe
+    (report 3832bfc245120bd7369402f68702c7cd3d3f6752b8dcafde92198322fac219cc);
+    Bold Italic 31,208, 185cc353e82561dff47f5693d19f804432fdf77a9bb3bbb7c84979c4830b0ac7
+    (report d7db7c281a1ebc5e68bbb8c1f8c6f306fc0bdb91c97c236972d5c48f95cb6c8a).
+
 2026-12-20 Phase 11: refine Bold and Bold Italic 𝼖 (U+1DF16)
   - Rebuild Bold and Bold Italic `u1DF16` (`𝼖`, fishhook r with palatal hook)
     directly on each style's own `uni027E` (`ɾ`) via `BOLD_REBUILD` and

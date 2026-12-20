@@ -324,10 +324,16 @@ ITALIC_BOLD_REBUILD = {
     "u1DF0C": "𝼌: BI ʆ with BI double bar (ITALIC_BOLD_RECIPES)",
     "u1DF11": "𝼑: BI l with BI r fishhook shoulder (ITALIC_BOLD_RECIPES)",
     "u1DF12": "𝼒: BI ʤ with BI palatal hook (ITALIC_BOLD_RECIPES)",
+    "uni02A4": "ʤ: BI d and BI ʒ by its recipe (ITALIC_BOLD_RECIPES), ʒ on d's exit hook; emboldened whole from the Italic's it stood 43 u off it (2026-12-20)",
+    "u1DF13": "𝼓: BI ɬ with BI palatal hook along its rising exit stroke (ITALIC_BOLD_RECIPES)",
     "u1DF14": "𝼔: BI ŋ with BI palatal hook (ITALIC_BOLD_RECIPES)",
+    "u1DF15": "𝼕: BI ɹ with BI palatal hook along its rising exit stroke (ITALIC_BOLD_RECIPES)",
     "u1DF16": "𝼖: BI ɾ (keeping drawn bottom foot serif) with BI palatal hook on right serif (ITALIC_BOLD_RECIPES)",
     "u1DF17": "𝼗: BI ʧ with BI palatal hook (ITALIC_BOLD_RECIPES)",
     "u1DF18": "𝼘: BI ʒ with BI palatal hook (ITALIC_BOLD_RECIPES)",
+    "u1DF19": "𝼙: BI ʤ with BI retroflex hook (ITALIC_BOLD_RECIPES)",
+    "u1DF1D": "𝼝: BI c running on over a low arch into the BI retroflex hook (ITALIC_BOLD_RECIPES)",
+    "u1DF1A": "𝼚: BI ɨ with BI retroflex hook along its rising exit stroke (ITALIC_BOLD_RECIPES)",
     "u1DF1B": "𝼛: BI o with BI retroflex hook (ITALIC_BOLD_RECIPES)",
     "u1DF1E": "𝼞: BI s with BI crossing curl (ITALIC_BOLD_RECIPES)",
 }
@@ -1111,8 +1117,12 @@ ITALIC_BOLD_RECIPES = {
     "ʣ": ("attach", "d", ("x", [(1045, 185, BIG, 360)],
                           [("z", (355, -BIG, BIG, BIG), (116, 0), (1, 1, 1004, 0)),
                            ("z", (-BIG, 120, 360, BIG), (116, 0), (1, 1, 1004, 0))], 1805)),
-    "ʤ": ("attach", "d", ("x", [(1060, 215, BIG, 360)],
-                          [("uni0292", (-BIG, -BIG, BIG, BIG), (231, 0), (1, 1, 1085, 0))], 1885)),
+    # ʤ: ʒ 60 u left onto d's exit hook (at 1085 it stood 43 u off it), d cut
+    # at 1045 (approved Option B, 2026-12-20; carries to 𝼒 𝼙); the box fills
+    # the 0-3 u slit left between d's stem (right edge 937) and ʒ's top serif
+    "ʤ": ("attach", "d", ("x", [(1045, 200, BIG, 360)],
+                          [("uni0292", (-BIG, -BIG, BIG, BIG), (231, 0), (1, 1, 1025, 0)),
+                           ("rect", (907, 800, 985, 882), (0, 0), (1, 1, 0, 0))], 1825)),
     "ʥ": ("attach", "d", ("x", [(1045, 185, BIG, 360)],
                           [("uni0291", (355, -BIG, BIG, BIG), (116, 0), (1, 1, 1004, 0)),
                            ("uni0291", (-BIG, 120, 360, BIG), (116, 0), (1, 1, 1004, 0))], 1840)),
@@ -1304,6 +1314,9 @@ ITALIC_CAPITAL_ROUNDS = {"O": (41, 41), "Q": (41, 41), "C": (41, 23), "G": (41, 
 ITALIC_BOLD_NARROWER = {"G": 0.96, "C": 0.95, "S": 0.97, "O": 0.96, "Q": 0.958, "uni04E8": 0.965, "uni0298": 0.965, "Oslash": 0.965}
 # the Bold Italic's own (from the Italic)
 ITALIC_SIDEBEARINGS = {
+                       # 𝼚 rebuilt (2026-12-20): its hook's right bearing 145 u
+                       # from the recipe's width; to ᶖ's (32)
+                       "u1DF1A": (0, -115),
                        # Ж/ж contour finishing moves the optical fit's rounded
                        # Bulgarian ж origin one unit left; retain its reviewed
                        # ink/anchor position and advance.

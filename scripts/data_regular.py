@@ -10,6 +10,7 @@ modules, italic_geometry and the standard library
 
 
 from recipe_bands import (
+    didot_c_hook,
     didot_double_bar_pieces,
     didot_esh_curl_pieces,
     didot_feng_trill_pieces,
@@ -1204,7 +1205,10 @@ RECIPES = [
     ("𝼚", "attach", "uni0268", retroflex_tail(425, 24, 48, "right", w_stem=105, rx_in=65, ry_in=68, y_bot=-420, sx=0.70, cuts=[(430, -BIG, BIG, 100)])),
     ("𝼛", "attach", "o", ("x", [], [("poly", didot_retroflex_poly(120, 225, 220, 0, 420, sx=0.70), (0, 0), (1, 1, 0, 0))])),
     ("𝼜", "attach", "uni02A7", retroflex_tail(498, -604.6, 45.4, "left", w_stem=105, rx_in=85, ry_in=74, y_bot=-925, hook_depth=215, sx=0.68, cuts=[(-BIG, -BIG, 498, -200)])),
-    ("𝼝", "attach", "c", retroflex_tail(540, 14, 56, "right", w_stem=105, rx_in=80, ry_in=76, y_bot=-420, sx=0.70, cuts=[(540, -BIG, BIG, 380)])),
+    # 𝼝: c's lower stroke turning down into a retroflex stem straight below
+    # c's ball (2026-12-20); c measured as recipe_bands.c_hook_measure reads it
+    # (undo frame): measure again if c changes
+    ("𝼝", "attach", "c", didot_c_hook(641.0, (-0.6, 0.299), (56.5, 0.374), (-4.0, 52.4), 830, 105, -420, 0.70)),
     # Palatal hooks (7 glyphs)
     ("𝼒", "attach", "uni02A4", palatal_tail(1930, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, x_from=1560)),
     ("𝼓", "attach", "uni026C", palatal_tail(410, 24, 48, w_stem=105, rx_in=65, ry_in=64, y_bot=-420, hook_depth=320, sx=0.70, cuts=[(415, -BIG, BIG, 100)])),
