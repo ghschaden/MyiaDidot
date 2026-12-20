@@ -202,6 +202,7 @@ BOLD_REBUILD = {
     "uniA7AD": "Ɬ: its own recipe (BOLD_RECIPES), larger belt loop proportioned for Bold L's stem",
     # Phase 11 Latin Extended-G (2026-12-19): no-cut attach recipes rebuilt on Bold bases
     "u1DF04": "𝼄: Bold ʟ with Bold belt loop (BOLD_RECIPES)",
+    "u1DF06": "𝼆: Bold ʎ with continued right-leg belt loop (BOLD_RECIPES)",
     "u1DF0A": "𝼊: Bold exclam keeping native dot + Bold retroflex hook (BOLD_RECIPES)",
     "u1DF0B": "𝼋: Bold ʃ with Bold double bar (BOLD_RECIPES)",
     "u1DF0C": "𝼌: Bold ʆ with Bold double bar (BOLD_RECIPES)",
@@ -211,6 +212,7 @@ BOLD_REBUILD = {
     "u1DF17": "𝼗: Bold ʧ with Bold palatal hook (BOLD_RECIPES)",
     "u1DF18": "𝼘: Bold ʒ with Bold palatal hook (BOLD_RECIPES)",
     "u1DF1B": "𝼛: Bold o with Bold retroflex hook (BOLD_RECIPES)",
+    "u1DF1E": "𝼞: Bold s with Bold crossing curl (BOLD_RECIPES)",
 }
 
 

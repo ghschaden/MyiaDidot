@@ -17,8 +17,10 @@ from recipe_bands import (
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    didot_s_cross_curl_pieces,
     didot_s_curl_pieces,
     didot_smooth_curl_pieces,
+    didot_turned_y_belt_pieces,
     modifier_tone_geometric,
     palatal_tail,
     retroflex_tail,
@@ -1152,7 +1154,7 @@ RECIPES = [
     ("ꜞ", "attach", "space", ("x", [], [("exclamdown", (-BIG, -BIG, BIG, BIG), (282, -479), (0.58, 0.58, 220, 535))], 440)),
     ("ꜟ", "attach", "space", ("x", [], [("exclamdown", (-BIG, -BIG, BIG, BIG), (282, 943), (0.58, 0.58, 220, 180))], 440)),
     *((ch, op, src, band) for ch, (op, src, band) in modifier_tone_geometric(bold=False).items()),
-    # Phase 11 Latin Extended-G (U+1DF00-1DF1D excl. deferred 𝼆 𝼞, 29 glyphs; 2026-12-19)
+    # Phase 11 Latin Extended-G (U+1DF00-1DF1E, 31 glyphs; 2026-12-19..20)
     # Pure transforms: mirror / turn
     ("𝼁", "mirror", "ɡ", None),
     ("𝼂", "turn", "ɢ", "x"),
@@ -1164,16 +1166,17 @@ RECIPES = [
                           didot_feng_trill_pieces(595, 810, 1020, 1226,
                                                   y_top=1512, y_dip=1375, hair=48,
                                                   t_cusp=72, base="uni02A9"))),
-    # Belt addition: 𝼄 (ʟ with belt; 𝼆 deferred for redraw)
+    # Belt additions: 𝼄 (ʟ with belt), 𝼆 (turned y with continued right-leg belt)
     ("𝼄", "attach", "ʟ", ("x", [], [
         ("curl", {"at": ("pt", 250, 440, 52), "dir": 180, "turn": "cw",
                   "r": (155, 122), "sweep": 195, "ball": 26, "t": (82, 52), "lead": 0}, (0, 0), (1, 1, 0, 0)),
         ("rect", (240, 414, 620, 466), (0, 0), (1, 1, 0, 0)),
     ])),
+    ("𝼆", "attach", "ʎ", ("x", [], didot_turned_y_belt_pieces(646.9, 824.8, 484.3, 661.9, bold=False))),
     # Double bars on esh (U+1DF0B-1DF0C)
     ("𝼋", "attach", "uni0283", ("x", [], didot_double_bar_pieces(227, 391, 350, 560, over=168, t=56))),
     ("𝼌", "attach", "uni0286", ("x", [], didot_double_bar_pieces(227, 391, 350, 560, over=168, t=56))),
-    # Curls: 𝼍 (ʇ), 𝼎 (ʖ), 𝼏 (ʗ) (𝼞 deferred)
+    # Curls: 𝼍 (ʇ), 𝼎 (ʖ), 𝼏 (ʗ), 𝼞 (s with curl)
     ("𝼍", "attach", "uni0287", ("x", [(-BIG, -BIG, BIG, -90)],
                                 didot_smooth_curl_pieces(358, 520, -90, y_bot=-385, y_top=-55, rx_left=225,
                                                          x_exit_dx=160, y_exit=-385, hair=52, t_left=105, t_exit=96))),
@@ -1185,6 +1188,9 @@ RECIPES = [
                                            "r": (120, 145), "sweep": 270, "ball": 40, "t": (110, 56)},
                                   (0, 0), (1, 1, 0, 0)),
                                  ("line", ((480, -400), (480, -830), 110), (0, 0), (1, 1, 0, 0))])),
+    ("𝼞", "attach", "s", ("x", [(-BIG, -100, 408.0, 345.0)],
+                          didot_s_cross_curl_pieces(408.0, -16.0, 32.0, 96.0, 315.0, 680.6,
+                                                    -45.0, 94.0, 48.0, 66.0, peak_ratio=0.51))),
     # L with fishhook (U+1DF11)
     ("𝼑", "attach", "l", ("x", [],
                           [("r", (350, 500, BIG, BIG), (370, 0), (1, 1, 364, 0))], 830)),

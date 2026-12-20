@@ -84,8 +84,8 @@ OWN_SETS = {
     "Myia_SpacingModifiers": "ʺʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿",
     # Remaining Modifier Tone Letters (U+A700-A71F excl. existing ꜛ ꜜ, 30 glyphs; 2026-12-19)
     "Myia_ModifierTones": "꜀꜁꜂꜃꜄꜅꜆꜇꜈꜉꜊꜋꜌꜍꜎꜏꜐꜑꜒꜓꜔꜕꜖ꜗꜘꜙꜚꜝꜞꜟ",
-    # Latin Extended-G (U+1DF00-1DF1D excl. deferred 𝼆 U+1DF06 and 𝼞 U+1DF1E, 29 glyphs; 2026-12-19)
-    "Myia_LatinExtG": "𝼀𝼁𝼂𝼃𝼄𝼅𝼇𝼈𝼉𝼊𝼋𝼌𝼍𝼎𝼏𝼐𝼑𝼒𝼓𝼔𝼕𝼖𝼗𝼘𝼙𝼚𝼛𝼜𝼝",
+    # Latin Extended-G (U+1DF00-1DF1E, 31 glyphs; 2026-12-19..20)
+    "Myia_LatinExtG": "𝼀𝼁𝼂𝼃𝼄𝼅𝼆𝼇𝼈𝼉𝼊𝼋𝼌𝼍𝼎𝼏𝼐𝼑𝼒𝼓𝼔𝼕𝼖𝼗𝼘𝼙𝼚𝼛𝼜𝼝𝼞",
 }
 
 

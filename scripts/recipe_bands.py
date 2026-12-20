@@ -1544,6 +1544,172 @@ def didot_s_curl_pieces(x_att, y_bot, t_bot, x_lo, x_exit_out, y_top=320,
             ("poly", p_exit, (0, 0), (1, 1, 0, 0))]
 
 
+def didot_turned_y_belt_pieces(l1, r1, l5, r5, bold=False):
+    """Belt loop for 𝼆 (U+1DF06, turned y with belt) as a seamless continuation
+    of the right thick leg of uni028E curving CCW into an open upper-left Didot
+    loop and sweeping right-and-slightly-up across the stem (as Charis 𝼆)."""
+    sl_l = (l5 - l1) / 400.0
+    sl_r = (r5 - r1) / 400.0
+
+    # Tuck start deeply inside the right leg so union leaves zero step/offset
+    y0 = 560.0
+    xL0 = l5 + sl_l * (y0 - 500.0) + 3.0
+    xR0 = r5 + sl_r * (y0 - 500.0) - 3.0
+
+    ul_len = math.hypot(sl_l, 1.0)
+    ulx, uly = sl_l / ul_len, 1.0 / ul_len
+    ur_len = math.hypot(sl_r, 1.0)
+    urx, ury = sl_r / ur_len, 1.0 / ur_len
+
+    t_top = 60.0 if bold else 48.0
+    t_bot = 60.0 if bold else 48.0
+    t_left = 122.0 if bold else 94.0
+    t_bar = 64.0 if bold else 50.0
+
+    y_top = 1135.0 if bold else 1110.0
+    y_bot = 755.0 if bold else 760.0
+    y_mid = (y_top + y_bot) / 2.0
+    x_left = 48.0 if bold else 68.0
+    x_peak = x_left + (188.0 if bold else 178.0)
+    x_bot = x_peak + 18.0
+
+    ang = math.radians(0.0)
+    ux, uy = math.cos(ang), math.sin(ang)
+    nx, ny = -uy, ux
+
+    x_exit = 855.0 if bold else 800.0
+    bar_len = (x_exit - x_bot) / ux
+    ex_bot_x = x_bot + bar_len * ux
+    ex_bot_y = y_bot + bar_len * uy
+    ex_top_x = ex_bot_x + t_bar * nx
+    ex_top_y = ex_bot_y + t_bar * ny
+
+    x_bot_in = x_bot + t_bot * nx
+    y_bot_in = y_bot + t_bot * ny
+
+    k = 0.5523
+    y1_r = 760.0 if bold else 775.0
+    xR1 = r5 + sl_r * (y1_r - 500.0)
+    y1_l = 755.0 if bold else 770.0
+    xL1 = l5 + sl_l * (y1_l - 500.0)
+
+    dy_ro = y_top - y1_r
+    h_ro1 = dy_ro * 0.56
+    p_ro1 = (xR1 + urx * h_ro1, y1_r + ury * h_ro1)
+    p_ro2 = (x_peak + (xR1 - x_peak) * 0.52, y_top)
+
+    y_top_in = y_top - t_top
+    dy_ri = y_top_in - y1_l
+    h_ri2 = dy_ri * 0.56
+    p_ri1 = (x_peak + max(58.0, (xL1 - x_peak) * 0.52), y_top_in)
+    p_ri2 = (xL1 + ulx * h_ri2, y1_l + uly * h_ri2)
+
+    rx_o = x_peak - x_left
+    ry_ot = y_top - y_mid
+    ry_ob = y_mid - y_bot
+
+    x_left_in = x_left + t_left
+    rx_i = x_peak - x_left_in
+    ry_it = y_top_in - y_mid
+    ry_ib = y_mid - y_bot_in
+
+    h_bo = k * (x_bot - x_left)
+    p_bo1 = (x_left, y_mid - k * ry_ob)
+    p_bo2 = (x_bot - h_bo * ux, y_bot - h_bo * uy)
+
+    h_bi = k * max(45.0, (x_bot_in - x_left_in))
+    p_bi1 = (x_bot_in - h_bi * ux, y_bot_in - h_bi * uy)
+    p_bi2 = (x_left_in, y_mid - k * ry_ib)
+
+    ov = 45.0
+    ob_x, ob_y = x_bot + ov * ux, y_bot + ov * uy
+    ot_x, ot_y = x_bot_in + ov * ux, y_bot_in + ov * uy
+
+    def _r(p):
+        return (round(p[0], 1), round(p[1], 1))
+
+    poly_loop = [
+        _r((xR0, y0)),
+        _r((xR1, y1_r)),
+        (_r(p_ro1), _r(p_ro2), _r((x_peak, y_top))),
+        (_r((x_peak - k * rx_o, y_top)), _r((x_left, y_mid + k * ry_ot)), _r((x_left, y_mid))),
+        (_r(p_bo1), _r(p_bo2), _r((x_bot, y_bot))),
+        _r((ob_x, ob_y)),
+        _r((ot_x, ot_y)),
+        _r((x_bot_in, y_bot_in)),
+        (_r(p_bi1), _r(p_bi2), _r((x_left_in, y_mid))),
+        (_r((x_left_in, y_mid + k * ry_it)), _r((x_peak - k * rx_i, y_top_in)), _r((x_peak, y_top_in))),
+        (_r(p_ri1), _r(p_ri2), _r((xL1, y1_l))),
+        _r((xL0, y0)),
+    ]
+    poly_bar = [
+        _r((x_bot, y_bot)),
+        _r((ex_bot_x, ex_bot_y)),
+        _r((ex_top_x, ex_top_y)),
+        _r((x_bot_in, y_bot_in)),
+    ]
+    return [("poly", poly_loop, (0, 0), (1, 1, 0, 0)),
+            ("poly", poly_bar, (0, 0), (1, 1, 0, 0))]
+
+
+def didot_s_cross_curl_pieces(x_att, y_bot, y_bot_in, x_lo, y_top, x_exit_out,
+                              y_exit, t_left, t_top, t_exit, peak_ratio=0.51):
+    """Single clean analytic Didot curl ribbon for 𝼞 (U+1DF1E, s with curl):
+    preserves s's full lower width and curves clockwise across s's lower-right
+    belly with a short crisp exit tail just below the baseline (as Charis 𝼞)."""
+    k = 0.5523
+    x_peak = round((x_lo + x_att) * peak_ratio, 1)
+    y_mid_o = (y_bot + y_top) / 2.0
+    y_top_in = y_top - t_top
+    x_lo_in = x_lo + t_left
+    y_mid_i = (y_bot_in + y_top_in) / 2.0
+    x_start = x_att + 8.0
+
+    ang_ex = math.radians(-58.0)
+    ex_dx, ex_dy = math.cos(ang_ex), math.sin(ang_ex)
+    ex_o_x = x_exit_out
+    ex_o_y = y_exit + 0.18 * t_exit
+    ex_i_x = x_exit_out - 0.90 * t_exit
+    ex_i_y = y_exit - 0.24 * t_exit
+
+    dx_eo = ex_o_x - x_peak
+    dy_eo = y_top - ex_o_y
+    p_eo1 = (x_peak + dx_eo * 0.60, y_top)
+    p_eo2 = (ex_o_x - dy_eo * 0.42 * ex_dx, ex_o_y - dy_eo * 0.42 * ex_dy)
+
+    dx_ei = ex_i_x - x_peak
+    dy_ei = y_top_in - ex_i_y
+    p_ei1 = (ex_i_x - dy_ei * 0.42 * ex_dx, ex_i_y - dy_ei * 0.42 * ex_dy)
+    p_ei2 = (x_peak + max(45.0, dx_ei * 0.58), y_top_in)
+
+    def _r(p):
+        return (round(p[0], 1), round(p[1], 1))
+
+    rx_bo = x_att - x_lo
+    ry_bo = y_mid_o - y_bot
+    rx_to = x_peak - x_lo
+    ry_to = y_top - y_mid_o
+
+    rx_bi = x_att - x_lo_in
+    ry_bi = y_mid_i - y_bot_in
+    rx_ti = x_peak - x_lo_in
+    ry_ti = y_top_in - y_mid_i
+
+    poly_curl = [
+        _r((x_start, y_bot)),
+        _r((x_att, y_bot)),
+        (_r((x_att - k * rx_bo, y_bot)), _r((x_lo, y_mid_o - k * ry_bo)), _r((x_lo, y_mid_o))),
+        (_r((x_lo, y_mid_o + k * ry_to)), _r((x_peak - k * rx_to, y_top)), _r((x_peak, y_top))),
+        (_r(p_eo1), _r(p_eo2), _r((ex_o_x, ex_o_y))),
+        _r((ex_i_x, ex_i_y)),
+        (_r(p_ei1), _r(p_ei2), _r((x_peak, y_top_in))),
+        (_r((x_peak - k * rx_ti, y_top_in)), _r((x_lo_in, y_mid_i + k * ry_ti)), _r((x_lo_in, y_mid_i))),
+        (_r((x_lo_in, y_mid_i - k * ry_bi)), _r((x_att - k * rx_bi, y_bot_in)), _r((x_att, y_bot_in))),
+        _r((x_start, y_bot_in)),
+    ]
+    return [("poly", poly_curl, (0, 0), (1, 1, 0, 0))]
+
+
 @dataclass(frozen=True)
 class AttachBand:
     """Generic callable attach band: invokes `fn(up)` to measure live bases in
@@ -1667,6 +1833,40 @@ def latin_ext_g_recipes(bold=False, italic=False):
             ("rect", (round(xs - 10, 1), round(y_bar - bt / 2, 1), round(r + 255, 1), round(y_bar + bt / 2, 1)),
              (0, 0), (1, 1, 0, 0)),
         ])
+
+    def _turned_y_belt(up):
+        import derive
+        l1, r1 = derive.stems_at(up, "uni028E", 100)[1]
+        l5, r5 = derive.stems_at(up, "uni028E", 500)[1]
+        return ("x", [], didot_turned_y_belt_pieces(l1, r1, l5, r5, bold=bold))
+
+    def _s_curl(up):
+        import derive
+        bb = up["s"].getBounds(up)
+        x_att = _bottom_min_x(up, "s", x_lo=250)
+        yc, t_bot = _vrun_mid(up, "s", x_att)
+        y_bot_s = yc - t_bot / 2.0
+        y_bot_in = yc + t_bot / 2.0
+        if italic and bold:
+            cuts = [(-BIG, -100, 390.0, 362.0), (-BIG, -100, x_att, 140.0)]
+        elif italic:
+            cuts = [(-BIG, -100, 315.0, 355.0), (-BIG, -100, x_att, 140.0)]
+        elif bold:
+            cuts = [(-BIG, -100, x_att, 322.0)]
+        else:
+            cuts = [(-BIG, -100, x_att, 345.0)]
+        _, r_outer150 = derive.stems_at(up, "s", 150)[-1]
+        if italic and bold:
+            x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin + 24, 1), 126.0, 56.0, 88.0, 290.0, 52.0, -46.0, 0.51
+        elif italic:
+            x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin + 8, 1), 92.0, 46.0, 66.0, 300.0, 28.0, -45.0, 0.51
+        elif bold:
+            x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin - 2, 1), 128.0, 58.0, 88.0, 308.0, 52.0, -48.0, 0.52
+        else:
+            x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin - 10, 1), 94.0, 48.0, 66.0, 315.0, 38.0, -45.0, 0.51
+        return ("x", cuts, didot_s_cross_curl_pieces(
+            x_att, y_bot_s, y_bot_in, x_lo, y_t, round(r_outer150 - ex_dx, 1),
+            y_e, t_l, t_t, t_e, peak_ratio=pr))
 
     def _esh_double_bar_curl(up):
         import derive
@@ -1981,11 +2181,13 @@ def latin_ext_g_recipes(bold=False, italic=False):
     return {
         "𝼀": ("attach", "uni02A9", AttachBand(_feng_trill)),
         "𝼄": ("attach", "uni029F", AttachBand(_sc_l_belt)),
+        "𝼆": ("attach", "uni028E", AttachBand(_turned_y_belt)),
         "𝼋": ("attach", "uni0283", Stroke("uni0283", 450, didot_double_bar_stroke(350, 560, over=bar_over, t=bar_t), pick=0, frame="x")),
         "𝼌": ("attach", "uni0283", AttachBand(_esh_double_bar_curl)),
         "𝼍": ("attach", "uni0287", AttachBand(_turned_t_curl)),
         "𝼎": ("attach", "uni0296", AttachBand(_inv_glottal_curl)),
         "𝼏": ("attach", "uni0297", AttachBand(_stretched_c_curl)),
+        "𝼞": ("attach", "s", AttachBand(_s_curl)),
         "𝼑": ("attach", "l", AttachBand(_l_fishhook)),
         "𝼅": ("attach", "uni026E", AttachBand(_ezh_compound_retroflex("uni026E", 0))),
         "𝼈": ("attach", "uni027A", AttachBand(_long_r_retroflex)),

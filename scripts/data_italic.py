@@ -123,8 +123,8 @@ NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ
                  "ʣ", "ʤ", "ʥ", "ʦ", "ʧ", "ʨ", "ʩ", "ʪ", "ʫ",
                  "ʾ", "ʿ", "˂", "˃", "˄", "˅", "ˍ", "ˎ", "ˏ", "˒", "˓", "˔", "˕", "˖", "˟",
                  "˪", "˫", "ˬ", "˭", "˯", "˰", "˱", "˲", "˴", "˵", "˶", "˷", "˸", "˹", "˺", "˻", "˼", "˽", "˾", "˿",
-                 "𝼀", "𝼄", "𝼅", "𝼈", "𝼉", "𝼊", "𝼋", "𝼌", "𝼍", "𝼎", "𝼏", "𝼑",
-                 "𝼒", "𝼓", "𝼔", "𝼕", "𝼖", "𝼗", "𝼘", "𝼙", "𝼚", "𝼛", "𝼜", "𝼝"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
+                 "𝼀", "𝼄", "𝼅", "𝼆", "𝼈", "𝼉", "𝼊", "𝼋", "𝼌", "𝼍", "𝼎", "𝼏", "𝼑",
+                 "𝼒", "𝼓", "𝼔", "𝼕", "𝼖", "𝼗", "𝼘", "𝼙", "𝼚", "𝼛", "𝼜", "𝼝", "𝼞"}  # its own recipe fits the Italic better (₾: on the Italic's C and L, as the Bold Italic's)
 TRANSPLANT = set()  # other recipes better transplanted
 
 # small caps left to FontForge's drafts of the Italic's capitals (as the

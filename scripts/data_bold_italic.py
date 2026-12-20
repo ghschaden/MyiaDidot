@@ -318,6 +318,7 @@ ITALIC_BOLD_REBUILD = {
     "uniA7AD": "Ɬ: its own recipe (ITALIC_BOLD_RECIPES), larger belt loop proportioned for Bold Italic L's stem",
     # Phase 11 Latin Extended-G (2026-12-19): no-cut attach recipes rebuilt on BI bases
     "u1DF04": "𝼄: BI ʟ with BI belt loop (ITALIC_BOLD_RECIPES)",
+    "u1DF06": "𝼆: BI ʎ with continued right-leg belt loop (ITALIC_BOLD_RECIPES)",
     "u1DF0A": "𝼊: BI exclam keeping native dot + BI retroflex hook (ITALIC_BOLD_RECIPES)",
     "u1DF0B": "𝼋: BI ʃ with BI double bar (ITALIC_BOLD_RECIPES)",
     "u1DF0C": "𝼌: BI ʆ with BI double bar (ITALIC_BOLD_RECIPES)",
@@ -327,6 +328,7 @@ ITALIC_BOLD_REBUILD = {
     "u1DF17": "𝼗: BI ʧ with BI palatal hook (ITALIC_BOLD_RECIPES)",
     "u1DF18": "𝼘: BI ʒ with BI palatal hook (ITALIC_BOLD_RECIPES)",
     "u1DF1B": "𝼛: BI o with BI retroflex hook (ITALIC_BOLD_RECIPES)",
+    "u1DF1E": "𝼞: BI s with BI crossing curl (ITALIC_BOLD_RECIPES)",
 }
 
 # the Bold Italic's curls over the top (ITALIC_BOLD_RECIPES): radii, turn and ball

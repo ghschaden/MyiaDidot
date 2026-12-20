@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-20 Phase 11: complete Latin Extended-G (+2 encoded: 𝼆, 𝼞)
+  - Add the two remaining Latin Extended-G phonetic letters across all four
+    styles (2,752 glyphs per style; cmap +2 to 2,057; 0 existing `.glif` files
+    modified; 0 stale drawn glyphs), completing Latin Extended-G
+    (`U+1DF00–1DFFF`, 31/31 vs. Charis SIL; Phonetic 472/481):
+    - `𝼆` (`U+1DF06`, turned y with belt): right thick leg of `ʎ` continues
+      seamlessly through the crotch into an open Didot oval belt loop with a
+      horizontal exit bar echoing `ɬ` / `𝼄` (`didot_turned_y_belt_pieces`).
+    - `𝼞` (`U+1DF1E`, s with curl): single clean analytic Didot curl ribbon
+      (`didot_s_cross_curl_pieces`) grafted directly onto each style's own `s`
+      (incl. Bold Italic `s` via `ITALIC_BOLD_REBUILD`), preserving `s`'s full
+      lower width and cutting cleanly through its lower-right curve.
+  - Approved proof: `proofs/2026-12/p11-latin-ext-g-two-2026-12-20.pdf`
+    (0 collisions across 63,594 swept pairs per style; 0 stem retreats; 0
+    stem_lines findings; 0 shaping diffs vs. HEAD across 3,787,013 strings).
+
 2026-12-19 Phase 11: add Latin Extended-G (29 encoded; 2 deferred)
   - Add coverage set `Myia_LatinExtG` across all four styles (2,750 glyphs per
     style; cmap +29 to 2,055; 0 existing `.glif` files modified; 0 stale drawn
