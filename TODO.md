@@ -32,6 +32,7 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
 
 ## Optional glyph & recipe follow-ups
 
+- [ ] **Regular `ẞ` weight** (reflagged by the designer 2026-12-20): looks heavier than the text around it? Measures match `B` (stem 208, lower bowl 224 against 232, hairlines 46–57 against 52–60, ink/box 0.384 against 0.395); `quality.txt` still has `uc 299 against 222 (1.35, darker)`, approved 2026-12-15 (which stroke it reads not traced). Judge on a text sheet at 10–18 pt beside `B S H`.
 - [ ] **Regular `ɮ` recipe**: stale (sets `ʒ` apart from `l`); align with the kept glyph before re-deriving `ɮ`.
 - [ ] **Curl/ball/flag polish**: Regular `Ƙ ƴ ⱳ ƴ.sc` curl balls (normal-aligned) and `ʋ`'s ball (designer review first); Bold `Ƙ Ⱳ ⱳ` / `ʝ.sc` joins and `Ƴ` inner curl join (`2.8°`); Bold `æ.sc`/`œ.sc` counter check after `bold_flags`; Bold `2`'s ball (not matched by `bold_balls`); Bold `₡` kink/stub and `S` top-flag bracket.
 - [ ] **`derive.tail_path` foot mode**: switch from reading `italicAngle` (`0` in `make_italic`'s upright frame) to `derive.italic()` when adding Italic's own `Ҳ` recipe; fix Bold Italic generator's `Ҳ` if ever released from `drawn`.
