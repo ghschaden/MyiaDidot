@@ -1020,14 +1020,16 @@ RECIPES = [
     ("ᶸ", "superior", "ᴜ", None),
     ("ᴻ", "superior", "uni0418", None),
     # Phase 11 (2026-12-18): Phonetic Extensions derived singles (U+1D00-1D7F,
-    # plus ⱻ U+2C7B; 5 deferred (ᴕ ᴯ ᴽ since added on Ȣ Ƀ, ᵫ below): ᴤ ᴥ ᵜ ᵹ
-    # new drawing, ᵺ)
+    # plus ⱻ U+2C7B; 5 deferred (ᴕ ᴯ ᴽ since added on Ȣ Ƀ, ᵫ below, ᴤ 2026-12-20):
+    # ᴥ ᵜ ᵹ new drawing, ᵺ)
     ("ᴂ", "turn", "ae", "x"),
     ("ᴈ", "turn", "ɛ", "x"),
     ("ᴉ", "turn", "i", "x"),
     ("ᴔ", "turn", "oe", "x"),
     ("ᵷ", "turn", "g", "x"),
     ("ⱻ", "turn", "ᴇ", "x"),
+    # ᴤ (2026-12-20): two of ʔ's heads joined by a short stem, the lower turned 180° (Charis, Noto Serif)
+    ("ᴤ", "head_turned", "ʔ", (904, 40)),
     ("ᴑ", "sideways", "o", "x"),
     ("ᴒ", "sideways", "ɔ", "x"),
     ("ᴓ", "sideways", "oslash", "x"),

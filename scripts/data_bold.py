@@ -108,7 +108,7 @@ BOLD_REBUILD = {
     # phase 11 Phonetic Extensions derived singles (2026-12-18): built from
     # Bold's own final bases
     **{f"uni{ord(c):04X}": f"{c}: phase 11 phonetic single made from Bold's own final base"
-       for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻ"},
+       for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻᴤ"},
     # phase 11 retroflex hooks (2026-12-18): built from Bold's own final bases
     # at Bold's weight (curved bases match ʂ; right-stem hooks keep drawn bases)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 retroflex hook made from Bold's own final base"

@@ -26,6 +26,29 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-20 Phase 11: ᴤ (voiced laryngeal spirant)
+  - Approved proof: `proofs/2026-12/p11-s-laryngeal-2026-12-20.pdf` (ʔ ᴤ S
+    ʕ in the four styles, then in text at three sizes); the options in
+    `p11-s-laryngeal-stems-2026-12-20.pdf` beside Charis's ᴤ, the
+    references in `p11-four-references-2026-12-20.pdf`.
+  - New: ᴤ (U+1D24), Phonetic Extensions 124/128 against Charis. Two of
+    ʔ's heads, the lower turned 180 degrees, joined by a straight stem 40
+    units long (derive.head_turned, recipe `("ᴤ", "head_turned", "ʔ",
+    (904, 40))`): each head on glottal_stem's neck into a plain stem of ʔ's
+    width, cut halfway up and turned about the stem's centre, so the stem
+    meets itself upright. As tall as ʔ and about as wide as S, as Charis
+    and Noto Serif draw it. Tried and dropped (the designer): ɂ's heads
+    squeezed into x-height (no stem), ɂ's at ʕ's height (too narrow, too
+    much stem), the lower half from a reversed S (its flat spine stepped
+    the necks). The Bold and the Bold Italic make it of their own ʔ
+    (BOLD_REBUILD, ITALIC_BOLD_REBUILD); f.short before it (@ShortFBefore).
+  - derive: glottal_stem's crossing finder now `_crossings_down`, shared;
+    a node lying on the cut counts once.
+  - Lists: Regular stroke 206 against 182 (measured as lowercase), Bold
+    width 1.22 of the Regular's (the Bold ʔ's head reaches further from
+    its stem), Bold Italic kink 2.7 degrees at the meeting and wobble 10
+    in the upper neck, as candidates.
+
 2026-12-20 Phase 11: ᵫ (ue); the italic e 3 degrees more slanted
   - Approved proofs: `proofs/2026-12/p11-ue-ligature-2026-12-20.pdf` (the
     four styles beside Charis Regular, Italic and Bold Italic, then in text

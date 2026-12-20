@@ -22,7 +22,7 @@ c_t extremes 1                   # 2026-12-10 Bold Italic lowercase redrawn onto
 caroncommaaccent extremes 1      # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 196,1379 r 137|85
 cedilla extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 10.1x at 279,-430 r 684|68
 dollar extremes 3                # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
-e extremes 1                     # ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 2.6x at 636,829 
+e extremes 1                     # ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 2.6x at 636,829
 eng extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.2x at 426,-397 r 52|16
 eth extremes 2                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 13.9x at 986,731 r 8580|617 ; 2.0x at 681,707 r 292|577
 exclamdown extremes 1            # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
@@ -169,7 +169,7 @@ uni0255 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto
 uni0256 extremes 1               # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 2.6x at 786,-350 r 76|198
 uni0257 extremes 1               # 2026-12-13 ƥ ɓ ɗ retroflex top hook, b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 1.9x at 1355,1512 r 466|245
 uni0257.sc extremes 1            # 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 15.1x at 279,1022 r 4|54 (8.9x before; the 2.7x gone)
-uni0258 extremes 1               # ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 2.7x at 500,829 
+uni0258 extremes 1               # ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 2.7x at 500,829
 uni0260 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1324,1512 r 283|176
 uni0260.sc extremes 1            # 3a (2026-12-14): the lighter Bold Italic c.sc g.sc t.sc and their followers; 1.9-2.7x jumps at extremes, the kind not seen (the designer); ʈ.sc's moved with t.sc's stem: 2.2x at 511,-20 r 276|619
 uni0263.sc extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.7x at 569,551 r 1046|7057
@@ -287,6 +287,7 @@ uni1D07 extremes 1               # Phase 11 Uralic small caps: 3.4x at 554,327 r
 uni1D15 extremes 1               # candidate ᴕ ᴽ 2026-12-20: inherited from ȣ.sc and Ȣ (proofs/2026-12/p11-ou-four-styles-sloped-2026-12-20.pdf); Bold Italic ᴕ smooth 2.4 and ᴽ wobble 4 degrees new, minor: 3.3x at 400,770 r 139|42
 uni1D1A extremes 1               # Phase 11 Uralic small caps: 2.2x at 393,187 r 1416|641
 uni1D23 extremes 1               # Phase 11 Uralic small caps: 9.1x at 435,285 r 26|234
+uni1D24 extremes 2               # Phase 11 ᴤ: approved candidates (proofs/2026-12/p11-s-laryngeal-2026-12-20.pdf); curvature inherited from ʔ: 2.0x at 883,353 r 101|203 ; 2.0x at 314,1109 r 102|203
 uni1D2B extremes 1               # Phase 11 Uralic small caps: 3.2x at 529,754 r 240|760
 uni1D2D extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.6x at 387,716 r 46|121
 uni1D36 extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.6x at 301,714 r 434|57
@@ -344,7 +345,7 @@ uni1D8E.sc extremes 1            # phase 11 palatal hooks + U+A7C6 + uni1D8E.sc 
 uni1D8F extremes 1               # baseline: 2.1x at 595,900 r 368|756
 uni1D90 extremes 1               # baseline: 2.6x at 793,-350 r 76|198
 uni1D91 extremes 2               # baseline: 2.6x at 792,-350 r 76|198 ; 1.9x at 1355,1512 r 466|245
-uni1D92 extremes 2               # ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 2.6x at 636,829 
+uni1D92 extremes 2               # ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 2.6x at 636,829
 uni1D93 extremes 1               # baseline: 2.6x at 651,-368 r 73|189
 uni1D94 extremes 1               # baseline: 2.6x at 116,-368 r 73|189
 uni1D95 extremes 1               # baseline: 2.9x at 886,-366 r 68|197

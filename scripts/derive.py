@@ -2367,6 +2367,36 @@ def glottal_stem(font, source, yc, yt, cs, foot=None, w=None, top=None):
         lifted = RecordingPen()
         rec.replay(TransformPen(lifted, (1, 0, 0, 1, 0, top - bp.bounds[3])))
         rec = lifted
+    (xl, tl), (xr, tr) = _crossings_down(rec, yc, source)
+    if foot:
+        i0, i1 = stems_at(font, foot, (yt + 100) / 2)[0]
+        w = i1 - i0
+    s0, s1 = cs - w / 2, cs + w / 2
+    dl = math.dist((xl, yc), (s0, yt)) / 2
+    dr = math.dist((xr, yc), (s1, yt)) / 2
+    up = 30  # the neck closed inside the stroke, above the cut
+    neck = RecordingPen()
+    neck.moveTo(((xl + xr) / 2 - (tl[0] + tr[0]) / 2 * up, yc - (tl[1] + tr[1]) / 2 * up))
+    neck.lineTo((xl, yc))
+    neck.curveTo((xl + tl[0] * dl, yc + tl[1] * dl), (s0, yt + dl), (s0, yt))
+    neck.lineTo((s0, yt - 40))
+    neck.lineTo((s1, yt - 40))
+    neck.lineTo((s1, yt))
+    neck.curveTo((s1, yt + dr), (xr + tr[0] * dr, yc + tr[1] * dr), (xr, yc))
+    neck.closePath()
+    head = path_op(to_path(None, rec=rec), rect_path(-BIG, yc, BIG, BIG), "INTERSECTION")
+    out = path_op(head, to_path(None, rec=neck), "UNION")
+    if foot:
+        low = path_op(to_path(font, font[foot]), rect_path(-BIG, -BIG, BIG, yt - 20), "INTERSECTION")
+        low = shifted(low, cs - (i0 + i1) / 2)
+    else:
+        low = rect_path(s0, 0, s1, yt - 20)
+    return path_op(out, low, "UNION")
+
+
+def _crossings_down(rec, yc, source):
+    """Where a stroke with one run at yc crosses it: its two edges, each as
+    (x, the unit direction heading down), left to right."""
     segs, cur, start = [], None, None
     for op, args in rec.value:
         if op == "moveTo":
@@ -2401,33 +2431,30 @@ def glottal_stem(font, source, yc, yt, cs, foot=None, w=None, top=None):
                 found.append((prev[0] + (yc - prev[1]) / dy * dx, (sign * dx / n, sign * dy / n)))
             prev = p
     found.sort()
+    # a node on yc ends one segment and starts the next: one crossing
+    found = [q for i, q in enumerate(found) if i == 0 or q[0] - found[i - 1][0] > 0.5]
     if len(found) != 2:
-        raise ValueError(f"glottal_stem: {source} crosses {yc} {len(found)} times, not 2")
-    (xl, tl), (xr, tr) = found
-    if foot:
-        i0, i1 = stems_at(font, foot, (yt + 100) / 2)[0]
-        w = i1 - i0
-    s0, s1 = cs - w / 2, cs + w / 2
-    dl = math.dist((xl, yc), (s0, yt)) / 2
-    dr = math.dist((xr, yc), (s1, yt)) / 2
-    up = 30  # the neck closed inside the stroke, above the cut
-    neck = RecordingPen()
-    neck.moveTo(((xl + xr) / 2 - (tl[0] + tr[0]) / 2 * up, yc - (tl[1] + tr[1]) / 2 * up))
-    neck.lineTo((xl, yc))
-    neck.curveTo((xl + tl[0] * dl, yc + tl[1] * dl), (s0, yt + dl), (s0, yt))
-    neck.lineTo((s0, yt - 40))
-    neck.lineTo((s1, yt - 40))
-    neck.lineTo((s1, yt))
-    neck.curveTo((s1, yt + dr), (xr + tr[0] * dr, yc + tr[1] * dr), (xr, yc))
-    neck.closePath()
-    head = path_op(to_path(None, rec=rec), rect_path(-BIG, yc, BIG, BIG), "INTERSECTION")
-    out = path_op(head, to_path(None, rec=neck), "UNION")
-    if foot:
-        low = path_op(to_path(font, font[foot]), rect_path(-BIG, -BIG, BIG, yt - 20), "INTERSECTION")
-        low = shifted(low, cs - (i0 + i1) / 2)
-    else:
-        low = rect_path(s0, 0, s1, yt - 20)
-    return path_op(out, low, "UNION")
+        raise ValueError(f"{source} crosses {yc} {len(found)} times, not 2")
+    return found
+
+
+def head_turned(font, source, yc, stem):
+    """ᴤ from ʔ (the designer, 2026-12-20, proofs/2026-12/
+    p11-s-laryngeal-stems-2026-12-20.pdf; Charis, Noto Serif): two of its
+    heads, the lower turned 180 degrees, as tall as ʔ and about as wide
+    as S. Each is the head above yc on glottal_stem's neck into a plain
+    stem of ʔ's width, cut halfway up the whole and turned about the
+    stem's centre there: a straight stem `stem` units long between the
+    necks, upright where it meets itself (no corner). Tried and dropped:
+    ɂ's heads squeezed into x-height, ɂ's at ʕ's height (too narrow, too
+    much stem), the lower half from a reversed S (its flat spine)."""
+    (s0, s1), = stems_at(font, source, 300)[:1]
+    ym = ink_bounds(font, source)[3] / 2
+    half = glottal_stem(font, source, yc, ym + stem / 2, (s0 + s1) / 2, None, s1 - s0)
+    half = path_op(half, rect_path(-BIG, ym, BIG, BIG), "INTERSECTION")
+    turned = RecordingPen()
+    half.draw(TransformPen(turned, (-1, 0, 0, -1, s0 + s1, 2 * ym)))
+    return path_op(half, to_path(None, rec=turned), "UNION")
 
 
 def curl(font, source, cuts, at, dir, turn, r, sweep, ball, t=None, lead=3, normal=True, edges=False):
@@ -2744,6 +2771,14 @@ def build(font, ch, op, source, band, name=None):
         else:
             g.width = w
             draw_path(font, src, g, glottal_stem(font, source, *args))
+    elif op == "head_turned":
+        # ᴤ: band (yc, stem) for head_turned; the source's sidebearings
+        out = head_turned(font, source, *band)
+        x0, _, x1, _ = out.bounds
+        s0, _, s1, _ = ink_bounds(font, source)
+        out = shifted(out, s0 - x0)
+        g.width = round(x1 - x0 + s0 + w - s1)
+        draw_path(font, src, g, out)
     elif op == "twin":
         # ɯ Ɯ from u U: a second copy whose first stem lies on the first's
         # last stem; the first loses what is right of that stem (its foot
