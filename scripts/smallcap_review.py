@@ -187,11 +187,12 @@ def drafts_sheet(ufo, preamble):
                    r"(grey), the form the language takes (locl); in context.}\par\medskip")
         cells = []
         for g in local:
-            stem, tag = g.name.split(".", 1)
+            stem, tag, *rest = g.name.split(".")
             ch = chr(ufo[stem].unicode)
-            lang = LOCL_LANGUAGES[tag]
-            shown = r"{\addfontfeatures{Script=Cyrillic,Language=%s}%s}" % (lang, tex(ch))
-            context = r"{\addfontfeatures{Script=Cyrillic,Language=%s}н%sо}" % (lang, tex(ch))
+            # ц.loclBGR.hist: the Bulgarian form, then hist
+            feats = "Script=Cyrillic,Language=%s" % LOCL_LANGUAGES[tag] + "".join(",RawFeature=+" + r for r in rest)
+            shown = r"{\addfontfeatures{%s}%s}" % (feats, tex(ch))
+            context = r"{\addfontfeatures{%s}н%sо}" % (feats, tex(ch))
             cells.append(r"\odraft{%s %s}{%s}{%s}{%s}" % (g.name, ch, ch, shown, context))
         for i in range(0, len(cells), 4):
             out.append(r"\begin{cells}" + " & ".join(cells[i:i + 4]) + r"\end{cells}")
@@ -225,11 +226,13 @@ def main():
     smcp, c2sc, _, _ = smcp_map(ufo)
     # one representative lowercase/capital character per small cap
     rep_lo, rep_up = {}, {}
+    def char(name):  # a locl form (ḑ.loclLIV) has no code point: its plain letter's
+        return chr(ufo[name].unicode or ufo[name.split(".")[0]].unicode)
+
     for name, sc in sorted(smcp.items()):
-        u = ufo[name].unicode
-        rep_lo.setdefault(sc, chr(u))
+        rep_lo.setdefault(sc, char(name))
     for name, sc in sorted(c2sc.items()):
-        rep_up.setdefault(sc, chr(ufo[name].unicode))
+        rep_up.setdefault(sc, char(name))
 
     scs = sorted((g for g in ufo if g.name.endswith(".sc")),
                  key=lambda g: (not to_review(g, DRAFT_KEYS), g.name))
