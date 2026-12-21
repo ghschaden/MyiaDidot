@@ -1027,7 +1027,7 @@ RECIPES = [
     ("ᴻ", "superior", "uni0418", None),
     # Phase 11 (2026-12-18): Phonetic Extensions derived singles (U+1D00-1D7F,
     # plus ⱻ U+2C7B; 5 deferred (ᴕ ᴯ ᴽ since added on Ȣ Ƀ, ᵫ below, ᴤ 2026-12-20):
-    # ᵺ; ᵹ ᴥ ᵜ 2026-12-21)
+    # ᵹ ᴥ ᵜ ᵺ 2026-12-21)
     ("ᴂ", "turn", "ae", "x"),
     ("ᴈ", "turn", "ɛ", "x"),
     ("ᴉ", "turn", "i", "x"),
@@ -1038,6 +1038,9 @@ RECIPES = [
     ("ᴤ", "head_turned", "ʔ", (904, 40)),
     # ᵹ (2026-12-21): ʒ without its ball, the bowl closed in a loop arching under ʒ's point (Noto Serif)
     ("ᵹ", "insular", "ʒ", None),
+    # ᵺ (2026-12-21): t_h with one slash through t's stem and h's, level at h's top line (the
+    # designer, 2026-12-20: the ligature with a slash; as the Bold's, build/pending/th_slash.py)
+    ("ᵺ", "slash", "t_h", ("x", "box", 0.084, -80, 0.66, 1496, 55)),
     # ᴥ (2026-12-21): a solid egg on two arms crossing under it, curling up into balls (Charis,
     # Noto Serif; proofs/2026-12/p11-ain-trial-2026-12-21.pdf, A); ᵜ its modifier
     ("ᴥ", "ain", "o", None),

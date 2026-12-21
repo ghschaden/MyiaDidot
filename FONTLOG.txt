@@ -26,6 +26,28 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 Phase 11: ᵺ (th with strikethrough)
+  - Approved proof: `proofs/2026-12/p11-th-slash-styles-2026-12-21.pdf`
+    (ᵺ in the four styles).
+  - New: ᵺ (U+1D7A); Phonetic Extensions 128/128 against Charis. Regular:
+    t_h with one slash through t's stem and h's, cut level at h's top line
+    (derive.slash_shape "box": 0.084 to 0.66 of t_h's ink box, -80 to
+    1496, 55 thick). Bold: the same on its own final t_h, made by a
+    finalization pass after draft_ligatures (`scripts/th_slash.py`, 69
+    thick, the Bold's hairline). Italic and Bold Italic: t and h as t_h
+    sets them but without its arch, t's crossbar run on into h's stem, the
+    slash from left of t's foot to h's top line (ITALIC_RECIPES,
+    ITALIC_BOLD_RECIPES; NO_TRANSPLANT, ITALIC_BOLD_REBUILD).
+  - Kerning: ALIKE h on the left, t on the right (kern_groups); neither side
+    has a group in the Regular, so no group joined; the italics' 7 pairs
+    each as exceptions.
+  - Lists: as candidates, all inherited from t and h: the Italic's lint
+    stub at t's foot (206,101; t's own short curve, flagged here because
+    the curve before it is split), the Italic's crossbar offsets 9.9 and
+    the Bold Italic's foot bends 15.4 (t's and h's own).
+  - Shaping: 0 of 3,849,749 existing strings changed in the four styles;
+    3,938 new strings with ᵺ.
+
 2026-12-21 Phase 11: ⱱ (labiodental flap); ⱱ ⱳ hooks level with the serifs
   - Approved proof: `proofs/2026-12/p11-labiodental-flap-2026-12-21.pdf`
     (v ⱱ w ⱳ before and after in the four styles, then in text at three

@@ -46,6 +46,7 @@ PASSES = (
          ("T_h", "t_h", "t_t", "Q_u")),
     Pass("draft_ligatures", "finish_f", ("Bold",), ("final f", "final ı ȷ l b h k t"),
          ("ff fi fl ffi ffl fj ffj", "f- and ff-ligatures before b h k t", "long-s ligatures")),
+    Pass("th_slash", "finish", ("Bold",), ("final t_h",), ("uni1D7A",)),
     Pass("smooth_joins", "finish", ITALIC, ("finished outlines",), ("named joins and brackets",)),
     # the designer's rule of 2026-11-10: no stem steps in at its serif
     Pass("stem_joins", "finish", ("Italic", "Bold", "Bold Italic"), ("finished outlines",),
