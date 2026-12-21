@@ -26,6 +26,31 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 Phase 11: Ƶ ƶ ƻ Ƨ ƨ (stroked letters and tone two)
+  - Approved proof: `proofs/2026-12/p11-latin-stroked-tone-2026-12-21.pdf`
+    (the four styles beside Charis SIL and Libertinus, small caps and
+    text), with one mend asked by the designer: the bars in the Bold and
+    Bold Italic heavier.
+  - New: Ƶ ƶ (U+01B5-01B6), ƻ (U+01BB), Ƨ ƨ (U+01A7-01A8) and ƶ.sc ƨ.sc;
+    coverage set Myia_LatinStrokedTone. Recipes in data_regular: Ƶ ƶ ƻ a
+    bar across the diagonal (Ƶ at 746, 0.52 of Z, the references 0.50-0.54;
+    ƻ at 624, 0.43 of the figure, as Charis and Libertinus); Ƨ ƨ ƨ.sc S s
+    s.sc mirrored, as Ǝ ɘ (the references mirror their italics too).
+  - Bold and Bold Italic: the barred letters made on the style's own base
+    (BOLD_REBUILD, ITALIC_BOLD_REBUILD) with their own bars, a quarter
+    heavier than the style's other bars (Ƶ ƻ 90, ƶ 80, ƶ.sc 84 against
+    72/64/68; BOLD_RECIPES, ITALIC_BOLD_RECIPES).
+  - Kerning: none yet (Z z kern pair by pair, in no group); left to the
+    open item "Kerning for newly created letters".
+  - Lists, as candidates: the bases' own entries (Z z.sc slant in the
+    italics, S s s.sc two stroke weight and curvature, z's stub; ƻ
+    measured as lowercase); the italics' ƨ.sc a small Ƨ fitted by
+    smallcaps, not s.sc mirrored (base 30%, the Bold Italic's emboldened
+    whole).
+  - Shaping: 0 of 3,901,099 existing strings changed in the four styles;
+    19,840 new strings. cmap.txt also takes the earlier Phase 11 batches'
+    22 code points.
+
 2026-12-21 Phase 11: Ⱡ ⱡ Ɇ ɇ Ɏ ɏ (barred and stroked letters)
   - Approved proof: `proofs/2026-12/p11-latin-barred-2026-12-21.pdf` (the
     four styles beside Charis SIL and Libertinus, small caps and text on

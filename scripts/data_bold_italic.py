@@ -194,6 +194,9 @@ ITALIC_BOLD_REBUILD = {
         ("uni2C60", "Ⱡ", "bars", "L"), ("uni2C61", "ⱡ", "bars", "l"), ("uni2C61.sc", "ⱡ.sc", "bars", "l.sc"),
         ("uni024E", "Ɏ", "bar", "Y"), ("uni024F", "ɏ", "bar", "y"), ("uni024F.sc", "ɏ.sc", "bar", "y.sc"),
         ("uni0246", "Ɇ", "slash", "E"), ("uni0247", "ɇ", "slash", "e"), ("uni0247.sc", "ɇ.sc", "slash", "e.sc"))},
+    # Ƶ ƶ ƻ (2026-12-21): as the barred letters
+    **{name: f"{ch}: its own bar (ITALIC_BOLD_RECIPES) on the Bold Italic's {base}" for name, ch, base in (
+        ("uni01B5", "Ƶ", "Z"), ("uni01B6", "ƶ", "z"), ("uni01B6.sc", "ƶ.sc", "z.sc"), ("uni01BB", "ƻ", "two"))},
     "uni2C66": "ⱦ: the slash on the Bold Italic's t (ITALIC_BOLD_RECIPES)",
     "uni01AD": "ƭ: the hook on the Bold Italic's t (ITALIC_BOLD_RECIPES)",
     # ɉ: emboldened whole its dot came out larger than j's (2026-11-09); the
@@ -787,6 +790,12 @@ ITALIC_BOLD_RECIPES = {
     "ұ": ("bar", "uni04AF", ("x", -196, "all", (144, 144), 66)),
     # ɏ: the bar standing out on both sides, as the Italic's (the designer, 2026-12-21)
     "ɏ": ("bar", "y", ("x", None, "all", (190, 190), 56 + AY)),
+    # Ƶ ƶ ƻ: the bars a quarter heavier than the Bold Italic's other bars (72/64/68 looked thin;
+    # the designer, 2026-12-21)
+    "Ƶ": ("bar", "Z", ("c", None, None, None, 90)),
+    "ƶ": ("bar", "z", ("x", None, None, None, 80)),
+    "ƶ.sc": ("bar", "z.sc", ("s", None, None, None, 84)),
+    "ƻ": ("bar", "two", ("c", 624, None, None, 90)),
     # ᵽ: the bar on the Bold Italic's p (ITALIC_BOLD_REBUILD) where and as
     # heavy and long as emboldened from the Italic's (centre -286, 64, 125 |
     # 171 out: over the foot serif's centre, as the Italic's recipe sets

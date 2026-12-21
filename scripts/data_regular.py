@@ -137,6 +137,8 @@ RECIPES = [
     ("Ɔ", "mirror", "C", None),
     ("Ǝ", "mirror", "E", None),
     ("ɘ", "mirror", "e", None),
+    ("Ƨ", "mirror", "S", None),  # tone two (2026-12-21)
+    ("ƨ", "mirror", "s", None),
     ("ɜ", "mirror", "ɛ", None),
     # glottal stops and clicks
     # ʔ: the ?'s head on ı's stem and foot serif (derive.glottal_stem;
@@ -165,6 +167,10 @@ RECIPES = [
     # Ɏ across both arms above the fork, ɏ across both arms at the bar height
     ("Ɏ", "bar", "Y", ("c", 860, "all")),
     ("ɏ", "bar", "y", ("x", None, "all")),
+    # Ƶ ƶ ƻ: a bar across the diagonal, as Charis and Libertinus (2026-12-21)
+    ("Ƶ", "bar", "Z", ("c",)),
+    ("ƶ", "bar", "z", ("x",)),
+    ("ƻ", "bar", "two", ("c", 624)),  # 0.43 of the figure, as Charis and Libertinus
     ("Ɉ", "bar", "J", ("c",)),
     ("ɉ", "bar", "j", ("x", None, "all", (190, 190))),
     # (the bar op stops at the ink, which for ȷ ends at the stem: drawn across)
@@ -834,6 +840,8 @@ RECIPES = [
     ("ƚ.sc", "bar", "l.sc", ("s",)),
     ("ⱡ.sc", "bar", "l.sc", ("s", (462, 622))),
     ("ɏ.sc", "bar", "y.sc", ("s", 620, "all")),
+    ("ƶ.sc", "bar", "z.sc", ("s",)),
+    ("ƨ.sc", "mirror", "s.sc", None),
     ("ɇ.sc", "slash", "e.sc", ("s", "box", 0.08, -90, 0.75, 1130)),  # 0.08: at 0.05 it caught the serif's corner (a step)
     ("ɉ.sc", "bar", "j.sc", ("s",)),
     ("ɍ.sc", "bar", "r.sc", ("s", 260, "first")),

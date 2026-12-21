@@ -53,6 +53,7 @@ TARGET = [
     "Myia_LabiodentalFlap",
     "Myia_LatinDescender",
     "Myia_LatinBarred",
+    "Myia_LatinStrokedTone",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -102,6 +103,8 @@ OWN_SETS = {
     "Myia_LatinDescender": "ⱧⱨⱩⱪⱫⱬ",
     # the barred and stroked letters (Latin Extended-B and -C; 2026-12-21), as Ƚ Ȼ
     "Myia_LatinBarred": "ⱠⱡɆɇɎɏ",
+    # Z and 2 with a stroke, tone two (Latin Extended-B; 2026-12-21), as Ƚ Ǝ
+    "Myia_LatinStrokedTone": "ƵƶƻƧƨ",
     "Myia_LatinExtG": "𝼀𝼁𝼂𝼃𝼄𝼅𝼆𝼇𝼈𝼉𝼊𝼋𝼌𝼍𝼎𝼏𝼐𝼑𝼒𝼓𝼔𝼕𝼖𝼗𝼘𝼙𝼚𝼛𝼜𝼝𝼞",
 }
 

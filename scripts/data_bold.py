@@ -197,6 +197,9 @@ BOLD_REBUILD = {
         ("uni024E", "Ɏ", "bar", "Y"), ("uni024F", "ɏ", "bar", "y"), ("uni024F.sc", "ɏ.sc", "its own bar (BOLD_RECIPES)", "y.sc"),
         ("uni0246", "Ɇ", "its own slash (BOLD_RECIPES)", "E"), ("uni0247", "ɇ", "slash", "e"),
         ("uni0247.sc", "ɇ.sc", "its own slash (BOLD_RECIPES)", "e.sc"))},
+    # Ƶ ƶ ƻ (2026-12-21): the bar on the Bold's own base, as the barred letters
+    **{name: f"{ch}: its own bar (BOLD_RECIPES) on the Bold's {base}" for name, ch, base in (
+        ("uni01B5", "Ƶ", "Z"), ("uni01B6", "ƶ", "z"), ("uni01B6.sc", "ƶ.sc", "z.sc"), ("uni01BB", "ƻ", "two"))},
     "uni0248": "Ɉ: bar on Bold J with rounded ball",
     "uni0249": "ɉ: bar on Bold j with rounded ball",
     "uni024D": "ɍ: bar on Bold r with rounded ball and vaulted G2 arch",
@@ -309,6 +312,12 @@ BOLD_RECIPES = {
     "ɇ.sc": ("slash", "e.sc", ("s", "box", 0.08, -90, 0.75, 1130, 79)),
     # ɏ.sc: the bar higher, clear above the Bold y.sc's lower fork (620 -> 700; the designer, 2026-12-21)
     "ɏ.sc": ("bar", "y.sc", ("s", 700, "all", None, 60 + AY)),
+    # Ƶ ƶ ƻ: the bars a quarter heavier than the Bold's other bars (72/64/68 looked thin;
+    # the designer, 2026-12-21)
+    "Ƶ": ("bar", "Z", ("c", None, None, None, 90)),
+    "ƶ": ("bar", "z", ("x", None, None, None, 80)),
+    "ƶ.sc": ("bar", "z.sc", ("s", None, None, None, 84)),
+    "ƻ": ("bar", "two", ("c", 624, None, None, 90)),
     # ⱦ.sc: the Regular's slash (top 1110, beyond the T) 22 units further left, so the foot
     # serif's tip lies inside the slash's edge and does not kink it (the designer, 2026-12-08)
     "ⱦ.sc": ("slash", "t.sc", ("s", "box", 0.23, -60, 0.75, 1110, 79)),
