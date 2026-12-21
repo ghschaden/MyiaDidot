@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni2C71" format="2">
+	<unicode hex="2C71"/>
+	<advance width="1154"/>
+	<outline>
+		<contour>
+			<point x="10" y="829" type="line"/>
+			<point x="10" y="883" type="line"/>
+			<point x="523" y="883" type="line"/>
+			<point x="523" y="829" type="line"/>
+			<point x="402" y="829" type="line"/>
+			<point x="622" y="289" type="line"/>
+			<point x="797" y="752" type="line" smooth="yes"/>
+			<point x="825" y="827"/>
+			<point x="891" y="886"/>
+			<point x="976" y="886" type="curve" smooth="yes"/>
+			<point x="1055" y="886"/>
+			<point x="1123" y="836"/>
+			<point x="1150" y="767" type="curve" smooth="yes"/>
+			<point x="1157" y="749"/>
+			<point x="1158" y="738"/>
+			<point x="1158" y="722" type="curve" smooth="yes"/>
+			<point x="1158" y="654"/>
+			<point x="1103" y="599"/>
+			<point x="1035" y="599" type="curve" smooth="yes"/>
+			<point x="967" y="599"/>
+			<point x="912" y="654"/>
+			<point x="912" y="722" type="curve" smooth="yes"/>
+			<point x="912" y="771"/>
+			<point x="940" y="814"/>
+			<point x="982" y="834" type="curve"/>
+			<point x="980" y="834"/>
+			<point x="978" y="834"/>
+			<point x="976" y="834" type="curve" smooth="yes"/>
+			<point x="921" y="834"/>
+			<point x="871" y="801"/>
+			<point x="853" y="752" type="curve" smooth="yes"/>
+			<point x="561" y="-18" type="line"/>
+			<point x="478" y="-17" type="line"/>
+			<point x="124" y="829" type="line"/>
+		</contour>
+	</outline>
+	<anchor name="Dotaccent" x="568" y="1020"/>
+	<anchor name="Grave" x="568" y="980"/>
+	<anchor name="Acute" x="568" y="980"/>
+	<anchor name="Top" x="568" y="1000"/>
+	<anchor name="Bottom" x="537" y="0"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.accepted</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-21</string>
+				<key>glyph</key>
+				<string>88dfc57779cb</string>
+				<key>review</key>
+				<string>proofs/2026-12/p11-labiodental-flap-bold-joins-2026-12-21.pdf</string>
+			</dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-21</string>
+				<key>source</key>
+				<string>54c7ac999feb</string>
+				<key>why</key>
+				<string>2026-12-21 the curl's joins and ball mended as the Regular's (the designer: 'mend them'): outer join in line, the inner join's crumbs dropped, the ball's handle snapped (scripts/regular_vw_curl.py --bold)</string>
+			</dict>
+		</dict>
+	</lib>
+</glyph>

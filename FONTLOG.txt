@@ -26,6 +26,38 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 Phase 11: ⱱ (labiodental flap); ⱱ ⱳ hooks level with the serifs
+  - Approved proof: `proofs/2026-12/p11-labiodental-flap-2026-12-21.pdf`
+    (v ⱱ w ⱳ before and after in the four styles, then in text at three
+    sizes); the Regular's options beside Doulos SIL and Charis in
+    `p11-vhook-trial-2026-12-21.pdf`. Option A chosen: ⱳ's curl, not
+    Doulos's broad arc (the IPA chart's font notes name Doulos: its hook
+    rises to 1.21 of the x-height and reaches 38% past v; tried as G, which
+    matched it, not taken).
+  - New: ⱱ (U+2C71), the one consonant of the official IPA chart missing
+    (Myia_LabiodentalFlap). Regular: ⱳ's curl on v's right arm (recipe
+    `("ⱱ", "curl", "v", ...)`); its joins and ball mended as ⱳ's were
+    (scripts/regular_vw_curl.py: the outer join in line, the inner join's
+    crumbs dropped, the ball's handle snapped). The Bold makes both from
+    the recipe on its own v w, with the same three faults (outer join 4.1
+    and 3.2 degrees, crumbs to 23, the ball 1.7): mended the same way
+    (regular_vw_curl.py --bold) and marked drawn, as the Bold ƴ; proof
+    `p11-labiodental-flap-bold-joins-2026-12-21.pdf`.
+    Italic and Bold Italic: v with the drawn ⱳ's arm and hook carried over
+    (483 and 486 units left: v's right side is w's), marked drawn
+    (scripts/italic_vw_hook.py, bold_italic_vw_hook.py). Kerning: v's left
+    group (kern_groups ALIKE).
+  - ⱱ ⱳ hooks level with the serifs' top, 884 (the designer, as Ⱳ's
+    already stood): the Regular's curl leaves the arm at 752, not 700 (top
+    832 -> 884; ⱳ derived again and mended, 18 wider); Bold 834 -> 886;
+    Italic ⱳ 891 -> 884 (the hook above 620 pressed down 7 at its top);
+    Bold Italic ⱳ 952 -> 884 (the hook moved down 68 whole, the arm's
+    handles shortened, the joins kept smooth). Ⱳ ⱳ.sc already within 2.
+  - Lists: ⱱ's slant in the italics (v's own, 23.8 and 24.2) as
+    candidates; gone: the Italic ⱳ's zone +7, the Bold ⱳ's smooth, kink
+    and stub.
+  - Shaping: ⱳ's advance and the marks on it only (Regular 3,934 strings).
+
 2026-12-21 Phase 11: ᴥ ᵜ (ain)
   - Approved proof: `proofs/2026-12/p11-ain-styles-2026-12-21.pdf` (ᴥ x ᵜ o
     in the four styles, then in text at three sizes); the Regular's options

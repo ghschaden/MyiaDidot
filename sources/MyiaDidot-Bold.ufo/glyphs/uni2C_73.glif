@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni2C73" format="2">
 	<unicode hex="2C73"/>
-	<advance width="1684"/>
+	<advance width="1703"/>
 	<outline>
 		<contour>
 			<point x="10" y="829" type="line"/>
@@ -18,35 +18,31 @@
 			<point x="1096" y="829" type="line"/>
 			<point x="978" y="829" type="line"/>
 			<point x="1176" y="306" type="line"/>
-			<point x="1318" y="700" type="line"/>
-			<point x="1341" y="777"/>
-			<point x="1413" y="834"/>
-			<point x="1497" y="834" type="curve" smooth="yes"/>
-			<point x="1577" y="834"/>
-			<point x="1644" y="785"/>
-			<point x="1671" y="715" type="curve" smooth="yes"/>
-			<point x="1677" y="701"/>
-			<point x="1679" y="686"/>
-			<point x="1679" y="670" type="curve" smooth="yes"/>
-			<point x="1679" y="602"/>
-			<point x="1624" y="547"/>
-			<point x="1556" y="547" type="curve" smooth="yes"/>
-			<point x="1488" y="547"/>
-			<point x="1433" y="602"/>
-			<point x="1433" y="670" type="curve" smooth="yes"/>
-			<point x="1433" y="719"/>
-			<point x="1462" y="762"/>
-			<point x="1503" y="782" type="curve"/>
-			<point x="1501" y="782"/>
-			<point x="1499" y="782"/>
-			<point x="1497" y="782" type="curve" smooth="yes"/>
-			<point x="1441" y="782"/>
-			<point x="1393" y="747"/>
-			<point x="1373" y="697" type="curve" smooth="yes"/>
-			<point x="1370" y="690" type="line"/>
-			<point x="1370" y="688"/>
-			<point x="1369" y="686"/>
-			<point x="1369" y="685" type="curve"/>
+			<point x="1337" y="752" type="line" smooth="yes"/>
+			<point x="1364" y="828"/>
+			<point x="1431" y="886"/>
+			<point x="1516" y="886" type="curve" smooth="yes"/>
+			<point x="1596" y="886"/>
+			<point x="1663" y="837"/>
+			<point x="1690" y="767" type="curve" smooth="yes"/>
+			<point x="1695" y="754"/>
+			<point x="1698" y="738"/>
+			<point x="1698" y="722" type="curve" smooth="yes"/>
+			<point x="1698" y="654"/>
+			<point x="1643" y="599"/>
+			<point x="1575" y="599" type="curve" smooth="yes"/>
+			<point x="1507" y="599"/>
+			<point x="1452" y="654"/>
+			<point x="1452" y="722" type="curve" smooth="yes"/>
+			<point x="1452" y="771"/>
+			<point x="1480" y="814"/>
+			<point x="1522" y="834" type="curve"/>
+			<point x="1520" y="834"/>
+			<point x="1518" y="834"/>
+			<point x="1516" y="834" type="curve" smooth="yes"/>
+			<point x="1460" y="834"/>
+			<point x="1410" y="800"/>
+			<point x="1392" y="749" type="curve" smooth="yes"/>
 			<point x="1114" y="-18" type="line"/>
 			<point x="1032" y="-17" type="line"/>
 			<point x="788" y="599" type="line"/>
@@ -66,14 +62,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-04</string>
+				<string>2026-12-21</string>
 				<key>glyph</key>
-				<string>ad66e924eba1</string>
+				<string>b4506509566a</string>
 				<key>review</key>
-				<string>proofs/2026-12/bold-lc-batch1-2026-12-04.pdf</string>
+				<string>proofs/2026-12/p11-labiodental-flap-bold-joins-2026-12-21.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-21</string>
+				<key>source</key>
+				<string>8c3ff3849b9f</string>
+				<key>why</key>
+				<string>2026-12-21 the curl's joins and ball mended as the Regular's (the designer: 'mend them'): outer join in line, the inner join's crumbs dropped, the ball's handle snapped (scripts/regular_vw_curl.py --bold)</string>
+			</dict>
 		</dict>
 	</lib>
 </glyph>

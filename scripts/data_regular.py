@@ -539,8 +539,14 @@ RECIPES = [
     ("Ƭ", "curl", "T", ("c", [(-BIG, 600, 420, BIG), (420, 1250, 560, 1382)],
                         {"at": ("pt", 420, 1408, 52), "dir": 180, "turn": "ccw", "r": (150, 150),
                          "sweep": 150, "ball": None, "t": (100, 52), "lead": 0})),
-    ("ⱳ", "curl", "w", ("x", [(1150, 700, BIG, BIG)],
-                        {"at": ("y", 700, "last"), "dir": 71, "turn": "cw", "r": 160,
+    ("ⱳ", "curl", "w", ("x", [(1150, 752, BIG, BIG)],
+                        {"at": ("y", 752, "last"), "dir": 71, "turn": "cw", "r": 160,
+                         "sweep": 140, "ball": None})),
+    # ⱱ: ⱳ's curl on v's right arm (w's right arm 518 to the right of v's);
+    # both curls leave at 752, their tops level with the serifs' 884 (the
+    # designer, 2026-12-21: from 700 they stood at 832)
+    ("ⱱ", "curl", "v", ("x", [(632, 752, BIG, BIG)],
+                        {"at": ("y", 752, "last"), "dir": 71, "turn": "cw", "r": 160,
                          "sweep": 140, "ball": None})),
     # Ⱳ: the curl leaving the arm at 1260, its top level with the serifs'
     # (1432, 2 under 1434: the Bold's, emboldened, stood 3 over; from 1120

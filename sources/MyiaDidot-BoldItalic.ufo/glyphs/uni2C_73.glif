@@ -39,38 +39,38 @@
 			<point x="1149" y="31"/>
 			<point x="1345" y="366"/>
 			<point x="1345" y="554" type="curve" smooth="yes"/>
-			<point x="1345" y="634"/>
-			<point x="1350" y="703"/>
-			<point x="1370" y="775" type="curve" smooth="yes"/>
-			<point x="1397" y="873"/>
-			<point x="1511" y="952"/>
-			<point x="1624" y="952" type="curve" smooth="yes"/>
-			<point x="1720" y="952"/>
-			<point x="1786" y="894"/>
-			<point x="1786" y="816" type="curve" smooth="yes"/>
-			<point x="1786" y="803"/>
-			<point x="1784" y="790"/>
-			<point x="1780" y="775" type="curve" smooth="yes"/>
-			<point x="1775" y="756"/>
-			<point x="1767" y="740"/>
-			<point x="1757" y="723" type="curve" smooth="yes"/>
-			<point x="1734" y="684"/>
-			<point x="1690" y="655"/>
-			<point x="1648" y="655" type="curve" smooth="yes"/>
-			<point x="1595" y="655"/>
-			<point x="1565" y="698"/>
-			<point x="1579" y="750" type="curve" smooth="yes"/>
-			<point x="1593" y="802"/>
-			<point x="1645" y="844"/>
-			<point x="1697" y="845" type="curve"/>
-			<point x="1684" y="877"/>
-			<point x="1652" y="899"/>
-			<point x="1609" y="899" type="curve" smooth="yes"/>
-			<point x="1540" y="899"/>
-			<point x="1469" y="843"/>
-			<point x="1450" y="775" type="curve" smooth="yes"/>
-			<point x="1410" y="631"/>
-			<point x="1436" y="539"/>
+			<point x="1345" y="609"/>
+			<point x="1356" y="657"/>
+			<point x="1370" y="707" type="curve" smooth="yes"/>
+			<point x="1397" y="805"/>
+			<point x="1511" y="884"/>
+			<point x="1624" y="884" type="curve" smooth="yes"/>
+			<point x="1720" y="884"/>
+			<point x="1786" y="826"/>
+			<point x="1786" y="748" type="curve" smooth="yes"/>
+			<point x="1786" y="735"/>
+			<point x="1784" y="722"/>
+			<point x="1780" y="707" type="curve" smooth="yes"/>
+			<point x="1775" y="688"/>
+			<point x="1767" y="672"/>
+			<point x="1757" y="655" type="curve" smooth="yes"/>
+			<point x="1734" y="616"/>
+			<point x="1690" y="587"/>
+			<point x="1648" y="587" type="curve" smooth="yes"/>
+			<point x="1595" y="587"/>
+			<point x="1565" y="630"/>
+			<point x="1579" y="682" type="curve" smooth="yes"/>
+			<point x="1593" y="734"/>
+			<point x="1645" y="776"/>
+			<point x="1697" y="777" type="curve"/>
+			<point x="1684" y="809"/>
+			<point x="1652" y="831"/>
+			<point x="1609" y="831" type="curve" smooth="yes"/>
+			<point x="1540" y="831"/>
+			<point x="1469" y="775"/>
+			<point x="1450" y="707" type="curve" smooth="yes"/>
+			<point x="1418" y="591"/>
+			<point x="1429" y="516"/>
 			<point x="1401" y="419" type="curve" smooth="yes"/>
 			<point x="1335" y="194"/>
 			<point x="1156" y="-15"/>
@@ -119,22 +119,22 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-13</string>
+				<string>2026-12-21</string>
 				<key>glyph</key>
-				<string>49f29c2c3d4a</string>
+				<string>0419a25d70f1</string>
 				<key>review</key>
-				<string>proofs/2026-12/bi-loosen-greek-latin-cyrillic-2026-12-13.pdf</string>
+				<string>proofs/2026-12/p11-labiodental-flap-2026-12-21.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-08</string>
+				<string>2026-12-21</string>
 				<key>source</key>
-				<string>d618409a7c10</string>
+				<string>baaed96f7f0e</string>
 				<key>why</key>
-				<string>Arm at one weight (~77, the curl's): outer edge refitted from the curl to the foot (fair_joins had thinned it to 30-48, then it ran 54-91), inner edge faired into the curl; ball 95 (recipe); docs/2026-11/bold-italic-latin-modifier-drafts-review-2026-11-08.md; reviewed 2026-12-04, kept over regen (proofs/2026-12/bi-drawn-audit-2026-12-04.pdf)</string>
+				<string>2026-12-21 hooks level with the serifs' 884 (the designer): ⱳ's hook moved down 68 whole, the arm's handles shortened; ⱱ v with ⱳ's drawn arm and hook 486 left (scripts/bold_italic_vw_hook.py)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
