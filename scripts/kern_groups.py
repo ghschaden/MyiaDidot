@@ -119,6 +119,10 @@ ALIKE = {
     "uni01B2": ("U", "U"),  # Ʋ
     "uni2C72": (None, "V"),  # Ⱳ
     "uni2C71": (None, "v"),  # ⱱ (2026-12-21)
+    # the letters with a descender (2026-12-21): the tail inside the base's right side
+    "uni2C67": ("H", "H"), "uni2C68": ("h", "h"),  # Ⱨ ⱨ
+    "uni2C69": ("K", "K"), "uni2C6A": ("k", "k"),  # Ⱪ ⱪ
+    "uni2C6B": ("Z", "Z"), "uni2C6C": ("z", "z"),  # Ⱬ ⱬ
     "uni2C73": (None, "v"),  # ⱳ
     "uni01B3": (None, "Y"),  # Ƴ
     "uni01B4": (None, "y"),  # ƴ

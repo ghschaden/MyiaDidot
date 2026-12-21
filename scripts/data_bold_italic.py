@@ -9,7 +9,7 @@ import math
 from functools import partial
 
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS, belt_bold_L, belt_bold_l
-from data_italic import hook_n_stem, run_j_loop_low
+from data_italic import hook_n_stem, hung_tail, run_j_loop_low
 from data_regular import lari
 from italic_geometry import SLANT, XH
 from recipe_bands import (
@@ -98,7 +98,11 @@ ITALIC_BOLD_UNJOINED = {"uni2C72": "Ⱳ: the curl's join tangled (53 nodes)"}
 # leg is one cubic from 495 to 109 (the stroker's input cut at 285 joined,
 # 2026-12-03): unsplit, the faired curve ran on to the line's far end and
 # bent the whole descender (122x at the curl)
-ITALIC_BOLD_JOINS = {"ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 240, 25, 16, 1, True), "ɰ": (290, 305), "Ƈ": (1440, 1520), "Ɠ": (1470, 1520), "ү": (-130, -30, 25, 16, 1, True),
+# ⱪ ⱬ: only right of their bases' own nodes in the band (k's 655,79, z's
+# 664,35 in the font, 772 793 in the recipe frame the band is read in):
+# faired away, a 126x curvature jump
+ITALIC_BOLD_JOINS = {"ⱪ": (-10, 90, 40, 16, 1, False, 820), "ⱬ": (-10, 90, 40, 16, 1, False, 800),
+                     "ⱳ.sc": (900, 990, 25, 16, 1, True, 1150), "Җ": (170, 240, 25, 16, 1, True), "ɰ": (290, 305), "Ƈ": (1440, 1520), "Ɠ": (1470, 1520), "ү": (-130, -30, 25, 16, 1, True),
                      # T12 (2026-11-29): the Italic's new ʂ (s's stroke turning
                      # down into the stem, 4-5 degree corners at 29 and -70) and
                      # Ʝ (a smooth node at 380 2.8 degrees off where the stem
@@ -143,6 +147,8 @@ ITALIC_BOLD_HAIR_KEPT = {"x.sc", "O", "Q", "S"}  # O Q: the stem gain of ITALIC_
 # notch at that size, kept as stroked)
 ITALIC_BOLD_REBUILD_OPS = {"superior": "a modifier letter: the Bold Italic's letter made small"}
 ITALIC_BOLD_REBUILD = {
+    **{n: f"{ch}: its own recipe on the Bold Italic's {b} and small-cap ц (ITALIC_BOLD_RECIPES, 2026-12-21)"
+       for n, ch, b in (("uni2C68", "ⱨ", "h"), ("uni2C6A", "ⱪ", "k"), ("uni2C6C", "ⱬ", "z"))},
     "uni1D7A": "ᵺ: its own recipe on the Bold Italic's t and h (ITALIC_BOLD_RECIPES, 2026-12-21)",
     "uni1D6B": "ᵫ: its own recipe on the Bold Italic's u and e (ITALIC_BOLD_RECIPES, 2026-12-20); emboldened whole the cut stem thickened",
     "u10794": "𐞔: keep superior of Bold Italic ʛ (which already has the rising spur_terminal_c_sc hook)",
@@ -165,6 +171,7 @@ ITALIC_BOLD_REBUILD = {
     **{f"uni{ord(c):04X}": f"{c}: phase 11 palatal hook made from Bold Italic's own final base"
        for c in "ƫᶀᶁᶂᶃᶄᶅᶆᶇᶈᶉᶊᶋᶌᶍᶎᶪᶵꟆ"},
     "uni1D8E.sc": "ᶎ.sc: phase 11 palatal hook small cap made from Bold Italic's own z.sc",
+    "uni2C6C.sc": "ⱬ.sc: the tail on the Bold Italic's own z.sc (emboldened whole it kept 0% of it, 2026-12-21)",
     # phase 11 Spacing Modifier Letters (2026-12-19): built from Bold Italic's
     # own unslanted marks and uniform Bold geometric strokes
     **{f"uni{ord(c):04X}": f"{c}: phase 11 spacing modifier made at Bold Italic's weight (ITALIC_BOLD_RECIPES)"
@@ -671,6 +678,7 @@ def hook_z(l, r, t):
              ("curl", {"at": ("pt", 810, -300, 225), "dir": 270, "turn": "ccw",
                        "r": (180, 140), "sweep": 150, "ball": 95, "t": (225, 60)},
               (0, 0), (1, 1, 0, 0))])
+
 
 ITALIC_BOLD_RECIPES = {
     # ᵹ (the designer, 2026-12-21, proofs/2026-12/p11-insular-g-bold-2026-12-21.pdf): as the
@@ -1199,6 +1207,15 @@ ITALIC_BOLD_RECIPES = {
     # ʐ: the Italic's, its stem 225 (0.85 of n) and the turns opened to suit
     # (z's bottom stroke read: recipe_bands.Stroke, family 7)
     "ʐ": ("attach", "z", Stroke("z", 660, hook_z, across=True, pick=0, frame="x")),
+    # ⱨ ⱪ ⱬ (2026-12-21): the Italic's on its own h k z: ⱨ ⱪ hung_tail from
+    # the curves' bottoms (750 630 in the font; the recipe frame 138 right
+    # of its unslanted one), the tip as its small-cap ц's; ⱬ its small-cap
+    # ц's tail where z's stroke turns up (675), the right edge run up into
+    # the stroke as a box; the knees faired by the Italic's ITALIC_JOINS band
+    "ⱨ": ("attach", "h", ("x", [], hung_tail(888, -15, 1019, 81, -318))),
+    "ⱪ": ("attach", "k", ("x", [], hung_tail(768, -15, 877, 81, -318))),
+    "ⱬ": ("attach", "z", ("x", [], [("uni0446.sc", (-BIG, -BIG, BIG, -3), (1148, 0), (1, 1, 675, 0)),
+                                    ("rect", (733, -10, 813, 70), (0, 0), (1, 1, 0, 0))])),
     # ʑ: the Italic's: the bottom stroke run on (its rising end cut away),
     # thinning into a small loop at its end, an upright tail down through
     # the loop's left side

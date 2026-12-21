@@ -10,7 +10,7 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
 - [ ] **Remaining Latin blocks** (new drawing last):
   - Latin Extended Additional (`U+1E00–1EFF`, 10 missing)
   - Latin Extended-B (`U+0180–024F`, 41 missing)
-  - Latin Extended-C (`U+2C60–2C7F`, 19 missing vs. Charis SIL; `ⱱ` done 2026-12-21)
+  - Latin Extended-C (`U+2C60–2C7F`, 13 missing vs. Charis SIL; `ⱱ`, `Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ` done 2026-12-21)
   - Latin Extended-D and -E (`U+A720–A7FF`, `U+AB30–AB6F`: medievalist, Germanist)
 - [ ] **Construction manifest**: build on `main` (base, transform, operations per derived letter) before the largest derived batches so they remain checkable.
 - [ ] **Optional coverage follow-ups**:

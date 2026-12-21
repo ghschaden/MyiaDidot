@@ -26,6 +26,45 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 Phase 11: Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (letters with a descender)
+  - Approved proofs: `proofs/2026-12/p11-latin-descenders-2026-12-21.pdf`
+    (the four styles beside Charis SIL and Libertinus; the small caps on
+    its last page) and `p11-latin-descenders-italic-straight-2026-12-21.pdf`
+    (the italics' lowercase) and `p11-latin-descenders-italic-moved-2026-12-21.pdf`
+    (ⱨ ⱪ as kept). The italics' tails straight, as the Regular's, not
+    palatal hooks (the designer; a first trial with ң қ's curled tails was
+    dropped), ⱬ's at the right end; ⱨ ⱪ's moved right off a horn on their
+    left and their knee faired (the designer).
+  - New: Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (U+2C67-2C6C) and ⱨ.sc ⱪ.sc ⱬ.sc; coverage set
+    Myia_LatinDescender. Regular and Bold: Ц's tail as on Ң Қ (derive
+    "tail": "stem" under H h's right stem, "foot" under K k Z z's right
+    foot). Ⱪ is built on the Latin K, so its leg stays straight where
+    Myia's Қ curls. Italic and Bold Italic: the capitals with Ң's straight
+    tail; ⱨ ⱪ the letter whole with a straight tail drawn under the exit
+    stroke (data_italic.hung_tail: its left edge leaves the curve's bottom
+    level and bends down, its right edge runs up into the rising stroke,
+    the knee faired by an ITALIC_JOINS band; tip and depth the small-cap
+    ц's; ц's own tail curls); ⱬ the style's own small-cap ц's tail under
+    the right end of z's bottom stroke where it turns up, its right edge
+    run up into the stroke and faired the same way (as Libertinus). The
+    recipe frame stands 136 (Bold Italic 138) right of the font's
+    unslanted one: hung_tail's numbers are in it. The Bold Italic's bands
+    for ⱪ ⱬ only right of k's and z's own nodes there (ITALIC_BOLD_JOINS:
+    faired away, k's left a 126x curvature jump). Recipes in
+    ITALIC_RECIPES and ITALIC_BOLD_RECIPES (NO_TRANSPLANT,
+    ITALIC_BOLD_REBUILD).
+  - @ShortFBefore (features.fea): ⱨ ⱪ, whose ascenders f's hook meets.
+  - Kerning: ALIKE H h K k Z z on both sides (kern_groups); Ⱪ ⱪ ⱪ.sc joined
+    K k k.sc's right-side groups, H h Z z have none to join.
+  - Lists, as candidates: kinks of 1.5-5 degrees and stem offsets of 2-4
+    where the tails meet their letters (as Ң қ's); the bases' own slant,
+    stroke, stub, stem-line and Bold Italic curvature findings; the Bold ⱬ's and Bold Italic Ⱬ's
+    stub, a base curve split 4-6 units from its end by derive.tail_path's
+    union. The Bold Italic ⱬ.sc made on its own z.sc (ITALIC_BOLD_REBUILD;
+    emboldened whole it kept none of it).
+  - Shaping: 0 of 3,853,687 existing strings changed in the four styles;
+    23,670 new strings.
+
 2026-12-21 IPA chart: the Bold's and Bold Italic's contour marks kept
   - ᷄–᷉ (U+1DC4-1DC9) in the Bold and Bold Italic, weighted by make_bold as
     hairlines: judged in text at 10-18 pt beside á à ā in the four styles

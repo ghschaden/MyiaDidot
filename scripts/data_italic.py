@@ -112,7 +112,7 @@ SLOPED_IN_ROMAN = {0x2113: 1, 0x1D459: 0.33}
 LETTERS = {"₨": "Rs"}  # signs that are letters side by side
 # ... closer by this much, joined: R's leg runs out into the ball of s
 LETTER_JOIN = {"₨": 240}
-NO_TRANSPLANT = {"ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ", "ɺ", "ɰ",
+NO_TRANSPLANT = {"ⱨ", "ⱪ", "ⱬ", "ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ", "ɺ", "ɰ",
                  "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɓ", "ɖ", "ɗ", "ɭ", "Ɽ",
                  "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɲ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "𐞔", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
                  "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR",
@@ -557,6 +557,19 @@ def hook_z(l, r, t):
               (0, 0), (1, 1, 0, 0))])
 
 
+
+def hung_tail(xb, yb, x, w, d):
+    """ⱨ ⱪ (the designer, 2026-12-21): a straight tail hung under the exit
+    stroke, as the small-cap ц's (right edge upright, tapering to w at
+    depth d): its left edge leaves the curve's bottom (xb, yb) level, as
+    the curve runs there, and bends down into the tail (ц's bracket, cut
+    from it, reached past the bottom and stood out as a horn); its right
+    edge x runs up into the rising stroke (the knee faired: ITALIC_JOINS)"""
+    ex, ey = x - w - 8, yb - 150
+    return [("poly", [(xb, yb), ((xb + 0.55 * (ex - xb), yb), (ex - 4, ey + 75), (ex, ey)),
+                      (x - w, d), (x, d), (x, 70), (xb + 20, 20)], (0, 0), (1, 1, 0, 0))]
+
+
 def hook_s(l, r, t):
     """ʂ: s's bottom stroke (read at the cut, 435, where it runs level)
     turning down at the left from its centre at its own thickness into an
@@ -582,7 +595,9 @@ def hook_s(l, r, t):
 # (ɱ's band up to 520, 2026-11-11: the outer edge's node where the m's
 # shoulder runs into the descender stands at 500 and kept a corner of 4
 # degrees, "a kind of kink" in the downstroke on the sheet)
-ITALIC_JOINS = {"ɰ": (250, 650), "ɭ": (340, 610), "ʈ": (340, 610), "ɧ": (340, 590), "ɱ": (340, 590), "ɳ": (340, 590), "ⱳ": (590, 700)}
+# (ⱨ ⱪ ⱬ: the tail's right edge meeting the rising exit stroke, a knee of
+# 30-36 degrees, the designer 2026-12-21: "a clear knee")
+ITALIC_JOINS = {"ⱨ": (-10, 90, 40), "ⱪ": (-10, 90, 40), "ⱬ": (-10, 90, 40), "ɰ": (250, 650), "ɭ": (340, 610), "ʈ": (340, 610), "ɧ": (340, 590), "ɱ": (340, 590), "ɳ": (340, 590), "ⱳ": (590, 700)}
 # those whose join runs on through the letter's own smooth node in the band
 # (fair_joins' min_turn 0), up the stem's straight edge to its top: ɳ's
 # did only because n had a kink of 1.3 degrees at that node (682,361);
@@ -883,6 +898,14 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # the stem 110 as tuned (0.85 of the weighted n), run up
                   # into the stroke so the inner corner is the two edges meeting
                   "ʐ": ("attach", "z", Stroke("z", 600, hook_z, across=True, pick=0, frame="x")),
+                  # ⱬ: the tail at the right end of z's bottom stroke (the designer,
+                  # 2026-12-21), where it starts to turn up (its underside 66 at 600)
+                  # (below the baseline with its bracket, as ⱨ's, cut 3 under it: the
+                  # serif's flat underside it runs out into stood 8 out of z's, a
+                  # crumb; above it a box on its right edge (the recipe frame 136
+                  # right of the font's unslanted one), up into the rising stroke)
+                  "ⱬ": ("attach", "z", ("x", [], [("uni0446.sc", (-BIG, -BIG, BIG, -3), (1048, 0), (1, 1, 600, 0)),
+                                                  ("rect", (684, -10, 744, 70), (0, 0), (1, 1, 0, 0))])),
                   # ʂ (T12, 2026-11-29, as the Regular's and Charis's): s's bottom
                   # stroke, where it runs level, turns down at the left into an
                   # upright stem below the baseline that hooks to the right, as
@@ -1147,6 +1170,14 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                                                    pick=1, **LOWER_DESC)),
                   "қ": ("attach", "uni043A", Tail("uni043A", 250, 250, ((-90, -BIG, BIG, 200), (170, -BIG, BIG, 450)),
                                                    pick=1, lean=5, **LOWER_DESC)),
+                  # ⱨ ⱪ (the designer, 2026-12-21: straight, as the Regular's, not
+                  # palatal hooks): the letter whole, a straight tail as the
+                  # small-cap ц's (ц's curls) hung under the leg's exit stroke
+                  # (hung_tail: from the curve's bottom, h 695 k 600 in the font,
+                  # its right edge 816 702 (the recipe frame 136 right of the
+                  # font's unslanted one); tip width and depth the small cap's)
+                  "ⱨ": ("attach", "h", ("x", [], hung_tail(831, -15, 952, 46, -318))),
+                  "ⱪ": ("attach", "k", ("x", [], hung_tail(736, -15, 838, 46, -318))),
                   # (ж 41 left of Old Standard's: mirror_zhe)
                   # җ: ж's right leg is a diagonal that bends towards its foot;
                   # cut where it still runs straight (320) and carried on at its
