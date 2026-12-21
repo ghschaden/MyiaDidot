@@ -93,15 +93,25 @@ u1DF1B kink 1                    # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF1B smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 335,-208 2.2 degrees
 u1DF1C smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 572,-816 2.7 degrees
 u1DF1D smooth 1                  # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 940,-270 2.7 degrees
+uni0183 extreme 1                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 694,1440 14 units past (the beak's curve (б.sc's))
+uni018C extreme 1                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 309,1343 14 units past (the beak's curve (б.sc's))
+uni018D stroke 1                 # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): lc 134 against 164 (0.82, lighter) (δ turned, as its base)
 uni0194 kink 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 828,-500 1.2 degrees
 uni0194 smooth 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 1223,1425 2.3 degrees
 uni0194 stroke 1                 # designed (as its base gamma) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 79 against 208 (0.38, lighter)
 uni0196 kink 2                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 294,166 3.7 degrees; 609,242 3.8 degrees
 uni0196 smooth 2                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 426,1303 2.5 degrees; 171,273 2.5 degrees
 uni0196 stroke 1                 # designed (as its base iota) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 149 against 208 (0.71, lighter)
-uni01A8.sc stroke 1              # candidate Phase 11 Ƶ ƶ ƻ Ƨ ƨ (2026-12-21, proofs/2026-12/p11-latin-stroked-tone-2026-12-21.pdf): as their bases' own entries (Z z.sc slant, S s s.sc two strokes and curvature, z's stub; ƻ measured as 
+uni01A8.sc stroke 1              # candidate Phase 11 Ƶ ƶ ƻ Ƨ ƨ (2026-12-21, proofs/2026-12/p11-latin-stroked-tone-2026-12-21.pdf): as their bases' own entries (Z z.sc slant, S s s.sc two strokes and curvature, z's stub; ƻ measured as
 uni01AB smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 573,-63 2.7 degrees
-uni01BB stroke 1                 # candidate Phase 11 Ƶ ƶ ƻ Ƨ ƨ (2026-12-21, proofs/2026-12/p11-latin-stroked-tone-2026-12-21.pdf): as their bases' own entries (Z z.sc slant, S s s.sc two strokes and curvature, z's stub; ƻ measured as 
+uni01BB stroke 1                 # candidate Phase 11 Ƶ ƶ ƻ Ƨ ƨ (2026-12-21, proofs/2026-12/p11-latin-stroked-tone-2026-12-21.pdf): as their bases' own entries (Z z.sc slant, S s s.sc two strokes and curvature, z's stub; ƻ measured as
+uni01BC extreme 1                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 904,1382 19 units past (the beak's curve (б.sc's))
+uni01BC zone 1                   # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): bottom -16 from 0 (the figure 5's overshoot)
+uni01BD extreme 1                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 620,843 21 units past (the beak's curve (б.sc's))
+uni01BD kink 1                   # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 620,843 5.3 degrees (the beak's join to the bar, scaled or sloped)
+uni01BD.sc extreme 1             # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 713,1000 19 units past (the beak's curve (б.sc's))
+uni01BD.sc kink 1                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 713,1000 6.8 degrees (the beak's join to the bar, scaled or sloped)
+uni01BD.sc zone 1                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): bottom -12 from 0 (the figure 5's overshoot)
 uni01C0 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 108 against 164 (0.66, lighter)
 uni01C1 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 108 against 164 (0.66, lighter)
 uni01C2 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 108 against 164 (0.66, lighter)

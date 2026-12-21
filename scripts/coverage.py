@@ -54,6 +54,7 @@ TARGET = [
     "Myia_LatinDescender",
     "Myia_LatinBarred",
     "Myia_LatinStrokedTone",
+    "Myia_LatinTopbarTone",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -105,6 +106,8 @@ OWN_SETS = {
     "Myia_LatinBarred": "ⱠⱡɆɇɎɏ",
     # Z and 2 with a stroke, tone two (Latin Extended-B; 2026-12-21), as Ƚ Ǝ
     "Myia_LatinStrokedTone": "ƵƶƻƧƨ",
+    # D with topbar, turned delta, tone five (Latin Extended-B; 2026-12-21), as Ƃ ƃ
+    "Myia_LatinTopbarTone": "ƋƌƍƼƽ",
     "Myia_LatinExtG": "𝼀𝼁𝼂𝼃𝼄𝼅𝼆𝼇𝼈𝼉𝼊𝼋𝼌𝼍𝼎𝼏𝼐𝼑𝼒𝼓𝼔𝼕𝼖𝼗𝼘𝼙𝼚𝼛𝼜𝼝𝼞",
 }
 

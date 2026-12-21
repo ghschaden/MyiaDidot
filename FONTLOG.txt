@@ -26,6 +26,38 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 Phase 11: Ƌ ƌ ƍ Ƽ ƽ (D with topbar, turned delta, tone five)
+  - Approved proof: `proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf`
+    (the four styles beside Charis SIL and Libertinus, small caps and
+    text), with the designer's mends: a serif hanging from the free end of
+    ƃ's and ƌ's bars, as in the references; the tone five a flat top with
+    a hanging serif, not the figure's swash flag, the bar standing 140 out
+    left of the stroke; the Bold's Ƽ without the step in its upper stroke.
+  - New: Ƌ ƌ (U+018B-018C), ƍ (U+018D), Ƽ ƽ (U+01BC-01BD) and ƌ.sc ƽ.sc;
+    coverage set Myia_LatinTopbarTone. Recipes in data_regular: Ƌ Б
+    mirrored (Ƃ is Б); ƌ d's top serif run on into a bar 516 past the stem
+    (at ƃ's 336 it read as a long serif); ƍ δ turned; Ƽ the figure's body,
+    its flag cleared along the stroke, Б's bar and beak at the cap height;
+    ƽ ƽ.sc Ƽ scaled; ƌ.sc б.sc mirrored. topbar_beak: б.sc's beak as a
+    piece (Ƽ at Б's 1.34), now also on ƃ (reviewed anew in the four
+    styles; the italics' acceptance renewed).
+  - Italic: ƌ on the italic d (run_d_bar, NO_TRANSPLANT; the Regular's
+    slanted stood out right of the stem); Ƽ ƽ ƽ.sc the Regular's sloped
+    (KEPT_SLOPED: the recipe on the italic's swash 5 cut it to pieces).
+    Bold: Ƽ on the Bold's 5 with its own clear line, bar (60) and beak
+    (BOLD_RECIPES; the Regular's line shaved the heavier stroke).
+  - Kerning: ƌ on the left in d's group (kern2.c, ALIKE), guarded: Y ƌ
+    -176 against the group's -204. Ƌ out (Б's group is its other side),
+    ƍ as the IPA letters, Ƽ ƽ as the figure: in no group.
+  - Lists, as candidates: the beak's own extreme, the 5's -16 overshoot,
+    the sloped 5's slant (20 degrees), δ's stroke in ƍ; kinks of 4.5-6.8
+    degrees where the beak meets the bar in the scaled and sloped fives;
+    a stub in the Bold Italic's ƌ where the bar meets d's serif; the
+    bases' own stem-line, curvature and lint entries.
+  - Shaping: 0 of 3,920,939 existing strings changed in the four styles;
+    19,890 new strings. Italic kƌ 0.009 tighter than the references
+    (c's kerning), listed beside ką.
+
 2026-12-21 Phase 11: kerning groups of the new letters reviewed
   - The open item "Kerning for newly created letters" closed. Each Phase 11
     letter (183, with their small caps) set against its base's groups,

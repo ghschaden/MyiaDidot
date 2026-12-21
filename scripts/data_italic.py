@@ -11,7 +11,7 @@ other data modules, italic_geometry and the standard library
 import math
 from functools import partial
 
-from data_regular import BIG, lari
+from data_regular import BIG, lari, topbar_beak
 from italic_geometry import SLANT
 from recipe_bands import (
     Graft,
@@ -114,7 +114,7 @@ LETTERS = {"₨": "Rs"}  # signs that are letters side by side
 LETTER_JOIN = {"₨": 240}
 NO_TRANSPLANT = {"ⱨ", "ⱪ", "ⱬ", "ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ", "ɺ", "ɰ",
                  "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɓ", "ɖ", "ɗ", "ɭ", "Ɽ",
-                 "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɲ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "𐞔", "ƈ", "ƃ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
+                 "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɲ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "𐞔", "ƈ", "ƃ", "ƌ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
                  "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR",
                  "₾", "Ƀ", "ƀ", "ƀ.sc", "Ð", "Ħ", "Ŧ", "ħ", "đ",
                  "ᶐ", "ᶑ", "ᶒ", "ᶓ", "ᶔ", "ᶕ", "ᶖ", "ᶗ", "ᶘ", "ᶙ", "ᶚ",
@@ -231,10 +231,19 @@ def descender(x0, y0, x1, y1, w, d, r, th, on=None):
 # 2026-11-30): a stem run on past a cut, every x counted from the base
 # stem's edges l, r as read (t: the stem as a curl's stroke). Each says
 # what it copied before, measured in derive_stage's frame.
-def run_b_bar(l, r, t):
+def run_b_bar(l, r, t, beak):
     """ƃ: b's stem without its flag serif, the bar its top run on 570 to
-    the right (150 copied, b's left edge since step C)"""
-    return ([(-10000, 1300, l, 10000)], [("rect", (l, 1439, l + 570, 1495), (0, 0), (1, 1, 0, 0))])
+    the right (150 copied, b's left edge since step C), ending in the
+    Regular's beak (2026-12-21)"""
+    return ([(-10000, 1300, l, 10000)], [("rect", (l, 1439, l + 570, 1495), (0, 0), (1, 1, 0, 0)),
+                                         beak(l + 570, 1495, 56, -1)])
+
+
+def run_d_bar(l, r, t, beak):
+    """ƌ: d whole, its top serif run on into a bar 516 left of the stem, as
+    the Regular's, with its beak (the Regular's slanted stood out right of
+    the italic stem)"""
+    return ([], [("rect", (l - 516, 1439, r, 1495), (0, 0), (1, 1, 0, 0)), beak(l - 516, 1495, 56, 1)])
 
 
 def run_b_serif(l, r, t):
@@ -708,7 +717,8 @@ OWN_RECIPE = {"ʀ", "ɑ", "Ƀ", "ƀ", "Ð", "Ħ", "Ŧ", "ħ", "đ", "ᵹ", "Ᵹ"
               *"ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿",
               *"꜀꜁꜂꜃꜄꜅꜆꜇ꜗꜘꜙꜚꜝꜞꜟ"}
 # Ȣ ȣ the Regular's sloped: built on the Italic's own 8s they looked odd (the designer, 2026-12-20)
-KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ", "ᶏ", "Ȣ", "ȣ"}
+# Ƽ ƽ ƽ.sc the Regular's sloped: its recipe on the italic's swash 5 cut it to pieces (2026-12-21)
+KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ", "ᶏ", "Ȣ", "ȣ", "Ƽ", "ƽ", "ƽ.sc"}
 # The currency signs' strokes (recipe_bands.Lines, family 8, 2026-12-01:
 # proofs/2026-12/currency-measured-2026-12-01.pdf), each placed on the edges
 # it reads. ₵ and ₲ share one offset (cent_line) right of the letter's middle
@@ -973,7 +983,8 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # the right
                   # (150: b's stem's left edge since step C, 2026-11-26; at 173
                   # the cut shaved 23 off the stem, faired down to 750)
-                  "ƃ": ("attach", "b", Run("b", 1300, run_b_bar)),
+                  "ƃ": ("attach", "b", Run("b", 1300, partial(run_b_bar, beak=topbar_beak))),
+                  "ƌ": ("attach", "d", Run("d", 1300, partial(run_d_bar, beak=topbar_beak))),
                   # λ whole, a bar drawn across its upper stroke (the Regular's,
                   # transplanted, cut the arch off the long stroke)
                   "ƛ": ("attach", "lambda", ("x", [], [("line", ((130, 1010), (610, 1285), 46), (0, 0), (1, 1, 0, 0))])),

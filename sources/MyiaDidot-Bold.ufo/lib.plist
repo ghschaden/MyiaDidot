@@ -846,6 +846,8 @@
 			<string>added</string>
 			<key>longs twosuperior</key>
 			<string>added</string>
+			<key>longs uni018C</key>
+			<string>added</string>
 			<key>longs uni01D2</key>
 			<string>added</string>
 			<key>longs uni01ED</key>
@@ -1716,6 +1718,8 @@
 			<string>added</string>
 			<key>public.kern1.V uni0183</key>
 			<string>added</string>
+			<key>public.kern1.V uni018C</key>
+			<string>added</string>
 			<key>public.kern1.V uni019A</key>
 			<string>added</string>
 			<key>public.kern1.V uni019B</key>
@@ -1867,6 +1871,8 @@
 			<key>public.kern1.Y uni0180</key>
 			<string>added</string>
 			<key>public.kern1.Y uni0183</key>
+			<string>added</string>
+			<key>public.kern1.Y uni018C</key>
 			<string>added</string>
 			<key>public.kern1.Y uni019A</key>
 			<string>added</string>
@@ -2450,6 +2456,8 @@
 			<string>added</string>
 			<key>uni0188.sc zerosuperior</key>
 			<string>added</string>
+			<key>uni018B uni0209</key>
+			<string>added</string>
 			<key>uni018E uni0209</key>
 			<string>added</string>
 			<key>uni0191 itilde</key>
@@ -2677,6 +2685,8 @@
 			<key>uni01B3 uni1D6C</key>
 			<string>added</string>
 			<key>uni01B3 uni1E2F</key>
+			<string>added</string>
+			<key>uni01BC uni0209</key>
 			<string>added</string>
 			<key>uni01C7 lambda</key>
 			<string>added</string>
@@ -5026,6 +5036,10 @@
 				<integer>2</integer>
 			</array>
 			<key>itilde</key>
+			<array>
+				<integer>2</integer>
+			</array>
+			<key>uni018C</key>
 			<array>
 				<integer>2</integer>
 			</array>
@@ -8207,6 +8221,13 @@
 			<string>uni01BB</string>
 			<string>uni01B6.sc</string>
 			<string>uni01A8.sc</string>
+			<string>uni018B</string>
+			<string>uni018C</string>
+			<string>uni018D</string>
+			<string>uni01BC</string>
+			<string>uni01BD</string>
+			<string>uni018C.sc</string>
+			<string>uni01BD.sc</string>
 			<string>zero.tf</string>
 			<string>one.tf</string>
 			<string>two.tf</string>
@@ -10129,6 +10150,14 @@
 			<string>base</string>
 			<key>uni018A</key>
 			<string>base</string>
+			<key>uni018B</key>
+			<string>base</string>
+			<key>uni018C</key>
+			<string>base</string>
+			<key>uni018C.sc</key>
+			<string>base</string>
+			<key>uni018D</key>
+			<string>base</string>
 			<key>uni018E</key>
 			<string>base</string>
 			<key>uni018F</key>
@@ -10226,6 +10255,12 @@
 			<key>uni01B9.sc</key>
 			<string>base</string>
 			<key>uni01BB</key>
+			<string>base</string>
+			<key>uni01BC</key>
+			<string>base</string>
+			<key>uni01BD</key>
+			<string>base</string>
+			<key>uni01BD.sc</key>
 			<string>base</string>
 			<key>uni01C0</key>
 			<string>base</string>

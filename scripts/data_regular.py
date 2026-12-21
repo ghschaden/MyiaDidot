@@ -36,6 +36,19 @@ F_HOOK = (-BIG, 1100, BIG, BIG)
 J_TAIL = (-BIG, -BIG, BIG, 100)
 
 
+def topbar_beak(end, top, t, inward, k=1.0):
+    """ƃ ƌ Ƽ: the serif hanging from the free end of a top bar (Charis and
+    Libertinus have one), б.sc's beak: from the bar's top corner at x end
+    down to a tip 153 below and 79 in, back into the bar's underside (top
+    - t) 286 in; inward -1 when the bar ends on the right, 1 on the left;
+    k scales it (1.34: Б's, 206 deep, 380 long) (the designer, 2026-12-21)"""
+    s = inward * k
+    return ("poly", [(end, top),
+                     ((end + 30 * s, top - 143 * k), (end + 56 * s, top - 194 * k), (end + 79 * s, top - 153 * k)),
+                     ((end + 110 * s, top - 96 * k), (end + 161 * s, top - t), (end + 286 * s, top - t)),
+                     (end + 286 * s, top)], (0, 0), (1, 1, 0, 0))
+
+
 def lari(bar, width=1446, cut=834):
     """₾ (2026-12-03, to the references' form: Charis, Noto Serif and Noto
     Serif Georgian agree): C, its top arm curling over to the right, its
@@ -699,7 +712,24 @@ RECIPES = [
     ("Ɥ", "alias", "uni0427", None),  # a turned h at cap height is Ч, serifs and all
     ("ʄ", "hook", "ɟ", ("x", "up-right", "first", 830, 300, 0)),
     ("Ƃ", "alias", "uni0411", None),  # B with topbar is Б
-    ("ƃ", "lines", "b", ("x", 56, [(222, 1440, 720, 1496)])),
+    ("ƃ", "attach", "b", ("x", [], [("rect", (222, 1440, 720, 1496), (0, 0), (1, 1, 0, 0)),
+                                     topbar_beak(720, 1496, 56, -1)])),
+    # D with topbar (2026-12-21): Ƃ mirrored, as Charis and Libertinus; ƌ d's top serif
+    # run on into a bar to the left, 516 past the stem (at ƃ's 336 it read as a long serif),
+    # ending in ƃ's beak
+    ("Ƌ", "mirror", "Б", None),
+    ("ƌ", "attach", "d", ("x", [], [("rect", (250, 1440, 928, 1496), (0, 0), (1, 1, 0, 0)),
+                                     topbar_beak(250, 1496, 56, 1)])),
+    ("ƍ", "turn", "δ", "x"),  # turned delta (2026-12-21)
+    # tone five (2026-12-21): the figure's body with a flat top, as Charis and
+    # Libertinus (the designer, 2026-12-21: not the figure's swash flag): the flag
+    # cleared along the stroke's right edge, the stroke cut at the cap height,
+    # Б's bar (52) across to 930 and Б's beak; ƽ ƽ.sc that scaled
+    ("Ƽ", "attach", "five", ("c", [(-BIG, 1434, BIG, BIG)],
+                             [("clear", [(255, 1000), (304, 1500), (BIG, 1500), (BIG, 1000)], (0, 0), (1, 1, 0, 0)),
+                              ("rect", (102, 1382, 930, 1434), (0, 0), (1, 1, 0, 0)),  # 140 out left of the stroke (the designer: 70, then twice that)
+                              topbar_beak(930, 1434, 52, -1, 1.34)])),
+    ("ƽ", "enlarge", "Ƽ", ("O", "o", -16, 868)),  # flat on 884 (the hairlines brought to weight lift it 16)
     ("ǂ", "attach", "bar", ("x", [(-BIG, -BIG, BIG, 0)],
                             [("rect", (56, 560, 456, 624), (0, 0), (1, 1, 0, 0)),
                              ("rect", (56, 820, 456, 884), (0, 0), (1, 1, 0, 0))], 512)),
@@ -842,6 +872,8 @@ RECIPES = [
     ("ɏ.sc", "bar", "y.sc", ("s", 620, "all")),
     ("ƶ.sc", "bar", "z.sc", ("s",)),
     ("ƨ.sc", "mirror", "s.sc", None),
+    ("ƌ.sc", "mirror", "uni0431.sc", None),  # Ƌ's small cap: ƃ.sc (б.sc) mirrored
+    ("ƽ.sc", "enlarge", "Ƽ", ("O", "o.sc", -16, 1036)),  # flat on 1040
     ("ɇ.sc", "slash", "e.sc", ("s", "box", 0.08, -90, 0.75, 1130)),  # 0.08: at 0.05 it caught the serif's corner (a step)
     ("ɉ.sc", "bar", "j.sc", ("s",)),
     ("ɍ.sc", "bar", "r.sc", ("s", 260, "first")),

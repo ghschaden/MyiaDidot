@@ -8,7 +8,7 @@ italic_geometry and the standard library (tests/test_data_modules.py).
 """
 
 from data_regular import RECIPES as _REG_RECIPES
-from data_regular import lari
+from data_regular import lari, topbar_beak
 from recipe_bands import (
     BIG,
     Stroke,
@@ -283,6 +283,14 @@ def spur_bold_c(l, r, t):
 # used as given, nothing scaled
 GAIN = 0.4
 BOLD_RECIPES = {
+    # Ƽ (the designer, 2026-12-21: "a big step in the upper vertical stem"): the Regular's
+    # construction on the Bold's 5, its flag cleared along the Bold's stroke (right edge
+    # 245,820 - 308,1191, 3 clear of it; the Regular's line cut into it), Б's bar (60) from
+    # the stroke's left edge to 57 inside the bowl's right, a beak nearer the Bold Б's (212 deep)
+    "Ƽ": ("attach", "five", ("c", [(-BIG, 1434, BIG, BIG)],
+                             [("clear", [(279, 1000), (364, 1500), (BIG, 1500), (BIG, 1000)], (0, 0), (1, 1, 0, 0)),
+                              ("rect", (89, 1374, 1012, 1434), (0, 0), (1, 1, 0, 0)),  # 160 out left of the stroke, as the Regular's 140
+                              topbar_beak(1012, 1434, 60, -1, 1.4)])),
     # ᵹ (the designer, 2026-12-21, proofs/2026-12/p11-insular-g-bold-2026-12-21.pdf, b: "a bit
     # lighter"): the Regular's construction on the Bold's ʒ, the loop's side 0.78 of o's stem, its arch 1.05 x hairline
     # (2026-12-21) its loop's top left rounder: the shoulder's handles shorter (Regular 0.58, 0.62)
