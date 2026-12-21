@@ -9,7 +9,6 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
 - [ ] **IPA chart shaping & glyph notes** (per [official IPA chart font notes](https://www.internationalphoneticassociation.org/content/full-ipa-chart)):
   - Laminal diacritic `◌̻` (`U+033B`): widen from near-square (`300×270`) to a clear horizontal rectangle (per IPA Kiel) so it stays distinct from the voiceless ring `◌̥` (`U+0325`).
   - Retracted diacritic `◌̠` (`U+0320`): check `64 u` bar thickness at small print sizes.
-  - Left-stem tone letters `꜒ ꜓ ꜔ ꜕ ꜖` (`U+A712–A716`): contour joins as Charis (mirrored: the stem first, the line after); the right-stem ones are done (2026-12-21).
   - Bold and Bold Italic `᷄–᷉`: weighted by make_bold only as hairlines, lighter than their acute (2026-12-21); judge in text.
 - [ ] **Kerning for newly created letters**: check kerning and kerning groups for the newly created Phase 11 letters.
 - [ ] **Remaining Latin blocks** (new drawing last):

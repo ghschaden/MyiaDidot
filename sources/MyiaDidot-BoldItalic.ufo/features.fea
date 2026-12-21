@@ -5278,6 +5278,91 @@ lookup caltToneContours {
     sub @ToneSegments @ToneLetters' lookup caltToneStaff;
 } caltToneContours;
 
+# the left-stem letters ꜒꜓꜔꜕꜖ mirrored (2026-12-21): the stem first, the
+# line after. The first letter followed by another becomes ltonestaff.A
+# (the stem; A its level, read by the next), each one after ltoneseg.AB
+# (from the previous level A to its own B; scripts/tone_bars.py draws
+# them); a pair of one letter alone is left apart.
+lookup caltLToneFrom1 {
+  lookupflag 0;
+    sub \uniA712 by \ltoneseg.15;
+    sub \uniA713 by \ltoneseg.14;
+    sub \uniA714 by \ltoneseg.13;
+    sub \uniA715 by \ltoneseg.12;
+    sub \uniA716 by \ltoneseg.11;
+} caltLToneFrom1;
+
+lookup caltLToneFrom2 {
+  lookupflag 0;
+    sub \uniA712 by \ltoneseg.25;
+    sub \uniA713 by \ltoneseg.24;
+    sub \uniA714 by \ltoneseg.23;
+    sub \uniA715 by \ltoneseg.22;
+    sub \uniA716 by \ltoneseg.21;
+} caltLToneFrom2;
+
+lookup caltLToneFrom3 {
+  lookupflag 0;
+    sub \uniA712 by \ltoneseg.35;
+    sub \uniA713 by \ltoneseg.34;
+    sub \uniA714 by \ltoneseg.33;
+    sub \uniA715 by \ltoneseg.32;
+    sub \uniA716 by \ltoneseg.31;
+} caltLToneFrom3;
+
+lookup caltLToneFrom4 {
+  lookupflag 0;
+    sub \uniA712 by \ltoneseg.45;
+    sub \uniA713 by \ltoneseg.44;
+    sub \uniA714 by \ltoneseg.43;
+    sub \uniA715 by \ltoneseg.42;
+    sub \uniA716 by \ltoneseg.41;
+} caltLToneFrom4;
+
+lookup caltLToneFrom5 {
+  lookupflag 0;
+    sub \uniA712 by \ltoneseg.55;
+    sub \uniA713 by \ltoneseg.54;
+    sub \uniA714 by \ltoneseg.53;
+    sub \uniA715 by \ltoneseg.52;
+    sub \uniA716 by \ltoneseg.51;
+} caltLToneFrom5;
+
+lookup caltLToneStaff {
+  lookupflag 0;
+    sub \uniA712 by \ltonestaff.5;
+    sub \uniA713 by \ltonestaff.4;
+    sub \uniA714 by \ltonestaff.3;
+    sub \uniA715 by \ltonestaff.2;
+    sub \uniA716 by \ltonestaff.1;
+} caltLToneStaff;
+
+lookup caltLToneContours {
+  lookupflag 0;
+    @LToneLetters = [\uniA712 \uniA713 \uniA714 \uniA715 \uniA716];
+    @LToneEnd1 = [\ltonestaff.1 \ltoneseg.11 \ltoneseg.21 \ltoneseg.31 \ltoneseg.41 \ltoneseg.51];
+    @LToneEnd2 = [\ltonestaff.2 \ltoneseg.12 \ltoneseg.22 \ltoneseg.32 \ltoneseg.42 \ltoneseg.52];
+    @LToneEnd3 = [\ltonestaff.3 \ltoneseg.13 \ltoneseg.23 \ltoneseg.33 \ltoneseg.43 \ltoneseg.53];
+    @LToneEnd4 = [\ltonestaff.4 \ltoneseg.14 \ltoneseg.24 \ltoneseg.34 \ltoneseg.44 \ltoneseg.54];
+    @LToneEnd5 = [\ltonestaff.5 \ltoneseg.15 \ltoneseg.25 \ltoneseg.35 \ltoneseg.45 \ltoneseg.55];
+    sub @LToneEnd1 @LToneLetters' lookup caltLToneFrom1;
+    sub @LToneEnd2 @LToneLetters' lookup caltLToneFrom2;
+    sub @LToneEnd3 @LToneLetters' lookup caltLToneFrom3;
+    sub @LToneEnd4 @LToneLetters' lookup caltLToneFrom4;
+    sub @LToneEnd5 @LToneLetters' lookup caltLToneFrom5;
+    sub \uniA712' lookup caltLToneStaff \uniA712 @LToneLetters;
+    sub \uniA713' lookup caltLToneStaff \uniA713 @LToneLetters;
+    sub \uniA714' lookup caltLToneStaff \uniA714 @LToneLetters;
+    sub \uniA715' lookup caltLToneStaff \uniA715 @LToneLetters;
+    sub \uniA716' lookup caltLToneStaff \uniA716 @LToneLetters;
+    ignore sub \uniA712' \uniA712;
+    ignore sub \uniA713' \uniA713;
+    ignore sub \uniA714' \uniA714;
+    ignore sub \uniA715' \uniA715;
+    ignore sub \uniA716' \uniA716;
+    sub @LToneLetters' lookup caltLToneStaff @LToneLetters;
+} caltLToneContours;
+
 lookup onumOldstyleFigures {
   lookupflag 0;
     sub \zero by \zerooldstyle ;
@@ -5733,6 +5818,7 @@ feature calt {
  script DFLT;
      language dflt ;
       lookup caltToneContours;
+      lookup caltLToneContours;
 
  script cyrl;
      language dflt ;
@@ -5750,42 +5836,52 @@ feature calt {
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
       lookup caltToneContours;
+      lookup caltLToneContours;
      language AZE  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
       lookup caltToneContours;
+      lookup caltLToneContours;
      language CRT  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
       lookup caltToneContours;
+      lookup caltLToneContours;
      language GAG  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
       lookup caltToneContours;
+      lookup caltLToneContours;
      language KAZ  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
       lookup caltToneContours;
+      lookup caltLToneContours;
      language TAT  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
       lookup caltToneContours;
+      lookup caltLToneContours;
      language DEU  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
       lookup caltToneContours;
+      lookup caltLToneContours;
      language MOL  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
       lookup caltToneContours;
+      lookup caltLToneContours;
      language ROM  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
       lookup caltToneContours;
+      lookup caltLToneContours;
      language TRK  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
       lookup caltToneContours;
+      lookup caltLToneContours;
      language CAT ;
      language IPPH ;
      language LIV ;

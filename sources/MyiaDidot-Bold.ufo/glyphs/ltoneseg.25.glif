@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="ltoneseg.25" format="2">
+	<advance width="420"/>
+	<outline>
+		<contour>
+			<point x="-40" y="365" type="line" smooth="yes"/>
+			<point x="-50" y="340"/>
+			<point x="-76" y="322"/>
+			<point x="-105" y="322" type="curve" smooth="yes"/>
+			<point x="-144" y="322"/>
+			<point x="-175" y="353"/>
+			<point x="-175" y="392" type="curve" smooth="yes"/>
+			<point x="-175" y="402"/>
+			<point x="-173" y="412"/>
+			<point x="-169" y="421" type="curve" smooth="yes"/>
+			<point x="251" y="1396" type="line"/>
+			<point x="379" y="1340" type="line"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-21</string>
+				<key>source</key>
+				<string>727c9bf9c1e4</string>
+				<key>why</key>
+				<string>left-stem tone contours: line and stem of one weight, 140, as the tone letters (scripts/tone_bars.py); make_bold gives the sloped lines only the hairline's +8</string>
+			</dict>
+		</dict>
+	</lib>
+</glyph>

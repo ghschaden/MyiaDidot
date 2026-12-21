@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="ltoneseg.32" format="2">
+	<advance width="420"/>
+	<outline>
+		<contour>
+			<point x="-4" y="755" type="curve" smooth="yes"/>
+			<point x="324" y="421" type="line"/>
+			<point x="244" y="345" type="line"/>
+			<point x="-86" y="678" type="line" smooth="yes"/>
+			<point x="-95" y="687"/>
+			<point x="-98" y="701"/>
+			<point x="-94" y="717" type="curve" smooth="yes"/>
+			<point x="-87" y="745"/>
+			<point x="-59" y="766"/>
+			<point x="-32" y="766" type="curve" smooth="yes"/>
+			<point x="-20" y="766"/>
+			<point x="-11" y="762"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.italicSource</key>
+			<string>sloped roman</string>
+		</dict>
+	</lib>
+</glyph>

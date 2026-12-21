@@ -56,6 +56,13 @@ lambda stroke 1                  # designed (judged with its family, FONTLOG 202
 lambda.sc extreme 1              # designed (judged with its family, FONTLOG 2026-12-10) 2026-12-04 Bold Italic stale drawn audit (proofs/2026-12/bi-drawn-audit-2026-12-04.pdf): 249,205 6 units past
 longs_i wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) the Italic's b-z redrawn, f's hook, followers (2026-11-11): 1 against 0: 788,698 4 degrees
 lslash stroke 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-21 Italic reweighted and tightened: lc 238 against 267 (0.89, lighter)
+ltoneseg.13 smooth 1             # candidate left-stem tone contours: disc joins at 140, staff width as the right-stem tonestaff: -38,29 2.2 degrees
+ltoneseg.23 kink 1               # candidate left-stem tone contours: disc joins at 140, staff width as the right-stem tonestaff: -69,392 3.3 degrees
+ltoneseg.24 smooth 1             # candidate left-stem tone contours: disc joins at 140, staff width as the right-stem tonestaff: -46,430 2.5 degrees
+ltoneseg.25 smooth 2             # candidate left-stem tone contours: disc joins at 140, staff width as the right-stem tonestaff: -69,392 2.3 degrees; -54,421 2.8 degrees
+ltoneseg.41 smooth 1             # candidate left-stem tone contours: disc joins at 140, staff width as the right-stem tonestaff: 250,1069 2.2 degrees
+ltoneseg.52 smooth 1             # candidate left-stem tone contours: disc joins at 140, staff width as the right-stem tonestaff: 197,1368 2.3 degrees
+ltoneseg.54 smooth 1             # candidate left-stem tone contours: disc joins at 140, staff width as the right-stem tonestaff: 197,1368 2.5 degrees
 m slant 1                        # designed (judged with its family, FONTLOG 2026-12-10) Bold Italic entry strokes kept turning one way (stroke_bold.one_way); ɯ ᵯ ɰ to smooth further: 18.4 degrees, not 15.2
 m.sc zone 1                      # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): bottom -17 from 0
 mu zone 1                        # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top -24 from 884

@@ -23,6 +23,13 @@ starting where its tick starts and ending a SEG further on, where the
 next starts) and the last as tonestaff (the stem alone, at that point).
 The lines are of the stems' weight, cut square at the start and joined
 round (a disc at each end, inside the stem at the last).
+
+The left-stem letters ꜒꜓꜔꜕꜖ (U+A712-A716) mirrored (2026-12-21): the
+stem first, the line after. caltLToneContours sets the first letter
+followed by another as ltonestaff.A (the stem alone; A its level, which
+the next letter reads) and each one after as ltoneseg.AB (a line from the
+previous letter's level A to its own B, a disc at the start, inside the
+stem at the first, cut square at the end, a SEG on, its tick's end).
 """
 
 import argparse
@@ -51,6 +58,8 @@ BOX = {
 SEG = 420  # a contour segment's advance: the line's run from letter to letter
 SEGS = [f"toneseg.{a}{b}" for a in range(1, 6) for b in range(1, 6)]
 STAFF = "tonestaff"
+LSEGS = [f"ltoneseg.{a}{b}" for a in range(1, 6) for b in range(1, 6)]
+LSTAFFS = [f"ltonestaff.{a}" for a in range(1, 6)]
 CATEGORY = "public.openTypeCategories"
 
 
@@ -82,6 +91,23 @@ def contours(left, right, bottom, top, w, width):
             yield f"toneseg.{a}{b}", paint, SEG
     yield STAFF, lambda pen: rect(pen, left - w / 2, bottom, left + w / 2, top), \
         round(left + w / 2 + width - right)
+
+
+def lcontours(left, right, bottom, top, w, width):
+    """(name, painter, advance) of the left-stem contour glyphs, the mirror
+    of contours(): the stem's centre at a SEG's start, the right side
+    bearing the right-stem letters' left one."""
+    for a in range(1, 6):
+        for b in range(1, 6):
+            p0 = (-left, level(bottom, top, w, a))
+            p1 = (SEG - left, level(bottom, top, w, b))
+            def paint(pen, p0=p0, p1=p1):
+                stroke(pen, p0, p1, w)
+                disc(pen, *p0, w / 2)
+            yield f"ltoneseg.{a}{b}", paint, SEG
+    x0 = width - right  # the stem's outer edge
+    for name in LSTAFFS:
+        yield name, lambda pen: rect(pen, x0, bottom, x0 + w, top), round(x0 + w / 2 + left)
 
 
 def make(font, name, paint, slant, width):
@@ -142,9 +168,11 @@ def main():
     for name, boxes in zip(NAMES, outline(*BOX[upright])):
         draw(font, name, boxes, slant)
         print(name, [(p.x, p.y) for c in font[name].contours for p in c])
-    for name, paint, width in contours(*BOX[upright], font[NAMES[0]].width):
+    for name, paint, width in [*contours(*BOX[upright], font[NAMES[0]].width),
+                               *lcontours(*BOX[upright], font[NAMES[0]].width)]:
         make(font, name, paint, slant, width)
-    print(f"{len(SEGS) + 1} contour glyphs: toneseg.11 ... toneseg.55, {STAFF}")
+    print(f"{len(SEGS) + 1} contour glyphs: toneseg.11 ... toneseg.55, {STAFF}; "
+          f"{len(LSEGS) + len(LSTAFFS)} left-stem: ltoneseg.11 ... ltoneseg.55, ltonestaff.1-5")
     if not args.dry_run:
         font.save()
 

@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 IPA chart: left-stem tone letters joined in runs
+  - Proof: `proofs/2026-12/p11-ltone-contours-2026-12-21.pdf` (Regular,
+    then Charis); approved by the designer.
+  - ꜒꜓꜔꜕꜖ (U+A712-A716) in a run, the mirror of ˥˦˧˨˩: the stem first,
+    the line after, as Charis. calt caltLToneContours (DFLT and latn, after
+    caltToneContours) sets the first letter followed by another as
+    ltonestaff.A (the stem alone; A its level, which the next letter reads)
+    and each one after as ltoneseg.AB (from the previous level A to its own
+    B, 420 on, a disc at the start, square at the end, where its tick ended);
+    two of one letter alone (꜔꜔) stay apart, as ˧˧. The 30 glyphs drawn by
+    `scripts/tone_bars.py` from the right-stem table mirrored: the Italic's
+    slanted from the Regular's, the Bold's and Bold Italic's at 140 and
+    marked drawn.
+  - Shaping: 20 of 3,853,687 strings changed in each style, the 20 pairs of
+    two different left-stem letters; lookup lists (the new calt lookups).
+  - Lists, as candidates: the Bold's and Bold Italic's 2-3.3 degree turns
+    where a sloped line meets its disc, the Bold's ltonestaff 0.96 of the
+    Regular's width, as for the right-stem contours.
+
 2026-12-21 IPA chart: contour tone letters joined, ̚ beside the letter, the contour marks redrawn
   - Proofs: `proofs/2026-12/p11-tone-contours-2026-12-21.pdf` (Regular,
     before and after, beside Charis), `p11-tone-contours-styles-2026-12-21.pdf`
