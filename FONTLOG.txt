@@ -26,6 +26,14 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 IPA chart: laminal ̻ a horizontal rectangle
+  - Proof: `proofs/2026-12/laminal-2026-12-21.pdf`; approved by the designer.
+  - ̻ (U+033B) from a near-square 300x270 to the bridges' box (̪ ̺):
+    360x230, 64 horizontals, 56 sides, so it no longer reads as the ring ̥
+    (IPA chart font notes, IPA Kiel). `scripts/draft_ipa_marks.py` square,
+    redrawn with --redraw uni033B; the other styles generated.
+  - ̠ (U+0320): its 64 bar holds at 10 pt on the same sheet; note closed.
+
 2026-12-21 IPA chart: left-stem tone letters joined in runs
   - Proof: `proofs/2026-12/p11-ltone-contours-2026-12-21.pdf` (Regular,
     then Charis); approved by the designer.

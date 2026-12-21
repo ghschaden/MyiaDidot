@@ -116,7 +116,8 @@ def contour(levels, step, t=95, h=340):
 
 
 def square(font, pen):
-    rect(pen, C - 150, LO, C + 150, HI)
+    # the bridges' box (̪ ̺): a horizontal rectangle, apart from the ring ̥ (IPA Kiel)
+    rect(pen, C - 180, LO + 40, C + 180, HI)
 
 
 def hollow(outer, inner):
@@ -159,7 +160,7 @@ GLYPHS = [
      [rects((C - 180, LO + 40, C + 180, LO + 40 + T), (C - 180, LO + 40, C - 124, HI),
             (C + 124, LO + 40, C + 180, HI))]),
     ("uni033B", 0x033B, 0, "mark", [BOTTOM],
-     [hollow(square, rects((C - 94, LO + 56, C + 94, HI - 56)))]),
+     [hollow(square, rects((C - 124, LO + 40 + T, C + 124, HI - T)))]),
     # seagull: two inverted breves below side by side (arches, as Charis and Libertinus)
     ("uni033C", 0x033C, 0, "mark", [BOTTOM],
      [part("uni032F", (0.5, 0, 0, 0.8, C - 136 + 0.5 * 440, -60)),   # the two touching
