@@ -61,6 +61,15 @@ tau stroke 1                     # designed (as the Regular's line) stroke weigh
 theta stroke 1                   # designed (judged with its family, FONTLOG 2026-12-08) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: lc 208 against 261 (0.80, lighter)
 thetasymbolgreek stroke 1        # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 200 against 261 (0.77, lighter)
 threeoldstyle stroke 1           # accepted Roman old-style set: balanced optical Bold contrast and spacing; see docs/2026-10/roman-oldstyle-redesign-2026-10-25.md: lc 220 against 261 (0.84, lighter)
+toneseg.12 smooth 2              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 482,446 2.1 degrees; 567,336 2.6 degrees
+toneseg.15 smooth 1              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 458,1388 2.5 degrees
+toneseg.25 smooth 1              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 460,1394 2.2 degrees
+toneseg.32 smooth 2              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 567,447 2.6 degrees; 482,337 2.1 degrees
+toneseg.34 smooth 2              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 482,1097 2.1 degrees; 567,987 2.6 degrees
+toneseg.41 smooth 1              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 460,40 2.2 degrees
+toneseg.51 smooth 1              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 458,46 2.5 degrees
+toneseg.54 smooth 2              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 567,1098 2.6 degrees; 482,988 2.1 degrees
+tonestaff width 1                # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 0.96 of the Regular's, usually 1.08
 two stroke 1                     # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 226 against 306 (0.74, lighter)
 u10781 width 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 1.35 of the Regular's, usually 1.08
 u10782 width 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 1.36 of the Regular's, usually 1.08

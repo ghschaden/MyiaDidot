@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="toneseg.51" format="2">
+	<advance width="420"/>
+	<outline>
+		<contour>
+			<point x="172" y="1389" type="line"/>
+			<point x="591" y="89" type="line"/>
+			<point x="594" y="82"/>
+			<point x="595" y="74"/>
+			<point x="595" y="66" type="curve" smooth="yes"/>
+			<point x="595" y="27"/>
+			<point x="564" y="-4"/>
+			<point x="525" y="-4" type="curve" smooth="yes"/>
+			<point x="493" y="-4"/>
+			<point x="466" y="17"/>
+			<point x="458" y="46" type="curve" smooth="yes"/>
+			<point x="38" y="1347" type="line"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-21</string>
+				<key>source</key>
+				<string>ddc7b3a7a3ce</string>
+				<key>why</key>
+				<string>tone contours: line and stem of one weight, 140, as the tone letters (scripts/tone_bars.py); make_bold gives the sloped lines only the hairline's +8</string>
+			</dict>
+		</dict>
+	</lib>
+</glyph>

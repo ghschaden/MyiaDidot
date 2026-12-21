@@ -81,6 +81,15 @@ tbar.sc step 1                   # candidate 2026-12-20 bars unified (proofs/202
 theta zone 1                     # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: bottom +7 from -23
 three stroke 1                   # designed (judged with its family, FONTLOG 2026-12-10) the Italic's redraw of 2026-11-16 (phase 5's batches, family 2); new lines in the Bold Italic are the stroker's on the new nodes, for phase 8: uc 355 against 310 (1.15, darker)
 threesuperior wobble 1           # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 1 against 0: 290,675 18 degrees
+toneseg.12 kink 1                # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 658,336 2.9 degrees
+toneseg.25 smooth 2              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 967,1368 2.3 degrees; 952,1339 2.8 degrees
+toneseg.32 kink 1                # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 701,392 3.3 degrees
+toneseg.34 kink 1                # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 835,987 2.9 degrees
+toneseg.35 smooth 1              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 944,1329 2.5 degrees
+toneseg.41 smooth 1              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 471,40 2.5 degrees
+toneseg.43 smooth 1              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 661,662 2.5 degrees
+toneseg.45 smooth 1              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 967,1368 2.5 degrees
+toneseg.52 smooth 1              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 701,392 2.3 degrees
 two stroke 1                     # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 200 against 307 (0.65, lighter)
 twooldstyle stroke 1             # designed (judged with its family, FONTLOG 2026-12-10) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 179 against 279 (0.64, lighter)
 twooldstyle wobble 1             # designed (judged with its family, FONTLOG 2026-12-10) contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 1 against 0: 261,116 59 degrees

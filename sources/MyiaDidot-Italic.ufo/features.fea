@@ -5194,6 +5194,90 @@ lookup caltShortF {
     sub \ff' @ShortFBefore by \ff.short;
 } caltShortF;
 
+# Chao tone letters ˥˦˧˨˩ in a run: one line from level to level ending
+# in the last one's stem, as Charis (the designer, 2026-12-21). Each
+# letter followed by another becomes toneseg.AB (from its level A to the
+# next one's B), the last tonestaff (scripts/tone_bars.py draws them);
+# a pair of one letter alone is left apart.
+lookup caltToneTo5 {
+  lookupflag 0;
+    sub \uni02E5 by \toneseg.55;
+    sub \uni02E6 by \toneseg.45;
+    sub \uni02E7 by \toneseg.35;
+    sub \uni02E8 by \toneseg.25;
+    sub \uni02E9 by \toneseg.15;
+} caltToneTo5;
+
+lookup caltToneTo4 {
+  lookupflag 0;
+    sub \uni02E5 by \toneseg.54;
+    sub \uni02E6 by \toneseg.44;
+    sub \uni02E7 by \toneseg.34;
+    sub \uni02E8 by \toneseg.24;
+    sub \uni02E9 by \toneseg.14;
+} caltToneTo4;
+
+lookup caltToneTo3 {
+  lookupflag 0;
+    sub \uni02E5 by \toneseg.53;
+    sub \uni02E6 by \toneseg.43;
+    sub \uni02E7 by \toneseg.33;
+    sub \uni02E8 by \toneseg.23;
+    sub \uni02E9 by \toneseg.13;
+} caltToneTo3;
+
+lookup caltToneTo2 {
+  lookupflag 0;
+    sub \uni02E5 by \toneseg.52;
+    sub \uni02E6 by \toneseg.42;
+    sub \uni02E7 by \toneseg.32;
+    sub \uni02E8 by \toneseg.22;
+    sub \uni02E9 by \toneseg.12;
+} caltToneTo2;
+
+lookup caltToneTo1 {
+  lookupflag 0;
+    sub \uni02E5 by \toneseg.51;
+    sub \uni02E6 by \toneseg.41;
+    sub \uni02E7 by \toneseg.31;
+    sub \uni02E8 by \toneseg.21;
+    sub \uni02E9 by \toneseg.11;
+} caltToneTo1;
+
+lookup caltToneStaff {
+  lookupflag 0;
+    sub [\uni02E5 \uni02E6 \uni02E7 \uni02E8 \uni02E9] by \tonestaff;
+} caltToneStaff;
+
+lookup caltToneContours {
+  lookupflag 0;
+    @ToneLetters = [\uni02E5 \uni02E6 \uni02E7 \uni02E8 \uni02E9];
+    @ToneSegments = [\toneseg.11 \toneseg.12 \toneseg.13 \toneseg.14 \toneseg.15 \toneseg.21 \toneseg.22 \toneseg.23 \toneseg.24 \toneseg.25 \toneseg.31 \toneseg.32 \toneseg.33 \toneseg.34 \toneseg.35 \toneseg.41 \toneseg.42 \toneseg.43 \toneseg.44 \toneseg.45 \toneseg.51 \toneseg.52 \toneseg.53 \toneseg.54 \toneseg.55];
+    # two of the same letter alone stay apart, as Charis (˧˧; the designer,
+    # 2026-12-21); within a longer run they join
+    sub @ToneSegments \uni02E5' lookup caltToneTo5 \uni02E5;
+    sub @ToneSegments \uni02E6' lookup caltToneTo4 \uni02E6;
+    sub @ToneSegments \uni02E7' lookup caltToneTo3 \uni02E7;
+    sub @ToneSegments \uni02E8' lookup caltToneTo2 \uni02E8;
+    sub @ToneSegments \uni02E9' lookup caltToneTo1 \uni02E9;
+    sub \uni02E5' lookup caltToneTo5 \uni02E5 @ToneLetters;
+    sub \uni02E6' lookup caltToneTo4 \uni02E6 @ToneLetters;
+    sub \uni02E7' lookup caltToneTo3 \uni02E7 @ToneLetters;
+    sub \uni02E8' lookup caltToneTo2 \uni02E8 @ToneLetters;
+    sub \uni02E9' lookup caltToneTo1 \uni02E9 @ToneLetters;
+    ignore sub \uni02E5' \uni02E5;
+    ignore sub \uni02E6' \uni02E6;
+    ignore sub \uni02E7' \uni02E7;
+    ignore sub \uni02E8' \uni02E8;
+    ignore sub \uni02E9' \uni02E9;
+    sub @ToneLetters' lookup caltToneTo5 \uni02E5;
+    sub @ToneLetters' lookup caltToneTo4 \uni02E6;
+    sub @ToneLetters' lookup caltToneTo3 \uni02E7;
+    sub @ToneLetters' lookup caltToneTo2 \uni02E8;
+    sub @ToneLetters' lookup caltToneTo1 \uni02E9;
+    sub @ToneSegments @ToneLetters' lookup caltToneStaff;
+} caltToneContours;
+
 lookup onumOldstyleFigures {
   lookupflag 0;
     sub \zero by \zerooldstyle ;
@@ -5646,6 +5730,10 @@ feature salt {
 
 feature calt {
 
+ script DFLT;
+     language dflt ;
+      lookup caltToneContours;
+
  script cyrl;
      language dflt ;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
@@ -5661,33 +5749,43 @@ feature calt {
      language dflt ;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
+      lookup caltToneContours;
      language AZE  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
+      lookup caltToneContours;
      language CRT  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
+      lookup caltToneContours;
      language GAG  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
+      lookup caltToneContours;
      language KAZ  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
+      lookup caltToneContours;
      language TAT  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
+      lookup caltToneContours;
      language DEU  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
+      lookup caltToneContours;
      language MOL  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
+      lookup caltToneContours;
      language ROM  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
+      lookup caltToneContours;
      language TRK  exclude_dflt;
       lookup caltSubstitutionforInitialMedialFinalformsinGreek;
       lookup caltShortF;
+      lookup caltToneContours;
      language CAT ;
      language IPPH ;
      language LIV ;

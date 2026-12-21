@@ -24,6 +24,8 @@
 % page numbers and the build (date, commit: written by `make proof`), so a
 % review note can name the page of the very PDF it was made on
 \usepackage{needspace}
+\usepackage[table]{xcolor}
+\usepackage{array,multirow,tikz}
 \usepackage{fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \InputIfFileExists{../build/proofs/buildinfo.tex}{}{\def\buildinfo{unversioned build}}
@@ -211,6 +213,9 @@ kənˈsɪdɚd ˈstɹɔŋɡɚ ðən ðə ˈʌðɚ.\par
 \bi{ɓ ɗ ʄ ɠ ʛ · ɖ ɭ ɳ ɽ ʈ ʂ ʐ ɻ · ʋ ɹ ɰ ɥ ɯ · ʃ ʒ ɕ ʑ ɧ · ɸ β θ ð χ ʁ ħ ʕ ʔ ʡ ʢ}
 \bi{ɚ ɝ ɞ ɘ ɵ ɤ ɶ ʉ ɨ · ǀ ǁ ǂ ǃ ʘ · tʰ tʲ tʷ nˠ aː aˑ ə̃ n̩ t̪ d̥ e̞ o̝ ɑ̟ ʊ̈ ˥˦˧˨˩}
 \endgroup
+
+% -- 4b. the IPA chart, a page of its own ------------------------------------
+\input{ipa-chart}
 
 % -- 5. Greek -----------------------------------------------------------------
 \clearpage

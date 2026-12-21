@@ -69,7 +69,9 @@ def test_anchor_names_unique_per_glyph(ufo):
 
 def test_encoded_marks_are_categorised_mark(ufo):
     cats = ufo.lib.get("public.openTypeCategories", {})
-    known = {"uni0327", "uni0328"}  # upstream: cedilla/ogonek classed base
+    # upstream: cedilla/ogonek classed base; ̚ a spacing corner after the
+    # letter, as Charis (the designer, 2026-12-21): a mark's advance is zeroed
+    known = {"uni0327", "uni0328", "uni031A"}
     wrong = [g.name for g in ufo
              if g.unicode is not None and unicodedata.category(chr(g.unicode)) == "Mn"
              and cats.get(g.name) != "mark" and g.name not in known]

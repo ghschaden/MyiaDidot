@@ -16,10 +16,12 @@ unreviewed drafts and --redraft is given. Afterwards: composites.py
 """
 
 import argparse
+import math
 import sys
 from pathlib import Path
 
 import ufoLib2
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 
@@ -69,6 +71,47 @@ def part(name, transform, clip=None):
         if clip:
             path = path_op(path, rect_path(*clip), "INTERSECTION")
         path.draw(TransformPen(pen, transform))
+    return draw
+
+
+# the contour tones above: straight strokes of one weight, level and sloped,
+# as Charis draws them (the designer, 2026-12-21: the first drafts' 60-unit
+# strokes read as a plain acute or grave in text; straight strokes, not
+# Myia's acute and grave); low at the accents' foot
+AF = 1054  # the acute's foot
+
+
+def contour(levels, step, t=95, h=340):
+    """Strokes between points low (0) and high (1), one step apart: a level
+    stroke a bar t thick on the line, a sloped one cut level at the line's
+    foot and top (as a w's strokes), t across."""
+    pts = [(C - step * (len(levels) - 1) / 2 + i * step, AF + h * lv)
+           for i, lv in enumerate(levels)]
+    w0 = t * math.hypot(step, h) / h / 2  # half a sloped stroke's level cut
+    def draw(font, pen):
+        rec = RecordingPen()
+        strokes_of(rec)
+        b = BoundsPen(None)
+        rec.replay(b)
+        rec.replay(TransformPen(pen, (1, 0, 0, 1, C - (b.bounds[0] + b.bounds[2]) / 2, 0)))  # ink centred
+
+    def strokes_of(pen):
+        last = len(pts) - 2
+        for i, ((xa, ya), (xb, yb)) in enumerate(zip(pts, pts[1:])):
+            if ya == yb:
+                # a bar runs on under the sloped stroke's foot or top, so the
+                # two meet in one corner on the bar's edge
+                y0 = ya if ya == AF else ya - t
+                rect(pen, xa - (w0 if i > 0 else 0), y0, xb + (w0 if i < last else 0), y0 + t)
+                continue
+            if ya > yb:
+                (xa, ya), (xb, yb) = (xb, yb), (xa, ya)
+            w = t * math.hypot(xb - xa, yb - ya) / (yb - ya) / 2  # half the level cut
+            pen.moveTo((xa - w, ya))  # clockwise, as rect, or overlaps cancel
+            pen.lineTo((xb - w, yb))
+            pen.lineTo((xb + w, yb))
+            pen.lineTo((xa + w, ya))
+            pen.closePath()
     return draw
 
 
@@ -134,29 +177,23 @@ GLYPHS = [
     # above: x, left angle, comma above right
     ("uni033D", 0x033D, 0, "mark", [TOP],
      [strokes(((C - 130, ALO), (C + 130, AHI)), ((C - 130, AHI), (C + 130, ALO)))]),
-    ("uni031A", 0x031A, 0, "mark", [TOP],
-     [rects((C + 50, AHI - T, C + 330, AHI), (C + 266, ALO + 40, C + 330, AHI))]),
+    # no audible release: a spacing corner after the letter, as Charis (the
+    # designer, 2026-12-21: centred above, it vanished into d's and t's tops)
+    ("uni031A", 0x031A, 470, "base", [],
+     [rects((60, 1352, 390, 1434), (290, 960, 390, 1434))]),
     # (ʼ's ink 50 further right since its left side grew)
     ("uni0315", 0x0315, 0, "mark", [TOP], [part("uni02BC", (1, 0, 0, 1, C + 330 - 213 - 50, 0))]),
     # overlays, at the middle of the x-height
     ("uni0334", 0x0334, 0, "mark", [TOP],
      [part("tilde", (0.9, 0, 0, 0.85, C - 0.9 * 440, 442 - 0.85 * 1181))]),
     ("uni0335", 0x0335, 0, "mark", [TOP], [rects((C - 200, 414, C + 200, 470))]),
-    # contour tones above (mid = the macron's height)
-    ("uni1DC4", 0x1DC4, 0, "mark", [TOP],
-     [strokes(((C - 230, 1210), (C, 1210)), ((C - 20, 1210), (C + 220, 1420)), t=60)]),
-    ("uni1DC5", 0x1DC5, 0, "mark", [TOP],
-     [strokes(((C - 220, 1420), (C + 20, 1210)), ((C, 1210), (C + 230, 1210)), t=60)]),
-    ("uni1DC6", 0x1DC6, 0, "mark", [TOP],
-     [strokes(((C - 230, 1210), (C, 1210)), ((C - 20, 1210), (C + 220, 1040)), t=60)]),
-    ("uni1DC7", 0x1DC7, 0, "mark", [TOP],
-     [strokes(((C - 220, 1040), (C + 20, 1210)), ((C, 1210), (C + 230, 1210)), t=60)]),
-    ("uni1DC8", 0x1DC8, 0, "mark", [TOP],
-     [strokes(((C - 240, 1400), (C - 80, 1100)), ((C - 80, 1100), (C + 80, 1400)),
-              ((C + 80, 1400), (C + 240, 1100)), t=56)]),
-    ("uni1DC9", 0x1DC9, 0, "mark", [TOP],
-     [strokes(((C - 240, 1100), (C - 80, 1400)), ((C - 80, 1400), (C + 80, 1100)),
-              ((C + 80, 1100), (C + 240, 1400)), t=56)]),
+    # contour tones above
+    ("uni1DC4", 0x1DC4, 0, "mark", [TOP], [contour((0, 0, 1), 220)]),     # macron-acute
+    ("uni1DC5", 0x1DC5, 0, "mark", [TOP], [contour((1, 0, 0), 220)]),     # grave-macron
+    ("uni1DC6", 0x1DC6, 0, "mark", [TOP], [contour((1, 1, 0), 220)]),     # macron-grave
+    ("uni1DC7", 0x1DC7, 0, "mark", [TOP], [contour((0, 1, 1), 220)]),     # acute-macron
+    ("uni1DC8", 0x1DC8, 0, "mark", [TOP], [contour((1, 0, 1, 0), 150)]),  # grave-acute-grave
+    ("uni1DC9", 0x1DC9, 0, "mark", [TOP], [contour((0, 1, 0, 1), 150)]),  # acute-grave-acute
     # spacing: stress, length, minus, short equals, prime, saltillo
     ("uni02C8", 0x02C8, 300, "base", [], [rects((100, 1000, 200, 1434))]),
     ("uni02CC", 0x02CC, 300, "base", [], [rects((100, -434, 200, 0))]),
@@ -182,13 +219,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ufo")
     ap.add_argument("--redraft", action="store_true")
+    ap.add_argument("--redraw", nargs="+", default=[], metavar="GLYPH",
+                    help="draw these again even if reviewed, then set their stack anchors")
     args = ap.parse_args()
     font = ufoLib2.Font.open(args.ufo)
     cats = font.lib.setdefault("public.openTypeCategories", {})
     made, kept = [], []
     for name, cp, width, cat, anchors, shapes in GLYPHS:
         if name in font:
-            if not (args.redraft and font[name].lib.get(DRAFT_KEY)):
+            if name not in args.redraw and not (args.redraft and font[name].lib.get(DRAFT_KEY)):
                 kept.append(name)
                 continue
             del font[name]
@@ -202,11 +241,23 @@ def main():
         draw_path(font, font["period"], g, out)
         for a, x, y in anchors:
             g.appendAnchor({"name": a, "x": x, "y": y})
-        g.lib[DRAFT_KEY] = True
+        if name not in args.redraw:
+            g.lib[DRAFT_KEY] = True
         cats[name] = cat
         if name not in font.glyphOrder:
             font.glyphOrder = [*font.glyphOrder, name]
         made.append(chr(cp))
+    if args.redraw:
+        # the stack anchors of the redrawn marks only, from their new ink
+        from composites import stack_anchors
+        keep = {g.name: [dict(name=a.name, x=a.x, y=a.y) for a in g.anchors]
+                for g in font if g.name not in args.redraw}
+        log = []
+        stack_anchors(font, log)
+        for n, anchors in keep.items():
+            font[n].clearAnchors()
+            for a in anchors:
+                font[n].appendAnchor(a)
     font.save()
     print(f"drafted {len(made)}: {' '.join(made)}")
     if kept:

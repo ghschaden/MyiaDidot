@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="tonestaff" format="2">
+	<advance width="236"/>
+	<outline>
+		<contour>
+			<point x="34" y="-4" type="line"/>
+			<point x="426" y="1438" type="line"/>
+			<point x="566" y="1438" type="line"/>
+			<point x="174" y="-4" type="line"/>
+		</contour>
+	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-21</string>
+				<key>source</key>
+				<string>cbd2290afc6b</string>
+				<key>why</key>
+				<string>tone contours: line and stem of one weight, 140, as the tone letters (scripts/tone_bars.py); make_bold gives the sloped lines only the hairline's +8</string>
+			</dict>
+			<key>org.myiadidot.italicSource</key>
+			<string>sloped roman</string>
+		</dict>
+	</lib>
+</glyph>

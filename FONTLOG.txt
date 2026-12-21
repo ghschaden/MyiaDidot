@@ -26,6 +26,40 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 IPA chart: contour tone letters joined, ̚ beside the letter, the contour marks redrawn
+  - Proofs: `proofs/2026-12/p11-tone-contours-2026-12-21.pdf` (Regular,
+    before and after, beside Charis), `p11-tone-contours-styles-2026-12-21.pdf`
+    (the four styles). Set off by the IPA chart (2015) in Myia Didot, now a
+    page of `proofs/samples.tex` (`proofs/ipa-chart.tex`): the designer saw
+    ̚ vanish into d's top and the contours set as separate bars.
+  - Chao tone letters ˥˦˧˨˩ in a run are one line from level to level ending
+    in the last letter's stem, as Charis: calt caltToneContours (DFLT and
+    latn) sets each letter followed by another as toneseg.AB (a line from its
+    level A to the next one's B, 420 on, of the stem's weight, square at the
+    start, a disc at the end) and the last as tonestaff (the stem alone); two
+    of one letter alone (˧˧) stay apart, as Charis (the designer). The 26
+    glyphs drawn by `scripts/tone_bars.py` from its table: the Regular's,
+    the Italic's slanted from them, the Bold's and Bold Italic's drawn at
+    140 and marked drawn, as their tone letters.
+  - ̚ (U+031A, no audible release): a spacing corner after the letter, as
+    Charis (the designer), width 470, category base, no anchors; was a small
+    corner centred above, lost in d's and t's tops.
+  - ᷄ ᷅ ᷆ ᷇ ᷈ ᷉ (U+1DC4-1DC9): straight strokes of one weight, 95, a level
+    bar and lines cut level at the line's foot and top, 340 high from the
+    acute's foot, centred (the designer: straight strokes, not the accents'
+    shapes); were 56-60 strokes that read as a plain acute or grave in text.
+    `scripts/draft_ipa_marks.py --redraw GLYPH...` draws reviewed marks again
+    and sets their stack anchors.
+  - Shaping: 1,599 of 3,853,687 strings changed, all with the changed
+    glyphs: 1,579 with ̚ (its advance 0 to 470), 20 tone-letter pairs (now
+    toneseg.AB and tonestaff); the contour marks kept their anchors.
+  - Tests: ̚ named in test_encoded_marks_are_categorised_mark and
+    test_combining_marks_are_marks as a spacing exception (a mark's advance
+    is zeroed). Lists, as candidates: the Bold's and Bold Italic's 2-3.3
+    degree turns where a sloped line meets its end disc (rounding at 140;
+    the slant makes the discs oval), the Bold's tonestaff 0.96 of the
+    Regular's width (as its tone letters).
+
 2026-12-21 Phase 11: ᵺ (th with strikethrough)
   - Approved proof: `proofs/2026-12/p11-th-slash-styles-2026-12-21.pdf`
     (ᵺ in the four styles).

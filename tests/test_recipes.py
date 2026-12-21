@@ -44,7 +44,8 @@ def test_recipes_make_wanted_characters():
 
 def test_combining_marks_are_marks(ufo):
     cats = ufo.lib.get("public.openTypeCategories", {})
+    spacing = {"uni031A"}  # ̚ after the letter, as Charis (2026-12-21): a mark's advance is zeroed
     bad = [f"{g.name} U+{g.unicode:04X}" for g in ufo
            if g.unicode is not None and unicodedata.category(chr(g.unicode)) == "Mn"
-           and cats.get(g.name) != "mark"]
+           and cats.get(g.name) != "mark" and g.name not in spacing]
     assert not bad, f"combining marks not categorised as marks (never positioned): {bad}"

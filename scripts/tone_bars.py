@@ -14,6 +14,15 @@ the Regular's. The Italic is generated from the Regular as before; in the
 Bold and the Bold Italic, where make_bold would thin the ticks again, the
 letters are drawn here and marked drawn (scripts/drawn.py) by the caller.
 Width, side bearings, lib and code points are kept.
+
+Contours (the designer, 2026-12-21, after Charis): a run of tone letters
+is one line from level to level, ending in the last letter's stem. calt
+(features.fea, caltToneContours) sets each letter followed by another as
+toneseg.AB (a line from its level A to the next one's B, 5 = extra high,
+starting where its tick starts and ending a SEG further on, where the
+next starts) and the last as tonestaff (the stem alone, at that point).
+The lines are of the stems' weight, cut square at the start and joined
+round (a disc at each end, inside the stem at the last).
 """
 
 import argparse
@@ -26,7 +35,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from derive import BIG, draw_path, path_op, rect, rect_path, to_path
+from derive import BIG, draw_path, path_op, rect, rect_path, stroke, to_path
 
 NAMES = [f"uni{0x02E5 + i:04X}" for i in range(5)]  # extra-high to extra-low
 
@@ -37,6 +46,60 @@ BOX = {
     "Regular": (120, 484, 0, 1434, 98),   # bar 108
     "Bold": (105, 499, -4, 1438, 140),    # bar 159
 }
+
+
+SEG = 420  # a contour segment's advance: the line's run from letter to letter
+SEGS = [f"toneseg.{a}{b}" for a in range(1, 6) for b in range(1, 6)]
+STAFF = "tonestaff"
+CATEGORY = "public.openTypeCategories"
+
+
+def level(bottom, top, w, k):
+    """The centre of the tick at level k (1 extra low ... 5 extra high)."""
+    return top - w / 2 - (5 - k) * (top - bottom - w) / 4
+
+
+def disc(pen, x, y, r):
+    """Clockwise, as derive.stroke and rect, or the overlaps cancel."""
+    k = 0.5523 * r
+    pen.moveTo((x + r, y))
+    pen.curveTo((x + r, y - k), (x + k, y - r), (x, y - r))
+    pen.curveTo((x - k, y - r), (x - r, y - k), (x - r, y))
+    pen.curveTo((x - r, y + k), (x - k, y + r), (x, y + r))
+    pen.curveTo((x + k, y + r), (x + r, y + k), (x + r, y))
+    pen.closePath()
+
+
+def contours(left, right, bottom, top, w, width):
+    """(name, painter, advance) of the contour glyphs."""
+    for a in range(1, 6):
+        for b in range(1, 6):
+            p0 = (left, level(bottom, top, w, a))
+            p1 = (left + SEG, level(bottom, top, w, b))
+            def paint(pen, p0=p0, p1=p1):
+                stroke(pen, p0, p1, w)
+                disc(pen, *p1, w / 2)
+            yield f"toneseg.{a}{b}", paint, SEG
+    yield STAFF, lambda pen: rect(pen, left - w / 2, bottom, left + w / 2, top), \
+        round(left + w / 2 + width - right)
+
+
+def make(font, name, paint, slant, width):
+    """Draw a contour glyph (made if missing; its lib kept)."""
+    rec = RecordingPen()
+    paint(TransformPen(rec, (1, 0, slant, 1, 0, 0)) if slant else rec)
+    out = path_op(to_path(None, rec=rec), rect_path(-BIG, -BIG, BIG, BIG), "INTERSECTION")
+    if name not in font:
+        font.newGlyph(name)
+        font.glyphOrder = [*font.glyphOrder, name]
+    g = font[name]
+    g.clearContours()
+    draw_path(font, font["period"], g, out)
+    g.width = width
+    font.lib.setdefault(CATEGORY, {})[name] = "base"
+    for c in g.contours:
+        for p in c:
+            p.x, p.y = int(round(p.x)), int(round(p.y))
 
 
 def outline(left, right, bottom, top, w):
@@ -79,6 +142,9 @@ def main():
     for name, boxes in zip(NAMES, outline(*BOX[upright])):
         draw(font, name, boxes, slant)
         print(name, [(p.x, p.y) for c in font[name].contours for p in c])
+    for name, paint, width in contours(*BOX[upright], font[NAMES[0]].width):
+        make(font, name, paint, slant, width)
+    print(f"{len(SEGS) + 1} contour glyphs: toneseg.11 ... toneseg.55, {STAFF}")
     if not args.dry_run:
         font.save()
 

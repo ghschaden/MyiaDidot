@@ -1,0 +1,133 @@
+% The IPA chart (revised to 2015, after the IPA's DejaVu Sans / Doulos SIL
+% edition) set in Myia Didot: one page of samples.tex, \input there.
+% Needs fontspec, array, colortbl (xcolor's table option) and tikz.
+\clearpage
+\newgeometry{margin=1.3cm,bottom=1.8cm}
+\phantomsection\addcontentsline{toc}{section}{The IPA chart (revised to 2015)}
+\begingroup
+\setlength\parindent{0pt}\setlength\parskip{0pt}\linespread{1}\selectfont
+\definecolor{ipashade}{gray}{0.82}
+\newcommand\I[1]{{\addfontfeatures{Language=IPA,Scale=1.4}#1}}
+\newcommand\X{\cellcolor{ipashade}}
+\newcommand\T[1]{{\allsc{#1}}}
+\newcolumntype{Q}{>{\centering\arraybackslash}p{6.3mm}}
+\newcommand\h[1]{\multicolumn{2}{c|}{\scriptsize #1}}
+\begin{center}{\large\allsc{The International Phonetic Alphabet (revised to 2015)}}\end{center}
+\T{Consonants (pulmonic)}\hfill{\footnotesize © 2015 IPA}\par\smallskip
+{\footnotesize\renewcommand\arraystretch{1.6}\setlength\tabcolsep{1pt}%
+\begin{tabular}{|>{\raggedright\arraybackslash\hyphenpenalty=10000}p{18mm}|*{11}{Q@{}Q|}}
+\hline
+ & \h{Bilabial} & \h{Labiodental} & \h{Dental} & \h{Alveolar} & \h{Postalveolar} & \h{Retroflex}
+ & \h{Palatal} & \h{Velar} & \h{Uvular} & \h{Pharyngeal} & \h{Glottal}\\\hline
+Plosive & \I p & \I b & & & & & \I t & \I d & & & \I ʈ & \I ɖ & \I c & \I ɟ & \I k & \I ɡ & \I q & \I ɢ & & \X & \I ʔ & \X\\\hline
+Nasal & & \I m & & \I ɱ & & & & \I n & & & & \I ɳ & & \I ɲ & & \I ŋ & & \I ɴ & \X & \X & \X & \X\\\hline
+Trill & & \I ʙ & & & & & & \I r & & & & & & & \X & \X & & \I ʀ & & & \X & \X\\\hline
+Tap or Flap & & & & \I ⱱ & & & & \I ɾ & & & & \I ɽ & & & \X & \X & & & & & \X & \X\\\hline
+Fricative & \I ɸ & \I β & \I f & \I v & \I θ & \I ð & \I s & \I z & \I ʃ & \I ʒ & \I ʂ & \I ʐ & \I ç & \I ʝ & \I x & \I ɣ & \I χ & \I ʁ & \I ħ & \I ʕ & \I h & \I ɦ\\\hline
+\parbox{18mm}{\raggedright\linespread{0.8}\selectfont Lateral fricative} & \X & \X & \X & \X & & & \I ɬ & \I ɮ & & & & & & & & & & & \X & \X & \X & \X\\\hline
+Approximant & & & & \I ʋ & & & & \I ɹ & & & & \I ɻ & & \I j & & \I ɰ & & & & & \X & \X\\\hline
+\parbox{18mm}{\raggedright\linespread{0.8}\selectfont Lateral approximant} & \X & \X & \X & \X & & & & \I l & & & & \I ɭ & & \I ʎ & & \I ʟ & & & \X & \X & \X & \X\\\hline
+\end{tabular}\par}
+{\centering\scriptsize Symbols to the right in a cell are voiced, to the left are voiceless. Shaded areas denote articulations judged impossible.\par}
+\bigskip
+
+\begin{minipage}[t]{0.56\textwidth}
+\T{Consonants (non-pulmonic)}\par\smallskip
+{\scriptsize\renewcommand\arraystretch{1.5}\setlength\tabcolsep{3pt}%
+\begin{tabular}{|l@{\ }l|l@{\ }l|l@{\ }l|}\hline
+\multicolumn{2}{|c|}{Clicks} & \multicolumn{2}{c|}{Voiced implosives} & \multicolumn{2}{c|}{Ejectives}\\\hline
+\I ʘ & Bilabial & \I ɓ & Bilabial & \I ʼ & Examples:\\
+\I ǀ & Dental & \I ɗ & Dental/alveolar & \I{pʼ} & Bilabial\\
+\I ǃ & (Post)alveolar & \I ʄ & Palatal & \I{tʼ} & Dental/alveolar\\
+\I ǂ & Palatoalveolar & \I ɠ & Velar & \I{kʼ} & Velar\\
+\I ǁ & Alveolar lateral & \I ʛ & Uvular & \I{sʼ} & Alveolar fricative\\\hline
+\end{tabular}}
+
+\bigskip
+\T{Other symbols}\par\smallskip
+{\scriptsize\renewcommand\arraystretch{1.5}\setlength\tabcolsep{2pt}%
+\begin{tabular}{@{}l@{\ }l@{\quad}l@{\ }l@{}}
+\I ʍ & Voiceless labial-velar fricative & \I{ɕ ʑ} & Alveolo-palatal fricatives\\
+\I w & Voiced labial-velar approximant & \I ɺ & Voiced alveolar lateral flap\\
+\I ɥ & Voiced labial-palatal approximant & \I ɧ & Simultaneous \I ʃ{} and \I x\\
+\I ʜ & Voiceless epiglottal fricative & \multicolumn{2}{l}{\multirow{3}{*}{\parbox{36mm}{\raggedright Affricates and double articulations
+  can be represented by two symbols joined by a tie bar if necessary.}\enspace\I{t͡s\enspace k͡p}}}\\
+\I ʢ & Voiced epiglottal fricative\\
+\I ʡ & Epiglottal plosive\\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\T{Vowels}\par\smallskip
+\begin{tikzpicture}[x=0.92mm,y=1mm,font=\scriptsize]
+ \draw (0,40)--(56,40)--(56,0)--(20,0)--cycle;
+ \draw (28,40)--(38,0); \draw (6.67,26.67)--(56,26.67); \draw (13.33,13.33)--(56,13.33);
+ \node at (0,45) {Front}; \node at (28,45) {Central}; \node at (56,45) {Back};
+ \node[anchor=east] at (-5,40) {Close}; \node[anchor=east] at (-2,26.67) {Close-mid};
+ \node[anchor=east] at (2,13.33) {Open-mid}; \node[anchor=east] at (9,0) {Open};
+ \newcommand\V[4]{% the pair on white, the dot between them drawn last
+   \node[anchor=mid east,inner sep=1.5pt,fill=white] at (#1,#2) {\I{#3}};\node[anchor=mid west,inner sep=1.5pt,fill=white] at (#1,#2) {\I{#4}};
+   \fill (#1,#2) circle (0.6);}
+ \V{0}{40}{i}{y} \V{28}{40}{ɨ}{ʉ} \V{56}{40}{ɯ}{u}
+ \node[fill=white,inner sep=1pt] at (12,34) {\I{ɪ\,ʏ}}; \node[fill=white,inner sep=1pt] at (48,34) {\I ʊ};
+ \V{6.67}{26.67}{e}{ø} \V{31.3}{26.67}{ɘ}{ɵ} \V{56}{26.67}{ɤ}{o}
+ \node[fill=white,inner sep=1pt] at (33,20) {\I ə};
+ \V{13.33}{13.33}{ɛ}{œ} \V{34.7}{13.33}{ɜ}{ɞ} \V{56}{13.33}{ʌ}{ɔ}
+ \node[fill=white,inner sep=1pt] at (16.5,6.7) {\I æ}; \node[fill=white,inner sep=1pt] at (37,6.7) {\I ɐ};
+ \V{20}{0}{a}{ɶ} \V{56}{0}{ɑ}{ɒ}
+\end{tikzpicture}\par\smallskip
+{\centering\scriptsize Where symbols appear in pairs, the one to the right represents a rounded vowel.\par}
+
+\end{minipage}
+
+\bigskip
+\begin{minipage}[t]{0.65\textwidth}
+\T{Diacritics}\enspace{\scriptsize Some diacritics may be placed above a symbol with a descender, e.g.\ \I{ŋ̊}}\par\smallskip
+{\scriptsize\renewcommand\arraystretch{1.55}\setlength\tabcolsep{2pt}%
+\begin{tabular}{|l@{\ }l@{\ }l|l@{\ }l@{\ }l|l@{\ }l@{\ }l|}\hline
+\I{◌̥} & Voiceless & \I{n̥ d̥} & \I{◌̤} & Breathy voiced & \I{b̤ a̤} & \I{◌̪} & Dental & \I{t̪ d̪}\\\hline
+\I{◌̬} & Voiced & \I{s̬ t̬} & \I{◌̰} & Creaky voiced & \I{b̰ a̰} & \I{◌̺} & Apical & \I{t̺ d̺}\\\hline
+\I{◌ʰ} & Aspirated & \I{tʰ dʰ} & \I{◌̼} & Linguolabial & \I{t̼ d̼} & \I{◌̻} & Laminal & \I{t̻ d̻}\\\hline
+\I{◌̹} & More rounded & \I{ɔ̹} & \I{◌ʷ} & Labialized & \I{tʷ dʷ} & \I{◌̃} & Nasalized & \I{ẽ}\\\hline
+\I{◌̜} & Less rounded & \I{ɔ̜} & \I{◌ʲ} & Palatalized & \I{tʲ dʲ} & \I{◌ⁿ} & Nasal release & \I{dⁿ}\\\hline
+\I{◌̟} & Advanced & \I{u̟} & \I{◌ˠ} & Velarized & \I{tˠ dˠ} & \I{◌ˡ} & Lateral release & \I{dˡ}\\\hline
+\I{◌̠} & Retracted & \I{e̠} & \I{◌ˤ} & Pharyngealized & \I{tˤ dˤ} & \I{◌̚} & No audible release & \I{d̚}\\\hline
+\I{◌̈} & Centralized & \I{ë} & \I{◌̴} & \multicolumn{5}{l|}{Velarized or pharyngealized \quad\I ɫ}\\\hline
+\I{◌̽} & Mid-centralized & \I{e̽} & \I{◌̝} & Raised & \multicolumn{4}{l|}{\I{e̝}\enspace(\,\I{ɹ̝} = voiced alveolar fricative)}\\\hline
+\I{◌̩} & Syllabic & \I{n̩} & \I{◌̞} & Lowered & \multicolumn{4}{l|}{\I{e̞}\enspace(\,\I{β̞} = voiced bilabial approximant)}\\\hline
+\I{◌̯} & Non-syllabic & \I{e̯} & \I{◌̘} & Advanced Tongue Root & \I{e̘} & \multicolumn{3}{l|}{}\\\hline
+\I{◌˞} & Rhoticity & \I{ɚ a˞} & \I{◌̙} & Retracted Tongue Root & \I{e̙} & \multicolumn{3}{l|}{}\\\hline
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}
+\T{Suprasegmentals}\par\smallskip
+{\scriptsize\renewcommand\arraystretch{1.45}%
+\begin{tabular}{@{}l@{\ }l@{\quad}l@{}}
+\I ˈ & Primary stress & \multirow{2}{*}{\I{ˌfoʊnəˈtɪʃən}}\\
+\I ˌ & Secondary stress\\
+\I ː & Long & \I{eː}\\
+\I ˑ & Half-long & \I{eˑ}\\
+\I{◌̆} & Extra-short & \I{ĕ}\\
+\I | & Minor (foot) group\\
+\I ‖ & Major (intonation) group\\
+\I . & Syllable break & \I{ɹi.ækt}\\
+\I ‿ & Linking (absence of a break)\\
+\end{tabular}}
+
+\bigskip
+\T{Tones and word accents}\par\smallskip
+{\scriptsize\renewcommand\arraystretch{1.45}\setlength\tabcolsep{2pt}%
+\begin{tabular}{@{}l@{\ }l@{\ }l@{\qquad}l@{\ }l@{\ }l@{}}
+\multicolumn{3}{c}{\allsc{level}} & \multicolumn{3}{c}{\allsc{contour}}\\
+\I{e̋} & or \I ˥ & Extra high & \I{ě} & or \I{˩˥} & Rising\\
+\I{é} & \I ˦ & High & \I{ê} & \I{˥˩} & Falling\\
+\I{ē} & \I ˧ & Mid & \I{e᷄} & \I{˦˥} & High rising\\
+\I{è} & \I ˨ & Low & \I{e᷅} & \I{˩˨} & Low rising\\
+\I{ȅ} & \I ˩ & Extra low & \I{e᷈} & \I{˧˦˧} & Rising-falling\\
+\I ꜜ & & Downstep & \I ↗ & & Global rise\\
+\I ꜛ & & Upstep & \I ↘ & & Global fall\\
+\end{tabular}}
+\end{minipage}
+\vfill
+{\centering\scriptsize Set in Myia Didot, symbols and text, after the IPA's 2015 chart in DejaVu Sans and Doulos SIL.\par}
+\endgroup
+\restoregeometry
