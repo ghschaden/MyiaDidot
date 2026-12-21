@@ -234,8 +234,13 @@ def bar_shape(font, source, band, arg):
     (Ө: the counter only). An overhang (left, right) is taken as given, past
     the letter's ink if so (ǥ: a bar standing out of the loop it crosses,
     not a ledge on it); a thickness, a heavier style's own bar (the Bold
-    Italic's ʉ, rebuilt on its u)."""
+    Italic's ʉ, rebuilt on its u). A tuple of ys draws a bar at each (Ⱡ ⱡ)."""
     y, which, over, own = (arg + (None, None, None, None))[:4]
+    if isinstance(y, tuple):
+        rec = RecordingPen()
+        for one in y:
+            rec.value += bar_shape(font, source, band, (one,) + tuple(arg[1:])).value
+        return rec
     t, default_over = BARS[band]
     t = own or t
     over = default_over if over is None else over

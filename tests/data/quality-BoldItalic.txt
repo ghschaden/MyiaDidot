@@ -206,10 +206,12 @@ uni0237 stroke 1                 # designed (judged with its family, FONTLOG 202
 uni0237.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040
 uni0242.sc stroke 1              # designed (judged with its family, FONTLOG 2026-12-10) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 204 against 273 (0.75, lighter)
 uni0245 stroke 1                 # designed (as its base V) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 261 against 292 (0.89, lighter)
+uni0247.sc kink 1                # candidate candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf): 946,899 2.6 degrees
 uni0249 stroke 1                 # designed (as the Italic's line) 2026-11-09 ɉ rebuilt on the Bold Italic's j (inherits ȷ's stroke weight): lc 242 against 269 (0.90, lighter)
 uni0249.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) italic small caps derived after the italic small caps, not from the Regular's (make_italic.py); derived checks: stem guard 25, no style test for twin: top +4 from 1040
 uni024C zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): bottom -23 from 0
 uni024D.sc zone 1                # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+uni024F zone 1                   # candidate candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf): bottom -23 from -462
 uni0250 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0250.sc stroke 1              # designed (as its base uni2C6F) 2026-11-05 italic small caps at their capitals' weight (make_italic.as_capitals; Bold Italic rounds' side white, x.sc fillets): reviewed on the sheet: sc 257 against 300 (0.86, lighter)
 uni0250.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) italic small caps derived after the italic small caps, not from the Regular's (make_italic.py); derived checks: stem guard 25, no style test for twin: bottom -5 from 0

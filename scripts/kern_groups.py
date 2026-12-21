@@ -98,6 +98,7 @@ ALIKE = {
     "uni024D": ("r", None),  # ɍ
     "uni027E": ("r", None),  # ɾ
     "uni023D": ("L", None),  # Ƚ
+    "uni2C60": ("L", None),  # Ⱡ (2026-12-21)
     "uni2C62": ("L", None),  # Ɫ
     "uniA7AD": ("L", None),  # Ɬ
     "uni01AC": ("T", None),  # Ƭ
@@ -124,6 +125,9 @@ ALIKE = {
     "uni2C69": ("K", "K"), "uni2C6A": ("k", "k"),  # Ⱪ ⱪ
     "uni2C6B": ("Z", "Z"), "uni2C6C": ("z", "z"),  # Ⱬ ⱬ
     "uni2C73": (None, "v"),  # ⱳ
+    # barred and stroked (2026-12-21): the bar or slash within the base's sides
+    "uni024F": ("y", "y"),  # ɏ (Ɏ in neither of Y's groups: its bar met L O S on the left, A C J O a u Æ on the right in the Bold)
+    "uni0246": ("E", "E"), "uni0247": ("e", "e"),  # Ɇ ɇ
     "uni01B3": (None, "Y"),  # Ƴ
     "uni01B4": (None, "y"),  # ƴ
     "kgreenlandic": (None, "uni0433"),  # ĸ

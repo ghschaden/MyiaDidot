@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni2C61" format="2">
+	<unicode hex="2C61"/>
+	<advance width="603"/>
+	<outline>
+		<contour>
+			<point x="73" y="225" type="curve" smooth="yes"/>
+			<point x="73" y="252"/>
+			<point x="75" y="278"/>
+			<point x="82" y="304" type="curve" smooth="yes"/>
+			<point x="110" y="410" type="line"/>
+			<point x="-58" y="410" type="line"/>
+			<point x="-40" y="474" type="line"/>
+			<point x="128" y="474" type="line"/>
+			<point x="165" y="610" type="line"/>
+			<point x="-4" y="610" type="line"/>
+			<point x="13" y="674" type="line"/>
+			<point x="181" y="674" type="line"/>
+			<point x="373" y="1388" type="line"/>
+			<point x="382" y="1423" type="line"/>
+			<point x="382" y="1434"/>
+			<point x="366" y="1435"/>
+			<point x="358" y="1435" type="curve" smooth="yes"/>
+			<point x="211" y="1435" type="line"/>
+			<point x="227" y="1495" type="line"/>
+			<point x="656" y="1495" type="line"/>
+			<point x="433" y="674" type="line"/>
+			<point x="601" y="674" type="line"/>
+			<point x="584" y="610" type="line"/>
+			<point x="417" y="610" type="line"/>
+			<point x="380" y="474" type="line"/>
+			<point x="548" y="474" type="line"/>
+			<point x="530" y="410" type="line"/>
+			<point x="362" y="410" type="line"/>
+			<point x="324" y="270" type="line" smooth="yes"/>
+			<point x="292" y="150"/>
+			<point x="255" y="108"/>
+			<point x="255" y="70" type="curve" smooth="yes"/>
+			<point x="255" y="53"/>
+			<point x="263" y="51"/>
+			<point x="271" y="51" type="curve" smooth="yes"/>
+			<point x="366" y="51"/>
+			<point x="453" y="282"/>
+			<point x="480" y="360" type="curve"/>
+			<point x="533" y="345" type="line"/>
+			<point x="479" y="201"/>
+			<point x="397" y="-15"/>
+			<point x="226" y="-15" type="curve" smooth="yes"/>
+			<point x="108" y="-15"/>
+			<point x="73" y="109"/>
+		</contour>
+	</outline>
+	<anchor name="DotBelow" x="233" y="-20"/>
+	<anchor name="Bottom" x="237" y="0"/>
+	<anchor name="Dotaccent" x="524" y="1520"/>
+	<anchor name="Grave" x="513" y="1480"/>
+	<anchor name="Top" x="519" y="1500"/>
+	<anchor name="Acute" x="513" y="1480"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+			<key>org.myiadidot.italicSource</key>
+			<string>derived</string>
+		</dict>
+	</lib>
+</glyph>

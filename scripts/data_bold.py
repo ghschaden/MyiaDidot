@@ -190,6 +190,13 @@ BOLD_REBUILD = {
         ("uni0497.sc", "җ.sc", "ж.sc"),
         # (2026-12-17) emboldened whole, a 13-unit ledge at the tail's top and the tail leaning 13
         ("uni04B2", "Ҳ", "Х"), ("uni04B3.sc", "ҳ.sc", "х.sc"), ("uni049B.sc", "қ.sc", "к.sc"))},
+    # the barred and stroked letters (2026-12-21): bar or slash on the Bold's own base;
+    # emboldened whole the slash kinked along its edges and the stems thickened (ɏ 236 against y's 215)
+    **{name: f"{ch}: {op} on the Bold's {base}" for name, ch, op, base in (
+        ("uni2C60", "Ⱡ", "bars", "L"), ("uni2C61", "ⱡ", "bars", "l"), ("uni2C61.sc", "ⱡ.sc", "bars", "l.sc"),
+        ("uni024E", "Ɏ", "bar", "Y"), ("uni024F", "ɏ", "bar", "y"), ("uni024F.sc", "ɏ.sc", "its own bar (BOLD_RECIPES)", "y.sc"),
+        ("uni0246", "Ɇ", "its own slash (BOLD_RECIPES)", "E"), ("uni0247", "ɇ", "slash", "e"),
+        ("uni0247.sc", "ɇ.sc", "its own slash (BOLD_RECIPES)", "e.sc"))},
     "uni0248": "Ɉ: bar on Bold J with rounded ball",
     "uni0249": "ɉ: bar on Bold j with rounded ball",
     "uni024D": "ɍ: bar on Bold r with rounded ball and vaulted G2 arch",
@@ -297,6 +304,11 @@ BOLD_RECIPES = {
     # angles, 2026-12-08, the designer)
     "Ȼ": ("slash", "C", ("c", "box", 0.25, -120, 0.8, 1580, 82)),
     "ȼ.sc": ("slash", "c.sc", ("s", "box", 0.25, -90, 0.8, 1130, 79)),
+    # Ɇ ɇ.sc: the Regular's slash at Ȼ ȼ.sc's Bold weight (2026-12-21)
+    "Ɇ": ("slash", "E", ("c", "box", -0.03, -120, 0.75, 1580, 82)),
+    "ɇ.sc": ("slash", "e.sc", ("s", "box", 0.08, -90, 0.75, 1130, 79)),
+    # ɏ.sc: the bar higher, clear above the Bold y.sc's lower fork (620 -> 700; the designer, 2026-12-21)
+    "ɏ.sc": ("bar", "y.sc", ("s", 700, "all", None, 60 + AY)),
     # ⱦ.sc: the Regular's slash (top 1110, beyond the T) 22 units further left, so the foot
     # serif's tip lies inside the slash's edge and does not kink it (the designer, 2026-12-08)
     "ⱦ.sc": ("slash", "t.sc", ("s", "box", 0.23, -60, 0.75, 1110, 79)),

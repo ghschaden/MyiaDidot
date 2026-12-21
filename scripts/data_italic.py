@@ -798,6 +798,9 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # 40 wider; at 0.8 of its box the slash's top met the
                   # terminal in a notch, at 0.78 it stands where it stood
                   "ȼ.sc": ("slash", "c.sc", ("s", "box", 0.25, -90, 0.78, 1130)),
+                  # ɏ: the bar standing out on both sides, as on the left (the
+                  # italic y's right arm is its ink's edge: the bar stopped there; the designer, 2026-12-21)
+                  "ɏ": ("bar", "y", ("x", None, "all", (168, 168))),
                   # ᵶ: the tilde's right end, tapered (2026-11-09), stopped
                   # just short of the spine, a sliver of white between them
                   # (a notch once emboldened), and its left end touched the

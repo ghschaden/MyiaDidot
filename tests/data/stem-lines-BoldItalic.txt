@@ -137,6 +137,8 @@ bend uni01B4 327,607 # 9.5
 bend uni0237 373,614 # 11.1
 bend uni0244 240,461 # 11.1
 bend uni0244 517,409 # 11
+bend uni024E 441,1261 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 6.2
+bend uni024F 780,626 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 7.4
 bend uni0250 159,338 # 11.9
 bend uni0250 255,692 # 5.1
 bend uni0252 290,632 # 11.1
@@ -341,6 +343,8 @@ knee u1DF03 1164,1422 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/20
 knee u1DF08 665,1423 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 12.3
 knee uni0199.sc 129,92 # BI small caps gain 0.8 (TODO 3a): 3.4
 knee uni0199.sc 678,123 # BI small caps gain 0.8 (TODO 3a): 5
+knee uni024F.sc 485,917 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 12.3
+knee uni024F.sc 485,936 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 4.6
 knee uni0280.sc 349,87 # BI small caps gain 0.8 (TODO 3a): 11 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 5.9
 knee uni02A0 712,-355 # p11-ipa-extensions: 4.8
 knee uni02A3 937,1388 # p11-ipa-extensions: 2.8
@@ -582,6 +586,10 @@ offset uni20BC 880,1385 # 3
 offset uni20BD 557,296 # 4.5
 offset uni24B6 995,504 # 11.4
 offset uni24D0 971,647 # 2.6
+offset uni2C60 142,672 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 1.9
+offset uni2C60 371,820 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 1.9
+offset uni2C61 -40,474 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 2.2
+offset uni2C61 548,474 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 2.2
 offset uni2C63 -11,69 # 6.5
 offset uni2C63 239,323 # 2
 offset uni2C63 525,323 # 3.1

@@ -159,6 +159,12 @@ RECIPES = [
     ("ʉ", "bar", "u", ("x",)),
     ("Ƚ", "bar", "L", ("c",)),
     ("ƚ", "bar", "l", ("x",)),
+    # Ⱡ: two bars astride Ƚ's one; ⱡ: the lower at ƚ's, as Charis and Libertinus
+    ("Ⱡ", "bar", "L", ("c", (636, 856))),
+    ("ⱡ", "bar", "l", ("x", (442, 642))),
+    # Ɏ across both arms above the fork, ɏ across both arms at the bar height
+    ("Ɏ", "bar", "Y", ("c", 860, "all")),
+    ("ɏ", "bar", "y", ("x", None, "all")),
     ("Ɉ", "bar", "J", ("c",)),
     ("ɉ", "bar", "j", ("x", None, "all", (190, 190))),
     # (the bar op stops at the ink, which for ȷ ends at the stem: drawn across)
@@ -215,6 +221,9 @@ RECIPES = [
     ("ⱥ", "slash", "a", ("x", "box", 0.1, -80, 0.9, 980)),
     ("Ȼ", "slash", "C", ("c", "box", 0.25, -120, 0.8, 1580)),
     ("ȼ", "slash", "c", ("x", "box", 0.2, -100, 0.8, 1000)),
+    # Ɇ ɇ: from under the baseline on the left up through the arms, as Charis and Libertinus
+    ("Ɇ", "slash", "E", ("c", "box", -0.03, -120, 0.75, 1580)),
+    ("ɇ", "slash", "e", ("x", "box", 0.1, -100, 0.9, 1000)),
     # ¢: c and a vertical bar (60, as $'s; at 0.58 of the ink, as Charis and
     # Libertinus, 0.53-0.63), on $'s advance
     # (2026-12-06; drawn whole until then, the Bold's ¢ kept the old
@@ -823,6 +832,9 @@ RECIPES = [
     ("ʉ.sc", "bar", "u.sc", ("s",)),
     ("u.sc.horn", "unserif", "u.sc", None),
     ("ƚ.sc", "bar", "l.sc", ("s",)),
+    ("ⱡ.sc", "bar", "l.sc", ("s", (462, 622))),
+    ("ɏ.sc", "bar", "y.sc", ("s", 620, "all")),
+    ("ɇ.sc", "slash", "e.sc", ("s", "box", 0.08, -90, 0.75, 1130)),  # 0.08: at 0.05 it caught the serif's corner (a step)
     ("ɉ.sc", "bar", "j.sc", ("s",)),
     ("ɍ.sc", "bar", "r.sc", ("s", 260, "first")),
     ("ᵽ.sc", "bar", "p.sc", ("s", 260)),

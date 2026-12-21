@@ -26,6 +26,44 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 Phase 11: Ⱡ ⱡ Ɇ ɇ Ɏ ɏ (barred and stroked letters)
+  - Approved proof: `proofs/2026-12/p11-latin-barred-2026-12-21.pdf` (the
+    four styles beside Charis SIL and Libertinus, small caps and text on
+    its pages), with two mends asked by the designer: ɏ's bar standing out
+    on the right in both italics, and the Bold ɏ.sc's bar higher.
+  - New: Ⱡ ⱡ (U+2C60-2C61), Ɇ ɇ (U+0246-0247), Ɏ ɏ (U+024E-024F) and
+    ⱡ.sc ɏ.sc ɇ.sc; coverage set Myia_LatinBarred. Recipes in
+    data_regular: Ⱡ two bars astride Ƚ's one (636, 856), ⱡ the lower at
+    ƚ's (442, 642; lower, they met the italic l's foot curl); Ɏ ɏ a bar
+    across both arms (Ɏ at 860, above the fork); Ɇ ɇ a slash from under
+    the baseline on the left, as Ȼ ȼ (Ɇ from -0.03 of the ink: at 0.05 the
+    italics kept a 66-unit sliver of the foot serif left of it; ɇ.sc from
+    0.08, at 0.05 a step at the serif's corner). derive "bar" takes a
+    tuple of heights (one bar at each).
+  - Bold and Bold Italic: all nine made on the style's own base
+    (BOLD_REBUILD, ITALIC_BOLD_REBUILD; emboldened whole the slashes kinked
+    along their edges and ɏ's stems thickened, 236 against y's 215). The
+    Bold's Ɇ ɇ.sc with Ȼ ȼ.sc's slash weight (82, 79) and its ɏ.sc's bar
+    at 700 (BOLD_RECIPES); the italics' ɏ with the bar standing out on
+    both sides (ITALIC_RECIPES 168, ITALIC_BOLD_RECIPES 190: the italic
+    y's right arm is its ink's edge, where the bar stopped).
+  - @ShortFBefore: ⱡ, as ƚ.
+  - Kerning: ALIKE L (Ⱡ's right side), y y, E E, e e; Ɏ in neither of
+    Y's groups (with Y's kerning its bar came too near: L O S before it,
+    0.04-0.07 tight, and in the Bold A C J O a u Æ after it, to 0.18);
+    unkerned it stands in the references' range in the four styles.
+  - Lists, as candidates: the Italic ɏ's stub (y's top curve split 13
+    units from its end where the recipe frame turns it), the Bold Italic
+    ɇ.sc's 2.6-degree kink at the slash's top, the Bold Italic ɏ's bottom
+    as y's (-23); the bases' own stem-line and curvature findings (Bold
+    Italic Ɏ's bend as Y's, ɏ.sc's knees as y.sc's, the Bold ɏ's extremes
+    as y's), stem offsets of 1.5-2.2 where the bars cross, the Bold ɇ's
+    curvature jump as ȼ's, the italics' ɏ bend where the bar cuts the right
+    arm (12.1, Bold Italic 7.4) and the Italic ɇ.sc's offset of 6.2 where the
+    slash crosses e.sc's stem.
+  - Shaping: 0 of 3,877,357 existing strings changed in the four styles;
+    23,742 new strings.
+
 2026-12-21 Phase 11: Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (letters with a descender)
   - Approved proofs: `proofs/2026-12/p11-latin-descenders-2026-12-21.pdf`
     (the four styles beside Charis SIL and Libertinus; the small caps on

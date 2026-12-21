@@ -189,6 +189,11 @@ ITALIC_BOLD_REBUILD = {
     "uni023B": "Ȼ: the slash on the Bold Italic's C", "uni023C": "ȼ: the slash on the Bold Italic's c",
     "uni023E": "Ⱦ: the slash on the Bold Italic's T", "uni2C65.sc": "ⱥ.sc: the slash on a.sc",
     "uni023C.sc": "ȼ.sc: the slash on c.sc", "uni2C66.sc": "ⱦ.sc: the slash on t.sc",
+    # the barred and stroked letters (2026-12-21): emboldened whole, a notch and stubs at the joins
+    **{name: f"{ch}: the {op} on the Bold Italic's {base}" for name, ch, op, base in (
+        ("uni2C60", "Ⱡ", "bars", "L"), ("uni2C61", "ⱡ", "bars", "l"), ("uni2C61.sc", "ⱡ.sc", "bars", "l.sc"),
+        ("uni024E", "Ɏ", "bar", "Y"), ("uni024F", "ɏ", "bar", "y"), ("uni024F.sc", "ɏ.sc", "bar", "y.sc"),
+        ("uni0246", "Ɇ", "slash", "E"), ("uni0247", "ɇ", "slash", "e"), ("uni0247.sc", "ɇ.sc", "slash", "e.sc"))},
     "uni2C66": "ⱦ: the slash on the Bold Italic's t (ITALIC_BOLD_RECIPES)",
     "uni01AD": "ƭ: the hook on the Bold Italic's t (ITALIC_BOLD_RECIPES)",
     # ɉ: emboldened whole its dot came out larger than j's (2026-11-09); the
@@ -780,6 +785,8 @@ ITALIC_BOLD_RECIPES = {
     # left", the designer 2026-11-26); ұ follows
     "ү": ("descend", "v", ("x", "p", None, 40)),
     "ұ": ("bar", "uni04AF", ("x", -196, "all", (144, 144), 66)),
+    # ɏ: the bar standing out on both sides, as the Italic's (the designer, 2026-12-21)
+    "ɏ": ("bar", "y", ("x", None, "all", (190, 190), 56 + AY)),
     # ᵽ: the bar on the Bold Italic's p (ITALIC_BOLD_REBUILD) where and as
     # heavy and long as emboldened from the Italic's (centre -286, 64, 125 |
     # 171 out: over the foot serif's centre, as the Italic's recipe sets
