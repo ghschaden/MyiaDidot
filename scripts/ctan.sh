@@ -1,7 +1,7 @@
 #!/bin/sh
 # ctan.sh: the CTAN upload, prepared, not published (make ctan).
 #
-# Writes build/ctan/myiadidot.zip: myiadidot/ (README, OFL, FONTLOG, the OTFs,
+# Writes build/ctan/myiadidot.zip: myiadidot/ (README, OFL, the OTFs,
 # the pdfLaTeX support made by autoinst: Type 1, TFM/VF, enc, map, .fd, .sty,
 # and the documentation in doc/: manual, specimen, and pdfLaTeX sample) and
 # myiadidot.tds.zip for TeX distributions.
@@ -81,7 +81,8 @@ for pass in 1 2; do
 done
 pdffonts "$OUT/work/myiadidot-specimen.pdf" | tail -n +3 | awk '$1 !~ /\+(MyiaDidot|LMMono)/ || $(NF-3) != "yes" {bad=1; print "ctan: unexpected font in specimen: " $0} END {exit bad}'
 
-cp "$ROOT/ctan/README.md" "$ROOT/OFL.txt" "$ROOT/FONTLOG.txt" "$TDS/doc/fonts/myiadidot/"
+# (FONTLOG and TODO stay in the repository: working notes, not for the package)
+cp "$ROOT/ctan/README.md" "$ROOT/OFL.txt" "$TDS/doc/fonts/myiadidot/"
 for doc in myiadidot-doc myiadidot-specimen myiadidot-sample; do
     cp "$OUT/work/$doc.tex" "$OUT/work/$doc.pdf" "$TDS/doc/fonts/myiadidot/"
 done
