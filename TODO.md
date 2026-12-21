@@ -6,8 +6,6 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: Latin 770/980, Phonetic 481/481; see `scripts/coverage_refs.py`). Add each target set to `scripts/coverage.py` before drawing, build Regular first with each style derived from its own final base, and pass collision, kerning-group, and pair tests as each batch lands.
 
-- [ ] **IPA chart shaping & glyph notes** (per [official IPA chart font notes](https://www.internationalphoneticassociation.org/content/full-ipa-chart)):
-  - Bold and Bold Italic `᷄–᷉`: weighted by make_bold only as hairlines, lighter than their acute (2026-12-21); judge in text.
 - [ ] **Kerning for newly created letters**: check kerning and kerning groups for the newly created Phase 11 letters.
 - [ ] **Remaining Latin blocks** (new drawing last):
   - Latin Extended Additional (`U+1E00–1EFF`, 10 missing)

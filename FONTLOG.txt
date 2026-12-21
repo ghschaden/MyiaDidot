@@ -26,6 +26,16 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 IPA chart: the Bold's and Bold Italic's contour marks kept
+  - ᷄–᷉ (U+1DC4-1DC9) in the Bold and Bold Italic, weighted by make_bold as
+    hairlines: judged in text at 10-18 pt beside á à ā in the four styles
+    and kept as they are (the designer). Measured (area over half the
+    perimeter): Regular 81-88 against the acute's 90, Bold 93-102 against
+    106, the same step from the Regular as the acute's (1.15 against 1.18).
+    Proof: `proofs/2026-12/contour-marks-text-2026-12-21.pdf`.
+  - The IPA chart item moved from TODO.md to the appendix of finished
+    steps; nothing left of it. No UFO or generator changes.
+
 2026-12-21 IPA chart: laminal ̻ a horizontal rectangle
   - Proof: `proofs/2026-12/laminal-2026-12-21.pdf`; approved by the designer.
   - ̻ (U+033B) from a near-square 300x270 to the bridges' box (̪ ̺):
@@ -11393,6 +11403,15 @@ From "Phase 9: screen and print proof" (done 2026-12-17, the designer's printed 
       glyphs changed; `shaping-digest*.txt` 3,021,677 → 3,145,017 strings (0
       diffs on existing strings). Proof:
       `proofs/2026-12/p11-uralic-smallcaps-2026-12-18.pdf`.
+
+From "Next: coverage (Phase 11)" (done 2026-12-21):
+
+- [x] **IPA chart shaping & glyph notes** (per the official IPA chart font
+      notes): ⱱ drawn (Doulos's proportions); Chao tone letters ˥˦˧˨˩ and
+      ꜒–꜖ joined in runs (calt); laminal ̻ a horizontal rectangle; ̚ a
+      spacing corner; ᷄–᷉ straight strokes, the Bold's and Bold Italic's
+      kept as weighted (2026-12-21, the designer); retracted ̠'s 64 u bar
+      holds at 10 pt (note closed).
 
 Acknowledgements
 ----------------
