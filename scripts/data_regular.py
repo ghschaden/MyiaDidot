@@ -1021,7 +1021,7 @@ RECIPES = [
     ("ᴻ", "superior", "uni0418", None),
     # Phase 11 (2026-12-18): Phonetic Extensions derived singles (U+1D00-1D7F,
     # plus ⱻ U+2C7B; 5 deferred (ᴕ ᴯ ᴽ since added on Ȣ Ƀ, ᵫ below, ᴤ 2026-12-20):
-    # ᴥ ᵜ new drawing, ᵺ; ᵹ 2026-12-21)
+    # ᵺ; ᵹ ᴥ ᵜ 2026-12-21)
     ("ᴂ", "turn", "ae", "x"),
     ("ᴈ", "turn", "ɛ", "x"),
     ("ᴉ", "turn", "i", "x"),
@@ -1032,6 +1032,11 @@ RECIPES = [
     ("ᴤ", "head_turned", "ʔ", (904, 40)),
     # ᵹ (2026-12-21): ʒ without its ball, the bowl closed in a loop arching under ʒ's point (Noto Serif)
     ("ᵹ", "insular", "ʒ", None),
+    # ᴥ (2026-12-21): a solid egg on two arms crossing under it, curling up into balls (Charis,
+    # Noto Serif; proofs/2026-12/p11-ain-trial-2026-12-21.pdf, A); ᵜ its modifier
+    ("ᴥ", "ain", "o", None),
+    # (at 0.4 of the superiors' stroke gain, as the Bold's: the full gain closed the X's notch to a slit)
+    ("ᵜ", "superior", "ᴥ", ("zerosuperior", 0.4)),
     # Ᵹ (2026-12-21): ᵹ enlarged to O's weights, its loop on the baseline and its bar at the cap
     # height, as Charis and Noto Serif (not Ʒ's descent; fontbakery case_mapping)
     ("Ᵹ", "enlarge", "ᵹ", ("o", "O", -16, 1434)),
@@ -1315,7 +1320,7 @@ SMOOTH_CURVES = {"Ƭ": (1300, 1400), "ⱳ.sc": (900, 960)}
 # and the modifier letters whose smooth nodes the scaling turned 2-3
 # degrees off (phase 11, 2026-12-17), their subscripts ᵣ ᵩ ᵪ and extIPA
 # modifiers 𐞑 𐞒 𐞞 𐞣 𐞦 𐞨 (2026-12-18) with them
-ROUND_SMOOTHLY = {"₾", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "ᵣ", "ᵩ", "ᵪ", "𐞑", "𐞒", "𐞞", "𐞣", "𐞦", "𐞨",
+ROUND_SMOOTHLY = {"₾", "ᵜ", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "ᵣ", "ᵩ", "ᵪ", "𐞑", "𐞒", "𐞞", "𐞣", "𐞦", "𐞨",
                   "ʾ", "ʿ", "˒", "˓", "ꜝ", "ꜞ", "ꜟ",
                   "Ȣ", "ȣ", "ᴽ"}  # Ȣ ȣ ᴽ: the 8 stretched, the line into the ball 15 units (2.2 degrees off rounded)
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):

@@ -154,7 +154,7 @@ ITALIC_BOLD_REBUILD = {
     # Bold Italic's own final bases (excl. ᵷ, kept emboldened from Italic's
     # double-storey KEPT_SLOPED ᵷ)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 phonetic single made from Bold Italic's own final base"
-       for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵸᵼᵿⱻᴤᵹꝽ"},
+       for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵸᵼᵿⱻᴤᵹꝽᴥᵜ"},
     "uni1D79.sc": "ᵹ.sc: ᵹ enlarged to the small caps, made from Bold Italic's own ᵹ",
     # phase 11 retroflex hooks (2026-12-18): built from Bold Italic's own final
     # bases (excl. ᶏ, kept emboldened from Italic's two-storey KEPT_SLOPED ᶏ)

@@ -108,7 +108,7 @@ BOLD_REBUILD = {
     # phase 11 Phonetic Extensions derived singles (2026-12-18): built from
     # Bold's own final bases
     **{f"uni{ord(c):04X}": f"{c}: phase 11 phonetic single made from Bold's own final base"
-       for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻᴤᵹꝽ"},
+       for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻᴤᵹꝽᴥᵜ"},
     "uni1D79.sc": "ᵹ.sc: ᵹ enlarged to the small caps, made from Bold's own ᵹ",
     # phase 11 retroflex hooks (2026-12-18): built from Bold's own final bases
     # at Bold's weight (curved bases match ʂ; right-stem hooks keep drawn bases)
@@ -452,6 +452,7 @@ BOLD_RECIPES = {
     "ᵆ": ("superior", "ᴂ", ("zerosuperior", GAIN)),
     "ᵎ": ("superior", "ᴉ", ("zerosuperior", GAIN)),
     "ᵔ": ("superior", "ᴖ", ("zerosuperior", GAIN)),
+    "ᵜ": ("superior", "ᴥ", ("zerosuperior", GAIN)),
     "ᵕ": ("superior", "ᴗ", ("zerosuperior", GAIN)),
     "ᵙ": ("superior", "ᴝ", ("zerosuperior", GAIN)),
     "ᵸ": ("superior", "uni043D", ("zerosuperior", GAIN)),

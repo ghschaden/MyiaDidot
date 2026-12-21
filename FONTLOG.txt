@@ -26,6 +26,34 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 Phase 11: ᴥ ᵜ (ain)
+  - Approved proof: `proofs/2026-12/p11-ain-styles-2026-12-21.pdf` (ᴥ x ᵜ o
+    in the four styles, then in text at three sizes); the Regular's options
+    beside Charis and Noto Serif in `p11-ain-trial-2026-12-21.pdf` (A), the
+    references (Charis, Noto Serif, Cambria, DejaVu Serif, Liberation Serif,
+    Noto Sans) in `p11-ain-references-2026-12-21.pdf`.
+  - New: ᴥ (U+1D25) and ᵜ (U+1D5C), Phonetic Extensions 127/128 against
+    Charis (ᵺ left). ᴥ as every reference draws it: a solid egg on two arms
+    crossing under it and curling up into balls (derive.ain, recipe
+    `("ᴥ", "ain", "o", None)`): the egg 500 wide from 180 to the overshoot,
+    each arm a straight band at 48 degrees whose edges are lines tangent to
+    their own edge of an elliptical ring (radii 180 x 150, 0.54 of o's stem
+    upright, 0.92 of its hairline flat), the lower edge also tangent to the
+    egg (found on the drawn curve), so neither join has a corner; the balls
+    from ball_for. Ink 1.02 of the x-height (references 0.89-1.24). Tried
+    and dropped: one ring per arm from inside the egg (no X, the arms
+    dropping from its sides), one band of one width (8-14 degree corners at
+    the ring).
+  - ᵜ: ᴥ as a superior at 0.4 of the stroke gain (the full gain closed the
+    X's notch to a slit with a spike); ROUND_SMOOTHLY.
+  - The Bold and the Bold Italic make both of their own o (BOLD_REBUILD,
+    ITALIC_BOLD_REBUILD; ᵜ at GAIN in BOLD_RECIPES); the Italic slants the
+    Regular's.
+  - Lists: as candidates, ᴥ's stroke (the solid egg) in the Regular, the
+    Italic and the Bold Italic; ᵜ smooth 2.4 at one arm's join (rounding
+    at the superior's size) in the Regular.
+  - Shaping: 0 of 3,837,947 existing strings changed in any style.
+
 2026-12-21 Phase 11: ᵹ Ᵹ (insular g)
   - Approved proof: `proofs/2026-12/p11-insular-g-styles-2026-12-21.pdf`
     (ʒ ᵹ o Ʒ Ᵹ O H in the four styles, then in text at three sizes); the

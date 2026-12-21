@@ -2458,6 +2458,89 @@ def head_turned(font, source, yc, stem):
     return path_op(half, to_path(None, rec=turned), "UNION")
 
 
+def ain(font, source, rx=250, yb=180, ymid=560, phi=48, a=180, b=150, thick=0.54, hair=0.92, end=-180):
+    """ᴥ (the designer, 2026-12-21, proofs/2026-12/p11-ain-trial-2026-12-21.pdf, A;
+    Charis, Noto Serif): a solid egg from yb to the overshoot, rx wide each
+    side, widest at ymid; two arms crossing under it, each a straight band
+    at phi degrees whose lower edge leaves the egg's lower side along its
+    tangent, running across the centre into an elliptical ring (radii a b,
+    its outer edge on the overshoot below the baseline) along the ring's
+    tangent, turning clockwise to parametric angle end (-180: upright) and a
+    ball (ball_for). The ring thick x source's stem where upright, hair x
+    its hairline where flat; the band as thick as the ring where they meet.
+    Ink centred on 0. Tried and dropped (same sheet): one ring per arm from
+    inside the egg (no X, the arms dropping from its sides)."""
+    stem, hl = strokes(font, source)[1:]
+    tv, th = thick * stem, hair * hl
+    top = ink_bounds(font, source)[3]
+    under = ink_bounds(font, source)[1]
+    k, rt, rb = 0.5523, top - ymid, ymid - yb
+    rec = RecordingPen()  # the egg: two half-ellipses meeting upright at ymid
+    rec.moveTo((rx, ymid))
+    rec.curveTo((rx, ymid + k * rt), (k * rx, top), (0, top))
+    rec.curveTo((-k * rx, top), (-rx, ymid + k * rt), (-rx, ymid))
+    rec.curveTo((-rx, ymid - k * rb), (-k * rx, yb), (0, yb))
+    rec.curveTo((k * rx, yb), (rx, ymid - k * rb), (rx, ymid))
+    rec.closePath()
+    out = to_path(None, rec=rec)
+    f = math.radians(phi)
+    m = math.tan(f)
+    # where the egg's lower right side runs at phi, on the drawn curve itself
+    # (on the ellipse it stood off the curve: a kink and a stub where the
+    # band's lower edge met it)
+    q = ((0, yb), (k * rx, yb), (rx, ymid - k * rb), (rx, ymid))
+
+    def slope(t):
+        d = [3 * (1 - t) ** 2 * (q[1][i] - q[0][i]) + 6 * (1 - t) * t * (q[2][i] - q[1][i])
+             + 3 * t * t * (q[3][i] - q[2][i]) for i in (0, 1)]
+        return d[1] / d[0] if d[0] else BIG
+    lo, hi = 0.0, 1.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if slope(mid) < m else (lo, mid)
+    t = (lo + hi) / 2
+    tx_, ty_ = (sum(c * p[i] for c, p in zip(((1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3), q,
+                                             strict=True)) for i in (0, 1))
+    # each edge of the band a line at phi tangent to its own edge of the ring
+    # (one band of one width met the ring's edges at 8-14 degrees): the
+    # outer (lower) one also tangent to the egg, which places the ring
+    ccy = under + th / 2 + b
+
+    def touch(ra, rb_):  # the point of the ellipse about (0, ccy) running at phi, clockwise
+        u = -math.atan(rb_ / (ra * m))
+        return u, ra * math.cos(u), ccy + rb_ * math.sin(u)
+    uo, ox, oy = touch(a + tv / 2, b + th / 2)
+    ccx = tx_ + (oy - ty_) / m - ox
+    ui, ix, iy = touch(a - tv / 2, b - th / 2)
+    ix += ccx
+    ox += ccx
+    nx, ny = -math.sin(f), math.cos(f)
+    d = (ix - ox) * nx + (iy - oy) * ny  # the band's width
+    c = math.degrees(uo)
+    left = curl(font, source, [(-BIG, -BIG, BIG, BIG)], ("pt", ccx + a * math.cos(uo), ccy + b * math.sin(uo), d),
+                c - 90, "cw", (a, b), c - end, None, t=(tv, th), lead=15)
+    rec = RecordingPen()  # what of the ring precedes its tangent points, cut away
+    far = 4 * (a + b + rx)
+    rec.moveTo((ox, oy))
+    rec.lineTo((ix, iy))
+    rec.lineTo((ix + far * (nx + math.cos(f)), iy + far * (ny + math.sin(f))))
+    rec.lineTo((ox + far * (math.cos(f) - nx), oy + far * (math.sin(f) - ny)))
+    rec.closePath()
+    left = path_op(left, to_path(None, rec=rec), "DIFFERENCE")
+    rec = RecordingPen()  # the band, from the egg (its outer edge's tangent point) to the ring's
+    rec.moveTo((tx_, ty_))
+    rec.lineTo((ox, oy))
+    rec.lineTo((ix, iy))
+    rec.lineTo((tx_ + d * nx, ty_ + d * ny))
+    rec.closePath()
+    left = path_op(left, to_path(None, rec=rec), "UNION")
+    rec = RecordingPen()
+    left.draw(TransformPen(rec, (-1, 0, 0, 1, 0, 0)))
+    right = to_path(None, rec=rec)
+    right.simplify()
+    return path_op(path_op(out, left, "UNION"), right, "UNION")
+
+
 def insular_g(font, source, gap=70, apex=98, join=(80, 170), side=0.58, iside=0.62,
               ishift=-10, ireach=200, out=16, rise=17, thick=0.95, hair=1.3, low=0.55, ref="o", tangent=0):
     """ᵹ from ʒ (the designer, 2026-12-21, proofs/2026-12/
@@ -2880,6 +2963,13 @@ def build(font, ch, op, source, band, name=None):
         s0, _, s1, _ = ink_bounds(font, source)
         out = shifted(out, s0 - x0)
         g.width = round(x1 - x0 + s0 + w - s1)
+        draw_path(font, src, g, out)
+    elif op == "ain":
+        # ᴥ: band, ain's keywords; weights from the source (o), 60 each side
+        out = ain(font, source, **(band or {}))
+        x0, _, x1, _ = out.bounds
+        out = shifted(out, 60 - x0)
+        g.width = round(x1 - x0 + 120)
         draw_path(font, src, g, out)
     elif op == "insular":
         # ᵹ from ʒ: band, insular_g's keywords; ʒ's advance and anchors
