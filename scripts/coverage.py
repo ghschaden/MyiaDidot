@@ -44,6 +44,7 @@ TARGET = [
     "Myia_PhoneticExtSingles",
     "Myia_RetroflexHooks",
     "Myia_PalatalHooks",
+    "Myia_InsularG",
     "Myia_IPAExtensions",
     "Myia_SpacingModifiers",
     "Myia_ModifierTones",
@@ -72,8 +73,10 @@ OWN_SETS = {
     "Myia_UralicSmallCaps": "ᴀᴁᴃᴄᴕᴆᴇᴊᴋᴌᴍᴎᴏᴐᴘᴙᴚᴛᴜᴠᴡᴢᴣᴦᴧᴨᴩᴪᴫᶸᴻꜰꜱꞯꟺꭥ",
     # Phonetic Extensions derived singles (U+1D00-1D7F plus ⱻ U+2C7B; 9
     # deferred, ᴯ ᴽ ᴕ since added under Myia_CapModifiers/UralicSmallCaps,
-    # ᵫ ᴤ 2026-12-20: ᴥ ᵜ ᵹ new drawing, ᵺ; 2026-12-18)
-    "Myia_PhoneticExtSingles": "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᴤᵆᵎᵔᵕᵙᵷᵸᵫᵼᵿⱻ",
+    # ᵫ ᴤ 2026-12-20, ᵹ 2026-12-21: ᴥ ᵜ new drawing, ᵺ; 2026-12-18)
+    "Myia_PhoneticExtSingles": "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᴤᵆᵎᵔᵕᵙᵷᵸᵹᵫᵼᵿⱻ",
+    # ᵹ's capital (Latin Extended-D U+A77D; 2026-12-21, fontbakery case_mapping)
+    "Myia_InsularG": "Ᵹ",
     # Phonetic Extensions Supplement retroflex hooks (U+1D8F-1D9A; 2026-12-18)
     "Myia_RetroflexHooks": "ᶏᶐᶑᶒᶓᶔᶕᶖᶗᶘᶙᶚ",
     # Phonetic Extensions Supplement palatal hooks (U+1D80-1D8E, U+1DAA, U+1DB5)

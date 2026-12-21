@@ -51,6 +51,7 @@ from pathlib import Path
 
 import pathops
 import ufoLib2
+from fontTools.misc.bezierTools import splitCubicAtT
 from fontTools.misc.roundTools import otRound
 from fontTools.misc.transform import Transform
 from fontTools.pens.areaPen import AreaPen
@@ -2457,6 +2458,107 @@ def head_turned(font, source, yc, stem):
     return path_op(half, to_path(None, rec=turned), "UNION")
 
 
+def insular_g(font, source, gap=70, apex=98, join=(80, 170), side=0.58, iside=0.62,
+              ishift=-10, ireach=200, out=16, rise=17, thick=0.95, hair=1.3, low=0.55, ref="o", tangent=0):
+    """ᵹ from ʒ (the designer, 2026-12-21, proofs/2026-12/
+    p11-insular-g-trial-2026-12-21.pdf, c10; Noto Serif's closed loop): ʒ
+    without its ball, the bowl's left side drawn again from its bottom as
+    an o's (furthest left `out` beyond where the ball began, `rise` above
+    the loop's middle, thick x the o's stem) and run on in an arch under
+    ʒ's point (its top `gap` below the point, `apex` right of it, hair x
+    the o's hairline), closing into the counter's right side `join`
+    below the arch's top, outer and inner edge (in the Italic's ʒ the point
+    lies below the counter's top: the join on the counter's lower curve). ʒ's point and
+    the hairline leaving it are kept as drawn. Its nodes found by their
+    place on the outline: the lowest (the bowl's bottom), the next lowest
+    (the counter's), then along the contour the counter's right side, its
+    top and the point. ref: the o whose weights it takes (Ᵹ from Ʒ: O).
+    tangent: the counter's arch leaves its right side along that side's
+    own direction, this long a handle (the bolds: no bump at the join)."""
+    g = font[source]
+    if len(g.contours) != 1:
+        raise ValueError(f"insular_g: {source} has {len(g.contours)} contours, not 1")
+    pts = g.contours[0].points
+    P = [(p.x, p.y) for p in pts]
+    ons = [i for i, p in enumerate(pts) if p.type]
+    i_out = min(ons, key=lambda i: P[i][1])
+    i_in = min((i for i in ons if i != i_out), key=lambda i: P[i][1])
+    after = [i for i in ons[ons.index(i_in) + 1:] + ons[:ons.index(i_in)]]
+    i_w0, i_w1, i_pt = after[:3]
+    if pts[i_w0].type != "curve" or pts[i_w1].type != "curve" or not P[i_in][1] < P[i_w0][1] < P[i_w1][1]:
+        raise ValueError(f"insular_g: {source}'s counter does not rise to its top after {P[i_in]}")
+    i_ball = next(i for i in ons[ons.index(i_out) + 1:] + ons if i != i_out)
+    # the counter's right side, from its bottom to its top: two curves
+    segs = [(P[i_in], P[i_w0 - 2], P[i_w0 - 1], P[i_w0]), (P[i_w0], P[i_w1 - 2], P[i_w1 - 1], P[i_w1])]
+    _, stem, hairline = strokes(font, ref)
+    thick, hair = thick * stem, hair * hairline
+    top = P[i_pt][1] - gap
+    ax = P[i_pt][0] + apex
+    lx = P[i_ball][0] - out
+    by = P[i_out][1]
+    ly = (by + top) / 2 + rise
+
+    def cut(y):
+        """The right side split at height y: (the curves below, above)."""
+        for k, seg in enumerate(segs):
+            if seg[0][1] <= y <= seg[3][1]:
+                lo, hi = 0.0, 1.0
+                for _ in range(50):
+                    m = (lo + hi) / 2
+                    if splitCubicAtT(*seg, m)[0][3][1] < y:
+                        lo = m
+                    else:
+                        hi = m
+                a, b = splitCubicAtT(*seg, lo)
+                return segs[:k] + [a], [b] + segs[k + 1:]
+        raise ValueError(f"insular_g: {source}'s counter's right side does not reach {y}")
+
+    _, above_out = cut(top - join[0])
+    below_in, _ = cut(top - join[1])
+    R_out, R_in = above_out[0][0], below_in[-1][3]
+
+    def walk(pen, a, b):
+        k = a
+        while k != b:
+            k = (k + 1) % len(P)
+            if pts[k].type == "line":
+                pen.lineTo(P[k])
+            elif pts[k].type == "curve":
+                pen.curveTo(P[k - 2], P[k - 1], P[k])
+
+    pen = RecordingPen()
+    # outside: from the counter's top along the hairline to the point, up
+    # and round the letter to the bowl's bottom, up its new left side, over
+    # the arch into the counter's right side and up it
+    pen.moveTo(P[i_w1])
+    walk(pen, i_w1, i_out)
+    bx = P[i_out][0]
+    pen.curveTo((bx - low * (bx - lx), by), (lx, ly - low * (ly - by)), (lx, ly))
+    pen.curveTo((lx, ly + side * (top - ly)), (ax - side * (ax - lx), top), (ax, top))
+    pen.curveTo((ax + 140, top), (R_out[0] - 60, R_out[1] + 70), R_out)
+    for c in above_out:
+        pen.curveTo(*c[1:])
+    pen.closePath()
+    # the counter: from its bottom up its right side, back under the arch
+    ix, iy = P[i_in]
+    pen.moveTo((ix, iy))
+    for c in below_in:
+        pen.curveTo(*c[1:])
+    ai = (ax + ishift, top - hair)
+    il = (lx + thick, ly)
+    if tangent:
+        c2 = below_in[-1][2]
+        d = math.dist(c2, R_in) or 1
+        lead = (R_in[0] + (R_in[0] - c2[0]) / d * tangent, R_in[1] + (R_in[1] - c2[1]) / d * tangent)
+    else:
+        lead = (R_in[0] - 50, R_in[1] + 60)
+    pen.curveTo(lead, (ai[0] + ireach, ai[1]), ai)
+    pen.curveTo((ai[0] - iside * (ai[0] - il[0]), ai[1]), (il[0], il[1] + iside * (ai[1] - il[1])), il)
+    pen.curveTo((il[0], il[1] - low * (il[1] - iy)), (ix - low * (ix - il[0]), iy), (ix, iy))
+    pen.closePath()
+    return pen
+
+
 def curl(font, source, cuts, at, dir, turn, r, sweep, ball, t=None, lead=3, normal=True, edges=False):
     """The letter minus cuts, with a hook drawn as part of an elliptical
     ring ending in a ball: it leaves the letter's stroke at `at` (('y', y,
@@ -2779,6 +2881,12 @@ def build(font, ch, op, source, band, name=None):
         out = shifted(out, s0 - x0)
         g.width = round(x1 - x0 + s0 + w - s1)
         draw_path(font, src, g, out)
+    elif op == "insular":
+        # ᵹ from ʒ: band, insular_g's keywords; ʒ's advance and anchors
+        g.width = w
+        draw_path(font, src, g, insular_g(font, source, **(band or {})))
+        for a in src.anchors:
+            g.appendAnchor({"name": a.name, "x": a.x, "y": a.y})
     elif op == "twin":
         # ɯ Ɯ from u U: a second copy whose first stem lies on the first's
         # last stem; the first loses what is right of that stem (its foot

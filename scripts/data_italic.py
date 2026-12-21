@@ -686,8 +686,10 @@ CLICK_GAP = 120
 # italic v rounds its apex and reads as a (2026-11-01)
 # Old Standard has it, but derive.py's recipe matches the IPA small capitals
 # around it (Old Standard's ʀ stood lower and lighter); Ƀ ƀ on the italic B b (Old Standard's ƀ is 61 short of b's ascender, 40 narrower); Ð Ħ Ŧ ħ đ the Regular's bars on the italic letters (Old Standard's 70-78 thick, 2026-12-20)
-# ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned
-OWN_RECIPE = {"ʀ", "ɑ", "Ƀ", "ƀ", "Ð", "Ħ", "Ŧ", "ħ", "đ",
+# ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned;
+# ᵹ Ᵹ on the italic ʒ Ʒ as the Regular's on its own (Old Standard's loop a hairline;
+# the designer, 2026-12-21, proofs/2026-12/p11-insular-g-styles-2026-12-21.pdf)
+OWN_RECIPE = {"ʀ", "ɑ", "Ƀ", "ƀ", "Ð", "Ħ", "Ŧ", "ħ", "đ", "ᵹ", "Ᵹ",
               *"ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿",
               *"꜀꜁꜂꜃꜄꜅꜆꜇ꜗꜘꜙꜚꜝꜞꜟ"}
 # Ȣ ȣ the Regular's sloped: built on the Italic's own 8s they looked odd (the designer, 2026-12-20)

@@ -154,7 +154,8 @@ ITALIC_BOLD_REBUILD = {
     # Bold Italic's own final bases (excl. ᵷ, kept emboldened from Italic's
     # double-storey KEPT_SLOPED ᵷ)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 phonetic single made from Bold Italic's own final base"
-       for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵸᵼᵿⱻᴤ"},
+       for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵸᵼᵿⱻᴤᵹꝽ"},
+    "uni1D79.sc": "ᵹ.sc: ᵹ enlarged to the small caps, made from Bold Italic's own ᵹ",
     # phase 11 retroflex hooks (2026-12-18): built from Bold Italic's own final
     # bases (excl. ᶏ, kept emboldened from Italic's two-storey KEPT_SLOPED ᶏ)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 retroflex hook made from Bold Italic's own final base"
@@ -671,6 +672,13 @@ def hook_z(l, r, t):
               (0, 0), (1, 1, 0, 0))])
 
 ITALIC_BOLD_RECIPES = {
+    # ᵹ (the designer, 2026-12-21, proofs/2026-12/p11-insular-g-bold-2026-12-21.pdf): as the
+    # Bold's, lighter and its loop's top left rounder than the Regular's construction
+    # the counter's arch started further right and leaving its side along it (the designer,
+    # 2026-12-21, proofs/2026-12/p11-insular-g-bold-counter-2026-12-21.pdf t1, the join smoothed):
+    # its top left was a square turn (handles 9 and 160 in ᵹ.sc), a bump at the join
+    "ᵹ": ("insular", "ʒ", {"thick": 0.78, "hair": 1.05, "side": 0.5, "iside": 0.55,
+                           "ishift": 70, "apex": 120, "ireach": 150, "tangent": 60}),
     # в (Bulgarian): the Italic's construction (data_italic, 2026-12-17) on the Bold Italic's b, in
     # the unslanted frame at its weights: the loop rising from the stem's middle (269.75, 269.6 wide)
     # at 1149.5 on an ellipse (272.4, 293.01; as wide in the bowl as the Italic's), 54.98 across (b's

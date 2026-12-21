@@ -325,6 +325,8 @@ uni1D6A smooth 1                 # designed phase 11 subscripts (27, 2026-12-17)
 uni1D6B kink 1                   # candidate ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 1024,5
 uni1D74 stroke 1                 # designed reviewed 2026-12-07 by the designer, fine as it is (stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 203 against 261 (0.78, lighter)
 uni1D78 step 4                   # candidate Phase 11 phonetic ext singles: 344,1105 67 units aside; 442,1104 67 units aside; 375,681 67 units aside; 277,681 67 units aside
+uni1D79.sc kink 1                # candidate ᵹ Ᵹ ᵹ.sc (insular g) added: 548,446 3.0 degrees
+uni1D79.sc zone 1                # candidate ᵹ Ᵹ ᵹ.sc (insular g) added: top +6 from 1039
 uni1D7C stroke 1                 # candidate Phase 11 phonetic ext singles: lc 210 against 261 (0.80, lighter)
 uni1D83 stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 201 against 261 (0.77, lighter)
 uni1D8A stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 219 against 261 (0.84, lighter)
@@ -423,6 +425,7 @@ uni2C73 smooth 1                 # designed (judged with its family, FONTLOG 202
 uni2C73.sc smooth 1              # designed 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 1894,937 2.2 degrees
 uni2C7C width 1                  # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1.29 of the Regular's, usually 1.08
 uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 192 against 261 (0.74, lighter)
+uniA77D zone 1                   # candidate ᵹ Ᵹ (insular g) added: bottom -16 from 0
 uniA78C stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 201 against 261 (0.77, lighter)
 uniA78C.sc stroke 1              # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 194 against 273 (0.71, lighter)
 uniA7AF smooth 1                 # candidate Phase 11 Uralic small caps: 936,-224 2.5 degrees

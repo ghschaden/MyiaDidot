@@ -366,6 +366,11 @@ uni1D72 stroke 1                 # designed reviewed 2026-12-15 by the designer,
 uni1D73 step 1                   # designed (as its base uni027E) 2026-11-22 phase 6 step D, third batch: the curl ball on the outer edge's normal (derive.curl), ɾ's straight stem, ɬ's belt, ү ʔ splits, ɱ's leg, Bold Italic Ƈ Ɠ hooks at the terminal's edge: 340,50 5
 uni1D74 stroke 1                 # designed (as the Regular's line) 2026-12-01 reweight (scripts/reweight.py): Regular α ρ φ ψ thick strokes to the references' range, Italic s 6 a; what follows in the bolds (Bold ψ wobble, Bold Italic s_p s_t wobbles from the stroker
 uni1D76 stroke 1                 # designed (as its base z) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 79 against 183 (0.43, lighter)
+uni1D79 kink 1                   # candidate ᵹ Ᵹ (insular g) added: 480,706 3.9 degrees
+uni1D79 slant 1                  # candidate ᵹ Ᵹ (insular g) added: 17.2 degrees, not 15.2
+uni1D79 stroke 1                 # candidate ᵹ Ᵹ (insular g) added: lc 108 against 167 (0.64, lighter)
+uni1D79.sc kink 1                # candidate ᵹ Ᵹ ᵹ.sc (insular g) added: 496,900 5.0 degrees
+uni1D79.sc slant 1               # candidate ᵹ Ᵹ (insular g) added: 18.1 degrees, not 15.2
 uni1D7C stroke 1                 # candidate Phase 11 phonetic ext singles: lc 146 against 167 (0.87, lighter)
 uni1D7C zone 1                   # candidate Phase 11 phonetic ext singles: top -23 from 884
 uni1D7F smooth 1                 # candidate Phase 11 phonetic ext singles: 923,722 2.0 degrees
@@ -437,6 +442,9 @@ uni2C73.sc zone 1                # designed reviewed 2026-12-15 by the designer,
 uniA731 smooth 1                 # candidate Phase 11 Uralic small caps: 655,242 2.7 degrees
 uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 144 against 167 (0.86, lighter)
 uniA731 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uniA77D slant 1                  # candidate ᵹ Ᵹ (insular g) added: 17.4 degrees, not 15.2
+uniA77D smooth 1                 # candidate ᵹ Ᵹ (insular g) added: 691,1242 2.2 degrees
+uniA77D zone 2                   # candidate ᵹ Ᵹ (insular g) added: bottom -16 from 0; top +8 from 1434
 uniA78C stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 112 against 183 (0.61, lighter)
 uniA78C.sc stroke 1              # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 136 against 178 (0.77, lighter)
 uniA7AD smooth 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 145,735 2.3 degrees

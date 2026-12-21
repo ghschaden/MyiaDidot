@@ -108,7 +108,8 @@ BOLD_REBUILD = {
     # phase 11 Phonetic Extensions derived singles (2026-12-18): built from
     # Bold's own final bases
     **{f"uni{ord(c):04X}": f"{c}: phase 11 phonetic single made from Bold's own final base"
-       for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻᴤ"},
+       for c in "ᴂᴈᴉᴑᴒᴓᴔᴖᴗᴝᴞᴟᵆᵎᵔᵕᵙᵷᵸᵼᵿⱻᴤᵹꝽ"},
+    "uni1D79.sc": "ᵹ.sc: ᵹ enlarged to the small caps, made from Bold's own ᵹ",
     # phase 11 retroflex hooks (2026-12-18): built from Bold's own final bases
     # at Bold's weight (curved bases match ʂ; right-stem hooks keep drawn bases)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 retroflex hook made from Bold's own final base"
@@ -272,6 +273,14 @@ def spur_bold_c(l, r, t):
 # used as given, nothing scaled
 GAIN = 0.4
 BOLD_RECIPES = {
+    # ᵹ (the designer, 2026-12-21, proofs/2026-12/p11-insular-g-bold-2026-12-21.pdf, b: "a bit
+    # lighter"): the Regular's construction on the Bold's ʒ, the loop's side 0.78 of o's stem, its arch 1.05 x hairline
+    # (2026-12-21) its loop's top left rounder: the shoulder's handles shorter (Regular 0.58, 0.62)
+    # the counter's arch started further right and leaving its side along it (the designer,
+    # 2026-12-21, proofs/2026-12/p11-insular-g-bold-counter-2026-12-21.pdf t1, the join smoothed):
+    # its top left was a square turn (handles 9 and 160 in ᵹ.sc), a bump at the join
+    "ᵹ": ("insular", "ʒ", {"thick": 0.78, "hair": 1.05, "side": 0.5, "iside": 0.55,
+                           "ishift": 70, "apex": 120, "ireach": 150, "tangent": 60}),
     # в (Bulgarian): the Regular's construction (data_regular, 2026-12-17) on the Bold's b at its
     # weights: the loop rising from the stem's middle (337.28, 260.56 wide) at 1163.23 on an ellipse
     # (297, 299.26; as wide in the bowl as the Regular's), 63.03 across (b's bowl top at the

@@ -26,6 +26,49 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 Phase 11: ᵹ Ᵹ (insular g)
+  - Approved proof: `proofs/2026-12/p11-insular-g-styles-2026-12-21.pdf`
+    (ʒ ᵹ o Ʒ Ᵹ O H in the four styles, then in text at three sizes); the
+    Regular's options in `p11-insular-g-trial-2026-12-21.pdf` (c10), the
+    Bold's in `p11-insular-g-bold-2026-12-21.pdf` (b), the capital beside
+    Charis and Noto Serif in
+    `p11-insular-g-capital-references-2026-12-21.pdf`, the bolds' counter in
+    `p11-insular-g-bold-counter-2026-12-21.pdf` (t1, the join smoothed).
+  - New: ᵹ (U+1D79), Phonetic Extensions 125/128 against Charis; Ᵹ
+    (U+A77D), its capital (fontbakery case_mapping). ᵹ is ʒ without its
+    ball, the bowl closed in a loop as Noto Serif draws it
+    (derive.insular_g, recipe `("ᵹ", "insular", "ʒ", None)`): the bowl's
+    left side drawn again from its bottom as an o's, running on in an arch
+    under ʒ's point and closing into the counter's right side lower down;
+    ʒ's point and the hairline leaving it kept as drawn, white between them
+    and the arch. Weights from the style's o (side 0.95 of its stem, the
+    arch 1.3 times its hairline); ʒ's nodes found by their place on the
+    outline, so each style builds it on its own ʒ. Tried and dropped (the
+    designer): ʒ's top on δ's bowl, a whole o under ʒ's top, the stroke
+    meeting the hairline at the point, a counter with a straight left side.
+  - Ᵹ is ᵹ enlarged to O's weights, its loop on the baseline and its bar
+    at the cap height (`("Ᵹ", "enlarge", "ᵹ", ("o", "O", -16, 1434))`), as
+    Charis and Noto Serif set it (not on Ʒ: it hangs 265 below the line;
+    built on Ʒ the loop came out wide and flat). ᵹ.sc the same at the small
+    caps' height and o.sc's weights (`("ᵹ.sc", "enlarge", "ᵹ", ("o",
+    "o.sc", -20, 1040))`): the Italic had drafted one from Ᵹ that the
+    Regular lacked (test_styles_agree).
+  - The Bold and the Bold Italic make both of their own ʒ, lighter and
+    their loop's top left rounder (BOLD_RECIPES, ITALIC_BOLD_RECIPES: side
+    0.78, arch 1.05, shoulder handles 0.5/0.55), the counter's arch begun
+    70 further right (its top left had turned square: handles 9 and 160 in
+    the Bold's ᵹ.sc) and leaving the bowl's side along it for 60 units
+    (insular_g's `tangent`: no bump at the join); the Italic builds them on
+    its own ʒ, not Old Standard's ᵹ Ᵹ (OWN_RECIPE: its loop a hairline).
+  - Kerning: none, as ʒ (no pairs, no group); kern_clear: ¿ before ᵹ Ᵹ.
+  - Lists: as candidates, Ᵹ's bottom -16 (the loop's overshoot) and one
+    stroke 1.14 of the capitals'; the italics' slant 17.3 (the loop
+    leaning past the stems, as ʒ's) and stroke, zone and kink lines; ᵹ.sc
+    stroke 1.12 and top +3 in the Regular; curvature jumps (short handles
+    where enlarging stretched the italics' small cap, at ʒ's own nodes) in
+    the Bold and the Bold Italic.
+  - Shaping: 0 of 3,830,089 existing strings changed in any style.
+
 2026-12-20 Phase 11: ᴤ (voiced laryngeal spirant)
   - Approved proof: `proofs/2026-12/p11-s-laryngeal-2026-12-20.pdf` (ʔ ᴤ S
     ʕ in the four styles, then in text at three sizes); the options in

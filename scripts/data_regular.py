@@ -1021,7 +1021,7 @@ RECIPES = [
     ("ᴻ", "superior", "uni0418", None),
     # Phase 11 (2026-12-18): Phonetic Extensions derived singles (U+1D00-1D7F,
     # plus ⱻ U+2C7B; 5 deferred (ᴕ ᴯ ᴽ since added on Ȣ Ƀ, ᵫ below, ᴤ 2026-12-20):
-    # ᴥ ᵜ ᵹ new drawing, ᵺ)
+    # ᴥ ᵜ new drawing, ᵺ; ᵹ 2026-12-21)
     ("ᴂ", "turn", "ae", "x"),
     ("ᴈ", "turn", "ɛ", "x"),
     ("ᴉ", "turn", "i", "x"),
@@ -1030,6 +1030,13 @@ RECIPES = [
     ("ⱻ", "turn", "ᴇ", "x"),
     # ᴤ (2026-12-20): two of ʔ's heads joined by a short stem, the lower turned 180° (Charis, Noto Serif)
     ("ᴤ", "head_turned", "ʔ", (904, 40)),
+    # ᵹ (2026-12-21): ʒ without its ball, the bowl closed in a loop arching under ʒ's point (Noto Serif)
+    ("ᵹ", "insular", "ʒ", None),
+    # Ᵹ (2026-12-21): ᵹ enlarged to O's weights, its loop on the baseline and its bar at the cap
+    # height, as Charis and Noto Serif (not Ʒ's descent; fontbakery case_mapping)
+    ("Ᵹ", "enlarge", "ᵹ", ("o", "O", -16, 1434)),
+    # ᵹ.sc: as Ᵹ at the small caps' height and o.sc's weights (the Italic drafted one from Ᵹ)
+    ("ᵹ.sc", "enlarge", "ᵹ", ("o", "o.sc", -20, 1040)),
     ("ᴑ", "sideways", "o", "x"),
     ("ᴒ", "sideways", "ɔ", "x"),
     ("ᴓ", "sideways", "oslash", "x"),

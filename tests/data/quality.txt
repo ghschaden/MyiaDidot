@@ -201,6 +201,8 @@ uni1D5B step 3                   # candidate phase 11 modifier letters (59, 2026
 uni1D65 step 3                   # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 432,-15 66 units aside; 547,-15 60 units aside; 91,-15 69 units aside
 uni1D6B stroke 1                 # candidate ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): lc 331
 uni1D74 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 140 against 164 (0.85, lighter)
+uni1D79.sc stroke 1              # candidate ᵹ Ᵹ ᵹ.sc (insular g) added: sc 219 against 196 (1.12, darker)
+uni1D79.sc zone 1                # candidate ᵹ Ᵹ ᵹ.sc (insular g) added: top +3 from 1040
 uni1D7C stroke 1                 # candidate Phase 11 phonetic ext singles: lc 138 against 164 (0.84, lighter)
 uni1D7F kink 1                   # candidate Phase 11 phonetic ext singles: 173,730 5.0 degrees
 uni1D80 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 728,-208 2.2 degrees
@@ -252,6 +254,8 @@ uni2C6D step 1                   # designed reviewed 2026-12-15 by the designer,
 uni2C72 smooth 1                 # designed 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 1882,1260 2.1 degrees
 uni2C7B smooth 2                 # candidate Phase 11 phonetic ext singles: 239,109 2.0 degrees; 387,335 2.2 degrees
 uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 138 against 164 (0.84, lighter)
+uniA77D stroke 1                 # candidate ᵹ Ᵹ (insular g) added: uc 265 against 231 (1.14, darker)
+uniA77D zone 1                   # candidate ᵹ Ᵹ (insular g) added: bottom -16 from 0
 uniA78C stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 112 against 164 (0.68, lighter)
 uniA78C.sc stroke 1              # designed (as its base uniA78C) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 105 against 176 (0.60, lighter)
 uniA7CB kink 2                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 722,-28 2.4 degrees; 321,1276 2.2 degrees
