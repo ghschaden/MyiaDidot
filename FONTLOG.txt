@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-21 Phase 11: kerning groups of the new letters reviewed
+  - The open item "Kerning for newly created letters" closed. Each Phase 11
+    letter (183, with their small caps) set against its base's groups,
+    side by side, and scripts/quality/kern_coverage.py's report of
+    ungrouped sides alike a kerned group.
+  - Joined: ᶃ (U+1D83) on the left, g's group (ALIKE g; shape score 0, its
+    hook on the right). Clear in the four styles (kern_groups: 0 guarded).
+  - Left out, as their bases: Ƶ ƶ Ⱬ ⱬ (Z z unkerned but for one clearance
+    pair), Ⱨ ⱨ (H h in no group), Ɇ's right side (E in none), Ƨ ƨ (S's
+    group is its right side, mirrored to Ƨ's left), Ȣ ȣ ƻ Ᵹ ᵹ (no base).
+    Ɏ kept out of Y's groups as decided at its batch: unkerned it stands
+    in the references' range, and with Y's kerning it was 0.04-0.18 tighter
+    than them (guarding adds nothing: its least gap is 67 units, Y's own).
+  - The IPA letters and phonetic small capitals (𝼀-𝼞, ᴀ-ᴫ, ʣ-ʯ, ᶀ-ᶚ ...)
+    stay in no group, as the earlier ones (ɢ ʀ ʙ ɪ); kern_coverage still
+    lists their alike sides, mostly against Cyrillic groups, for review.
+  - Shaping: 78 strings changed in the Regular, Italic and Bold, 68 in the
+    Bold Italic, all with ᶃ after F P T U V W Y ſ ƒ (g's pairs).
+
 2026-12-21 Phase 11: Ƶ ƶ ƻ Ƨ ƨ (stroked letters and tone two)
   - Approved proof: `proofs/2026-12/p11-latin-stroked-tone-2026-12-21.pdf`
     (the four styles beside Charis SIL and Libertinus, small caps and

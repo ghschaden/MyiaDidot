@@ -99,6 +99,7 @@ ALIKE = {
     "uni027E": ("r", None),  # ɾ
     "uni023D": ("L", None),  # Ƚ
     "uni2C60": ("L", None),  # Ⱡ (2026-12-21)
+    "uni1D83": (None, "g"),  # ᶃ (2026-12-21)
     "uni2C62": ("L", None),  # Ɫ
     "uniA7AD": ("L", None),  # Ɬ
     "uni01AC": ("T", None),  # Ƭ
