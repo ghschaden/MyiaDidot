@@ -59,3 +59,18 @@ def test_latin_pairs(otf_path, ufo_path):
                      f"if intended: update_test_data.py --latin): {new}")
     assert not worse, f"Latin pairs further off than listed: {worse}"
     assert not fixed, f"Latin pairs now in range, remove from the list: {fixed}"
+
+
+def test_quotes_and_hyphens(otf_path, ufo_path):
+    """Capitals beside quotes and hyphens stand as in the references
+    (scripts/quality/sign_pairs.py); letters' measure does not see them."""
+    sys.path.insert(0, str(ROOT / "scripts" / "quality"))
+    import sign_pairs
+
+    try:
+        found = sign_pairs.outside(Path(ufo_path).stem.split("-", 1)[-1], otf_path)
+    except FileNotFoundError:
+        if os.environ.get("MYIA_REQUIRE_REFERENCES") == "1":
+            pytest.fail("required references missing; provision pinned inputs first")
+        pytest.skip("references missing (build/refs/, scripts/quality/fetch_refs.py)")
+    assert not found, f"thousandths of the em outside the references' range (+ loose): {found}"

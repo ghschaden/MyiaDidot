@@ -79,7 +79,7 @@ SUPERIOR_FIGURES = {f + "superior" for f in (
 MARKS = ("exclam", "question")
 ROW_MARGIN = 20  # rows 10 units apart may miss ink between them: two rows either way
 STEP = 2
-LIMIT = 600  # no pair needs more: a sign that something else is wrong
+LIMIT = 800  # no pair needs more: a sign that something else is wrong (ʐ ɲ in the Bold 610 or so: ʐ stands 440 past its advance)
 KEY = "org.myiadidot.kernCleared"
 GUARD_KEY = "org.myiadidot.kernGuarded"  # {letter: [side, ...]}, by kern_groups.py
 GUARD = MIN_GAP  # units of white a guarded letter keeps (kern_groups' measure)
@@ -223,6 +223,20 @@ def sign_entries(font):
 def entries(font):
     """PAIRS and sign_entries() (kept as one list for callers expecting both)."""
     return list(dict.fromkeys(list(PAIRS) + sign_entries(font)))
+
+
+# the letters of a transcription: the IPA's own, and the plain and extended
+# Latin and Greek ones it takes
+TRANSCRIPTION = {*"abcdefghijklmnopqrstuvwxyzæçðøħŋœβθχⱱ", *map(chr, range(0x250, 0x2A9))}
+
+
+def transcription_entries(font):
+    """(left, right) for every two letters of a transcription (ʈʂ, ɳj), and so
+    of plain text (the italics' y f, g f): hooks and tails that overhang their
+    advance (data_regular.SPACING) run into the next letter's. Not after f:
+    its hook rides over the ascender beside it (short_f_entries)."""
+    letters = [g.name for g in font if g.unicode and chr(g.unicode) in TRANSCRIPTION]
+    return [(a, b) for a in letters if a not in F_FAMILY for b in letters]
 
 
 def script(c):
@@ -557,6 +571,7 @@ FAMILIES = (
     ("ascenders", ascender_entries, ASCENDER_CLEAR, "above"),
     ("accents", accent_entries, ACCENT_CLEAR, "above"),
     ("short_f", short_f_entries, ACCENT_CLEAR, "above"),
+    ("transcription", transcription_entries, clearance, "across"),
 )
 
 

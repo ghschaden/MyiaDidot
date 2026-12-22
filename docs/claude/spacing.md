@@ -116,6 +116,30 @@ Moved from CLAUDE.md (its ground rules apply).
   data_italic.py ITALIC_SIDEBEARINGS and ITALIC_KERNING; one-off sidebearing
   changes with respace.sidebearings() (it carries composites along).
 
+## Quotes and hyphens beside capitals (2026-12-22)
+
+A hyphen or a quote faces a capital in too few rows for the share below,
+and the collision sweep finds only signs too near: `T-`, `-T` (all styles)
+and the italics' `A”` stood looser than every reference, unseen.
+`scripts/quality/sign_pairs.py STYLE OTF` measures them (the white between
+the two inks' extremes, less that of H beside the sign);
+`test_quotes_and_hyphens` holds them in the references' range. The
+hyphens have groups (public.kern1/2.hyphen: hyphen, U+2010, U+2011). The
+values are the references' median, the two uprights together and the two
+italics together (the Regular's scaled into the Bold; ITALIC_KERNING, its
+hyphens after a capital scaled into the Bold Italic; ITALIC_BOLD_KERNING for the rest,
+which italic_kerning computes anew); `-T` `-V` `-W` moved off it to where the share is in range too:
+tighter in the Regular, looser in the Italic. Not kerned: dashes and `T:` (the references are divided), Greek and
+Cyrillic capitals beside a hyphen (theirs mostly are not).
+
+## Letters of a transcription kept apart (2026-12-22)
+
+The hooks and tails that overhang their advance (data_regular.SPACING) ran
+into the next letter: ʈʂ ɳj ʝj, and in the italics y f, g f, q f.
+kern_clear's family "transcription" takes every two letters of
+TRANSCRIPTION (the plain ones and the IPA's), except after f, and keeps
+CLEAR between them; `test_transcription_letters_clear` holds it.
+
 ## The italics' Latin kerning (TODO.md F2 / phase 3)
 
 State 2026-11-12: in the generators. make_italic.py and make_bold.py (the

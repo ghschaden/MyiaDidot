@@ -1747,12 +1747,14 @@ def rederive(source, font, italic, whole, base_o_strokes=None):
                 # ɗ ɚ ɝ ʔ: the Italic's own constructions, from the Bold Italic's glyphs
                 own_built = build_own(up, ch, op, base, band, tmp, resolve)
             new = up[tmp] if italic and own_built else derive.build(up, ch, op, base, band, tmp)
-        except Exception as e:  # noqa: BLE001 (a recipe that does not run on the Bold: left whole)
-            whole[name] = f"{op}: emboldened whole, its recipe fails on the Bold ({type(e).__name__})"
+        except Exception as e:
             import finalization
 
-            if finalization.SKIPPED is not None:  # (--only: a glyph the recipe reads is not held: say so)
-                finalization.SKIPPED.append(f"rederive {name}: {type(e).__name__} {e}")
+            if finalization.SKIPPED is None:  # a whole run: a recipe that fails is a mistake to mend
+                raise RuntimeError(f"rederive {name} ({ch}, {op}): its recipe fails on the bold") from e
+            # --only: a glyph the recipe reads is not held: left whole, and said
+            whole[name] = f"{op}: emboldened whole, its recipe fails on the Bold ({type(e).__name__})"
+            finalization.SKIPPED.append(f"rederive {name}: {type(e).__name__} {e}")
             continue
         finally:
             up.glyphOrder = order
@@ -1838,6 +1840,202 @@ def ends_with(source, name, base):
     return len(at) == 1 and source[name].width == source[base].width + at[0]
 
 
+def marks_of(regular):
+    """(marks, centre): the accents and marks of the source, and where each
+    attaches (its x), which the offsets of composites follow."""
+    marks = {g.name for g in regular if mark_like(g)}
+    # the paragraphos ⸏ ⸐ ⸑, rules under a line: a mark's weight and
+    # advance, though they have one (fontbakery: base_has_width)
+    marks |= {g.name for g in regular if g.unicode in (0x2E0F, 0x2E10, 0x2E11)}
+    # a modifier symbol that is another sign as it is (꞉, the colon): that
+    # sign, emboldened and widened with it, not an accent keeping its width
+    marks -= {g.name for g in regular if g.name in marks and g.width and not g.contours
+              and len(g.components) == 1 and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)
+              and unicodedata.category(chr(g.unicode or 0x2C)) == "Sk"
+              and not mark_like(regular[g.components[0].baseGlyph])}
+    # what a combining mark is made of is an accent too (the spacing
+    # ypogegrammeni ͺ is a modifier letter, but uni0345 is built on it)
+    for g in regular:
+        if g.width == 0 and len(g.components) == 1 and not g.contours:
+            marks.add(g.components[0].baseGlyph)
+    # where each mark attaches: its own _ anchor, else the convention's 440
+    # (spacing accents) or -440 (combining marks); offsets then move as the
+    # anchors do, so a precomposed letter matches mark positioning
+    centre = {}
+    for name in marks:
+        own = [a.x for a in regular[name].anchors if a.name.startswith("_")]
+        centre[name] = own[0] if own else (440 if regular[name].width else -440)
+    # a spacing accent attaches where the combining mark made of it does
+    # (that mark's anchor, 880 to the right): the Greek ones are not at 440
+    for g in regular:
+        if g.width == 0 and len(g.components) == 1 and not g.contours:
+            c = g.components[0]
+            own = [a.x for a in g.anchors if a.name.startswith("_")]
+            if own and c.baseGlyph in marks and round(c.transformation[4]) == -880:
+                centre[c.baseGlyph] = own[0] + 880
+    return marks, centre
+
+
+def widen_aliases(font, regular, kept):
+    """The aliases of the drawn letters at their width, with their anchors."""
+    # pure single-component aliases of kept bases (uni0435 -> e) inherit
+    # their base's width and matching anchors before composites (uni0450,
+    # uni0451) are rebuilt from them
+    for g in font:
+        if (g.name not in kept and not g.contours and len(g.components) == 1
+                and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)
+                and g.components[0].baseGlyph in kept and g.components[0].baseGlyph in font):
+            base = g.components[0].baseGlyph
+            g.width = font[base].width
+            base_anchors = {a.name: (a.x, a.y) for a in font[base].anchors}
+            reg_base = {a.name: (a.x, a.y) for a in regular[base].anchors} if base in regular else {}
+            reg_own = {a.name: (a.x, a.y) for a in regular[g.name].anchors} if g.name in regular else {}
+            for a in g.anchors:
+                if a.name in base_anchors and reg_own.get(a.name) == reg_base.get(a.name):
+                    a.x, a.y = base_anchors[a.name]
+
+
+def name_style(font, italic):
+    """The style's names and weight class."""
+    info = font.info
+    info.styleName = "Bold Italic" if italic else "Bold"
+    info.styleMapStyleName = "bold italic" if italic else "bold"
+    info.openTypeOS2WeightClass = 700
+    info.postscriptFontName = "MyiaDidot-BoldItalic" if italic else "MyiaDidot-Bold"
+    info.postscriptFullName = "Myia Didot Bold Italic" if italic else "Myia Didot Bold"
+    # USE_TYPO_METRICS (bit 7) kept, as in the Regular: without it Word spaces
+    # the Bold's lines by the win metrics, 11% looser; ufo2ft sets the
+    # bold, italic and regular bits from styleMapStyleName
+    info.openTypeOS2Selection = list(info.openTypeOS2Selection or [])
+
+
+def rebuild_accented(font, rule_made, kept):
+    """The composites of the anchor rules made again from this style's anchors,
+    and the letters drawn with their accent. Returns how many of each."""
+    bold_builder = Builder(font)
+    rebuilt = 0
+    for name in sorted((rule_made & set(font.keys())) - set(kept)):  # (--only: what is read)
+        g = font[name]
+        r = bold_builder.recipe(g.unicode)
+        r.name = name
+        lib = dict(g.lib)
+        del font[name]
+        bold_builder.write(r)
+        font[name].lib.update(lib)
+        rebuilt += 1
+    # letters drawn with their accent in one outline (Ť, Ǫ): in the Bold their
+    # accent would be thickened like a letter; made from base and mark like
+    # the decomposed text, unless the Regular already renders them apart
+    exceptions = {line.split()[0] for line in (ROOT / "tests/data/nfd-exceptions.txt").read_text().splitlines()
+                  if line.startswith("U+")}
+    outlined = 0
+    for g in list(font):
+        if g.unicode is None or not g.contours or g.components or f"U+{g.unicode:04X}" in exceptions:
+            continue
+        if g.name in SPECIAL or g.name in kept:  # upstream's deliberate designs (Ǻ), ours (drawn.py)
+            continue
+        if len(unicodedata.normalize("NFD", chr(g.unicode))) < 2:
+            continue
+        try:
+            r = bold_builder.recipe(g.unicode)
+        except ValueError:
+            continue
+        r.name, lib = g.name, dict(g.lib)
+        del font[g.name]
+        bold_builder.write(r)
+        font[r.name].lib.update(lib)
+        outlined += 1
+    return rebuilt, outlined
+
+
+def carry_drawn_widths(font, regular, kept, marks):
+    """The drawn letters at their saved width and place, and what is made of them."""
+    # a drawn base whose saved sidebearings differ from the spaced outline
+    # (e.g. a hand-set advance on Bold Italic e) carries that delta to its
+    # single-base composites and aliases (NFC/NFD and alias widths agree)
+    kept_delta = {}
+    for name, kg in kept.items():
+        if name not in font or not font[name].contours:
+            continue
+        fg = font[name]
+        dw = kg.width - fg.width
+        kb, fb = kg.getBounds(None), fg.getBounds(None)
+        dx = round(kb.xMin - fb.xMin) if kb and fb else 0
+        if dw or dx:
+            kept_delta[name] = (dx, dw)
+    if kept_delta:
+        dep_marks = marks | {"caroncommaaccent", "uni02BB"}
+        dep_base = {n: n for n in kept_delta}
+        grown = True
+        while grown:
+            grown = False
+            for g in font:
+                if g.name in dep_base or g.name in kept or g.name.endswith(".tf") or g.contours or not g.components:
+                    continue
+                non_marks = [c.baseGlyph for c in g.components if c.baseGlyph not in dep_marks]
+                if len(non_marks) == 1 and non_marks[0] in dep_base:
+                    dep_base[g.name] = dep_base[non_marks[0]]
+                    grown = True
+        # Every drawn glyph whose saved width/LSB differs from the generated
+        # outline must stand at its saved width/LSB before case_forms,
+        # italic_kerning, kern_clear, and finalize's derived ligatures run.
+        for name, (dx, dw) in kept_delta.items():
+            if dx:
+                font[name].move((dx, 0))
+            font[name].width += dw
+        for n, b in dep_base.items():
+            if n == b:
+                continue
+            dx, dw = kept_delta[b]
+            g = font[n]
+            parent = next(c.baseGlyph for c in g.components if c.baseGlyph not in dep_marks)
+            if n in regular and b in regular and regular[n].width == regular[b].width:
+                # as wide as its base in the source, as wide as it here: the
+                # composite may not have been fitted on the base as restored
+                # (spaced to its ink: Bold η, its ball drawn 45 in, 2026-12-06)
+                g.width = font[b].width
+            elif ends_with(regular, n, parent):
+                # its letter set off for a mark before it, ending where the
+                # letter ends in the source: so here, on the letter as restored
+                # (Bold Italic Έ on Ε on E, 2026-12-12: made on the generated
+                # E, its ink 4 units wider than the drawn E's)
+                g.width = font[parent].width + next(
+                    c.transformation[4] for c in g.components if c.baseGlyph == parent)
+            else:
+                g.width += dw
+            if dx:
+                for c in g.components:
+                    if c.baseGlyph in dep_marks:
+                        xx, xy, yx, yy, cx, cy = c.transformation
+                        c.transformation = (xx, xy, yx, yy, cx + dx, cy)
+                for a in g.anchors:
+                    a.x += dx
+        # Multi-base composites outside dep_base (e.g. semicolon/uni037E
+        # combining period and drawn comma) keep their drawn component's ink
+        # aligned with its partner; skip .tf figures and repeated-base glyphs.
+        for g in font:
+            if g.name in dep_base or g.name in kept or g.name.endswith(".tf") or not g.components:
+                continue
+            bases = {c.baseGlyph for c in g.components if c.baseGlyph not in dep_marks}
+            if len(bases) <= 1:
+                continue
+            for c in g.components:
+                if c.baseGlyph in kept_delta and kept_delta[c.baseGlyph][0]:
+                    xx, xy, yx, yy, cx, cy = c.transformation
+                    c.transformation = (xx, xy, yx, yy, cx - kept_delta[c.baseGlyph][0], cy)
+
+
+def place_livonian(font, kept):
+    """Livonian D with comma below, on this style's final D and d."""
+    for _name, _base in (("uni1E10.loclLIV", "D"), ("uni1E11.loclLIV", "d"), ("uni1E11.loclLIV.sc", "d.sc")):
+        if _name in font and _base in font and "commaaccent" in font and _name not in kept:
+            _bg, _g = font[_base], font[_name]
+            _bx = next(a.x for a in _bg.anchors if a.name == "Bottom")
+            _g.width = _bg.width
+            for _c in _g.components:
+                _c.transformation = (1, 0, 0, 1, 0 if _c.baseGlyph == _base else _bx - 440, 0)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("regular", nargs="?", default=str(ROOT / "sources/MyiaDidot-Regular.ufo"))
@@ -1893,37 +2091,7 @@ def main():
     rounder_ones = ITALIC_BOLD_ROUNDER if italic else BOLD_ROUNDER
     fit_as_is = ITALIC_BOLD_FIT_AS_IS if italic else BOLD_FIT_AS_IS
     up, down = (1, 0, -SLANT, 1, 0, 0), (1, 0, SLANT, 1, 0, 0)  # deslant, slant again
-    marks = {g.name for g in regular if mark_like(g)}
-    # the paragraphos ⸏ ⸐ ⸑, rules under a line: a mark's weight and
-    # advance, though they have one (fontbakery: base_has_width)
-    marks |= {g.name for g in regular if g.unicode in (0x2E0F, 0x2E10, 0x2E11)}
-    # a modifier symbol that is another sign as it is (꞉, the colon): that
-    # sign, emboldened and widened with it, not an accent keeping its width
-    marks -= {g.name for g in regular if g.name in marks and g.width and not g.contours
-              and len(g.components) == 1 and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)
-              and unicodedata.category(chr(g.unicode or 0x2C)) == "Sk"
-              and not mark_like(regular[g.components[0].baseGlyph])}
-    # what a combining mark is made of is an accent too (the spacing
-    # ypogegrammeni ͺ is a modifier letter, but uni0345 is built on it)
-    for g in regular:
-        if g.width == 0 and len(g.components) == 1 and not g.contours:
-            marks.add(g.components[0].baseGlyph)
-    # where each mark attaches: its own _ anchor, else the convention's 440
-    # (spacing accents) or -440 (combining marks); offsets then move as the
-    # anchors do, so a precomposed letter matches mark positioning
-    centre = {}
-    for name in marks:
-        own = [a.x for a in regular[name].anchors if a.name.startswith("_")]
-        centre[name] = own[0] if own else (440 if regular[name].width else -440)
-    # a spacing accent attaches where the combining mark made of it does
-    # (that mark's anchor, 880 to the right): the Greek ones are not at 440
-    for g in regular:
-        if g.width == 0 and len(g.components) == 1 and not g.contours:
-            c = g.components[0]
-            own = [a.x for a in g.anchors if a.name.startswith("_")]
-            if own and c.baseGlyph in marks and round(c.transformation[4]) == -880:
-                centre[c.baseGlyph] = own[0] + 880
-
+    marks, centre = marks_of(regular)
     # the composites the anchor rules make as they are: rebuilt in the Bold
     builder = Builder(regular)
     rule_made = set()
@@ -2242,21 +2410,7 @@ def main():
     followed += attached_small(regular, font, italic)
     followed += rederive(regular, font, italic, whole, base_o_strokes=base_o_strokes)
     restore(kept, font, spaced=True)
-    # pure single-component aliases of kept bases (uni0435 -> e) inherit
-    # their base's width and matching anchors before composites (uni0450,
-    # uni0451) are rebuilt from them
-    for g in font:
-        if (g.name not in kept and not g.contours and len(g.components) == 1
-                and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)
-                and g.components[0].baseGlyph in kept and g.components[0].baseGlyph in font):
-            base = g.components[0].baseGlyph
-            g.width = font[base].width
-            base_anchors = {a.name: (a.x, a.y) for a in font[base].anchors}
-            reg_base = {a.name: (a.x, a.y) for a in regular[base].anchors} if base in regular else {}
-            reg_own = {a.name: (a.x, a.y) for a in regular[g.name].anchors} if g.name in regular else {}
-            for a in g.anchors:
-                if a.name in base_anchors and reg_own.get(a.name) == reg_base.get(a.name):
-                    a.x, a.y = base_anchors[a.name]
+    widen_aliases(font, regular, kept)
     if italic:
         # the joins the Italic faired, faired again (emboldened whole or
         # made again by the recipe)
@@ -2283,16 +2437,7 @@ def main():
         lambda m: f"<{round(int(m[1]) * KX)} {m[2]} {round(int(m[3]) * KX)} {m[4]}>",
         font.features.text)
 
-    info = font.info
-    info.styleName = "Bold Italic" if italic else "Bold"
-    info.styleMapStyleName = "bold italic" if italic else "bold"
-    info.openTypeOS2WeightClass = 700
-    info.postscriptFontName = "MyiaDidot-BoldItalic" if italic else "MyiaDidot-Bold"
-    info.postscriptFullName = "Myia Didot Bold Italic" if italic else "Myia Didot Bold"
-    # USE_TYPO_METRICS (bit 7) kept, as in the Regular: without it Word spaces
-    # the Bold's lines by the win metrics, 11% looser; ufo2ft sets the
-    # bold, italic and regular bits from styleMapStyleName
-    info.openTypeOS2Selection = list(info.openTypeOS2Selection or [])
+    name_style(font, italic)
 
     # the dots round again, as the source style's (emboldening widens them
     # three times as much as it heightens them); before y's dot below is
@@ -2302,39 +2447,7 @@ def main():
     round_dots(font)
     log = []
     stack_anchors(font, log)
-    bold_builder = Builder(font)
-    rebuilt = 0
-    for name in sorted((rule_made & set(font.keys())) - set(kept)):  # (--only: what is read)
-        g = font[name]
-        r = bold_builder.recipe(g.unicode)
-        r.name = name
-        lib = dict(g.lib)
-        del font[name]
-        bold_builder.write(r)
-        font[name].lib.update(lib)
-        rebuilt += 1
-    # letters drawn with their accent in one outline (Ť, Ǫ): in the Bold their
-    # accent would be thickened like a letter; made from base and mark like
-    # the decomposed text, unless the Regular already renders them apart
-    exceptions = {line.split()[0] for line in (ROOT / "tests/data/nfd-exceptions.txt").read_text().splitlines()
-                  if line.startswith("U+")}
-    outlined = 0
-    for g in list(font):
-        if g.unicode is None or not g.contours or g.components or f"U+{g.unicode:04X}" in exceptions:
-            continue
-        if g.name in SPECIAL or g.name in kept:  # upstream's deliberate designs (Ǻ), ours (drawn.py)
-            continue
-        if len(unicodedata.normalize("NFD", chr(g.unicode))) < 2:
-            continue
-        try:
-            r = bold_builder.recipe(g.unicode)
-        except ValueError:
-            continue
-        r.name, lib = g.name, dict(g.lib)
-        del font[g.name]
-        bold_builder.write(r)
-        font[r.name].lib.update(lib)
-        outlined += 1
+    rebuilt, outlined = rebuild_accented(font, rule_made, kept)
     # what emboldening leaves: counters closed to pinholes, outlines crossing
     # themselves (glyph_lint)
     cleaned = fix(font)
@@ -2381,79 +2494,7 @@ def main():
     # stroke_out (e.g. uni01EE on uni01B7) still inherit extra's sidebearings.
     sidebearings(font, {n: v for n, v in stroke_out.items() if n in font})
     sidebearings(font, {n: v for n, v in extra.items() if n in font})  # (--only: what is read)
-    # a drawn base whose saved sidebearings differ from the spaced outline
-    # (e.g. a hand-set advance on Bold Italic e) carries that delta to its
-    # single-base composites and aliases (NFC/NFD and alias widths agree)
-    kept_delta = {}
-    for name, kg in kept.items():
-        if name not in font or not font[name].contours:
-            continue
-        fg = font[name]
-        dw = kg.width - fg.width
-        kb, fb = kg.getBounds(None), fg.getBounds(None)
-        dx = round(kb.xMin - fb.xMin) if kb and fb else 0
-        if dw or dx:
-            kept_delta[name] = (dx, dw)
-    if kept_delta:
-        dep_marks = marks | {"caroncommaaccent", "uni02BB"}
-        dep_base = {n: n for n in kept_delta}
-        grown = True
-        while grown:
-            grown = False
-            for g in font:
-                if g.name in dep_base or g.name in kept or g.name.endswith(".tf") or g.contours or not g.components:
-                    continue
-                non_marks = [c.baseGlyph for c in g.components if c.baseGlyph not in dep_marks]
-                if len(non_marks) == 1 and non_marks[0] in dep_base:
-                    dep_base[g.name] = dep_base[non_marks[0]]
-                    grown = True
-        # Every drawn glyph whose saved width/LSB differs from the generated
-        # outline must stand at its saved width/LSB before case_forms,
-        # italic_kerning, kern_clear, and finalize's derived ligatures run.
-        for name, (dx, dw) in kept_delta.items():
-            if dx:
-                font[name].move((dx, 0))
-            font[name].width += dw
-        for n, b in dep_base.items():
-            if n == b:
-                continue
-            dx, dw = kept_delta[b]
-            g = font[n]
-            parent = next(c.baseGlyph for c in g.components if c.baseGlyph not in dep_marks)
-            if n in regular and b in regular and regular[n].width == regular[b].width:
-                # as wide as its base in the source, as wide as it here: the
-                # composite may not have been fitted on the base as restored
-                # (spaced to its ink: Bold η, its ball drawn 45 in, 2026-12-06)
-                g.width = font[b].width
-            elif ends_with(regular, n, parent):
-                # its letter set off for a mark before it, ending where the
-                # letter ends in the source: so here, on the letter as restored
-                # (Bold Italic Έ on Ε on E, 2026-12-12: made on the generated
-                # E, its ink 4 units wider than the drawn E's)
-                g.width = font[parent].width + next(
-                    c.transformation[4] for c in g.components if c.baseGlyph == parent)
-            else:
-                g.width += dw
-            if dx:
-                for c in g.components:
-                    if c.baseGlyph in dep_marks:
-                        xx, xy, yx, yy, cx, cy = c.transformation
-                        c.transformation = (xx, xy, yx, yy, cx + dx, cy)
-                for a in g.anchors:
-                    a.x += dx
-        # Multi-base composites outside dep_base (e.g. semicolon/uni037E
-        # combining period and drawn comma) keep their drawn component's ink
-        # aligned with its partner; skip .tf figures and repeated-base glyphs.
-        for g in font:
-            if g.name in dep_base or g.name in kept or g.name.endswith(".tf") or not g.components:
-                continue
-            bases = {c.baseGlyph for c in g.components if c.baseGlyph not in dep_marks}
-            if len(bases) <= 1:
-                continue
-            for c in g.components:
-                if c.baseGlyph in kept_delta and kept_delta[c.baseGlyph][0]:
-                    xx, xy, yx, yy, cx, cy = c.transformation
-                    c.transformation = (xx, xy, yx, yy, cx - kept_delta[c.baseGlyph][0], cy)
+    carry_drawn_widths(font, regular, kept, marks)
     done = regular.lib.get(CUT_KEY, {"cut": 0, "greekLower": 0})
     font.lib[CUT_KEY] = {"cut": round(done["cut"] * KX) + cut,
                          "greekLower": round(done["greekLower"] * KX) + greek_cut}
@@ -2496,13 +2537,7 @@ def main():
     if not only_ctx:  # (--only: the kerning stays the target's, said in the run's output)
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
-    for _name, _base in (("uni1E10.loclLIV", "D"), ("uni1E11.loclLIV", "d"), ("uni1E11.loclLIV.sc", "d.sc")):
-        if _name in font and _base in font and "commaaccent" in font and _name not in kept:
-            _bg, _g = font[_base], font[_name]
-            _bx = next(a.x for a in _bg.anchors if a.name == "Bottom")
-            _g.width = _bg.width
-            for _c in _g.components:
-                _c.transformation = (1, 0, 0, 1, 0 if _c.baseGlyph == _base else _bx - 440, 0)
+    place_livonian(font, kept)
     write(font, Path(args.bold), separate_stacks=True, kept=kept)
     if parted:
         print("  serifs kept apart:", " ".join(parted))

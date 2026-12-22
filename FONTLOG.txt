@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Quality review: quotes, hyphens and transcription letters kerned
+  - From a review of the whole font and its code. Waiting for the
+    designer's eye; the proof is build/proofs/review-2026-12-22.pdf.
+  - Quotes and hyphens beside capitals: "T-", "-T" (all styles), the
+    italics' "V-", "-Y" and A before a closing quote stood looser than
+    every reference font. T V W Y beside a hyphen and A inside quotes
+    kerned inside the references' range (docs/claude/spacing.md); new groups
+    public.kern1/2.hyphen. New measure scripts/quality/sign_pairs.py, new
+    test test_quotes_and_hyphens.
+  - Letters of a transcription (the plain ones and the IPA's) kept from
+    running into each other: kern_clear's family "transcription", 276
+    pairs loosened in the Regular, among them two retroflex letters in a
+    row, and in the italics q f, y f, g f, j f; new test
+    test_transcription_letters_clear. kern_clear.LIMIT 600 -> 800: the
+    Bold's retroflex z before the palatal n needs 618.
+  - make_bold: a recipe that fails now stops a whole run instead of
+    silently emboldening the glyph whole; main() cut into named steps
+    (the Bold and Bold Italic came out as generated before and after).
+    quality/pairs.py: the corpus found beside the repository, not at one
+    machine's path. Version 0.901.
+
 2026-12-21 Phase 11: Ƌ ƌ ƍ Ƽ ƽ (D with topbar, turned delta, tone five)
   - Approved proof: `proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf`
     (the four styles beside Charis SIL and Libertinus, small caps and

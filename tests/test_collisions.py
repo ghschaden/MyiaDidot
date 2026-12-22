@@ -119,13 +119,21 @@ def test_lists_named_as_the_styles():
 def test_kern_clear_families_table_shared():
     """spacing.md point 8: kern_clear.FAMILIES is read by both clear() and collisions.py."""
     names = [name for name, *_ in kern_clear.FAMILIES]
-    assert names == ["pairs", "signs", "ascenders", "accents", "short_f"]
+    assert names == ["pairs", "signs", "ascenders", "accents", "short_f", "transcription"]
     font = ufoLib2.Font.open(REGULAR)
     assert collisions.swept_pairs(font) == collisions.swept_pairs(font, family="signs")
     asc_found, asc_n = collisions.sweep_family(font, family="ascenders")
     assert asc_n > 0
     bad = {(a, b) for a, b, _, _ in asc_found}
     assert not (set(ASCENDER_PAIRS) & bad)
+
+
+def test_transcription_letters_clear(ufo_path):
+    """No two letters of a transcription run into each other (ʈʂ, ɳj; the
+    italics' y f)."""
+    near, swept = collisions.sweep_family(ufoLib2.Font.open(ufo_path), family="transcription")
+    assert swept > 10000
+    assert not near, f"letters nearer than CLEAR (run scripts/kern_clear.py): {near[:40]}"
 
 
 # Capitals before ascenders (kern_clear.ascender_entries, Üb on the

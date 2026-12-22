@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "quality"))
 import italic_kerning as K  # noqa: E402
 from common import MYIA, TEXTS  # noqa: E402
 
-DEFAULT_CORPUS_DIR = Path("/home/gerhard/src/MyiaDidot-shapes/build/kerning-corpus/inventories")
+DEFAULT_CORPUS_DIR = ROOT.parent / "MyiaDidot-shapes/build/kerning-corpus/inventories"
 
 
 def corpus_pairs(top=300):
@@ -50,7 +50,7 @@ def astra_corpus_pairs(corpus_dir=DEFAULT_CORPUS_DIR, per_lang=80):
     """Top frequent Latin pairs from Astra's 15-language UD corpus inventories."""
     out = set()
     if not corpus_dir.exists():
-        return []
+        raise SystemExit(f"no corpus inventories in {corpus_dir} (--corpus-dir)")
     for path in sorted(corpus_dir.glob("*.characters.json")):
         lang = path.stem.split(".")[0]
         if lang in ("el", "el-polytonic", "ru", "sr-Cyrl"):

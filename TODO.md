@@ -23,6 +23,16 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
 - [ ] Line-by-line check of the `README.md` features table.
 - [ ] Periodic `make qa` and `make udhr` reruns as coverage grows (new findings only).
 
+## Left of the quality review (2026-12-22): the designer's decisions
+
+- [ ] Kerning of quotes, hyphens and transcription letters: review the proof (`build/proofs/review-2026-12-22.pdf`).
+- [ ] Bold `€` and Bold Italic `§` look light beside the figures: the proof's page 6 has a trial (thick strokes +48, +36); not applied.
+- [ ] `ʐ`: its hook stands far past its advance (Regular 186/1000 em; Charis 138, Libertinus 64), so the next hooked letter is pushed off by up to 618 units: a wider advance or a shorter hook?
+- [ ] Cyrillic `“А` is kerned -332 (Theano's), Latin `“A` now -97: bring in line? Cyrillic and Greek capitals beside a hyphen are not kerned.
+- [ ] Carets inside 30 ligatures (`f_b`, `T_h`, `longs_t` ...): anchors only, but they change accepted glyphs, so they need the acceptances renewed.
+- [ ] `make_bold`/`derive`: the style's settings as one object instead of globals; `make_italic.main` and `latin_ext_g_recipes` split when next changed.
+- [ ] Finished one-off scripts (`mend_*`, `regular_*` that nothing calls) into `scripts/archive/`.
+
 ## Optional glyph & recipe follow-ups
 
 - [ ] **Regular `ẞ` weight** (reflagged by the designer 2026-12-20): looks heavier than the text around it? Measures match `B` (stem 208, lower bowl 224 against 232, hairlines 46–57 against 52–60, ink/box 0.384 against 0.395); `quality.txt` still has `uc 299 against 222 (1.35, darker)`, approved 2026-12-15 (which stroke it reads not traced). Judge on a text sheet at 10–18 pt beside `B S H`.
