@@ -1573,6 +1573,161 @@ def hwair_recipes(style):
     }
 
 
+# Ȝ ȝ Ƿ ƿ ⱷ ⱸ and the small caps ȝ ƿ (2026-12-22, the designer: proofs/2026-12/
+# p11-latin-yogh-wynn-2026-12-22.pdf), one table per style. yogh: where 3 is cut on its
+# lower bowl, the tail's tip from 3's left edge, its depth and thickness;
+# wynn: where the bowl's thinning side meets the stem, its thickness there
+# (capital, small); notch: e cut where its end is this high, the cup's
+# width, its hairline and its bottom's thickness, how high it ends, the room
+# after it
+OLD_LETTERS = {
+    "Regular": {"yogh": (411, 60, -330, 46), "Ƿ": (90, 52), "ƿ": (-50, 48), "notch": (165, 310, 50, 62, 230, 70)},
+    "Italic": {"yogh": (500, 20, -330, 46), "Ƿ": (90, 54), "ƿ.sc": (66, 48), "ƿ": (-50, 48), "notch": (165, 290, 46, 58, 230, 30)},
+    "Bold": {"yogh": (411, 60, -330, 54), "Ƿ": (90, 60), "ƿ": (-50, 56), "notch": (175, 340, 60, 76, 240, 70)},
+    "BoldItalic": {"yogh": (520, 20, -330, 54), "Ƿ": (90, 62), "ƿ": (-50, 56), "notch": (175, 320, 58, 74, 240, 30)},
+}
+
+
+def _heading(up, base, y, side):
+    """dx per unit down of the last stroke's left (0) or right (1) edge at y"""
+    import derive
+
+    return (derive.stems_at(up, base, y - 0.5)[-1][side] - derive.stems_at(up, base, y + 8)[-1][side]) / 8.5
+
+
+def _sweep(start, lean, end, slope, a=0.55, b=0.5):
+    """the handles and end of a curve from start, heading down and `lean`
+    aside, to end at `slope`"""
+    (x0, y0), (x1, y1) = start, end
+    down, across = a * (y0 - y1), b * (x0 - x1)
+    return (x0 + lean * down, y0 - down), (x1 + across, y1 + slope * across), (x1, y1)
+
+
+def yogh(style, up):
+    """Ȝ: 3, as high as O, as far as its lower bowl's right side, from there a tail
+    thinning to the left under the line"""
+    import derive
+
+    y, tip, depth, t = OLD_LETTERS[style]["yogh"]
+    left = derive.ink_bounds(up, "three")[0]
+    xi, xo = derive.stems_at(up, "three", y)[-1]
+    x = left + tip
+    outer = _sweep((xo, y), _heading(up, "three", y, 1), (x, depth), 0.20, 0.41 if "Bold" in style else 0.46)
+    inner = _sweep((xi, y), _heading(up, "three", y, 0), (x, depth + t), 0.24)
+    tail = [(xi + 9, y + 9), (xo - 9, y + 9), (xo, y), outer, (x, depth + t), (inner[1], inner[0], (xi, y))]
+    k = round((derive.ink_bounds(up, "O")[3] - 4) / derive.ink_bounds(up, "three")[3], 4)
+    whole = (0, 0), (k, k, 0, 0)
+    return ("c", [], [("three", ((-BIG, y, BIG, BIG), (-BIG, -BIG, (left + xi) / 2, 605)), *whole), ("poly", tail, *whole)],
+            round(k * up["three"].width))
+
+
+def wynn(style, ch, base, foot, up):
+    """Ƿ ƿ: P (p) with its bowl run thinning down to the stem; Ƿ's foot as
+    deep as p's"""
+    import derive
+
+    meet, t = OLD_LETTERS[style][ch]
+    box = derive.ink_bounds(up, base)
+    k = {"P": 1, "p.sc": 0.725}.get(base)
+    italic = base == "p" and "Italic" in style
+    low = 300 * k if k else -300 if italic else meet - 60
+    l, r = derive.stems_at(up, base, low)[0]
+    # the bowl's right side, where it is furthest out
+    y = max(range(round(0.4 * box[3]), round(0.8 * box[3]), 4), key=lambda v: derive.stems_at(up, base, v)[-1][1])
+    xi, xo = derive.stems_at(up, base, y)[-1]
+    end = r - 12
+    slope, *bend = (0.5, 0.45, 0.4) if k else (0.3, 0.6, 0.55)  # the bowl's own curvature carried on
+    outer = _sweep((xo, y), _heading(up, base, y, 1), (end, meet), slope, *bend)
+    inner = _sweep((xi, y), _heading(up, base, y, 0), (end, meet + t), slope + 0.06, *bend)
+    bowl = [(xi + 9, y + 9), (xo - 9, y + 9), (xo, y), outer, (end, meet + t), (inner[1], inner[0], (xi, y))]
+    cuts = [(r, 90 * k if k else low, BIG, y)]
+    pieces = [("poly", bowl, *WHOLE)]
+    if italic:  # the stem's edge one line from above its foot to where the counter is furthest left
+        c, at = min((derive.stems_at(up, base, v)[0][1], v) for v in range(250, 500, 2))
+        cuts = [((c + xi) / 2, low, BIG, y)]
+        pieces = [("clear", [(r, low), (c, at), (BIG, at), (BIG, low)], *WHOLE),
+                  ("poly", [(l + 40, low), (r, low), (c, at), (l + 40, at)], *WHOLE), *pieces]
+    if foot:
+        at = 200 * k
+        cuts.append((-BIG, -BIG, BIG, at))
+        pieces += [(base, (-BIG, -BIG, BIG, at), (0, 0), (1, 1, 0, foot)),
+                   ("poly", [(l, at + 1), (r, at + 1), (r, at - 1 + foot), (l, at - 1 + foot)], *WHOLE)]
+    return ({"P": "c", "p": "x"}.get(base, "s"), cuts, pieces, up[base].width)
+
+
+def tailless_phi(up):
+    """ⱷ: φ from its left side over the top to its right, one curve under both bowls"""
+    import math
+
+    def round_from(p, handle, length):
+        d = math.dist(p, handle)
+        return tuple(round(a + (b - a) * length / d, 1) for a, b in zip(p, handle))
+
+    def segments(contour, start):
+        points = [*contour.points[start:], *contour.points[:start + 1]]
+        out, handles = [(points[0].x, points[0].y)], []
+        for p in points[1:]:
+            handles.append((p.x, p.y))
+            if p.type:
+                out.append(tuple(handles) if len(handles) == 3 else handles[-1])
+                handles = []
+        return out
+
+    body, counter = up["phi"].contours
+    nodes = [i for i, p in enumerate(body.points) if p.type]
+    ring = segments(body, min(nodes, key=lambda i: body.points[i].x))
+    ends = [q[-1] if isinstance(q[0], tuple) else q for q in ring]
+    right = max(range(len(ends)), key=lambda i: ends[i][0])
+    low = [e for e in ends if -60 < e[1] < 10]
+    mx, my = sum(e[0] for e in (min(low), max(low))) / 2, min(e[1] for e in low)
+    (lx, ly), (rx, ry) = ends[0], ends[right]
+    down, back = ring[right + 1][:2]
+    if ends[right + 1] == max(low):  # one curve to the tail (the italics): its own handles
+        back = (back[0], my)
+    else:
+        down, back = round_from((rx, ry), down, 0.55 * (ry - my)), (mx + 0.56 * (rx - mx), my)
+    under = [(down, back, (mx, my)),
+             ((mx - 0.58 * (mx - lx), my), round_from((lx, ly), ring[-1][1], 0.55 * (ly - my)), (lx, ly))]
+    first = next(i for i, p in enumerate(counter.points) if p.type)
+    return ("x", [], [("poly", [*ring[:right + 1], *under], *WHOLE), ("clear", segments(counter, first), *WHOLE)],
+            up["phi"].width)
+
+
+def notched_e(style, up):
+    """ⱸ: e's end met by a small cup, a notch between them"""
+    import derive
+
+    high, w, h, t, top, room = OLD_LETTERS[style]["notch"]
+    box = derive.ink_bounds(up, "e")
+    xc = next(x for x in range(round(box[0] + 0.6 * (box[2] - box[0])), round(box[2]))
+              if derive.vertical_runs(up, "e", x)[0][1] >= high)
+    y0, y1 = derive.vertical_runs(up, "e", xc)[0]
+    y0, y1 = round(y0, 1), round(y1, 1)
+    foot, xm, xr = box[1], xc + 0.48 * w, xc + w
+    cup = [(xc - 1, y1), (xc - 1, y0), (xc, y0), ((xc + 0.1 * w, y0 - 0.6 * (y0 - foot)), (xc + 0.26 * w, foot), (xm, foot)),
+           ((xm + 0.34 * w, foot), (xr, 0.3 * top), (xr, top)), (xr - h, top),
+           ((xr - h, 0.45 * top), (xm + 0.24 * w, foot + t), (xm, foot + t)),
+           ((xc + 0.3 * w, foot + t), (xc + 0.12 * w, y1 - 0.5 * (y1 - foot - t)), (xc, y1))]
+    return ("x", [(xc, -BIG, BIG, 370)], [("poly", cup, *WHOLE)], round(xr + room))
+
+
+def old_letter_recipes(style):
+    """{ch: recipe} of a style's Ȝ ȝ Ƿ ƿ ⱷ ⱸ and the small caps ȝ ƿ"""
+    dep = -461 if "Italic" in style else -612
+    return {
+        "Ȝ": ("attach", "space", OnBase(partial(yogh, style), "three", ("O",))),
+        "ȝ": ("enlarge", "uni021C", ("O", "o", -430, 890)),
+        "Ƿ": ("attach", "P", OnBase(partial(wynn, style, "Ƿ", "P", dep), "P")),
+        "ƿ": ("attach", "p", OnBase(partial(wynn, style, "ƿ", "p", 0), "p")),
+        "ⱷ": ("attach", "space", OnBase(tailless_phi, "phi")),
+        "ⱸ": ("attach", "e", OnBase(partial(notched_e, style), "e")),
+        "ȝ.sc": ("enlarge", "uni021C", ("O", "o.sc")),
+        # the Italic's enlarging makes the stem 18 heavier than p.sc's
+        "ƿ.sc": ("attach", "p.sc", OnBase(partial(wynn, style, "ƿ.sc", "p.sc", -334), "p.sc")) if style == "Italic"
+        else ("enlarge", "uni01F7", ("O", "o.sc")),
+    }
+
+
 def q_tail(l, r, t, y_cut, depth, bold=False, rsb=0):
     """ɋ Ɋ ɋ.sc (2026-12-22): q's stem, from where it stands alone under the
     bowl's crotch (cut higher, the bowl's end was cut open), into the

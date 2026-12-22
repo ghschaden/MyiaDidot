@@ -26,6 +26,32 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Phase 11: Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ (yogh, wynn, tailless phi, e with notch, turned r with tail)
+  - Approved proof: `proofs/2026-12/p11-latin-yogh-wynn-2026-12-22.pdf` (the
+    four styles beside Charis SIL and Libertinus, small caps, text; drawn
+    again from the final sources). The designer's choices: ƿ as near p as
+    drawn; the uprights' ⱷ from the uprights' own φ.
+  - New: Ȝ ȝ (U+021C-021D), Ƿ ƿ (U+01F7, U+01BF), ⱷ ⱸ ⱹ (U+2C77-2C79), small
+    caps ȝ.sc ƿ.sc; coverage set Myia_LatinYoghWynn; Latin Extended-C is
+    complete against Charis SIL. recipe_bands.old_letter_recipes, one for
+    the four styles, on each style's own bases: Ȝ 3 down to its lower bowl's
+    right side, then a tail thinning to the left under the line, ȝ made from
+    it on ʒ's depth; Ƿ ƿ P's and p's bowl run thinning down to the stem, Ƿ
+    on p's depth; ⱷ φ without its tail, one curve under both bowls; ⱸ e's
+    end met by a small cup; ⱹ ɽ turned.
+  - r_hook.finish turns ⱹ from ɽ in the italics, whose ɽ it draws again
+    after the recipes. The Italic's ƿ.sc on its p.sc: enlarged from Ƿ its
+    stem came 18 heavier.
+  - Kerning: Ƿ ƿ ⱸ on the left as P p e, ⱷ as o (in the Bold on sides as
+    near as o's, not φ's), where the groups' pairs keep clear; the others in none, as Ʒ ʒ ɹ. f before ⱹ is the short f
+    (calt).
+  - Lists, as candidates: ⱷ lighter than o and 24 over the x-height, as φ;
+    ȝ lighter than o (3's thin strokes), the Italic's ȝ.sc darker; small
+    kinks (1-2.5 degrees) where the italics' ƿ leaves p's stem; bends of
+    ⱹ as ɽ's; jumps at 3's and φ's own extremes.
+    Italic Wⱷ at o's kerning, 0.002 past the references' range.
+  - Shaping: 0 of 4,053,137 existing strings changed in the four styles.
+
 2026-12-22 Phase 11: ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ (db and qp digraphs, hwair, half H, turned capital alpha)
   - Approved proof: `proofs/2026-12/p11-latin-hwair-half-h-2026-12-22.pdf`
     (the four styles beside Charis SIL and Libertinus, small caps, text;

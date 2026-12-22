@@ -40,7 +40,7 @@ PASSES = (
     Pass("quarter_handles", "finish", ("Bold",), ("curves into stems",), ("quarters' handles",)),
     Pass("r_hook", "finish_shoulders", ITALIC, ("final italic r family",), ("r family shoulders",)),
     Pass("r_hook", "finish_turned_r_top", BI, ("r family shoulders", "final l"), ("uni027A",)),
-    Pass("r_hook", "finish", ITALIC, ("final same-style r",), ("uni027D",)),
+    Pass("r_hook", "finish", ITALIC, ("final same-style r",), ("uni027D", "uni2C79")),
     Pass("l_belt", "finish", ("Italic",), ("final l", "final L"), ("uni026C", "uniA7AD")),
     Pass("draft_ligatures", "finish", ("Bold",), ("final T", "final t", "final h", "final O", "final u"),
          ("T_h", "t_h", "t_t", "Q_u")),

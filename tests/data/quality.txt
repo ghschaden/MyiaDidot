@@ -118,6 +118,7 @@ uni01C1 stroke 1                 # designed approved by the designer 2026-12-15 
 uni01C2 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 108 against 164 (0.66, lighter)
 uni01E5 step 4                   # designed reviewed 2026-12-15 by the designer, fine as it is (the bar's overhang, by recipe; proofs/2026-12/regular-bar-superior-steps-2026-12-15.pdf): 2026-10-27 step check added (checks.py step): a candidate to review: 108,-368 42 units aside; 66,-312 53 units aside; 932,-312 47 units aside; 979,-368 66 units aside
 uni01E5 stroke 1                 # designed (as its base g) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 137 against 164 (0.83, lighter)
+uni021D stroke 1                 # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): lc 131 against 164 (0.80, lighter)
 uni0220 base 1                   # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 42% of H kept (attach)
 uni0222 base 1                   # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
 uni0222 stroke 1                 # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
@@ -279,6 +280,8 @@ uni2C72 smooth 1                 # designed 2026-11-30 family 5 (recipe_bands.St
 uni2C75 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 46% of H kept (attach)
 uni2C76 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 45% of uni043D kept (attach)
 uni2C76.sc base 1                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 46% of h.sc kept (attach)
+uni2C77 stroke 1                 # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): lc 143 against 164 (0.87, lighter)
+uni2C77 zone 1                   # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): top +24 from 884
 uni2C7B smooth 2                 # candidate Phase 11 phonetic ext singles: 239,109 2.0 degrees; 387,335 2.2 degrees
 uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 138 against 164 (0.84, lighter)
 uniA77D stroke 1                 # candidate ᵹ Ᵹ (insular g) added: uc 265 against 231 (1.14, darker)

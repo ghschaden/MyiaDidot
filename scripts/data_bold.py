@@ -31,6 +31,7 @@ from recipe_bands import (
     mark_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
+    old_letter_recipes,
     open_eight_recipes,
     palatal_tail,
     palatal_tail_stroke,
@@ -139,6 +140,8 @@ BOLD_REBUILD = {
     **{f"uni{ord(c):04X}": f"{c}: made on Bold's own final base" for c in mark_recipes("Bold")},
     # ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ, small caps ƕ ⱶ ɒ (2026-12-22): on the style's own final bases
     **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold's own final base" for c in (*hwair_recipes("Bold"), "Ɒ")},
+    # Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ, small caps ȝ ƿ (2026-12-22): on the style's own final bases
+    **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold's own final base" for c in (*old_letter_recipes("Bold"), "ⱹ")},
     # the letters with curl (2026-12-22)
     **{f"uni{ord(c):04X}": f"{c}: the curl on Bold's own final base" for c in "ȡȴȵȶ"},
     **{f"{"uni" if ord(c) < 0x10000 else "u"}{ord(c):04X}": f"{c}: Bold's own ɕ or ʑ, its ring open (2026-12-22)" for c in "ʥʨᶝ𝼏"},
@@ -572,6 +575,7 @@ BOLD_RECIPES = {
     **swash_cap_recipes("Bold"),
     **mark_recipes("Bold"),
     **hwair_recipes("Bold"),
+    **old_letter_recipes("Bold"),
     # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
     **{ch: ("attach", base, Stroke(base, 450, didot_foot_curl_stroke(
         foot=foot, **foot_curl("Bold", ch)),
@@ -711,6 +715,7 @@ BOLD_FIGURE_CUT = 28
 # the left (measured, scripts/quality/pairs.py and colour.py); ж, emboldened
 # into its neighbours, tight on both sides (greek_pairs.py --script cyrillic)
 BOLD_SIDEBEARINGS = {"u1DF0C": (90, 0),  # 𝼌: room for its round loop (2026-12-22)
+                     "uni2C77": (-28, -26),  # ⱷ: as near its neighbours as o, not on φ's wide sides (2026-12-22)
                      "t": (0, -40), "uni0433": (0, 34), "uni0454": (0, 30), "uni0442": (26, 0),  # t; г є т
                      "uni0436": (40, 40), "uni0436.loclBGR": (40, 40), "uni0497": (40, 40),  # ж, Bulgarian ж, җ
                      # Greek sides that stood tight against the Greek references in

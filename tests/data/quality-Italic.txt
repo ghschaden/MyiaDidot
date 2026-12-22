@@ -163,10 +163,15 @@ uni01BD kink 1                   # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21
 uni01BD slant 1                  # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 20.0 degrees, not 15.2 (the Regular's 5 stroke sloped (KEPT_SLOPED))
 uni01BD.sc slant 1               # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 20.3 degrees, not 15.2 (the Regular's 5 stroke sloped (KEPT_SLOPED))
 uni01BD.sc zone 2                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): bottom -12 from 0; top +3 from 1040 (the figure 5's overshoot)
+uni01BF kink 1                   # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): 217,-300 2.4 degrees
+uni01BF.sc kink 1                # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): 440,704 1.0 degrees
 uni01C0 stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 122 against 183 (0.67, lighter)
 uni01C1 stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 122 against 183 (0.67, lighter)
 uni01C2 stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 100 against 183 (0.55, lighter)
 uni01E5.sc kink 2                # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+uni021D kink 1                   # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): 377,616 2.0 degrees
+uni021D zone 1                   # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): top +10 from 884
+uni021D.sc stroke 1              # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): sc 212 against 190 (1.11, darker)
 uni0220 base 1                   # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 39% of H kept (attach)
 uni0221 stroke 1                 # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): lc 189 against 171 (1.11, darker)
 uni0222 zone 1                   # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo

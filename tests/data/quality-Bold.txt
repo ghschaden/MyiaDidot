@@ -175,6 +175,8 @@ uni01C0 stroke 1                 # designed reviewed 2026-12-07 by the designer:
 uni01C1 stroke 1                 # designed reviewed 2026-12-07 by the designer: as ǀ
 uni01C2 stroke 1                 # designed reviewed 2026-12-07 by the designer: as ǀ
 uni01E5 stroke 1                 # designed reviewed 2026-12-07 by the designer, fine as it is (stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 218 against 261 (0.83, lighter)
+uni021D stroke 1                 # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): lc 216 against 261 (0.83, lighter)
+uni021D.sc smooth 1              # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): 575,563 2.3 degrees
 uni0220 base 1                   # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 43% of H kept (attach)
 uni0222 base 1                   # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
 uni0222 stroke 1                 # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
@@ -476,6 +478,9 @@ uni2C74 base 1                   # candidate Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-
 uni2C75 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 47% of H kept (attach)
 uni2C76 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 45% of uni043D kept (attach)
 uni2C76.sc base 1                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 46% of h.sc kept (attach)
+uni2C77 kink 1                   # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): 506,221 1.5 degrees
+uni2C77 stroke 1                 # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): lc 162 against 261 (0.62, lighter)
+uni2C77 zone 1                   # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): top +24 from 884
 uni2C7C width 1                  # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1.29 of the Regular's, usually 1.08
 uni2C7E stroke 1                 # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): uc 248 against 306 (0.81, lighter)
 uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 192 against 261 (0.74, lighter)

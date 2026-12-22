@@ -31,6 +31,7 @@ from recipe_bands import (
     hwair_recipes,
     mark_recipes,
     modifier_tone_geometric,
+    old_letter_recipes,
     open_eight_pieces,
     palatal_tail,
     q_tail,
@@ -396,6 +397,9 @@ RECIPES = [
     # db and qp digraphs, hwair, half h, turned capital alpha (2026-12-22)
     *((ch, *recipe) for ch, recipe in hwair_recipes("Regular").items() if not ch.endswith(".sc")),
     ("Ɒ", "turn", "Ɑ", "c"),
+    # yogh, wynn, tailless phi, e with notch, turned r with tail (2026-12-22)
+    *((ch, *recipe) for ch, recipe in old_letter_recipes("Regular").items() if not ch.endswith(".sc")),
+    ("ⱹ", "turn", "ɽ", "x"),
     ("Ɩ", "enlarge", "ɩ", ("o", "O")),
     ("Ꞷ", "stretch", "ꞷ", ("o", "O")),
     # ɂ: ʔ scaled to the x-height (as o from O), seated on ı's stem and
@@ -936,6 +940,7 @@ RECIPES = [
     ("ɛ.sc", "enlarge", "ɛ", ("o", "o.sc")),
     ("ɑ.sc", "enlarge", "Ɑ", ("O", "o.sc")),
     *((ch, *recipe) for ch, recipe in hwair_recipes("Regular").items() if ch.endswith(".sc")),
+    *((ch, *recipe) for ch, recipe in old_letter_recipes("Regular").items() if ch.endswith(".sc")),
     ("ɩ.sc", "enlarge", "ɩ", ("o", "o.sc")),
     ("ꞷ.sc", "stretch", "ꞷ", ("o", "o.sc")),
     # ɂ.sc: ʔ scaled to the small caps, seated on ɪ's stem and serif (cut

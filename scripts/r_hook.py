@@ -4,6 +4,7 @@ import math
 from copy import deepcopy
 from pathlib import Path
 
+from fontTools.pens.transformPen import TransformPointPen
 from ufoLib2.objects import Point
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -237,4 +238,10 @@ def finish(font):
     glyph.clearContours()
     body.drawPoints(glyph.getPointPen())
     _finish_geometry(glyph, lambda x, y: y < 130)
+    if "uni2C79" in font:  # ⱹ: ɽ turned, on its own sides
+        turned = font["uni2C79"]
+        left = turned.getBounds(font).xMin
+        turned.clearContours()
+        glyph.drawPoints(TransformPointPen(turned.getPointPen(), (-1, 0, 0, -1, 0, font.info.xHeight)))
+        turned.move((round(left - turned.getBounds(font).xMin), 0))
 
