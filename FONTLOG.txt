@@ -26,6 +26,17 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 The Regular's top-hook recipes mended (ɓ ɗ ɦ ƙ)
+  - Run again, the four gave a hook twice too wide: `derive.hook_path` looks
+    for the stem 150 units under the cut, at 850, where the line runs along
+    the top of the bowl (b d), the arch (h) or the arm's serif (k), over twice
+    the stem's width, and the filter for grazed strokes then dropped the stem
+    itself. Now only strokes that still stand at the cut count.
+  - The recipes give the saved letters again (overlap 0.999; left: one handle
+    of f's top, 6 units, smoothed in the saved ones by regular_hook.py). No
+    other of the 833 Regular recipes changed; the generated styles reproduce.
+  - Test in tests/test_construction.py. No UFO changes.
+
 2026-12-22 Tooling: the construction manifest (TODO, Phase 11)
   - `make construction [STYLE=...]` (`scripts/construction.py`) writes
     build/construction/STYLE.json: for each derived letter its op, base and

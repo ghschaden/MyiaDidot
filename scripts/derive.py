@@ -1994,6 +1994,11 @@ def hook_path(font, source, band, kind, pick, cut, left, right, cuts=()):
     hsrc, hend = HOOK_SRC["up" if up else "down"]
     probe = 300 if not up else max(cut - 150, 400)
     stems = stems_at(font, source, probe)
+    if up:
+        # only what still stands at the cut: the top of b's bowl, wide where
+        # the probe runs along it, had the stem taken for a grazed end below
+        above = stems_at(font, source, cut - 2)
+        stems = [s for s in stems if any(a < s[1] and b > s[0] for a, b in above)] or stems
     # not the end of a stroke the probe grazes (an italic's exit stroke)
     stems = [s for s in stems if s[1] - s[0] >= 0.5 * max(t[1] - t[0] for t in stems)]
     ta, tb = stems[0] if pick == "first" else stems[-1]

@@ -68,3 +68,11 @@ def test_derived_checks_the_recipes_as_used(made):
     found, metrics = derived(font, REGULAR, made=as_made(made))
     assert not found
     assert set(metrics) == ONLY
+
+
+def test_the_top_hooks_give_the_saved_letters():
+    """ɓ ɗ ɦ ƙ: the hook on the stem, not on the bowl's top beside it."""
+    hooked = {"uni0253", "uni0257", "uni0266", "uni0199"}
+    entries = construction.replay(ufoLib2.Font.open(REGULAR), hooked)
+    assert set(entries) == hooked
+    assert {n: e["agrees"] for n, e in entries.items() if (e["agrees"] or 0) < 0.99} == {}
