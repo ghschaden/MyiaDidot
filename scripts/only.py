@@ -109,6 +109,8 @@ def _recipe_edges(font, italic, edges):
             names += [p[0] for p in band[2] if isinstance(p, (tuple, list)) and p and isinstance(p[0], str)]
         if names and names[0].endswith(".sc"):  # derive.ball_for: a ball's size from l.sc's stem
             names.append("l.sc")
+        if op == "hookcap":
+            names += ["O", "o.sc", "h.sc"]
         if op == "enlarge" and reader.endswith(".sc"):  # make_bold.small_cap_stems; derive.enlarge's o.sc
             names += ["h.sc", "o.sc"]
         for n in names:

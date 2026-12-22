@@ -7,6 +7,8 @@ through make_bold. This module imports only other data modules,
 italic_geometry and the standard library (tests/test_data_modules.py).
 """
 
+from functools import partial
+
 from data_regular import RECIPES as _REG_RECIPES
 from data_regular import lari, topbar_beak
 from recipe_bands import (
@@ -22,12 +24,15 @@ from recipe_bands import (
     didot_retroflex_poly,
     didot_ring_curl_pieces,
     foot_curl,
+    hook_swash_recipes,
+    hooked_q,
     latin_ext_g_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
     open_eight_recipes,
     palatal_tail,
     palatal_tail_stroke,
+    q_tail,
     retroflex_tail,
     retroflex_tail_stroke,
     spacing_mod_geometric,
@@ -123,6 +128,8 @@ BOLD_REBUILD = {
     **{f"uni{ord(c):04X}": f"{c}: phase 11 palatal hook made from Bold's own final base"
        for c in "ƫᶀᶁᶂᶃᶄᶅᶆᶇᶈᶉᶊᶋᶌᶍᶎᶪᶵꟆ"},
     "uni1D8E.sc": "ᶎ.sc: phase 11 palatal hook small cap made from Bold's own z.sc",
+    # Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22): the tails on the style's own final bases
+    **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: its tail on Bold's own final base" for c in ("Ȥ", "ȥ", "ȥ.sc", "ȿ", "ɀ", "Ɋ", "ɋ", "ɋ.sc")},
     # the letters with curl (2026-12-22)
     **{f"uni{ord(c):04X}": f"{c}: the curl on Bold's own final base" for c in "ȡȴȵȶ"},
     **{f"{"uni" if ord(c) < 0x10000 else "u"}{ord(c):04X}": f"{c}: Bold's own ɕ or ʑ, its ring open (2026-12-22)" for c in "ʥʨᶝ𝼏"},
@@ -548,6 +555,11 @@ BOLD_RECIPES = {
                                ("poly", didot_omega_cap(77.3, 319.0, 1071.0, 1312.7, 440, 900, 56),
                                 (0, 0), (1, 1, 0, 0))], 1390)),
     "ʆ": ("attach", "uni0283", Stroke("uni0283", -60, didot_esh_curl_stroke(y_join=-80, **ESH_CURL["Bold"]), pick=0, frame="x")),
+    # Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22)
+    **hook_swash_recipes("Bold"),
+    "ɋ": ("attach", "q", Stroke("q", 20, partial(q_tail, y_cut=48, depth=420, bold=True, rsb=-119), frame="x")),
+    "Ɋ": ("hookcap", "q", hooked_q("Bold", "O", 145, -119)),
+    "ɋ.sc": ("hookcap", "q", hooked_q("Bold", "o.sc", 100, -119)),
     # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
     **{ch: ("attach", base, Stroke(base, 450, didot_foot_curl_stroke(
         foot=foot, **foot_curl("Bold", ch)),

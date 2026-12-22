@@ -30,11 +30,14 @@ from recipe_bands import (
     didot_palatal_poly,
     didot_retroflex_poly,
     foot_curl,
+    hook_swash_recipes,
+    hooked_q,
     latin_ext_g_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
     palatal_tail,
     palatal_tail_stroke,
+    q_tail,
     retroflex_tail,
     retroflex_tail_stroke,
     ring_curl,
@@ -124,7 +127,7 @@ NO_TRANSPLANT = {"ⱨ", "ⱪ", "ⱬ", "ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", 
                  "₾", "Ƀ", "ƀ", "ƀ.sc", "Ð", "Ħ", "Ŧ", "ħ", "đ",
                  "ᶐ", "ᶑ", "ᶒ", "ᶓ", "ᶔ", "ᶕ", "ᶖ", "ᶗ", "ᶘ", "ᶙ", "ᶚ",
                  "ƫ", "ᶀ", "ᶁ", "ᶂ", "ᶃ", "ᶄ", "ᶅ", "ᶆ", "ᶇ", "ᶈ", "ᶉ", "ᶊ", "ᶋ", "ᶌ", "ᶍ", "ᶎ", "Ᶎ", "ᶎ.sc",
-                 "ʠ", "ɼ", "ɿ", "ʅ", "ʗ", "ɷ", "ʆ", "ʓ", "ȡ", "ȴ", "ȵ", "ȶ", "ʮ", "ʯ", "ʬ", "ʭ",
+                 "ʠ", "ɼ", "ɿ", "ʅ", "ʗ", "ɷ", "ʆ", "ʓ", "ȡ", "ȴ", "ȵ", "ȶ", "Ȥ", "ȥ", "ȥ.sc", "ȿ", "ɀ", "Ɋ", "ɋ", "ɋ.sc", "ʮ", "ʯ", "ʬ", "ʭ",
                  "ʣ", "ʤ", "ʥ", "ʦ", "ʧ", "ʨ", "ʩ", "ʪ", "ʫ", "ᵫ", "ᵺ",
                  "ʾ", "ʿ", "˂", "˃", "˄", "˅", "ˍ", "ˎ", "ˏ", "˒", "˓", "˔", "˕", "˖", "˟",
                  "˪", "˫", "ˬ", "˭", "˯", "˰", "˱", "˲", "˴", "˵", "˶", "˷", "˸", "˹", "˺", "˻", "˼", "˽", "˾", "˿",
@@ -692,7 +695,7 @@ CLICK_GAP = 120
 # ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned;
 # ᵹ Ᵹ on the italic ʒ Ʒ as the Regular's on its own (Old Standard's loop a hairline;
 # the designer, 2026-12-21, proofs/2026-12/p11-insular-g-styles-2026-12-21.pdf)
-OWN_RECIPE = {"ʀ", "ɑ", "Ƀ", "ƀ", "Ð", "Ħ", "Ŧ", "ħ", "đ", "ᵹ", "Ᵹ",
+OWN_RECIPE = {"ʀ", "ɑ", "Ƀ", "ƀ", "Ð", "Ħ", "Ŧ", "ħ", "đ", "ᵹ", "Ᵹ", "Ȥ", "ȥ", "ȿ", "ɀ", "Ɋ", "ɋ",
               *"ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿",
               *"꜀꜁꜂꜃꜄꜅꜆꜇ꜗꜘꜙꜚꜝꜞꜟ"}
 # Ȣ ȣ the Regular's sloped: built on the Italic's own 8s they looked odd (the designer, 2026-12-20)
@@ -1068,6 +1071,11 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                                             [("poly", didot_omega_cap(107.8, 255.3, 1132.4, 1281.6, 440, 884, 48),
                                               (0, 0), (1, 1, 0, 0))], 1336)),
                   "ʆ": ("attach", "uni0283", Stroke("uni0283", 80, didot_esh_curl_stroke(y_join=80, **ESH_CURL["Italic"]), pick=0, frame="x")),
+                  # Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22)
+                  **hook_swash_recipes("Italic"),
+                  "ɋ": ("attach", "q", Stroke("q", 20, partial(q_tail, y_cut=80, depth=402, rsb=14), frame="x")),
+                  "Ɋ": ("hookcap", "q", hooked_q("Italic", "O", 50, 14)),
+                  "ɋ.sc": ("hookcap", "q", hooked_q("Italic", "o.sc", 90, 14)),
                   # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
                   **{ch: ("attach", base, Stroke(base, y, didot_foot_curl_stroke(
                       y_cut=y, y_left=yl, foot=0, **foot_curl("Italic", ch)),

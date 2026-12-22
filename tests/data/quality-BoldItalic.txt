@@ -214,6 +214,9 @@ uni0223 wobble 1                 # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026
 uni0223.sc stroke 1              # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
 uni0223.sc wobble 1              # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
 uni0223.sc zone 1                # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
+uni0224 slant 1                  # candidate Phase 11 Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22, proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf): 18.6 degrees, not 15.2
+uni0225 stroke 1                 # candidate Phase 11 Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22, proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf): lc 156 against 269 (0.58, lighter)
+uni0225.sc slant 1               # candidate Phase 11 Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22, proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf): 18.7 degrees, not 15.2
 uni0234 extreme 1                # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 424,318 5 units past
 uni0235 extreme 1                # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 1034,318 5 units past
 uni0235 kink 1                   # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 698,289 2.9 degrees
@@ -221,11 +224,13 @@ uni0235 slant 1                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls 
 uni0236 extreme 1                # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 424,318 5 units past
 uni0237 stroke 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: whole arcs faired in the Bold Italic (fair_arcs); round_smoothly moves both handles: lc 242 against 269 (0.90, lighter)
 uni0237.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040
+uni0240 stroke 1                 # candidate Phase 11 Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22, proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf): lc 164 against 269 (0.61, lighter)
 uni0242.sc stroke 1              # designed (judged with its family, FONTLOG 2026-12-10) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 204 against 273 (0.75, lighter)
 uni0245 stroke 1                 # designed (as its base V) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 261 against 292 (0.89, lighter)
 uni0247.sc kink 1                # candidate candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf): 946,899 2.6 degrees
 uni0249 stroke 1                 # designed (as the Italic's line) 2026-11-09 ɉ rebuilt on the Bold Italic's j (inherits ȷ's stroke weight): lc 242 against 269 (0.90, lighter)
 uni0249.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) italic small caps derived after the italic small caps, not from the Regular's (make_italic.py); derived checks: stem guard 25, no style test for twin: top +4 from 1040
+uni024B.sc kink 1                # candidate Phase 11 Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22, proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf): 693,50 3.2 degrees
 uni024C zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): bottom -23 from 0
 uni024D.sc zone 1                # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 uni024F zone 1                   # candidate candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf): bottom -23 from -462

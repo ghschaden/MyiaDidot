@@ -29,11 +29,14 @@ from recipe_bands import (
     didot_palatal_poly,
     didot_retroflex_poly,
     foot_curl,
+    hook_swash_recipes,
+    hooked_q,
     latin_ext_g_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
     palatal_tail,
     palatal_tail_stroke,
+    q_tail,
     retroflex_tail,
     retroflex_tail_stroke,
     ring_curl,
@@ -176,6 +179,8 @@ ITALIC_BOLD_REBUILD = {
     **{f"uni{ord(c):04X}": f"{c}: phase 11 palatal hook made from Bold Italic's own final base"
        for c in "ƫᶀᶁᶂᶃᶄᶅᶆᶇᶈᶉᶊᶋᶌᶍᶎᶪᶵꟆ"},
     "uni1D8E.sc": "ᶎ.sc: phase 11 palatal hook small cap made from Bold Italic's own z.sc",
+    # Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22): the tails on the style's own final bases
+    **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: its tail on Bold Italic's own final base" for c in ("Ȥ", "ȥ", "ȥ.sc", "ȿ", "ɀ", "Ɋ", "ɋ", "ɋ.sc")},
     # the letters with curl (2026-12-22)
     **{f"uni{ord(c):04X}": f"{c}: the curl on Bold Italic's own final base" for c in "ȡȴȵȶ"},
     **{f"uni{ord(c):04X}": f"{c}: Bold Italic's own ɕ or ʑ, its ring open (2026-12-22)" for c in "ʥʨᶝᶽ"},
@@ -1114,6 +1119,11 @@ ITALIC_BOLD_RECIPES = {
                               [("poly", didot_omega_cap(83.6, 335.2, 1150.6, 1404.3, 440, 884, 56),
                                 (0, 0), (1, 1, 0, 0))], 1441)),
     "ʆ": ("attach", "uni0283", Stroke("uni0283", 80, didot_esh_curl_stroke(y_join=80, **ESH_CURL["BoldItalic"]), pick=0, frame="x")),
+    # Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22)
+    **hook_swash_recipes("BoldItalic"),
+    "ɋ": ("attach", "q", Stroke("q", 20, partial(q_tail, y_cut=50, depth=402, bold=True, rsb=-65), frame="x")),
+    "Ɋ": ("hookcap", "q", hooked_q("BoldItalic", "O", 50, -58)),
+    "ɋ.sc": ("hookcap", "q", hooked_q("BoldItalic", "o.sc", 50, -59)),
     # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
     **{ch: ("attach", base, Stroke(base, y, didot_foot_curl_stroke(
         y_cut=y, y_left=yl, foot=0, **foot_curl("BoldItalic", ch)),
@@ -1394,6 +1404,7 @@ ITALIC_SIDEBEARINGS = {
                        # Phase 11 Latin Extended-G (2026-12-19): cancel Italic's uni0283/uni0286 offsets on 𝼋/𝼌
                        "u1DF0B": (215, 135), "u1DF0C": (139, 40),
                        # ȡ ȴ ȵ ȶ (2026-12-22): the loops as far from what follows as the Italic's
+                       "uni024A": (41, 0),  # Ɋ as far from what precedes it as O
                        "uni0221": (0, -38), "uni0234": (0, -36), "uni0255": (0, -12), "uni0291": (0, -29), "u1DF0F": (0, -12), "uni0236": (0, -62),
                        # punctuation sidebearings (Phase 8 step 4, 2026-12-12; period (-35, -25) keeps
                        # period/ellipsis within 0.05 of comma inside public.kern2.comma at the same width;

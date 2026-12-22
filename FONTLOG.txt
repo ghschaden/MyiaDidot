@@ -26,6 +26,31 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Phase 11: Ȥ ȥ ȿ ɀ Ɋ ɋ (z with hook, s z with swash tail, q with hook tail)
+  - Approved proof: `proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf`
+    (the four styles beside Charis SIL and Libertinus, small caps, text;
+    drawn again from the final sources), with the designer's mends: the
+    Italic Ɋ's top right point blunter, the Bold Italic ȿ without the
+    hairline where its tail begins.
+  - New: Ȥ ȥ (U+0224-0225), ȿ ɀ (U+023F-0240), Ɋ ɋ (U+024A-024B) and ȥ.sc
+    ɋ.sc; coverage set Myia_LatinHookSwash. recipe_bands.HOOK_SWASH, one
+    table per style on its own bases: Ȥ ȥ the bottom bar run on round its
+    end into a tapering tail (Libertinus, not Charis's square corner);
+    ȿ ɀ a swelling stroke from the foot into the retroflex tails' ball.
+    ɋ q's stem into the retroflex tail; Ɋ ɋ.sc q enlarged to O's (o.sc's)
+    weight, H's (h.sc's) stem, its tail no deeper than ɋ's (derive
+    "hookcap").
+  - After the approval, seen in the checks: the italics' ɀ leaves z's wave
+    on its own curve (kinks of 5-6 degrees gone; the tail a little fuller
+    there); ɋ's tail in the uprights the family's outline (its scaled hook
+    leaned 2 degrees at the join).
+  - Kerning: Ɋ on the left in O's group; the others in none, as Z z s q.
+  - Lists, as candidates: the italics' Ȥ ȥ.sc slant and stroke weights
+    read on z's and s's thin strokes, the z's own stub, the ball's jumps
+    at its extremes; the Bold Italic ɋ.sc's 3.2-degree kink at the join.
+  - Shaping: 0 of 3,956,777 existing strings changed in the four styles;
+    23,982 new strings.
+
 2026-12-22 Phase 11: ȡ ȴ ȵ ȶ (d l n t with curl); the curls of ʆ ɕ ʑ redrawn
   - Approved proof: `proofs/2026-12/p11-latin-curl-2026-12-22.pdf` (the
     four styles beside Charis SIL and Libertinus, old and new, text), with

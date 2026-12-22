@@ -26,9 +26,12 @@ from recipe_bands import (
     didot_smooth_curl_pieces,
     didot_turned_y_belt_pieces,
     foot_curl,
+    hook_swash,
+    hooked_q,
     modifier_tone_geometric,
     open_eight_pieces,
     palatal_tail,
+    q_tail,
     retroflex_tail,
     spacing_mod_geometric,
 )
@@ -286,6 +289,11 @@ RECIPES = [
     ("ⱪ", "tail", "k", ("x", "foot")),
     ("Ⱬ", "tail", "Z", ("c", "foot")),
     ("ⱬ", "tail", "z", ("x", "foot")),
+    # z with hook, s and z with swash tail, q with hook tail (2026-12-22): recipe_bands.HOOK_SWASH,
+    # set on the saved letters, which stand 20 left of the recipes' (respace)
+    *((ch, "attach", base, hook_swash("Regular", ch, 20, 40)) for ch, base in (("Ȥ", "Z"), ("ȥ", "z"), ("ȿ", "s"), ("ɀ", "z"))),
+    ("ɋ", "attach", "q", ("x", *q_tail(766, 930, None, 48, 420, rsb=-105))),
+    ("Ɋ", "hookcap", "q", hooked_q("Regular", "O", 100, -107)),
     ("Һ", "turn", "uni0427", "c"),
     ("ү", "descend", "v", ("x", "p")),
     ("ұ", "bar", "ү", ("x", -200)),
@@ -901,6 +909,8 @@ RECIPES = [
     ("ⱨ.sc", "tail", "h.sc", ("s", "stem")),
     ("ⱪ.sc", "tail", "k.sc", ("s", "foot")),
     ("ⱬ.sc", "tail", "z.sc", ("s", "foot")),
+    ("ȥ.sc", "attach", "z.sc", hook_swash("Regular", "ȥ.sc", 20, 40)),
+    ("ɋ.sc", "hookcap", "q", hooked_q("Regular", "o.sc", 60, -107)),
     ("һ.sc", "turn", "uni0447.sc", "s"),
     ("ү.sc", "alias", "y.sc", None),
     ("ұ.sc", "bar", "y.sc", ("s", 260)),
@@ -1393,6 +1403,7 @@ SMOOTH_CURVES = {"Ƭ": (1300, 1400), "ⱳ.sc": (900, 960)}
 # modifiers 𐞑 𐞒 𐞞 𐞣 𐞦 𐞨 (2026-12-18) with them
 ROUND_SMOOTHLY = {"₾", "ᵜ", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "ᵣ", "ᵩ", "ᵪ", "𐞑", "𐞒", "𐞞", "𐞣", "𐞦", "𐞨",
                   "ʾ", "ʿ", "˒", "˓", "ꜝ", "ꜞ", "ꜟ",
+                  "ɀ",  # its ball's short handles in the italics (5 degrees off rounded, 2026-12-22)
                   "Ȣ", "ȣ", "ᴽ"}  # Ȣ ȣ ᴽ: the 8 stretched, the line into the ball 15 units (2.2 degrees off rounded)
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):
 # scaled into the fit band as the plain letter would be, not by its own ink

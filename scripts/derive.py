@@ -2825,6 +2825,20 @@ def curl(font, source, cuts, at, dir, turn, r, sweep, ball, t=None, lead=3, norm
     return path_op(out, hook, "UNION")
 
 
+def flat_top(glyph, flat, drop, notch):
+    """The top of an italic q's stem (its rightmost node on the curve, going
+    round: the crotch's two nodes, the flat top's two) flat wide, `drop`
+    lower, the crotch's flat `notch` wide."""
+    points = max((c.points for c in glyph.contours), key=lambda ps: max(p.x for p in ps))
+    i = max((k for k, p in enumerate(points) if p.type), key=lambda k: points[k].x)
+    right = points[i]
+    left, crotch, bowl = (points[i - k] for k in (1, 2, 3))
+    if not (left.type == crotch.type == "line" and bowl.type and abs(left.y - right.y) < 2 and abs(crotch.y - bowl.y) < 2):
+        raise ValueError(f"{glyph.name}: no flat top beside {right.x:g},{right.y:g}")
+    right.y = left.y = round(right.y - drop)
+    left.x, crotch.x = right.x - flat, bowl.x + notch
+
+
 def lower(font, source, depth):
     """The letter right of its first stem (a bowl, a leg) moved down by
     depth, the stem and its foot serif staying: Ʀ from R."""
@@ -2966,6 +2980,24 @@ def build(font, ch, op, source, band, name=None):
         else:
             g.width = w
             draw_path(font, src, g, glottal_stem(font, source, *args))
+    elif op == "hookcap":  # Ɋ ɋ.sc from q (recipe_bands.hooked_q)
+        _band, src_ref, dst_ref, fit, stems, top, tail = band
+        body = f"_body.{g.name}"
+        b = font.newGlyph(body)
+        try:
+            b.width = w
+            draw_path(font, src, b, path_op(to_path(font, src), rect_path(-BIG, -16, BIG, BIG), "INTERSECTION"))
+            out, b.width = enlarge(font, body, src_ref, dst_ref, fit, stems=stems)
+            b.clearContours()
+            draw_path(font, src, b, to_path(None, rec=out))
+            if top:
+                flat_top(b, *top)
+            cuts, pieces, g.width = tail(*stems_at(font, body, 20)[-1], None)
+            draw_path(font, b, g, attach(font, body, cuts, pieces))
+        finally:
+            del font[body]
+        for a in font[dst_ref].anchors:
+            g.appendAnchor({"name": a.name, "x": round(a.x * g.width / font[dst_ref].width), "y": a.y})
     elif op == "head_turned":
         # ᴤ: band (yc, stem) for head_turned; the source's sidebearings
         out = head_turned(font, source, *band)

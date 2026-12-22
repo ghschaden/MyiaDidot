@@ -125,7 +125,7 @@ def draft_groups(ufo):
             group = {"turn": "turn", "flip": "turn", "mirror": "mirror", "bar": "stroke",
                      "slash": "stroke", "midtilde": "stroke", "tail": "parts",
                      "descend": "parts", "enlarge": "drawn", "stretch": "drawn",
-                     "hook": "hook", "curl": "hook", "graft": "hook", "superior": "super",
+                     "hook": "hook", "hookcap": "hook", "curl": "hook", "graft": "hook", "superior": "super",
                      "lines": "signs", "twin": "parts"}.get(op, "other")
             if op == "attach":
                 # a hook when a piece is the top of f or the tail of ȷ

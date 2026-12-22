@@ -56,6 +56,7 @@ TARGET = [
     "Myia_LatinStrokedTone",
     "Myia_LatinTopbarTone",
     "Myia_LatinCurl",
+    "Myia_LatinHookSwash",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -111,6 +112,8 @@ OWN_SETS = {
     "Myia_LatinTopbarTone": "ƋƌƍƼƽ",
     # d l n t with curl, the Sinologists' alveolo-palatals (Latin Extended-B; 2026-12-22), as ɕ ʑ
     "Myia_LatinCurl": "ȡȴȵȶ",
+    # z with hook, s and z with swash tail, q with hook tail (Latin Extended-B; 2026-12-22)
+    "Myia_LatinHookSwash": "ȤȥȿɀɊɋ",
     "Myia_LatinExtG": "𝼀𝼁𝼂𝼃𝼄𝼅𝼆𝼇𝼈𝼉𝼊𝼋𝼌𝼍𝼎𝼏𝼐𝼑𝼒𝼓𝼔𝼕𝼖𝼗𝼘𝼙𝼚𝼛𝼜𝼝𝼞",
 }
 

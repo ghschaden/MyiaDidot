@@ -911,6 +911,178 @@ def didot_ring_curl_pieces(x0, lo, hi, x_tail, w_tail, x_right, y_top, y_side, y
     return [("poly", ring, (0, 0), (1, 1, 0, 0)), ("poly", tail, (0, 0), (1, 1, 0, 0))]
 
 
+def _s_edge(p0, p3, a, b, d0=(1, 0)):
+    """A stroke's edge as an S from p0 (heading d0) to p3, level there: its
+    handles a and b of the run across, a node at its inflection, so that
+    each curve turns one way."""
+    dx = p3[0] - p0[0]
+    p = [p0, (p0[0] + a * dx * d0[0], p0[1] + a * dx * d0[1]), (p3[0] - b * dx, p3[1]), p3]
+
+    def turning(t):
+        d = [(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]) for i in range(3)]
+        u, v = ([(1 - t) ** 2 * d[0][k] + 2 * t * (1 - t) * d[1][k] + t * t * d[2][k] for k in (0, 1)],
+                [(1 - t) * (d[1][k] - d[0][k]) + t * (d[2][k] - d[1][k]) for k in (0, 1)])
+        return u[0] * v[1] - u[1] * v[0]
+
+    def between(q, r, t):
+        return (q[0] + (r[0] - q[0]) * t, q[1] + (r[1] - q[1]) * t)
+
+    lo, hi = 0.02, 0.98
+    if turning(lo) * turning(hi) > 0:
+        return [_rounded(p[1:])]
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if turning(lo) * turning(mid) > 0 else (lo, mid)
+    q = [between(p[i], p[i + 1], lo) for i in range(3)]
+    r = [between(q[i], q[i + 1], lo) for i in range(2)]
+    m = between(*r, lo)
+    return [_rounded((q[0], r[0], m)), _rounded((r[1], q[2], p3))]
+
+
+def _rounded(points):
+    return tuple((round(x, 1), round(y, 1)) for x, y in points)
+
+
+def swash_tail(low, up, right, depth, bold=False, al=(0.35, 0.6), au=(0.6, 0.4), sx=1, dl=(1, 0), du=(1, 0)):
+    """ȿ ɀ (2026-12-22): a swelling stroke from the letter's foot, its edges
+    leaving at low and up (headings dl, du; handles al, au), swinging down
+    right into the ball of the retroflex tails (didot_retroflex_poly's
+    outline from its inner bottom on), the ball's edge at `right`."""
+    x = right - (366 if bold else 352) * sx
+    poly = didot_retroflex_poly(x - 150, x, 150, 0, depth, sx, bold)
+    inner, ball = poly[3][-1], poly[4:-1]
+    lower = [low, *(q for seg in _s_edge(low, ball[-1][-1], *al, dl) for q in seg)][-2::-1]
+    return [("poly", [up, *_s_edge(up, inner, *au, du), *ball,
+                      *(tuple(lower[i:i + 3]) for i in range(0, len(lower), 3))], (0, 0), (1, 1, 0, 0))]
+
+
+def bar_tail(x0, lo, hi, xr, t, ym, tip, w):
+    """Ȥ ȥ (2026-12-22): the bottom bar (lo to hi, level at x0) run on,
+    turned down round its end at xr, t thick there at ym, and tapering back
+    left to its tip, w wide (as Libertinus, not Charis's square corner)."""
+    xt, yt = tip
+    k, xi, yi = 0.5523, xr - t, ym - 10
+    level = min(xi - x0, lo - yi)  # the inner turn's radius
+    return [("poly", [
+        (x0 - 8, hi), (x0, hi),
+        _rounded(((x0 + 1.1 * k * (xr - x0), hi), (xr, ym + k * (hi - ym)), (xr, ym))),
+        _rounded(((xr, ym - 0.56 * (ym - yt)), (xt + w + 0.5 * (xr - xt - w), yt + 0.2 * (ym - yt)), (xt + w, yt))),
+        (xt, yt),
+        _rounded(((xt + 0.55 * (xi - xt), yt + 0.3 * (yi - yt)), (xi, yi - 0.5 * (yi - yt)), (xi, yi))),
+        _rounded(((xi, yi + k * (lo - yi)), (xi - 0.8 * k * level, lo), (xi - level, lo))),
+        (x0 - 8, lo)], (0, 0), (1, 1, 0, 0))]
+
+
+# Ȥ ȥ ȥ.sc ȿ ɀ per style: the base's left edge and advance where the numbers
+# were set (the saved fonts, the italics upright), what is cut from the
+# base, the tail (the designer, 2026-12-22:
+# proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf)
+HOOK_SWASH = {
+    "Regular": {
+        "Ȥ": (140, 1360, [(790, -BIG, BIG, 100), (960, -BIG, BIG, 600)],
+            bar_tail(x0=790, lo=0, hi=52, xr=1215, t=150, ym=-105, tip=(960, -370), w=36)),
+        "ȥ": (64, 894, [(500, -BIG, BIG, 100), (600, -BIG, BIG, 450)],
+            bar_tail(x0=500, lo=0, hi=48, xr=800, t=122, ym=-90, tip=(600, -305), w=34)),
+        "ȥ.sc": (96, 988, [(570, -BIG, BIG, 100), (680, -BIG, BIG, 450)],
+            bar_tail(x0=570, lo=0, hi=44, xr=890, t=128, ym=-90, tip=(680, -310), w=34)),
+        "ȿ": (106, 800, [],
+            swash_tail(low=(262, 8), up=(400, 0), right=850, depth=420)),
+        "ɀ": (64, 894, [(286, -BIG, BIG, 49), (511, -BIG, BIG, 100), (600, -BIG, BIG, 450)],
+            swash_tail(low=(100, 0), up=(286, 48), right=900, depth=420)),
+    },
+    "Italic": {
+        "Ȥ": (79.8, 1314, [(780, -BIG, BIG, 110), (950, -BIG, BIG, 600)],
+            bar_tail(x0=780, lo=0, hi=62, xr=1165, t=150, ym=-105, tip=(960, -370), w=36)),
+        "ȥ": (103.8, 839, [(560, -BIG, BIG, 130), (660, -BIG, BIG, 400)],
+            bar_tail(x0=560, lo=-15, hi=101, xr=790, t=126, ym=-110, tip=(630, -305), w=34)),
+        "ȥ.sc": (68.7, 982, [(600, -BIG, BIG, 100), (700, -BIG, BIG, 450)],
+            bar_tail(x0=600, lo=0, hi=55, xr=870, t=128, ym=-90, tip=(700, -310), w=34)),
+        "ȿ": (85.2, 828, [],
+            swash_tail(low=(335, 0), up=(475, 0), right=950, depth=402, sx=0.86, al=(0.3, 0.5), au=(0.5, 0.3))),
+        "ɀ": (103.8, 839, [(320, -BIG, BIG, 185), (620, -BIG, BIG, 400)],
+            swash_tail(low=(320, 93.1), up=(320, 165.7), right=985, depth=402, sx=0.9, dl=(1, -0.739), al=(0.24, 0.5), au=(0.62, 0.27), du=(1, -0.377))),
+    },
+    "Bold": {
+        "Ȥ": (135, 1448, [(840, -BIG, BIG, 100), (1010, -BIG, BIG, 600)],
+            bar_tail(x0=840, lo=0, hi=59, xr=1330, t=215, ym=-105, tip=(1020, -370), w=44)),
+        "ȥ": (68, 957, [(535, -BIG, BIG, 100), (650, -BIG, BIG, 450)],
+            bar_tail(x0=535, lo=0, hi=55, xr=880, t=175, ym=-90, tip=(640, -305), w=42)),
+        "ȥ.sc": (89, 1049, [(610, -BIG, BIG, 100), (740, -BIG, BIG, 450)],
+            bar_tail(x0=610, lo=0, hi=52, xr=970, t=185, ym=-90, tip=(720, -310), w=42)),
+        "ȿ": (94, 859, [],
+            swash_tail(low=(300, 4), up=(470, 0), right=920, depth=420, dl=(1, -0.25), bold=True)),
+        "ɀ": (68, 957, [(360, -BIG, BIG, 56), (544, -BIG, BIG, 100), (650, -BIG, BIG, 450)],
+            swash_tail(low=(72, 0), up=(360, 55), right=970, depth=420, bold=True)),
+    },
+    "BoldItalic": {
+        "Ȥ": (65.0, 1398, [(840, -BIG, BIG, 110), (1010, -BIG, BIG, 640)],
+            bar_tail(x0=840, lo=0, hi=69, xr=1275, t=212, ym=-105, tip=(1030, -370), w=44)),
+        "ȥ": (113.9, 918, [(604, -BIG, BIG, 180), (700, -BIG, BIG, 400)],
+            bar_tail(x0=604, lo=-16, hi=133, xr=875, t=182, ym=-110, tip=(680, -305), w=42)),
+        "ȥ.sc": (57.6, 1048, [(620, -BIG, BIG, 110), (760, -BIG, BIG, 450)],
+            bar_tail(x0=620, lo=0, hi=62, xr=950, t=185, ym=-90, tip=(730, -310), w=42)),
+        "ȿ": (62.3, 922, [],
+            swash_tail(low=(385, 4), up=(540, 2), right=1030, depth=402, dl=(1, -0.12), sx=0.86, al=(0.3, 0.5), au=(0.5, 0.3), bold=True)),
+        "ɀ": (113.9, 918, [(350, 45, BIG, 212), (362, -BIG, BIG, 212), (690, -BIG, BIG, 420)],
+            swash_tail(low=(350, 87.3), up=(350, 189.5), right=1080, depth=402, sx=0.9, dl=(1, -0.635), al=(0.24, 0.5), au=(0.7, 0.25), du=(1, -0.302), bold=True)),
+    },
+}
+
+
+def hook_swash(style, ch, dx=0, room=0):
+    """derive.attach's band of HOOK_SWASH's ch, dx to the right, its advance
+    the base's (the tails hang under what follows) and `room`"""
+    _, width, cuts, pieces = HOOK_SWASH[style][ch]
+
+    def moved(p):
+        return tuple(moved(q) for q in p) if isinstance(p[0], tuple) else (round(p[0] + dx, 1), p[1])
+
+    frame = "c" if ch == "Ȥ" else "s" if ch.endswith(".sc") else "x"
+    return (frame, [(x0 + dx, y0, x1 + dx, y1) for x0, y0, x1, y1 in cuts],
+            [(kind, [moved(p) for p in points], *rest) for kind, points, *rest in pieces], width + room)
+
+
+@dataclass(frozen=True)
+class HookSwash:
+    """hook_swash on the style's own base, wherever it stands in `up`"""
+    style: str
+    ch: str
+    base: str
+
+    def __call__(self, up, source, name):
+        import derive
+
+        left, width, *_ = HOOK_SWASH[self.style][self.ch]
+        return hook_swash(self.style, self.ch, round(derive.ink_bounds(up, self.base)[0] - left, 1),
+                          up[self.base].width - width)
+
+
+def hook_swash_recipes(style):
+    """{ch: recipe} of a generated style's Ȥ ȥ ȥ.sc ȿ ɀ"""
+    return {ch: ("attach", base, HookSwash(style, ch, base))
+            for ch, base in (("Ȥ", "Z"), ("ȥ", "z"), ("ȥ.sc", "z.sc"), ("ȿ", "s"), ("ɀ", "z"))}
+
+
+def q_tail(l, r, t, y_cut, depth, bold=False, rsb=0):
+    """ɋ Ɋ ɋ.sc (2026-12-22): q's stem, from where it stands alone under the
+    bowl's crotch (cut higher, the bowl's end was cut open), into the
+    retroflex tail; q's own descender and foot away"""
+    return ([(l - 4, -BIG, BIG, y_cut), (-BIG, -BIG, BIG, -100)],
+            [("poly", didot_retroflex_poly(l, r, y_cut + 10, 0, depth, 1.0, bold), (0, 0), (1, 1, 0, 0))],
+            round(r + (366 if bold else 352) + rsb))
+
+
+def hooked_q(style, ref, y_cut, rsb):
+    """derive "hookcap"'s band for Ɋ (ref O) and ɋ.sc (o.sc): q without its
+    descender brought to ref's weight and height, its stem to H's or h.sc's,
+    then q_tail no deeper than ɋ's (Charis). The Italic's flat top, thinned
+    to a point by the enlarging, q's share of the stem again (the designer:
+    "a bit aggressive"): its width, how much lower, the notch beside the bowl."""
+    small = ref == "o.sc"
+    top = ((66, 14, 12) if small else (78, 34, 14)) if style == "Italic" else None
+    return ("s" if small else "c", "o", ref, (-16, 1040 if small else 1434), ("n", "h.sc" if small else "H"), top,
+            partial(q_tail, y_cut=y_cut, depth=402 if "Italic" in style else 420, bold="Bold" in style, rsb=rsb))
+
 def didot_esh_curl_stroke(y_join=80, **kw):
     """Stroke callback wrapping didot_esh_curl_pieces so Italic/BoldItalic
     measure uni0283's live stem (l, r) at y_join before sidebearing shifts."""

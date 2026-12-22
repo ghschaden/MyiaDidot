@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni0224" format="2">
+	<unicode hex="0224"/>
+	<advance width="1360"/>
+	<outline>
+		<contour>
+			<point x="140" y="921" type="line"/>
+			<point x="182" y="1434" type="line"/>
+			<point x="1204" y="1434" type="line"/>
+			<point x="1204" y="1390" type="line"/>
+			<point x="411" y="52" type="line"/>
+			<point x="790" y="52" type="line" smooth="yes"/>
+			<point x="1048" y="52"/>
+			<point x="1215" y="-18"/>
+			<point x="1215" y="-105" type="curve" smooth="yes"/>
+			<point x="1215" y="-253"/>
+			<point x="1106" y="-317"/>
+			<point x="996" y="-370" type="curve"/>
+			<point x="960" y="-370" type="line"/>
+			<point x="1018" y="-293"/>
+			<point x="1065" y="-242"/>
+			<point x="1065" y="-115" type="curve" smooth="yes"/>
+			<point x="1065" y="-51"/>
+			<point x="1014" y="0"/>
+			<point x="950" y="0" type="curve" smooth="yes"/>
+			<point x="154" y="0" type="line"/>
+			<point x="154" y="48" type="line"/>
+			<point x="947" y="1382" type="line"/>
+			<point x="594" y="1382" type="line" smooth="yes"/>
+			<point x="472" y="1382"/>
+			<point x="383" y="1342"/>
+			<point x="315" y="1242" type="curve" smooth="yes"/>
+			<point x="251" y="1148"/>
+			<point x="223" y="1065"/>
+			<point x="192" y="921" type="curve"/>
+		</contour>
+	</outline>
+	<anchor name="DotBelow" x="726" y="-20"/>
+	<anchor name="Bottom" x="726" y="0"/>
+	<anchor name="TopCap" x="726" y="1580"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.builtFrom</key>
+			<dict>
+				<key>Z</key>
+				<string>f1fed046c1e1</string>
+			</dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+		</dict>
+	</lib>
+</glyph>
