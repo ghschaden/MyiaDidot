@@ -280,7 +280,11 @@ def closure(graph, font, asked):
     if hit:
         raise OnlyError(f"{' '.join(want)}: {' '.join(hit)} is a measure of the whole style "
                         "(or built on what is asked): use --out without --only")
-    N = _reach(D, graph) | set(roots)
+    # marks_below tries every letter with a tail against these marks
+    from marks_below import MARKS
+
+    below = {cmap[u] for marks in MARKS.values() for u in marks if u in cmap}
+    N = _reach(D | below, graph) | set(roots)
     for _ in range(len(groups) + 1):
         before = len(N)
         for _label, group in groups:

@@ -47,6 +47,7 @@ import itertools
 import math
 import sys
 import unicodedata
+from dataclasses import dataclass
 from pathlib import Path
 
 import pathops
@@ -1519,8 +1520,18 @@ UNSPLIT = True
 # 2 units, a notch). Off in the
 # Bold Italic (make_bold), whose letters are stroked after: there the same
 # rounding moved the stroker's fit (ᴅ's bowl in pieces, Ɠ ƙ, 2026-12-02),
-# as it did the superiors' (SMOOTH_SUPERIORS)
-SMOOTH_UNSPLIT = True
+# as it did the superiors'.
+# superiors rounded smoothly (draw_path's smooth): in the Italic only. In
+# the Bold Italic, whose superiors are stroked after, the same rounding
+# moved the stroker's fit by up to 24 units and notched ⁿ's crotch
+# (2026-11-22); its superiors stay rounded plainly until phase 8.
+@dataclass(frozen=True)
+class Rounding:
+    joined: bool = True  # the contours unsplit joined
+    superiors: bool = False
+
+
+ROUNDING = Rounding()  # each generator sets its style's
 
 
 def unsplit(rec, joined_in=None):
@@ -1711,7 +1722,7 @@ def draw_path(font, src, dst, out, smooth=False):
     out.draw(cubic) if hasattr(out, "draw") else out.replay(cubic)
     joined = []  # the contours unsplit joined curves in: rounded smoothly
     if UNSPLIT:
-        unsplit(rec, joined if SMOOTH_UNSPLIT else None)
+        unsplit(rec, joined if ROUNDING.joined else None)
     ref = DecomposingRecordingPen(font)
     src.draw(ref)
     first = len(dst.contours)
@@ -1729,12 +1740,6 @@ def draw_path(font, src, dst, out, smooth=False):
                 for p in contour.points:  # as RoundingPen rounds
                     p.x, p.y = otRound(p.x), otRound(p.y)
 
-
-# superiors rounded smoothly (draw_path's smooth): set by make_italic only.
-# In the Bold Italic, whose superiors are stroked after, the same rounding
-# moved the stroker's fit by up to 24 units and notched ⁿ's crotch
-# (2026-11-22); its superiors stay rounded plainly until phase 8.
-SMOOTH_SUPERIORS = False
 
 # hooks are taken from the font: the top of f (up), the descender of ȷ (down)
 HOOK_SRC = {"up": ("f", 1512), "down": ("uni0237", -628)}
@@ -3099,7 +3104,7 @@ def build(font, ch, op, source, band, name=None):
                 g.appendAnchor({"name": a.name, "x": a.x, "y": a.y})
     elif op == "superior":
         out, g.width = superior(font, source, *(band if isinstance(band, tuple) else [band] if band else []))
-        draw_path(font, src, g, out, smooth=SMOOTH_SUPERIORS or ch in ROUND_SMOOTHLY)
+        draw_path(font, src, g, out, smooth=ROUNDING.superiors or ch in ROUND_SMOOTHLY)
     elif op in ("enlarge", "stretch"):
         src_ref, dst_ref, *rest = band
         fit = tuple(v for v in rest if not isinstance(v, str)) or None

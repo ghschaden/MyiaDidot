@@ -7,7 +7,7 @@ import pathops
 import ufoLib2
 from conftest import ROOT
 from fontTools.pens.recordingPen import DecomposingRecordingPen
-from make_bold import SLANT
+from italic_geometry import SLANT
 from make_italic import shear
 
 

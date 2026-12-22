@@ -13,12 +13,12 @@ from quality.checks import construction
 def _rounded_as_generated(request, monkeypatch):
     """the ligatures made again rounded as their generator rounds them:
     make_bold turns derive's smooth rounding of joined curves off in the
-    Bold Italic (SMOOTH_UNSPLIT)"""
+    Bold Italic (derive.ROUNDING)"""
     if "ufo" in request.fixturenames:
         import derive
 
         ufo = request.getfixturevalue("ufo")
-        monkeypatch.setattr(derive, "SMOOTH_UNSPLIT", ufo.info.styleName != "Bold Italic")
+        monkeypatch.setattr(derive, "ROUNDING", derive.Rounding(joined=ufo.info.styleName != "Bold Italic"))
 
 
 def outline(glyph):

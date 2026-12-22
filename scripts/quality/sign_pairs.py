@@ -7,7 +7,9 @@ each other; a hyphen or a quote faces a capital in none, and collisions.py
 finds only signs too near. Here the white is the plain one between the two
 inks' extremes, kerning on, less the same of H beside the sign, in
 thousandths of the em. Listed: the pairs outside the references' range.
-Myia's italics lean, so do the references'.
+Myia's italics lean, so do the references'. Most references leave Greek and
+Cyrillic capitals unkerned there: a letter with a Latin twin (Т: T) may
+stand as either does in them.
 """
 
 import sys
@@ -22,6 +24,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import italic_kerning  # noqa: E402
 
 PAIRS = ("T-", "V-", "W-", "Y-", "-T", "-V", "-W", "-Y", "“A", "‘A", "A”", "A’")
+TWINS = {"Т": "T", "Τ": "T", "У": "Y", "Υ": "Y", "Ѵ": "V"}
+PAIRS += tuple(p for c in (*TWINS, "Г", "Γ") for p in (f"{c}-", f"-{c}"))
 MARGIN = 5  # thousandths of the em past the range
 
 
@@ -40,7 +44,8 @@ def whites(path):
         glyphs[cmap[ord(pair[1])]].draw(right)
         return (buf.glyph_positions[0].x_advance - left.bounds[2] + right.bounds[0]) * 1000 / em
 
-    return {p: white(p) - white("".join("H" if c.isalpha() else c for c in p)) for p in PAIRS}
+    return {p: white(p) - white("".join("H" if c.isalpha() else c for c in p))
+            for p in PAIRS if all(ord(c) in cmap for c in p)}
 
 
 def outside(style, otf):
@@ -49,7 +54,9 @@ def outside(style, otf):
     refs = [whites(p) for p in italic_kerning.references(style)]
     out = {}
     for pair, w in mine.items():
-        low, high = min(r[pair] for r in refs), max(r[pair] for r in refs)
+        twin = "".join(TWINS.get(c, c) for c in pair)
+        theirs = [r[p] for r in refs for p in {pair, twin} if p in r]
+        low, high = min(theirs), max(theirs)
         off = w - high if w > high else w - low if w < low else 0
         if abs(off) > MARGIN:
             out[pair] = round(off)

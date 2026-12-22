@@ -117,10 +117,10 @@ def test_every_base_is_unsplit():
 def test_joined_curves_rounded_smoothly():
     """a glyph with joined curves is rounded by round_smoothly (draw_path's
     smooth), but in the Bold Italic, which make_bold turns off
-    (SMOOTH_UNSPLIT: the stroker's fit moved, ᴅ's bowl in pieces)"""
+    (derive.ROUNDING: the stroker's fit moved, ᴅ's bowl in pieces)"""
     src = (ROOT / "scripts" / "make_bold.py").read_text(encoding="utf-8")
-    assert "derive.SMOOTH_UNSPLIT = not italic" in src
-    assert derive.SMOOTH_UNSPLIT
+    assert "derive.ROUNDING = derive.Rounding(joined=not italic)" in src
+    assert derive.ROUNDING.joined
 
 
 def test_a_node_on_an_axis_tangent_stays():

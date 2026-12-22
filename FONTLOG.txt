@@ -26,6 +26,21 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Greek and Cyrillic capitals beside a hyphen; generators tidied
+  - Approved proof: `proofs/2026-12/hyphen-greek-cyrillic-2026-12-22.pdf`.
+  - Т Τ, У Ў Υ and Ѵ beside a hyphen kerned as T, Y and V in each style;
+    the italics' Г Γ before one brought into the references' range. Ъ Ћ Ђ
+    as they were. sign_pairs.py and test_quotes_and_hyphens take them in.
+  - make_bold: the style's settings one Style value (style_of), not four
+    globals set in main; derive's two rounding flags one ROUNDING value.
+    make_italic.main and recipe_bands.latin_ext_g_recipes split into named
+    functions. No glyph changed in any style after a whole regeneration.
+  - tests/test_italic_inside.py deslants now: it read make_bold's slant
+    before a run had set it (0), so it tested the slanted letters.
+  - Partial runs (--only) read the marks below that marks_below.py tries
+    the tailed letters against; without them those anchors came out
+    otherwise than in a whole run. The fonts were not affected.
+
 2026-12-22 Marks below under the tails; carets; Bold € $ and Bold Italic §
   - Approved proof: `proofs/2026-12/marks-below-2026-12-22.pdf`.
   - The syllabic and voiceless marks and the dot below hang under the tail
@@ -11605,6 +11620,12 @@ From "Next: coverage (Phase 11)" (done 2026-12-21):
       spacing corner; ᷄–᷉ straight strokes, the Bold's and Bold Italic's
       kept as weighted (2026-12-21, the designer); retracted ̠'s 64 u bar
       holds at 10 pt (note closed).
+
+From "Left of the quality review (2026-12-22)" (done 2026-12-22):
+
+- [x] Cyrillic and Greek capitals beside a hyphen are not kerned.
+- [x] `make_bold`/`derive`: the style's settings as one object instead of
+      globals; `make_italic.main` and `latin_ext_g_recipes` split.
 
 Acknowledgements
 ----------------

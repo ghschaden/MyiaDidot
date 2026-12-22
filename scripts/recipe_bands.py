@@ -27,6 +27,7 @@ Bold Italic keeps the Italic's, as the Bold the Regular's: the designer,
 
 import math
 from dataclasses import dataclass
+from functools import partial
 
 BIG = 10000
 
@@ -1814,503 +1815,543 @@ class AttachBand:
         return self.fn(up)
 
 
+@dataclass(frozen=True)
+class ExtG:
+    """Latin Extended-G's measures in one style (latin_ext_g_recipes)."""
+    bold: bool
+    italic: bool
+    w_stem: float
+    sx: float
+    y_bot: float
+    ry_r: float
+    rx_p: float
+    ry_p: float
+    p_depth: float
+    bar_t: float
+    bar_over: float
+    hair_p: float
+
+
+def _vrun_mid(up, base, x, pick=0):
+    import derive
+    runs = derive.vertical_runs(up, base, x)
+    y0, y1 = runs[pick]
+    return round((y0 + y1) / 2.0, 1), round(y1 - y0, 1)
+
+
+def _rising(up, base, x):
+    """(y, width across, degrees) of the exit stroke rising through x: a
+    hook leaving along it at its hairline, not across its taller
+    vertical run (the Bold Italic's 𝼓 𝼕 𝼚 swelled there, 2026-12-20)"""
+    import derive
+    y0, _ = _vrun_mid(up, base, x - 10)
+    y1, _ = _vrun_mid(up, base, x + 10)
+    yc, t = _vrun_mid(up, base, x)
+    a = math.atan2(y1 - y0, 20)
+    # the fillet from 25 u back along the underside (_under_fillet)
+    xf = x - 25
+    b0, bf, b1 = (derive.vertical_runs(up, base, xf + d)[0][0] for d in (-10, 0, 10))
+    under = (xf, round(bf, 1), round((b1 - b0) / 20, 3))
+    return yc, round(t * math.cos(a), 1), round(math.degrees(a), 1), under
+
+
+def _bottom_min_x(up, base, x_lo=-BIG, x_hi=BIG, y_hi=BIG):
+    pts = [(p.x, p.y) for c in up[base] for p in c
+           if p.type is not None and x_lo <= p.x <= x_hi and p.y <= y_hi]
+    x_mn, _ = min(pts, key=lambda t: t[1])
+    return round(x_mn, 1)
+
+
+def _feng_trill(wt, up):
+    import derive
+    bb = up["uni02A9"].getBounds(up)
+    y_top = round(bb.yMax, 1)
+    runs_top = derive.stems_at(up, "uni02A9", y_top - 18)
+    x0 = round((runs_top[0][0] + runs_top[0][1]) / 2.0, 1)
+    x_end = round(bb.xMax, 1)
+    hair = 56 if wt.bold else 48
+    t_cusp = 84 if wt.bold else 72
+    y_dip = round(y_top - (148 if wt.bold else 137), 1)
+    if wt.bold and not wt.italic:
+        # Smooth round Didot teardrop arch+ball for Bold (avoiding Bold f/r's
+        # slightly flattened/angular ball face)
+        k = 0.5523
+        r_b = 100.0
+        y_b = round(y_top - 148.0, 1)
+        x_bc = round(x_end - r_b, 1)
+        x_p3 = round(x_end - 220.0, 1)
+        span = x_p3 - x0
+        x_c1 = round(x0 + span * 0.34, 1)
+        x_c2 = round(x0 + span * 0.68, 1)
+        r_cusp = round(t_cusp / 2.0, 1)
+        # Outer arch from (x_p3, y_top) seamlessly into right tangent (x_end, y_b),
+        # inner arch from (x_p3, y_top - hair) into ball center-left
+        dx_o = x_end - x_p3
+        dy_o = y_top - y_b
+        y_in = y_top - hair
+        x_bi = round(x_bc - r_b * 0.45, 1)
+        arch_r = [
+            (round(x_p3 - 14, 1), round(y_top, 1)),
+            (x_p3, round(y_top, 1)),
+            ((round(x_p3 + k * dx_o, 1), round(y_top, 1)),
+             (x_end, round(y_b + k * dy_o, 1)),
+             (x_end, y_b)),
+            (x_bi, y_b),
+            ((x_bi, round(y_b + k * (y_in - y_b), 1)),
+             (round(x_p3 + k * (x_bi - x_p3), 1), round(y_in, 1)),
+             (x_p3, round(y_in, 1))),
+            (round(x_p3 - 14, 1), round(y_in, 1)),
+        ]
+        pieces = [
+            ("poly", _trill_half_wave_right(x0, x_c1, y_top, y_dip, hair, t_cusp),
+             (0, 0), (1, 1, 0, 0)),
+            ("poly", didot_circle_poly(x_c1, y_dip, r_cusp),
+             (0, 0), (1, 1, 0, 0)),
+            ("poly", _trill_full_arch(x_c1, x_c2, y_top, y_dip, hair, t_cusp, t_cusp),
+             (0, 0), (1, 1, 0, 0)),
+            ("poly", didot_circle_poly(x_c2, y_dip, r_cusp),
+             (0, 0), (1, 1, 0, 0)),
+            ("poly", _trill_half_wave_left(x_c2, x_p3, y_top, y_dip, hair, t_cusp),
+             (0, 0), (1, 1, 0, 0)),
+            ("poly", arch_r, (0, 0), (1, 1, 0, 0)),
+            ("poly", didot_circle_poly(x_bc, y_b, r_b),
+             (0, 0), (1, 1, 0, 0)),
+        ]
+        return ("x", [(round(x0 - 1, 1), 1150, BIG, BIG)], pieces)
+    # Measure native f top-right arch+ball width from uni02A9 (above y=1150)
+    f_right = max(p.x for c in up["uni02A9"] for p in c if p.y > 1150)
+    f_half_w = f_right - x0
+    x_p3 = round(x_end - f_half_w, 1)
+    span = x_p3 - x0
+    x_c1 = round(x0 + span * 0.34, 1)
+    x_c2 = round(x0 + span * 0.68, 1)
+    return ("x", [(round(x0 - 1, 1), 1150, BIG, BIG)],
+            didot_feng_trill_pieces(x0, x_c1, x_c2, x_p3, y_top=y_top,
+                                    y_dip=y_dip, hair=hair, t_cusp=t_cusp,
+                                    base="uni02A9"))
+
+
+def _sc_l_belt(wt, up):
+    import derive
+    l, r = derive.stems_at(up, "uni029F", 440)[0]
+    bt = 64 if wt.bold else 52
+    tl = 104 if wt.bold else 82
+    rx, ry = (205, 145) if wt.bold else (155, 122)
+    y_bar = 440
+    xs = round(l + 55, 1)
+    return ("x", [], [
+        ("curl", {"at": ("pt", xs, y_bar, bt), "dir": 180, "turn": "cw",
+                  "r": (rx, ry), "sweep": 195, "ball": round(bt / 2), "t": (tl, bt), "lead": 0},
+         (0, 0), (1, 1, 0, 0)),
+        ("rect", (round(xs - 10, 1), round(y_bar - bt / 2, 1), round(r + 255, 1), round(y_bar + bt / 2, 1)),
+         (0, 0), (1, 1, 0, 0)),
+    ])
+
+
+def _turned_y_belt(wt, up):
+    import derive
+    l1, r1 = derive.stems_at(up, "uni028E", 100)[1]
+    l5, r5 = derive.stems_at(up, "uni028E", 500)[1]
+    return ("x", [], didot_turned_y_belt_pieces(l1, r1, l5, r5, bold=wt.bold))
+
+
+def _s_curl(wt, up):
+    import derive
+    bb = up["s"].getBounds(up)
+    x_att = _bottom_min_x(up, "s", x_lo=250)
+    yc, t_bot = _vrun_mid(up, "s", x_att)
+    y_bot_s = yc - t_bot / 2.0
+    y_bot_in = yc + t_bot / 2.0
+    if wt.italic and wt.bold:
+        cuts = [(-BIG, -100, 390.0, 362.0), (-BIG, -100, x_att, 140.0)]
+    elif wt.italic:
+        cuts = [(-BIG, -100, 315.0, 355.0), (-BIG, -100, x_att, 140.0)]
+    elif wt.bold:
+        cuts = [(-BIG, -100, x_att, 322.0)]
+    else:
+        cuts = [(-BIG, -100, x_att, 345.0)]
+    _, r_outer150 = derive.stems_at(up, "s", 150)[-1]
+    if wt.italic and wt.bold:
+        x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin + 24, 1), 126.0, 56.0, 88.0, 290.0, 52.0, -46.0, 0.51
+    elif wt.italic:
+        x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin + 8, 1), 92.0, 46.0, 66.0, 300.0, 28.0, -45.0, 0.51
+    elif wt.bold:
+        x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin - 2, 1), 128.0, 58.0, 88.0, 308.0, 52.0, -48.0, 0.52
+    else:
+        x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin - 10, 1), 94.0, 48.0, 66.0, 315.0, 38.0, -45.0, 0.51
+    return ("x", cuts, didot_s_cross_curl_pieces(
+        x_att, y_bot_s, y_bot_in, x_lo, y_t, round(r_outer150 - ex_dx, 1),
+        y_e, t_l, t_t, t_e, peak_ratio=pr))
+
+
+def _esh_double_bar_curl(wt, up):
+    import derive
+    l_bar, r_bar = derive.stems_at(up, "uni0283", 450)[0]
+    y_join = 80 if wt.italic else -80
+    l_c, r_c = derive.stems_at(up, "uni0283", y_join)[0]
+    y_bot_c = -310 if wt.italic else -328
+    y_top_c = (35 if wt.bold else 30) if wt.italic else 45
+    rx_l = (225 if wt.bold else 205) if wt.italic else 260
+    ex_dx = (285 if wt.bold else 265) if wt.italic else 200
+    y_exit = -315 if wt.italic else -330
+    hair_c = 62 if (wt.bold and wt.italic) else 64 if wt.bold else 52
+    tl = 135 if (wt.bold and wt.italic) else 145 if wt.bold else 102
+    te = 120 if (wt.bold and wt.italic) else 130 if wt.bold else 90
+    w = 923 if (wt.bold and wt.italic) else 842 if wt.bold else 790
+    pieces = (didot_smooth_curl_pieces(l_c, r_c, y_join, y_bot=y_bot_c,
+                                       y_top=y_top_c, rx_left=rx_l,
+                                       x_exit_dx=ex_dx, y_exit=y_exit,
+                                       hair=hair_c, t_left=tl, t_exit=te)
+              + didot_double_bar_pieces(l_bar, r_bar, 350, 560, over=wt.bar_over, t=wt.bar_t))
+    return ("x", [(-BIG, -BIG, BIG, y_join)], pieces, w)
+
+
+def _turned_t_curl(wt, up):
+    import derive
+    y_cross = max(range(-80, 260, 10),
+                  key=lambda y: sum(b - a for a, b in derive.stems_at(up, "uni0287", y)))
+    y_probe = y_cross - 80
+    runs = derive.stems_at(up, "uni0287", y_probe)
+    if not runs:
+        runs = derive.stems_at(up, "uni0287", y_cross + 80)
+    l, r = runs[0]
+    y_join = y_cross - (100 if (wt.bold and not wt.italic) else 90)
+    y_top = y_cross - (70 if (wt.bold and not wt.italic) else 55)
+    y_bot_c = y_top - (330 if not wt.italic else 300)
+    hair_c = 62 if wt.bold else 52
+    tl = 142 if wt.bold else 102
+    te = 128 if wt.bold else 92
+    rx_l = 240 if wt.bold else 210
+    ex_dx = 175 if (wt.bold and wt.italic) else 195 if wt.bold else 180 if wt.italic else 160
+    w_t = round(up["uni0287"].width + (45 if wt.bold else 20)) if wt.italic else None
+    pieces = didot_smooth_curl_pieces(l, r, y_join, y_bot=y_bot_c, y_top=y_top,
+                                      rx_left=rx_l, x_exit_dx=ex_dx, y_exit=y_bot_c,
+                                      hair=hair_c, t_left=tl, t_exit=te)
+    return ("x", [(-BIG, -BIG, BIG, y_join)], pieces, w_t) if w_t else (
+           "x", [(-BIG, -BIG, BIG, y_join)], pieces)
+
+
+def _inv_glottal_curl(wt, up):
+    import derive
+    bb = up["uni0296"].getBounds(up)
+    x_att = _bottom_min_x(up, "uni0296")
+    yc, t = _vrun_mid(up, "uni0296", x_att)
+    # Preserve ʖ's full lower-curve width out to its left wall at y=150
+    runs150 = derive.stems_at(up, "uni0296", 150)
+    x_lo = round(runs150[0][0], 1) if runs150 else round(bb.xMin, 1)
+    x_right = round(runs150[-1][1], 1) if runs150 else round(bb.xMax, 1)
+    tl = 136 if wt.bold else 98
+    th = 60 if wt.bold else 52
+    te = 128 if wt.bold else 92
+    y_top_c = 300 if wt.bold else 290
+    return ("x", [(-BIG, -100, x_att, 460)],
+            didot_s_curl_pieces(x_att, yc, t, x_lo=x_lo,
+                                x_exit_out=round(x_right + (55 if wt.bold else 40), 1),
+                                y_top=y_top_c, y_exit=-30, t_left=tl,
+                                t_hair=th, t_exit=te))
+
+
+def _stretched_c_curl(wt, up):
+    bb_c = up["c"].getBounds(up)
+    bb_sc = up["uni0297"].getBounds(up)
+    dy = round(bb_sc.yMin - bb_c.yMin, 1)
+    if wt.italic and wt.bold:
+        # Align vertical exit tail at x_att - 155 (matching BI ɕ's loop_c:
+        # 600 - 445 = 155) so the inner loop counter is smooth and open
+        x_att = round(bb_sc.xMin + (bb_sc.xMax - bb_sc.xMin) * 0.68, 1)
+        yc, _ = _vrun_mid(up, "uni0297", x_att)
+        return ("x", [(round(x_att - 45, 1), -BIG, BIG, round(dy + 380, 1))], [
+            ("curl", {"at": ("pt", x_att, yc, 60), "dir": 10, "turn": "ccw",
+                      "r": (150, 150), "sweep": 270, "ball": 55, "t": (155, 60), "lead": 35},
+             (0, 0), (1, 1, 0, 0)),
+            ("line", ((round(x_att - 155, 1), round(dy + 180, 1)),
+                      (round(x_att - 155, 1), round(bb_sc.yMin - 210, 1)), 155),
+             (0, 0), (1, 1, 0, 0)),
+        ])
+    if wt.italic:
+        x_att = round(bb_sc.xMin + (bb_sc.xMax - bb_sc.xMin) * 0.68, 1)
+        yc, _ = _vrun_mid(up, "uni0297", x_att)
+        return ("x", [(round(x_att + 5, 1), -BIG, BIG, round(dy + 380, 1))], [
+            ("curl", {"at": ("pt", x_att, yc, 50), "dir": 10, "turn": "ccw",
+                      "r": (100, 130), "sweep": 270, "ball": 36, "t": (90, 50)},
+             (0, 0), (1, 1, 0, 0)),
+            ("line", ((round(x_att - 117, 1), round(dy + 150, 1)),
+                      (round(x_att - 117, 1), round(bb_sc.yMin - 205, 1)), 90),
+             (0, 0), (1, 1, 0, 0)),
+        ])
+    # Bold upright: exact match to Bold ɕ, with tail starting at loop's
+    # vertical center (dy + 160) so the center-right stem stays dead-straight
+    return ("x", [(585, -BIG, BIG, round(dy + 400, 1))], [
+        ("curl", {"at": ("pt", 670, round(10 + dy, 1), 60), "dir": 0, "turn": "ccw",
+                  "r": (160, 150), "sweep": 270, "ball": 60, "t": (150, 60), "lead": 35},
+         (0, 0), (1, 1, 0, 0)),
+        ("line", ((510, round(160 + dy, 1)), (510, round(bb_sc.yMin - 220, 1)), 150),
+         (0, 0), (1, 1, 0, 0)),
+    ])
+
+
+def _l_fishhook(wt, up):
+    import derive
+    l_l, l_r = derive.stems_at(up, "l", 700)[0]
+    # Measure r's main vertical stem at y=300 (single stem in all styles,
+    # avoiding italic r's left entry serif at y=500..700)
+    r_l, r_r = derive.stems_at(up, "r", 300)[0]
+    r_bb = up["r"].getBounds(up)
+    dx = round(l_r - r_r, 1)
+    r_cut = round(r_r - 20, 1)
+    y_cut = 480
+    w = round(r_bb.xMax + dx + (40 if not wt.italic else 65))
+    return ("x", [], [("r", (r_cut, y_cut, BIG, BIG), (r_r, 0), (1, 1, l_r, 0))], w)
+
+
+def _ezh_compound_retroflex(wt, base, keep_pick):
+    def _fn(up):
+        import derive
+        x_keep = round(derive.stems_at(up, base, 200)[keep_pick][1], 1)
+        # Match ᶚ (uni1D9A)'s exact attachment offset relative to ʒ's bottom min
+        dx = _bottom_min_x(up, base) - _bottom_min_x(up, "uni0292")
+        x_ezh_ref = 480 if (wt.bold and wt.italic) else 640 if wt.bold else 440
+        x_att = round(x_ezh_ref + dx, 1)
+        if wt.italic and not wt.bold and base == "uni026E":
+            # 𝼅: at ʒ's own bottom (its horizontal tangent), approved 2026-12-20
+            x_att = _bottom_min_x(up, base)
+        yc, t = _vrun_mid(up, base, x_att)
+        rx_ez = 115 if wt.bold else 78
+        ry_ez = 94 if (wt.bold and wt.italic) else 92 if wt.bold else 68
+        yb = -870 if (wt.bold and wt.italic) else -845 if wt.bold else -830
+        hd = 260 if (wt.bold and wt.italic) else 265 if wt.bold else 255
+        if wt.italic:
+            # In Italic/BI ɮ and ʤ, ʒ's bottom ball sits below y=-30; keep
+            # cut strictly below -30 so d/l and ʒ's upper/mid body are untouched
+            cuts = [(-BIG, -BIG, x_att, -30)] if base == "uni026E" else [(round(x_keep - 180, 1), -BIG, x_att, -30)]
+        else:
+            left_pad = 165 if base == "uni02A4" else 65
+            cuts = [(x_keep, -BIG, x_att, 160), (round(x_keep - left_pad, 1), -BIG, round(x_keep + 2, 1), 0)]
+        # 𝼅 Italic (raw: unscaled, it swelled +27%) and 𝼙 Bold Italic: no
+        # ball at the turn (approved Option B, 2026-12-20)
+        plain = wt.italic and (base == "uni02A4" if wt.bold else base == "uni026E")
+        return retroflex_tail(x_att, yc, t, "left", w_stem=wt.w_stem, rx_in=rx_ez,
+                              ry_in=ry_ez, y_bot=yb, hook_depth=hd, sx=wt.sx,
+                              bold=wt.bold, cuts=cuts,
+                              ball=0 if plain else None,
+                              lead=2 if plain and not wt.bold else 3,
+                              raw=plain and not wt.bold)
+    return _fn
+
+
+def _long_r_retroflex(wt, up):
+    import derive
+    if wt.italic:
+        # Measure the long vertical leg right at the join height y=220
+        # (pick=-2 is the main stem, pick=-1 is the exit curl) so there is 0 step/recess
+        runs = derive.stems_at(up, "uni027A", 220)
+        l, r = runs[-2]
+        cuts = [(round(l + 2, 1), -BIG, BIG, 218), (round(r + 2, 1), -BIG, BIG, 460)]
+        return ("x", cuts, [
+            ("poly", didot_retroflex_poly(l, r, 235, -20, 382, sx=0.80, bold=wt.bold),
+             (0, 0), (1, 1, 0, 0)),
+        ])
+    l, r = derive.stems_at(up, "uni027A", 1000)[0]
+    cuts = [(round(l - 2, 1), -BIG, BIG, 100)]
+    return ("x", cuts, [
+        ("poly", didot_retroflex_poly(l, r, 120, -60, 360, sx=0.80, bold=wt.bold),
+         (0, 0), (1, 1, 0, 0)),
+    ])
+
+
+def _exclam_retroflex(wt, up):
+    # Keep exclam's native bottom dot completely intact; drop retroflex hook
+    # straight down from the center of the dot
+    dot_c = min(up["exclam"], key=lambda c: min(p.y for p in c))
+    xs = [p.x for p in dot_c]
+    ys = [p.y for p in dot_c]
+    cx = round((min(xs) + max(xs)) / 2.0, 1)
+    cy = round((min(ys) + max(ys)) / 2.0, 1)
+    l = round(cx - wt.w_stem / 2.0, 1)
+    r = round(cx + wt.w_stem / 2.0, 1)
+    w = 640 if wt.bold else 560
+    return ("x", [], [
+        ("poly", didot_retroflex_poly(l, r, round(cy + 15, 1), 0,
+                                      402 if wt.italic else 420, sx=wt.sx, bold=wt.bold),
+         (0, 0), (1, 1, 0, 0)),
+    ], w)
+
+
+def _i_stroke_retroflex(wt, up):
+    import derive
+    if wt.italic:
+        # Option B (2026-12-20): on the exit stroke, no ball; the Italic's raw
+        _, r_st = derive.stems_at(up, "uni0268", 100)[0]
+        if wt.bold:
+            x_att = round(r_st + 60, 1)
+            yc, t, rise, under = _rising(up, "uni0268", x_att)
+            return retroflex_tail(x_att, yc, t, "right", w_stem=150, rx_in=92,
+                                  ry_in=86, y_bot=-402, hook_depth=260, sx=0.72,
+                                  bold=True, cuts=[(x_att, -BIG, BIG, 380)],
+                                  ball=0, rise=rise, under=under)
+        x_att = round(r_st + 50, 1)
+        yc, t = _vrun_mid(up, "uni0268", x_att)
+        return retroflex_tail(x_att, yc, t, "right", w_stem=wt.w_stem, rx_in=70,
+                              ry_in=wt.ry_r, y_bot=wt.y_bot, hook_depth=255, sx=wt.sx,
+                              bold=False, cuts=[(x_att, -BIG, BIG, 360)],
+                              ball=0, raw=True)
+    # Bold: out on the right foot serif (Option B, 2026-12-20)
+    _, r = derive.stems_at(up, "uni0268", 200)[-1]
+    x_att = round(r + 85, 1)
+    yc, t = _vrun_mid(up, "uni0268", round(r + 25, 1))
+    return retroflex_tail(x_att, yc, t, "right", w_stem=wt.w_stem, rx_in=92, ry_in=84,
+                          y_bot=-420, hook_depth=270, sx=wt.sx, bold=True,
+                          cuts=[(round(x_att + 2, 1), -BIG, BIG, 100)], ball=0)
+
+
+def _o_retroflex(wt, up):
+    import derive
+    l, r = derive.stems_at(up, "o", 200)[0]
+    l_drop = round(l - (8 if wt.bold else 12), 1)
+    return ("x", [], [
+        ("poly", didot_retroflex_poly(l_drop, round(l_drop + wt.w_stem, 1), 220, 0,
+                                      402 if wt.italic else 420, sx=wt.sx, bold=wt.bold),
+         (0, 0), (1, 1, 0, 0)),
+    ])
+
+
+def _tesh_retroflex(wt, up):
+    # Attach at the EXACT lowest horizontal tangent of ʃ's bottom hook
+    x_att = _bottom_min_x(up, "uni02A7")
+    yc, t = _vrun_mid(up, "uni02A7", x_att)
+    rx_sh = 125 if wt.bold else 78
+    ry_sh = 94 if wt.bold else 68
+    yb = -885 if (wt.bold and wt.italic) else -935 if wt.bold else -825
+    hd = 255 if (wt.bold and wt.italic) else 210 if wt.bold else 240
+    sx_sh = 0.70 if wt.bold else 0.66
+    return retroflex_tail(x_att, yc, t, "left", w_stem=wt.w_stem, rx_in=rx_sh,
+                          ry_in=ry_sh, y_bot=yb, hook_depth=hd, sx=sx_sh,
+                          bold=wt.bold, cuts=[(-BIG, -BIG, x_att, -150)])
+
+
+def _c_retroflex(wt, up):
+    band = didot_c_hook(*c_hook_measure(up, wt.w_stem), wt.w_stem, wt.y_bot, wt.sx, bold=wt.bold)
+    # sloped, the hook hangs within c's width: c's advance (the recipe's
+    # own counted the hook again, 231 u off the next letter in the Italic)
+    return band + (up["c"].width,) if wt.italic else band
+
+
+def _foot_palatal(wt, base):
+    def _fn(up):
+        import derive
+        if wt.italic:
+            if base == "uni027E":
+                l, r = derive.stems_at(up, base, 100)[0]
+                if wt.bold:
+                    # BI ɾ: keep native foot serif uncut, attach hook on right serif (r + 75)
+                    yc, t = _vrun_mid(up, base, round(r + 25, 1))
+                    return palatal_tail(round(r + 75, 1), yc, t, w_stem=wt.w_stem,
+                                        rx_in=92, ry_in=wt.ry_p, y_bot=wt.y_bot,
+                                        hook_depth=wt.p_depth, sx=wt.sx, bold=True,
+                                        x_from=round(r - 30, 1), ball=0)
+                # Italic ɾ: cut right serif tip and turn smoothly down
+                x_att = round(r + 35, 1)
+                yc, t = _vrun_mid(up, base, x_att)
+                return palatal_tail(x_att, yc, t, w_stem=wt.w_stem, rx_in=wt.rx_p,
+                                    ry_in=wt.ry_p, y_bot=wt.y_bot, hook_depth=wt.p_depth,
+                                    sx=wt.sx, bold=False,
+                                    cuts=[(round(x_att + 2, 1), -BIG, BIG, 120)])
+            # ɬ: right of l's stem on the exit curve (as ᶅ); ɹ: right of
+            # its main right stem (runs[-2] at y=100). Option B
+            # (2026-12-20): no ball; the Italic's raw, the Bold Italic's
+            # along the rising exit stroke
+            _, r_st = derive.stems_at(up, base, 100)[0 if base == "uni026C" else -2]
+            ell = base == "uni026C"
+            if wt.bold:
+                x_att = round(r_st + (65 if ell else 50), 1)
+                yc, t, rise, under = _rising(up, base, x_att)
+                return palatal_tail(x_att, yc, t, w_stem=wt.w_stem, rx_in=92,
+                                    ry_in=wt.ry_p, y_bot=wt.y_bot, hook_depth=wt.p_depth,
+                                    sx=wt.sx, bold=True, ball=0, rise=rise, under=under,
+                                    cuts=[(x_att, -BIG, BIG, 380 if ell else 480)])
+            x_att = round(r_st + (40 if ell else 25), 1)
+            yc, t = _vrun_mid(up, base, x_att)
+            return palatal_tail(x_att, yc, t, w_stem=wt.w_stem, rx_in=70,
+                                ry_in=wt.ry_p, y_bot=wt.y_bot, hook_depth=wt.p_depth,
+                                sx=wt.sx, bold=False, ball=0, raw=True, lead=0,
+                                cuts=[(x_att, -BIG, BIG, 360 if ell else 480)])
+        # Bold upright: attach cleanly out on right foot serif, measuring (yc, t) live
+        # (𝼓 𝼕 Option B, 2026-12-20, as 𝼖)
+        l, r = derive.stems_at(up, base, 200)[-1]
+        x_att = round(r + (70 if base == "uni027E" else 85), 1)
+        yc, t = _vrun_mid(up, base, round(r + 25, 1))
+        return palatal_tail(x_att, yc, t, w_stem=wt.w_stem, rx_in=92,
+                            ry_in=wt.ry_p, y_bot=-420, hook_depth=wt.p_depth,
+                            sx=wt.sx, bold=True,
+                            cuts=[(round(x_att + 2, 1), -BIG, BIG, 100)], ball=0)
+    return _fn
+
+
+def _bridge_palatal(wt, base, y_stem, pick=-1):
+    def _fn(up):
+        import derive
+        l, r = derive.stems_at(up, base, y_stem)[pick]
+        x_from = round(r - min(75, (r - l) * 0.45), 1)
+        # Clear stem/belly edge r by ~115 u with left edge of palatal ball
+        ball_reach = round(wt.w_stem / 2.0 + 366 * wt.sx, 1) if wt.bold else round(wt.w_stem / 2.0 + 352 * wt.sx, 1)
+        x_att = round(r + 115 + ball_reach - wt.rx_p, 1)
+        width = None
+        if base == "uni02A7":
+            # ʧ has negative rsb (esh overhang); ensure palatal stem fits inside advance
+            width = round(x_att + wt.rx_p + wt.w_stem / 2.0 + (75 if wt.bold else 60))
+        # 𝼒 Bold Italic: no ball (Option B, 2026-12-20)
+        return palatal_tail(x_att, round(wt.hair_p / 2, 1), wt.hair_p,
+                            w_stem=wt.w_stem, rx_in=wt.rx_p, ry_in=wt.ry_p,
+                            y_bot=wt.y_bot, hook_depth=wt.p_depth, sx=wt.sx,
+                            bold=wt.bold, x_from=x_from, width=width,
+                            ball=0 if wt.bold and wt.italic and base == "uni02A4" else None)
+    return _fn
+
+
 def latin_ext_g_recipes(bold=False, italic=False):
     """Self-measuring recipes for Latin Extended-G (U+1DF00-1DF1E, 25 non-
     mirror/turn glyphs excl. 𝼉 which follows each style's ʈ). Every attachment
     reads its live base geometry in `up` so Italic/Bold/BoldItalic stay immune
     to sidebearing shifts."""
-    w_stem = 150 if (bold and italic) else 148 if bold else 92 if italic else 105
-    sx = 0.72 if bold else 0.68 if italic else 0.70
-    y_bot = -402 if italic else -420
-    ry_r = 88 if (bold and not italic) else 78 if bold else 64 if italic else 68
-    rx_p = 80 if (bold and italic) else 78 if bold else 60 if italic else 65
-    ry_p = 78 if (bold and italic) else 76 if bold else 60 if italic else 64
-    p_depth = 320 if (bold and italic) else 330 if bold else 310 if italic else 320
-    bar_t = 68 if bold else 56
-    bar_over = 190 if bold else 168
-    hair_p = 60 if (bold and italic) else 54 if bold else 48
-
-    def _vrun_mid(up, base, x, pick=0):
-        import derive
-        runs = derive.vertical_runs(up, base, x)
-        y0, y1 = runs[pick]
-        return round((y0 + y1) / 2.0, 1), round(y1 - y0, 1)
-
-    def _rising(up, base, x):
-        """(y, width across, degrees) of the exit stroke rising through x: a
-        hook leaving along it at its hairline, not across its taller
-        vertical run (the Bold Italic's 𝼓 𝼕 𝼚 swelled there, 2026-12-20)"""
-        import derive
-        y0, _ = _vrun_mid(up, base, x - 10)
-        y1, _ = _vrun_mid(up, base, x + 10)
-        yc, t = _vrun_mid(up, base, x)
-        a = math.atan2(y1 - y0, 20)
-        # the fillet from 25 u back along the underside (_under_fillet)
-        xf = x - 25
-        b0, bf, b1 = (derive.vertical_runs(up, base, xf + d)[0][0] for d in (-10, 0, 10))
-        under = (xf, round(bf, 1), round((b1 - b0) / 20, 3))
-        return yc, round(t * math.cos(a), 1), round(math.degrees(a), 1), under
-
-    def _bottom_min_x(up, base, x_lo=-BIG, x_hi=BIG, y_hi=BIG):
-        pts = [(p.x, p.y) for c in up[base] for p in c
-               if p.type is not None and x_lo <= p.x <= x_hi and p.y <= y_hi]
-        x_mn, _ = min(pts, key=lambda t: t[1])
-        return round(x_mn, 1)
-
-    def _feng_trill(up):
-        import derive
-        bb = up["uni02A9"].getBounds(up)
-        y_top = round(bb.yMax, 1)
-        runs_top = derive.stems_at(up, "uni02A9", y_top - 18)
-        x0 = round((runs_top[0][0] + runs_top[0][1]) / 2.0, 1)
-        x_end = round(bb.xMax, 1)
-        hair = 56 if bold else 48
-        t_cusp = 84 if bold else 72
-        y_dip = round(y_top - (148 if bold else 137), 1)
-        if bold and not italic:
-            # Smooth round Didot teardrop arch+ball for Bold (avoiding Bold f/r's
-            # slightly flattened/angular ball face)
-            k = 0.5523
-            r_b = 100.0
-            y_b = round(y_top - 148.0, 1)
-            x_bc = round(x_end - r_b, 1)
-            x_p3 = round(x_end - 220.0, 1)
-            span = x_p3 - x0
-            x_c1 = round(x0 + span * 0.34, 1)
-            x_c2 = round(x0 + span * 0.68, 1)
-            r_cusp = round(t_cusp / 2.0, 1)
-            # Outer arch from (x_p3, y_top) seamlessly into right tangent (x_end, y_b),
-            # inner arch from (x_p3, y_top - hair) into ball center-left
-            dx_o = x_end - x_p3
-            dy_o = y_top - y_b
-            y_in = y_top - hair
-            x_bi = round(x_bc - r_b * 0.45, 1)
-            arch_r = [
-                (round(x_p3 - 14, 1), round(y_top, 1)),
-                (x_p3, round(y_top, 1)),
-                ((round(x_p3 + k * dx_o, 1), round(y_top, 1)),
-                 (x_end, round(y_b + k * dy_o, 1)),
-                 (x_end, y_b)),
-                (x_bi, y_b),
-                ((x_bi, round(y_b + k * (y_in - y_b), 1)),
-                 (round(x_p3 + k * (x_bi - x_p3), 1), round(y_in, 1)),
-                 (x_p3, round(y_in, 1))),
-                (round(x_p3 - 14, 1), round(y_in, 1)),
-            ]
-            pieces = [
-                ("poly", _trill_half_wave_right(x0, x_c1, y_top, y_dip, hair, t_cusp),
-                 (0, 0), (1, 1, 0, 0)),
-                ("poly", didot_circle_poly(x_c1, y_dip, r_cusp),
-                 (0, 0), (1, 1, 0, 0)),
-                ("poly", _trill_full_arch(x_c1, x_c2, y_top, y_dip, hair, t_cusp, t_cusp),
-                 (0, 0), (1, 1, 0, 0)),
-                ("poly", didot_circle_poly(x_c2, y_dip, r_cusp),
-                 (0, 0), (1, 1, 0, 0)),
-                ("poly", _trill_half_wave_left(x_c2, x_p3, y_top, y_dip, hair, t_cusp),
-                 (0, 0), (1, 1, 0, 0)),
-                ("poly", arch_r, (0, 0), (1, 1, 0, 0)),
-                ("poly", didot_circle_poly(x_bc, y_b, r_b),
-                 (0, 0), (1, 1, 0, 0)),
-            ]
-            return ("x", [(round(x0 - 1, 1), 1150, BIG, BIG)], pieces)
-        # Measure native f top-right arch+ball width from uni02A9 (above y=1150)
-        f_right = max(p.x for c in up["uni02A9"] for p in c if p.y > 1150)
-        f_half_w = f_right - x0
-        x_p3 = round(x_end - f_half_w, 1)
-        span = x_p3 - x0
-        x_c1 = round(x0 + span * 0.34, 1)
-        x_c2 = round(x0 + span * 0.68, 1)
-        return ("x", [(round(x0 - 1, 1), 1150, BIG, BIG)],
-                didot_feng_trill_pieces(x0, x_c1, x_c2, x_p3, y_top=y_top,
-                                        y_dip=y_dip, hair=hair, t_cusp=t_cusp,
-                                        base="uni02A9"))
-
-    def _sc_l_belt(up):
-        import derive
-        l, r = derive.stems_at(up, "uni029F", 440)[0]
-        bt = 64 if bold else 52
-        tl = 104 if bold else 82
-        rx, ry = (205, 145) if bold else (155, 122)
-        y_bar = 440
-        xs = round(l + 55, 1)
-        return ("x", [], [
-            ("curl", {"at": ("pt", xs, y_bar, bt), "dir": 180, "turn": "cw",
-                      "r": (rx, ry), "sweep": 195, "ball": round(bt / 2), "t": (tl, bt), "lead": 0},
-             (0, 0), (1, 1, 0, 0)),
-            ("rect", (round(xs - 10, 1), round(y_bar - bt / 2, 1), round(r + 255, 1), round(y_bar + bt / 2, 1)),
-             (0, 0), (1, 1, 0, 0)),
-        ])
-
-    def _turned_y_belt(up):
-        import derive
-        l1, r1 = derive.stems_at(up, "uni028E", 100)[1]
-        l5, r5 = derive.stems_at(up, "uni028E", 500)[1]
-        return ("x", [], didot_turned_y_belt_pieces(l1, r1, l5, r5, bold=bold))
-
-    def _s_curl(up):
-        import derive
-        bb = up["s"].getBounds(up)
-        x_att = _bottom_min_x(up, "s", x_lo=250)
-        yc, t_bot = _vrun_mid(up, "s", x_att)
-        y_bot_s = yc - t_bot / 2.0
-        y_bot_in = yc + t_bot / 2.0
-        if italic and bold:
-            cuts = [(-BIG, -100, 390.0, 362.0), (-BIG, -100, x_att, 140.0)]
-        elif italic:
-            cuts = [(-BIG, -100, 315.0, 355.0), (-BIG, -100, x_att, 140.0)]
-        elif bold:
-            cuts = [(-BIG, -100, x_att, 322.0)]
-        else:
-            cuts = [(-BIG, -100, x_att, 345.0)]
-        _, r_outer150 = derive.stems_at(up, "s", 150)[-1]
-        if italic and bold:
-            x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin + 24, 1), 126.0, 56.0, 88.0, 290.0, 52.0, -46.0, 0.51
-        elif italic:
-            x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin + 8, 1), 92.0, 46.0, 66.0, 300.0, 28.0, -45.0, 0.51
-        elif bold:
-            x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin - 2, 1), 128.0, 58.0, 88.0, 308.0, 52.0, -48.0, 0.52
-        else:
-            x_lo, t_l, t_t, t_e, y_t, ex_dx, y_e, pr = round(bb.xMin - 10, 1), 94.0, 48.0, 66.0, 315.0, 38.0, -45.0, 0.51
-        return ("x", cuts, didot_s_cross_curl_pieces(
-            x_att, y_bot_s, y_bot_in, x_lo, y_t, round(r_outer150 - ex_dx, 1),
-            y_e, t_l, t_t, t_e, peak_ratio=pr))
-
-    def _esh_double_bar_curl(up):
-        import derive
-        l_bar, r_bar = derive.stems_at(up, "uni0283", 450)[0]
-        y_join = 80 if italic else -80
-        l_c, r_c = derive.stems_at(up, "uni0283", y_join)[0]
-        y_bot_c = -310 if italic else -328
-        y_top_c = (35 if bold else 30) if italic else 45
-        rx_l = (225 if bold else 205) if italic else 260
-        ex_dx = (285 if bold else 265) if italic else 200
-        y_exit = -315 if italic else -330
-        hair_c = 62 if (bold and italic) else 64 if bold else 52
-        tl = 135 if (bold and italic) else 145 if bold else 102
-        te = 120 if (bold and italic) else 130 if bold else 90
-        w = 923 if (bold and italic) else 842 if bold else 790
-        pieces = (didot_smooth_curl_pieces(l_c, r_c, y_join, y_bot=y_bot_c,
-                                           y_top=y_top_c, rx_left=rx_l,
-                                           x_exit_dx=ex_dx, y_exit=y_exit,
-                                           hair=hair_c, t_left=tl, t_exit=te)
-                  + didot_double_bar_pieces(l_bar, r_bar, 350, 560, over=bar_over, t=bar_t))
-        return ("x", [(-BIG, -BIG, BIG, y_join)], pieces, w)
-
-    def _turned_t_curl(up):
-        import derive
-        y_cross = max(range(-80, 260, 10),
-                      key=lambda y: sum(b - a for a, b in derive.stems_at(up, "uni0287", y)))
-        y_probe = y_cross - 80
-        runs = derive.stems_at(up, "uni0287", y_probe)
-        if not runs:
-            runs = derive.stems_at(up, "uni0287", y_cross + 80)
-        l, r = runs[0]
-        y_join = y_cross - (100 if (bold and not italic) else 90)
-        y_top = y_cross - (70 if (bold and not italic) else 55)
-        y_bot_c = y_top - (330 if not italic else 300)
-        hair_c = 62 if bold else 52
-        tl = 142 if bold else 102
-        te = 128 if bold else 92
-        rx_l = 240 if bold else 210
-        ex_dx = 175 if (bold and italic) else 195 if bold else 180 if italic else 160
-        w_t = round(up["uni0287"].width + (45 if bold else 20)) if italic else None
-        pieces = didot_smooth_curl_pieces(l, r, y_join, y_bot=y_bot_c, y_top=y_top,
-                                          rx_left=rx_l, x_exit_dx=ex_dx, y_exit=y_bot_c,
-                                          hair=hair_c, t_left=tl, t_exit=te)
-        return ("x", [(-BIG, -BIG, BIG, y_join)], pieces, w_t) if w_t else (
-               "x", [(-BIG, -BIG, BIG, y_join)], pieces)
-
-    def _inv_glottal_curl(up):
-        import derive
-        bb = up["uni0296"].getBounds(up)
-        x_att = _bottom_min_x(up, "uni0296")
-        yc, t = _vrun_mid(up, "uni0296", x_att)
-        # Preserve ʖ's full lower-curve width out to its left wall at y=150
-        runs150 = derive.stems_at(up, "uni0296", 150)
-        x_lo = round(runs150[0][0], 1) if runs150 else round(bb.xMin, 1)
-        x_right = round(runs150[-1][1], 1) if runs150 else round(bb.xMax, 1)
-        tl = 136 if bold else 98
-        th = 60 if bold else 52
-        te = 128 if bold else 92
-        y_top_c = 300 if bold else 290
-        return ("x", [(-BIG, -100, x_att, 460)],
-                didot_s_curl_pieces(x_att, yc, t, x_lo=x_lo,
-                                    x_exit_out=round(x_right + (55 if bold else 40), 1),
-                                    y_top=y_top_c, y_exit=-30, t_left=tl,
-                                    t_hair=th, t_exit=te))
-
-    def _stretched_c_curl(up):
-        bb_c = up["c"].getBounds(up)
-        bb_sc = up["uni0297"].getBounds(up)
-        dy = round(bb_sc.yMin - bb_c.yMin, 1)
-        if italic and bold:
-            # Align vertical exit tail at x_att - 155 (matching BI ɕ's loop_c:
-            # 600 - 445 = 155) so the inner loop counter is smooth and open
-            x_att = round(bb_sc.xMin + (bb_sc.xMax - bb_sc.xMin) * 0.68, 1)
-            yc, _ = _vrun_mid(up, "uni0297", x_att)
-            return ("x", [(round(x_att - 45, 1), -BIG, BIG, round(dy + 380, 1))], [
-                ("curl", {"at": ("pt", x_att, yc, 60), "dir": 10, "turn": "ccw",
-                          "r": (150, 150), "sweep": 270, "ball": 55, "t": (155, 60), "lead": 35},
-                 (0, 0), (1, 1, 0, 0)),
-                ("line", ((round(x_att - 155, 1), round(dy + 180, 1)),
-                          (round(x_att - 155, 1), round(bb_sc.yMin - 210, 1)), 155),
-                 (0, 0), (1, 1, 0, 0)),
-            ])
-        if italic:
-            x_att = round(bb_sc.xMin + (bb_sc.xMax - bb_sc.xMin) * 0.68, 1)
-            yc, _ = _vrun_mid(up, "uni0297", x_att)
-            return ("x", [(round(x_att + 5, 1), -BIG, BIG, round(dy + 380, 1))], [
-                ("curl", {"at": ("pt", x_att, yc, 50), "dir": 10, "turn": "ccw",
-                          "r": (100, 130), "sweep": 270, "ball": 36, "t": (90, 50)},
-                 (0, 0), (1, 1, 0, 0)),
-                ("line", ((round(x_att - 117, 1), round(dy + 150, 1)),
-                          (round(x_att - 117, 1), round(bb_sc.yMin - 205, 1)), 90),
-                 (0, 0), (1, 1, 0, 0)),
-            ])
-        # Bold upright: exact match to Bold ɕ, with tail starting at loop's
-        # vertical center (dy + 160) so the center-right stem stays dead-straight
-        return ("x", [(585, -BIG, BIG, round(dy + 400, 1))], [
-            ("curl", {"at": ("pt", 670, round(10 + dy, 1), 60), "dir": 0, "turn": "ccw",
-                      "r": (160, 150), "sweep": 270, "ball": 60, "t": (150, 60), "lead": 35},
-             (0, 0), (1, 1, 0, 0)),
-            ("line", ((510, round(160 + dy, 1)), (510, round(bb_sc.yMin - 220, 1)), 150),
-             (0, 0), (1, 1, 0, 0)),
-        ])
-
-    def _l_fishhook(up):
-        import derive
-        l_l, l_r = derive.stems_at(up, "l", 700)[0]
-        # Measure r's main vertical stem at y=300 (single stem in all styles,
-        # avoiding italic r's left entry serif at y=500..700)
-        r_l, r_r = derive.stems_at(up, "r", 300)[0]
-        r_bb = up["r"].getBounds(up)
-        dx = round(l_r - r_r, 1)
-        r_cut = round(r_r - 20, 1)
-        y_cut = 480
-        w = round(r_bb.xMax + dx + (40 if not italic else 65))
-        return ("x", [], [("r", (r_cut, y_cut, BIG, BIG), (r_r, 0), (1, 1, l_r, 0))], w)
-
-    def _ezh_compound_retroflex(base, keep_pick):
-        def _fn(up):
-            import derive
-            x_keep = round(derive.stems_at(up, base, 200)[keep_pick][1], 1)
-            # Match ᶚ (uni1D9A)'s exact attachment offset relative to ʒ's bottom min
-            dx = _bottom_min_x(up, base) - _bottom_min_x(up, "uni0292")
-            x_ezh_ref = 480 if (bold and italic) else 640 if bold else 440
-            x_att = round(x_ezh_ref + dx, 1)
-            if italic and not bold and base == "uni026E":
-                # 𝼅: at ʒ's own bottom (its horizontal tangent), approved 2026-12-20
-                x_att = _bottom_min_x(up, base)
-            yc, t = _vrun_mid(up, base, x_att)
-            rx_ez = 115 if bold else 78
-            ry_ez = 94 if (bold and italic) else 92 if bold else 68
-            yb = -870 if (bold and italic) else -845 if bold else -830
-            hd = 260 if (bold and italic) else 265 if bold else 255
-            if italic:
-                # In Italic/BI ɮ and ʤ, ʒ's bottom ball sits below y=-30; keep
-                # cut strictly below -30 so d/l and ʒ's upper/mid body are untouched
-                cuts = [(-BIG, -BIG, x_att, -30)] if base == "uni026E" else [(round(x_keep - 180, 1), -BIG, x_att, -30)]
-            else:
-                left_pad = 165 if base == "uni02A4" else 65
-                cuts = [(x_keep, -BIG, x_att, 160), (round(x_keep - left_pad, 1), -BIG, round(x_keep + 2, 1), 0)]
-            # 𝼅 Italic (raw: unscaled, it swelled +27%) and 𝼙 Bold Italic: no
-            # ball at the turn (approved Option B, 2026-12-20)
-            plain = italic and (base == "uni02A4" if bold else base == "uni026E")
-            return retroflex_tail(x_att, yc, t, "left", w_stem=w_stem, rx_in=rx_ez,
-                                  ry_in=ry_ez, y_bot=yb, hook_depth=hd, sx=sx,
-                                  bold=bold, cuts=cuts,
-                                  ball=0 if plain else None,
-                                  lead=2 if plain and not bold else 3,
-                                  raw=plain and not bold)
-        return _fn
-
-    def _long_r_retroflex(up):
-        import derive
-        if italic:
-            # Measure the long vertical leg right at the join height y=220
-            # (pick=-2 is the main stem, pick=-1 is the exit curl) so there is 0 step/recess
-            runs = derive.stems_at(up, "uni027A", 220)
-            l, r = runs[-2]
-            cuts = [(round(l + 2, 1), -BIG, BIG, 218), (round(r + 2, 1), -BIG, BIG, 460)]
-            return ("x", cuts, [
-                ("poly", didot_retroflex_poly(l, r, 235, -20, 382, sx=0.80, bold=bold),
-                 (0, 0), (1, 1, 0, 0)),
-            ])
-        l, r = derive.stems_at(up, "uni027A", 1000)[0]
-        cuts = [(round(l - 2, 1), -BIG, BIG, 100)]
-        return ("x", cuts, [
-            ("poly", didot_retroflex_poly(l, r, 120, -60, 360, sx=0.80, bold=bold),
-             (0, 0), (1, 1, 0, 0)),
-        ])
-
-    def _exclam_retroflex(up):
-        # Keep exclam's native bottom dot completely intact; drop retroflex hook
-        # straight down from the center of the dot
-        dot_c = min(up["exclam"], key=lambda c: min(p.y for p in c))
-        xs = [p.x for p in dot_c]
-        ys = [p.y for p in dot_c]
-        cx = round((min(xs) + max(xs)) / 2.0, 1)
-        cy = round((min(ys) + max(ys)) / 2.0, 1)
-        l = round(cx - w_stem / 2.0, 1)
-        r = round(cx + w_stem / 2.0, 1)
-        w = 640 if bold else 560
-        return ("x", [], [
-            ("poly", didot_retroflex_poly(l, r, round(cy + 15, 1), 0,
-                                          402 if italic else 420, sx=sx, bold=bold),
-             (0, 0), (1, 1, 0, 0)),
-        ], w)
-
-    def _i_stroke_retroflex(up):
-        import derive
-        if italic:
-            # Option B (2026-12-20): on the exit stroke, no ball; the Italic's raw
-            _, r_st = derive.stems_at(up, "uni0268", 100)[0]
-            if bold:
-                x_att = round(r_st + 60, 1)
-                yc, t, rise, under = _rising(up, "uni0268", x_att)
-                return retroflex_tail(x_att, yc, t, "right", w_stem=150, rx_in=92,
-                                      ry_in=86, y_bot=-402, hook_depth=260, sx=0.72,
-                                      bold=True, cuts=[(x_att, -BIG, BIG, 380)],
-                                      ball=0, rise=rise, under=under)
-            x_att = round(r_st + 50, 1)
-            yc, t = _vrun_mid(up, "uni0268", x_att)
-            return retroflex_tail(x_att, yc, t, "right", w_stem=w_stem, rx_in=70,
-                                  ry_in=ry_r, y_bot=y_bot, hook_depth=255, sx=sx,
-                                  bold=False, cuts=[(x_att, -BIG, BIG, 360)],
-                                  ball=0, raw=True)
-        # Bold: out on the right foot serif (Option B, 2026-12-20)
-        _, r = derive.stems_at(up, "uni0268", 200)[-1]
-        x_att = round(r + 85, 1)
-        yc, t = _vrun_mid(up, "uni0268", round(r + 25, 1))
-        return retroflex_tail(x_att, yc, t, "right", w_stem=w_stem, rx_in=92, ry_in=84,
-                              y_bot=-420, hook_depth=270, sx=sx, bold=True,
-                              cuts=[(round(x_att + 2, 1), -BIG, BIG, 100)], ball=0)
-
-    def _o_retroflex(up):
-        import derive
-        l, r = derive.stems_at(up, "o", 200)[0]
-        l_drop = round(l - (8 if bold else 12), 1)
-        return ("x", [], [
-            ("poly", didot_retroflex_poly(l_drop, round(l_drop + w_stem, 1), 220, 0,
-                                          402 if italic else 420, sx=sx, bold=bold),
-             (0, 0), (1, 1, 0, 0)),
-        ])
-
-    def _tesh_retroflex(up):
-        # Attach at the EXACT lowest horizontal tangent of ʃ's bottom hook
-        x_att = _bottom_min_x(up, "uni02A7")
-        yc, t = _vrun_mid(up, "uni02A7", x_att)
-        rx_sh = 125 if bold else 78
-        ry_sh = 94 if bold else 68
-        yb = -885 if (bold and italic) else -935 if bold else -825
-        hd = 255 if (bold and italic) else 210 if bold else 240
-        sx_sh = 0.70 if bold else 0.66
-        return retroflex_tail(x_att, yc, t, "left", w_stem=w_stem, rx_in=rx_sh,
-                              ry_in=ry_sh, y_bot=yb, hook_depth=hd, sx=sx_sh,
-                              bold=bold, cuts=[(-BIG, -BIG, x_att, -150)])
-
-    def _c_retroflex(up):
-        band = didot_c_hook(*c_hook_measure(up, w_stem), w_stem, y_bot, sx, bold=bold)
-        # sloped, the hook hangs within c's width: c's advance (the recipe's
-        # own counted the hook again, 231 u off the next letter in the Italic)
-        return band + (up["c"].width,) if italic else band
-
-    def _foot_palatal(base):
-        def _fn(up):
-            import derive
-            if italic:
-                if base == "uni027E":
-                    l, r = derive.stems_at(up, base, 100)[0]
-                    if bold:
-                        # BI ɾ: keep native foot serif uncut, attach hook on right serif (r + 75)
-                        yc, t = _vrun_mid(up, base, round(r + 25, 1))
-                        return palatal_tail(round(r + 75, 1), yc, t, w_stem=w_stem,
-                                            rx_in=92, ry_in=ry_p, y_bot=y_bot,
-                                            hook_depth=p_depth, sx=sx, bold=True,
-                                            x_from=round(r - 30, 1), ball=0)
-                    # Italic ɾ: cut right serif tip and turn smoothly down
-                    x_att = round(r + 35, 1)
-                    yc, t = _vrun_mid(up, base, x_att)
-                    return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=rx_p,
-                                        ry_in=ry_p, y_bot=y_bot, hook_depth=p_depth,
-                                        sx=sx, bold=False,
-                                        cuts=[(round(x_att + 2, 1), -BIG, BIG, 120)])
-                # ɬ: right of l's stem on the exit curve (as ᶅ); ɹ: right of
-                # its main right stem (runs[-2] at y=100). Option B
-                # (2026-12-20): no ball; the Italic's raw, the Bold Italic's
-                # along the rising exit stroke
-                _, r_st = derive.stems_at(up, base, 100)[0 if base == "uni026C" else -2]
-                ell = base == "uni026C"
-                if bold:
-                    x_att = round(r_st + (65 if ell else 50), 1)
-                    yc, t, rise, under = _rising(up, base, x_att)
-                    return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=92,
-                                        ry_in=ry_p, y_bot=y_bot, hook_depth=p_depth,
-                                        sx=sx, bold=True, ball=0, rise=rise, under=under,
-                                        cuts=[(x_att, -BIG, BIG, 380 if ell else 480)])
-                x_att = round(r_st + (40 if ell else 25), 1)
-                yc, t = _vrun_mid(up, base, x_att)
-                return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=70,
-                                    ry_in=ry_p, y_bot=y_bot, hook_depth=p_depth,
-                                    sx=sx, bold=False, ball=0, raw=True, lead=0,
-                                    cuts=[(x_att, -BIG, BIG, 360 if ell else 480)])
-            # Bold upright: attach cleanly out on right foot serif, measuring (yc, t) live
-            # (𝼓 𝼕 Option B, 2026-12-20, as 𝼖)
-            l, r = derive.stems_at(up, base, 200)[-1]
-            x_att = round(r + (70 if base == "uni027E" else 85), 1)
-            yc, t = _vrun_mid(up, base, round(r + 25, 1))
-            return palatal_tail(x_att, yc, t, w_stem=w_stem, rx_in=92,
-                                ry_in=ry_p, y_bot=-420, hook_depth=p_depth,
-                                sx=sx, bold=True,
-                                cuts=[(round(x_att + 2, 1), -BIG, BIG, 100)], ball=0)
-        return _fn
-
-    def _bridge_palatal(base, y_stem, pick=-1):
-        def _fn(up):
-            import derive
-            l, r = derive.stems_at(up, base, y_stem)[pick]
-            x_from = round(r - min(75, (r - l) * 0.45), 1)
-            # Clear stem/belly edge r by ~115 u with left edge of palatal ball
-            ball_reach = round(w_stem / 2.0 + 366 * sx, 1) if bold else round(w_stem / 2.0 + 352 * sx, 1)
-            x_att = round(r + 115 + ball_reach - rx_p, 1)
-            width = None
-            if base == "uni02A7":
-                # ʧ has negative rsb (esh overhang); ensure palatal stem fits inside advance
-                width = round(x_att + rx_p + w_stem / 2.0 + (75 if bold else 60))
-            # 𝼒 Bold Italic: no ball (Option B, 2026-12-20)
-            return palatal_tail(x_att, round(hair_p / 2, 1), hair_p,
-                                w_stem=w_stem, rx_in=rx_p, ry_in=ry_p,
-                                y_bot=y_bot, hook_depth=p_depth, sx=sx,
-                                bold=bold, x_from=x_from, width=width,
-                                ball=0 if bold and italic and base == "uni02A4" else None)
-        return _fn
-
+    wt = ExtG(
+        bold, italic,
+        w_stem=150 if (bold and italic) else 148 if bold else 92 if italic else 105,
+        sx=0.72 if bold else 0.68 if italic else 0.70,
+        y_bot=-402 if italic else -420,
+        ry_r=88 if (bold and not italic) else 78 if bold else 64 if italic else 68,
+        rx_p=80 if (bold and italic) else 78 if bold else 60 if italic else 65,
+        ry_p=78 if (bold and italic) else 76 if bold else 60 if italic else 64,
+        p_depth=320 if (bold and italic) else 330 if bold else 310 if italic else 320,
+        bar_t=68 if bold else 56,
+        bar_over=190 if bold else 168,
+        hair_p=60 if (bold and italic) else 54 if bold else 48,
+    )
     return {
-        "𝼀": ("attach", "uni02A9", AttachBand(_feng_trill)),
-        "𝼄": ("attach", "uni029F", AttachBand(_sc_l_belt)),
-        "𝼆": ("attach", "uni028E", AttachBand(_turned_y_belt)),
-        "𝼋": ("attach", "uni0283", Stroke("uni0283", 450, didot_double_bar_stroke(350, 560, over=bar_over, t=bar_t), pick=0, frame="x")),
-        "𝼌": ("attach", "uni0283", AttachBand(_esh_double_bar_curl)),
-        "𝼍": ("attach", "uni0287", AttachBand(_turned_t_curl)),
-        "𝼎": ("attach", "uni0296", AttachBand(_inv_glottal_curl)),
-        "𝼏": ("attach", "uni0297", AttachBand(_stretched_c_curl)),
-        "𝼞": ("attach", "s", AttachBand(_s_curl)),
-        "𝼑": ("attach", "l", AttachBand(_l_fishhook)),
-        "𝼅": ("attach", "uni026E", AttachBand(_ezh_compound_retroflex("uni026E", 0))),
-        "𝼈": ("attach", "uni027A", AttachBand(_long_r_retroflex)),
-        "𝼊": ("attach", "exclam", AttachBand(_exclam_retroflex)),
-        "𝼙": ("attach", "uni02A4", AttachBand(_ezh_compound_retroflex("uni02A4", 1))),
-        "𝼚": ("attach", "uni0268", AttachBand(_i_stroke_retroflex)),
-        "𝼛": ("attach", "o", AttachBand(_o_retroflex)),
-        "𝼜": ("attach", "uni02A7", AttachBand(_tesh_retroflex)),
-        "𝼝": ("attach", "c", AttachBand(_c_retroflex)),
-        "𝼒": ("attach", "uni02A4", AttachBand(_bridge_palatal("uni02A4", 0, -1))),
-        "𝼓": ("attach", "uni026C", AttachBand(_foot_palatal("uni026C"))),
-        "𝼔": ("attach", "eng", AttachBand(_bridge_palatal("eng", 100, -1))),
-        "𝼕": ("attach", "uni0279", AttachBand(_foot_palatal("uni0279"))),
-        "𝼖": ("attach", "uni027E", AttachBand(_foot_palatal("uni027E"))),
-        "𝼗": ("attach", "uni02A7", AttachBand(_bridge_palatal("uni02A7", 0, -1))),
-        "𝼘": ("attach", "uni0292", AttachBand(_bridge_palatal("uni0292", 0, -1))),
+        "𝼀": ("attach", "uni02A9", AttachBand(partial(_feng_trill, wt))),
+        "𝼄": ("attach", "uni029F", AttachBand(partial(_sc_l_belt, wt))),
+        "𝼆": ("attach", "uni028E", AttachBand(partial(_turned_y_belt, wt))),
+        "𝼋": ("attach", "uni0283", Stroke("uni0283", 450, didot_double_bar_stroke(350, 560, over=wt.bar_over, t=wt.bar_t), pick=0, frame="x")),
+        "𝼌": ("attach", "uni0283", AttachBand(partial(_esh_double_bar_curl, wt))),
+        "𝼍": ("attach", "uni0287", AttachBand(partial(_turned_t_curl, wt))),
+        "𝼎": ("attach", "uni0296", AttachBand(partial(_inv_glottal_curl, wt))),
+        "𝼏": ("attach", "uni0297", AttachBand(partial(_stretched_c_curl, wt))),
+        "𝼞": ("attach", "s", AttachBand(partial(_s_curl, wt))),
+        "𝼑": ("attach", "l", AttachBand(partial(_l_fishhook, wt))),
+        "𝼅": ("attach", "uni026E", AttachBand(_ezh_compound_retroflex(wt, "uni026E", 0))),
+        "𝼈": ("attach", "uni027A", AttachBand(partial(_long_r_retroflex, wt))),
+        "𝼊": ("attach", "exclam", AttachBand(partial(_exclam_retroflex, wt))),
+        "𝼙": ("attach", "uni02A4", AttachBand(_ezh_compound_retroflex(wt, "uni02A4", 1))),
+        "𝼚": ("attach", "uni0268", AttachBand(partial(_i_stroke_retroflex, wt))),
+        "𝼛": ("attach", "o", AttachBand(partial(_o_retroflex, wt))),
+        "𝼜": ("attach", "uni02A7", AttachBand(partial(_tesh_retroflex, wt))),
+        "𝼝": ("attach", "c", AttachBand(partial(_c_retroflex, wt))),
+        "𝼒": ("attach", "uni02A4", AttachBand(_bridge_palatal(wt, "uni02A4", 0, -1))),
+        "𝼓": ("attach", "uni026C", AttachBand(_foot_palatal(wt, "uni026C"))),
+        "𝼔": ("attach", "eng", AttachBand(_bridge_palatal(wt, "eng", 100, -1))),
+        "𝼕": ("attach", "uni0279", AttachBand(_foot_palatal(wt, "uni0279"))),
+        "𝼖": ("attach", "uni027E", AttachBand(_foot_palatal(wt, "uni027E"))),
+        "𝼗": ("attach", "uni02A7", AttachBand(_bridge_palatal(wt, "uni02A7", 0, -1))),
+        "𝼘": ("attach", "uni0292", AttachBand(_bridge_palatal(wt, "uni0292", 0, -1))),
     }
 
 

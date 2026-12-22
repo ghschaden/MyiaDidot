@@ -4,7 +4,7 @@ seconds, into a scratch UFO and a sheet (docs/claude/only.md, stage B, the
 common case only: no stroker, no whole-font passes).
 
 It does what make_bold.rederive does for one letter: the style's glyphs
-deslanted (make_bold.SLANT set from the italic angle), derive.build,
+deslanted (make_bold.style_of), derive.build,
 drop_specks, fix, the style's side bearings, slant_back.
 
     .venv/bin/python -I scripts/only_glyph.py STYLE GLYPH... [--out DIR]
@@ -26,7 +26,6 @@ written by one full run with MYIA_DUMP_FRAME=<path> (make_bold.rederive).
 
 import argparse
 import copy
-import math
 import subprocess
 import sys
 from pathlib import Path
@@ -63,11 +62,8 @@ def _frame(style):
     src, dst = SOURCES[style]
     source = ufoLib2.Font.open(ROOT / f"sources/MyiaDidot-{src}.ufo")
     font = ufoLib2.Font.open(ROOT / f"sources/MyiaDidot-{dst}.ufo")
-    angle = -(source.info.italicAngle or 0)
-    mb.SLANT = math.tan(math.radians(angle))
-    italic = bool(angle)
-    if italic:
-        mb.AX, mb.THIN, mb.THICK = mb.ITALIC_AX, mb.ITALIC_THIN, mb.ITALIC_THICK
+    settings = mb.style_of(source)
+    italic = settings.italic
     # the font as rederive meets it (MYIA_DUMP_FRAME, one full run), not the
     # saved one, which later passes shift: the recipes' numbers are in that frame
     dumped = ROOT / f"build/only_glyph/frame-{style}.ufo"
@@ -80,7 +76,7 @@ def _frame(style):
         up = copy.deepcopy(font)
     if italic:
         for g in up:
-            mb.shear(g, -mb.SLANT)
+            mb.shear(g, -settings.slant)
     return source, font, up, italic
 
 
@@ -137,7 +133,8 @@ def generate(style, ch, recipe=None, frame=None):
     mb.finish_recipe(up, new, ch, name, op, tmp, italic)  # (as rederive does)
     glyph = ufoLib2.objects.Glyph()
     y0 = mb.XH / 2 if italic else 0
-    mb.slant_back(new, glyph.getPen(), [(1, 0, mb.SLANT, 1, -mb.SLANT * y0, 0)],
+    slant = mb.style_of(source).slant
+    mb.slant_back(new, glyph.getPen(), [(1, 0, slant, 1, -slant * y0, 0)],
                   italic and name not in mb.POINT_REPAIRS)
     glyph.width = new.width
     glyph.unicodes = [ord(ch)] if len(ch) == 1 else []  # (a small cap: none)

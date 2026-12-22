@@ -429,7 +429,7 @@ glyphs. `derive.draw_path` rounded plainly; a superior's handles are some
 the Italic that happened in the upright frame (and again in `put`'s
 redraw after the shear), before the style's `round_smoothly`, which then
 took the break for drawn. Now rounded smoothly in the Italic
-(`derive.SMOOTH_SUPERIORS`, `make_italic.SUPERIORS`). Not in the Bold
+(`derive.ROUNDING`, `make_italic.SUPERIORS`). Not in the Bold
 Italic: there the same unit moved the stroker's fit by up to 24 units
 and notched ⁿ's crotch; its `superior` lines wait for phase 8.
 

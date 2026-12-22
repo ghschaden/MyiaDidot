@@ -53,9 +53,9 @@ Who reads the tables from outside (to keep working, unchanged):
   merge; its readers must find the names where they are now.
 
 Names rebound at run time, which therefore must be read through the
-generator and never through a data module: make_bold.main's `global
-SLANT, AX, THIN, THICK` (2589-2603: the Bold Italic's values set over
-the Bold's), the pilots' `mb.KX`, and the cache `FAULTS` (filled by
+generator and never through a data module (make_bold's own settings are
+one `Style` value since 2026-12-22, `style_of(source)`, passed to what
+reads them; derive's one `ROUNDING`, set by each generator): the pilots' `mb.KX`, and the cache `FAULTS` (filled by
 `faults`, 1561). Nothing else is assigned or mutated after import (no
 `.update`/`.add` on a table at module level or in a function; checked
 by grep at 32a13088; the session checks again).

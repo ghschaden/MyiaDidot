@@ -35,6 +35,7 @@ import os
 import re
 import sys
 import unicodedata
+from dataclasses import dataclass
 from pathlib import Path
 
 import pathops
@@ -83,8 +84,8 @@ from data_bold import (
     OVALS,
     SLASHED,
     SMALL_SUFFIXES,
-    THICK,  # noqa: F401  (read as make_bold.THICK elsewhere)
-    THIN,  # noqa: F401  (read as make_bold.THIN elsewhere)
+    THICK,
+    THIN,
 )
 from data_bold_italic import (
     BI_DESC,  # noqa: F401  (the descenders' Tail bands, read through ITALIC_BOLD_RECIPES)
@@ -860,7 +861,31 @@ def slit(glyph, before, font):
     return faults(glyph, font) > faults(before, font)
 
 
-SLANT = 0.0  # the source's slant (tan of its italic angle), set in main()
+@dataclass(frozen=True)
+class Style:
+    """The settings of the style a run makes, the Bold or the Bold Italic."""
+    italic: bool
+    slant: float  # the source's (tan of its italic angle)
+    ax: float
+    thin: float
+    thick: float
+    anchor_nudge: dict
+    side_bearings: dict
+    by_weight: dict
+    narrower: dict  # the widening KX less, per letter
+    rounder: dict
+    fit_as_is: dict
+
+
+def style_of(source):
+    """The settings of the style made from this source: the Bold Italic from a slanted one."""
+    angle = -(source.info.italicAngle or 0)
+    slant = math.tan(math.radians(angle))
+    if angle:
+        return Style(True, slant, ITALIC_AX, ITALIC_THIN, ITALIC_THICK, ITALIC_ANCHOR_NUDGE, ITALIC_SIDEBEARINGS,
+                     ITALIC_BOLD_BY_WEIGHT, ITALIC_BOLD_NARROWER, ITALIC_BOLD_ROUNDER, ITALIC_BOLD_FIT_AS_IS)
+    return Style(False, slant, AX, THIN, THICK, ANCHOR_NUDGE, BOLD_SIDEBEARINGS,
+                 BOLD_BY_WEIGHT, {}, BOLD_ROUNDER, BOLD_FIT_AS_IS)
 
 
 def optical_fit(ref, new, h, depth=0.2, steps=40):
@@ -922,33 +947,32 @@ def rec_bounds(rec):
     return p.bounds if p.contours else None
 
 
-def tx(x, y, k=1.0):
+def tx(style, x, y, k=1.0):
     """Where an x at height y lands in the Bold: in the upright frame scaled
     across by KX (times k, a letter's own narrower: ITALIC_BOLD_NARROWER)
     and moved AX / 2 right."""
-    return (x - y * SLANT) * KX * k + AX / 2 + y * SLANT
+    return (x - y * style.slant) * KX * k + style.ax / 2 + y * style.slant
 
 
 UPRIGHT_COMPOSITES = {"divide", "plusminus"}
 
 
-def tx_offset(dx, dy):
+def tx_offset(style, dx, dy):
     """A component offset in the Bold: scaled across in the upright frame."""
-    return (dx - dy * SLANT) * KX + dy * SLANT
+    return (dx - dy * style.slant) * KX + dy * style.slant
 
 
-def attach_point(font, mark, bases, centre, narrower=None):
+def attach_point(style, font, mark, bases, centre):
     """Where a mark component attaches, in the Regular's composite and in the
     Bold's: the anchor of the base component nearest to the mark's ink, or
     failing that the mark's own attachment point (centre)."""
     from smallcaps import ink_bounds
 
-    narrower = narrower or {}
     ink = ink_bounds(font, mark.baseGlyph)
     mdx, mdy = mark.transformation[4], mark.transformation[5]
 
     def moved(x, y):  # unanchored: the composite's outline moves so
-        return x, tx(x, y)
+        return x, tx(style, x, y)
 
     if ink is None:
         return moved(mdx + centre[mark.baseGlyph], mdy)
@@ -964,7 +988,7 @@ def attach_point(font, mark, bases, centre, narrower=None):
                 # in the Bold: the base's anchor and its offset, rounded as
                 # they are written, so the mark lands exactly where mark
                 # positioning puts it
-                best = (d, ax, round(tx(a.x, a.y, narrower.get(base, 1.0))) + round(tx_offset(bdx, bdy)))
+                best = (d, ax, round(tx(style, a.x, a.y, style.narrower.get(base, 1.0))) + round(tx_offset(style, bdx, bdy)))
     return best[1:] if best else moved(mdx + centre[mark.baseGlyph], my)
 
 
@@ -1088,7 +1112,7 @@ def saved_flaws(path):
         return None
 
 
-def follow_bases(source, font, italic, kx=None, slant=None, skip=(), whole=None):
+def follow_bases(source, font, style, skip=(), whole=None):
     """Derived letters (derive.py's recipes) made of the Bold's own base:
     emboldened whole, a letter's junctions (a slash meeting a stem, a tilde
     crossing a diagonal) thicken unlike its base's strokes, eating the stem
@@ -1097,16 +1121,14 @@ def follow_bases(source, font, italic, kx=None, slant=None, skip=(), whole=None)
     base without cutting any of it is joined with the Bold base, placed
     where the source's base sits in it, unless the emboldened letter keeps
     that base already. Letters that cut their base (a hook replacing a
-    stem's end) stay as emboldened. kx and slant: the widening and the
-    italic's slant (make_bold's by default); skip: names to leave; whole:
+    stem's end) stay as emboldened. skip: names to leave; whole:
     a dict that gets the letters left emboldened whole, with the reason.
     Returns the names changed."""
     sys.path.insert(0, str(ROOT / "scripts" / "quality"))
     from derived import KEEPS, TRANSFORMS, Outline, compare, recipes
     from fontTools.pens.recordingPen import DecomposingRecordingPen
 
-    kx = KX if kx is None else kx
-    slant = SLANT if slant is None else slant
+    italic, slant = style.italic, style.slant
     # recipes that only cut their base
     recuts = {"unserif": derive.unserif_cut}
     deslant = (1, 0, -slant, 1, 0, 0)
@@ -1203,7 +1225,7 @@ def follow_bases(source, font, italic, kx=None, slant=None, skip=(), whole=None)
             placed = pathops.Path()
             rec = DecomposingRecordingPen(font)
             font[base].draw(rec)
-            rec.replay(TransformPen(placed.getPen(), (1, 0, 0, 1, dx * kx, 0)))
+            rec.replay(TransformPen(placed.getPen(), (1, 0, 0, 1, dx * KX, 0)))
             # each simplified on its own first: a base rebuilt here (ə turned)
             # winds the other way, and in one path the two would cancel
             a = pathops.simplify(ink(name))
@@ -1262,7 +1284,7 @@ SPECK = 8000  # units²: a cut's remnant apart from the letter (Bulgarian ж's 4
 # not a piece (i's dot 40000)
 
 
-def attached_small(source, font, italic):
+def attached_small(source, font, style):
     """Derived letters that attach a glyph scaled down to their base (ɬ's
     ring, the degree sign at 0.45; ⁂'s asterisks): emboldened whole, the
     small piece thickens like a stem and closes up. Made of the Bold base
@@ -1274,7 +1296,8 @@ def attached_small(source, font, italic):
     from derived import Outline, compare, recipes
     from fontTools.pens.recordingPen import DecomposingRecordingPen
 
-    deslant = (1, 0, -SLANT, 1, 0, 0)
+    italic = style.italic
+    deslant = (1, 0, -style.slant, 1, 0, 0)
     cmap = {u: g.name for g in source for u in g.unicodes}
 
     def resolve(c):
@@ -1307,7 +1330,7 @@ def attached_small(source, font, italic):
         dx = 0
         if source[base].contours or source[base].components:
             _, dx, _ = compare(Outline(source, base, deslant), Outline(source, name, deslant))
-            added = pathops.op(mine, path(source, base, (1, 0, -SLANT, 1, dx, 0)), pathops.PathOp.DIFFERENCE)
+            added = pathops.op(mine, path(source, base, (1, 0, -style.slant, 1, dx, 0)), pathops.PathOp.DIFFERENCE)
         if italic and name in ("uni026C", "uniA7AD"):
             from l_belt import attachment_band
 
@@ -1325,11 +1348,11 @@ def attached_small(source, font, italic):
                 c.draw(kept.getPen())
         rec = RecordingPen()
         kept.draw(TransformPen(rec, (KX, 0, 0, 1, 0, 0)))
-        heavier = embolden(rec, AX * k, AY)
+        heavier = embolden(rec, style.ax * k, AY)
         out = pathops.Path()
-        heavier.draw(TransformPen(out.getPen(), (1, 0, 0, 1, AX / 2, 0)))
+        heavier.draw(TransformPen(out.getPen(), (1, 0, 0, 1, style.ax / 2, 0)))
         if source[base].contours or source[base].components:
-            b = path(font, base, (1, 0, -SLANT, 1, dx * KX, 0))
+            b = path(font, base, (1, 0, -style.slant, 1, dx * KX, 0))
             out = pathops.op(pathops.simplify(out), b, pathops.PathOp.UNION)
             # the union holds all of the base, or it failed: left as it was
             if compare(Outline(None, None, path=b), Outline(None, None, path=out))[0]["lost"] > 0.01:
@@ -1339,7 +1362,7 @@ def attached_small(source, font, italic):
         # does: it cut the Bold Italic l's top bracket in ɬ at its
         # inflection, an 11-unit stub at 366,1399, 2026-12-03)
         joined = RecordingPen()
-        pathops.simplify(out).draw(TransformPen(joined, (1, 0, SLANT, 1, 0, 0)))
+        pathops.simplify(out).draw(TransformPen(joined, (1, 0, style.slant, 1, 0, 0)))
         if derive.UNSPLIT:
             derive.unsplit(joined)
         joined.replay(glyph.getPen())
@@ -1631,7 +1654,7 @@ def finish_recipe(up, new, ch, name, op, tmp, italic):
         sidebearings(up, {tmp: delta})
 
 
-def rederive(source, font, italic, whole, base_o_strokes=None):
+def rederive(source, font, style, whole, base_o_strokes=None):
     """Derived letters left emboldened whole because they cut their base (a
     hook replacing a stem's end, Ц's tail its foot) made again by their
     recipe (derive.py) from the Bold's own glyphs, in the upright frame: a
@@ -1649,6 +1672,7 @@ def rederive(source, font, italic, whole, base_o_strokes=None):
     from fontTools.pens.recordingPen import DecomposingRecordingPen
     from glyph_lint import INK_KINDS, lint_glyph
 
+    italic = style.italic
     iou, width = 0.85, 0.03
     keep = ITALIC_BOLD_KEEP_WHOLE if italic else BOLD_KEEP_WHOLE
     if os.environ.get("MYIA_DUMP_FRAME"):
@@ -1663,7 +1687,7 @@ def rederive(source, font, italic, whole, base_o_strokes=None):
     if italic:
 
         for g in up:
-            shear(g, -SLANT)
+            shear(g, -style.slant)
     cmap = {u: g.name for g in up for u in g.unicodes}
     # what the recipes draw by number (a hook's stem, a curl), at the Bold's
     # stems and hairlines, not the source's
@@ -1803,7 +1827,7 @@ def rederive(source, font, italic, whole, base_o_strokes=None):
         # the emboldened letters' are (ɓ.sc's hook ran 80 units past)
         y0 = XH / 2 if italic else 0
 
-        slant_back(new, glyph.getPen(), [(1, 0, SLANT, 1, -SLANT * y0, 0)],
+        slant_back(new, glyph.getPen(), [(1, 0, style.slant, 1, -style.slant * y0, 0)],
                    italic and name not in POINT_REPAIRS)
         in_line(glyph, font[base])  # (the base's smooth joins kept so)
         if op == "bar" and new.width == font[base].width:
@@ -2056,7 +2080,6 @@ def main():
         from scratch_out import prepare
 
         args.bold = str(prepare(args.bold, args.out))
-    global SLANT, AX, THIN, THICK
     from drawn import restore, saved, strip
 
     # the glyphs kept as drawn (drawn.py), as last saved: put back before
@@ -2077,20 +2100,13 @@ def main():
         # nor put back: restore() inserts every drawn glyph, finished and cut
         # already, which respace would cut a second time
         kept = {n: g for n, g in kept.items() if n in font}
-    angle = -(regular.info.italicAngle or 0)
-    SLANT = math.tan(math.radians(angle))
-    italic = bool(angle)
+    style = style_of(regular)
+    italic, narrower = style.italic, style.narrower
     # the Bold Italic's joined curves rounded plainly: it is stroked after
-    derive.SMOOTH_UNSPLIT = not italic
+    derive.ROUNDING = derive.Rounding(joined=not italic)
     if italic:
-        AX, THIN, THICK = ITALIC_AX, ITALIC_THIN, ITALIC_THICK
         part_ff(font)
-    nudge, extra = (ITALIC_ANCHOR_NUDGE, ITALIC_SIDEBEARINGS) if italic else (ANCHOR_NUDGE, BOLD_SIDEBEARINGS)
-    by_weight = ITALIC_BOLD_BY_WEIGHT if italic else BOLD_BY_WEIGHT
-    narrower = ITALIC_BOLD_NARROWER if italic else {}  # the widening KX less, per letter
-    rounder_ones = ITALIC_BOLD_ROUNDER if italic else BOLD_ROUNDER
-    fit_as_is = ITALIC_BOLD_FIT_AS_IS if italic else BOLD_FIT_AS_IS
-    up, down = (1, 0, -SLANT, 1, 0, 0), (1, 0, SLANT, 1, 0, 0)  # deslant, slant again
+    up, down = (1, 0, -style.slant, 1, 0, 0), (1, 0, style.slant, 1, 0, 0)  # deslant, slant again
     marks, centre = marks_of(regular)
     # the composites the anchor rules make as they are: rebuilt in the Bold
     builder = Builder(regular)
@@ -2121,7 +2137,7 @@ def main():
         if "sc" in name.split(".")[1:]:
             gain *= ITALIC_BOLD_SC_GAIN
         return (name, w.value, (ITALIC_AX * gain, AY, ITALIC_THIN * sc, ITALIC_THICK * sc,
-                                ITALIC_HAIR * (sc if name in ITALIC_BOLD_HAIR_KEPT else gain), SLANT, SLIVER * sc * sc, ITALIC_BOLD_ROOTS.get(name, 0.0),
+                                ITALIC_HAIR * (sc if name in ITALIC_BOLD_HAIR_KEPT else gain), style.slant, SLIVER * sc * sc, ITALIC_BOLD_ROOTS.get(name, 0.0),
                                 name in ITALIC_BOLD_SPLIT, ITALIC_BOLD_CAP_FREE.get(name, 0.0), ITALIC_BOLD_KNEES.get(name, ())))
 
     stroked, unstroked = {}, []
@@ -2191,7 +2207,7 @@ def main():
                 # a letter or figure made small, as at its scale (ᵃ, ⁰, ª)
                 sc = small_scale if g.name in small else 1.0
 
-                def make(w, sc=sc, bends=g.name not in fit_as_is, name=g.name, strokes=True):
+                def make(w, sc=sc, bends=g.name not in style.fit_as_is, name=g.name, strokes=True):
                     # the Bold Italic's by its strokes (stroke_bold), where
                     # that fails by weight
                     if italic and strokes and name not in ITALIC_BOLD_BY_POINTS:
@@ -2203,8 +2219,8 @@ def main():
                         unstroked.append(name)
                     # short edges running on into a curve weighed as it in
                     # the Bold (ƒ)
-                    thin, thick = (THIN, THICK) if italic else BOLD_WEIGHT_RANGE.get(name, (THIN, THICK))
-                    return bridge(rezone(embolden_by_weight(w, AX * sc, AY, thin * sc, thick * sc,
+                    thin, thick = (style.thin, style.thick) if italic else BOLD_WEIGHT_RANGE.get(name, (style.thin, style.thick))
+                    return bridge(rezone(embolden_by_weight(w, style.ax * sc, AY, thin * sc, thick * sc,
                                                             runs_on=not italic,
                                                             keep_bends=bends),
                                          AY))
@@ -2218,11 +2234,11 @@ def main():
                 def _rounder(w, sc=sc, name=g.name):
                     # smooth nodes kept smooth in the Bold (φ); the Bold
                     # Italic's rounder letters not yet reviewed so
-                    thin, thick = (THIN, THICK) if italic else BOLD_WEIGHT_RANGE.get(name, (THIN, THICK))
-                    return rezone(embolden_simple(w, AX * sc, AY, weighted=True, keep_smooth=not italic, thin=thin * sc,
+                    thin, thick = (style.thin, style.thick) if italic else BOLD_WEIGHT_RANGE.get(name, (style.thin, style.thick))
+                    return rezone(embolden_simple(w, style.ax * sc, AY, weighted=True, keep_smooth=not italic, thin=thin * sc,
                                                   thick=thick * sc), AY)
 
-                if not italic and g.name not in rounder_ones:
+                if not italic and g.name not in style.rounder:
                     # Try serif parting / gap keeping on embolden_by_weight first so narrow
                     # facing serif slits (k, kgreenlandic, ƙ, f_k, longs_k) are opened cleanly
                     # rather than routed to rounder and welded shut.
@@ -2233,7 +2249,7 @@ def main():
                         bold, n = keep_gaps(wide, bold, make, sc)
                         if n:
                             gapped.append(g.name)
-                    if g.name not in by_weight and g.name not in SLASHED and slit(bold, regular[g.name], regular):
+                    if g.name not in style.by_weight and g.name not in SLASHED and slit(bold, regular[g.name], regular):
                         alt = _rounder(wide)
                         if faults(alt, regular) < faults(bold, regular):
                             make, bold = _rounder, alt
@@ -2246,11 +2262,11 @@ def main():
                                 if n:
                                     gapped.append(g.name)
                 else:
-                    if g.name in rounder_ones or (g.name not in by_weight and g.name not in SLASHED
+                    if g.name in style.rounder or (g.name not in style.by_weight and g.name not in SLASHED
                                                   and not (italic and g.name in FF_LIGATURES)
                                                   and slit(bold, regular[g.name], regular)):
                         alt = _rounder(wide)
-                        if g.name in rounder_ones or faults(alt, regular) < faults(bold, regular):
+                        if g.name in style.rounder or faults(alt, regular) < faults(bold, regular):
                             make, bold = _rounder, alt
                             simple.append(g.name)
                     bold, n = part_serifs(wide, bold, make)
@@ -2281,11 +2297,11 @@ def main():
                 # where that emboldening put it, the spacing and kerning tuned
                 # on it kept (N's hairline sides would gain AX / 2 of white,
                 # the italic H's shorter serifs 23 units a side)
-                ref = bridge(rezone(embolden(wide, AX, AY), AY))
-                if ((g.name in rounder_ones and (italic or g.name not in BOLD_REFERENCE_BY_WEIGHT))
+                ref = bridge(rezone(embolden(wide, style.ax, AY), AY))
+                if ((g.name in style.rounder and (italic or g.name not in BOLD_REFERENCE_BY_WEIGHT))
                         or (g.name in (ITALIC_REFERENCE_ROUNDER if italic else BOLD_REFERENCE_ROUNDER))
-                        or (g.name not in by_weight and slit(ref, regular[g.name], regular))):
-                    ref = rezone(embolden_simple(wide, AX, AY), AY)
+                        or (g.name not in style.by_weight and slit(ref, regular[g.name], regular))):
+                    ref = rezone(embolden_simple(wide, style.ax, AY), AY)
                 # judged optically (the white beside the ink across the band,
                 # as the figures are spaced): a thin stroke end that no longer
                 # grows (the italic f's bar, r's arm, s's and e's terminals)
@@ -2297,8 +2313,8 @@ def main():
                     # put them): fitted to the stroked letter's own white, the
                     # thinner entries and exits drew the letters some 23 units
                     # closer, minimum blacker (2026-10-28)
-                    weighted = bridge(rezone(embolden_by_weight(wide, AX * sc, AY, THIN * sc, THICK * sc,
-                                                                keep_bends=g.name not in fit_as_is), AY))
+                    weighted = bridge(rezone(embolden_by_weight(wide, style.ax * sc, AY, style.thin * sc, style.thick * sc,
+                                                                keep_bends=g.name not in style.fit_as_is), AY))
                     d = optical_fit(bold_rec(ref), bold_rec(weighted), band_height(regular, g.name))
                     # but never closer than by weight: where the strokes put
                     # ink further out (the rounds, 5-9 % heavier, gained
@@ -2326,7 +2342,7 @@ def main():
                 # points, as they come)
                 split = (italic and g.name not in POINT_REPAIRS and regular[g.name].lib.get(SOURCE_KEY)
                          in ("derived", "sloped roman", "small cap draft"))
-                slant_back(bold, moved.getPen(), [(1, 0, 0, 1, AX / 2, 0), down], split)
+                slant_back(bold, moved.getPen(), [(1, 0, 0, 1, style.ax / 2, 0), down], split)
                 redraw(g, moved)
         if not is_mark:
             # the Regular's offsets, before any is changed below
@@ -2337,25 +2353,25 @@ def main():
                 if c.baseGlyph in marks:
                     # the mark moves as the point it hangs on moves: the
                     # anchor of the base letter it sits on (nearest to it)
-                    x, x_bold = attach_point(regular, c, bases, centre, narrower)
+                    x, x_bold = attach_point(style, regular, c, bases, centre)
                     dx = dx + x_bold - x
                 else:
-                    dx = dx * KX if g.name in UPRIGHT_COMPOSITES else tx_offset(dx, dy)
+                    dx = dx * KX if g.name in UPRIGHT_COMPOSITES else tx_offset(style, dx, dy)
                 c.transformation = (xx, xy, yx, yy, round(dx), dy)
             # a composite of a narrowed letter (Ο О of O): its anchors as the letter's
             own_narrower = narrower.get(g.name) or next(
                 (narrower[c.baseGlyph] for c in g.components if c.baseGlyph in narrower), 1.0)
             for a in g.anchors:
-                a.x = round(tx(a.x, a.y, own_narrower)) + nudge.get((g.name, a.name), 0)
+                a.x = round(tx(style, a.x, a.y, own_narrower)) + style.anchor_nudge.get((g.name, a.name), 0)
             room = [(b, dx) for b, dx, _ in bases if dx]
             if len(bases) == 1 and room and g.width == regular[room[0][0]].width + room[0][1]:
                 # a capital given room on its left for its accent (Ἤ; less
                 # than none in the italic's Ἀ): as wide as the base plus that
                 # room, rounded as the positioning rule is
                 b, dx = room[0]
-                g.width = round(regular[b].width * KX + AX) + round(dx * KX)
+                g.width = round(regular[b].width * KX + style.ax) + round(dx * KX)
             elif g.width:
-                g.width = round(g.width * KX * narrower.get(g.name, 1.0) + AX)
+                g.width = round(g.width * KX * narrower.get(g.name, 1.0) + style.ax)
 
     # the side space emboldening by weight did not take (composites and
     # aliases carried along, their marks with them); a composite of one
@@ -2405,10 +2421,10 @@ def main():
     base_o_strokes = derive.strokes(font, "o") if not italic and "o" in font else None
     restore(kept, font, spaced=True)
     # (Ⱳ by strokes keeps its W; joined to it, the curl's join tangled)
-    followed = follow_bases(regular, font, italic, whole=whole,
+    followed = follow_bases(regular, font, style, whole=whole,
                             skip=set(ITALIC_BOLD_UNJOINED if italic else ()) | set(kept))
-    followed += attached_small(regular, font, italic)
-    followed += rederive(regular, font, italic, whole, base_o_strokes=base_o_strokes)
+    followed += attached_small(regular, font, style)
+    followed += rederive(regular, font, style, whole, base_o_strokes=base_o_strokes)
     restore(kept, font, spaced=True)
     widen_aliases(font, regular, kept)
     if italic:
@@ -2493,7 +2509,7 @@ def main():
     # Apply stroke_out first, then extra separately so composites already in
     # stroke_out (e.g. uni01EE on uni01B7) still inherit extra's sidebearings.
     sidebearings(font, {n: v for n, v in stroke_out.items() if n in font})
-    sidebearings(font, {n: v for n, v in extra.items() if n in font})  # (--only: what is read)
+    sidebearings(font, {n: v for n, v in style.side_bearings.items() if n in font})  # (--only: what is read)
     carry_drawn_widths(font, regular, kept, marks)
     done = regular.lib.get(CUT_KEY, {"cut": 0, "greekLower": 0})
     font.lib[CUT_KEY] = {"cut": round(done["cut"] * KX) + cut,

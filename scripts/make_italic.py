@@ -545,7 +545,7 @@ def weight_thick(rec, ax, thin=80, thick=120, keep=()):
 
 
 # the superiors (derive's "superior" recipes): redrawn after the shear with
-# smooth rounding, as derive.draw_path made them (SMOOTH_SUPERIORS); other
+# smooth rounding, as derive.draw_path made them (ROUNDING); other
 # glyphs plainly, as before (the Bold Italic strokes the Italic's small caps,
 # and a unit's change there moved its fit by up to 24)
 SUPERIORS = {derive.glyph_name(r[0]) for r in derive.RECIPES if r[1] == "superior"}
@@ -2333,54 +2333,8 @@ def slant_composites(font, table=ITALIC_SLANT_COMPOSITES):
     return moved
 
 
-def main():
-    derive.SMOOTH_SUPERIORS = True  # the Italic's superiors rounded smoothly (derive.draw_path)
-    ap = argparse.ArgumentParser()
-    ap.add_argument("regular", nargs="?", default=str(ROOT / "sources/MyiaDidot-Regular.ufo"))
-    ap.add_argument("italic", nargs="?", default=str(ROOT / "sources/MyiaDidot-Italic.ufo"))
-    ap.add_argument("--redraft", action="store_true", help="draft every small cap anew with FontForge")
-    ap.add_argument("--keep-drafts", action="store_true",
-                    help="keep the stored small-cap drafts though their capitals changed "
-                         "(after capitals were redrawn onto new nodes: fontforge_inputs.drafts)")
-    ap.add_argument("--out", metavar="UFO", help="the whole run into a copy of ITALIC, which stays as it is "
-                    "(scratch_out.py; smallcaps.py runs on the copy)")
-    ap.add_argument("--only", nargs="+", metavar="GLYPH",
-                    help="only these glyphs and what is built from them, into --out (default "
-                    "build/only/<ITALIC's name>); ITALIC is read, never written "
-                    "(docs/claude/only.md, scripts/only_run.py)")
-    args = ap.parse_args()
-    only_ctx = None
-    if args.only:
-        from only_run import begin
-
-        only_ctx = begin(args.regular, args.italic, args.out, args.only)
-        args.italic, args.out = str(only_ctx.work), str(only_ctx.out)
-    elif args.out:
-        from scratch_out import prepare
-
-        args.italic = str(prepare(args.italic, args.out))
-    regular = ufoLib2.Font.open(args.regular)
-    font = ufoLib2.Font.open(args.regular)
-    # the Regular as it was spaced before respace.py: the offsets and widths
-    # taken from it below were tuned on that; the Italic has its own cut
-    undo(regular)
-    undo(font)
-    kern_clear.undo(font)  # the Regular's loosened pairs: the Italic finds its own
-    step = only_ctx.step if only_ctx else (lambda label, function, *args, **kwargs: function(*args, **kwargs))
-    if only_ctx:
-        import finalization
-
-        finalization.SKIPPED = only_ctx.skipped
-        only_ctx.cut(font)  # --only: what is not read is not made
-    oldstd = source_font()  # fontforge_inputs: converted once, kept in sources/oldstand
-    previous = ufoLib2.Font.open(args.italic) if (Path(args.italic) / "metainfo.plist").exists() else None
-    os_cmap = {u: g.name for g in oldstd for u in g.unicodes}
-
-    marks = {g.name for g in regular if mark_like(g)}
-    for g in regular:
-        if g.width == 0 and len(g.components) == 1 and not g.contours:
-            marks.add(g.components[0].baseGlyph)
-
+def rule_made_composites(regular, font):
+    """The composites the anchor rules make as they are in the Regular."""
     # composites the rules make as they are: rebuilt from the Italic's anchors
     builder = Builder(regular)
     rule_made = set()
@@ -2396,7 +2350,13 @@ def main():
         mine = sorted((c.baseGlyph, round(c.transformation[4]), round(c.transformation[5])) for c in g.components)
         if sorted((p.glyph, p.dx, p.dy) for p in r.components) == mine:
             rule_made.add(g.name)
+    return rule_made
 
+
+def italic_letters(font, regular, oldstd, marks):
+    """Each glyph drawn as the Italic's: Old Standard's letter weighted, or Myia's
+    own sloped. Returns how many of each."""
+    os_cmap = {u: g.name for g in oldstd for u in g.unicodes}
     taken, kept_roman = 0, 0
     for g in font:
         osname = os_cmap.get(g.unicode) if g.unicode is not None else (g.name if g.name in oldstd else None)
@@ -2498,6 +2458,187 @@ def main():
             shear(g, SLANT, extremes=g.name not in POINT_REPAIRS)
             g.lib["org.myiadidot.italicSource"] = "sloped roman"
             kept_roman += 1
+    return taken, kept_roman
+
+
+def install_upright_signs(font, regular):
+    """The signs that stay upright in the Italic (or slope less), the Regular's. Returns how many."""
+    upright_signs = 0
+    for g in list(font):
+        if g.unicode is not None and g.lib.get(SOURCE_KEY) == "sloped roman" and (
+                keeps_upright(g.unicode) or g.unicode in SLOPED_IN_ROMAN):
+            r = copy.deepcopy(regular[g.name])
+            if SLOPED_IN_ROMAN.get(g.unicode):
+                shear(r, SLANT * SLOPED_IN_ROMAN[g.unicode], extremes=True)
+            r.lib[SOURCE_KEY] = "roman"
+            font.layers.defaultLayer.insertGlyph(r, g.name, overwrite=True)
+            upright_signs += 1
+    return upright_signs
+
+
+def order_added_small_caps(font):
+    # a small cap the Regular lacks (ʀ.sc, drafted from the Italic's own Ʀ):
+    # in the glyph order after its letter, a base glyph
+    order = list(font.glyphOrder)
+    cats = font.lib.setdefault("public.openTypeCategories", {})
+    for name in sorted(g.name for g in font if g.name not in order):
+        stem = name.split(".")[0]
+        order.insert(order.index(stem) + 1 if stem in order else len(order), name)
+        cats.setdefault(name, "base")
+    font.glyphOrder = order
+
+
+def aliases_as_letters(font, marks, kept):
+    # aliases (one letter, unmoved: Cyrillic Е is E) show the Italic letter:
+    # its width and its anchors, before anything is built from them
+    for g in font:
+        if (len(g.components) == 1 and not g.contours and g.name not in marks and g.name not in kept
+                and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)):
+            src = font[g.components[0].baseGlyph]
+            g.width = src.width
+            # the anchors it shares with the letter, the letter's (sloped);
+            # its own besides stay (Ο's GreekCap: kept, it stood upright
+            # with the Regular's TopCap and Bottom, 2026-11-08)
+            own = [a for a in g.anchors if a.name not in {s.name for s in src.anchors}]
+            g.clearAnchors()
+            for a in list(src.anchors) + own:
+                g.appendAnchor({"name": a.name, "x": a.x, "y": a.y})
+
+
+def accented_from_parts(font, b):
+    """Old Standard's letters drawn with their accent, made of base and mark (Builder b)."""
+    exceptions = {line.split()[0] for line in (ROOT / "tests/data/nfd-exceptions.txt").read_text().splitlines()
+                  if line.startswith("U+")}
+    for g in list(font):
+        if (g.unicode is None or not g.contours or g.components or g.name in SPECIAL
+                or f"U+{g.unicode:04X}" in exceptions or g.lib.get("org.myiadidot.italicSource") != "Old Standard"):
+            continue
+        if len(unicodedata.normalize("NFD", chr(g.unicode))) < 2:
+            continue
+        try:
+            r = b.recipe(g.unicode)
+        except ValueError:
+            continue
+        r.name, lib = g.name, dict(g.lib)
+        del font[g.name]
+        b.write(r)
+        font[r.name].lib.update(lib)
+
+
+def rebuild_composites(font, b, regular, marks, rule_made):
+    # composites: the others first (i, made of ı and a dot, is a base of the
+    # rules' ones), then those of the rules rebuilt, then the others again
+    move_parts(font, regular, marks, rule_made)
+    rebuilt = 0
+    for name in sorted(rule_made):
+        g = font[name]
+        try:
+            r = b.recipe(g.unicode)
+        except ValueError:
+            continue
+        r.name, lib = name, dict(g.lib)
+        del font[name]
+        b.write(r)
+        font[name].lib.update(lib)
+        rebuilt += 1
+    move_parts(font, regular, marks, rule_made)
+    return rebuilt
+
+
+def place_vertical_carons(font):
+    for name, (letter, offset, beyond) in ITALIC_VERTICAL_CARON.items():
+        if name not in font or letter not in font:  # (--only: what is not read)
+            continue
+        g = font[name]
+        edge = font[letter].getBounds(font).xMax
+        for c in g.components:
+            if c.baseGlyph != letter:
+                x = c.transformation
+                c.transformation = (*x[:4], round(edge + offset), x[5])
+        g.width = round(edge + beyond)
+
+
+def name_style(font):
+    info = font.info
+    info.styleName = "Italic"
+    info.styleMapStyleName = "italic"
+    info.italicAngle = -ANGLE
+    info.postscriptFontName = "MyiaDidot-Italic"
+    info.postscriptFullName = "Myia Didot Italic"
+    info.copyright = info.copyright.replace(
+        " Copyright 2012", " Copyright 2006-2008 Alexey Kryukov (Old Standard Italic). Copyright 2012", 1)
+    # (the italic bit comes from styleMapStyleName; USE_TYPO_METRICS stays)
+
+
+def restore_kept(font, previous, kept):
+    """The kept glyphs as saved; an alias still as wide as its letter."""
+    for name in kept:
+        g = copy.deepcopy(previous[name])
+        if (len(g.components) == 1 and not g.contours
+                and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)):
+            g.width = font[g.components[0].baseGlyph].width
+        font.layers.defaultLayer.insertGlyph(g, name, overwrite=True)
+
+
+def recipe_aliases_as_letters(font, kept):
+    # an alias a recipe made (Serbian д of g) follows its letter's final width,
+    # as derive.py's do in the Regular
+    for g in font:
+        if (g.lib.get(SOURCE_KEY) == "derived" and g.name not in kept and len(g.components) == 1
+                and not g.contours and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)):
+            g.width = font[g.components[0].baseGlyph].width
+
+
+def main():
+    derive.ROUNDING = derive.Rounding(superiors=True)  # the Italic's superiors rounded smoothly (derive.draw_path)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("regular", nargs="?", default=str(ROOT / "sources/MyiaDidot-Regular.ufo"))
+    ap.add_argument("italic", nargs="?", default=str(ROOT / "sources/MyiaDidot-Italic.ufo"))
+    ap.add_argument("--redraft", action="store_true", help="draft every small cap anew with FontForge")
+    ap.add_argument("--keep-drafts", action="store_true",
+                    help="keep the stored small-cap drafts though their capitals changed "
+                         "(after capitals were redrawn onto new nodes: fontforge_inputs.drafts)")
+    ap.add_argument("--out", metavar="UFO", help="the whole run into a copy of ITALIC, which stays as it is "
+                    "(scratch_out.py; smallcaps.py runs on the copy)")
+    ap.add_argument("--only", nargs="+", metavar="GLYPH",
+                    help="only these glyphs and what is built from them, into --out (default "
+                    "build/only/<ITALIC's name>); ITALIC is read, never written "
+                    "(docs/claude/only.md, scripts/only_run.py)")
+    args = ap.parse_args()
+    only_ctx = None
+    if args.only:
+        from only_run import begin
+
+        only_ctx = begin(args.regular, args.italic, args.out, args.only)
+        args.italic, args.out = str(only_ctx.work), str(only_ctx.out)
+    elif args.out:
+        from scratch_out import prepare
+
+        args.italic = str(prepare(args.italic, args.out))
+    regular = ufoLib2.Font.open(args.regular)
+    font = ufoLib2.Font.open(args.regular)
+    # the Regular as it was spaced before respace.py: the offsets and widths
+    # taken from it below were tuned on that; the Italic has its own cut
+    undo(regular)
+    undo(font)
+    kern_clear.undo(font)  # the Regular's loosened pairs: the Italic finds its own
+    step = only_ctx.step if only_ctx else (lambda label, function, *args, **kwargs: function(*args, **kwargs))
+    if only_ctx:
+        import finalization
+
+        finalization.SKIPPED = only_ctx.skipped
+        only_ctx.cut(font)  # --only: what is not read is not made
+    oldstd = source_font()  # fontforge_inputs: converted once, kept in sources/oldstand
+    previous = ufoLib2.Font.open(args.italic) if (Path(args.italic) / "metainfo.plist").exists() else None
+
+    marks = {g.name for g in regular if mark_like(g)}
+    for g in regular:
+        if g.width == 0 and len(g.components) == 1 and not g.contours:
+            marks.add(g.components[0].baseGlyph)
+
+    # rebuilt from the Italic's anchors
+    rule_made = rule_made_composites(regular, font)
+    taken, kept_roman = italic_letters(font, regular, oldstd, marks)
 
     # Old Standard's W and a, redrawn (before anything is made of them)
     step("redraw_w", redraw_w, font)
@@ -2534,30 +2675,13 @@ def main():
 
     step("round_shoulder", round_shoulder, font, skip=kept)
     # what Old Standard lacks, made from what it has
-    upright_signs = 0
-    for g in list(font):
-        if g.unicode is not None and g.lib.get(SOURCE_KEY) == "sloped roman" and (
-                keeps_upright(g.unicode) or g.unicode in SLOPED_IN_ROMAN):
-            r = copy.deepcopy(regular[g.name])
-            if SLOPED_IN_ROMAN.get(g.unicode):
-                shear(r, SLANT * SLOPED_IN_ROMAN[g.unicode], extremes=True)
-            r.lib[SOURCE_KEY] = "roman"
-            font.layers.defaultLayer.insertGlyph(r, g.name, overwrite=True)
-            upright_signs += 1
+    upright_signs = install_upright_signs(font, regular)
     derived, failed, later = derive_stage(font, regular, kept=kept)
     figures = figures_stage(font, regular)
     small_caps = smallcaps_stage(font, later, redraft=args.redraft, keep=args.keep_drafts)
     if "w.sc" in small_caps:
         step("redraw_w w.sc", redraw_w, font, "w.sc", "v.sc")  # as W of V
-    # a small cap the Regular lacks (ʀ.sc, drafted from the Italic's own Ʀ):
-    # in the glyph order after its letter, a base glyph
-    order = list(font.glyphOrder)
-    cats = font.lib.setdefault("public.openTypeCategories", {})
-    for name in sorted(g.name for g in font if g.name not in order):
-        stem = name.split(".")[0]
-        order.insert(order.index(stem) + 1 if stem in order else len(order), name)
-        cats.setdefault(name, "base")
-    font.glyphOrder = order
+    order_added_small_caps(font)
     derived_late, failed_late, _ = derive_stage(font, regular, late=True, kept=kept)
     derived += derived_late
     failed += failed_late
@@ -2566,20 +2690,7 @@ def main():
     still =sorted(g.name for g in font if g.lib.get(SOURCE_KEY) == "sloped roman"
                    and g.name not in LIGATURE_NAMES)
 
-    # aliases (one letter, unmoved: Cyrillic Е is E) show the Italic letter:
-    # its width and its anchors, before anything is built from them
-    for g in font:
-        if (len(g.components) == 1 and not g.contours and g.name not in marks and g.name not in kept
-                and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)):
-            src = font[g.components[0].baseGlyph]
-            g.width = src.width
-            # the anchors it shares with the letter, the letter's (sloped);
-            # its own besides stay (Ο's GreekCap: kept, it stood upright
-            # with the Regular's TopCap and Bottom, 2026-11-08)
-            own = [a for a in g.anchors if a.name not in {s.name for s in src.anchors}]
-            g.clearAnchors()
-            for a in list(src.anchors) + own:
-                g.appendAnchor({"name": a.name, "x": a.x, "y": a.y})
+    aliases_as_letters(font, marks, kept)
 
     # letters Old Standard draws with their accent in one outline (Ť): made
     # from base and mark like the decomposed text (not upstream's specials)
@@ -2588,59 +2699,12 @@ def main():
     log = []
     stack_anchors(font, log)
     b = Builder(font)
-    exceptions = {line.split()[0] for line in (ROOT / "tests/data/nfd-exceptions.txt").read_text().splitlines()
-                  if line.startswith("U+")}
-    for g in list(font):
-        if (g.unicode is None or not g.contours or g.components or g.name in SPECIAL
-                or f"U+{g.unicode:04X}" in exceptions or g.lib.get("org.myiadidot.italicSource") != "Old Standard"):
-            continue
-        if len(unicodedata.normalize("NFD", chr(g.unicode))) < 2:
-            continue
-        try:
-            r = b.recipe(g.unicode)
-        except ValueError:
-            continue
-        r.name, lib = g.name, dict(g.lib)
-        del font[g.name]
-        b.write(r)
-        font[r.name].lib.update(lib)
+    accented_from_parts(font, b)
 
-    # composites: the others first (i, made of ı and a dot, is a base of the
-    # rules' ones), then those of the rules rebuilt, then the others again
-    move_parts(font, regular, marks, rule_made)
-    rebuilt = 0
-    for name in sorted(rule_made):
-        g = font[name]
-        try:
-            r = b.recipe(g.unicode)
-        except ValueError:
-            continue
-        r.name, lib = name, dict(g.lib)
-        del font[name]
-        b.write(r)
-        font[name].lib.update(lib)
-        rebuilt += 1
-    move_parts(font, regular, marks, rule_made)
-    for name, (letter, offset, beyond) in ITALIC_VERTICAL_CARON.items():
-        if name not in font or letter not in font:  # (--only: what is not read)
-            continue
-        g = font[name]
-        edge = font[letter].getBounds(font).xMax
-        for c in g.components:
-            if c.baseGlyph != letter:
-                x = c.transformation
-                c.transformation = (*x[:4], round(edge + offset), x[5])
-        g.width = round(edge + beyond)
+    rebuilt = rebuild_composites(font, b, regular, marks, rule_made)
+    place_vertical_carons(font)
     greek_shift = greek_cap_room(font, regular, kept)  # the breathings nearer their capitals
-    info = font.info
-    info.styleName = "Italic"
-    info.styleMapStyleName = "italic"
-    info.italicAngle = -ANGLE
-    info.postscriptFontName = "MyiaDidot-Italic"
-    info.postscriptFullName = "Myia Didot Italic"
-    info.copyright = info.copyright.replace(
-        " Copyright 2012", " Copyright 2006-2008 Alexey Kryukov (Old Standard Italic). Copyright 2012", 1)
-    # (the italic bit comes from styleMapStyleName; USE_TYPO_METRICS stays)
+    name_style(font)
     font.lib.pop("org.myiadidot.figuresLightened", None)  # the Regular's (lighten_figures.py), not these
     font.lib["org.myiadidot.italicSource"] = "Old Standard Italic, akryukov/oldstand (see sources/oldstand/COMMIT)"
     font.lib[MADE_WITH_KEY] = MADE_WITH
@@ -2661,30 +2725,16 @@ def main():
     respace(font, letter_cut, [g.name for g in font if g.name not in kept])
     space_figures(font)  # the figures spaced by their shapes, their tabular .tf made
 
-    def restore_kept():
-        # as saved; an alias still as wide as its letter
-        for name in kept:
-            g = copy.deepcopy(previous[name])
-            if (len(g.components) == 1 and not g.contours
-                    and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)):
-                g.width = font[g.components[0].baseGlyph].width
-            font.layers.defaultLayer.insertGlyph(g, name, overwrite=True)
-
     # the kept ones as saved, cut: ɘ takes its sides from e's below
-    restore_kept()
+    restore_kept(font, previous, kept)
     sidebearings(font, {n: d for n, d in swapped_sidebearings(font).items() if n in font})  # (--only: what is read)
     sidebearings(font, {n: d for n, d in ITALIC_SIDEBEARINGS.items() if n in font})
     # and again (the side bearings above, carrying composites along, moved
     # them again each run: г.loclSRB -80 a run)
-    restore_kept()
+    restore_kept(font, previous, kept)
     stand_as(font)  # the low quotes where the comma stands (on the final bearings)
     slant_composites(font)  # vertical punctuation & inferiors along the slant (2026-12-11)
-    # an alias a recipe made (Serbian д of g) follows its letter's final width,
-    # as derive.py's do in the Regular
-    for g in font:
-        if (g.lib.get(SOURCE_KEY) == "derived" and g.name not in kept and len(g.components) == 1
-                and not g.contours and tuple(g.components[0].transformation) == (1, 0, 0, 1, 0, 0)):
-            g.width = font[g.components[0].baseGlyph].width
+    recipe_aliases_as_letters(font, kept)
     if "uni0453.loclSRB" not in kept:
         step("serbian_gje", serbian_gje, font)
     if not {"uni043F.loclSRB", "uni0442.loclSRB"} & set(kept):

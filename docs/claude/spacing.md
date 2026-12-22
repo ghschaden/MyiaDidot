@@ -130,8 +130,14 @@ values are the references' median, the two uprights together and the two
 italics together (the Regular's scaled into the Bold; ITALIC_KERNING, its
 hyphens after a capital scaled into the Bold Italic; ITALIC_BOLD_KERNING for the rest,
 which italic_kerning computes anew); `-T` `-V` `-W` moved off it to where the share is in range too:
-tighter in the Regular, looser in the Italic. Not kerned: dashes and `T:` (the references are divided), Greek and
-Cyrillic capitals beside a hyphen (theirs mostly are not).
+tighter in the Regular, looser in the Italic. Not kerned: dashes and `T:` (the references are divided).
+
+Greek and Cyrillic capitals beside a hyphen: most references leave them
+unkerned, so `Т-` stood looser than `T-`, the same shape. They take their
+Latin twin's values in each style (Т Τ as T, У Ў Υ as Y, Ѵ as V), and
+sign_pairs allows a letter its twin's range too (TWINS). Г Γ have no twin:
+brought into the range in the italics, plain in the uprights. Ъ Ћ Ђ, in Т's
+group, have an exception of 0 before them; the other letters are plain.
 
 ## Letters of a transcription kept apart (2026-12-22)
 
