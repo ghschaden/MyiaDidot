@@ -72,16 +72,18 @@
 	<anchor name="Acute" x="698" y="980"/>
 	<anchor name="Dotaccent" x="709" y="1020"/>
 	<anchor name="Top" x="704" y="1000"/>
+	<anchor name="Bottom" x="326" y="-423"/>
+	<anchor name="DotBelow" x="320" y="-443"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-13</string>
+				<string>2026-12-22</string>
 				<key>glyph</key>
-				<string>70752d6261d5</string>
+				<string>3f24395064b3</string>
 				<key>review</key>
-				<string>proofs/2026-12/bi-loosen-greek-latin-cyrillic-2026-12-13.pdf</string>
+				<string>proofs/2026-12/marks-below-2026-12-22.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

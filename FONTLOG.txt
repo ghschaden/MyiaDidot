@@ -26,9 +26,28 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Marks below under the tails; carets; Bold € $ and Bold Italic §
+  - Approved proof: `proofs/2026-12/marks-below-2026-12-22.pdf`.
+  - The syllabic and voiceless marks and the dot below hang under the tail
+    of a letter they would stand on (ɻ̩ ɭ̩ ŋ̩ ɡ̥ j̥ ʒ̥): ɻ̩ looked like a stem
+    running past its hook. Over 100 Latin and IPA letters a style, anchors
+    only (accented letters and Bulgarian д with their base); beside a tail
+    with room (Regular ɳ̩) they stay. New
+    scripts/marks_below.py, a Regular step and part of style_write.write;
+    tests/test_marks_below.py.
+  - Cursor positions (GDEF carets) inside the 30 ligatures that had none.
+  - Cyrillic А beside quotes kerned as Latin A (was -332 before it).
+  - Bold € and $ and Bold Italic § heavier in their thick strokes (+48,
+    +20, +36), advances with them; drawn (scripts/reweight.py). Bold ¢ as
+    wide as $, so 20 wider, its outline as it was.
+  - The acceptances of the ligatures and tailed letters renewed where only
+    these anchors moved.
+  - ʐ keeps its advance. 20 finished one-off scripts in scripts/archive/.
+  - 6 threads at most (was 8) for tests and generation; CLAUDE.md, the
+    agents and the mend-glyph skill brought up to date.
+
 2026-12-22 Quality review: quotes, hyphens and transcription letters kerned
-  - From a review of the whole font and its code. Waiting for the
-    designer's eye; the proof is build/proofs/review-2026-12-22.pdf.
+  - From a review of the whole font and its code; approved 2026-12-22.
   - Quotes and hyphens beside capitals: "T-", "-T" (all styles), the
     italics' "V-", "-Y" and A before a closing quote stood looser than
     every reference font. T V W Y beside a hyphen and A inside quotes

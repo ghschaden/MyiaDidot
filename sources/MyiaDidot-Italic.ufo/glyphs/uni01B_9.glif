@@ -102,16 +102,18 @@
 	<anchor name="Grave" x="593" y="980"/>
 	<anchor name="Acute" x="593" y="980"/>
 	<anchor name="Top" x="600" y="1000"/>
+	<anchor name="Bottom" x="204" y="-401"/>
+	<anchor name="DotBelow" x="198" y="-421"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-05</string>
+				<string>2026-12-22</string>
 				<key>glyph</key>
-				<string>18d5fd0607f7</string>
+				<string>30a9ecb5ff74</string>
 				<key>review</key>
-				<string>drafts-review-Italic.pdf</string>
+				<string>proofs/2026-12/marks-below-2026-12-22.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

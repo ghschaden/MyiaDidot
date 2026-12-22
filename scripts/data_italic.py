@@ -1400,6 +1400,7 @@ ITALIC_KERNING = {
     # quotes and hyphens (2026-12-22): the median of the reference italics, the
     # Italic's and the Bold Italic's together; the rule sets A” plain by its sign
     ("public.kern1.quoteleft", "public.kern2.A"): -101, ("public.kern1.A", "public.kern2.quoteright"): -119,
+    ("public.kern1.quoteleft", "public.kern2.uni0410"): -101, ("public.kern1.uni0410", "public.kern2.quoteright"): -119,
     ("public.kern1.T", "public.kern2.hyphen"): -150, ("public.kern1.V", "public.kern2.hyphen"): -112,
     ("public.kern1.W", "public.kern2.hyphen"): -70, ("public.kern1.Y", "public.kern2.hyphen"): -121,
     ("public.kern1.hyphen", "public.kern2.T"): -60, ("public.kern1.hyphen", "public.kern2.V"): -28,

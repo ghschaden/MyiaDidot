@@ -24,6 +24,11 @@ Moved from CLAUDE.md (its ground rules apply).
   Dotaccent (Acute/Grave = Top−20, Dotaccent = Top+20), Bottom/DotBelow,
   Cedilla; capitals carry TopCap and take `.cap` accents; stacking via
   TopMark/_TopMark, computed from ink (`--stack-anchors`).
+- Marks below (syllabic, voiceless, dot) hang under a tail they would stand
+  on: `scripts/marks_below.py`, before the Regular's composites and in
+  `style_write.write` (the drawn glyphs too); `tests/test_marks_below.py`.
+- Carets inside ligatures: `draft_ligatures.carets`, last on the Regular and in
+  `style_write.write`, for a ligature that has none.
 - Small caps: `scripts/smallcaps.py UFO` rebuilds aliases, accented small
   caps, specials, scaled kerning and the generated smcp/c2sc block in
   features.fea (between BEGIN/END markers; never hand-edit it). It never

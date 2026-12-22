@@ -28,10 +28,12 @@ STEPS = [
     ["scripts/kern_clear.py"],
     ["scripts/smallcaps.py"],
     ["scripts/adjust_accents.py"],
+    ["scripts/marks_below.py"],
     ["scripts/composites.py", "--carry-anchors", "--stack-anchors", "--rebuild-stacked"],
     ["scripts/space_figures.py"],
     ["scripts/cpsp.py"],
     ["scripts/case_forms.py"],
+    ["scripts/draft_ligatures.py"],
 ]
 
 

@@ -12,18 +12,18 @@ Details by topic, read the one the task touches:
 | `docs/claude/glyphs.md` | composites, accents, NFD, small caps, derived letters and drafts, locl forms |
 | `docs/claude/styles.md` | how the Bold, Bold Italic and Italic are generated |
 | `docs/claude/bold.md` | the upright Bold against its references (F4): how it is made, the measures, the rules proposed, what carries to the Bold Italic |
-| `docs/claude/italic.md` | the Italic against the Regular (phase 6's measure, built 2026-11-15: `scripts/quality/italic_measures.py`, `scripts/italic_sheet.py`): pairs, measures, the gate, the first run's findings, where a fault is mended |
+| `docs/claude/italic.md` | the Italic against the Regular (`scripts/quality/italic_measures.py`, `scripts/italic_sheet.py`): pairs, measures, the gate, findings, where a fault is mended |
 | `docs/claude/stroking.md` | the Bold Italic's stroker (stroke_bold, fair_arcs): stages, constants, invariants, tests, dead ends, T4's switches |
 | `docs/claude/spacing.md` | spacing, kerning, Greek/Cyrillic pairs, figures, cpsp, case |
 | `docs/claude/hinting.md` | TTF and CFF hinting and their tests |
 | `docs/claude/redraw.md` | redrawing a core letter onto clean nodes (phases 5-8): method, gate, batches |
 | `docs/claude/quality.md` | the quality principles in full, with what enforces each |
-| `docs/claude/longtail.md` | the quality lists sorted by where each line is mended (`scripts/quality/families.py`, 2026-11-15): the families, their mends, the order |
+| `docs/claude/longtail.md` | the quality lists sorted by where each line is mended (`scripts/quality/families.py`): the families, their mends, the order |
 | `docs/claude/tests.md` | what the tests hold, hooks, proofs after commit |
-| `docs/claude/collisions.md` | the sweep for letters meeting signs (phase 1's specification; built 2026-11-13: `make collisions`, tests/test_collisions.py) |
-| `docs/claude/drawn.md` | one mark for "drawn and kept" in the three generated styles (T6, built 2026-11-13: `scripts/drawn.py`) |
-| `docs/claude/tables.md` | the generators' tables in data modules per style (`scripts/data_regular.py`, `data_italic.py`, `data_bold.py`, `data_bold_italic.py`; T5, built 2026-11-13) |
-| `docs/claude/only.md` | `--only` and `--out`: one glyph made again into a scratch UFO (T2: stage A `--out`, 2026-11-13; stage B `--only`, 2026-11-20) |
+| `docs/claude/collisions.md` | the sweep for letters meeting signs (`make collisions`, tests/test_collisions.py) |
+| `docs/claude/drawn.md` | one mark for "drawn and kept" in the three generated styles (`scripts/drawn.py`) |
+| `docs/claude/tables.md` | the generators' tables in data modules per style (`scripts/data_regular.py`, `data_italic.py`, `data_bold.py`, `data_bold_italic.py`) |
+| `docs/claude/only.md` | `--only` and `--out`: one glyph made again into a scratch UFO |
 | `docs/claude/commands.md` | handy commands, the Claude Code plugin |
 
 ## Ground rules
@@ -36,8 +36,8 @@ Details by topic, read the one the task touches:
 - **Italic, Bold and Bold Italic are generated** (`make_italic.py`,
   `make_bold.py`): change them only through the Regular or their generators
   (a recipe, a constant: in their data modules, `scripts/data_*.py`), never by editing the generated UFO, or the next run
-  undoes it. `make reproduce` lists what would change; run it before
-  committing. A hand-drawn exception in any generated style is marked with
+  undoes it. `make reproduce` lists what would change; `make precommit`
+  runs it. A hand-drawn exception in any generated style is marked with
   `scripts/drawn.py UFO GLYPH --date --why` (org.myiadidot.drawn, the one
   mark: `docs/claude/drawn.md`), which make_italic, make_bold and smallcaps
   keep as saved.
@@ -54,11 +54,8 @@ Details by topic, read the one the task touches:
   indefinitely (2026-11-14); its working copy is gone. Stay on `main`, and
   leave that branch and any merging of it to the designer.
   `make test` / `make reproduce` and the commit checks take one lock
-  (8 cores at most: `JOBS`/`MYIA_JOBS`; your own parallel runs too).
-- The working copy is no longer file-synced (T1, 2026-11-22; git is the
-  sync). Until 2026-12-22 still run `scripts/sync_check.py` after big
-  generation runs; if a month passes with no finding, the check and this
-  rule go.
+  (6 threads at most: `JOBS`/`MYIA_JOBS`; your own parallel runs too).
+- Git is the only sync; the working copy is not file-synced.
 - `make winmetrics` after adding tall or deep glyphs.
 - Hinting is generated at build time, nothing in the UFOs.
 - Run Python as `.venv/bin/python -I`. Shaping tests explicitly default to English; language-specific checks
@@ -88,11 +85,11 @@ Details by topic, read the one the task touches:
 
 - After changing the Regular: `make check-regular` (a minute or two) before
   `make generate` (docs/claude/tests.md).
-- `make test` runs on every commit via the pre-commit hook; with
-  `make reproduce` a commit can take several minutes: allow the hook to finish. If it times out, run the same commit again (it waits for or
-  reuses the run; `MYIA_RECHECK=1` forces one).
-- Exception lists in `tests/data/*.txt` only shrink; fixing an entry =
-  deleting its line.
+- `make precommit` runs `make test` and `make reproduce` on the staged tree
+  before the commit, which reuses its pass (`MYIA_RECHECK=1` forces a new
+  run). If it times out, run it again: it waits for or reuses the run.
+- Exception lists in `tests/data/*.txt` grow only for an accepted finding,
+  with its reason; fixing an entry = deleting its line.
 - When a test fails, find the cause first (`make regress`,
   `scripts/nfd_debug.py`). Only for an intended change regenerate baselines
   with `scripts/update_test_data.py`; review the full JSON report and pass its
@@ -101,9 +98,10 @@ Details by topic, read the one the task touches:
 
 ## Working economically
 
-Token budgets run out on this project; keep the expensive model for
-analysis, design decisions and new tools, and hand the loops to the project
-agents (`.claude/agents/`):
+Token budgets run out on this project. Run a build or check yourself in the
+background, with its output in `build/logs/`, and grep the result. Use a
+project agent (`.claude/agents/`) when the user asks for one, or for a long
+chain of runs whose reports would fill the main context; one agent per chain:
 
 - `font-runner` (Haiku): `make generate`, tests, `make reproduce`, `make
   otf`/`proof`, baseline updates you name exactly. Reports pass/fail and
@@ -111,7 +109,7 @@ agents (`.claude/agents/`):
 - `font-measure` (Haiku): strokes.py, derived.py, checks.py, glyph_lint.py,
   greek_pairs.py, `make pairs`, `make regress`: returns a short table and
   the paths of the full reports.
-- Searches through the code: the built-in Explore agent.
+- Explore (built in): wide searches across many files; do small ones directly.
 
 The cycle (2026-11-22; a full one is about 45 minutes):
 

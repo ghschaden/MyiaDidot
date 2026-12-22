@@ -1476,6 +1476,7 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.hyphen", "public.kern2.T"): -111, ("public.kern1.hyphen", "public.kern2.V"): -88,
     ("public.kern1.hyphen", "public.kern2.Y"): -93,
     ("public.kern1.quoteleft", "public.kern2.A"): -104, ("public.kern1.A", "public.kern2.quoteright"): -123,
+    ("public.kern1.quoteleft", "public.kern2.uni0410"): -104, ("public.kern1.uni0410", "public.kern2.quoteright"): -123,
     # ƒ a/c/g/q/s: the Bold Italic's cursive ƒ keeps its hanging tail and needs
     # its own kerning after the upright ƒ was loosened for its new upright tail
     # (2026-12-08 / 2026-12-12)

@@ -232,7 +232,9 @@ def write(font, path, smooth=True, separate_stacks=False, plain=(), kept=None):
     Every glyph is then wound as the Regular is (winding.orient: pathops
     and a mirrored letter wind the other way), the drawn ones too: a
     contour's direction is no part of the drawing."""
+    import marks_below
     from accepted import acceptances, carry
+    from draft_ligatures import carets
     from drawn import restore
     from ufo_io import save_font
     from winding import orient
@@ -240,6 +242,9 @@ def write(font, path, smooth=True, separate_stacks=False, plain=(), kept=None):
     finalize(font, smooth=smooth, separate_stacks=separate_stacks, plain=plain)
     carry(acceptances(ufoLib2.Font.open(path)) if Path(path).exists() else {}, font)
     restore(kept or {}, font)
+    # anchors, no part of a drawing: the drawn glyphs' too
+    marks_below.finish(font)
+    carets(font)
     _, left = orient(font)
     if left:
         print("  contour direction undecided (overlapping contours wound both ways):", " ".join(sorted(left)))

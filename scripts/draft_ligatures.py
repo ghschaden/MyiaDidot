@@ -774,6 +774,23 @@ def put_short(font, name, src):
     return g
 
 
+def carets(font):
+    """A caret between the letters of every ligature without one (GDEF: where
+    the cursor stands inside it): its advance shared as its letters' own."""
+    made = []
+    for name, category in font.lib.get("public.openTypeCategories", {}).items():
+        parts = name.split("_")
+        if (category != "ligature" or name not in font or len(parts) < 2 or any(p not in font for p in parts)
+                or any(a.name.startswith("caret_") for a in font[name].anchors)):
+            continue
+        widths = [font[p].width for p in parts]
+        for i in range(1, len(parts)):
+            x = round(font[name].width * sum(widths[:i]) / sum(widths))
+            font[name].appendAnchor({"name": f"caret_{i}", "x": x, "y": 0})
+        made.append(name)
+    return made
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("ufo")
@@ -843,6 +860,7 @@ def main():
         if name in font and code not in font[name].unicodes:
             font[name].unicodes = [*font[name].unicodes, code]
             made.append(f"{name}=U+{code:04X}")
+    made += [f"{name} (carets)" for name in carets(font)]
     font.save()
     print("drafted:", " ".join(made) or "nothing")
 

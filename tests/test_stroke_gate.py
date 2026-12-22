@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "scripts" / "quality"))
 from checks import construction, reversals
 from fair_arcs import segments
+from marks_below import MARKS
 from stroke_bold import bends, compared, dbez, ddbez, guarded, pieces
 from test_stroke_steps import FIXED
 
@@ -313,7 +314,9 @@ def test_finished_letter_keeps_what_it_was(bold_italic, name):
     moved = ANCHORS.get(name, {})
     loose = LOOSENED if name in LOOSENED_GLYPHS else 0
     was = {a.name: (a.x + moved.get(a.name, (0, 0))[0] + loose, a.y + moved.get(a.name, (0, 0))[1]) for a in old.anchors}
-    assert was == {a.name: (a.x, a.y) for a in new.anchors}
+    # the marks below hang under a tail since 2026-12-22 (test_marks_below)
+    assert ({k: v for k, v in was.items() if k not in MARKS}
+            == {a.name: (a.x, a.y) for a in new.anchors if a.name not in MARKS})
     bo, bn = old.getBounds(), new.getBounds()
     left, right = BEARINGS.get(name, (0, 0))
     if name in LOOSENED_GLYPHS:

@@ -79,16 +79,18 @@
 	<anchor name="Top" x="350" y="1000"/>
 	<anchor name="Grave" x="345" y="980"/>
 	<anchor name="Acute" x="345" y="980"/>
+	<anchor name="Bottom" x="24" y="-421"/>
+	<anchor name="DotBelow" x="19" y="-441"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-02</string>
+				<string>2026-12-22</string>
 				<key>glyph</key>
-				<string>a3f2aa31ae65</string>
+				<string>12236711ad56</string>
 				<key>review</key>
-				<string>proofs/2026-12/unsplit-everywhere-2026-12-02.pdf</string>
+				<string>proofs/2026-12/marks-below-2026-12-22.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

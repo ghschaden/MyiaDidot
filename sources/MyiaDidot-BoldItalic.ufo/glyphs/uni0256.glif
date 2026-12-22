@@ -88,18 +88,18 @@
 	<anchor name="Top" x="1005" y="1528"/>
 	<anchor name="Dotaccent" x="605" y="1020"/>
 	<anchor name="DotBelow" x="494" y="-20"/>
-	<anchor name="Bottom" x="498" y="0"/>
+	<anchor name="Bottom" x="405" y="-342"/>
 	<anchor name="Cedilla" x="370" y="-8"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-18</string>
+				<string>2026-12-22</string>
 				<key>glyph</key>
-				<string>873666812436</string>
+				<string>61b60bb1c5bf</string>
 				<key>review</key>
-				<string>the designer, 2026-12-18: anchor-only Cedilla carry from d (proofs/2026-12/p11-livonian-2026-12-18.pdf)</string>
+				<string>proofs/2026-12/marks-below-2026-12-22.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

@@ -11,7 +11,7 @@ Rules:
 - Run Python as `.venv/bin/python -I`, pytest as `.venv/bin/pytest -q -p no:cacheprovider`.
 - Never run `make reimport`, `sfd_export.py` or `postprocess_import.py`, never write to `sources/upstream/`, never `git commit`, `git push` or `--no-verify`.
 - Regenerate with `make generate` (it stops with a list if the sync client left "conflicted" files: report them, do not delete or rename anything).
-- Update baselines (`scripts/update_test_data.py --ufo UFO --golden/--digest/--quality/--lint --reason "..."`) only for the styles and kinds you were told, with the reason you were given.
+- Update baselines only for the styles and kinds you were told. Lists: `scripts/update_test_data.py --ufo UFO --quality/--lint --reason "..."`, with the reason you were given. Shaping: `--ufo UFO --golden --digest`; if it stops with a report, return the report's path and digest, and pass `--accept-report DIGEST` only when you are given that digest as reviewed.
 
 Long commands (a foreground call stops after 10 minutes; `make generate`
 takes 15-20, `make test` 3-5, `make reproduce` a few):

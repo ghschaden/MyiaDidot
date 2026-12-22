@@ -27,8 +27,8 @@ setup:
 	@echo "git hooks installed (tools/git-hooks: pre-commit runs the tests, post-commit rebuilds the proofs)"
 
 # one test or validation run at a time across all working copies
-# (worktrees), at most JOBS cores each (8, 2026-12-04; was 4 while two worktrees ran)
-JOBS ?= 8
+# (worktrees), at most JOBS threads each
+JOBS ?= 6
 export MYIA_JOBS = $(JOBS)
 VALIDATE_LOCK = $(shell cd "$$(git rev-parse --git-common-dir)" && pwd)/myia-validate.lock
 

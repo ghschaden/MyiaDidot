@@ -102,7 +102,7 @@ Stop and report (do not improvise) when a step says so.
 
 - `make reimport`, `sfd_export.py`, `postprocess_import.py`; writing
   `sources/upstream/`; `git commit`/`push`; `--no-verify`.
-- More than 4 cores in total (`-n 4`, `JOBS`/`MYIA_JOBS` at most 4); nothing
+- More than 6 threads in total (`-n 6`, `JOBS`/`MYIA_JOBS` at most 6); nothing
   heavy while `make generate` or a commit's checks run.
 - Editing make_bold.py/make_italic.py while a `make generate` runs.
 - The batch's `make generate`, `make test`, `make reproduce`, baseline

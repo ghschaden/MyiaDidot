@@ -149,12 +149,14 @@
 	<anchor name="Acute" x="540" y="980"/>
 	<anchor name="Dotaccent" x="546" y="1020"/>
 	<anchor name="Top" x="546" y="1000"/>
+	<anchor name="Bottom" x="720" y="-570"/>
+	<anchor name="DotBelow" x="720" y="-590"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.builtFrom</key>
 			<dict>
 				<key>g</key>
-				<string>15f412c1bfdd</string>
+				<string>0cfa848d05d8</string>
 				<key>space</key>
 				<string>be9b285ea4de</string>
 			</dict>

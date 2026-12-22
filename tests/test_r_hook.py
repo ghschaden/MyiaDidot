@@ -7,6 +7,7 @@ import ufoLib2
 from conftest import DATA, ROOT, respaced
 from fontTools.ufoLib.glifLib import readGlyphFromString
 from glyph_lint import lint
+from marks_below import MARKS
 from r_hook import finish, round_shoulder
 
 
@@ -35,6 +36,11 @@ def test_r_hook_matches_body_and_preserves_metadata(style):
     # ball took 15 (Italic) and 14 (Bold Italic) off ɽ's after the recording
     # (phase 6 step A, 2026-11-26)
     glyph.width = expected.width
+    # the marks below hang under the hook since 2026-12-22 (test_marks_below)
+    for anchor in glyph.anchors:
+        if anchor.name in MARKS:
+            now = next(a for a in expected.anchors if a.name == anchor.name)
+            anchor.x, anchor.y = now.x, now.y
     before = deepcopy(glyph)
     assert min(p.y for c in glyph.contours for p in c.points) == -275
     finish(font)

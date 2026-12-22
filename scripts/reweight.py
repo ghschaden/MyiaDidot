@@ -78,7 +78,16 @@ TABLE = {
         # stems (b.sc d.sc 183, r.sc 175)
         "uni0253.sc": ("thick", -22), "uni0257.sc": ("thick", -18), "uni0280.sc": ("thick", -23),
     },
+    "MyiaDidot-Bold": {
+        # 2026-12-22 (proof proofs/2026-12/marks-below-2026-12-22.pdf): pale
+        # beside the figures; ink against the Regular's now 1.35 and 1.32
+        "Euro": ("thick", 48), "dollar": ("thick", 20),
+        # ($: its two bars then set straight by hand, their free ends had
+        # moved 10 out)
+    },
     "MyiaDidot-BoldItalic": {
+        # 2026-12-22, the same proof: ink against the Italic's now 1.34
+        "section": ("thick", 36),
         # TODO 3a (2026-12-15): the drawn ɓ.sc ɗ.sc, lightened 2026-12-14 by
         # 21 with the 15 (weight_thick) but still 290 286 against b.sc
         # d.sc's 269; made again from the lighter Italic they lose their

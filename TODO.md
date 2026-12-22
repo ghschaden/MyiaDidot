@@ -23,15 +23,10 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
 - [ ] Line-by-line check of the `README.md` features table.
 - [ ] Periodic `make qa` and `make udhr` reruns as coverage grows (new findings only).
 
-## Left of the quality review (2026-12-22): the designer's decisions
+## Left of the quality review (2026-12-22)
 
-- [ ] Kerning of quotes, hyphens and transcription letters: review the proof (`build/proofs/review-2026-12-22.pdf`).
-- [ ] Bold `€` and Bold Italic `§` look light beside the figures: the proof's page 6 has a trial (thick strokes +48, +36); not applied.
-- [ ] `ʐ`: its hook stands far past its advance (Regular 186/1000 em; Charis 138, Libertinus 64), so the next hooked letter is pushed off by up to 618 units: a wider advance or a shorter hook?
-- [ ] Cyrillic `“А` is kerned -332 (Theano's), Latin `“A` now -97: bring in line? Cyrillic and Greek capitals beside a hyphen are not kerned.
-- [ ] Carets inside 30 ligatures (`f_b`, `T_h`, `longs_t` ...): anchors only, but they change accepted glyphs, so they need the acceptances renewed.
+- [ ] Cyrillic and Greek capitals beside a hyphen are not kerned.
 - [ ] `make_bold`/`derive`: the style's settings as one object instead of globals; `make_italic.main` and `latin_ext_g_recipes` split when next changed.
-- [ ] Finished one-off scripts (`mend_*`, `regular_*` that nothing calls) into `scripts/archive/`.
 
 ## Optional glyph & recipe follow-ups
 
@@ -50,7 +45,7 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
 
 ## Tooling & cleanup
 
-- [ ] **T1 (2026-12-22)**: drop `scripts/sync_check.py`, the conflict check in `make generate`, and the matching `CLAUDE.md` rule once a full month passes without a finding.
+- [ ] **T1**: the month without a sync finding passed on 2026-12-22 and the `CLAUDE.md` rule is gone; left: `scripts/sync_check.py` itself (`tests/test_ufo.py` and the Claude Code plugin still use it) and the conflict check in `make generate`.
 - [ ] **T7 — Retire single-glyph repair scripts**: as each target below is drawn and accepted in a style, remove its repair for that style; remove the script and its test once no style needs it (`l_belt` stays as a module for its shared constants). (`FP` = `PASSES` in `scripts/finalization.py`.)
 
   | script (entry) | called from | styles | glyphs | test | drawn in |

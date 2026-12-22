@@ -18,7 +18,7 @@ letter the method refuses), STOP and report that in two lines; do not
 widen the scope.
 
 Limits:
-- Run Python as `.venv/bin/python -I`. At most 4 cores in total.
+- Run Python as `.venv/bin/python -I`. At most 6 threads in total.
 - You may run `make only ...`, the measuring scripts (checks.py,
   glyph_lint.py, strokes.py, derived.py, stem_*.py, curvature.py,
   `scripts/stale.py`), `make normalize`, and build a sheet as PDF.

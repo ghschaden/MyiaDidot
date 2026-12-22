@@ -123,7 +123,8 @@ and the collision sweep finds only signs too near: `T-`, `-T` (all styles)
 and the italics' `A”` stood looser than every reference, unseen.
 `scripts/quality/sign_pairs.py STYLE OTF` measures them (the white between
 the two inks' extremes, less that of H beside the sign);
-`test_quotes_and_hyphens` holds them in the references' range. The
+`test_quotes_and_hyphens` holds them in the references' range. Cyrillic
+А is kerned as Latin A inside quotes. The
 hyphens have groups (public.kern1/2.hyphen: hyphen, U+2010, U+2011). The
 values are the references' median, the two uprights together and the two
 italics together (the Regular's scaled into the Bold; ITALIC_KERNING, its
