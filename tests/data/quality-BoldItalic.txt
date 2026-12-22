@@ -175,6 +175,7 @@ uni018D zone 1                   # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21
 uni0194 slant 1                  # designed 2026-11-12: Italic Greek and Cyrillic lowercase redrawn onto clean nodes (redraw.md), accepted by the designer on proofs/2026-11/bold-italic-cyrillic-followers-2026-11-12.pdf: 12.6 degrees, not 15.2
 uni0194 stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 170 against 307 (0.55, lighter)
 uni0194 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +10 from 1434
+uni0195.sc zone 1                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): top +4 from 1040
 uni0196 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0198 kink 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-12: the hooks of Ƙ Ƴ (version C) and Ʋ (version D), chosen on proofs/2026-11/bold-italic-hook-arms-2026-11-12.pdf: 1283,1111 3.8 degrees
 uni0199 kink 1                   # designed (as the Italic's line) 2026-10-21 Italic reweighted and tightened: 273,983 7.5 degrees
@@ -226,6 +227,7 @@ uni0235 slant 1                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls 
 uni0236 extreme 1                # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 424,318 5 units past
 uni0237 stroke 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: whole arcs faired in the Bold Italic (fair_arcs); round_smoothly moves both handles: lc 242 against 269 (0.90, lighter)
 uni0237.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040
+uni0239 kink 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 822,47 1.4 degrees
 uni023F.sc stroke 1              # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): sc 232 against 258 (0.90, lighter)
 uni0240 stroke 1                 # candidate Phase 11 Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22, proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf): lc 164 against 269 (0.61, lighter)
 uni0240.sc slant 1               # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 18.7 degrees, not 15.2
@@ -245,6 +247,8 @@ uni0250.sc zone 1                # designed (judged with its family, FONTLOG 202
 uni0251.sc stroke 1              # designed (judged with its family, FONTLOG 2026-12-10) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 338 against 282 (1.20, darker)
 uni0251.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +5 from 1040
 uni0252 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +23 from 884
+uni0252.sc step 2                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 376,43 45 units aside; 646,1040 24 units aside
+uni0252.sc stroke 1              # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): sc 302 against 258 (1.17, darker)
 uni0253.sc smooth 1              # designed 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 2.0 degrees at 1003,260
 uni025F stroke 1                 # designed (as the Italic's line) 2026-12-04 Bold Italic stale drawn audit (proofs/2026-12/bi-drawn-audit-2026-12-04.pdf): lc 242 against 269 (0.90, lighter)
 uni0260 smooth 6                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-bolds-2026-12-15.pdf): 2026-12-11 Italic & Bold Italic f / f-ligatures upper-stem alignment (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf): 73,-156 2.8 degrees; 611,267 2.3 degrees; 710,601 2.8 degrees; 423,660 2.0 deg
@@ -609,6 +613,8 @@ uni2C6C.sc kink 1                # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ
 uni2C6D step 2                   # designed (as the Italic's line) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 1329,1368 68 units aside; 956,0 35 units aside
 uni2C6D stroke 1                 # designed (judged with its family, FONTLOG 2026-12-10) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 373 against 307 (1.22, darker)
 uni2C6F stroke 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 255 against 292 (0.87, lighter)
+uni2C70 step 2                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 455,63 65 units aside; 828,1434 34 units aside
+uni2C70 stroke 1                 # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): uc 342 against 293 (1.17, darker)
 uni2C71 slant 1                  # candidate ⱱ added (U+2C71) as ⱳ, both hooks level with the serifs, approved by the designer 2026-12-21 (proofs/2026-12/p11-labiodental-flap-2026-12-21.pdf): 24.2 degrees, not 15.2
 uni2C72 stroke 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 263 against 292 (0.90, lighter)
 uni2C73 slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 19.9 degrees, not 15.2
@@ -617,6 +623,12 @@ uni2C73.sc zone 1                # designed (judged with its family, FONTLOG 202
 uni2C74 base 1                   # candidate Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): 15% of v kept (attach)
 uni2C74 style 1                  # candidate Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): closer to the Regular's uni2C74 (0.70) than to v (0.39)
 uni2C74 zone 1                   # candidate Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): top +16 from 884
+uni2C75 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 46% of H kept (attach)
+uni2C76 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 37% of h.sc kept (attach)
+uni2C76 kink 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 525,734 1.3 degrees
+uni2C76 smooth 1                 # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 534,774 2.4 degrees
+uni2C76.sc base 1                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 46% of h.sc kept (attach)
+uni2C76.sc smooth 1              # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 641,552 2.3 degrees
 uni2C7A wobble 1                 # candidate Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): 1 against 0: 316,180 11 degrees
 uni2C7B smooth 1                 # candidate Phase 11 phonetic ext singles: 724,93 2.1 degrees
 uni2C7F slant 1                  # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 18.6 degrees, not 15.2

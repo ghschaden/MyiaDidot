@@ -28,6 +28,7 @@ from recipe_bands import (
     foot_curl,
     hook_swash,
     hooked_q,
+    hwair_recipes,
     mark_recipes,
     modifier_tone_geometric,
     open_eight_pieces,
@@ -392,6 +393,9 @@ RECIPES = [
     ("Ɑ", "attach", "space", ("c", [],
                               [("O", (-BIG, -BIG, 1110, BIG), (0, -28), (1, 0.93, 0, 10)),
                                ("H", (1098, -BIG, BIG, BIG), (1098, 0), (1, 1, 1060, 0))], 1542)),
+    # db and qp digraphs, hwair, half h, turned capital alpha (2026-12-22)
+    *((ch, *recipe) for ch, recipe in hwair_recipes("Regular").items() if not ch.endswith(".sc")),
+    ("Ɒ", "turn", "Ɑ", "c"),
     ("Ɩ", "enlarge", "ɩ", ("o", "O")),
     ("Ꞷ", "stretch", "ꞷ", ("o", "O")),
     # ɂ: ʔ scaled to the x-height (as o from O), seated on ı's stem and
@@ -931,6 +935,7 @@ RECIPES = [
     ("ɽ.sc", "hook", "r.sc", ("s", "down-right", "first", 48, 160, 160)),
     ("ɛ.sc", "enlarge", "ɛ", ("o", "o.sc")),
     ("ɑ.sc", "enlarge", "Ɑ", ("O", "o.sc")),
+    *((ch, *recipe) for ch, recipe in hwair_recipes("Regular").items() if ch.endswith(".sc")),
     ("ɩ.sc", "enlarge", "ɩ", ("o", "o.sc")),
     ("ꞷ.sc", "stretch", "ꞷ", ("o", "o.sc")),
     # ɂ.sc: ʔ scaled to the small caps, seated on ɪ's stem and serif (cut

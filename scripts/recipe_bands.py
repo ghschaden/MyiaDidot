@@ -1441,6 +1441,138 @@ def mark_recipes(style):
         ("ⱺ", "o", low_ring_o, ()), ("ⱴ", "v", curl_v, ()))}
 
 
+# ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ and the small caps ƕ ⱶ ɒ (2026-12-22, the designer: proofs/2026-12/
+# p11-latin-hwair-half-h-2026-12-22.pdf). Per letter: the light between the
+# two stems of ƕ's u, then its right stroke's thickness, the thickness of its
+# bottom and how deep that stands; the lowercase's right serif: thickness,
+# left and right of the stroke
+HWAIR = {
+    "Regular": {"Ƕ": (580, 64, 52, 28), "ƕ.sc": (430, 54, 41, 20), "ƕ": (400, 52, 44, 16), "serif": (48, 120, 118)},
+    "Italic": {"Ƕ": (590, 75, 54, 27), "ƕ.sc": (440, 67, 44, 20)},
+    "Bold": {"Ƕ": (600, 73, 60, 28), "ƕ.sc": (425, 56, 49, 20), "ƕ": (400, 56, 50, 16), "serif": (54, 135, 150)},
+    "BoldItalic": {"Ƕ": (580, 109, 62, 27), "ƕ.sc": (430, 88, 52, 20)},
+}
+
+
+def db_digraph(style, up):
+    """ȸ: d, its stem straight down onto the baseline (no foot serif: the bowls
+    leave it no room, the designer), with p's bowl"""
+    import derive
+
+    l = derive.stems_at(up, "d", 1000)[-1][0]
+    r = derive.stems_at(up, "d", 440)[-1][1]
+    pr = derive.stems_at(up, "p", 100)[0][1] if "Bold" not in style else derive.stems_at(up, "p", -200)[0][1]
+    return ("x", [(l, -BIG, BIG, 400)],
+            [("poly", [(l, 410), (r, 410), (r, 0), (l, 0)], *WHOLE),
+             ("p", ((pr - 30, -40, BIG, BIG), (-BIG, -BIG, pr + 12, 0)), (pr, 0), (1, 1, r, 0))], round(r + up["p"].width - pr))
+
+
+def qp_digraph(style, up):
+    """ȹ: q without its flag, with p's bowl"""
+    import derive
+
+    r = derive.stems_at(up, "q", 440)[-1][1]
+    pr = derive.stems_at(up, "p", 100)[0][1] if "Bold" not in style else derive.stems_at(up, "p", -200)[0][1]
+    return ("x", [(r, 700, BIG, BIG)], [("p", (pr - 30, -40, BIG, BIG), (pr, 0), (1, 1, r, 0))],
+            round(r + up["p"].width - pr))
+
+
+def u_bowl(l, r, light, t, foot, deep, top):
+    """U's bottom, from the stem l-r round to a stroke t thick up to top"""
+    a, b = r + light, r + light + t
+    w = b - l
+    xm = l + 0.522 * w
+    y1, y2 = 0.32 * w, 0.41 * w
+    y0 = foot - deep
+    return [(l, y2 + 20), (r, y2 + 20), (r, y1), ((r, 0.085 * w), (r + 0.45 * (xm - r), y0), (xm, y0)),
+            ((xm + 0.588 * (a - xm), y0), (a, 0.15 * w), (a, y2)), (a, top), (b, top), (b, y2),
+            ((b, 0.115 * w), (xm + 0.6 * (b - xm), -deep), (xm, -deep)),
+            ((xm - 0.57 * (xm - l), -deep), (l, 0.083 * w), (l, y2))]
+
+
+def hwair(style, ch, base, up):
+    """Ƕ ƕ.sc ƕ: H's (h's) right stem run round into a u, its right stroke's
+    top U's; ƕ's a serif as v's"""
+    import derive
+
+    light, t, foot, deep = HWAIR[style][ch]
+    low = 330 if base != "H" else 520
+    l, r = derive.stems_at(up, base, low)[-1]
+    y2 = 0.41 * (r + light + t - l)
+    cuts = [((l + derive.stems_at(up, base, low)[0][1]) / 2, -BIG, BIG, round(y2 + 10, 1))]
+    top = {"H": 900, "h.sc": 700, "h": 884}[base]
+    pieces = [("poly", [tuple(p) for p in _placed(u_bowl(l, r, light, t, foot, deep, top), 0)], *WHOLE)]
+    b = r + light + t
+    if base == "h":
+        h, out_l, out_r = HWAIR[style]["serif"]
+        pieces.append(("rect", (b - t - out_l, 884 - h, b + out_r, 884), *WHOLE))
+        return ("x", cuts, pieces, round(b + out_r + up["v"].width - derive.ink_bounds(up, "v")[2]))
+    u = "U" if base == "H" else "u.sc"
+    ub = derive.stems_at(up, u, top - 10)[-1][1]
+    mid = (derive.stems_at(up, u, top)[0][1] + ub) / 2
+    pieces.append((u, (mid, top - 10, BIG, BIG), (ub, 0), (1, 1, round(b, 1), 0)))
+    return ("c" if base == "H" else "s", cuts, pieces, round(b + up[u].width - ub))
+
+
+def hwair_italic(up):
+    """the italics' ƕ: h, its leg run round into v's right side"""
+    import derive
+
+    y = 420
+    (l, _), (vl, _) = derive.stems_at(up, "h", y)[-1], derive.stems_at(up, "v", y)[0]
+    return ("x", [(l - 60, -BIG, BIG, y)],
+            [("v", ((vl - 40, -BIG, BIG, BIG), (-BIG, y, vl + 300, BIG)), (vl, 0), (1, 1, l, 0))],
+            round(l + up["v"].width - vl))
+
+
+def half_h(style, ch, up):
+    """Ⱶ ⱶ.sc ⱶ: H's left stem with F's middle arm; ⱶ н's with f.sc's, 0.85 of
+    its size, in the italics, whose н is cursive, h.sc's brought down to н's height"""
+    import derive
+
+    cursive = ch == "ⱶ" and "Italic" in style
+    base = {"Ⱶ": "H", "ⱶ.sc": "h.sc", "ⱶ": "h.sc" if cursive else "uni043D"}[ch]
+    f, lo, hi, room = ("F", 330, 1150, 130) if ch == "Ⱶ" else ("f.sc", 250, 860, 105 if ch == "ⱶ.sc" else 95)
+    k = 0.85 if ch == "ⱶ" else 1
+    (hl, hr), (gl, _) = (derive.stems_at(up, base, 300)[i] for i in (0, -1))
+    fr = derive.stems_at(up, f, lo)[0][1]
+    mid = round((hr + gl) / 2, 1)
+    y0, y1 = derive.vertical_runs(up, base, mid)[0]
+    f0, f1 = derive.vertical_runs(up, f, fr + 40)[1]
+    end = max(derive.stems_at(up, f, y)[-1][1] for y in range(round(f0) - 100, round(f1) + 100, 10))
+    ym = 442 if cursive else (y0 + y1) / 2
+    pieces = [(f, (fr - 20, lo, end + 3, hi), (fr, (f0 + f1) / 2), (k, k, round(hr, 1), ym))]
+    cuts = [(mid, -BIG, BIG, BIG)]
+    if cursive:
+        drop = 156
+        (al, ar), (bl, br) = (derive.stems_at(up, base, y)[0] for y in (300, 700))
+        cuts += [(-BIG, 300, BIG, BIG)]
+        pieces += [(base, (-BIG, 700, mid, BIG), (0, 0), (1, 1, 0, -drop)),
+                   ("poly", [(al, 299), (ar, 299), (br, 701 - drop), (bl, 701 - drop)], *WHOLE)]
+    elif ch == "ⱶ":
+        pieces.append(("rect", (hr - 20, y0, hr + k * (end - fr) - 20, y1), *WHOLE))
+    return ("c" if ch == "Ⱶ" else "x" if ch == "ⱶ" else "s", cuts, pieces, round(hr + k * (end - fr) + room))
+
+
+def hwair_recipes(style):
+    """{ch: recipe} of a style's ȸ ȹ ƕ Ƕ Ⱶ ⱶ and the small caps ƕ ⱶ ɒ"""
+    italic = "Italic" in style
+    small_en = "h.sc" if italic else "uni043D"
+    lower = OnBase(hwair_italic, "h", ("v",)) if italic else OnBase(partial(hwair, style, "ƕ", "h"), "h", ("v",))
+    return {
+        "ȸ": ("attach", "d", OnBase(partial(db_digraph, style), "d", ("p",))),
+        "ȹ": ("attach", "q", OnBase(partial(qp_digraph, style), "q", ("p",))),
+        "ƕ": ("attach", "h", lower),
+        "Ƕ": ("attach", "H", OnBase(partial(hwair, style, "Ƕ", "H"), "H", ("U",))),
+        "ƕ.sc": ("attach", "h.sc", OnBase(partial(hwair, style, "ƕ.sc", "h.sc"), "h.sc", ("u.sc",))),
+        "Ⱶ": ("attach", "H", OnBase(partial(half_h, style, "Ⱶ"), "H", ("F",))),
+        "ⱶ.sc": ("attach", "h.sc", OnBase(partial(half_h, style, "ⱶ.sc"), "h.sc", ("f.sc",))),
+        "ⱶ": ("attach", small_en, OnBase(partial(half_h, style, "ⱶ"), small_en, ("f.sc",))),
+        # from the capital: the Bold Italic's ɑ.sc turned had its foot's slope on top
+        "ɒ.sc": ("enlarge", "uni2C70", ("O", "o.sc")),
+    }
+
+
 def q_tail(l, r, t, y_cut, depth, bold=False, rsb=0):
     """ɋ Ɋ ɋ.sc (2026-12-22): q's stem, from where it stands alone under the
     bowl's crotch (cut higher, the bowl's end was cut open), into the

@@ -31,6 +31,7 @@ from recipe_bands import (
     foot_curl,
     hook_swash_recipes,
     hooked_q,
+    hwair_recipes,
     latin_ext_g_recipes,
     mark_recipes,
     modifier_tone_geometric,
@@ -187,6 +188,8 @@ ITALIC_BOLD_REBUILD = {
     **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold Italic's own final base" for c in swash_cap_recipes("BoldItalic")},
     # ẜ ẝ ẚ ⱺ ⱴ (2026-12-22): on the style's own final bases
     **{f"uni{ord(c):04X}": f"{c}: made on Bold Italic's own final base" for c in mark_recipes("BoldItalic")},
+    # ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ, small caps ƕ ⱶ ɒ (2026-12-22): on the style's own final bases
+    **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold Italic's own final base" for c in (*hwair_recipes("BoldItalic"), "Ɒ")},
     "uni01A8.sc": "ƨ.sc: the Bold Italic's own s.sc mirrored (the designer, 2026-12-22)",
     # the letters with curl (2026-12-22)
     **{f"uni{ord(c):04X}": f"{c}: the curl on Bold Italic's own final base" for c in "ȡȴȵȶ"},
@@ -1133,6 +1136,7 @@ ITALIC_BOLD_RECIPES = {
     "ɋ.sc": ("hookcap", "q", hooked_q("BoldItalic", "o.sc", 50, -59)),
     **swash_cap_recipes("BoldItalic"),
     **mark_recipes("BoldItalic"),
+    **hwair_recipes("BoldItalic"),
     "ƨ.sc": ("mirror", "s.sc", None),
     # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
     **{ch: ("attach", base, Stroke(base, y, didot_foot_curl_stroke(
@@ -1415,6 +1419,7 @@ ITALIC_SIDEBEARINGS = {
                        "u1DF0B": (215, 135), "u1DF0C": (139, 40),
                        # ȡ ȴ ȵ ȶ (2026-12-22): the loops as far from what follows as the Italic's
                        # Ȿ ȿ.sc Ƞ ƞ.sc on S's, s.sc's, H's, h.sc's final sides (2026-12-22)
+                       "uni0195": (22, 6),  # ƕ on h's final left side (2026-12-22)
                        "uni2C7E": (41, 39), "uni023F.sc": (0, 32), "uni0220": (-28, 0), "uni019E.sc": (-13, 0),
                        "uni024A": (41, 0),  # Ɋ as far from what precedes it as O
                        "uni0221": (0, -38), "uni0234": (0, -36), "uni0255": (0, -12), "uni0291": (0, -29), "u1DF0F": (0, -12), "uni0236": (0, -62),

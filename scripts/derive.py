@@ -1712,10 +1712,10 @@ def draw_path(font, src, dst, out, smooth=False):
     superior) has handles of some 20 units, which plain rounding turns by
     up to 3 degrees, and in the italics that break is sheared before the
     style's own smooth rounding, which then takes it for drawn."""
-    from glyph_lint import LEDGE_KEEP, clean
+    from glyph_lint import clean, ledges_meant
 
     if isinstance(out, pathops.Path):  # no crumbs of the cuts and merges (glyph_lint)
-        out = clean(out, ledges=dst.name not in LEDGE_KEEP)
+        out = clean(out, ledges=not ledges_meant(dst.name))
     rec = RecordingPen()
     # pathops can return a quadratic segment; the font is cubic
     cubic = CubicPen(rec)

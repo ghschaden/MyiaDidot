@@ -26,6 +26,31 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Phase 11: ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ (db and qp digraphs, hwair, half H, turned capital alpha)
+  - Approved proof: `proofs/2026-12/p11-latin-hwair-half-h-2026-12-22.pdf`
+    (the four styles beside Charis SIL and Libertinus, small caps, text;
+    drawn again from the final sources). The designer's choice: ȸ without a
+    foot serif, for which its bowls leave no room (20 units a side in the
+    Bold Italic, 140 needed).
+  - New: ȸ ȹ (U+0238-0239), ƕ Ƕ (U+0195, U+01F6), Ⱶ ⱶ (U+2C75-2C76), Ɒ
+    (U+2C70), small caps ƕ.sc ⱶ.sc ɒ.sc; coverage set Myia_LatinHwair.
+    recipe_bands.hwair_recipes, one for the four styles, on each style's own
+    bases: ȸ ȹ d's, q's and p's bowls on one stem; Ƕ H's right stem round
+    into a narrower U; ƕ h's leg into a u with v's serif, in the italics into
+    v's right side; Ⱶ half of H with F's middle arm, the italics' ⱶ the small
+    cap brought down to the x-height (н is cursive there); Ɒ Ɑ turned, its
+    small cap made from it (ɑ.sc turned had its foot's slope on top).
+  - glyph_lint.LEDGE_KEEP has ɒ.sc: the cleaning took the corner of its top
+    serif for a ledge (22 units in the Bold Italic) and sloped the serif.
+  - Kerning: Ƕ as H and U, Ⱶ as H on the left, ƕ as h on the left, ȸ as d
+    and b, ȹ as q and p, Ɒ as H and D, where the groups' pairs keep clear;
+    ⱶ in none. f before ƕ is the short f (calt).
+  - Lists, as candidates: ɒ's step at the serif as Ɑ's; ȸ ȹ and Ɒ darker
+    than n and H (two bowls on a stem, a stem against a bowl); half of H read
+    as H not kept; the italics' stems within a unit of H's.
+    Italic Pȸ Wȸ kȸ at d's kerning (Libertinus kerns Wd, not Wȸ).
+  - Shaping: 0 of 4,024,913 existing strings changed in the four styles.
+
 2026-12-22 Phase 11: ẜ ẝ ẚ ⱺ ⱴ (long s with strokes, a with half ring, o with low ring, v with curl); the italics' ƨ.sc
   - Approved proof: `proofs/2026-12/p11-latin-marks-2026-12-22.pdf` (the
     four styles beside Charis SIL and Libertinus, text; drawn again from the

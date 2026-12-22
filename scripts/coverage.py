@@ -59,6 +59,7 @@ TARGET = [
     "Myia_LatinHookSwash",
     "Myia_LatinSwashCaps",
     "Myia_LatinMarks",
+    "Myia_LatinHwair",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -120,6 +121,8 @@ OWN_SETS = {
     "Myia_LatinSwashCaps": "ⱾⱿⱮƞȠẟ",
     # long s with diagonal and high stroke, a with right half ring, o with low ring, v with curl (2026-12-22)
     "Myia_LatinMarks": "ẜẝẚⱺⱴ",
+    # db and qp digraphs, hwair, half h, turned capital alpha (2026-12-22)
+    "Myia_LatinHwair": "ȸȹƕǶⱵⱶⱰ",
     "Myia_LatinExtG": "𝼀𝼁𝼂𝼃𝼄𝼅𝼆𝼇𝼈𝼉𝼊𝼋𝼌𝼍𝼎𝼏𝼐𝼑𝼒𝼓𝼔𝼕𝼖𝼗𝼘𝼙𝼚𝼛𝼜𝼝𝼞",
 }
 

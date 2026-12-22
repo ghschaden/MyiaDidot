@@ -130,6 +130,9 @@ ALIKE = {
     "uni024A": (None, "O"),  # Ɋ (2026-12-22): its bowl on the left; Ȥ ȥ ȿ ɀ ɋ in none, as Z z s q
     "uni2C7E": ("S", "S"), "uni019E": (None, "n"), "uni1E9F": ("delta", "delta"),  # Ȿ ƞ ẟ (2026-12-22); Ɀ Ɱ Ƞ in none, as Z M H
     "uni2C7A": ("o", "o"), "uni1E9A": ("a", None),  # ⱺ ẚ (2026-12-22)
+    # ȸ ȹ ƕ Ƕ Ⱶ Ɒ (2026-12-22); ⱶ in none: its foot is н's in the uprights only
+    "uni0238": ("b", "d"), "uni0239": ("p", "q"), "uni0195": (None, "h"),
+    "uni01F6": ("U", "H"), "uni2C75": (None, "H"), "uni2C70": ("D", "H"),
     "uni2C73": (None, "v"),  # ⱳ
     # barred and stroked (2026-12-21): the bar or slash within the base's sides
     "uni024F": ("y", "y"),  # ɏ (Ɏ in neither of Y's groups: its bar met L O S on the left, A C J O a u Æ on the right in the Bold)

@@ -67,7 +67,7 @@ LEDGE = 32  # ledge: a straight segment shorter than this ...
 LEDGE_TURN = 40  # ... the outline turning this much at each end, opposite ways
 # ledges meant: bars ending in a stub just past the stroke they cross (ɉ ₲),
 # and the roman ℵ's drawn serif/diagonal joins (draft_letterlike.alef).
-LEDGE_KEEP = {"uni0249", "uni0249.sc", "uni20B2", "uni2135"}
+LEDGE_KEEP = {"uni0249", "uni0249.sc", "uni20B2", "uni2135", "uni0252.sc"}
 
 TWIST_AREA = 2  # a piece this small is a self-crossing of the outline, not ink
 CROSS_AREA = 1.0  # units²: area change between a contour and its simplification
@@ -508,6 +508,11 @@ def lint(font, names=None, kinds=KINDS):
 FIXED = ("speck", "twist", "pinhole", "step", "ledge")
 
 
+def ledges_meant(name):
+    """In LEDGE_KEEP, also while make_bold.rederive makes it under its working name."""
+    return (name or "").removeprefix("_rederived.") in LEDGE_KEEP
+
+
 def fix(font, names=None):
     """Clean the specks, twists, pinholes, steps and ledges of the outline
     glyphs (not the ledges of LEDGE_KEEP); the names of the glyphs changed."""
@@ -523,7 +528,7 @@ def fix(font, names=None):
                 break
             path = ink(font, g)
             found = vector_findings(path) + step_findings(path, crumbs=True)
-            if name not in LEDGE_KEEP:
+            if not ledges_meant(name):
                 found += ledge_findings(path)
             if not any(k in FIXED for k, *_ in found):
                 break

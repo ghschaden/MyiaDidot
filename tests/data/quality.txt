@@ -125,10 +125,13 @@ uni0222 zone 1                   # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026
 uni0223 stroke 1                 # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
 uni0223.sc stroke 1              # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
 uni0223.sc zone 1                # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
+uni0238 stroke 1                 # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): lc 215 against 182 (1.18, darker)
+uni0239 stroke 1                 # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): lc 215 against 182 (1.18, darker)
 uni023F.sc stroke 1              # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): sc 150 against 176 (0.85, lighter)
 uni0248 zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 uni024C zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): bottom -16 from 0
 uni0251.sc step 2                # designed (as its base uni2C6D) 2026-10-27 step check added (checks.py step): a candidate to review: 749,986 54 units aside; 749,0 32 units aside
+uni0252.sc step 2                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 404,54 54 units aside; 404,1040 33 units aside
 uni0253.sc kink 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): -89,871 3.4 degrees
 uni0257.sc kink 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): -89,871 3.4 degrees
 uni025E stroke 1                 # designed stroke weights against the kind's (scripts/quality/strokes.py): lc 182 against 164 (1.11, darker): o's own left stem (179) joined to ɜ's (182), accepted as drawn (the designer, 2026-12-08)
@@ -271,7 +274,11 @@ uni2C6B kink 1                   # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ
 uni2C6C kink 1                   # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s
 uni2C6C.sc kink 1                # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s
 uni2C6D step 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (as the Bold 2026-12-07): 2026-10-27 step check added (checks.py step): a candidate to review: 1040,0 47 units aside
+uni2C70 step 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 462,1434 47 units aside
 uni2C72 smooth 1                 # designed 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 1882,1260 2.1 degrees
+uni2C75 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 46% of H kept (attach)
+uni2C76 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 45% of uni043D kept (attach)
+uni2C76.sc base 1                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 46% of h.sc kept (attach)
 uni2C7B smooth 2                 # candidate Phase 11 phonetic ext singles: 239,109 2.0 degrees; 387,335 2.2 degrees
 uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 138 against 164 (0.84, lighter)
 uniA77D stroke 1                 # candidate ᵹ Ᵹ (insular g) added: uc 265 against 231 (1.14, darker)

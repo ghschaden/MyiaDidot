@@ -198,6 +198,7 @@ uni0249.sc kink 1                # designed 2026-12-07 ɉ.sc derived again from 
 uni0249.sc wobble 1              # designed (judged with its family, FONTLOG 2026-12-08) 2026-12-07 derived again from j.sc (the drawn mark released); the wobble check reads the contour in its direction: 243,237 3 degrees
 uni024C zone 1                   # designed reviewed 2026-12-08 by the designer, as the Regular draws it: 2026-10-16 known at the start (quality checks added): bottom -18 from 0
 uni0251.sc step 2                # designed 2026-12-07 parent step, the Regular's construction, approved (the designer): 757,988 52 units aside; 776,2 34 units aside
+uni0252.sc step 1                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 485,52 52 units aside
 uni025A wobble 1                 # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 939,567 22 degrees; 942,602 11 degrees
 uni025D wobble 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-bolds-2026-12-15.pdf): Pre-spacing Batch B cross-style fixes (proofs/2026-12/batchB-cross-style-2026-12-11.pdf): 1 against 0: 808,774 4 degrees
 uni0260 zone 1                   # designed (judged with its family, FONTLOG 2026-12-08) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: top -25 from 1496
@@ -468,9 +469,13 @@ uni2C6C kink 1                   # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ
 uni2C6C.sc kink 1                # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s
 uni2C6C.sc stroke 1              # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s
 uni2C6D step 1                   # designed reviewed 2026-12-07 by the designer, fine as it is: 2026-10-27 step check added (checks.py step): a candidate to review: 1066,1 45 units aside
+uni2C70 step 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 544,1433 45 units aside
 uni2C72 smooth 1                 # designed reviewed 2026-12-08 by the designer, as the Regular draws it: 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1943,1120 2.8 degrees
 uni2C73.sc smooth 1              # designed 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 1894,937 2.2 degrees
 uni2C74 base 1                   # candidate Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): 58% of v kept (attach)
+uni2C75 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 47% of H kept (attach)
+uni2C76 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 45% of uni043D kept (attach)
+uni2C76.sc base 1                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 46% of h.sc kept (attach)
 uni2C7C width 1                  # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1.29 of the Regular's, usually 1.08
 uni2C7E stroke 1                 # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): uc 248 against 306 (0.81, lighter)
 uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 192 against 261 (0.74, lighter)
