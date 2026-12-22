@@ -82,6 +82,7 @@ from data_bold import (
     MARK_AY,
     MOVED_EXACT_FOR,
     OVALS,
+    PIECE_GAIN,
     SLASHED,
     SMALL_SUFFIXES,
     THICK,
@@ -1317,14 +1318,14 @@ def attached_small(source, font, style):
             continue
         scales = [min(abs(sx), abs(sy)) for piece, _, _, (sx, sy, *_) in band[2]
                   if piece not in ("rect", "line", "poly", "counter", "curl")]
-        if not scales or min(scales) >= 0.8:
+        k = PIECE_GAIN.get(ch) or min(scales, default=1)
+        if k >= 0.8:
             continue
         name, base = resolve(ch), resolve(base)
         if name not in source or name not in font or base not in source:
             continue
         if italic and source[name].lib.get("org.myiadidot.italicSource") != "derived":
             continue
-        k = min(scales)
         mine = path(source, name, deslant)
         added = mine
         dx = 0

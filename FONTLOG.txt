@@ -26,6 +26,19 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 The Regular's other stale recipes mended (₹ ₪ ɮ Ɩ Ә Ɣ ә.sc)
+  - Run again they give the saved letters (overlap 0.99 to 1.0; before 0.40
+    to 0.90); no other of the 833 Regular recipes changed.
+  - ɮ: ʒ taken by its present left edge (223, was 78), the advance as saved.
+    ₹ ₪: as redrawn 2026-12-15 (₹'s bowl still P's above the lower bar; ₪ one
+    drawn arch, set twice). Ɣ Ɩ Ә ә.sc: `enlarge` takes a dict at the band's
+    end for what was done to the letter: earlier (embolden_simple, each
+    contour by itself, as Ә ә.sc Ɩ were first made), thick (Ɩ's 37 of
+    2026-12-01), top (Ɣ Ɩ on 1462, 2026-12-15).
+  - The Italic keeps the plain enlarging (data_italic.ITALIC_RECIPES), the
+    bolds' ₪ the gain of 0.55 it had from O's scale (data_bold.PIECE_GAIN).
+  - Test in tests/test_construction.py. No UFO changes.
+
 2026-12-22 The Regular's top-hook recipes mended (ɓ ɗ ɦ ƙ)
   - Run again, the four gave a hook twice too wide: `derive.hook_path` looks
     for the stem 150 units under the cut, at 850, where the line runs along

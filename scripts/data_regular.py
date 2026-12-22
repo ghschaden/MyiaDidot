@@ -90,6 +90,10 @@ def lari(bar, width=1446, cut=834):
                       ("L", (650, -big, 820, 300), (650, 0), ((cut - 344) / 170, sy, 330, 0))], width)
 
 # (character, operation, source, band) -- band only for turn/flip
+SHEKEL_ARCH = [(100, 0), (100, 895), ((100, 1206), (273, 1450), (494, 1450)), ((715, 1450), (888, 1206), (888, 895)),
+               (888, 350), (724, 350), (724, 895), ((724, 1179), (623, 1402), (494, 1402)),
+               ((365, 1402), (264, 1179), (264, 895)), (264, 0)]
+
 RECIPES = [
     # same shape as an existing letter
     # ɑ: d's bowl and stem, the ascender cut at the x-height (the bowl's
@@ -307,7 +311,7 @@ RECIPES = [
     ("ү", "descend", "v", ("x", "p")),
     ("ұ", "bar", "ү", ("x", -200)),
     # capital schwa: the turned e at capital size and weight
-    ("Ә", "enlarge", "ǝ", ("o", "O")),
+    ("Ә", "enlarge", "ǝ", ("o", "O", {"earlier": True})),
     ("Ə", "alias", "Ә", None),
     # Serbian and Macedonian (locl SRB, MKD): б with its ascender leaning
     # back, ∂ set upright; the others differ only in the italic
@@ -402,7 +406,7 @@ RECIPES = [
     # yogh, wynn, tailless phi, e with notch, turned r with tail (2026-12-22)
     *((ch, *recipe) for ch, recipe in old_letter_recipes("Regular").items() if not ch.endswith(".sc")),
     ("ⱹ", "turn", "ɽ", "x"),
-    ("Ɩ", "enlarge", "ɩ", ("o", "O")),
+    ("Ɩ", "enlarge", "ɩ", ("o", "O", {"earlier": True, "thick": 37, "top": 1462})),
     ("Ꞷ", "stretch", "ꞷ", ("o", "O")),
     # ɂ: ʔ scaled to the x-height (as o from O), seated on ı's stem and
     # serif (derive.glottal_stem: cut on the ?'s stroke above ʔ's own neck,
@@ -426,7 +430,7 @@ RECIPES = [
     ("ɠ", "hook", "ɡ", ("x", "up-right", "last", 800, 0, 200)),
     ("Ʊ", "turn", "Omega", "c"),
     ("ʊ", "enlarge", "Ʊ", ("O", "o")),
-    ("Ɣ", "enlarge", "ɣ", ("o", "O", -500, 1434)),  # the loop below the baseline, as in Charis
+    ("Ɣ", "enlarge", "ɣ", ("o", "O", -500, 1434, {"top": 1462})),  # the loop below the baseline, as in Charis
     ("ɰ", "twin", "u", (600, "uni0265")),  # u and ɥ: the last stem descends
     # modifier letters: the letters at the size of the superior figures
     ("ʰ", "superior", "h", None),
@@ -758,7 +762,7 @@ RECIPES = [
                              ("rect", (56, 820, 456, 884), (0, 0), (1, 1, 0, 0))], 512)),
     ("ʘ", "attach", "O", ("c", [], [("period", (-BIG, -BIG, BIG, BIG), (264, 104), (1, 1, 834, 613))])),
     ("ɮ", "attach", "l", ("x", [(384, -BIG, BIG, 48)],
-                          [("uni0292", (-BIG, -BIG, BIG, BIG), (78, 884), (1, 1, 330, 884))], 330 - 78 + 966)),
+                          [("uni0292", (-BIG, -BIG, BIG, BIG), (223, 884), (1, 1, 330, 884))], 1218)),
     ("ɺ", "attach", "uni0279", ("x", [(330, 700, 820, BIG)],
                                 [("rect", (494, 650, 658, 1400), (0, 0), (1, 1, 0, 0)),
                                  ("r", (-BIG, 700, 390, BIG), (0, 0), (1, 1, 268, 628))])),
@@ -864,18 +868,22 @@ RECIPES = [
                                         ("rect", (590, 0, 710, 1600), (0, 0), (1, 1, 0, 0))], 1300)),
     # ₾: lari() above
     ("₾", "attach", "space", lari(64)),
-    # ₹: two bars, the bowl of P, and the leg as a thick diagonal
-    ("₹", "attach", "space", ("c", [], [("P", (522, 560, BIG, BIG), (522, 0), (1, 1, 350, 0)),
-                                        ("rect", (150, 1382, 400, 1434), (0, 0), (1, 1, 0, 0)),
+    # ₹: two bars, the bowl of P above the lower one, below it the bowl run on
+    # into a leg with R's stem and tail (2026-12-15)
+    ("₹", "attach", "space", ("c", [], [("P", (522, 980, BIG, BIG), (522, 0), (1, 1, 350, 0)),
+                                        ("rect", (150, 1370, 1180, 1434), (0, 0), (1, 1, 0, 0)),
                                         ("rect", (150, 980, 1180, 1044), (0, 0), (1, 1, 0, 0)),
-                                        ("line", ((380, 650), (1000, 0), 160), (0, 0), (1, 1, 0, 0))], 1250)),
-    # ₪: two arches cut from O (top half, scaled), one turned, interlocked
-    ("₪", "attach", "space", ("c", [], [("O", (-BIG, 717, BIG, BIG), (146, 717), (0.55, 0.75, 100, 891)),
-                                        ("rect", (100, 0, 229, 895), (0, 0), (1, 1, 0, 0)),
-                                        ("rect", (728, 350, 857, 895), (0, 0), (1, 1, 0, 0)),
-                                        ("O", (-BIG, 717, BIG, BIG), (146, 717), (-0.55, -0.75, 1200, 543)),
-                                        ("rect", (1071, 539, 1200, 1434), (0, 0), (1, 1, 0, 0)),
-                                        ("rect", (443, 539, 572, 1084), (0, 0), (1, 1, 0, 0))], 1300)),
+                                        ("poly", [(150, 640), (666, 640), ((841, 640), (886, 782), (886, 980)),
+                                                  (1110, 980), (1110, 966), ((1110, 718), (870, 576), (600, 576)),
+                                                  ((760, 548), (900, 440), (900, 300)), (900, 236),
+                                                  ((900, 96), (942, 44), (1051, 44)), ((1092, 44), (1135, 54), (1170, 67)),
+                                                  (1182, 17), ((1112, -6), (1054, -16), (973, -16)),
+                                                  ((856, -16), (692, 32), (692, 235)), (692, 330),
+                                                  ((692, 470), (560, 576), (400, 576)), (150, 576)],
+                                         (0, 0), (1, 1, 0, 0))], 1250)),
+    # ₪: an arch on n's stems, thin at t's hairline, and the same turned, interlocked (2026-12-15)
+    ("₪", "attach", "space", ("c", [], [("poly", SHEKEL_ARCH, (0, 0), (1, 1, 0, 0)),
+                                        ("poly", SHEKEL_ARCH, (1300, 1434), (-1, -1, 0, 0))], 1300)),
     # Ư's base: the horn grows out of the stem, where the serif's outer arm
     # was (EB Garamond, Old Standard); on it, it stood like a thing put there
     ("U.horn", "unserif", "U", None),
@@ -930,7 +938,7 @@ RECIPES = [
     ("һ.sc", "turn", "uni0447.sc", "s"),
     ("ү.sc", "alias", "y.sc", None),
     ("ұ.sc", "bar", "y.sc", ("s", 260)),
-    ("ә.sc", "enlarge", "ǝ", ("o", "o.sc")),
+    ("ә.sc", "enlarge", "ǝ", ("o", "o.sc", {"earlier": True})),
     ("ə.sc", "alias", "ә.sc", None),
     ("ɓ.sc", "hook", "b.sc", ("s", "up-left", "first", 760, 260, -176)),
     ("ɗ.sc", "hook", "d.sc", ("s", "up-left", "first", 760, 260, -176)),

@@ -788,6 +788,11 @@ def bitcoin_stubs(r):
 # ₾: the Regular's (data_regular.lari) on the Italic's C and L
 # (NO_TRANSPLANT), the advance C's: its ink is C's (167-1505, C 166-1509)
 ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
+                  # enlarged plainly: the Regular's bands say how its own were finished
+                  "Ә": ("enlarge", "ǝ", ("o", "O")),
+                  "ә.sc": ("enlarge", "ǝ", ("o", "o.sc")),
+                  "Ɩ": ("enlarge", "ɩ", ("o", "O")),
+                  "Ɣ": ("enlarge", "ɣ", ("o", "O", -500, 1434)),
                   "₮": ("lines", "T", Lines("T", ((600, 0, 0), (600, 0, 1)), tugrik_bars)),
                   "₸": ("lines", "T", Lines("T", ((1425, 0, 0), (1425, -1, 1)), tenge_line)),
                   "₵": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), cent_line)),

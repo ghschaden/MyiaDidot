@@ -74,6 +74,7 @@ from data_regular import (
     NARROW,
     RECIPES,
     ROUND_SMOOTHLY,
+    SHEKEL_ARCH,  # noqa: F401  (re-exported)
     SMOOTH_CURVES,
     SPACING,
     lari,  # noqa: F401  (derive re-exports every data name)
@@ -1459,7 +1460,8 @@ def embolden_simple(rec, ax, ay, weighted=False, thin=60, thick=160, keep_smooth
     return glyph
 
 
-def enlarge(font, source, src_ref, dst_ref, fit=None, stretch=False, stems=None, like=None):
+def enlarge(font, source, src_ref, dst_ref, fit=None, stretch=False, stems=None, like=None,
+            earlier=False, thick=0, top=None):
     """The source scaled so that src_ref's strokes and height become
     dst_ref's (ə -> Ә with o -> O): scaled uniformly, then the stems and
     hairlines brought to dst_ref's weight; sidebearings of dst_ref. With
@@ -1467,7 +1469,11 @@ def enlarge(font, source, src_ref, dst_ref, fit=None, stretch=False, stems=None,
     its loop on the baseline for Ɣ). With stems (two letters with a straight
     stem) the first's stem becomes the second's, in place of the round ones.
     With like, the scale and the band are like's (the source like it with a
-    part beyond it), its ink's bottom on fit's."""
+    part beyond it), its ink's bottom on fit's. How a letter was finished
+    by hand since, in the recipe (a dict at the band's end): earlier,
+    emboldened as they were at first (embolden_simple, each contour an
+    outline of its own: Ә's counter drawn in, not out); thick, its thick strokes that much heavier
+    after (reweight.py); top, stretched upright about its bottom to there."""
     construction_log.step("ink", source)
     (b0, s0, h0), (b1, s1, h1) = strokes(font, src_ref), strokes(font, dst_ref)
     if stems:
@@ -1501,17 +1507,33 @@ def enlarge(font, source, src_ref, dst_ref, fit=None, stretch=False, stems=None,
         glyph = embolden(rec, 0, h1 - k * h0)
     else:
         font[source].draw(placed(rec, (k, 0, 0, k, 0, 0)))
-        glyph = embolden(rec, s1 - k * s0, h1 - k * h0)
+        if earlier:
+            whole, glyph = ufoLib2.objects.Glyph(), ufoLib2.objects.Glyph()
+            rec.replay(whole.getPen())
+            for contour in whole.contours:
+                one = RecordingPen()
+                contour.draw(one)
+                embolden_simple(one, s1 - k * s0, h1 - k * h0).draw(glyph.getPen())
+        else:
+            glyph = embolden(rec, s1 - k * s0, h1 - k * h0)
+    if thick:
+        from make_italic import weight_thick
+
+        construction_log.step("thicken", thick)
+        lighter = RecordingPen()
+        glyph.draw(lighter)
+        glyph = weight_thick(lighter, thick)
     if on_baseline:  # its flat edges back on the zones
         glyph = rezone(glyph, h1 - k * h0)
     out = RecordingPen()
     glyph.draw(out)
     bp = BoundsPen(None)
     out.replay(bp)
-    x0, y0, x1, _ = bp.bounds
+    x0, y0, x1, y1 = bp.bounds
     lsb, rsb = b1[0], font[dst_ref].width - b1[2]
     moved = RecordingPen()
-    out.replay(placed(moved, (1, 0, 0, 1, lsb - x0, 0 if on_baseline else b1[1] - y0)))
+    ky = 1 if top is None else (top - b1[1]) / (y1 - y0)
+    out.replay(placed(moved, (1, 0, 0, ky, lsb - x0, 0 if on_baseline else b1[1] - ky * y0)))
     return moved, round(lsb + (x1 - x0) + rsb)
 
 
@@ -3165,10 +3187,11 @@ def build(font, ch, op, source, band, name=None):
         draw_path(font, src, g, out, smooth=ROUNDING.superiors or ch in ROUND_SMOOTHLY)
     elif op in ("enlarge", "stretch"):
         src_ref, dst_ref, *rest = band
+        finish = rest.pop() if rest and isinstance(rest[-1], dict) else {}
         fit = tuple(v for v in rest if not isinstance(v, str)) or None
         stems = tuple(v for v in rest if isinstance(v, str)) or None
         out, g.width = enlarge(font, source, src_ref, dst_ref, fit,
-                               stretch=op == "stretch", stems=stems, like=ENLARGE_LIKE.get(ch))
+                               stretch=op == "stretch", stems=stems, like=ENLARGE_LIKE.get(ch), **finish)
         draw_path(font, src, g, out)
         ref = font[dst_ref]
         # a letter taller than dst_ref (ʒ.sc on the baseline, from Ʒ with its

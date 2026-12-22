@@ -796,6 +796,9 @@ BOLD_KERNING = {
 # the horn on u a little left: where the Regular's sits, the Bold's heavier
 # foot leaves a ledge beside the stem (glyph_lint)
 ANCHOR_NUDGE = {("u", "Horn"): -10}
+# the share of a stem's gain (AX) that drawn pieces take, which have no scale
+# to tell it by (make_bold.attached_small): ₪'s arches, a whole gain closes them
+PIECE_GAIN = {"₪": 0.55}
 # closed rounds, outer oval and counter: emboldened by the weight of the
 # stroke at each node, the counter's shoulders come out boxy on one diagonal
 # and flat on the other (the Bold Italic o, an egg); refitted from the
