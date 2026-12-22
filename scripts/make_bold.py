@@ -49,6 +49,7 @@ from fontTools.pens.transformPen import TransformPen
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arithmetic  # noqa: F401  (first: one thread, AVX2 at most, before numpy loads)
 import case_forms
+import construction_log
 import derive
 import italic_inside
 import kern_clear
@@ -1690,6 +1691,7 @@ def rederive(source, font, style, whole, base_o_strokes=None):
         name = resolve(ch)
         if name not in font:  # (--only: what is not read is absent)
             continue
+        construction_log.seen(name, ch, op, base, band)
         why = whole.get(name, "")
         rebuild = ITALIC_BOLD_REBUILD if italic else BOLD_REBUILD
         # (only what the Italic made so: its ᵃ is the sloped roman's, its ⁺ ⁼
@@ -1731,6 +1733,7 @@ def rederive(source, font, style, whole, base_o_strokes=None):
             band = (*band, *(None,) * (4 - len(band)), derive.BARS[band[0]][0] + AY)
         tmp = f"_rederived.{name}"
         order, cats = up.glyphOrder, dict(up.lib.get("public.openTypeCategories", {}))
+        construction_log.start(name, ch, op, base, band)
         try:
             if italic:
                 # ɗ ɚ ɝ ʔ: the Italic's own constructions, from the Bold Italic's glyphs
@@ -1816,6 +1819,7 @@ def rederive(source, font, style, whole, base_o_strokes=None):
                 g.width = up[g.name].width = font[name].width
         del up[tmp]
         whole.pop(name, None)
+        construction_log.done(name, new)
         changed.append(name)
     return changed
 
@@ -2520,6 +2524,7 @@ def main():
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
     place_livonian(font, kept)
     write(font, Path(args.bold), separate_stacks=True, kept=kept)
+    construction_log.write({**dict.fromkeys(followed, "the style's base, its piece emboldened"), **whole}, drawn=kept)
     if parted:
         print("  serifs kept apart:", " ".join(parted))
     if gapped:

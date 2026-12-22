@@ -31,7 +31,10 @@ and Bold Italic those whose org.myiadidot.italicSource is "derived".
 --json PATH writes the measures and findings for other tools, each glyph
 and base with a hash of its outline, so that a stale report can be told.
 The recipe is the one the check reads: derive.py's, or the Italic's; the
-Bold Italic's own (ITALIC_BOLD_RECIPES) are not among them.
+bold styles' own (BOLD_RECIPES, ITALIC_BOLD_RECIPES) are not among them.
+--manifest JSON (make construction) takes the recipes as the generator used
+them instead, the bold styles' own too, and only the letters built by one;
+a manifest older than the UFO is refused.
 """
 
 import collections
@@ -260,9 +263,22 @@ def attachment_reference(font, source, band, slant, name=None):
     return Outline(None, None, path=derive.attach(upright, source, cuts, pieces))
 
 
-def derived(font, path=None, only=None, regular=None):
+def as_made(manifest):
+    """(char, op, source, band) of a construction manifest's letters built by
+    their recipe (scripts/construction.py)"""
+
+    def tuples(v):
+        if isinstance(v, list):
+            return tuple(tuples(x) for x in v)
+        return {k: tuples(x) for k, x in v.items()} if isinstance(v, dict) else v
+
+    return [(e["char"], e["op"], e["base"], tuples(e["band"]))
+            for e in manifest["glyphs"].values() if e["route"] == "recipe"]
+
+
+def derived(font, path=None, only=None, regular=None, made=None):
     """[(glyph, kind, where, detail), ...] and {glyph: metrics} for the
-    derived glyphs of font."""
+    derived glyphs of font; made: recipes in place of the static ones (as_made)."""
     import derive
 
     slant = math.tan(math.radians(-(font.info.italicAngle or 0)))
@@ -288,7 +304,7 @@ def derived(font, path=None, only=None, regular=None):
             outlines[key] = Outline(font, name, t)
         return outlines[key]
 
-    for ch, op, source, band in recipes(italic):
+    for ch, op, source, band in recipes(italic) if made is None else made:
         name, source = resolve(ch), resolve(source)
         if only and name not in only:
             continue
@@ -394,10 +410,19 @@ def main():
     ap.add_argument("--source", "--regular", dest="regular",
                     help="Regular UFO for italic style checks (default: sibling, else sources/)")
     ap.add_argument("--json", type=Path, help="write the measures and findings here")
+    ap.add_argument("--manifest", type=Path, help="the recipes as used (build/construction/STYLE.json)")
     args = ap.parse_args()
     font = ufoLib2.Font.open(args.ufo)
     regular = ufoLib2.Font.open(args.regular) if args.regular else None
-    found, metrics = derived(font, args.ufo, set(args.glyphs) or None, regular=regular)
+    made = None
+    if args.manifest:
+        from construction import stale
+
+        manifest = json.loads(args.manifest.read_text())
+        if old := stale(manifest, font):
+            sys.exit(f"{args.manifest}: stale, make construction again: {' '.join(old)}")
+        made = as_made(manifest)
+    found, metrics = derived(font, args.ufo, set(args.glyphs) or None, regular=regular, made=made)
     if args.json:
         args.json.write_text(json.dumps(report(font, args.ufo, found, metrics), indent=1,
                                         sort_keys=True, ensure_ascii=False) + "\n")

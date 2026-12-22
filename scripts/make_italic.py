@@ -51,6 +51,7 @@ from fontTools.pens.transformPen import TransformPen
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arithmetic  # noqa: F401  (first: one thread, AVX2 at most, before numpy loads)
 import case_forms
+import construction_log
 import derive
 import kern_clear
 from composites import ROMAN_NUMERALS, SPECIAL, Builder, rebuild_sequences, stack_anchors
@@ -999,6 +1000,7 @@ def enlarged(font, up, ch, op, source, band, name):
             up.layers.defaultLayer.insertGlyph(g, n, overwrite=True)
     w = case_weight(up, up[name])
     if w:
+        construction_log.step("thicken", w)
         reweight(up, name, w)
     # derive.enlarge copies dst_ref's anchors (o.sc lacks Cedilla); if source
     # has Cedilla (C -> c.sc), place it at the enlarged glyph's Bottom anchor
@@ -1507,6 +1509,7 @@ def derive_stage(font, regular, late=False, kept=()):
 
     made, failed, later = [], [], []
     for ch, op, source, band in ITALIC_SC_RECIPES + derive.RECIPES:
+        construction_log.seen(resolve(ch), ch, *ITALIC_RECIPES.get(ch, (op, source, band)))
         if ch in SC_DRAFTED:
             continue
         if ch in KEPT_SLOPED:
@@ -1530,6 +1533,7 @@ def derive_stage(font, regular, late=False, kept=()):
         try:
             if callable(band):  # measured on the Italic's own glyphs (recipe_bands)
                 band = band(up, font, name)
+            construction_log.start(name, ch, op, source, band)
             capital = band == "c" or (isinstance(band, tuple) and band[:1] == ("c",))
             if build_own(up, ch, op, source, band, name, resolve):
                 pass
@@ -1568,6 +1572,7 @@ def derive_stage(font, regular, late=False, kept=()):
                 g.clearComponents()
                 g.clearAnchors()
                 try:
+                    construction_log.step("transplant", "Regular", name, source)
                     transplant(up, regular, name, source, curl=op == "curl")
                 except (IndexError, ValueError):  # the Regular's is not source plus a part
                     del up[name]
@@ -1614,6 +1619,7 @@ def derive_stage(font, regular, late=False, kept=()):
         if ch in ITALIC_ONE_LINE:
             _drop_collinear(up[name], *ITALIC_ONE_LINE[ch], curves=True)
         up[name].lib[DRAFT_KEY] = True
+        construction_log.done(name, up[name])
         put(font, up, name, "derived")
         made.append(ch)
     if os.environ.get("MYIA_DUMP_ITALIC_FRAME"):
@@ -2765,6 +2771,7 @@ def main():
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
     write(font, Path(args.italic), plain=ROUND_PLAIN)
+    construction_log.write({g.name: origin(g) for g in font}, drawn=kept)
     if only_ctx:
         sys.exit(only_ctx.finish())  # smallcaps.py --glyphs-only on the work font, the check, --out
     # the accented small caps and the smcp/c2sc features, from the new drafts

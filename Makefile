@@ -17,7 +17,7 @@ WOFF2 := $(patsubst sources/%.ufo,fonts/webfonts/%.woff2,$(UFOS))
 UFO_FILES = $$(shell find sources/$$*.ufo -type f)
 .SECONDARY:
 
-.PHONY: screen all setup oldstand test lint test-data fonts otf ttf webfonts release compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only only-check check-regular precommit ctan
+.PHONY: screen all setup oldstand test lint test-data fonts otf ttf webfonts release compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only only-check construction check-regular precommit ctan
 
 all: fonts
 
@@ -344,6 +344,11 @@ _only:
 only-check:
 	@$(PY) scripts/progress.py begin only-check 1; $(PY) scripts/progress.py step only-check 1 "pytest test_only (tier 3)"
 	rc=0; ONLY_SINGLES=1 flock $(VALIDATE_LOCK) .venv/bin/pytest -n $(JOBS) tests/test_only.py || rc=$$?; $(PY) scripts/progress.py end only-check; exit $$rc
+
+# how each derived letter is made, into build/construction/STYLE.json (all
+# four, or STYLE=Bold): scripts/construction.py, docs/claude/glyphs.md
+construction:
+	flock $(VALIDATE_LOCK) $(PY) scripts/construction.py $(STYLE)
 
 reproduce:
 	@$(PY) scripts/progress.py begin reproduce 1; $(PY) scripts/progress.py step reproduce 1 "Italic Bold BoldItalic"

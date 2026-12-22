@@ -63,6 +63,7 @@ from fontTools.pens.roundingPen import RoundingPen
 from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import construction_log
 from data_regular import (
     BIG,
     ENLARGE_LIKE,
@@ -94,6 +95,12 @@ ASCII_VARIANTS = (".horn", ".sc.horn", ".ipa")
 
 
 
+
+
+def placed(pen, matrix):
+    """A TransformPen, its matrix noted for the construction manifest."""
+    construction_log.step("transform", *matrix)
+    return TransformPen(pen, matrix)
 
 
 def narrowed(path, x0, factor):
@@ -150,12 +157,13 @@ def band_middle(font, band):
 
 
 def draw_transformed(font, src, dst, transform, reverse):
+    construction_log.step("ink", src.name)
     rec = DecomposingRecordingPen(font)
     src.draw(rec)
     pen = dst.getPen()
     if reverse:
         pen = ReverseContourPen(pen)
-    rec.replay(TransformPen(pen, transform))
+    rec.replay(placed(pen, transform))
 
 
 def with_extremes(rec, out, round_points=True, past=None):
@@ -210,6 +218,7 @@ def stems_at(font, name, y):
 
 
 def rect(pen, x0, y0, x1, y1):
+    construction_log.step("box", x0, y0, x1, y1)
     pen.moveTo((x0, y0))
     pen.lineTo((x0, y1))
     pen.lineTo((x1, y1))
@@ -219,6 +228,7 @@ def rect(pen, x0, y0, x1, y1):
 
 def stroke(pen, p0, p1, t):
     """A straight stroke of perpendicular thickness t, ends cut square."""
+    construction_log.step("line", p0, p1, t)
     dx, dy = p1[0] - p0[0], p1[1] - p0[1]
     n = math.hypot(dx, dy)
     ox, oy = -dy / n * t / 2, dx / n * t / 2
@@ -369,7 +379,7 @@ def midtilde_shape(font, source, band, arg):
     font["tilde"].draw(own)
     own = tapered_ends(own, MIDTILDE_TAPER)
     rec = RecordingPen()
-    tp = TransformPen(rec, (sx, 0, 0, sy, x0 - tx0 * sx, y - (ty0 + ty1) / 2 * sy))
+    tp = placed(rec, (sx, 0, 0, sy, x0 - tx0 * sx, y - (ty0 + ty1) / 2 * sy))
     own.replay(tp)
     # stretched across two stems (1.7-1.9 times) its ends flatten: the
     # stretch spread unevenly, less at the ends, more in the middle (chosen
@@ -434,6 +444,8 @@ def merged(font, src, extra):
     nonzero winding, their overlap cancelled and left a hole (the Bold
     Italic's ʢ, its bar across a ʕ that make_bold mirrored without
     turning its contours; 2026-11-24)."""
+    construction_log.step("ink", src.name)
+    construction_log.step("union")
     path = pathops.Path()
     rec = DecomposingRecordingPen(font)
     src.draw(rec)
@@ -536,6 +548,7 @@ TAIL_Y = 300  # straight stem in all three
 def to_path(font, glyph=None, rec=None):
     path = pathops.Path()
     if glyph is not None:
+        construction_log.step("ink", glyph.name)
         rec = DecomposingRecordingPen(font)
         glyph.draw(rec)
     rec.replay(path.getPen())
@@ -576,12 +589,13 @@ def rect_path(x0, y0, x1, y1):
 
 
 def path_op(a, b, op):
+    construction_log.step(op.lower())
     return pathops.op(a, b, getattr(pathops.PathOp, op))
 
 
 def shifted(path, dx, dy=0):
     rec = RecordingPen()
-    path.draw(TransformPen(rec, (1, 0, 0, 1, dx, dy)))
+    path.draw(placed(rec, (1, 0, 0, 1, dx, dy)))
     return to_path(None, rec=rec)
 
 
@@ -600,10 +614,10 @@ def phi_arms(font, name, box, lo, hi, dy=0):
         length = (length + right.bounds[2] - sb) / 2
     k = length / (sa - left.bounds[0])
     rec = RecordingPen()
-    left.draw(TransformPen(rec, (k, 0, 0, 1, lo - sa * k, dy)))
+    left.draw(placed(rec, (k, 0, 0, 1, lo - sa * k, dy)))
     out = to_path(None, rec=rec)
     rec = RecordingPen()
-    left.draw(TransformPen(rec, (-k, 0, 0, 1, hi + sa * k, dy)))
+    left.draw(placed(rec, (-k, 0, 0, 1, hi + sa * k, dy)))
     return path_op(out, to_path(None, rec=rec), "UNION")
 
 
@@ -951,6 +965,7 @@ def embolden(rec, ax, ay, factor=None, slid=None, keep_bends=False):
     bends both ways where the source curve bent one way only has its
     handles moved with its nodes instead (a wobble the fit put in).
     """
+    construction_log.step("embolden", ax, ay)
     glyph = ufoLib2.objects.Glyph()
     rec.replay(glyph.getPen())
 
@@ -1453,6 +1468,7 @@ def enlarge(font, source, src_ref, dst_ref, fit=None, stretch=False, stems=None,
     stem) the first's stem becomes the second's, in place of the round ones.
     With like, the scale and the band are like's (the source like it with a
     part beyond it), its ink's bottom on fit's."""
+    construction_log.step("ink", source)
     (b0, s0, h0), (b1, s1, h1) = strokes(font, src_ref), strokes(font, dst_ref)
     if stems:
         s0, s1 = (straight_stem(font, name) for name in stems)
@@ -1481,10 +1497,10 @@ def enlarge(font, source, src_ref, dst_ref, fit=None, stretch=False, stems=None,
         # only the hairlines need bringing to weight (thinning the stems of
         # a uniform enlargement leaves slivers where thin strokes slant: Ꞷ)
         kx = s1 / s0
-        font[source].draw(TransformPen(rec, (kx, 0, 0, k, 0, 0)))
+        font[source].draw(placed(rec, (kx, 0, 0, k, 0, 0)))
         glyph = embolden(rec, 0, h1 - k * h0)
     else:
-        font[source].draw(TransformPen(rec, (k, 0, 0, k, 0, 0)))
+        font[source].draw(placed(rec, (k, 0, 0, k, 0, 0)))
         glyph = embolden(rec, s1 - k * s0, h1 - k * h0)
     if on_baseline:  # its flat edges back on the zones
         glyph = rezone(glyph, h1 - k * h0)
@@ -1495,7 +1511,7 @@ def enlarge(font, source, src_ref, dst_ref, fit=None, stretch=False, stems=None,
     x0, y0, x1, _ = bp.bounds
     lsb, rsb = b1[0], font[dst_ref].width - b1[2]
     moved = RecordingPen()
-    out.replay(TransformPen(moved, (1, 0, 0, 1, lsb - x0, 0 if on_baseline else b1[1] - y0)))
+    out.replay(placed(moved, (1, 0, 0, 1, lsb - x0, 0 if on_baseline else b1[1] - y0)))
     return moved, round(lsb + (x1 - x0) + rsb)
 
 
@@ -1760,6 +1776,7 @@ def smooth_curves(glyph, y0, y1, max_turn=10, tiny=16):
     degrees gets both handles on the bisecting direction, their lengths
     kept (Ƭ: the ring's inner edge split into two curves 3 degrees apart
     where it leaves the bar). Returns how many points changed."""
+    construction_log.step("smooth curves", y0, y1)
     changed = 0
     for contour in glyph.contours:
         pts = contour.points
@@ -1826,6 +1843,7 @@ def fair_joins(glyph, y0, y1, max_turn=25, tiny=16, min_turn=1, split=False, x0=
     With x0, only right of x0 (ⱳ.sc: a band at its hook's join took in
     w.sc's first stem's bracket at that height and faired it away, a step).
     Returns how many runs were faired."""
+    construction_log.step("fair joins", y0, y1)
 
     def turn(a, p, b):
         t = math.degrees(math.atan2(b[1] - p[1], b[0] - p[0]) - math.atan2(p[1] - a[1], p[0] - a[0]))
@@ -2012,7 +2030,7 @@ def hook_path(font, source, band, kind, pick, cut, left, right, cuts=()):
         tx = ca - sx * js[0]
     ty = cut - k * (s0 if up else s1)
     rec = RecordingPen()
-    piece.draw(TransformPen(rec, (sx, 0, 0, k, tx, ty)))
+    piece.draw(placed(rec, (sx, 0, 0, k, tx, ty)))
     piece = to_path(None, rec=rec)
     if mirror:
         piece = path_op(piece, piece, "UNION")  # fix the reversed winding
@@ -2042,7 +2060,7 @@ def ezh(font, source, band, ym, bottom, right):
     hair = vertical_runs(font, "three", 530)[0]
     hair = hair[1] - hair[0]  # its foot
     rec = RecordingPen()
-    bowl.draw(TransformPen(rec, (kx, 0, 0, ky, dx - kx * tx0, ym - ky * tongue_y)))
+    bowl.draw(placed(rec, (kx, 0, 0, ky, dx - kx * tx0, ym - ky * tongue_y)))
     out = RecordingPen()
     embolden(rec, stem * (1 - kx), hair * (1 - ky)).draw(out)
     joined = path_op(top, to_path(None, rec=out), "UNION")
@@ -2101,15 +2119,16 @@ def superior(font, source, ref="zerosuperior", gain=1.0):
     their baseline; with ref "zeroinferior" a subscript (₊). gain scales the
     stroke changes: a style's own recipe whose small whites the full gain
     closes (the Bold's ᶲ ᶽ ᶷ, phase 11)."""
+    construction_log.step("ink", source)
     (b0, s0, h0), (b1, s1, h1) = strokes(font, "zero"), strokes(font, ref)
     k = ((b1[3] - b1[1]) - h1) / ((b0[3] - b0[1]) - h0)
     ax, ay = gain * (s1 - k * s0), gain * (h1 - k * h0)
     rec = DecomposingRecordingPen(font)
-    font[source].draw(TransformPen(rec, (k, 0, 0, k, 0, 0)))
+    font[source].draw(placed(rec, (k, 0, 0, k, 0, 0)))
     out = RecordingPen()
     embolden(rec, ax, ay).draw(out)
     moved = RecordingPen()
-    out.replay(TransformPen(moved, (1, 0, 0, 1, ax / 2, b1[1] - (k * b0[1] - ay / 2))))
+    out.replay(placed(moved, (1, 0, 0, 1, ax / 2, b1[1] - (k * b0[1] - ay / 2))))
     return moved, round(k * font[source].width + ax)
 
 
@@ -2211,7 +2230,7 @@ def attach(font, source, cuts, pieces):
         rec = RecordingPen()
         # scaled, then turned by turn[0] degrees (counter-clockwise) about (px, py)
         t = Transform().translate(x, y).rotate(math.radians(turn[0] if turn else 0))
-        part.draw(TransformPen(rec, t.scale(sx, sy).translate(-px, -py)))
+        part.draw(placed(rec, t.scale(sx, sy).translate(-px, -py)))
         if turn and turn[0]:  # turned, its curves' extremes move off their points (Ϗ's tail)
             rec, turned = RecordingPen(), rec
             with_extremes(turned, rec, round_points=False)
@@ -2313,7 +2332,7 @@ def graft(font, source, cuts, piece, py, junction, clip=None, mirror=False, pick
         tx = jx - sx * (pa + pb) / 2
         ty = (r0 + r1) / 2 - k * py
     rec = RecordingPen()
-    part.draw(TransformPen(rec, (sx, 0, 0, k, tx, ty)))
+    part.draw(placed(rec, (sx, 0, 0, k, tx, ty)))
     part = to_path(None, rec=rec)
     part = path_op(part, rect_path(-BIG, -BIG, BIG, BIG), "INTERSECTION")  # winding
     out = to_path(font, font[source])
@@ -2376,7 +2395,7 @@ def glottal_stem(font, source, yc, yt, cs, foot=None, w=None, top=None):
         bp = BoundsPen(font)
         font[source].draw(bp)
         lifted = RecordingPen()
-        rec.replay(TransformPen(lifted, (1, 0, 0, 1, 0, top - bp.bounds[3])))
+        rec.replay(placed(lifted, (1, 0, 0, 1, 0, top - bp.bounds[3])))
         rec = lifted
     (xl, tl), (xr, tr) = _crossings_down(rec, yc, source)
     if foot:
@@ -2464,7 +2483,7 @@ def head_turned(font, source, yc, stem):
     half = glottal_stem(font, source, yc, ym + stem / 2, (s0 + s1) / 2, None, s1 - s0)
     half = path_op(half, rect_path(-BIG, ym, BIG, BIG), "INTERSECTION")
     turned = RecordingPen()
-    half.draw(TransformPen(turned, (-1, 0, 0, -1, s0 + s1, 2 * ym)))
+    half.draw(placed(turned, (-1, 0, 0, -1, s0 + s1, 2 * ym)))
     return path_op(half, to_path(None, rec=turned), "UNION")
 
 
@@ -2545,7 +2564,7 @@ def ain(font, source, rx=250, yb=180, ymid=560, phi=48, a=180, b=150, thick=0.54
     rec.closePath()
     left = path_op(left, to_path(None, rec=rec), "UNION")
     rec = RecordingPen()
-    left.draw(TransformPen(rec, (-1, 0, 0, 1, 0, 0)))
+    left.draw(placed(rec, (-1, 0, 0, 1, 0, 0)))
     right = to_path(None, rec=rec)
     right.simplify()
     return path_op(path_op(out, left, "UNION"), right, "UNION")
@@ -2921,7 +2940,7 @@ def build(font, ch, op, source, band, name=None):
         s = math.tan(math.radians(angle))
         rec, sheared = DecomposingRecordingPen(font), RecordingPen()
         src.draw(rec)
-        rec.replay(TransformPen(sheared, (1, 0, -s, 1, s * font.info.xHeight / 2, 0)))
+        rec.replay(placed(sheared, (1, 0, -s, 1, s * font.info.xHeight / 2, 0)))
         with_extremes(sheared, g.getPen())
         x0, _, x1, _ = ink_bounds(font, g.name)
         m0, _, m1, _ = ink_bounds(font, model)

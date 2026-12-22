@@ -32,9 +32,8 @@ glyph and is not part of a release (decided 2026-11-08). It stays
 unmerged, and is on hold indefinitely (2026-11-14; the worktree is gone). Its handoff, docs/2026-10/shape-grammar-handoff-2026-10-31.md, names
 the one production step worth taking after 0.900: the generators writing a
 construction manifest (base, transform and operations per derived
-letter), U→Ɯ and u→ʉ first, built on `main` rather than merged from the
-branch. Its studies are pinned to the sources of 2026-10-31 and must be
-rerun before they say anything about later ones.
+letter), done on `main` 2026-12-22 (`make construction`). Its studies are
+pinned to the sources of 2026-10-31 and must be rerun before they say anything about later ones.
 
 ## Optional tooling follow-up
 

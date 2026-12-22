@@ -26,6 +26,24 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Tooling: the construction manifest (TODO, Phase 11)
+  - `make construction [STYLE=...]` (`scripts/construction.py`) writes
+    build/construction/STYLE.json: for each derived letter its op, base and
+    band as used, the operations in order with their matrices, the route
+    (recipe, drawn, or how otherwise), and fingerprints of it and of the
+    glyphs it was made with. Letters built by their recipe: Regular 833 of
+    833 (run again aside), Italic 690 of 840, Bold 445 of 833, Bold Italic
+    540 of 840.
+  - The generators note it themselves (`scripts/construction_log.py`, called
+    by derive.py's path helpers; off unless MYIA_CONSTRUCTION is set). A
+    style that does not come out as it stands in sources/ gets no manifest;
+    `--check` tells a stale one. `quality/derived.py --manifest` checks the
+    letters against the recipes as used, the bold styles' own too.
+  - Found: ten Regular recipes no longer give the saved letter (ɓ ɦ ƙ ɗ
+    worst, their hooks far too wide); listed in TODO.md, nothing mended.
+  - Tests: tests/test_construction.py. No UFO changes; the generators'
+    output is the same.
+
 2026-12-22 Phase 11: Ỻ ỻ Ỽ ỽ Ỿ ỿ (middle-Welsh LL, middle-Welsh V, Y with loop)
   - Approved proof: `proofs/2026-12/p11-latin-middle-welsh-2026-12-22.pdf` (the
     four styles beside Charis SIL and Libertinus, small caps, text; drawn
@@ -11825,6 +11843,10 @@ From "Left of the quality review (2026-12-22)" (done 2026-12-22):
 - [x] Cyrillic and Greek capitals beside a hyphen are not kerned.
 - [x] `make_bold`/`derive`: the style's settings as one object instead of
       globals; `make_italic.main` and `latin_ext_g_recipes` split.
+
+From "Next: coverage (Phase 11)" (done 2026-12-22):
+
+- [x] **Construction manifest**: build on `main` (base, transform, operations per derived letter) before the largest derived batches so they remain checkable.
 
 Acknowledgements
 ----------------

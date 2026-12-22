@@ -50,6 +50,7 @@ PRUNE_DAYS = 30
 STEERING = {
     "MYIA_JOBS", "MYIA_RECHECK", "MYIA_STROKE_CACHE", "MYIA_COMPILED_CACHE",
     "MYIA_BLEND_LOG", "MYIA_PROGRESS_DIR", "MYIA_CHECK_STATUS",
+    "MYIA_CONSTRUCTION",
 }
 # every MYIA_* variable the project reads (one list: check_reproducible
 # refuses any other, so that a stale switch left set in a shell is told);

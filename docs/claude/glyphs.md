@@ -96,6 +96,20 @@ Moved from CLAUDE.md (its ground rules apply).
   "xh": the swash). derive.py never touches a reviewed glyph: after a
   change to Ц ц's tail, delete those letters and derive them again. The
   italics' .hist forms are aliases of their plain letters.
+- The construction manifest (`make construction [STYLE=Bold]`,
+  `scripts/construction.py`, 2026-12-22): build/construction/STYLE.json says
+  of each derived letter how it is made in that style: op, base and band as
+  used (measured bands as numbers), the operations in order with their
+  matrices, the route (built by its recipe, drawn, or why otherwise), and
+  fingerprints of it and of the glyphs it was made with. The generators note it
+  themselves (`scripts/construction_log.py`, off unless MYIA_CONSTRUCTION is
+  set), in a scratch run that must come out as sources/ stands; the Regular's
+  recipes are run again aside, `agrees` well under 1 meaning the saved letter
+  is no longer what the recipe makes. `scripts/construction.py --check` tells
+  a stale one; `scripts/quality/derived.py UFO --manifest JSON` checks the ink
+  against the recipes as used, the bold styles' own too. A new op in derive.py
+  built from its path helpers is noted by itself; one drawing with pens alone
+  calls `construction_log.step`.
 - Localized forms (locl): recipes in derive.py name them "б.loclSRB" (a
   character and its suffix; derive.variant/resolve), aliases of the plain
   letter where only the italic differs (data_italic.py ITALIC_RECIPES,
