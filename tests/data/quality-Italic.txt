@@ -106,7 +106,7 @@ u1DF0C kink 2                    # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF0D zone 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): top +15 from 884
 u1DF0E smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 225,290 2.4 degrees
 u1DF0E zone 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): bottom -30 from 0
-u1DF0F kink 4                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): -25,20 7.6 degrees; 99,474 3.1 degrees; 148,25 4.2 degrees; 301,-460 6.5 degrees
+u1DF0F kink 3                    # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): -25,20 7.6 degrees; 99,474 3.1 degrees; 148,25 4.2 degrees
 u1DF0F smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 269,470 2.6 degrees
 u1DF10 style 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): closer to the Regular's u1DF10 (1.00) than to uni1D0B (0.79)
 u1DF11 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 254,268 3.0 degrees
@@ -165,9 +165,11 @@ uni01C0 stroke 1                 # designed (as the Regular's line) stroke weigh
 uni01C1 stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 122 against 183 (0.67, lighter)
 uni01C2 stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 100 against 183 (0.55, lighter)
 uni01E5.sc kink 2                # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+uni0221 stroke 1                 # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): lc 189 against 171 (1.11, darker)
 uni0222 zone 1                   # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
 uni0223 stroke 1                 # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
 uni0223.sc zone 1                # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
+uni0235 slant 1                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 18.4 degrees, not 15.2
 uni0237 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 155 against 183 (0.85, lighter)
 uni0237.sc zone 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +4 from 1040
 uni023E step 1                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 248,0 54 units aside
@@ -245,8 +247,7 @@ uni029E zone 1                   # candidate Phase 11 cap modifiers, extIPA, tur
 uni02A0 kink 2                   # candidate p11-ipa-extensions: 770,860 2.2 degrees; 815,1000 2.9 degrees
 uni02A3 kink 1                   # candidate p11-ipa-extensions: 1039,112 2.6 degrees
 uni02A4 kink 1                   # candidate p11-ipa-extensions: 1240,706 3.9 degrees
-uni02A5 kink 2                   # candidate p11-ipa-extensions: 1056,175 1.1 degrees; 1039,112 2.2 degrees
-uni02A5 stroke 1                 # candidate p11-ipa-extensions: lc 190 against 171 (1.11, darker)
+uni02A5 kink 1                   # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 1039,112 2.6 degrees
 uni02A7 kink 1                   # candidate p11-ipa-extensions: 600,900 1.7 degrees
 uni02A7 smooth 1                 # candidate p11-ipa-extensions: 434,290 2.1 degrees
 uni02A7 style 1                  # candidate p11-ipa-extensions: closer to the Regular's uni02A7 (0.59) than to its same-style attachment recipe (0.48)
@@ -430,7 +431,6 @@ uni1D9A kink 1                   # candidate baseline: 480,706 3.9 degrees
 uni1D9A slant 1                  # candidate baseline: 17.2 degrees, not 15.2
 uni1D9A smooth 2                 # candidate baseline: 96,-647 2.2 degrees; 32,-546 2.5 degrees
 uni1D9A stroke 1                 # candidate baseline: lc 108 against 167 (0.64, lighter)
-uni1D9D step 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 415,696 1 units aside
 uni1D9E kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 636
 uni1DA6 step 4                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 123,696 66 units aside; 307,1130 66 units aside; 482,1130 66 units aside; 298,696 66 units aside
 uni1DA8 step 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 312

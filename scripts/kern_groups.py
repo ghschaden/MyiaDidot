@@ -90,6 +90,7 @@ ALIKE = {
     "uni0182": ("uni0411", None),  # Ƃ
     "uni0183": ("b", None),  # ƃ
     "uni018C": (None, "d"),  # ƌ: d's bowl on the left (2026-12-21)
+    "uni0221": (None, "d"), "uni0235": (None, "n"),  # ȡ ȵ: their curl is on the right (2026-12-22)
     "uni0243": ("B", None),  # Ƀ
     "uni0180": ("b", None),  # ƀ
     "uni1D6C": ("b", None),  # ᵬ

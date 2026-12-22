@@ -121,7 +121,8 @@ u1DF0A smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF0A width 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1.20 of the Regular's, usually 1.08
 u1DF0E kink 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 338,300 1.5 degrees; 487,41 2.0 degrees
 u1DF0E zone 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): bottom -30 from 0
-u1DF0F smooth 3                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 46,-167 2.4 degrees; 46,434 2.3 degrees; 327,-163 2.8 degrees
+u1DF0F smooth 2                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 46,-167 2.3 degrees; 46,434 2.3 degrees
+u1DF0F stroke 1                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): lc 290 against 261 (1.11, darker)
 u1DF12 wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2 against 0: 870,-67 7 degrees; 1301,428 15 degrees
 u1DF14 smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 653,-430 2.5 degrees
 u1DF15 smooth 1                  # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 730,-250 2.3 degrees
@@ -181,6 +182,8 @@ uni0223 stroke 1                 # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026
 uni0223.sc kink 2                # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
 uni0223.sc stroke 1              # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
 uni0223.sc zone 1                # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
+uni0234 width 1                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 1.20 of the Regular's, usually 1.08
+uni0236 width 1                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 1.19 of the Regular's, usually 1.08
 uni023A stem 1                   # designed (judged with its family, FONTLOG 2026-12-08) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: at 731 365 against A's 343
 uni023E kink 1                   # designed (judged with its family, FONTLOG 2026-12-08) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 993,1264 2.6 degrees
 uni0248 zone 1                   # designed reviewed 2026-12-08 by the designer, as the Regular draws it: 2026-10-16 known at the start (quality checks added): bottom -18 from 0
@@ -214,22 +217,18 @@ uni028B kink 1                   # designed (judged with its family, FONTLOG 202
 uni028B zone 1                   # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): top +6 from 884
 uni0296 base 1                   # candidate p11-ipa-extensions: 52% of uni0295 kept (turn)
 uni0296 zone 1                   # candidate p11-ipa-extensions: bottom -28 from 0
-uni0297 base 1                   # candidate p11-ipa-extensions: 55% of c kept (attach)
-uni0297 kink 1                   # candidate p11-ipa-extensions: 327,-163 3.0 degrees
 uni0297 smooth 2                 # candidate p11-ipa-extensions: 46,-167 2.4 degrees; 46,434 2.3 degrees
+uni0297 stroke 1                 # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): lc 290 against 261 (1.11, darker)
 uni0298 zone 1                   # designed reviewed 2026-12-08 by the designer, as the Regular draws it: 2026-10-16 known at the start (quality checks added): bottom -28 from 0
 uni029A base 1                   # candidate p11-ipa-extensions: 46% of uni025E kept (mirror)
 uni029B step 1                   # designed reviewed 2026-12-07 by the designer, fine as it is: 2026-11-08 ʛ at the x-height, made from ɠ.sc as ɢ from g.sc: ɢ's own findings (G's spur, curl slant): 708,301 62 units aside
 uni029D width 1                  # designed ʝ's width 1.33 of the Regular's: the Bold's crossing stroke leaves 325 right of the stem as Ʝ's (Regular's 206), designed: 1.33 of the Regular's, usually 1.08
 uni02A0 zone 1                   # candidate p11-ipa-extensions: top -25 from 1496
 uni02A4 wobble 1                 # candidate p11-ipa-extensions: 1 against 0: 870,-67 7 degrees
-uni02A5 wobble 1                 # candidate p11-ipa-extensions: 1 against 0: 1535,168 3 degrees
 uni02A6 smooth 1                 # candidate p11-ipa-extensions: 1022,869 2.5 degrees
 uni02A6 step 2                   # candidate p11-ipa-extensions: 704,277 35 units aside; 614,-16 37 units aside
 uni02A7 smooth 1                 # candidate p11-ipa-extensions: 607,-325 2.4 degrees
 uni02A7 wobble 1                 # candidate p11-ipa-extensions: 2 against 0: 1075,1369 18 degrees; 1078,1392 16 degrees
-uni02A8 kink 1                   # candidate p11-ipa-extensions: 674,88 3.4 degrees
-uni02A8 wobble 1                 # candidate p11-ipa-extensions: 2 against 1: 1164,55 5 degrees; 1168,55 17 degrees
 uni02A9 wobble 1                 # candidate p11-ipa-extensions: 2 against 0: 663,1369 18 degrees; 666,1392 16 degrees
 uni02AA kink 1                   # candidate p11-ipa-extensions: 449,-6 5.9 degrees
 uni02AB kink 1                   # candidate p11-ipa-extensions: 83,0 1.6 degrees
@@ -356,7 +355,6 @@ uni1D63 wobble 1                 # designed phase 11 subscripts (27, 2026-12-17)
 uni1D64 wobble 1                 # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1 against 0: 432,-361 4 degrees
 uni1D65 step 2                   # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 357,-15 54 units aside; 109,-15 70 units aside
 uni1D65 width 1                  # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1.20 of the Regular's, usually 1.08
-uni1D67 width 1                  # candidate baseline: 1.19 of the Regular's, usually 1.08
 uni1D68 width 1                  # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1.21 of the Regular's, usually 1.08
 uni1D68 wobble 1                 # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1 against 0: 205,-494 34 degrees
 uni1D6A smooth 1                 # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 255,-766 2.4 degrees
@@ -382,8 +380,6 @@ uni1D96 width 1                  # candidate baseline: 1.22 of the Regular's, us
 uni1D99 kink 1                   # candidate baseline: 1376,-71 5.0 degrees
 uni1D9A kink 1                   # candidate baseline: 371,-509 4.6 degrees
 uni1D9A smooth 1                 # candidate baseline: 687,-708 2.3 degrees
-uni1D9D kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 393
-uni1D9D width 1                  # candidate Phase 11: add remaining 36 Spacing Modifier Letters (U+02B0-02FF): 1.19 of the Regular's, usually 1.08
 uni1DA0 step 2                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 84,
 uni1DA0 width 1                  # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1.2
 uni1DA1 step 4                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 142
@@ -416,7 +412,6 @@ uni1DB8 step 2                   # candidate Phase 11 Uralic small caps: 321,110
 uni1DB9 kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 596
 uni1DBA step 2                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 313
 uni1DBC smooth 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 144
-uni1DBD smooth 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 139
 uni1DBE extreme 1                # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 415
 uni1DBE wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a
 uni1E97 accent 1                 # designed 2026-11-14 the batch of composed letters (the designer: listed, looks right): ẗ's diaeresis on t's lower top: above dieresis gap 155, usually 214

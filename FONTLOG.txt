@@ -26,6 +26,33 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Phase 11: ȡ ȴ ȵ ȶ (d l n t with curl); the curls of ʆ ɕ ʑ redrawn
+  - Approved proof: `proofs/2026-12/p11-latin-curl-2026-12-22.pdf` (the
+    four styles beside Charis SIL and Libertinus, old and new, text), with
+    the designer's mends: the curl as the esh's, crossing the stem nearly
+    level and sloping down; nothing below the line unless the letter
+    already goes there; ɕ ʑ smooth at the curl; the Bold's ʑ with its ring
+    clear of the diagonal (80 wider for it).
+  - New: ȡ ȴ ȵ ȶ (U+0221, U+0234-0236), coverage set Myia_LatinCurl.
+    recipe_bands: ʆ's curl mirrored about the stem and standing on the
+    baseline (FOOT_CURL, didot_foot_curl_pieces), in each style on its own
+    d l n t; ȡ's tail shorter, clear of the bowl.
+  - Redrawn: ʆ (a rounder loop, its tail swung out; the Bold's curl had
+    stood 19 off its stem) and 𝼌, both from one table (ESH_CURL); ɕ ʑ 𝼏
+    with the bottom stroke, ring and tail one line (didot_ring_curl_pieces,
+    ring_curl), ʥ ʨ ᶝ ᶽ made again from them (ʨ had its own copy of the
+    old ring). ᶝ ᶽ come after ɕ ʑ in RECIPES: before, the Italic's ᶝ was
+    the Regular's sloped. The Italic ʑ's drawn mark of 2026-12-15 released.
+    Bold ʗ: its stem's inner edge one line with the bowl's (stepped 9).
+    make_bold.round_loop_chord and BOLD_LOOP_CHORD dropped, idle now.
+  - Kerning: ȡ ȵ on the left in d's and n's groups; ȴ in @ShortFBefore.
+  - Lists, as candidates: the curl's jumps at its extremes, the bases' own
+    entries (n's slant and bend, t's offset, ʗ's kinks), Italic Pȡ kȡ yȡ.
+    test_curl_on_its_bottom_stroke measures ɕ left of its tail.
+  - Shaping: every existing string that changed (15,916 in the Regular,
+    19,949 Italic, 27,897 Bold, 31,862 Bold Italic) holds a redrawn
+    letter; 15,948 new strings.
+
 2026-12-22 Greek and Cyrillic capitals beside a hyphen; generators tidied
   - Approved proof: `proofs/2026-12/hyphen-greek-cyrillic-2026-12-22.pdf`.
   - Т Τ, У Ў Υ and Ѵ beside a hyphen kerned as T, Y and V in each style;

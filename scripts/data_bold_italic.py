@@ -14,17 +14,21 @@ from data_regular import lari
 from italic_geometry import SLANT, XH
 from recipe_bands import (
     BIG,
+    ESH_CURL,
     Graft,
     Lines,
     Run,
     RunOn,
     Stroke,
     Tail,
+    c_curl,
     didot_esh_curl_stroke,
     didot_fishhook_top,
+    didot_foot_curl_stroke,
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    foot_curl,
     latin_ext_g_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
@@ -32,6 +36,7 @@ from recipe_bands import (
     palatal_tail_stroke,
     retroflex_tail,
     retroflex_tail_stroke,
+    ring_curl,
     spacing_mod_geometric,
     spacing_mod_mark_recipes,
 )
@@ -171,6 +176,9 @@ ITALIC_BOLD_REBUILD = {
     **{f"uni{ord(c):04X}": f"{c}: phase 11 palatal hook made from Bold Italic's own final base"
        for c in "ƫᶀᶁᶂᶃᶄᶅᶆᶇᶈᶉᶊᶋᶌᶍᶎᶪᶵꟆ"},
     "uni1D8E.sc": "ᶎ.sc: phase 11 palatal hook small cap made from Bold Italic's own z.sc",
+    # the letters with curl (2026-12-22)
+    **{f"uni{ord(c):04X}": f"{c}: the curl on Bold Italic's own final base" for c in "ȡȴȵȶ"},
+    **{f"uni{ord(c):04X}": f"{c}: Bold Italic's own ɕ or ʑ, its ring open (2026-12-22)" for c in "ʥʨᶝᶽ"},
     "uni2C6C.sc": "ⱬ.sc: the tail on the Bold Italic's own z.sc (emboldened whole it kept 0% of it, 2026-12-21)",
     # phase 11 Spacing Modifier Letters (2026-12-19): built from Bold Italic's
     # own unslanted marks and uniform Bold geometric strokes
@@ -642,35 +650,9 @@ def hook_w_arm_sc(l, r, l2, r2, t):
                        "r": (135, 125), "sweep": 210, "ball": 58, "t": (w, 42), "lead": 10}, (0, 0), (1, 1, 0, 0))])
 
 
-# Family 7 (2026-12-01): the curls at the baseline of c z, as the
-# Italic's (data_italic.loop_c): the base's bottom stroke read upward
-# where the curl leaves it; drawn at (1, 1), so t is its width
-
-def loop_c(l, r, t):
-    """ɕ: c's bottom stroke (read at 600) runs on into the loop from its
-    centre, at the Bold Italic's weight (copied: 10 on a stroke of
-    -9..42, the loop's outer edge 7 under c's)"""
-    return ([(525, -10000, 10000, 400)],
-            [("curl", {"at": ("pt", 600, round((l + r) / 2, 1), 60), "dir": 10, "turn": "ccw",
-                       "r": (150, 150), "sweep": 270, "ball": 55, "t": (160, 60), "lead": 35},
-              (0, 0), (1, 1, 0, 0)),
-             ("line", ((445, 180), (445, -200), 160), (0, 0), (1, 1, 0, 0))])
-
-
-def loop_z(l, r, t):
-    """ʑ: z's bottom stroke (read at the cut, 600) run on from its edges,
-    thinning into the loop (copied: the Italic's -23..108 on a stroke of
-    -14..134: inside the tail, the run-on 26 under z's top)"""
-    l, r = round(l, 1), round(r, 1)
-    return ([(600, -10000, 10000, 400)],
-            [("poly", [(560, l), (600, l), ((630, -21), (660, -18), (690, -15)),
-                       (690, 55), ((660, 66), (630, 88), (600, r)), (560, r)],
-              (0, 0), (1, 1, 0, 0)),
-             ("curl", {"at": ("pt", 680, 20, 70), "dir": 3, "turn": "ccw",
-                       "r": (125, 135), "sweep": 270, "ball": 40, "t": (150, 70), "lead": 10},
-              (0, 0), (1, 1, 0, 0)),
-             ("line", ((555, 200), (555, -200), 152), (0, 0), (1, 1, 0, 0))])
-
+# Family 7 (2026-12-01): the hook at the baseline of z, as the
+# Italic's (data_italic.hook_z): the base's bottom stroke read upward
+# where the hook leaves it; drawn at (1, 1), so t is its width
 
 def hook_z(l, r, t):
     """ʐ: z's bottom stroke (read at the cut, 660) turning down from its
@@ -1131,10 +1113,12 @@ ITALIC_BOLD_RECIPES = {
     "ɷ": ("attach", "omega", ("x", [(-BIG, 440, 500, BIG), (940, 440, BIG, BIG), (-BIG, 600, BIG, BIG)],
                               [("poly", didot_omega_cap(83.6, 335.2, 1150.6, 1404.3, 440, 884, 56),
                                 (0, 0), (1, 1, 0, 0))], 1441)),
-    "ʆ": ("attach", "uni0283", Stroke("uni0283", 80, didot_esh_curl_stroke(
-                                      y_join=80, y_bot=-310, y_top=35, rx_left=225,
-                                      x_exit_dx=285, y_exit=-315, hair=62, t_left=135, t_exit=120),
-                                      pick=0, frame="x")),
+    "ʆ": ("attach", "uni0283", Stroke("uni0283", 80, didot_esh_curl_stroke(y_join=80, **ESH_CURL["BoldItalic"]), pick=0, frame="x")),
+    # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
+    **{ch: ("attach", base, Stroke(base, y, didot_foot_curl_stroke(
+        y_cut=y, y_left=yl, foot=0, **foot_curl("BoldItalic", ch)),
+        pick=-2, at2=yl, frame="x"))
+       for ch, base, y, yl in (("ȡ", "d", 300, None), ("ȴ", "l", 290, None), ("ȵ", "n", 135, 290), ("ȶ", "t", 300, None))},
     "ʓ": ("attach", "uni0292", ("x", [(-BIG, -470, 465, 80)],
                                 [("curl", {"at": ("pt", 465, -422, 84), "dir": 180, "turn": "cw",
                                            "r": (175, 145), "sweep": 185, "ball": 0, "t": (145, 62)},
@@ -1235,10 +1219,10 @@ ITALIC_BOLD_RECIPES = {
     # ʑ: the Italic's: the bottom stroke run on (its rising end cut away),
     # thinning into a small loop at its end, an upright tail down through
     # the loop's left side
-    "ʑ": ("attach", "z", Stroke("z", 600, loop_z, across=True, pick=0, frame="x")),
+    "ʑ": ("attach", "z", ring_curl("z", -8, 152, 380, 330, 165, -200, 58, 112, [(0, 220), (112, 400)])),
     # ɕ: the Italic's, its loop and tail at the Bold Italic's weight, c cut
     # at the tail, the loop alone the bottom (as ʑ)
-    "ɕ": ("attach", "c", Stroke("c", 600, loop_c, across=True, pick=0, frame="x")),
+    "ɕ": ("attach", "c", c_curl("BoldItalic")),
     # phase 11's modifier letters (the designer, 2026-12-17): ᶷ, the Bold
     # Italic's ʊ made small without the superiors' stroke gain
     # (derive.superior's gain): with it the top bar's halves fused; the gap
@@ -1408,7 +1392,9 @@ ITALIC_SIDEBEARINGS = {
                        # Phase 11 palatal hooks (2026-12-18): cancel Italic's uni0283 offset on ᶋ
                        "uni1D8B": (215, 135),
                        # Phase 11 Latin Extended-G (2026-12-19): cancel Italic's uni0283/uni0286 offsets on 𝼋/𝼌
-                       "u1DF0B": (215, 135), "u1DF0C": (110, 40),
+                       "u1DF0B": (215, 135), "u1DF0C": (139, 40),
+                       # ȡ ȴ ȵ ȶ (2026-12-22): the loops as far from what follows as the Italic's
+                       "uni0221": (0, -38), "uni0234": (0, -36), "uni0255": (0, -12), "uni0291": (0, -29), "u1DF0F": (0, -12), "uni0236": (0, -62),
                        # punctuation sidebearings (Phase 8 step 4, 2026-12-12; period (-35, -25) keeps
                        # period/ellipsis within 0.05 of comma inside public.kern2.comma at the same width;
                        # quotedblbase/quotesinglbase follow comma's -18L per ITALIC_STANDS_AS)

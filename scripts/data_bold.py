@@ -11,12 +11,17 @@ from data_regular import RECIPES as _REG_RECIPES
 from data_regular import lari, topbar_beak
 from recipe_bands import (
     BIG,
+    ESH_CURL,
     Stroke,
-    didot_esh_curl_pieces,
+    c_curl,
+    didot_esh_curl_stroke,
     didot_fishhook_top,
+    didot_foot_curl_stroke,
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    didot_ring_curl_pieces,
+    foot_curl,
     latin_ext_g_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
@@ -118,6 +123,9 @@ BOLD_REBUILD = {
     **{f"uni{ord(c):04X}": f"{c}: phase 11 palatal hook made from Bold's own final base"
        for c in "ƫᶀᶁᶂᶃᶄᶅᶆᶇᶈᶉᶊᶋᶌᶍᶎᶪᶵꟆ"},
     "uni1D8E.sc": "ᶎ.sc: phase 11 palatal hook small cap made from Bold's own z.sc",
+    # the letters with curl (2026-12-22)
+    **{f"uni{ord(c):04X}": f"{c}: the curl on Bold's own final base" for c in "ȡȴȵȶ"},
+    **{f"{"uni" if ord(c) < 0x10000 else "u"}{ord(c):04X}": f"{c}: Bold's own ɕ or ʑ, its ring open (2026-12-22)" for c in "ʥʨᶝ𝼏"},
     # phase 11 Spacing Modifier Letters (2026-12-19): built from Bold's own
     # marks and uniform Bold geometric strokes (emboldening whole thins bars)
     **{f"uni{ord(c):04X}": f"{c}: phase 11 spacing modifier made at Bold's weight (BOLD_RECIPES)"
@@ -368,16 +376,10 @@ BOLD_RECIPES = {
     # rounder so its counter stays open; the base cut at the tail, the loop
     # alone the bottom (overshooting as o does), so no edge of the bar steps
     # into the counter; ʑ as much wider than z as its loop needs
-    "ʑ": ("attach", "z", ("x", [(605, -10000, 10000, 320), (800, -10000, 10000, 500)],
-                          [("curl", {"at": ("pt", 690, 20, 60), "dir": 0, "turn": "ccw", "r": (160, 150),
-                                     "sweep": 270, "ball": 60, "t": (150, 60), "lead": 35},
-                            (0, 0), (1, 1, 0, 0)),
-                           ("line", ((530, 200), (530, -330), 150), (0, 0), (1, 1, 0, 0))], 1075)),
-    "ɕ": ("attach", "c", ("x", [(585, -10000, 10000, 400)],
-                          [("curl", {"at": ("pt", 670, 10, 60), "dir": 0, "turn": "ccw", "r": (160, 150),
-                                     "sweep": 270, "ball": 60, "t": (150, 60), "lead": 35},
-                            (0, 0), (1, 1, 0, 0)),
-                           ("line", ((510, 200), (510, -330), 150), (0, 0), (1, 1, 0, 0))])),
+    # (2026-12-22: the ring clear of the diagonal, the designer)
+    "ʑ": ("attach", "z", ("x", [(544, -10000, 10000, 300), (730, -10000, 10000, 500)],
+                          didot_ring_curl_pieces(544, 0, 55, 560, 140, 1015, 365, 185, -330, 60, 125), 1155)),
+    "ɕ": ("attach", "c", c_curl("Bold")),
     # ɞ: the Regular's (2026-12-08), the Bold o's left half moved, not
     # stretched, its apexes (x 581) at 405 so that ɞ is 1.02 of o as the
     # Regular's, flat strips of the hairlines' height (56) to the Bold ɜ's
@@ -464,6 +466,7 @@ BOLD_RECIPES = {
     # part of the superiors' stroke gain (derive.superior's gain): at the full
     # gain (34 across at 0.56) their small whites closed
     "ᶷ": ("superior", "ʊ", ("zerosuperior", GAIN)),
+    "ᶝ": ("superior", "ɕ", ("zerosuperior", GAIN)),
     "ᶽ": ("superior", "ʑ", ("zerosuperior", GAIN)),
     "ᶼ": ("superior", "ʐ", ("zerosuperior", GAIN)),
     "ᶹ": ("superior", "ʋ", ("zerosuperior", GAIN)),
@@ -538,15 +541,18 @@ BOLD_RECIPES = {
                                  ("uni0283", (-BIG, -BIG, BIG, 280), (478, 0), (-1, 1, 485, 0))], 1120)),
     "ʗ": ("attach", "c", ("x", [(-BIG, -BIG, BIG, 430)],
                           [("c", (-BIG, -BIG, BIG, 432), (0, 0), (1, 1, 0, -595)),
-                           ("rect", (55.1, -167, 336.2, 434), (0, 0), (1, 1, 0, 0))])),
+                           ("rect", (55.1, -167, 354, 434), (0, 0), (1, 1, 0, 0))])),
     "ɷ": ("attach", "omega", ("x", [(-BIG, 440, 480, BIG), (695, -BIG, BIG, BIG), (-BIG, 680, BIG, BIG)],
                               [("omega", (-BIG, -BIG, 697, 445), (695, 0), (-1, 1, 695, 0)),
                                ("omega", (480, 440, 697, 680), (695, 0), (-1, 1, 695, 0)),
                                ("poly", didot_omega_cap(77.3, 319.0, 1071.0, 1312.7, 440, 900, 56),
                                 (0, 0), (1, 1, 0, 0))], 1390)),
-    "ʆ": ("attach", "uni0283", ("x", [(-BIG, -BIG, BIG, -80)],
-                                didot_esh_curl_pieces(217, 478, -80, y_bot=-328, y_top=45, rx_left=260,
-                                                      x_exit_dx=200, y_exit=-330, hair=64, t_left=145, t_exit=130), 880)),
+    "ʆ": ("attach", "uni0283", Stroke("uni0283", -60, didot_esh_curl_stroke(y_join=-80, **ESH_CURL["Bold"]), pick=0, frame="x")),
+    # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
+    **{ch: ("attach", base, Stroke(base, 450, didot_foot_curl_stroke(
+        foot=foot, **foot_curl("Bold", ch)),
+        pick=-1 if base in "dn" else 0, frame="x"))
+       for ch, base, foot in (("ȡ", "d", 0), ("ȴ", "l", 160), ("ȵ", "n", 160), ("ȶ", "t", 10))},
     "ʓ": ("attach", "uni0292", ("x", [(-BIG, -450, 610, 120)],
                                 [("curl", {"at": ("pt", 610, -396, 86), "dir": 180, "turn": "cw",
                                            "r": (185, 150), "sweep": 185, "ball": 0, "t": (148, 64)},
@@ -575,20 +581,14 @@ BOLD_RECIPES = {
     "ʤ": ("attach", "d", ("x", [(1014, -BIG, BIG, 100)],
                           [("uni0292", (-BIG, -BIG, BIG, BIG), (240, 0), (1, 1, 960, 0))], 960 + 913)),
     "ʥ": ("attach", "d", ("x", [(1014, -BIG, BIG, 100)],
-                          [("uni0291", (-BIG, -BIG, BIG, BIG), (68, 0), (1, 1, 980, 0))], 980 + 844)),
+                          [("uni0291", (-BIG, -BIG, BIG, BIG), (68, 0), (1, 1, 896, 0))], 896 + 988)),
     "ʦ": ("attach", "t", ("x", [(660, -BIG, BIG, 300)],
                           [("s", (-BIG, -BIG, BIG, BIG), (94, 0), (1, 1, 645, 0))], 645 + 765)),
     "ʧ": ("attach", "t", ("x", [],
                           [("uni0283", (-BIG, -BIG, BIG, BIG), (217, 0), (1, 1, 660, 0)),
                            ("rect", (570, 830, 700, 884), (0, 0), (1, 1, 0, 0))], 660 + 574)),
     "ʨ": ("attach", "t", ("x", [],
-                          [("c", (-BIG, -BIG, 580, BIG), (55, 0), (1, 1, 670, 0)),
-                           ("c", (575, 400, BIG, BIG), (55, 0), (1, 1, 670, 0)),
-                           ("curl", {"at": ("pt", 670 + 670 - 55, 10, 60), "dir": 0, "turn": "ccw",
-                                     "r": (160, 150), "sweep": 270, "ball": 60, "t": (150, 60), "lead": 35},
-                            (0, 0), (1, 1, 0, 0)),
-                           ("line", ((670 + 510 - 55, 200), (670 + 510 - 55, -330), 150),
-                            (0, 0), (1, 1, 0, 0))], 670 + 852)),
+                          [("uni0255", (-BIG, -BIG, BIG, BIG), (55, 0), (1, 1, 670, 0))], 670 + 852)),
     "ʩ": ("attach", "f", ("x", [(456, -BIG, BIG, 100)],
                           [("eng", (-BIG, -BIG, BIG, BIG), (194, 0), (1, 1, 780, 0)),
                            ("rect", (580, 830, 800, 884), (0, 0), (1, 1, 0, 0))], 780 + 952)),
@@ -645,11 +645,6 @@ BOLD_STRAIGHT_HOOK = {"Ɓ": 1100, "Ɗ": 1100, "Ƥ": 1100, "Ɦ": 1100}
 # set on the line, the join smooth (make_bold.smooth_hook_join).
 BOLD_HOOK_JOIN = ("ƙ", "ɓ", "ɗ", "ɦ")
 
-# ɕ ʑ: the loop's counter has a straight chord, 5 degrees off the vertical,
-# between the ring's end and its inner arc (a kink of 5.3 degrees at the
-# end): made one curve (make_bold.round_loop_chord).
-BOLD_LOOP_CHORD = ("ɕ", "ʑ", "𝼏")
-
 # Reviewed weight-aware choices: the rounder emboldening can lighten or
 # dent a body, and a local contour repair must not switch its construction.
 BOLD_BY_WEIGHT = {}  # Ɛ's entries here and below retired 2026-12-06 (Ɛ redrawn in the Regular)
@@ -691,7 +686,8 @@ BOLD_FIGURE_CUT = 28
 # straight letters than in bold text faces; г and є tight on the right, т on
 # the left (measured, scripts/quality/pairs.py and colour.py); ж, emboldened
 # into its neighbours, tight on both sides (greek_pairs.py --script cyrillic)
-BOLD_SIDEBEARINGS = {"t": (0, -40), "uni0433": (0, 34), "uni0454": (0, 30), "uni0442": (26, 0),  # t; г є т
+BOLD_SIDEBEARINGS = {"u1DF0C": (90, 0),  # 𝼌: room for its round loop (2026-12-22)
+                     "t": (0, -40), "uni0433": (0, 34), "uni0454": (0, 30), "uni0442": (26, 0),  # t; г є т
                      "uni0436": (40, 40), "uni0436.loclBGR": (40, 40), "uni0497": (40, 40),  # ж, Bulgarian ж, җ
                      # Greek sides that stood tight against the Greek references in
                      # most of their pairs, as the Bold's Latin sets them (greek_pairs.py)

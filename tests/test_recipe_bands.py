@@ -319,9 +319,9 @@ def test_top_hook_on_its_stem(italic, bold_italic, style, ch):
 # this far right of both letters' left edge at 450. Copied, the Italic's
 # ʐ began 138 thick on z's 117 (z's width taken unscaled), its turn's
 # inner edge 21 under z's, a nub at the corner; the Bold Italic's ɕ loop
-# 7 under c's. ʑ's start lies under its tail; the Bold Italic's ʐ is drawn.
-CURLS = {("Italic", "ɕ"): ("c", 420), ("Italic", "ʐ"): ("z", 240), ("Italic", "ʂ"): ("s", 140),
-         ("BoldItalic", "ɕ"): ("c", 460), ("BoldItalic", "ʂ"): ("s", 220)}
+# 7 under c's (its ring since 2026-12-22: measured left of the tail). ʑ's start lies under its tail; the Bold Italic's ʐ is drawn.
+CURLS = {("Italic", "ɕ"): ("c", 330), ("Italic", "ʐ"): ("z", 240), ("Italic", "ʂ"): ("s", 140),
+         ("BoldItalic", "ɕ"): ("c", 250), ("BoldItalic", "ʂ"): ("s", 220)}
 
 
 @pytest.mark.parametrize("style,ch", sorted(CURLS))

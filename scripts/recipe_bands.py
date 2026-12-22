@@ -754,16 +754,18 @@ def didot_fishhook_top(l, r, y_bot, y_top, sx=0.80, bold=False, overlap=40):
 
 def didot_esh_curl_pieces(l, r, y_join, y_bot=-328, y_top=40, rx_left=240,
                           x_exit_dx=175, y_exit=-330, hair=54, t_left=110,
-                          t_exit=96, overlap=60):
+                          t_exit=96, overlap=60, x_low=0.48, x_high=None, lean=0):
     """Smooth Didot bottom loop + crossing tail for ʆ (U+0286): leaves stem
     [l, r] vertically at y_join with exact stem width (0 step), tapers around
-    an open loop and crosses back through the stem into a tapered exit tail."""
+    an open loop and crosses back through the stem into a tapered exit tail. x_low, x_high: the
+    loop's lowest and highest points, as shares of rx_left; lean: the tail's
+    run outward per unit down at its end (0: upright)."""
     k = 0.5523
-    x_bot = round(l - rx_left * 0.48, 1)
+    x_bot = round(l - rx_left * x_low, 1)
     x_lo = round(l - rx_left, 1)
     x_li = round(x_lo + t_left, 1)
     ym = round((y_bot + y_top) / 2, 1)
-    x_top = round((x_lo + r) / 2 - 10, 1)
+    x_top = round((x_lo + r) / 2 - 10 if x_high is None else l - rx_left * x_high, 1)
     ry_b = y_join - y_bot
     ry_bi = y_join - (y_bot + hair)
     ry_lo_b = ym - y_bot
@@ -808,16 +810,105 @@ def didot_esh_curl_pieces(l, r, y_join, y_bot=-328, y_top=40, rx_left=240,
         (round(x_top - 4, 1), round(y_top, 1)),
         (x_top, round(y_top, 1)),
         ((round(x_top + k * dx_o, 1), round(y_top, 1)),
-         (x_ex_o, round(y_exit + k * dy_o, 1)),
+         (round(x_ex_o - lean * k * dy_o, 1), round(y_exit + k * dy_o, 1)),
          (x_ex_o, round(y_exit, 1))),
         (x_ex_i, round(y_exit, 1)),
-        ((x_ex_i, round(y_exit + k * dy_i, 1)),
+        ((round(x_ex_i - lean * k * dy_i, 1), round(y_exit + k * dy_i, 1)),
          (round(x_top + k * dx_i, 1), round(y_top - hair, 1)),
          (x_top, round(y_top - hair, 1))),
         (round(x_top - 4, 1), round(y_top - hair, 1)),
     ]
     return [("poly", p_loop, (0, 0), (1, 1, 0, 0)),
             ("poly", p_exit, (0, 0), (1, 1, 0, 0))]
+
+
+# ʆ's loop and tail, 𝼌's too (2026-12-22: the loop round, the tail swung
+# out, as ȡ ȴ ȵ ȶ's; the designer)
+ESH_CURL = {
+    "Regular": {"y_bot": -345, "y_top": 45, "rx_left": 310, "x_exit_dx": 200, "y_exit": -345, "hair": 52,
+                "t_left": 86, "t_exit": 100, "x_low": 0.32, "x_high": 0.32, "lean": 0.5},
+    "Italic": {"y_bot": -325, "y_top": 40, "rx_left": 290, "x_exit_dx": 290, "y_exit": -325, "hair": 52,
+               "t_left": 82, "t_exit": 94, "x_low": 0.32, "x_high": 0.32, "lean": 0.75},
+    "Bold": {"y_bot": -350, "y_top": 66, "rx_left": 350, "x_exit_dx": 215, "y_exit": -350, "hair": 62,
+             "t_left": 125, "t_exit": 136, "x_low": 0.3, "x_high": 0.3, "lean": 0.5},
+    "BoldItalic": {"y_bot": -330, "y_top": 62, "rx_left": 325, "x_exit_dx": 305, "y_exit": -330, "hair": 62,
+                   "t_left": 118, "t_exit": 126, "x_low": 0.3, "x_high": 0.3, "lean": 0.75},
+}
+# ȡ ȴ ȵ ȶ: the same curl on the other side, smaller and standing on the
+# baseline, its tail too: only a letter that descends anyway has its curl
+# below the line (the designer, 2026-12-22); in the italics the slant
+# already swings the tail out
+FOOT_CURL = {
+    "Regular": {"y_join": 174, "y_bot": -16, "y_top": 300, "rx_left": 265, "x_exit_dx": 170, "y_exit": 0, "hair": 48,
+                "t_left": 80, "t_exit": 90, "x_low": 0.32, "x_high": 0.32, "lean": 0.5},
+    "Italic": {"y_join": 160, "y_bot": -15, "y_top": 290, "rx_left": 250, "x_exit_dx": 125, "y_exit": 0, "hair": 50,
+               "t_left": 76, "t_exit": 86, "x_low": 0.32, "x_high": 0.32, "lean": 0.23},
+    "Bold": {"y_join": 190, "y_bot": -16, "y_top": 330, "rx_left": 310, "x_exit_dx": 175, "y_exit": 0, "hair": 60,
+             "t_left": 118, "t_exit": 125, "x_low": 0.3, "x_high": 0.3, "lean": 0.5},
+    "BoldItalic": {"y_join": 130, "y_bot": -15, "y_top": 318, "rx_left": 290, "x_exit_dx": 130, "y_exit": 0, "hair": 60,
+                   "t_left": 110, "t_exit": 118, "x_low": 0.3, "x_high": 0.3, "lean": 0.23},
+}
+
+
+def foot_curl(style, ch):
+    """FOOT_CURL's numbers for ch: ȡ's tail reaches half as far (a third in
+    the Bold Italic), clear of the bowl's underside"""
+    kw = FOOT_CURL[style]
+    return {**kw, "x_exit_dx": kw["x_exit_dx"] * (0.3 if style == "BoldItalic" else 0.5)} if ch == "ȡ" else kw
+
+
+def didot_foot_curl_pieces(l, r, y_join, **kw):
+    """ȡ ȴ ȵ ȶ (2026-12-22): ʆ's curl (ESH_CURL) mirrored about the stem
+    [l, r]: the stem runs on down into the loop at its right, the hairline
+    crosses it nearly level and slopes down to the baseline at its left
+    (the designer)."""
+    def mirrored(point):
+        return (round(l + r - point[0], 1), point[1])
+
+    return [(kind, [tuple(map(mirrored, p)) if isinstance(p[0], tuple) else mirrored(p) for p in points], *rest)
+            for kind, points, *rest in didot_esh_curl_pieces(l, r, y_join, **kw)]
+
+
+def didot_foot_curl_stroke(y_cut=300, foot=10, side=45, y_left=None, **kw):
+    """Stroke callback wrapping didot_foot_curl_pieces: the base's foot cut
+    away under y_cut from `foot` left of the stem on, and the tip of its
+    exit stroke; the stem [l, r] run straight down from there; `side` the
+    white right of the loop. y_left (with at2): the italics' n, whose leg
+    leans: its left edge stands upright higher up than its right."""
+    def _build(l, r, *more):
+        if y_left is not None:
+            l = more[0]
+        cuts = [(l - foot, -BIG, BIG, y_cut), (r + 60, -BIG, BIG, 400)]
+        return (cuts, didot_foot_curl_pieces(l, r, overlap=(y_left or y_cut) - kw["y_join"], **kw),
+                round(r + kw["rx_left"] + side))
+    return _build
+
+
+def didot_ring_curl_pieces(x0, lo, hi, x_tail, w_tail, x_right, y_top, y_side, y_exit, hair, t, over=20):
+    """ɕ ʑ (2026-12-22): the base's bottom stroke (lo to hi at x0, level
+    there) run on as one stroke: along its underside, round an even ring and
+    straight down into the tail [x_tail, x_tail + w_tail], every node on an
+    extreme, so that no corner is left at the curl (the designer). t: the
+    ring's right side, hair: its top; its bottom as thick as the base's
+    stroke. over: how far it runs back into the base."""
+    k = 0.5523
+    xi, xr = x_tail + w_tail, x_right - t  # the counter's sides
+    xm, ym = round((xi + xr) / 2, 1), round((lo + y_top) / 2, 1)
+    even = hi - lo <= 1.3 * hair  # (else it thins into the ring: z's in the italics)
+    bot, top = hi if even else lo + hair, y_top - hair
+
+    def quarter(x0, y0, x1, y1, level):
+        """an ellipse's quarter from (x0, y0) to (x1, y1), level or upright at its start"""
+        a, b = ((x0 + k * (x1 - x0), y0), (x1, y1 - k * (y1 - y0))) if level else (
+            (x0, y0 + k * (y1 - y0)), (x1 - k * (x1 - x0), y1))
+        return tuple((round(u, 1), round(v, 1)) for u, v in (a, b, (x1, y1)))
+
+    back = (x0, hi) if even else ((round((xm + x0) / 2, 1), bot), (round((xm + x0) / 2, 1), hi), (x0, hi))
+    ring = [(x0 - over, lo), (xm, lo), quarter(xm, lo, x_right, ym, True), quarter(x_right, ym, xm, y_top, False),
+            (xm, top), quarter(xm, top, xr, ym, True), quarter(xr, ym, xm, bot, False), back, (x0 - over, hi)]
+    tail = [(xm, y_top), quarter(xm, y_top, x_tail, y_side, True), (x_tail, y_exit), (xi, y_exit),
+            (xi, y_side), quarter(xi, y_side, xm, top, False)]
+    return [("poly", ring, (0, 0), (1, 1, 0, 0)), ("poly", tail, (0, 0), (1, 1, 0, 0))]
 
 
 def didot_esh_curl_stroke(y_join=80, **kw):
@@ -1804,6 +1895,34 @@ def didot_s_cross_curl_pieces(x_att, y_bot, y_bot_in, x_lo, y_top, x_exit_out,
     return [("poly", poly_curl, (0, 0), (1, 1, 0, 0))]
 
 
+def ring_curl(base, tail, w_tail, right, y_top, y_side, y_exit, hair, t, cuts, at=0):
+    """ɕ ʑ's band: didot_ring_curl_pieces on the base's bottom stroke where
+    it is level, at its lowest node (the rightmost; `at` right of it), and
+    everything counted from there: tail, right, cuts (x, height); on a base
+    lower than c (ʗ) the heights go down with it."""
+    def _measure(up):
+        import derive
+
+        nodes = [p for c in up[base].contours for p in c.points if p.type]
+        low = min(p.y for p in nodes)
+        x0 = round(max(p.x for p in nodes if p.y <= low + 2) + at, 1)
+        dy = 0
+        if base != "c" and base != "z":
+            dy = low - min(p.y for c in up["c"].contours for p in c.points if p.type)
+        lo, hi = (round(v, 1) for v in derive.vertical_runs(up, base, x0)[0])
+        return ("x", [(x0 + dx, -BIG, BIG, y + dy) for dx, y in cuts],
+                didot_ring_curl_pieces(x0, lo, hi, x0 + tail, w_tail, x0 + right,
+                                       y_top + dy, y_side + dy, y_exit + dy, hair, t, over=2))
+    return AttachBand(_measure)
+
+
+def c_curl(style, base="c"):
+    """ɕ's ring on c, 𝼏's on ʗ"""
+    return {"Italic": ring_curl(base, 30, 92, 334, 300, 150, -200, 48, 76, [(0, 400)]),
+            "Bold": ring_curl(base, -143, 150, 337, 370, 180, -330, 60, 125, [(0, 400)], at=31),
+            "BoldItalic": ring_curl(base, -39, 158, 364, 345, 170, -200, 58, 112, [(0, 400)])}[style]
+
+
 @dataclass(frozen=True)
 class AttachBand:
     """Generic callable attach band: invokes `fn(up)` to measure live bases in
@@ -1989,19 +2108,8 @@ def _esh_double_bar_curl(wt, up):
     l_bar, r_bar = derive.stems_at(up, "uni0283", 450)[0]
     y_join = 80 if wt.italic else -80
     l_c, r_c = derive.stems_at(up, "uni0283", y_join)[0]
-    y_bot_c = -310 if wt.italic else -328
-    y_top_c = (35 if wt.bold else 30) if wt.italic else 45
-    rx_l = (225 if wt.bold else 205) if wt.italic else 260
-    ex_dx = (285 if wt.bold else 265) if wt.italic else 200
-    y_exit = -315 if wt.italic else -330
-    hair_c = 62 if (wt.bold and wt.italic) else 64 if wt.bold else 52
-    tl = 135 if (wt.bold and wt.italic) else 145 if wt.bold else 102
-    te = 120 if (wt.bold and wt.italic) else 130 if wt.bold else 90
     w = 923 if (wt.bold and wt.italic) else 842 if wt.bold else 790
-    pieces = (didot_smooth_curl_pieces(l_c, r_c, y_join, y_bot=y_bot_c,
-                                       y_top=y_top_c, rx_left=rx_l,
-                                       x_exit_dx=ex_dx, y_exit=y_exit,
-                                       hair=hair_c, t_left=tl, t_exit=te)
+    pieces = (didot_esh_curl_pieces(l_c, r_c, y_join, **ESH_CURL["Bold" * wt.bold + "Italic" * wt.italic])
               + didot_double_bar_pieces(l_bar, r_bar, 350, 560, over=wt.bar_over, t=wt.bar_t))
     return ("x", [(-BIG, -BIG, BIG, y_join)], pieces, w)
 
@@ -2049,45 +2157,6 @@ def _inv_glottal_curl(wt, up):
                                 x_exit_out=round(x_right + (55 if wt.bold else 40), 1),
                                 y_top=y_top_c, y_exit=-30, t_left=tl,
                                 t_hair=th, t_exit=te))
-
-
-def _stretched_c_curl(wt, up):
-    bb_c = up["c"].getBounds(up)
-    bb_sc = up["uni0297"].getBounds(up)
-    dy = round(bb_sc.yMin - bb_c.yMin, 1)
-    if wt.italic and wt.bold:
-        # Align vertical exit tail at x_att - 155 (matching BI ɕ's loop_c:
-        # 600 - 445 = 155) so the inner loop counter is smooth and open
-        x_att = round(bb_sc.xMin + (bb_sc.xMax - bb_sc.xMin) * 0.68, 1)
-        yc, _ = _vrun_mid(up, "uni0297", x_att)
-        return ("x", [(round(x_att - 45, 1), -BIG, BIG, round(dy + 380, 1))], [
-            ("curl", {"at": ("pt", x_att, yc, 60), "dir": 10, "turn": "ccw",
-                      "r": (150, 150), "sweep": 270, "ball": 55, "t": (155, 60), "lead": 35},
-             (0, 0), (1, 1, 0, 0)),
-            ("line", ((round(x_att - 155, 1), round(dy + 180, 1)),
-                      (round(x_att - 155, 1), round(bb_sc.yMin - 210, 1)), 155),
-             (0, 0), (1, 1, 0, 0)),
-        ])
-    if wt.italic:
-        x_att = round(bb_sc.xMin + (bb_sc.xMax - bb_sc.xMin) * 0.68, 1)
-        yc, _ = _vrun_mid(up, "uni0297", x_att)
-        return ("x", [(round(x_att + 5, 1), -BIG, BIG, round(dy + 380, 1))], [
-            ("curl", {"at": ("pt", x_att, yc, 50), "dir": 10, "turn": "ccw",
-                      "r": (100, 130), "sweep": 270, "ball": 36, "t": (90, 50)},
-             (0, 0), (1, 1, 0, 0)),
-            ("line", ((round(x_att - 117, 1), round(dy + 150, 1)),
-                      (round(x_att - 117, 1), round(bb_sc.yMin - 205, 1)), 90),
-             (0, 0), (1, 1, 0, 0)),
-        ])
-    # Bold upright: exact match to Bold ɕ, with tail starting at loop's
-    # vertical center (dy + 160) so the center-right stem stays dead-straight
-    return ("x", [(585, -BIG, BIG, round(dy + 400, 1))], [
-        ("curl", {"at": ("pt", 670, round(10 + dy, 1), 60), "dir": 0, "turn": "ccw",
-                  "r": (160, 150), "sweep": 270, "ball": 60, "t": (150, 60), "lead": 35},
-         (0, 0), (1, 1, 0, 0)),
-        ("line", ((510, round(160 + dy, 1)), (510, round(bb_sc.yMin - 220, 1)), 150),
-         (0, 0), (1, 1, 0, 0)),
-    ])
 
 
 def _l_fishhook(wt, up):
@@ -2334,7 +2403,7 @@ def latin_ext_g_recipes(bold=False, italic=False):
         "𝼌": ("attach", "uni0283", AttachBand(partial(_esh_double_bar_curl, wt))),
         "𝼍": ("attach", "uni0287", AttachBand(partial(_turned_t_curl, wt))),
         "𝼎": ("attach", "uni0296", AttachBand(partial(_inv_glottal_curl, wt))),
-        "𝼏": ("attach", "uni0297", AttachBand(partial(_stretched_c_curl, wt))),
+        "𝼏": ("attach", "uni0297", c_curl("Bold" * bold + "Italic" * italic, "uni0297")),
         "𝼞": ("attach", "s", AttachBand(partial(_s_curl, wt))),
         "𝼑": ("attach", "l", AttachBand(partial(_l_fishhook, wt))),
         "𝼅": ("attach", "uni026E", AttachBand(_ezh_compound_retroflex(wt, "uni026E", 0))),

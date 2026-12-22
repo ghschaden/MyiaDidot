@@ -126,7 +126,7 @@ u1DF0B extremes 2                # Phase 11 Latin Extended-G (29 glyphs, approve
 u1DF0C extremes 1                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1.8x at 825,1512 r 390|223
 u1DF0D extremes 1                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 13.9x at 9,-263 r 2|34
 u1DF0E extremes 1                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 22.6x at 249,240 r 739|33
-u1DF0F extremes 1                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2.4x at 667,787 r 76|32
+u1DF0F extremes 2                # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 2.4x at 667,787 r 76|32 ; 1.6x at 559,-102 r 296|180
 u1DF12 extremes 1                # Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 2.7x at 1860,-362 r 129|47
 u1DF13 extremes 1                # Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 2.5x at 217,-361 r 123|49
 u1DF14 extremes 2                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 3.2x at 432,-397 r 52|16 ; 2.5x at 1112,-362 r 123|49
@@ -162,14 +162,18 @@ uni01BB extremes 4               # Phase 11 Ƶ ƶ ƻ Ƨ ƨ (2026-12-21, proofs/2
 uni01E4 extremes 1               # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 22.2x at 1446,1313 r 258|12
 uni01E5 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1.7x at 150,-388 r 97|58
 uni01E5.sc extremes 3            # BI small caps gain 0.8 (TODO 3a): 7.5x at 737,1060 r 510|68 ; 5.7x at 1110,945 r 5|27 ; 2.2x at 504,-20 r 290|635
+uni0221 extremes 1               # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 3.7x at 901,-15 r 251|921
 uni0222 extremes 1               # 2026-12-20 Ȣ ȣ ȣ.sc: inherited from the 8s (Bold eight 1.7x at the same points) or of the kind accepted as not seen (2026-12-10, bi-extremes-g2-trial); new letters, approved form (p11-ou-four-styles-s
 uni0223 extremes 1               # 2026-12-20 Ȣ ȣ ȣ.sc: inherited from the 8s (Bold eight 1.7x at the same points) or of the kind accepted as not seen (2026-12-10, bi-extremes-g2-trial); new letters, approved form (p11-ou-four-styles-s
+uni0234 extremes 2               # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 5.9x at 404,258 r 81|480 ; 3.2x at 330,-15 r 251|801
+uni0235 extremes 2               # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 5.3x at 1014,258 r 81|432 ; 2.9x at 940,-15 r 251|738
+uni0236 extremes 2               # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 5.9x at 404,258 r 81|480 ; 3.2x at 330,-15 r 251|801
 uni023B extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 129,496 r 1122|685
 uni0247 extremes 1               # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 2.7x at 629,829 r 46|123
 uni0250 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 449,-16 r 368|756
 uni0253 extremes 2               # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 2.1x at
 uni0253.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 8.9x at 289,1022 r 6|57 ; now 20.3x at 278,1022 r 3|54, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
-uni0255 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.4x at 657,787 r 76|32
+uni0255 extremes 2               # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 2.4x at 670,787 r 76|32 ; 1.7x at 684,345 r 296|176
 uni0256 extremes 1               # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 2.6x at 786,-350 r 76|198
 uni0257 extremes 1               # 2026-12-13 ƥ ɓ ɗ retroflex top hook, b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 1.9x at 1355,1512 r 466|245
 uni0257.sc extremes 1            # 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 15.1x at 279,1022 r 4|54 (8.9x before; the 2.7x gone)
@@ -199,7 +203,7 @@ uni0282 extremes 1               # 2026-12-10 Bold Italic lowercase redrawn onto
 uni0283 extremes 2               # 2026-12-11 Italic & Bold Italic f / f-ligatures upper-stem alignment (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf): 2.4x at -219,-398 r 119|50 ; 1.8x at 819,1512 r 390|223
 uni0284 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 935,1178 r 65|109
 uni0285 extremes 1               # p11-ipa-extensions: 1.8x at 436,884 r 223|390
-uni0286 extremes 2               # p11-ipa-extensions: 4.6x at -31,-310 r 368|80 ; 1.8x at 968,1512 r 390|223
+uni0286 extremes 1               # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 1.8x at 1062,1512 r 390|223
 uni0288 extremes 1               # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 2.6x at 209,-350 r 76|198
 uni0288.sc extremes 1            # BI small caps gain 0.8 (TODO 3a): 2.7x at 518,-314 r 60|163
 uni028A extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.9x at 994,418 r 144|410
@@ -212,9 +216,9 @@ uni029B extremes 2               # 3a (2026-12-14): the lighter Bold Italic c.sc
 uni029E extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.9x at 307,200 r 48|17
 uni02A1 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 252,1109 r 101|203
 uni02A3 extremes 1               # p11-ipa-extensions: 3.5x at 1492,629 r 631|182
-uni02A5 extremes 1               # p11-ipa-extensions: 3.5x at 1492,629 r 631|182
 uni02A6 extremes 3               # p11-ipa-extensions: 25.4x at 1062,723 r 8|192 ; 2.0x at 947,884 r 382|192 ; 1.7x at 588,594 r 150|259
 uni02A7 extremes 2               # p11-ipa-extensions: 2.2x at 119,-398 r 119|53 ; 1.8x at 1156,1512 r 414|227
+uni02A8 extremes 2               # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 2.4x at 1044,787 r 76|32 ; 1.7x at 1058,345 r 296|176
 uni02A9 extremes 2               # p11-ipa-extensions: 3.6x at 790,-397 r 55|15 ; 2.5x at -222,-397 r 141|57
 uni02AA extremes 4               # p11-ipa-extensions: 30.8x at 1053,723 r 6|197 ; 2.0x at 938,884 r 382|192 ; 1.7x at 579,594 r 147|257 ; 1.7x at 755,696 r 187|314
 uni02AB extremes 1               # p11-ipa-extensions: 3.3x at 931,629 r 609|185
@@ -361,6 +365,7 @@ uni1D99 extremes 1               # baseline: 2.6x at 1101,-368 r 73|189
 uni1D9A extremes 1               # baseline: 2.6x at 114,-836 r 73|189
 uni1D9B extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2.2x at 473,5
 uni1D9C extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2.2x at 539,1
+uni1D9D extremes 1               # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 2.2x at 539,1101 r 39|18
 uni1D9E extremes 3               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 13.3x at 765,
 uni1DA9 extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 4.5x at 273,3
 uni1DAA extremes 1               # phase 11 palatal hooks (2026-12-18): 6.0x at 238,443 r 61|10
@@ -374,6 +379,7 @@ uni1DB6 extremes 2               # Phase 11 cap modifiers, extIPA, turned k; Bol
 uni1DB7 extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 35.2x at 576,918 r 164|5766
 uni1DBB extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.3x at 434,633 r 281|124
 uni1DBC extremes 2               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 4.0x at 561,2
+uni1DBD extremes 1               # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 5.7x at 257,723 r 9|54
 uni1DBF extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 12.1x at 641,1273 r 219|18 ; 1.8x at 601,1389 r 2|3
 uni1FC0 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.5x at 568,1300 r 45|204 ; 4.4x at 978,1146 r 46|204
 uni1FCD extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.0x at 442,1286 r 180|45

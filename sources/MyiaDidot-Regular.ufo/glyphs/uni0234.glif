@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni0234" format="2">
+	<unicode hex="0234"/>
+	<advance width="654"/>
+	<outline>
+		<contour>
+			<point x="453" y="300" type="line" smooth="yes"/>
+			<point x="550" y="298"/>
+			<point x="629" y="228"/>
+			<point x="629" y="142" type="curve" smooth="yes"/>
+			<point x="629" y="55"/>
+			<point x="548" y="-16"/>
+			<point x="449" y="-16" type="curve" smooth="yes"/>
+			<point x="327" y="-16"/>
+			<point x="226" y="50"/>
+			<point x="204" y="138" type="curve"/>
+			<point x="172" y="98"/>
+			<point x="145" y="51"/>
+			<point x="120" y="0" type="curve"/>
+			<point x="30" y="0" type="line"/>
+			<point x="75" y="90"/>
+			<point x="126" y="170"/>
+			<point x="200" y="225" type="curve"/>
+			<point x="200" y="1448" type="line"/>
+			<point x="58" y="1448" type="line"/>
+			<point x="58" y="1496" type="line"/>
+			<point x="364" y="1496" type="line"/>
+			<point x="364" y="293" type="line"/>
+			<point x="389" y="297"/>
+			<point x="415" y="300"/>
+			<point x="443" y="300" type="curve" smooth="yes"/>
+		</contour>
+		<contour>
+			<point x="364" y="242" type="curve"/>
+			<point x="364" y="174" type="line" smooth="yes"/>
+			<point x="364" y="96"/>
+			<point x="402" y="32"/>
+			<point x="449" y="32" type="curve" smooth="yes"/>
+			<point x="504" y="32"/>
+			<point x="549" y="81"/>
+			<point x="549" y="142" type="curve" smooth="yes"/>
+			<point x="549" y="203"/>
+			<point x="504" y="252"/>
+			<point x="449" y="252" type="curve" smooth="yes"/>
+			<point x="418" y="252"/>
+			<point x="390" y="249"/>
+		</contour>
+	</outline>
+	<anchor name="DotBelow" x="284" y="-20"/>
+	<anchor name="Bottom" x="284" y="0"/>
+	<anchor name="Dotaccent" x="260" y="1520"/>
+	<anchor name="Grave" x="260" y="1480"/>
+	<anchor name="Top" x="260" y="1500"/>
+	<anchor name="Acute" x="260" y="1480"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.builtFrom</key>
+			<dict>
+				<key>l</key>
+				<string>6a5792cebde0</string>
+			</dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+		</dict>
+	</lib>
+</glyph>

@@ -14,6 +14,7 @@ from functools import partial
 from data_regular import BIG, lari, topbar_beak
 from italic_geometry import SLANT
 from recipe_bands import (
+    ESH_CURL,
     Graft,
     Lezh,
     Lines,
@@ -21,11 +22,14 @@ from recipe_bands import (
     Stroke,
     Tail,
     Twice,
+    c_curl,
     didot_esh_curl_stroke,
     didot_fishhook_top,
+    didot_foot_curl_stroke,
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    foot_curl,
     latin_ext_g_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
@@ -33,6 +37,7 @@ from recipe_bands import (
     palatal_tail_stroke,
     retroflex_tail,
     retroflex_tail_stroke,
+    ring_curl,
     spacing_mod_geometric,
     spacing_mod_mark_recipes,
 )
@@ -119,7 +124,7 @@ NO_TRANSPLANT = {"ⱨ", "ⱪ", "ⱬ", "ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", 
                  "₾", "Ƀ", "ƀ", "ƀ.sc", "Ð", "Ħ", "Ŧ", "ħ", "đ",
                  "ᶐ", "ᶑ", "ᶒ", "ᶓ", "ᶔ", "ᶕ", "ᶖ", "ᶗ", "ᶘ", "ᶙ", "ᶚ",
                  "ƫ", "ᶀ", "ᶁ", "ᶂ", "ᶃ", "ᶄ", "ᶅ", "ᶆ", "ᶇ", "ᶈ", "ᶉ", "ᶊ", "ᶋ", "ᶌ", "ᶍ", "ᶎ", "Ᶎ", "ᶎ.sc",
-                 "ʠ", "ɼ", "ɿ", "ʅ", "ʗ", "ɷ", "ʆ", "ʓ", "ʮ", "ʯ", "ʬ", "ʭ",
+                 "ʠ", "ɼ", "ɿ", "ʅ", "ʗ", "ɷ", "ʆ", "ʓ", "ȡ", "ȴ", "ȵ", "ȶ", "ʮ", "ʯ", "ʬ", "ʭ",
                  "ʣ", "ʤ", "ʥ", "ʦ", "ʧ", "ʨ", "ʩ", "ʪ", "ʫ", "ᵫ", "ᵺ",
                  "ʾ", "ʿ", "˂", "˃", "˄", "˅", "ˍ", "ˎ", "ˏ", "˒", "˓", "˔", "˕", "˖", "˟",
                  "˪", "˫", "ˬ", "˭", "˯", "˰", "˱", "˲", "˴", "˵", "˶", "˷", "˸", "˹", "˺", "˻", "˼", "˽", "˾", "˿",
@@ -519,36 +524,10 @@ def hook_w_arm(l, r, l2, r2, t):
                        "r": (160, 150), "sweep": 210, "ball": 75, "t": (w, 52), "lead": 10}, (0, 0), (1, 1, 0, 0))])
 
 
-# Family 7 (2026-12-01): the curls at the baseline of c z s, the base's
-# bottom stroke read upward at the x where the curl leaves it (Stroke's
-# across, pick 0); what is the curl's own (its radii, the loop's
-# hairline, the tail through it) stays a number
-
-def loop_c(l, r, t):
-    """ɕ: c's bottom stroke (read at 550) runs on into a loop from its
-    centre, an upright tail through it (copied: 12 on a stroke of -10..32)"""
-    return ([(560, -10000, 10000, 400)],
-            [("curl", {"at": ("pt", 550, round((l + r) / 2, 1), 50), "dir": 10, "turn": "ccw",
-                       "r": (100, 130), "sweep": 270, "ball": 36, "t": (90, 50)},
-              (0, 0), (1, 1, 0, 0)),
-             ("line", ((433, 150), (433, -200), 90), (0, 0), (1, 1, 0, 0))])
-
-
-def loop_z(l, r, t):
-    """ʑ: z's bottom stroke (read at the cut, 600) run on from its edges,
-    thinning into a small loop at its end, an upright tail down through
-    the loop's left side (copied: -23..106 on a stroke of -15..103, 8
-    below it, inside the tail)"""
-    l, r = round(l, 1), round(r, 1)
-    return ([(600, -10000, 10000, 400)],
-            [("poly", [(560, l), (600, l), ((630, -18), (660, -14), (690, -12)),
-                       (690, 52), ((660, 62), (630, 84), (600, r)), (560, r)],
-              (0, 0), (1, 1, 0, 0)),
-             ("curl", {"at": ("pt", 680, 20, 50), "dir": 3, "turn": "ccw",
-                       "r": (95, 115), "sweep": 270, "ball": 30, "t": (90, 50), "lead": 10},
-              (0, 0), (1, 1, 0, 0)),
-             ("line", ((578, 140), (578, -200), 92), (0, 0), (1, 1, 0, 0))])
-
+# Family 7 (2026-12-01): the hooks at the baseline of z s, the base's
+# bottom stroke read upward at the x where the hook leaves it (Stroke's
+# across, pick 0); what is the hook's own stays a number (ɕ ʑ:
+# recipe_bands.ring_curl)
 
 def hook_z(l, r, t):
     """ʐ: z's bottom stroke (read at the cut, 600) turning down from its
@@ -901,11 +880,11 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                                         [("o", (-BIG, -BIG, 440, BIG), (0, 0), (1, 1, -20, 0))])),
                   # c's bottom stroke runs on into a loop, an upright tail
                   # through it; s's turns down at the left and hooks right
-                  "ɕ": ("attach", "c", Stroke("c", 550, loop_c, across=True, pick=0, frame="x")),
+                  "ɕ": ("attach", "c", c_curl("Italic")),
                   # z's bottom stroke runs on (its rising end cut away), thinning
                   # into a small loop at its end, an upright tail down through
                   # the loop's left side (as the Regular's)
-                  "ʑ": ("attach", "z", Stroke("z", 600, loop_z, across=True, pick=0, frame="x")),
+                  "ʑ": ("attach", "z", ring_curl("z", 81, 92, 375, 295, 150, -200, 48, 76, [(0, 220), (150, 400)])),
                   # z's bottom stroke, where it turns up, turns down instead into a
                   # stem that hooks to the right (as the Regular's and Charis's ʐ),
                   # the stem 110 as tuned (0.85 of the weighted n), run up
@@ -1088,10 +1067,12 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   "ɷ": ("attach", "omega", ("x", [(-BIG, 440, 500, BIG), (900, 440, BIG, BIG), (-BIG, 600, BIG, BIG)],
                                             [("poly", didot_omega_cap(107.8, 255.3, 1132.4, 1281.6, 440, 884, 48),
                                               (0, 0), (1, 1, 0, 0))], 1336)),
-                  "ʆ": ("attach", "uni0283", Stroke("uni0283", 80, didot_esh_curl_stroke(
-                                                    y_join=80, y_bot=-310, y_top=30, rx_left=205,
-                                                    x_exit_dx=265, y_exit=-315, hair=52, t_left=102, t_exit=90),
-                                                    pick=0, frame="x")),
+                  "ʆ": ("attach", "uni0283", Stroke("uni0283", 80, didot_esh_curl_stroke(y_join=80, **ESH_CURL["Italic"]), pick=0, frame="x")),
+                  # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
+                  **{ch: ("attach", base, Stroke(base, y, didot_foot_curl_stroke(
+                      y_cut=y, y_left=yl, foot=0, **foot_curl("Italic", ch)),
+                      pick=-2, at2=yl, frame="x"))
+                     for ch, base, y, yl in (("ȡ", "d", 300, None), ("ȴ", "l", 291, None), ("ȵ", "n", 165, 285), ("ȶ", "t", 299, None))},
                   "ʓ": ("attach", "uni0292", ("x", [(-BIG, -470, 445, 80)],
                                               [("curl", {"at": ("pt", 445, -422, 74), "dir": 180, "turn": "cw",
                                                          "r": (165, 135), "sweep": 185, "ball": 0, "t": (105, 52)},
@@ -1550,9 +1531,13 @@ ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
                        # and tighten ᶃ's excess right bearing
                        "uni1D83": (0, -180), "uni1D8B": (-215, -135),
                        # Phase 11 IPA Extensions (2026-12-18)
-                       "uni027F": (200, 0), "uni0286": (-110, -40), "uni02AD": (0, 140), "uni02AE": (80, 0), "uni02AF": (80, -140),
+                       "uni027F": (200, 0), "uni0286": (-40, -40), "uni02AD": (0, 140), "uni02AE": (80, 0), "uni02AF": (80, -140),
                        # Phase 11 Latin Extended-G (2026-12-19)
-                       "u1DF0B": (-215, -135), "u1DF0C": (-110, -40)}
+                       "u1DF0B": (-215, -135), "u1DF0C": (-40, -40),
+                       # ȡ ȴ ȵ ȶ: the loop as far from what follows as the Regular's (2026-12-22)
+                       "uni0221": (0, 30), "uni0234": (0, 31), "uni0235": (0, -82), "uni0236": (0, 33),
+                       # ɕ ʑ 𝼏: the ring redrawn (2026-12-22), the white after them as before
+                       "uni0255": (0, -57), "uni0291": (0, -66), "u1DF0F": (0, -57)}
 # the low quotes are the high one moved straight down (the Regular's
 # offsets), and the high one is placed for its height, leaning right of its
 # advance: at the baseline they stood right of the comma's place and

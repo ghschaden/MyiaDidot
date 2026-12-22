@@ -10,18 +10,22 @@ modules, italic_geometry and the standard library
 
 
 from recipe_bands import (
+    ESH_CURL,
     didot_c_hook,
     didot_double_bar_pieces,
     didot_esh_curl_pieces,
     didot_feng_trill_pieces,
     didot_fishhook_top,
+    didot_foot_curl_pieces,
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    didot_ring_curl_pieces,
     didot_s_cross_curl_pieces,
     didot_s_curl_pieces,
     didot_smooth_curl_pieces,
     didot_turned_y_belt_pieces,
+    foot_curl,
     modifier_tone_geometric,
     open_eight_pieces,
     palatal_tail,
@@ -454,7 +458,6 @@ RECIPES = [
     ("ᵡ", "superior", "χ", None),
     ("ᶛ", "superior", "ɒ", None),
     ("ᶜ", "superior", "c", None),
-    ("ᶝ", "superior", "ɕ", None),
     ("ᶞ", "superior", "ð", None),
     ("ᶟ", "alias", "ᵌ", None),  # both <super> ɜ
     ("ᶠ", "superior", "f", None),
@@ -480,7 +483,6 @@ RECIPES = [
     ("ᶹ", "superior", "ʋ", None),
     ("ᶺ", "superior", "ʌ", None),
     ("ᶼ", "superior", "ʐ", None),
-    ("ᶽ", "superior", "ʑ", None),
     ("ᶾ", "superior", "ʒ", None),
     ("ꟹ", "superior", "œ", None),
     ("ꭞ", "superior", "ɫ", None),
@@ -557,17 +559,15 @@ RECIPES = [
                             (0, 0), (1, 1, 0, 0))])),
     # ʑ: the bar turns up into a small loop and comes down through itself
     # into an upright tail below the baseline, as in Charis
-    ("ʑ", "attach", "z", ("x", [(700, -BIG, BIG, 500)],
-                          [("curl", {"at": ("pt", 640, 29, 57), "dir": 0, "turn": "ccw", "r": (120, 150),
-                                     "sweep": 270, "ball": 40, "t": (110, 56)}, (0, 0), (1, 1, 0, 0)),
-                           ("line", ((520, 200), (520, -330), 110), (0, 0), (1, 1, 0, 0))], 1000)),
+    ("ʑ", "attach", "z", ("x", [(525, -BIG, BIG, 300), (700, -BIG, BIG, 500)],
+                          didot_ring_curl_pieces(525, 0, 48, 465, 110, 840, 352, 180, -330, 52, 84), 1000)),
     # ɕ: like ʑ, the bottom stroke runs on into a loop and comes down
     # through itself into an upright tail below the baseline, as in Charis
-    ("ɕ", "attach", "c", ("x", [(620, -BIG, BIG, 400)],
-                          [("curl", {"at": ("pt", 600, 18, 56), "dir": 0, "turn": "ccw",
-                                     "r": (120, 150), "sweep": 270, "ball": 40, "t": (110, 56)},
-                            (0, 0), (1, 1, 0, 0)),
-                           ("line", ((480, 200), (480, -330), 110), (0, 0), (1, 1, 0, 0))])),
+    ("ɕ", "attach", "c", ("x", [(556, -BIG, BIG, 400)],
+                          didot_ring_curl_pieces(556, -16, 42, 425, 110, 800, 336, 165, -330, 52, 84))),
+    # after ɕ ʑ: made of each style's own (2026-12-22)
+    ("ᶝ", "superior", "ɕ", None),
+    ("ᶽ", "superior", "ʑ", None),
     # Ƭ: the bar cut where the curl leaves it (cut at 420, the curl from 440
     # had the bar's corner stand 1.6 units under the ring's inner edge, a
     # 30-degree kink once faired: "the right transition uneven")
@@ -1201,8 +1201,17 @@ RECIPES = [
                                ("poly", didot_omega_cap(92.3, 242.9, 1043.1, 1193.7, 440, 900, 48),
                                 (0, 0), (1, 1, 0, 0))], 1286)),
     ("ʆ", "attach", "uni0283", ("x", [(-BIG, -BIG, BIG, -80)],
-                                didot_esh_curl_pieces(247, 411, -80, y_bot=-328, y_top=40, rx_left=240,
-                                                      x_exit_dx=175, y_exit=-330, hair=54, t_left=110, t_exit=96), 800)),
+                                didot_esh_curl_pieces(247, 411, -80, **ESH_CURL["Regular"]), 800)),
+    # ȡ ȴ ȵ ȶ (2026-12-22): ʆ's curl mirrored, standing
+    # on the baseline (the designer), the serif or t's exit cut away
+    *((ch, "attach", base, ("x", cuts, didot_foot_curl_pieces(l, r, overlap=26, **foot_curl("Regular", ch))
+        # the slit between ȡ's bowl and its tail, closed at its top
+        + [("poly", [(716, 105), (746, 105), (780, 200), (752, 200)], (0, 0), (1, 1, 0, 0))] * (ch == "ȡ"), r + 310))
+      for ch, base, l, r, cuts in (
+          ("ȡ", "d", 766, 930, [(766, -BIG, BIG, 200)]),
+          ("ȴ", "l", 220, 384, [(-BIG, -BIG, BIG, 200)]),
+          ("ȵ", "n", 806, 970, [(650, -BIG, BIG, 200)]),
+          ("ȶ", "t", 230, 392, [(-BIG, -BIG, BIG, 200), (392, -BIG, BIG, 500)]))),
     ("ʓ", "attach", "uni0292", ("x", [(-BIG, -450, 580, 120)],
                                 [("curl", {"at": ("pt", 580, -396, 76), "dir": 180, "turn": "cw",
                                            "r": (175, 145), "sweep": 185, "ball": 0, "t": (110, 56)},
@@ -1238,13 +1247,7 @@ RECIPES = [
                           [("uni0283", (-BIG, -BIG, BIG, BIG), (247, 0), (1, 1, 625, 0)),
                            ("rect", (540, 836, 660, 884), (0, 0), (1, 1, 0, 0))], 625 + 504)),
     ("ʨ", "attach", "t", ("x", [],
-                          [("c", (-BIG, -BIG, 595, BIG), (96, 0), (1, 1, 625, 0)),
-                           ("c", (590, 400, BIG, BIG), (96, 0), (1, 1, 625, 0)),
-                           ("curl", {"at": ("pt", 625 + 600 - 96, 18, 56), "dir": 0, "turn": "ccw",
-                                     "r": (120, 150), "sweep": 270, "ball": 40, "t": (110, 56), "lead": 8},
-                            (0, 0), (1, 1, 0, 0)),
-                           ("line", ((625 + 480 - 96, 200), (625 + 480 - 96, -330), 110),
-                            (0, 0), (1, 1, 0, 0))], 625 + 773)),
+                          [("uni0255", (-BIG, -BIG, BIG, BIG), (96, 0), (1, 1, 625, 0))], 625 + 773)),
     ("ʩ", "attach", "f", ("x", [(394, -BIG, BIG, 100)],
                           [("eng", (-BIG, -BIG, BIG, BIG), (226, 0), (1, 1, 730, 0)),
                            ("rect", (540, 836, 750, 884), (0, 0), (1, 1, 0, 0))], 730 + 868)),
@@ -1296,7 +1299,7 @@ RECIPES = [
     ("𝼆", "attach", "ʎ", ("x", [], didot_turned_y_belt_pieces(646.9, 824.8, 484.3, 661.9, bold=False))),
     # Double bars on esh (U+1DF0B-1DF0C)
     ("𝼋", "attach", "uni0283", ("x", [], didot_double_bar_pieces(227, 391, 350, 560, over=168, t=56))),
-    ("𝼌", "attach", "uni0286", ("x", [], didot_double_bar_pieces(227, 391, 350, 560, over=168, t=56))),
+    ("𝼌", "attach", "uni0286", ("x", [], didot_double_bar_pieces(287, 451, 350, 560, over=168, t=56))),
     # Curls: 𝼍 (ʇ), 𝼎 (ʖ), 𝼏 (ʗ), 𝼞 (s with curl)
     ("𝼍", "attach", "uni0287", ("x", [(-BIG, -BIG, BIG, -90)],
                                 didot_smooth_curl_pieces(358, 520, -90, y_bot=-385, y_top=-55, rx_left=225,
@@ -1304,11 +1307,8 @@ RECIPES = [
     ("𝼎", "attach", "uni0296", ("x", [(-BIG, -100, 480, 460)],
                                 didot_s_curl_pieces(480, 3, 61, x_lo=133, x_exit_out=850,
                                                     y_top=290, y_exit=-30, t_left=102, t_hair=52, t_exit=96))),
-    ("𝼏", "attach", "uni0297", ("x", [(600, -BIG, BIG, -196)],
-                                [("curl", {"at": ("pt", 600, -578, 56), "dir": 0, "turn": "ccw",
-                                           "r": (120, 145), "sweep": 270, "ball": 40, "t": (110, 56)},
-                                  (0, 0), (1, 1, 0, 0)),
-                                 ("line", ((480, -400), (480, -830), 110), (0, 0), (1, 1, 0, 0))])),
+    ("𝼏", "attach", "uni0297", ("x", [(556, -BIG, BIG, -196)],
+                                didot_ring_curl_pieces(556, -612, -554, 425, 110, 800, -260, -431, -830, 52, 84))),
     ("𝼞", "attach", "s", ("x", [(-BIG, -100, 408.0, 345.0)],
                           didot_s_cross_curl_pieces(408.0, -16.0, 32.0, 96.0, 315.0, 680.6,
                                                     -45.0, 94.0, 48.0, 66.0, peak_ratio=0.51))),
@@ -1351,7 +1351,7 @@ RECIPES = [
 # ɾ: none since it keeps r's foot slab (2026-11-04; -120 for the cut foot).
 SPACING = {
     "ɗ": (0, -270), "ɖ": (0, -175), "ɭ": (0, -205), "ɳ": (0, -195), "ɻ": (0, -180), "ɠ": (0, -305), "ʐ": (0, -440),
-    "ʈ": (0, -130), "ƭ": (0, -140), "ʄ": (0, -195), "ʝ": (0, -110), "ʑ": (0, -125), "ɕ": (0, -75),
+    "ʈ": (0, -130), "ƭ": (0, -140), "ʄ": (0, -195), "ʝ": (0, -110), "ʑ": (0, -100), "ɕ": (0, -75),
     "ɚ": (0, -110), "ʂ": (-55, 0), "ʃ": (-145, -140), "ʒ": (145, 0), "ƴ": (0, 125),
     "Ɓ": (340, 0), "Ɗ": (340, 0), "Ƥ": (340, 0), "Ɦ": (340, 0), "Ƭ": (-235, 0), "Ƈ": (0, -125), "ƈ.sc": (0, -85), "Ƙ": (0, -105),
     "Ʀ": (0, -85), "Ʋ": (0, -80),
@@ -1369,7 +1369,7 @@ SPACING = {
     # Phase 11 palatal hooks (2026-12-18): tighten ƫ after cutting t's exit tail
     "ƫ": (0, -80), "ᶃ": (0, -50),
     # Phase 11 IPA Extensions (2026-12-18)
-    "ʠ": (0, -250), "ɿ": (290, 0), "ʮ": (100, 0), "ʯ": (0, -140),
+    "ʆ": (60, 0), "ʠ": (0, -250), "ɿ": (290, 0), "ʮ": (100, 0), "ʯ": (0, -140),
     # Phase 11 Latin Extended-G (2026-12-19)
     "𝼈": (0, -120), "𝼚": (0, -255), "𝼝": (0, -60),
 }
