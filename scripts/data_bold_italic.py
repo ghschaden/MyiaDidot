@@ -42,6 +42,7 @@ from recipe_bands import (
     ring_curl,
     spacing_mod_geometric,
     spacing_mod_mark_recipes,
+    swash_cap_recipes,
 )
 
 # the Bold Italic's, from the Italic's lighter stems (data_italic.WEIGHT 10):
@@ -181,6 +182,8 @@ ITALIC_BOLD_REBUILD = {
     "uni1D8E.sc": "ᶎ.sc: phase 11 palatal hook small cap made from Bold Italic's own z.sc",
     # Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22): the tails on the style's own final bases
     **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: its tail on Bold Italic's own final base" for c in ("Ȥ", "ȥ", "ȥ.sc", "ȿ", "ɀ", "Ɋ", "ɋ", "ɋ.sc")},
+    # Ȿ Ɀ Ɱ ƞ Ƞ, small caps ȿ ɀ ɱ ƞ (2026-12-22): on the style's own final bases
+    **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold Italic's own final base" for c in swash_cap_recipes("BoldItalic")},
     # the letters with curl (2026-12-22)
     **{f"uni{ord(c):04X}": f"{c}: the curl on Bold Italic's own final base" for c in "ȡȴȵȶ"},
     **{f"uni{ord(c):04X}": f"{c}: Bold Italic's own ɕ or ʑ, its ring open (2026-12-22)" for c in "ʥʨᶝᶽ"},
@@ -1124,6 +1127,7 @@ ITALIC_BOLD_RECIPES = {
     "ɋ": ("attach", "q", Stroke("q", 20, partial(q_tail, y_cut=50, depth=402, bold=True, rsb=-65), frame="x")),
     "Ɋ": ("hookcap", "q", hooked_q("BoldItalic", "O", 50, -58)),
     "ɋ.sc": ("hookcap", "q", hooked_q("BoldItalic", "o.sc", 50, -59)),
+    **swash_cap_recipes("BoldItalic"),
     # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
     **{ch: ("attach", base, Stroke(base, y, didot_foot_curl_stroke(
         y_cut=y, y_left=yl, foot=0, **foot_curl("BoldItalic", ch)),
@@ -1404,6 +1408,8 @@ ITALIC_SIDEBEARINGS = {
                        # Phase 11 Latin Extended-G (2026-12-19): cancel Italic's uni0283/uni0286 offsets on 𝼋/𝼌
                        "u1DF0B": (215, 135), "u1DF0C": (139, 40),
                        # ȡ ȴ ȵ ȶ (2026-12-22): the loops as far from what follows as the Italic's
+                       # Ȿ ȿ.sc Ƞ ƞ.sc on S's, s.sc's, H's, h.sc's final sides (2026-12-22)
+                       "uni2C7E": (41, 39), "uni023F.sc": (0, 32), "uni0220": (-28, 0), "uni019E.sc": (-13, 0),
                        "uni024A": (41, 0),  # Ɋ as far from what precedes it as O
                        "uni0221": (0, -38), "uni0234": (0, -36), "uni0255": (0, -12), "uni0291": (0, -29), "u1DF0F": (0, -12), "uni0236": (0, -62),
                        # punctuation sidebearings (Phase 8 step 4, 2026-12-12; period (-35, -25) keeps

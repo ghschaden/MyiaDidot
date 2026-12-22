@@ -182,6 +182,7 @@ uni0199.sc kink 1                # designed 2026-12-11 Bold Italic capitals redr
 uni019B stroke 1                 # designed (as its base lambda) 2026-12-11 Bold Italic pre-spacing Batch A (proofs/2026-12/bi-prespacing-batchA-2026-12-11.pdf) and italic vertical composites Option B (proofs/2026-12/italic-vertical-composites-2026-12-11.pdf): lc 2
 uni019C kink 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-29: Ɯ the twin of the Bold Italic's U (ITALIC_BOLD_REBUILD), the copy's bracket a unit under the first's serif where the union joins them; reviewed, taken as is: 1227,1355 1.9 degrees
 uni019D stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 190 against 307 (0.62, lighter)
+uni019E.sc base 1                # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 39% of h.sc kept (attach)
 uni01A5.sc wobble 1              # designed (judged with its family, FONTLOG 2026-12-10) BI small caps gain 0.8 (TODO 3a): 1 against 0: 455,1013 166 degrees
 uni01A8.sc base 1                # candidate Phase 11 Ƶ ƶ ƻ Ƨ ƨ (2026-12-21, proofs/2026-12/p11-latin-stroked-tone-2026-12-21.pdf): as their bases' own entries (Z z.sc slant, S s s.sc two strokes and curvature, z's stub; ƻ measured as
 uni01A8.sc stroke 1              # candidate Phase 11 Ƶ ƶ ƻ Ƨ ƨ (2026-12-21, proofs/2026-12/p11-latin-stroked-tone-2026-12-21.pdf): as their bases' own entries (Z z.sc slant, S s s.sc two strokes and curvature, z's stub; ƻ measured as
@@ -207,6 +208,8 @@ uni01BD.sc zone 2                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21
 uni01C0 stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 217 against 289 (0.75, lighter)
 uni01C1 stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 239 against 289 (0.83, lighter)
 uni01C2 stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 198 against 279 (0.71, lighter)
+uni0220 base 1                   # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 40% of H kept (attach)
+uni0220 stem 1                   # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): at 1076 312 against H's 290
 uni0221 extreme 1                # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 995,318 5 units past
 uni0222 zone 1                   # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
 uni0223 stroke 1                 # candidate Ȣ ȣ ȣ.sc 2026-12-20 (proofs/2026-12/p11-ou-open-balls-2026-12-20.pdf, p11-ou-four-styles-sloped-2026-12-20.pdf, approved by the designer): the figures' weight (8, old-style 8) as approved fo
@@ -224,7 +227,10 @@ uni0235 slant 1                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls 
 uni0236 extreme 1                # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 424,318 5 units past
 uni0237 stroke 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: whole arcs faired in the Bold Italic (fair_arcs); round_smoothly moves both handles: lc 242 against 269 (0.90, lighter)
 uni0237.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040
+uni023F.sc stroke 1              # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): sc 232 against 258 (0.90, lighter)
 uni0240 stroke 1                 # candidate Phase 11 Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22, proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf): lc 164 against 269 (0.61, lighter)
+uni0240.sc slant 1               # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 18.7 degrees, not 15.2
+uni0240.sc stroke 1              # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): sc 284 against 258 (1.10, darker)
 uni0242.sc stroke 1              # designed (judged with its family, FONTLOG 2026-12-10) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 204 against 273 (0.75, lighter)
 uni0245 stroke 1                 # designed (as its base V) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 261 against 292 (0.89, lighter)
 uni0247.sc kink 1                # candidate candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf): 946,899 2.6 degrees
@@ -609,6 +615,7 @@ uni2C73 slant 1                  # designed (judged with its family, FONTLOG 202
 uni2C73.sc stem 1                # designed (judged with its family, FONTLOG 2026-12-10) BI small caps gain 0.8 (TODO 3a): at 256 280 against w.sc's 259
 uni2C73.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040
 uni2C7B smooth 1                 # candidate Phase 11 phonetic ext singles: 724,93 2.1 degrees
+uni2C7F slant 1                  # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 18.6 degrees, not 15.2
 uniA730 smooth 1                 # candidate Phase 11 Uralic small caps: 274,791 2.1 degrees
 uniA731 stroke 1                 # candidate Phase 11 Uralic small caps: lc 207 against 269 (0.77, lighter)
 uniA731 wobble 1                 # candidate Phase 11 Uralic small caps: 1 against 0: 296,747 5 degrees

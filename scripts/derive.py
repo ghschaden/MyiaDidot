@@ -2891,6 +2891,8 @@ def mirrored_anchors(src, dst, width):
 
 
 def build(font, ch, op, source, band, name=None):
+    if callable(band):  # measured on the font's own glyphs (recipe_bands)
+        band = band(font, font, name or glyph_name(ch))
     src = font[source]
     small_cap = variant(ch) == ".sc"
     g = font.newGlyph(name or glyph_name(ch))

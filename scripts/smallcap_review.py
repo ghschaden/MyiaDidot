@@ -129,7 +129,7 @@ def draft_groups(ufo):
                      "lines": "signs", "twin": "parts"}.get(op, "other")
             if op == "attach":
                 # a hook when a piece is the top of f or the tail of ȷ
-                hooked = any(piece[0] in ("f", "uni0237") for piece in band[2])
+                hooked = not callable(band) and any(piece[0] in ("f", "uni0237") for piece in band[2])
                 group = "hook" if hooked else "parts" if ch.isalpha() else "other"
             if unicodedata.category(ch) == "Sc":
                 group = "signs"

@@ -37,6 +37,7 @@ from recipe_bands import (
     retroflex_tail_stroke,
     spacing_mod_geometric,
     spacing_mod_mark_recipes,
+    swash_cap_recipes,
 )
 
 KX = 1.04  # widening, so the counters keep their light
@@ -130,6 +131,8 @@ BOLD_REBUILD = {
     "uni1D8E.sc": "ᶎ.sc: phase 11 palatal hook small cap made from Bold's own z.sc",
     # Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22): the tails on the style's own final bases
     **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: its tail on Bold's own final base" for c in ("Ȥ", "ȥ", "ȥ.sc", "ȿ", "ɀ", "Ɋ", "ɋ", "ɋ.sc")},
+    # Ȿ Ɀ Ɱ ƞ Ƞ, small caps ȿ ɀ ɱ ƞ (2026-12-22): on the style's own final bases
+    **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold's own final base" for c in swash_cap_recipes("Bold")},
     # the letters with curl (2026-12-22)
     **{f"uni{ord(c):04X}": f"{c}: the curl on Bold's own final base" for c in "ȡȴȵȶ"},
     **{f"{"uni" if ord(c) < 0x10000 else "u"}{ord(c):04X}": f"{c}: Bold's own ɕ or ʑ, its ring open (2026-12-22)" for c in "ʥʨᶝ𝼏"},
@@ -560,6 +563,7 @@ BOLD_RECIPES = {
     "ɋ": ("attach", "q", Stroke("q", 20, partial(q_tail, y_cut=48, depth=420, bold=True, rsb=-119), frame="x")),
     "Ɋ": ("hookcap", "q", hooked_q("Bold", "O", 145, -119)),
     "ɋ.sc": ("hookcap", "q", hooked_q("Bold", "o.sc", 100, -119)),
+    **swash_cap_recipes("Bold"),
     # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
     **{ch: ("attach", base, Stroke(base, 450, didot_foot_curl_stroke(
         foot=foot, **foot_curl("Bold", ch)),

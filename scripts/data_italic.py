@@ -43,6 +43,7 @@ from recipe_bands import (
     ring_curl,
     spacing_mod_geometric,
     spacing_mod_mark_recipes,
+    swash_cap_recipes,
 )
 
 KX = 1.98  # across: between the x-height (1.939) and cap-height (2.014) scales
@@ -127,7 +128,7 @@ NO_TRANSPLANT = {"ⱨ", "ⱪ", "ⱬ", "ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", 
                  "₾", "Ƀ", "ƀ", "ƀ.sc", "Ð", "Ħ", "Ŧ", "ħ", "đ",
                  "ᶐ", "ᶑ", "ᶒ", "ᶓ", "ᶔ", "ᶕ", "ᶖ", "ᶗ", "ᶘ", "ᶙ", "ᶚ",
                  "ƫ", "ᶀ", "ᶁ", "ᶂ", "ᶃ", "ᶄ", "ᶅ", "ᶆ", "ᶇ", "ᶈ", "ᶉ", "ᶊ", "ᶋ", "ᶌ", "ᶍ", "ᶎ", "Ᶎ", "ᶎ.sc",
-                 "ʠ", "ɼ", "ɿ", "ʅ", "ʗ", "ɷ", "ʆ", "ʓ", "ȡ", "ȴ", "ȵ", "ȶ", "Ȥ", "ȥ", "ȥ.sc", "ȿ", "ɀ", "Ɋ", "ɋ", "ɋ.sc", "ʮ", "ʯ", "ʬ", "ʭ",
+                 "ʠ", "ɼ", "ɿ", "ʅ", "ʗ", "ɷ", "ʆ", "ʓ", "ȡ", "ȴ", "ȵ", "ȶ", "Ȥ", "ȥ", "ȥ.sc", "ȿ", "ɀ", "Ɋ", "ɋ", "ɋ.sc", "Ȿ", "ȿ.sc", "Ɀ", "ɀ.sc", "Ɱ", "ɱ.sc", "ƞ", "Ƞ", "ƞ.sc", "ʮ", "ʯ", "ʬ", "ʭ",
                  "ʣ", "ʤ", "ʥ", "ʦ", "ʧ", "ʨ", "ʩ", "ʪ", "ʫ", "ᵫ", "ᵺ",
                  "ʾ", "ʿ", "˂", "˃", "˄", "˅", "ˍ", "ˎ", "ˏ", "˒", "˓", "˔", "˕", "˖", "˟",
                  "˪", "˫", "ˬ", "˭", "˯", "˰", "˱", "˲", "˴", "˵", "˶", "˷", "˸", "˹", "˺", "˻", "˼", "˽", "˾", "˿",
@@ -165,7 +166,11 @@ SC_DRAFTED = {"ɑ.sc", "ɂ.sc", "ʒ.sc", "ʊ.sc", "ʋ.sc", "ꞵ.sc", "ƙ.sc",
 # n.sc's diagonal 0.63 against N's 0.84, є.sc 0.83 against Є's 1.07, ϟ.sc's
 # bar 0.91; the weighting thickened their bowls and serifs, not that
 # stroke): made from the capital, which has it, at the draft's side bearings
-ITALIC_SC_RECIPES = [("c.sc", "enlarge", "C", ("O", "o.sc")),
+ITALIC_SC_RECIPES = [
+                     # first, while the drawn s.sc still stands there: "s.sc" below makes another
+                     # in its place, 15 % heavier, for this pass (2026-12-22)
+                     ("ȿ.sc", *swash_cap_recipes("Italic")["ȿ.sc"]),
+                     ("c.sc", "enlarge", "C", ("O", "o.sc")),
                      ("g.sc", "enlarge", "G", ("O", "o.sc")),
                      ("s.sc", "enlarge", "S", ("O", "o.sc")),
                      ("n.sc", "enlarge", "N", ("O", "o.sc")),
@@ -695,7 +700,7 @@ CLICK_GAP = 120
 # ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned;
 # ᵹ Ᵹ on the italic ʒ Ʒ as the Regular's on its own (Old Standard's loop a hairline;
 # the designer, 2026-12-21, proofs/2026-12/p11-insular-g-styles-2026-12-21.pdf)
-OWN_RECIPE = {"ʀ", "ɑ", "Ƀ", "ƀ", "Ð", "Ħ", "Ŧ", "ħ", "đ", "ᵹ", "Ᵹ", "Ȥ", "ȥ", "ȿ", "ɀ", "Ɋ", "ɋ",
+OWN_RECIPE = {"ʀ", "ɑ", "Ƀ", "ƀ", "Ð", "Ħ", "Ŧ", "ħ", "đ", "ᵹ", "Ᵹ", "Ȥ", "ȥ", "ȿ", "ɀ", "Ɋ", "ɋ", "Ȿ", "Ɀ", "Ɱ", "ƞ", "Ƞ",
               *"ʾʿ˂˃˄˅ˍˎˏ˒˓˔˕˖˟˪˫ˬ˭˯˰˱˲˴˵˶˷˸˹˺˻˼˽˾˿",
               *"꜀꜁꜂꜃꜄꜅꜆꜇ꜗꜘꜙꜚꜝꜞꜟ"}
 # Ȣ ȣ the Regular's sloped: built on the Italic's own 8s they looked odd (the designer, 2026-12-20)
@@ -1076,6 +1081,7 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   "ɋ": ("attach", "q", Stroke("q", 20, partial(q_tail, y_cut=80, depth=402, rsb=14), frame="x")),
                   "Ɋ": ("hookcap", "q", hooked_q("Italic", "O", 50, 14)),
                   "ɋ.sc": ("hookcap", "q", hooked_q("Italic", "o.sc", 90, 14)),
+                  **swash_cap_recipes("Italic"),  # Ȿ Ɀ Ɱ ƞ Ƞ and small caps (2026-12-22)
                   # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
                   **{ch: ("attach", base, Stroke(base, y, didot_foot_curl_stroke(
                       y_cut=y, y_left=yl, foot=0, **foot_curl("Italic", ch)),

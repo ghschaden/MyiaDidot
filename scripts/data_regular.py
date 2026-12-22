@@ -34,6 +34,7 @@ from recipe_bands import (
     q_tail,
     retroflex_tail,
     spacing_mod_geometric,
+    swash_cap_recipes,
 )
 
 BIG = 10000
@@ -294,6 +295,9 @@ RECIPES = [
     *((ch, "attach", base, hook_swash("Regular", ch, 20, 40)) for ch, base in (("Ȥ", "Z"), ("ȥ", "z"), ("ȿ", "s"), ("ɀ", "z"))),
     ("ɋ", "attach", "q", ("x", *q_tail(766, 930, None, 48, 420, rsb=-105))),
     ("Ɋ", "hookcap", "q", hooked_q("Regular", "O", 100, -107)),
+    # S and Z with swash tail, M with hook, n with long right leg, Latin delta (2026-12-22)
+    *((ch, *recipe) for ch, recipe in swash_cap_recipes("Regular").items() if not ch.endswith(".sc")),
+    ("ẟ", "alias", "δ", None),
     ("Һ", "turn", "uni0427", "c"),
     ("ү", "descend", "v", ("x", "p")),
     ("ұ", "bar", "ү", ("x", -200)),
@@ -911,6 +915,7 @@ RECIPES = [
     ("ⱬ.sc", "tail", "z.sc", ("s", "foot")),
     ("ȥ.sc", "attach", "z.sc", hook_swash("Regular", "ȥ.sc", 20, 40)),
     ("ɋ.sc", "hookcap", "q", hooked_q("Regular", "o.sc", 60, -107)),
+    *((ch, *recipe) for ch, recipe in swash_cap_recipes("Regular").items() if ch.endswith(".sc")),
     ("һ.sc", "turn", "uni0447.sc", "s"),
     ("ү.sc", "alias", "y.sc", None),
     ("ұ.sc", "bar", "y.sc", ("s", 260)),

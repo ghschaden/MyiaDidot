@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Phase 11: Ȿ Ɀ Ɱ ƞ Ƞ ẟ (S Z with swash tail, M with hook, n with long right leg, Latin delta)
+  - Approved proof: `proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf`
+    (the four styles beside Charis SIL and Libertinus, small caps, text;
+    drawn again from the final sources). The designer's choices: the
+    italics' ƞ on q's flat foot; ẟ the Greek δ; ƞ.sc's leg no deeper than
+    the small caps' other tails.
+  - New: Ȿ Ɀ Ɱ (U+2C7E-2C7F, U+2C6E), ƞ Ƞ (U+019E, U+0220), ẟ (U+1E9F, an
+    alias of δ), small caps ȿ.sc ɀ.sc ɱ.sc ƞ.sc; coverage set
+    Myia_LatinSwashCaps. recipe_bands.swash_cap_recipes, one for the four
+    styles, measured on each style's own bases: Ȿ Ɀ ȿ's and ɀ's tails; Ɱ
+    M's right stem into ɱ's hook; ƞ n's (the italics' ŋ's) leg on q's foot;
+    Ƞ an enlarged, narrowed n on H's feet (Charis, Libertinus), in the
+    italics, which have no roman n, from a stored outline.
+  - derive.build takes measured bands for the Regular too.
+  - The Italic's ȿ.sc is made before the late pass makes s.sc again: the
+    drawn s.sc is put back only at the end, and what is built on it in
+    between comes heavier. ꜱ ɴ ƨ.sc are built so still (finished letters,
+    not touched).
+  - Kerning: Ȿ as S, ƞ on the left as n, ẟ as δ; the others in no group,
+    as Z M H.
+  - Lists, as candidates: most as their bases' own lines (S Z s z m);
+    Ƞ ƞ.sc keep only H's feet; a stub at the Italic ƞ's foot.
+  - Shaping: 0 of 3,980,759 existing strings changed in the four styles.
+
 2026-12-22 Phase 11: Ȥ ȥ ȿ ɀ Ɋ ɋ (z with hook, s z with swash tail, q with hook tail)
   - Approved proof: `proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf`
     (the four styles beside Charis SIL and Libertinus, small caps, text;

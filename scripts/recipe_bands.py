@@ -1063,6 +1063,216 @@ def hook_swash_recipes(style):
             for ch, base in (("Ȥ", "Z"), ("ȥ", "z"), ("ȥ.sc", "z.sc"), ("ȿ", "s"), ("ɀ", "z"))}
 
 
+@dataclass(frozen=True)
+class OnBase:
+    """derive.attach's band as make(up) measures it on `base` and the
+    glyphs in `reads`, for scripts/only.py to know them"""
+    make: object
+    base: str
+    reads: tuple = ()
+
+    def __call__(self, up, source, name):
+        return self.make(up)
+
+
+# Ȿ ȿ.sc (2026-12-22, the designer: proofs/2026-12/
+# p11-latin-swash-caps-long-leg-2026-12-22.pdf): where the tail's two edges
+# leave S's bottom stroke and its ball ends, from S's left edge
+SWASH_S = {
+    "Regular": {"Ȿ": (287, 472, 1022), "ȿ.sc": (234, 369, 784)},
+    "Italic": {"Ȿ": (407, 562, 1037), "ȿ.sc": (283, 413, 788)},
+    "Bold": {"Ȿ": (330, 540, 1120), "ȿ.sc": (253, 418, 868)},
+    "BoldItalic": {"Ȿ": (375, 555, 1105), "ȿ.sc": (315, 450, 905)},
+}
+# Ɀ ɀ.sc: the ball's end, from Z's left edge
+SWASH_Z = {
+    "Regular": {"Ɀ": 1200, "ɀ.sc": 884},
+    "Italic": {"Ɀ": 1170, "ɀ.sc": 861},
+    "Bold": {"Ɀ": 1285, "ɀ.sc": 961},
+    "BoldItalic": {"Ɀ": 1265, "ɀ.sc": 952},
+}
+
+
+def _depth(style):
+    return 402 if "Italic" in style else 420
+
+
+def swash_s(style, ch, base, up):
+    """Ȿ ȿ.sc: S whole, ȿ's tail from just inside its under edge"""
+    import derive
+
+    left = derive.ink_bounds(up, base)[0]
+    low, high, right = (round(left + v, 1) for v in SWASH_S[style][ch])
+    under = derive.vertical_runs(up, base, low)[0][0]
+    return ("c" if base == "S" else "s", [],
+            swash_tail((low, round(under + 7, 1)), (high, 0), right, _depth(style), "Bold" in style), up[base].width)
+
+
+def swash_z(style, ch, base, up):
+    """Ɀ ɀ.sc: Z without its bottom bar and the bar's serif, cut clear of
+    the diagonal's under edge; ɀ's tail from its inner corner and left foot"""
+    import derive
+
+    left = derive.ink_bounds(up, base)[0]
+    bar = derive.vertical_runs(up, base, left + 0.55 * (derive.ink_bounds(up, base)[2] - left))[0][1]
+    inner = derive.stems_at(up, base, bar + 3)[0][1] - 1
+    cuts = [(round(inner, 1), -BIG, BIG, round(bar + 1, 1))]
+    cuts += [(round(derive.stems_at(up, base, y)[0][1] + 6, 1), -BIG, BIG, y)
+             for y in ((90, 180, 320, 480, 640) if base == "Z" else (80, 150, 250, 380, 480))]
+    foot = derive.stems_at(up, base, 4)[0][0]
+    return ("c" if base == "Z" else "s", cuts,
+            swash_tail((round(foot + 45, 1), 0), (round(inner, 1), round(bar, 1)), round(left + SWASH_Z[style][ch], 1),
+                       _depth(style), "Bold" in style), up[base].width)
+
+
+def hooked_m(style, y_cut, base, up):
+    """Ɱ ɱ.sc: M's right stem, its foot serif away, into ɱ's hook (the
+    retroflex tail mirrored)"""
+    import derive
+
+    foot = derive.stems_at(up, base, 20)[-1][0]
+    l, r = derive.stems_at(up, base, y_cut + 60)[-1]
+
+    def mirrored(p):
+        return tuple(mirrored(q) for q in p) if isinstance(p[0], tuple) else (round(l + r - p[0], 1), p[1])
+
+    poly = didot_retroflex_poly(l, r, y_cut + 10, 0, _depth(style), 1.0, "Bold" in style)
+    return ("c" if base == "M" else "s", [(round(foot - 10, 1), -BIG, BIG, y_cut)],
+            [("poly", [mirrored(p) for p in poly], (0, 0), (1, 1, 0, 0))], up[base].width)
+
+
+def long_leg(base, y_cut, y_foot, clear, up):
+    """ƞ: n's right leg (the italics' ŋ's, straight, its hook away) run down
+    to q's foot serif, q's room on its right"""
+    import derive
+
+    l, r = derive.stems_at(up, base, y_cut + 20)[-1]
+    ql, qr = derive.stems_at(up, "q", y_foot)[-1]
+    k = 1 if abs((qr - ql) - (r - l)) < 6 else (r - l) / (qr - ql)
+    r1 = l + k * (qr - ql)
+    return ("x", [(l - clear, -BIG, BIG, y_cut), (-BIG, -BIG, BIG, -30)],
+            [("poly", [(l, y_cut + 10), (r, y_cut + 10), (r1, y_foot), (l, y_foot)], (0, 0), (1, 1, 0, 0)),
+             ("q", (-BIG, -BIG, BIG, y_foot + 1), (ql, 0), (k, 1, l, 0))], round(r + up["q"].width - qr))
+
+
+# Ƞ ƞ.sc in the italics, which have no roman n: the upright style's, 0.78 of
+# its width, enlarged to the style's own capitals (small caps) above y 235,
+# x from the left stem
+LONG_LEG_HEAD = {
+    "Italic": {
+        False: [
+            (0.1, 235), (0.1, 1370.6), (-181.5, 1370.6), (-181.5, 1429.8), (184.0, 1429.8), (184.0, 1088.1),
+            (220.5, 1078.1), ((307.3, 1340.8), (444.8, 1456.0), (611.2, 1456.0)),
+            ((722.1, 1456.0), (793.6, 1405.9), (847.1, 1321.2)), ((905.4, 1229.0), (925.7, 1097.2), (925.7, 987.0)),
+            (925.7, 235), (741.8, 235), (741.8, 1046.1), ((741.8, 1210.6), (692.8, 1357.5), (519.2, 1357.5)),
+            ((391.8, 1357.5), (305.2, 1228.6), (256.5, 1103.7)), ((195.9, 949.9), (184.0, 835.0), (184.0, 665.7)),
+            (184.0, 235),
+        ],
+        True: [
+            (-0.2, 235), (-0.2, 984.3), (-130.7, 984.3), (-130.7, 1037.2), (171.2, 1037.2), (171.2, 790.4),
+            (165.1, 785.9), ((224.5, 965.3), (324.0, 1056.0), (458.3, 1056.0)),
+            ((543.5, 1056.0), (604.9, 1019.0), (644.3, 956.8)), ((688.1, 887.5), (703.8, 795.0), (703.8, 714.0)),
+            (703.8, 235), (532.4, 235), (532.4, 756.4), ((532.4, 874.3), (499.8, 974.9), (392.2, 974.9)),
+            ((315.5, 974.9), (256.7, 885.4), (221.9, 795.9)), ((178.8, 686.7), (171.2, 604.3), (171.2, 483.3)),
+            (171.2, 235),
+        ],
+    },
+    "BoldItalic": {
+        False: [
+            (0.2, 235), (0.2, 1361.3), (-180.6, 1361.3), (-180.6, 1428.1), (291.8, 1429.7), (300.9, 1225.6),
+            ((418.9, 1403.8), (564.5, 1456.0), (687.8, 1456.0)), ((795.6, 1456.0), (906.5, 1408.5), (966.1, 1319.5)),
+            ((1034.8, 1217.1), (1065.1, 1101.0), (1065.1, 985.3)), (1065.1, 235), (773.4, 235), (773.4, 1042.8),
+            ((773.4, 1192.6), (774.6, 1348.1), (591.6, 1348.1)), ((451.8, 1348.1), (364.5, 1199.0), (338.8, 1146.3)),
+            ((296.1, 1059.0), (291.8, 966.4), (291.8, 873.5)), (291.8, 235),
+        ],
+        True: [
+            (0.3, 235), (0.3, 976.4), (-129.4, 976.4), (-129.4, 1036.0), (256.7, 1037.1), (253.2, 896.1),
+            ((319.0, 995.3), (400.6, 1056.0), (517.1, 1056.0)), ((597.7, 1056.0), (691.4, 1022.6), (736.4, 955.5)),
+            ((787.3, 879.5), (811.4, 797.8), (811.4, 712.6)), (811.4, 235), (555.0, 235), (555.0, 753.8),
+            ((555.0, 862.9), (554.6, 967.0), (448.2, 967.0)), ((366.2, 967.0), (306.4, 863.0), (288.1, 825.5)),
+            ((258.8, 765.7), (256.7, 697.8), (256.7, 632.4)), (256.7, 235),
+        ],
+    },
+}
+
+
+def _enlarged_n(small, up):
+    """the uprights' n, 0.8 of its width, at the capitals' (small caps') height and weight"""
+    import derive
+    from fontTools.pens.recordingPen import DecomposingRecordingPen
+    from fontTools.pens.transformPen import TransformPen
+
+    rec = DecomposingRecordingPen(up)
+    up["n"].draw(TransformPen(rec, (0.8, 0, 0, 1, 0, 0)))
+    tmp = up.newGlyph("_narrow.n")
+    try:
+        tmp.width = up["n"].width * 0.8
+        rec.replay(tmp.getPen())
+        out, _ = derive.enlarge(up, tmp.name, "o", "o.sc" if small else "O", (0, 1056 if small else 1456),
+                                stems=(tmp.name, "h.sc" if small else "H"))
+    finally:
+        del up[tmp.name]
+    if [op for op, _ in out.value].count("moveTo") != 1:
+        raise ValueError("Ƞ: the enlarged n is not one outline")
+    return [args[0] if len(args) == 1 else args for op, args in out.value if args]
+
+
+def long_leg_cap(style, base, dep, up):
+    """Ƞ ƞ.sc: an enlarged n (Charis, Libertinus) on H's feet, the right
+    one `dep` lower; H's sidebearings"""
+    import derive
+
+    small = base == "h.sc"
+    head = LONG_LEG_HEAD[style][small] if style in LONG_LEG_HEAD else _enlarged_n(small, up)
+    (hl, hr), (gl, gr) = (derive.stems_at(up, base, 250)[i] for i in (0, -1))
+    tmp = up.newGlyph("_head.n")
+    try:
+        pen = tmp.getPen()
+        pen.moveTo(head[0])
+        for q in head[1:]:
+            pen.curveTo(*q) if isinstance(q[0], tuple) else pen.lineTo(q)
+        pen.closePath()
+        (l1, r1), (l2, r2) = (derive.stems_at(up, tmp.name, 300 if small else 400)[i] for i in (0, -1))
+    finally:
+        del up[tmp.name]
+    half = (hr + gl) / 2
+    box = derive.ink_bounds(up, base)
+    k1, k2 = (r1 - l1) / (hr - hl), (r2 - l2) / (gr - gl)
+    points = [p for q in head for p in (q if isinstance(q[0], tuple) else (q,))]
+    dx = box[0] - min(l1 - k1 * (hl - box[0]), min(x for x, _ in points))
+
+    def moved(p):
+        return tuple(moved(q) for q in p) if isinstance(p[0], tuple) else (round(p[0] + dx, 1), round(p[1], 1))
+
+    whole = (0, 0), (1, 1, 0, 0)
+    right = l2 + dx + k2 * (box[2] - gl)
+    return ("s" if small else "c", [(-BIG, -BIG, BIG, BIG)], [
+        ("poly", [moved(p) for p in head], *whole),
+        ("clear", [(-BIG, -BIG), (BIG, -BIG), (BIG, 240), (-BIG, 240)], *whole),
+        (base, (-BIG, -BIG, half, 251), (hl, 0), (k1, 1, round(l1 + dx, 1), 0)),
+        (base, (half, -BIG, BIG, 251), (gl, 0), (k2, 1, round(l2 + dx, 1), -dep)),
+        ("poly", [(l2 + dx, 241), (r2 + dx, 241), (r2 + dx, 250 - dep), (l2 + dx, 250 - dep)], *whole),
+    ], round(right + up[base].width - box[2]))
+
+
+def swash_cap_recipes(style):
+    """{ch: recipe} of a style's Ȿ Ɀ Ɱ ƞ Ƞ and the small caps ȿ ɀ ɱ ƞ"""
+    italic, bold = "Italic" in style, "Bold" in style
+    leg = "eng" if italic else "n"
+    y_m, y_msc = (130, 110 if bold else 100) if italic else (64, 56) if bold else (60, 50)
+    # Ƞ as deep as ƞ; ƞ.sc no deeper than the small caps' other tails (the designer)
+    out = {ch: ("attach", base, OnBase(partial(make, style, ch, base), base))
+           for ch, base, make in (("Ȿ", "S", swash_s), ("ȿ.sc", "s.sc", swash_s),
+                                  ("Ɀ", "Z", swash_z), ("ɀ.sc", "z.sc", swash_z))}
+    out["Ɱ"] = ("attach", "M", OnBase(partial(hooked_m, style, y_m, "M"), "M"))
+    out["ɱ.sc"] = ("attach", "m.sc", OnBase(partial(hooked_m, style, y_msc, "m.sc"), "m.sc"))
+    out["ƞ"] = ("attach", leg, OnBase(
+        partial(long_leg, leg, *((200, -250, 120) if italic else (56 if bold else 49, -300, 140 if bold else 160))), leg, ("q",)))
+    for ch, base, dep in (("Ƞ", "H", 461 if italic else 612), ("ƞ.sc", "h.sc", _depth(style))):
+        out[ch] = ("attach", base, OnBase(partial(long_leg_cap, style, base, dep), base, ("o", "O", "o.sc", "n")))
+    return out
+
+
 def q_tail(l, r, t, y_cut, depth, bold=False, rsb=0):
     """ɋ Ɋ ɋ.sc (2026-12-22): q's stem, from where it stands alone under the
     bowl's crotch (cut higher, the bowl's end was cut open), into the
