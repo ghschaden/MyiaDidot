@@ -29,6 +29,7 @@ from recipe_bands import (
     hook_swash,
     hooked_q,
     hwair_recipes,
+    last_b_recipes,
     mark_recipes,
     modifier_tone_geometric,
     old_letter_recipes,
@@ -1228,6 +1229,8 @@ RECIPES = [
                                 (0, 0), (1, 1, 0, 0))], 1286)),
     ("ʆ", "attach", "uni0283", ("x", [(-BIG, -BIG, BIG, -80)],
                                 didot_esh_curl_pieces(247, 411, -80, **ESH_CURL["Regular"]), 800)),
+    # tone six, OI, reversed esh loop, ezh with tail, inverted glottal stop with stroke (2026-12-22)
+    *((ch, *recipe) for ch, recipe in last_b_recipes("Regular").items()),
     # ȡ ȴ ȵ ȶ (2026-12-22): ʆ's curl mirrored, standing
     # on the baseline (the designer), the serif or t's exit cut away
     *((ch, "attach", base, ("x", cuts, didot_foot_curl_pieces(l, r, overlap=26, **foot_curl("Regular", ch))

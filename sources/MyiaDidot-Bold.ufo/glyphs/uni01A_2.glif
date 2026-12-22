@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni01A2" format="2">
+	<unicode hex="01A2"/>
+	<advance width="2157"/>
+	<outline>
+		<contour>
+			<point x="108" y="696" type="curve" smooth="yes"/>
+			<point x="108" y="1131"/>
+			<point x="521" y="1396"/>
+			<point x="869" y="1396" type="curve" smooth="yes"/>
+			<point x="929" y="1396"/>
+			<point x="1051" y="1362"/>
+			<point x="1059" y="1360" type="curve"/>
+			<point x="1059" y="1434" type="line"/>
+			<point x="1345" y="1434" type="line"/>
+			<point x="2107" y="1434" type="line"/>
+			<point x="2107" y="1374" type="line"/>
+			<point x="1911" y="1374" type="line"/>
+			<point x="1911" y="-413" type="line"/>
+			<point x="1911" y="-553" type="line"/>
+			<point x="2087" y="-553" type="line"/>
+			<point x="2087" y="-612" type="line"/>
+			<point x="1409" y="-612" type="line"/>
+			<point x="1409" y="-553" type="line"/>
+			<point x="1605" y="-553" type="line"/>
+			<point x="1605" y="-412" type="line"/>
+			<point x="1605" y="1374" type="line"/>
+			<point x="1365" y="1374" type="line"/>
+			<point x="1365" y="0" type="line"/>
+			<point x="1059" y="0" type="line"/>
+			<point x="1059" y="45" type="line"/>
+			<point x="1051" y="43"/>
+			<point x="929" y="10"/>
+			<point x="869" y="10" type="curve" smooth="yes"/>
+			<point x="522" y="10"/>
+			<point x="108" y="264"/>
+		</contour>
+		<contour>
+			<point x="1059" y="1281" type="line"/>
+			<point x="1030" y="1298"/>
+			<point x="966" y="1339"/>
+			<point x="869" y="1339" type="curve" smooth="yes"/>
+			<point x="561" y="1339"/>
+			<point x="441" y="1121"/>
+			<point x="441" y="696" type="curve" smooth="yes"/>
+			<point x="441" y="273"/>
+			<point x="561" y="65"/>
+			<point x="869" y="65" type="curve" smooth="yes"/>
+			<point x="966" y="65"/>
+			<point x="1031" y="106"/>
+			<point x="1059" y="122" type="curve"/>
+		</contour>
+	</outline>
+	<anchor name="Bottom" x="1108" y="-552"/>
+	<anchor name="DotBelow" x="1108" y="-572"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+		</dict>
+	</lib>
+</glyph>

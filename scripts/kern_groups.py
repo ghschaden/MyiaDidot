@@ -135,6 +135,8 @@ ALIKE = {
     "uni01F6": ("U", "H"), "uni2C75": (None, "H"), "uni2C70": ("D", "H"),
     # Ƿ ƿ ⱷ ⱸ (2026-12-22): their bowls' thin side in no group; Ȝ ȝ ⱹ in none, as Ʒ ʒ ɹ
     "uni01F7": (None, "P"), "uni01BF": (None, "p"), "uni2C77": ("o", "o"), "uni2C78": (None, "e"),
+    # Ƣ ƣ (2026-12-22): their second stem deep, in no group; Ƅ ƅ ƪ ƺ ƾ in none
+    "uni01A2": (None, "O"), "uni01A3": (None, "q"),
     "uni2C73": (None, "v"),  # ⱳ
     # barred and stroked (2026-12-21): the bar or slash within the base's sides
     "uni024F": ("y", "y"),  # ɏ (Ɏ in neither of Y's groups: its bar met L O S on the left, A C J O a u Æ on the right in the Bold)

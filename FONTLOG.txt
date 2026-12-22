@@ -26,6 +26,32 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Phase 11: Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ (tone six, OI, reversed esh loop, ezh with tail, inverted glottal stop with stroke)
+  - Approved proof: `proofs/2026-12/p11-latin-tone-six-oi-2026-12-22.pdf` (the
+    four styles beside Charis SIL and Libertinus, small caps, text; drawn
+    from the trial fonts). The designer's choices: Ƅ told from Ь by its
+    one-sided serif, ƅ's low bowl, ƺ's curl as Charis SIL's, ƾ at capital
+    height.
+  - New: Ƅ ƅ (U+0184-0185), Ƣ ƣ (U+01A2-01A3), ƪ (U+01AA), ƺ (U+01BA), ƾ
+    (U+01BE), small caps ƅ.sc ƣ.sc; coverage set Myia_LatinToneSix; Latin
+    Extended-B is complete against Charis SIL. recipe_bands.last_b_recipes,
+    one for the four styles, on each style's own bases: Ƅ Ь with its top
+    serif on the left only; ƅ ь's bowl and foot under b's ascender; Ƣ ƣ Ɑ
+    and q on the baseline, a hairline across to a second stem on p's depth;
+    ƪ ʅ's stem and tail run up into a ring as high as ʃ; ƺ ʒ's top, a
+    smaller bowl and a curl into ʅ's tail; ƾ ʖ with t's bar.
+  - Kerning: Ƣ ƣ on the left as O q; the others in none. f before ƅ ƪ is
+    the short f (calt).
+  - After the approval, seen in the checks: Ƣ's foot flush with its first
+    stem, as Ɑ's; ƺ's bowl meets the tail without a kink; the italics' ƅ
+    joined where ь's side runs at the stem's slant, its stem straight.
+  - Lists, as candidates: the step where Ƣ's bowl meets its stem, as Ɑ's;
+    the italics' Ƣ and ƣ.sc darker (two stems), their ƺ lighter; bends of ƣ
+    at q's foot and of ƪ at ʅ's; ƾ 28 under the line, as ʖ; jumps at the
+    bases' own extremes.
+    Italic KƢ WƢ at O's kerning (Libertinus kerns KO WO, not Ƣ).
+  - Shaping: 0 of 4,081,459 existing strings changed in the four styles.
+
 2026-12-22 Phase 11: Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ (yogh, wynn, tailless phi, e with notch, turned r with tail)
   - Approved proof: `proofs/2026-12/p11-latin-yogh-wynn-2026-12-22.pdf` (the
     four styles beside Charis SIL and Libertinus, small caps, text; drawn

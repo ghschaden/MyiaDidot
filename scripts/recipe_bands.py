@@ -1728,6 +1728,178 @@ def old_letter_recipes(style):
     }
 
 
+# Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ and the small caps ƅ ƣ (2026-12-22, the designer: proofs/2026-12/
+# p11-latin-tone-six-oi-2026-12-22.pdf), one table per style.
+# ƅ: ь's stem cut away over the first height, the rest over the second, b's
+# ascender from the third; Ƣ ƣ: the light between the two stems; loop: ƪ's
+# ring, its width, height and left side's thickness; ezh: ƺ, where ʒ's bowl is
+# cut, how far right of ʒ's left edge the new bowl comes, its thickness and at
+# what height, the connector's height and thickness, the curl's left side from
+# ʒ's left edge, its thickness; bar: ƾ's, left and right of the stem
+LAST_B = {
+    "Regular": {"ƅ": (400, 640, 1000), "Ƣ": 250, "ƣ": 215, "loop": (540, 560, 118),
+                "ezh": (400, 736, 190, 180, -75, 56, 20, 150), "bar": (150, 170)},
+    "Italic": {"ƅ": (300, 570, 1000), "Ƣ": 250, "ƣ": 200, "loop": (510, 550, 112),
+               "ezh": (230, 719, 165, 50, -125, 52, 20, 130), "bar": (150, 170)},
+    "Bold": {"ƅ": (400, 640, 1000), "Ƣ": 240, "ƣ": 200, "loop": (640, 600, 190),
+             "ezh": (400, 836, 295, 180, -75, 74, 0, 215), "bar": (150, 170)},
+    "BoldItalic": {"ƅ": (330, 570, 1000), "Ƣ": 230, "ƣ": 190, "loop": (610, 590, 180),
+                   "ezh": (230, 837, 250, 62, -125, 70, 20, 195), "bar": (140, 160)},
+}
+
+
+def _curve(nodes):
+    """a "poly" piece's points through (x, y, heading in degrees), each arc's
+    handles after Hobby (METAFONT's), an arc of a circle where it can be one"""
+    import math
+
+    out = [nodes[0][:2]]
+    for (x0, y0, d0), (x1, y1, d1) in zip(nodes, nodes[1:]):
+        chord, along = math.dist((x0, y0), (x1, y1)), math.atan2(y1 - y0, x1 - x0)
+        a, b = math.radians(d0) - along, along - math.radians(d1)
+        a, b = (math.remainder(v, math.tau) for v in (a, -b))
+        b = -b
+        f = math.sqrt(2) * (math.sin(a) - math.sin(b) / 16) * (math.sin(b) - math.sin(a) / 16) * (math.cos(a) - math.cos(b))
+        c, d = (math.sqrt(5) - 1) / 2 * math.cos(a), (3 - math.sqrt(5)) / 2 * math.cos(b)
+        c1, d1_ = (math.sqrt(5) - 1) / 2 * math.cos(b), (3 - math.sqrt(5)) / 2 * math.cos(a)
+        r, s = chord * (2 + f) / (1 + c + d) / 3, chord * (2 - f) / (1 + c1 + d1_) / 3
+        out.append(((x0 + r * math.cos(math.radians(d0)), y0 + r * math.sin(math.radians(d0))),
+                    (x1 - s * math.cos(math.radians(d1)), y1 - s * math.sin(math.radians(d1))), (x1, y1)))
+    return out
+
+
+def tone_six_cap(up):
+    """Ƅ: Ь, its top serif on the left only, as b's"""
+    import derive
+
+    r = derive.stems_at(up, "uni042C", 1000)[0][1]
+    return ("c", [(r, 1100, BIG, BIG)], [], up["uni042C"].width)
+
+
+def tone_six(style, up):
+    """ƅ: ь's bowl and foot under b's ascender"""
+    import derive
+
+    low, over, high = LAST_B[style]["ƅ"]
+    l, r = derive.stems_at(up, "uni044C", low)[0]
+    bl, br = derive.stems_at(up, "b", high)[0]
+    r = l + br - bl
+    return ("x", [(-BIG, low, l + 100, BIG), (-BIG, over, BIG, BIG)],
+            [("b", (-BIG, high, BIG, BIG), (bl, 0), (1, 1, l, 0)),
+             ("poly", [(l, low - 1), (r, low - 1), (r, high + 1), (l, high + 1)], *WHOLE),
+             ("counter", (-BIG, 0, BIG, over), *WHOLE)], up["uni044C"].width)
+
+
+def oi(style, ch, base, depth, up):
+    """Ƣ ƣ: Ɑ (q) on the baseline, a hairline from its top to a second stem
+    going down to p's depth"""
+    import derive
+
+    light = LAST_B[style][ch]
+    cap = ch == "Ƣ"
+    l, r = derive.stems_at(up, base, 300 if cap else 5)[-1]
+    foot = "H" if cap else base
+    fl, fr = derive.stems_at(up, foot, 300 if cap else -200)[0]
+    a, b = r + light, r + light + fr - fl
+    top = 1434 if cap else 884
+    y0 = derive.vertical_runs(up, "H", derive.ink_bounds(up, "H")[0] + 30)[-1][0] - 1434
+    if cap:
+        # the bowl's end carried level into the stem, no foot
+        cuts = [(r, -BIG, BIG, 1200), (r, 1200, BIG, BIG)]
+        right = b + up["H"].width - derive.stems_at(up, "H", 300)[-1][1]
+        end = b + derive.ink_bounds(up, "H")[2] - derive.stems_at(up, "H", 300)[-1][1]
+        mid = (fr + derive.stems_at(up, "H", 300)[-1][0]) / 2
+        pieces = [("H", (-BIG, -BIG, mid, 200), (fl, 0), (1, 1, round(a, 1), depth)),
+                  ("poly", [(a, 199 + depth), (b, 199 + depth), (b, top), (a, top)], *WHOLE),
+                  ("rect", (l, 0, r, 60), *WHOLE)]
+    else:
+        cuts = [(l - 60, -BIG, BIG, 0), (-BIG, -BIG, BIG, -40)]
+        right, end = b + up[base].width - fr, b
+        pieces = [(base, (-BIG, -BIG, BIG, -40), (fl, 0), (1, 1, round(a, 1), 0)),
+                  ("poly", [(a, -41), (b, -41), (b, top), (a, top)], *WHOLE)]
+    pieces.append(("rect", (r - 20 if cap else derive.stems_at(up, base, 850)[-1][0], top + y0, end, top), *WHOLE))
+    return ("c" if cap else "x", cuts, pieces, round(right))
+
+
+def esh_loop(style, up):
+    """ƪ: ʅ's stem and tail, run up into a ring on the left, as high as ʃ"""
+    import derive
+
+    w, h, side = LAST_B[style]["loop"]
+    y = 200
+    l, r = derive.stems_at(up, "uni0285", y)[0]
+    top = derive.ink_bounds(up, "uni0283")[3]
+    hair = 46 if "Bold" not in style else 56
+    left, mid = r - w, r - 0.52 * w
+    ym = top - 0.5 * h
+    ring = _curve([(r, ym - 20, 90), (mid, top, 180), (left, ym, -90), (mid - 6, top - h, 0), (l + 20, top - h + 0.17 * h, 40)])
+    cl, cr = left + side, l
+    cx = (cl + cr) / 2
+    hole = _curve([(cr, ym, 90), (cx, top - hair, 180), (cl, ym, -90), (cx, top - h + hair, 0), (cr, ym, 90)])
+    return ("x", [(-BIG, y, BIG, BIG)],
+            [("poly", [(l, y - 1), (r, y - 1), *ring, (l, top - h + 0.2 * h)], *WHOLE), ("clear", hole, *WHOLE)],
+            up["uni0285"].width)
+
+
+def ezh_tail(style, up):
+    """ƺ: ʒ's top, a smaller bowl run back to the left under it and round into
+    ʅ's tail"""
+    import math
+
+    import derive
+
+    y, right, thick, ym, py, link, curl, side = LAST_B[style]["ezh"]
+    xi, xo = derive.stems_at(up, "uni0292", y)[-1]
+    left, low = derive.ink_bounds(up, "uni0292")[:2]
+    right += left
+    down = [math.degrees(math.atan2(-1, _heading(up, "uni0292", y, s))) for s in (0, 1)]
+    # ʅ's tail from its lowest point on
+    tail = up["uni0285"]
+    ty = derive.ink_bounds(up, "uni0285")[1]
+    tx = next(p.x for c in tail for p in c.points if p.type and p.y == min(q.y for q in c.points if q.type))
+    t = derive.vertical_runs(up, "uni0285", tx)[0]
+    k = 0.78  # ʅ's tail, its ball clear of the connector
+    hair = k * (t[1] - t[0])
+    rise = math.degrees(math.atan2(derive.vertical_runs(up, "uni0285", tx + 2)[0][1] - t[1], 2))  # its upper edge's there
+    cx = left + curl + 0.5 * (right - left)
+    bend = 205
+    lx, ly = left + curl, low + 0.52 * (py - low)
+    px = 0.45 * left + 0.55 * right  # the connector's middle
+    dx, dy = link / 2 * math.sin(math.radians(bend)), -link / 2 * math.cos(math.radians(bend))
+    outer = [(xo, y, down[1]), (right, ym, -90), (px - dx, py - dy, bend), (lx + side, ly - 10, -90), (cx, low + hair, rise)]
+    inner = [(cx, low, 180), (lx, ly, 90), (px + dx, py + dy, bend - 180), (right - thick, ym, 90), (xi, y, down[0] + 180)]
+    return ("x", [(-BIG, -BIG, BIG, y - 60 if y > 300 else y - 120), (xi - 40, -BIG, BIG, y)],
+            [("poly", [(xi + 9, y + 9), (xo - 9, y + 9), *_curve(outer), *_curve(inner)], *WHOLE),
+             ("uni0285", (tx - 1, -BIG, BIG, 0), (tx, ty), (k, k, round(cx, 1), low))],
+            round(right + up["uni0292"].width - derive.ink_bounds(up, "uni0292")[2]))
+
+
+def barred_inverted(style, up):
+    """ƾ: ʖ with t's bar"""
+    import derive
+
+    a, b = LAST_B[style]["bar"]
+    l, r = derive.stems_at(up, "uni0296", 1000)[0]
+    y0, y1 = derive.vertical_runs(up, "t", derive.ink_bounds(up, "t")[0] + 40)[-1]
+    return ("x", [], [("rect", (l - a, y0, r + b, y1), *WHOLE)], up["uni0296"].width)
+
+
+def last_b_recipes(style):
+    """{ch: recipe} of a style's Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ and the small caps ƅ ƣ"""
+    dep = -461 if "Italic" in style else -612
+    return {
+        "Ƅ": ("attach", "uni042C", OnBase(tone_six_cap, "uni042C")),
+        "ƅ": ("attach", "uni044C", OnBase(partial(tone_six, style), "uni044C", ("b",))),
+        "Ƣ": ("attach", "uni2C6D", OnBase(partial(oi, style, "Ƣ", "uni2C6D", dep), "uni2C6D", ("H",))),
+        "ƣ": ("attach", "q", OnBase(partial(oi, style, "ƣ", "q", dep), "q", ("H",))),
+        "ƪ": ("attach", "uni0285", OnBase(partial(esh_loop, style), "uni0285", ("uni0283",))),
+        "ƺ": ("attach", "uni0292", OnBase(partial(ezh_tail, style), "uni0292", ("uni0285",))),
+        "ƾ": ("attach", "uni0296", OnBase(partial(barred_inverted, style), "uni0296", ("t",))),
+        "ƅ.sc": ("enlarge", "uni0184", ("O", "o.sc")),
+        "ƣ.sc": ("enlarge", "uni01A2", ("O", "o.sc")),
+    }
+
+
 def q_tail(l, r, t, y_cut, depth, bold=False, rsb=0):
     """ɋ Ɋ ɋ.sc (2026-12-22): q's stem, from where it stands alone under the
     bowl's crotch (cut higher, the bowl's end was cut open), into the

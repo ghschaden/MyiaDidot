@@ -61,6 +61,7 @@ TARGET = [
     "Myia_LatinMarks",
     "Myia_LatinHwair",
     "Myia_LatinYoghWynn",
+    "Myia_LatinToneSix",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -126,6 +127,8 @@ OWN_SETS = {
     "Myia_LatinHwair": "ȸȹƕǶⱵⱶⱰ",
     # yogh, wynn, tailless phi, e with notch, turned r with tail (2026-12-22)
     "Myia_LatinYoghWynn": "ȜȝǷƿⱷⱸⱹ",
+    # tone six, OI, reversed esh loop, ezh with tail, inverted glottal stop with stroke (2026-12-22)
+    "Myia_LatinToneSix": "ƄƅƢƣƪƺƾ",
     "Myia_LatinExtG": "𝼀𝼁𝼂𝼃𝼄𝼅𝼆𝼇𝼈𝼉𝼊𝼋𝼌𝼍𝼎𝼏𝼐𝼑𝼒𝼓𝼔𝼕𝼖𝼗𝼘𝼙𝼚𝼛𝼜𝼝𝼞",
 }
 
