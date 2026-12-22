@@ -1273,6 +1273,174 @@ def swash_cap_recipes(style):
     return out
 
 
+# ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, the designer: proofs/2026-12/
+# p11-latin-marks-2026-12-22.pdf), one table per style, x from the base's own
+# edge. slash: ł's, from the stem's middle at y 500; bar: y, thickness,
+# overhang left and right of the stem; half: where ʾ begins, from a's left
+# edge; ring: its half width, top, sides' and top's thickness
+MARKS = {
+    "Regular": {"slash": [(-318, 596), (308, 956), (338, 904), (-288, 544)], "bar": (1132, 56, 168, 168),
+                "half": 518, "ring": (146, 340, 66, 44)},
+    "Italic": {"slash": [(-242.1, 601), (256.3, 872), (282.8, 826), (-215.3, 554)], "bar": (1132, 56, 166, 160),
+               "half": 510, "ring": (136, 336, 60, 44)},
+    "Bold": {"slash": [(-368.5, 578), (353.5, 975), (388.5, 917), (-333.5, 520)], "bar": (1128, 64, 130, 150),
+             "half": 617, "ring": (150, 370, 82, 54)},
+    "BoldItalic": {"slash": [(-267.8, 599), (271.4, 878), (304.4, 823), (-233.3, 542)], "bar": (1132, 64, 150, 135),
+                   "half": 623, "ring": (146, 360, 78, 52)},
+}
+# ⱴ, x from v's left edge: the arm's edges where it is cut and their
+# headings (dx per dy); the loop's top and right side, the counter's top; how
+# far the inner edge runs straight; the hairline back: where it leaves the
+# loop, its end, thickness, slope; v's right serif from `serif` on; v itself,
+# for the italics, which take the upright's sloped (as ʌ)
+CURL_V = {
+    False: {"arm": ((245.7, 422.6), 505), "dir": (-0.3888, -0.3885), "left": (206, 722), "top": (392, 900),
+            "right": (558, 748), "side": 80, "itop": (396, 852), "straight": 735, "low": (420, 572),
+            "tail": (78, 48, 0.40), "serif": 644,
+            "v": [(245.7, 505), (422.6, 505), (531, 226), (751, 836), (644, 836), (644, 884), (904, 884), (904, 836),
+                  (802, 836), (493, -18), (449, -18)], "ink": 20, "width": 940},
+    True: {"arm": ((255.8, 530.5), 490), "dir": (-0.4184, -0.407), "one": (165, 195), "top": (468, 900),
+           "right": (658, 742), "side": 112, "itop": (476, 844), "ileft": (424, 762), "straight": 690, "low": (510, 556),
+           "tail": (38, 58, 0.36), "serif": 735,
+           "v": [(255.8, 490), (530.5, 490), (612, 289), (816, 829), (735, 829), (735, 884), (1011, 884), (1011, 829),
+                 (872, 829), (551, -18), (468, -17)], "ink": 10, "width": 1027},
+}
+WHOLE = (0, 0), (1, 1, 0, 0)
+
+
+def _quarter(x0, y0, x1, y1, level, k=0.5523):
+    """an ellipse's quarter from (x0, y0) to (x1, y1), level or upright at its start"""
+    if level:
+        return ((x0 + k * (x1 - x0), y0), (x1, y1 - k * (y1 - y0)), (x1, y1))
+    return ((x0, y0 + k * (y1 - y0)), (x1 - k * (x1 - x0), y1), (x1, y1))
+
+
+def _with_left_extreme(p0, p1, p2, p3):
+    """the curve as two, a node at its leftmost point"""
+    from fontTools.misc.bezierTools import splitCubicAtT
+
+    lo, hi = 0, 1
+    for _ in range(40):
+        t = (lo + hi) / 2
+        d = (1 - t) ** 2 * (p1[0] - p0[0]) + 2 * t * (1 - t) * (p2[0] - p1[0]) + t * t * (p3[0] - p2[0])
+        lo, hi = (t, hi) if d < 0 else (lo, t)
+    return [tuple(half[1:]) for half in splitCubicAtT(p0, p1, p2, p3, lo)]
+
+
+def curl_v_pieces(bold):
+    """ⱴ's loop: v's left arm run up round to its right, its inner edge
+    straight on into the counter, the outer bending in, so that it thins from
+    the outside (the designer); then back across itself, a hairline"""
+    c = CURL_V[bold]
+    (l, r), y0 = c["arm"]
+    dl, dr = c["dir"]
+    xt, yt = c["top"]
+    xr, yr = c["right"]
+    ixt, it = c["itop"]
+    ir, yk = xr - c["side"], c["straight"]
+    xk = r + dr * (yk - y0)
+    if "one" in c:
+        up, across = c["one"]
+        outer = _with_left_extreme((l, y0), (l + dl * up, y0 + up), (xt - across, yt), (xt, yt))
+    else:
+        xl, yl = c["left"]
+        h = yl - y0
+        outer = [((l + dl * h * 0.4, y0 + h * 0.4), (xl, yl - h * 0.35), (xl, yl)),
+                 ((xl, yl + 0.5 * (yt - yl)), (xt - 0.62 * (xt - xl), yt), (xt, yt))]
+    end = (xk + dr * (it - yk) * 0.55, yk + (it - yk) * 0.55)
+    if "ileft" in c:  # the counter's leftmost point given: a narrow counter's top even on both sides
+        xe, ye = c["ileft"]
+        inner = [_quarter(ixt, it, xe, ye, True), ((xe, ye - 0.4 * (ye - yk)), (xk + dr * 0.4 * (ye - yk), yk + 0.4 * (ye - yk)), (xk, yk))]
+    else:
+        inner = _with_left_extreme((ixt, it), (ixt - (ixt - xk) / 2, it), end, (xk, yk))
+    arm = [(l, y0), *outer, _quarter(xt, yt, xr, yr, True), (ir, yr), _quarter(ir, yr, ixt, it, False),
+           *inner, (r, y0)]
+    mx, my = c["low"]
+    tx, w, m = c["tail"]
+    n = math.hypot(1, m)
+    ux, uy = mx - m / n * w, my + w / n
+    ty = my + (tx - mx) * m
+    back = [(xr - 20, yr + 8), (xr, yr),
+            ((xr, yr - 0.58 * (yr - my)), (mx + (xr - mx) * 0.45, my + (xr - mx) * 0.45 * m), (mx, my)),
+            (tx, ty), (tx - m / n * w, ty + w / n), (ux, uy),
+            ((ux + (ir - ux) / 2, uy + (ir - ux) / 2 * m), (ir, yr - 0.497 * (yr - uy)), (ir, yr)), (ir + 20, yr + 8)]
+    return arm, back
+
+
+def _placed(points, dx, sx=1):
+    return [_placed(p, dx, sx) if isinstance(p[0], tuple) else (round(sx * p[0] + dx, 1), round(p[1], 1)) for p in points]
+
+
+def curl_v(style, up):
+    """ⱴ on v; in the italics the upright's, 0.95 of its width, sloped"""
+    import derive
+
+    bold = "Bold" in style
+    c = CURL_V[bold]
+    pieces = curl_v_pieces(bold)
+    if "Italic" in style:
+        k, room = 0.95, 18 if bold else 16  # room: what the italics' spacing takes off each side again
+        return ("x", [(-BIG, -BIG, BIG, BIG)],
+                [("poly", [tuple(p) for p in _placed(one, k * c["ink"] + room, k)], *WHOLE) for one in (c["v"], *pieces)],
+                round(k * c["width"]) + 2 * room)
+    x = derive.ink_bounds(up, "v")[0]
+    y0 = c["arm"][1]
+    return ("x", [(-BIG, y0, x + (630 if bold else 580), BIG), (x + 600, 800, x + c["serif"], BIG)],
+            [("poly", [tuple(p) for p in _placed(one, x)], *WHOLE) for one in pieces], up["v"].width)
+
+
+def slashed_long_s(style, up):
+    """ẜ: ł's slash on ſ"""
+    import derive
+
+    x = sum(derive.stems_at(up, "longs", 500)[0]) / 2
+    return ("x", [], [("poly", [(round(x + dx, 1), y) for dx, y in MARKS[style]["slash"]], *WHOLE)], up["longs"].width)
+
+
+def barred_long_s(style, up):
+    """ẝ: a bar as high as ħ's, clear of the ball"""
+    import derive
+
+    y, t, left, right = MARKS[style]["bar"]
+    l, r = derive.stems_at(up, "longs", y)[0]
+    return ("x", [], [("rect", (round(l - left, 1), y - t / 2, round(r + right, 1), y + t / 2), *WHOLE)], up["longs"].width)
+
+
+def a_half_ring(style, up):
+    """ẚ: ʾ, 0.86 of its size, over a's right side"""
+    import derive
+
+    x = derive.ink_bounds(up, "a")[0] + MARKS[style]["half"]
+    return ("x", [], [("uni02BE", (-BIG, -BIG, BIG, BIG), (derive.ink_bounds(up, "uni02BE")[0], 0),
+                       (0.86, 0.86, round(x, 1), 195))], up["a"].width)
+
+
+def low_ring_o(style, up):
+    """ⱺ: an upright oval ring on the bowl's bottom, in the middle of the
+    counter where it stands (y 100-220); o again over the ring's hole"""
+    import derive
+
+    rx, top, side, hair = MARKS[style]["ring"]
+    mid = [(s[0][1] + s[-1][0]) / 2 for s in (derive.stems_at(up, "o", y) for y in (100, 160, 220))]
+    x, foot = round(sum(mid) / 3), -8
+    ym = (foot + top) / 2
+
+    def oval(rx, ry):
+        return [(x - rx, ym), _quarter(x - rx, ym, x, ym + ry, False), _quarter(x, ym + ry, x + rx, ym, True),
+                _quarter(x + rx, ym, x, ym - ry, False), _quarter(x, ym - ry, x - rx, ym, True)]
+
+    ry = (top - foot) / 2
+    return ("x", [], [("poly", oval(rx, ry), *WHOLE), ("clear", oval(rx - side, ry - hair), *WHOLE),
+                      ("o", (-BIG, -BIG, BIG, BIG), *WHOLE)], up["o"].width)
+
+
+def mark_recipes(style):
+    """{ch: recipe} of a style's ẜ ẝ ẚ ⱺ ⱴ"""
+    return {ch: ("attach", base, OnBase(partial(make, style), base, reads)) for ch, base, make, reads in (
+        ("ẜ", "longs", slashed_long_s, ()), ("ẝ", "longs", barred_long_s, ()), ("ẚ", "a", a_half_ring, ("uni02BE",)),
+        ("ⱺ", "o", low_ring_o, ()), ("ⱴ", "v", curl_v, ()))}
+
+
 def q_tail(l, r, t, y_cut, depth, bold=False, rsb=0):
     """ɋ Ɋ ɋ.sc (2026-12-22): q's stem, from where it stands alone under the
     bowl's crotch (cut higher, the bowl's end was cut open), into the

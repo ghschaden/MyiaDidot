@@ -32,6 +32,7 @@ from recipe_bands import (
     hook_swash_recipes,
     hooked_q,
     latin_ext_g_recipes,
+    mark_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
     palatal_tail,
@@ -184,6 +185,9 @@ ITALIC_BOLD_REBUILD = {
     **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: its tail on Bold Italic's own final base" for c in ("Ȥ", "ȥ", "ȥ.sc", "ȿ", "ɀ", "Ɋ", "ɋ", "ɋ.sc")},
     # Ȿ Ɀ Ɱ ƞ Ƞ, small caps ȿ ɀ ɱ ƞ (2026-12-22): on the style's own final bases
     **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold Italic's own final base" for c in swash_cap_recipes("BoldItalic")},
+    # ẜ ẝ ẚ ⱺ ⱴ (2026-12-22): on the style's own final bases
+    **{f"uni{ord(c):04X}": f"{c}: made on Bold Italic's own final base" for c in mark_recipes("BoldItalic")},
+    "uni01A8.sc": "ƨ.sc: the Bold Italic's own s.sc mirrored (the designer, 2026-12-22)",
     # the letters with curl (2026-12-22)
     **{f"uni{ord(c):04X}": f"{c}: the curl on Bold Italic's own final base" for c in "ȡȴȵȶ"},
     **{f"uni{ord(c):04X}": f"{c}: Bold Italic's own ɕ or ʑ, its ring open (2026-12-22)" for c in "ʥʨᶝᶽ"},
@@ -1128,6 +1132,8 @@ ITALIC_BOLD_RECIPES = {
     "Ɋ": ("hookcap", "q", hooked_q("BoldItalic", "O", 50, -58)),
     "ɋ.sc": ("hookcap", "q", hooked_q("BoldItalic", "o.sc", 50, -59)),
     **swash_cap_recipes("BoldItalic"),
+    **mark_recipes("BoldItalic"),
+    "ƨ.sc": ("mirror", "s.sc", None),
     # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
     **{ch: ("attach", base, Stroke(base, y, didot_foot_curl_stroke(
         y_cut=y, y_left=yl, foot=0, **foot_curl("BoldItalic", ch)),

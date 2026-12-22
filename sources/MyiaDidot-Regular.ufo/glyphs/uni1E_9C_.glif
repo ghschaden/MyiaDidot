@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uni1E9C" format="2">
+	<unicode hex="1E9C"/>
+	<advance width="658"/>
+	<outline>
+		<contour>
+			<point x="68" y="0" type="line"/>
+			<point x="68" y="48" type="line"/>
+			<point x="210" y="48" type="line"/>
+			<point x="210" y="662" type="line"/>
+			<point x="4" y="544" type="line"/>
+			<point x="-26" y="596" type="line"/>
+			<point x="210" y="732" type="line"/>
+			<point x="210" y="954" type="line" smooth="yes"/>
+			<point x="210" y="1075"/>
+			<point x="235" y="1214"/>
+			<point x="299" y="1316" type="curve" smooth="yes"/>
+			<point x="370" y="1430"/>
+			<point x="486" y="1512"/>
+			<point x="600" y="1512" type="curve" smooth="yes"/>
+			<point x="718" y="1512"/>
+			<point x="814" y="1447"/>
+			<point x="814" y="1332" type="curve" smooth="yes"/>
+			<point x="814" y="1246"/>
+			<point x="767" y="1203"/>
+			<point x="715" y="1203" type="curve" smooth="yes"/>
+			<point x="672" y="1203"/>
+			<point x="639" y="1223"/>
+			<point x="639" y="1274" type="curve" smooth="yes"/>
+			<point x="639" y="1290"/>
+			<point x="643" y="1313"/>
+			<point x="648" y="1334" type="curve" smooth="yes"/>
+			<point x="654" y="1357"/>
+			<point x="656" y="1371"/>
+			<point x="656" y="1387" type="curve" smooth="yes"/>
+			<point x="656" y="1424"/>
+			<point x="646" y="1464"/>
+			<point x="576" y="1464" type="curve" smooth="yes"/>
+			<point x="472" y="1464"/>
+			<point x="374" y="1337"/>
+			<point x="374" y="1056" type="curve" smooth="yes"/>
+			<point x="374" y="826" type="line"/>
+			<point x="600" y="956" type="line"/>
+			<point x="630" y="904" type="line"/>
+			<point x="374" y="757" type="line"/>
+			<point x="374" y="48" type="line"/>
+			<point x="516" y="48" type="line"/>
+			<point x="516" y="0" type="line"/>
+		</contour>
+	</outline>
+	<anchor name="Grave" x="528" y="1480"/>
+	<anchor name="Acute" x="528" y="1480"/>
+	<anchor name="Dotaccent" x="598" y="1520"/>
+	<anchor name="Top" x="528" y="1528"/>
+	<anchor name="DotBelow" x="294" y="-20"/>
+	<anchor name="Bottom" x="294" y="0"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.builtFrom</key>
+			<dict>
+				<key>longs</key>
+				<string>305046596806</string>
+			</dict>
+			<key>org.myiadidot.draft</key>
+			<true/>
+		</dict>
+	</lib>
+</glyph>

@@ -26,6 +26,28 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Phase 11: ẜ ẝ ẚ ⱺ ⱴ (long s with strokes, a with half ring, o with low ring, v with curl); the italics' ƨ.sc
+  - Approved proof: `proofs/2026-12/p11-latin-marks-2026-12-22.pdf` (the
+    four styles beside Charis SIL and Libertinus, text; drawn again from the
+    final sources), with the designer's mends: ⱴ's arm thins from the
+    outside, its inner edge straight on into the loop; the italics' ring in
+    the middle of o's counter.
+  - New: ẜ ẝ ẚ (U+1E9C-1E9D, U+1E9A), ⱺ ⱴ (U+2C7A, U+2C74); no small caps
+    (none has a capital); coverage set Myia_LatinMarks.
+    recipe_bands.mark_recipes, one for the four styles, on each style's own
+    bases: ẜ ł's slash on ſ; ẝ a bar at ħ's height; ẚ ʾ at 0.86 over a's
+    right side (Libertinus; Charis centres it); ⱺ an oval ring on the bowl's
+    bottom; ⱴ v's left arm round a loop and back as a hairline, in the
+    italics the upright's sloped, 0.95 wide (as Libertinus, and ʌ).
+  - ƨ.sc in the Italic and Bold Italic: the final s.sc mirrored (it was made
+    from a heavier s.sc; proof `proofs/2026-12/italic-sc-tone-two-2026-12-22.pdf`,
+    approved); ꜱ ɴ kept as they are.
+  - Kerning: ⱺ as o, ẚ on the left as a; the others in none. f before ẝ is
+    the short f (calt).
+  - Lists, as candidates: ſ's and a's own bends; ẝ's bar read as a serif;
+    the sloped ⱴ against the cursive v.
+  - Shaping: 0 of 4,004,813 existing strings changed in the four styles.
+
 2026-12-22 Phase 11: Ȿ Ɀ Ɱ ƞ Ƞ ẟ (S Z with swash tail, M with hook, n with long right leg, Latin delta)
   - Approved proof: `proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf`
     (the four styles beside Charis SIL and Libertinus, small caps, text;

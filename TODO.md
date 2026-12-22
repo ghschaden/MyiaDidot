@@ -4,12 +4,12 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 ## Next: coverage (Phase 11)
 
-Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: Latin 809/980, Phonetic 481/481; see `scripts/coverage_refs.py`). Add each target set to `scripts/coverage.py` before drawing, build Regular first with each style derived from its own final base, and pass collision, kerning-group, and pair tests as each batch lands.
+Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: Latin 814/980, Phonetic 481/481; see `scripts/coverage_refs.py`). Add each target set to `scripts/coverage.py` before drawing, build Regular first with each style derived from its own final base, and pass collision, kerning-group, and pair tests as each batch lands.
 
 - [ ] **Remaining Latin blocks** (new drawing last):
-  - Latin Extended Additional (`U+1E00–1EFF`, 9 missing; `ẟ` done 2026-12-22)
+  - Latin Extended Additional (`U+1E00–1EFF`, 6 missing; `ẟ`, `ẜ ẝ ẚ` done 2026-12-22)
   - Latin Extended-B (`U+0180–024F`, 15 missing; `Ɇ ɇ Ɏ ɏ`, `Ƶ ƶ ƻ Ƨ ƨ`, `Ƌ ƌ ƍ Ƽ ƽ` done 2026-12-21, `ȡ ȴ ȵ ȶ`, `Ȥ ȥ ȿ ɀ Ɋ ɋ`, `ƞ Ƞ` 2026-12-22)
-  - Latin Extended-C (`U+2C60–2C7F`, 8 missing vs. Charis SIL; `ⱱ`, `Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ`, `Ⱡ ⱡ` done 2026-12-21, `Ȿ Ɀ Ɱ` 2026-12-22)
+  - Latin Extended-C (`U+2C60–2C7F`, 6 missing vs. Charis SIL; `ⱱ`, `Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ`, `Ⱡ ⱡ` done 2026-12-21, `Ȿ Ɀ Ɱ`, `ⱺ ⱴ` 2026-12-22)
   - Latin Extended-D and -E (`U+A720–A7FF`, `U+AB30–AB6F`: medievalist, Germanist)
 - [ ] **Construction manifest**: build on `main` (base, transform, operations per derived letter) before the largest derived batches so they remain checkable.
 - [ ] **Optional coverage follow-ups**:

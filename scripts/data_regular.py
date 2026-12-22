@@ -28,6 +28,7 @@ from recipe_bands import (
     foot_curl,
     hook_swash,
     hooked_q,
+    mark_recipes,
     modifier_tone_geometric,
     open_eight_pieces,
     palatal_tail,
@@ -1273,6 +1274,8 @@ RECIPES = [
     # Phase 11 Spacing Modifier Letters (U+02B0-02FF, 36 glyphs; 2026-12-19)
     ("ʺ", "double", "uni0374", -60),
     ("ʾ", "attach", "space", ("x", [], [("ring", (440, -BIG, BIG, BIG), (555, 1028), (1.14, 1.14, 220, 920))], 440)),
+    # long s with diagonal and high stroke, a with half ring, o with low ring, v with curl (2026-12-22)
+    *((ch, *recipe) for ch, recipe in mark_recipes("Regular").items()),
     ("ʿ", "attach", "space", ("x", [], [("ring", (-BIG, -BIG, 440, BIG), (325, 1028), (1.14, 1.14, 220, 920))], 440)),
     ("˒", "attach", "space", ("x", [], [("ring", (440, -BIG, BIG, BIG), (555, 1258), (1.10, 1.10, 220, 442))], 440)),
     ("˓", "attach", "space", ("x", [], [("ring", (-BIG, -BIG, 440, BIG), (325, 1258), (1.10, 1.10, 220, 442))], 440)),
