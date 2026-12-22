@@ -1,8 +1,7 @@
 # Myia Didot — working notes for Gemini agents
 
 Gemini / Antigravity agents work in `~/src/MyiaDidot` on `main`, following the
-project ground rules in `CLAUDE.md` (ignore the paused Codex worktree redirect
-in `AGENTS.md`).
+project ground rules in `CLAUDE.md`.
 
 To preserve quality and visual review while keeping token spend low, follow
 these operating rules:
