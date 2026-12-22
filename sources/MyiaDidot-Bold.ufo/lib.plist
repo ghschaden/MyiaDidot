@@ -172,6 +172,8 @@
 			<string>added</string>
 			<key>Eng uni1E97</key>
 			<string>added</string>
+			<key>Eng uni1EFB</key>
+			<string>added</string>
 			<key>Eng uni2C61</key>
 			<string>added</string>
 			<key>Eng uni2C68</key>
@@ -1148,6 +1150,8 @@
 			<string>added</string>
 			<key>public.kern1.F uni1EE1</key>
 			<string>added</string>
+			<key>public.kern1.F uni1EFD</key>
+			<string>added</string>
 			<key>public.kern1.Gamma Alphatonos</key>
 			<string>added</string>
 			<key>public.kern1.Gamma iotadieresis</key>
@@ -1472,6 +1476,8 @@
 			<string>added</string>
 			<key>public.kern1.T uni1D6C</key>
 			<string>added</string>
+			<key>public.kern1.T uni1EFD</key>
+			<string>added</string>
 			<key>public.kern1.Tau iotadieresistonos</key>
 			<string>added</string>
 			<key>public.kern1.Tau uni1F0A</key>
@@ -1649,6 +1655,8 @@
 			<key>public.kern1.U uni1E96</key>
 			<string>added</string>
 			<key>public.kern1.U uni1E97</key>
+			<string>added</string>
+			<key>public.kern1.U uni1EFB</key>
 			<string>added</string>
 			<key>public.kern1.U uni2C61</key>
 			<string>added</string>
@@ -1872,6 +1880,8 @@
 			<string>added</string>
 			<key>public.kern1.V uni1EB5</key>
 			<string>added</string>
+			<key>public.kern1.V uni1EFB</key>
+			<string>added</string>
 			<key>public.kern1.V uni2C61</key>
 			<string>added</string>
 			<key>public.kern1.V uni2C68</key>
@@ -2051,6 +2061,8 @@
 			<key>public.kern1.Y uni1EB5</key>
 			<string>added</string>
 			<key>public.kern1.Y uni1EB7</key>
+			<string>added</string>
+			<key>public.kern1.Y uni1EFB</key>
 			<string>added</string>
 			<key>public.kern1.Y uni2C61</key>
 			<string>added</string>
@@ -2534,6 +2546,8 @@
 			<string>added</string>
 			<key>uni0187 uni1E97</key>
 			<string>added</string>
+			<key>uni0187 uni1EFB</key>
+			<string>added</string>
 			<key>uni0187 uni2C61</key>
 			<string>added</string>
 			<key>uni0187 uni2C68</key>
@@ -2702,6 +2716,8 @@
 			<string>added</string>
 			<key>uni019D uni1E97</key>
 			<string>added</string>
+			<key>uni019D uni1EFB</key>
+			<string>added</string>
 			<key>uni019D uni2C61</key>
 			<string>added</string>
 			<key>uni019D uni2C68</key>
@@ -2791,6 +2807,8 @@
 			<key>uni01B3 uni1D6C</key>
 			<string>added</string>
 			<key>uni01B3 uni1E2F</key>
+			<string>added</string>
+			<key>uni01B3 uni1EFB</key>
 			<string>added</string>
 			<key>uni01BC uni0209</key>
 			<string>added</string>
@@ -2909,6 +2927,8 @@
 			<key>uni0244 uni0201</key>
 			<string>added</string>
 			<key>uni0244 uni026C</key>
+			<string>added</string>
+			<key>uni0244 uni1EFD</key>
 			<string>added</string>
 			<key>uni024A braceright.case</key>
 			<string>added</string>
@@ -3035,6 +3055,8 @@
 			<key>uni024E uni1E96</key>
 			<string>added</string>
 			<key>uni024E uni1E97</key>
+			<string>added</string>
+			<key>uni024E uni1EFB</key>
 			<string>added</string>
 			<key>uni024E uni2C61</key>
 			<string>added</string>
@@ -4924,6 +4946,10 @@
 			<string>added</string>
 			<key>uni1EF9.sc zerosuperior</key>
 			<string>added</string>
+			<key>uni1EFC uni0209</key>
+			<string>added</string>
+			<key>uni1EFF.sc zerosuperior</key>
+			<string>added</string>
 			<key>uni1F34 threesuperior</key>
 			<string>added</string>
 			<key>uni1F35 threesuperior</key>
@@ -5821,6 +5847,8 @@
 			<key>uni2C72 uni1E97</key>
 			<string>added</string>
 			<key>uni2C72 uni1E9D</key>
+			<string>added</string>
+			<key>uni2C72 uni1EFB</key>
 			<string>added</string>
 			<key>uni2C72 zerosuperior</key>
 			<string>added</string>
@@ -9325,6 +9353,15 @@
 			<string>uni01BE</string>
 			<string>uni0185.sc</string>
 			<string>uni01A3.sc</string>
+			<string>uni1EFA</string>
+			<string>uni1EFB</string>
+			<string>uni1EFC</string>
+			<string>uni1EFD</string>
+			<string>uni1EFE</string>
+			<string>uni1EFF</string>
+			<string>uni1EFB.sc</string>
+			<string>uni1EFD.sc</string>
+			<string>uni1EFF.sc</string>
 			<string>zero.tf</string>
 			<string>one.tf</string>
 			<string>two.tf</string>
@@ -13992,6 +14029,24 @@
 			<key>uni1EF9</key>
 			<string>base</string>
 			<key>uni1EF9.sc</key>
+			<string>base</string>
+			<key>uni1EFA</key>
+			<string>base</string>
+			<key>uni1EFB</key>
+			<string>base</string>
+			<key>uni1EFB.sc</key>
+			<string>base</string>
+			<key>uni1EFC</key>
+			<string>base</string>
+			<key>uni1EFD</key>
+			<string>base</string>
+			<key>uni1EFD.sc</key>
+			<string>base</string>
+			<key>uni1EFE</key>
+			<string>base</string>
+			<key>uni1EFF</key>
+			<string>base</string>
+			<key>uni1EFF.sc</key>
 			<string>base</string>
 			<key>uni1F00</key>
 			<string>base</string>

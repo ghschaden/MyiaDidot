@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-22 Phase 11: Ỻ ỻ Ỽ ỽ Ỿ ỿ (middle-Welsh LL, middle-Welsh V, Y with loop)
+  - Approved proof: `proofs/2026-12/p11-latin-middle-welsh-2026-12-22.pdf` (the
+    four styles beside Charis SIL and Libertinus, small caps, text; drawn
+    again from the final sources). The designer's choices: Ỽ ỽ wide, the upper end
+    cut without a ball, the bowl's tip blunt and round, the uprights' bowl as
+    round as the italics'; Ỿ ỿ's loop ends at one thickness.
+  - New: Ỻ ỻ Ỽ ỽ Ỿ ỿ (U+1EFA-1EFF), small caps ỻ.sc ỽ.sc ỿ.sc; coverage set
+    Myia_LatinMiddleWelsh; Latin Extended Additional is complete against
+    Charis SIL. recipe_bands.welsh_recipes, one for the four styles, on each
+    style's own bases: Ỻ I and L on common serifs; ỻ l twice, a bar through
+    both at ħ's height; Ỽ ỽ drawn on O's and o's strokes; Ỿ ỿ Y and y, the
+    thin diagonal run round a loop on its left and back across itself, as
+    thick as the diagonal (the italics' ỿ, which has a stem there: a hairline).
+  - Kerning: Ỻ as L and H, Ỽ ỽ on the left as O o, Ỿ on the right as Y, ỿ as
+    y, where the groups' pairs keep clear; ỻ in none. f before ỻ is the
+    short f (calt).
+  - Lists, as candidates: ỽ's top a pixel off the ascender line at 9-11 px
+    (its end is cut aslant, a corner only at that height); Ỽ and ỽ.sc 12-17
+    over the capitals' height, Ỿ ỿ.sc 12-16 under the line; rounding kinks
+    (1-3 degrees) at the bowl's tip and in the italics' ỿ; Ỻ's kinks at I's
+    and L's own serifs; the italics' Ỿ ỿ.sc lighter (one heavy arm), their ỿ
+    steeper; bends of ỻ as l's; jumps at the loops' and the bowls' extremes.
+  - Shaping: 0 of 4,109,879 existing strings changed in the four styles.
+
 2026-12-22 Phase 11: Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ (tone six, OI, reversed esh loop, ezh with tail, inverted glottal stop with stroke)
   - Approved proof: `proofs/2026-12/p11-latin-tone-six-oi-2026-12-22.pdf` (the
     four styles beside Charis SIL and Libertinus, small caps, text; drawn

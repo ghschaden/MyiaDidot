@@ -42,6 +42,7 @@ from recipe_bands import (
     spacing_mod_geometric,
     spacing_mod_mark_recipes,
     swash_cap_recipes,
+    welsh_recipes,
 )
 
 KX = 1.04  # widening, so the counters keep their light
@@ -145,6 +146,8 @@ BOLD_REBUILD = {
     **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold's own final base" for c in (*old_letter_recipes("Bold"), "ⱹ")},
     # Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ, small caps ƅ ƣ (2026-12-22): on the style's own final bases
     **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold's own final base" for c in last_b_recipes("Bold")},
+    # Ỻ ỻ Ỽ ỽ Ỿ ỿ, small caps ỻ ỽ ỿ (2026-12-22): on the style's own final bases
+    **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold's own final base" for c in welsh_recipes("Bold")},
     # the letters with curl (2026-12-22)
     **{f"uni{ord(c):04X}": f"{c}: the curl on Bold's own final base" for c in "ȡȴȵȶ"},
     **{f"{"uni" if ord(c) < 0x10000 else "u"}{ord(c):04X}": f"{c}: Bold's own ɕ or ʑ, its ring open (2026-12-22)" for c in "ʥʨᶝ𝼏"},
@@ -580,6 +583,7 @@ BOLD_RECIPES = {
     **hwair_recipes("Bold"),
     **old_letter_recipes("Bold"),
     **last_b_recipes("Bold"),
+    **welsh_recipes("Bold"),
     # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
     **{ch: ("attach", base, Stroke(base, 450, didot_foot_curl_stroke(
         foot=foot, **foot_curl("Bold", ch)),

@@ -1900,6 +1900,168 @@ def last_b_recipes(style):
     }
 
 
+# Ỻ ỻ Ỽ ỽ Ỿ ỿ and their small caps (2026-12-22, the designer: proofs/2026-12/
+# p11-latin-middle-welsh-2026-12-22.pdf), one table per style. Ỻ ỻ: how
+# far the second letter stands from the first; bar: ỻ's, left and right of the
+# stems. Ỽ ỽ: the ink's width, the upper end's x and height, the bowl's right
+# side's height, its tip (x, y), all from the left edge. Ỿ ỿ: where the base is cut, the
+# loop's foot, top, width (left of the
+# diagonal), left side's thickness, where the diagonal starts to bend, how far
+# right and at what height the hairline ends
+WELSH = {
+    "Regular": {"Ỻ": 400, "ỻ": 450, "bar": (130, 130),
+                "Ỽ": (1035, 975, 1450, 535, 650, 950), "ỽ": (895, 850, 1496, 505, 540, 885),
+                "ỽ.sc": (795, 755, 1052, 390, 505, 655),
+                "Ỿ": (760, -16, 450, 350, 120, 330, 230, 130), "ỿ": (260, -630, -190, 330, 100, -270, 230, -440),
+                "ỿ.sc": (560, -12, 335, 270, 100, 225, 180, 95)},
+    "Italic": {"Ỻ": 370, "ỻ": 430, "bar": (130, 130),
+               "Ỽ": (975, 930, 1450, 420, 500, 965), "ỽ": (830, 795, 1496, 385, 400, 900),
+               "ỽ.sc": (745, 705, 1052, 305, 390, 665),
+               "Ỿ": (760, -16, 430, 350, 115, 350, 230, 130), "ỿ": (20, -481, -90, 420, 95, -60, 170, -330),
+               "ỿ.sc": (560, -12, 325, 270, 96, 265, 180, 95)},
+    "Bold": {"Ỻ": 500, "ỻ": 540, "bar": (130, 130),
+             "Ỽ": (1150, 1090, 1450, 535, 735, 875), "ỽ": (990, 930, 1496, 505, 615, 835),
+             "ỽ.sc": (885, 835, 1052, 390, 585, 615),
+             "Ỿ": (800, -16, 460, 410, 180, 310, 250, 130), "ỿ": (290, -630, -190, 380, 155, -270, 240, -440),
+             "ỿ.sc": (610, -12, 345, 330, 145, 225, 190, 95)},
+    "BoldItalic": {"Ỻ": 470, "ỻ": 520, "bar": (130, 130),
+                   "Ỽ": (1080, 1025, 1450, 420, 560, 890), "ỽ": (930, 885, 1496, 385, 460, 850),
+                   "ỽ.sc": (840, 795, 1052, 305, 455, 625),
+                   "Ỿ": (790, -16, 440, 410, 170, 350, 240, 130), "ỿ": (20, -485, -80, 460, 150, -60, 180, -330),
+                   "ỿ.sc": (600, -12, 335, 320, 140, 265, 190, 95)},
+}
+
+
+def _rounds(nodes):
+    """_curve, an ellipse's quarter where it turns from level to upright or
+    back: a narrow counter's side would bend in"""
+    out = [nodes[0][:2]]
+    for a, b in zip(nodes, nodes[1:]):
+        if a[2] % 90 == b[2] % 90 == 0 and (a[2] - b[2]) % 180:
+            out.append(_quarter(*a[:2], *b[:2], a[2] % 180 == 0, 0.58))
+        else:
+            out += _curve([a, b])[1:]
+    return out
+
+
+def _flat(points):
+    return [q for p in points for q in (p if isinstance(p[0], tuple) else (p,))]
+
+
+def _ribbon(nodes, t):
+    """a "poly" piece's points of a stroke t thick through (x, y, heading in degrees)"""
+    def side(s):
+        return [(x - s * t / 2 * math.sin(math.radians(d)), y + s * t / 2 * math.cos(math.radians(d)), d) for x, y, d in nodes]
+    return [*_curve(side(1)), *_curve([(x, y, d + 180) for x, y, d in reversed(side(-1))])]
+
+
+def double_l(style, ch, first, base, up):
+    """Ỻ I and L, ỻ l and l on common serifs, ỻ with a bar through both at ħ's height"""
+    import derive
+
+    dx = WELSH[style][ch]
+    pieces = [(base, (-BIG, -BIG, BIG, BIG), (0, 0), (1, 1, dx, 0))]
+    if ch == "ỻ":
+        y, t = MARKS[style]["bar"][:2]
+        l, r = derive.stems_at(up, base, y)[0]
+        a, b = WELSH[style]["bar"]
+        pieces.append(("rect", (round(l - a, 1), y - t / 2, round(r + dx + b, 1), y + t / 2), *WHOLE))
+    return ("c" if ch == "Ỻ" else "x", [], pieces, up[base].width + dx)
+
+
+def welsh_v(style, ch, base, up):
+    """Ỽ ỽ: 6 with its bowl open at the top, on O's (o's) strokes"""
+    import derive
+
+    (left, low, *_), thick, hair = derive.strokes(up, base)
+    w, xe, top, yr, xt, yt = WELSH[style][ch]
+    right, cx = left + w, left + 0.52 * w
+    yl = 0.40 * top
+    end = (0.36 if "Bold" in style else 0.46) * thick  # the upper end, cut: heavier than a hairline (the designer)
+    inside, tx, ty = right - 0.84 * thick, left + xt, yt
+
+    def away(x, y, ex, ey, upright):
+        """the heading at (x, y) of an arc on to (ex, ey), upright there: a
+        little less than a circle's, so that it never bends in"""
+        chord = math.degrees(math.atan2(ey - y, ex - x))
+        return chord - 0.8 * math.remainder(upright - chord, 360)
+
+    # the bowl's tip blunt and round, no spike (the designer)
+    e = 0.15 * thick
+    out, into = away(tx, ty, right, yr, -90) + 180, away(tx, ty, inside, yr - 10, -90)
+    for _ in range(4):  # each arc from where the round end stops
+        a, b = out - 90, into + 270
+        tip = [(tx + e * math.cos(math.radians(d)), ty + e * math.sin(math.radians(d)), d + 90) for d in (a, (a + b) / 2, b)]
+        out, into = away(*tip[0][:2], right, yr, -90) + 180, away(*tip[-1][:2], inside, yr - 10, -90)
+    outer = [(left + xe, top, away(left + xe, top, left, yl, -90)), (left, yl, -90), (cx, low, 0), (right, yr, 90), *tip]
+    x, y = left + xe + 0.2 * end, top - end
+    inner = [(*tip[-1][:2], into), (inside, yr - 10, -90), (cx, low + hair, 180), (left + thick, yl, 90),
+             (x, y, away(x, y, left + thick, yl, -90) + 180)]
+    return ("c" if ch == "Ỽ" else "s" if ch.endswith(".sc") else "x", [(-BIG, -BIG, BIG, BIG)],
+            [("poly", [*_rounds(outer), *_rounds(inner)[1:]], *WHOLE)], round(right + 0.9 * left))
+
+
+def looped_y(style, ch, base, up):
+    """Ỿ ỿ: Y's (y's) arms, the thin one run down round a loop on its left
+    and back across itself, a hairline"""
+    import derive
+
+    y0, low, high, w, side, bend, out, yend = WELSH[style][ch]
+    hair = derive.strokes(up, {"Ỿ": "O", "ỿ": "o"}.get(ch, "o.sc"))[2]
+    runs = [derive.stems_at(up, base, y) for y in (y0, y0 + 60)]
+    l, r = runs[0][-1]
+    ml = (runs[1][-1][0] - l) / 60
+    mr = (runs[1][-1][1] - r) / 60
+    m = (ml + mr) / 2
+    cuts, pieces = [(-BIG, -BIG, BIG, y0)], []
+    if ch == "ỿ" and "Italic" in style:  # two stems: only the second cut, the first one's foot kept
+        cuts = [(-BIG, -BIG, BIG, -60), (l - 20, -BIG, BIG, y0)]
+    else:  # the thick arm run on into the thin one
+        (a, b), (a1, b1) = runs[0][0], runs[1][0]
+        ka, kb = (a1 - a) / 60, (b1 - b) / 60
+
+        def meet(x, k):
+            t = (l - x) / (k - ml)
+            return x + k * t, y0 + t
+        p, q = meet(a, ka), meet(b, kb)
+        pieces.append(("poly", [(a - ka, y0 + 1), (b + kb, y0 + 1), q, (q[0] + 25, q[1]), (p[0] + 25, p[1]), p], *WHOLE))
+    yb = bend
+    xc = (l + r) / 2 + m * (yb - y0)
+    ym = (low + high) / 2
+    xm = xc + m * (ym - yb)
+    a, b = xm - w, xm - w + side  # the loop's left side
+    down = [(x + k * (yb - y0), yb, math.degrees(math.atan2(-1, -k))) for x, k in ((r, mr), (l, ml))]
+    # the loop's end as thick as the diagonal (the italics' ỿ has a stem there), all along
+    t = 1.1 * hair if ch == "ỿ" and "Italic" in style else (r - l) / math.hypot(1, m)
+    # the counter's lowest and highest points between that side and the diagonal
+    foot, head = (b + 0.45 * (xc - (r - l) / 2 + m * (y - yb) - b) for y in (low + hair, high - t))
+    outer = [down[0], (xm - 0.52 * w, low, 180), (a, ym, 90), (head, high, 0)]
+    inner = [(head, high - t, 180), (b, ym, -90), (foot, low + hair, 0), (*down[1][:2], down[1][2] + 180)]
+    p0, p1, p2, p3 = _flat(_curve([(head, high - t / 2, 0), (xm + out, yend, -38)]))
+    u = 0.42  # its node inside the diagonal: halfway it came on its edge, a crumb
+    mid = [(1 - u) ** 3 * a + 3 * u * (1 - u) ** 2 * b + 3 * u * u * (1 - u) * c + u ** 3 * d for a, b, c, d in zip(p0, p1, p2, p3)]
+    dx, dy = ((1 - u) ** 2 * (b - a) + 2 * u * (1 - u) * (c - b) + u * u * (d - c) for a, b, c, d in zip(p0, p1, p2, p3))
+    turn = math.degrees(math.atan2(dy, dx))
+    pieces += [("poly", [(l + ml, y0 + 1), (r + mr, y0 + 1), *_rounds(outer), *_rounds(inner)], *WHOLE),
+               ("poly", _ribbon([(*p0, 0), (*mid, turn), (*p3, -38)], t), *WHOLE)]
+    return ("c" if ch == "Ỿ" else "s" if ch.endswith(".sc") else "x", cuts, pieces, up[base].width)
+
+
+def welsh_recipes(style):
+    """{ch: recipe} of a style's Ỻ ỻ Ỽ ỽ Ỿ ỿ and the small caps ỻ ỽ ỿ"""
+    return {
+        "Ỻ": ("attach", "I", OnBase(partial(double_l, style, "Ỻ", "I", "L"), "I", ("L",))),
+        "ỻ": ("attach", "l", OnBase(partial(double_l, style, "ỻ", "l", "l"), "l")),
+        "Ỽ": ("attach", "O", OnBase(partial(welsh_v, style, "Ỽ", "O"), "O")),
+        "ỽ": ("attach", "o", OnBase(partial(welsh_v, style, "ỽ", "o"), "o")),
+        "Ỿ": ("attach", "Y", OnBase(partial(looped_y, style, "Ỿ", "Y"), "Y", ("O",))),
+        "ỿ": ("attach", "y", OnBase(partial(looped_y, style, "ỿ", "y"), "y", ("o",))),
+        "ỻ.sc": ("enlarge", "uni1EFA", ("O", "o.sc")),
+        "ỽ.sc": ("attach", "o.sc", OnBase(partial(welsh_v, style, "ỽ.sc", "o.sc"), "o.sc")),
+        "ỿ.sc": ("attach", "y.sc", OnBase(partial(looped_y, style, "ỿ.sc", "y.sc"), "y.sc", ("o.sc",))),
+    }
+
+
 def q_tail(l, r, t, y_cut, depth, bold=False, rsb=0):
     """ɋ Ɋ ɋ.sc (2026-12-22): q's stem, from where it stands alone under the
     bowl's crotch (cut higher, the bowl's end was cut open), into the

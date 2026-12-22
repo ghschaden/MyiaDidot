@@ -39,6 +39,7 @@ from recipe_bands import (
     retroflex_tail,
     spacing_mod_geometric,
     swash_cap_recipes,
+    welsh_recipes,
 )
 
 BIG = 10000
@@ -1231,6 +1232,8 @@ RECIPES = [
                                 didot_esh_curl_pieces(247, 411, -80, **ESH_CURL["Regular"]), 800)),
     # tone six, OI, reversed esh loop, ezh with tail, inverted glottal stop with stroke (2026-12-22)
     *((ch, *recipe) for ch, recipe in last_b_recipes("Regular").items()),
+    # middle-Welsh LL and V, Y with loop (2026-12-22)
+    *((ch, *recipe) for ch, recipe in welsh_recipes("Regular").items()),
     # ȡ ȴ ȵ ȶ (2026-12-22): ʆ's curl mirrored, standing
     # on the baseline (the designer), the serif or t's exit cut away
     *((ch, "attach", base, ("x", cuts, didot_foot_curl_pieces(l, r, overlap=26, **foot_curl("Regular", ch))

@@ -47,6 +47,7 @@ from recipe_bands import (
     spacing_mod_geometric,
     spacing_mod_mark_recipes,
     swash_cap_recipes,
+    welsh_recipes,
 )
 
 # the Bold Italic's, from the Italic's lighter stems (data_italic.WEIGHT 10):
@@ -196,6 +197,8 @@ ITALIC_BOLD_REBUILD = {
     **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold Italic's own final base" for c in (*old_letter_recipes("BoldItalic"), "ⱹ")},
     # Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ, small caps ƅ ƣ (2026-12-22): on the style's own final bases
     **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold Italic's own final base" for c in last_b_recipes("BoldItalic")},
+    # Ỻ ỻ Ỽ ỽ Ỿ ỿ, small caps ỻ ỽ ỿ (2026-12-22): on the style's own final bases
+    **{f"uni{ord(c[0]):04X}{c[1:]}": f"{c}: made on Bold Italic's own final base" for c in welsh_recipes("BoldItalic")},
     "uni01A8.sc": "ƨ.sc: the Bold Italic's own s.sc mirrored (the designer, 2026-12-22)",
     # the letters with curl (2026-12-22)
     **{f"uni{ord(c):04X}": f"{c}: the curl on Bold Italic's own final base" for c in "ȡȴȵȶ"},
@@ -1145,6 +1148,7 @@ ITALIC_BOLD_RECIPES = {
     **hwair_recipes("BoldItalic"),
     **old_letter_recipes("BoldItalic"),
     **last_b_recipes("BoldItalic"),
+    **welsh_recipes("BoldItalic"),
     "ƨ.sc": ("mirror", "s.sc", None),
     # ȡ ȴ ȵ ȶ (2026-12-22): the Regular's loop on the style's own stems
     **{ch: ("attach", base, Stroke(base, y, didot_foot_curl_stroke(

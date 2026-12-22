@@ -606,6 +606,21 @@ uni1DBE kink 1                   # candidate Phase 11 cap modifiers, extIPA, tur
 uni1DBE wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 3 a
 uni1E9A wobble 1                 # candidate Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): 1 against 0: 1158,1284 3 degrees
 uni1E9E stroke 1                 # designed (as the Italic's line) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 369 against 304 (1.21, darker)
+uni1EFA kink 2                   # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 848,1355 3.4 degrees; 596,70 5.2 degrees
+uni1EFC base 1                   # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 2% of O kept (attach)
+uni1EFC style 1                  # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): closer to the Regular's uni1EFC (0.71) than to O (0.23)
+uni1EFC zone 1                   # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): top +16 from 1434
+uni1EFD base 1                   # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 12% of o kept (attach)
+uni1EFD.sc base 1                # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 10% of o.sc kept (attach)
+uni1EFD.sc style 1               # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): closer to the Regular's uni1EFD.sc (0.70) than to o.sc (0.21)
+uni1EFD.sc zone 1                # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): top +13 from 1040
+uni1EFE zone 1                   # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): bottom -16 from 0
+uni1EFF kink 1                   # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 632,20 1.2 degrees
+uni1EFF slant 1                  # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 17.7 degrees, not 15.2
+uni1EFF zone 1                   # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): bottom -23 from -462
+uni1EFF.sc base 1                # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 59% of y.sc kept (attach)
+uni1EFF.sc stroke 1              # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): sc 200 against 258 (0.78, lighter)
+uni1EFF.sc zone 1                # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): bottom -12 from 0
 uni2071 wobble 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-bolds-2026-12-15.pdf): 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
 uni207F smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 579,861 2.7 degrees
 uni2093 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 164,-60 2.2 degrees
