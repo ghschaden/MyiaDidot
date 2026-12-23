@@ -77,6 +77,12 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
 
 ## 1.000 release
 
+What stays fixed from 1.000 on: README.md, "Versions and layout stability". Full Charis coverage is not a condition. In this order:
+
+- [ ] **Last spacing pass**: spacing and kerning of the common letters in all four styles, the capitals beside a hyphen (above) included. First write down which letters are "common" (proposal: those of the languages README.md names).
+- [ ] **Line height**: vertical metrics that also fit the tallest and deepest letters still planned (`make winmetrics` follows the glyphs there are).
+- [ ] **0.95 release**, to be tried on real texts.
+- [ ] **Metrics test**: fails when a fixed advance width, kerning pair or the line height changes.
 - [ ] Run full QA (`make qa`, `make udhr`, `make reproduce`, `make precommit`).
 - [ ] Update `README.md`, `FONTLOG.txt`, and specimen/CTAN docs with final counts and coverage.
 - [ ] Run `make release`, verify on clean machines, tag and publish `v1.000`.

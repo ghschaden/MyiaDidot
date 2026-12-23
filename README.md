@@ -114,6 +114,39 @@ These localized forms are available:
   not covered.
 - **No variable font:** the four styles are separate static fonts.
 
+## Versions and layout stability
+
+When a font's letter widths, kerning or line height change, a document that
+is opened or compiled again with the new version can break its lines and
+pages differently. Finished PDFs are not affected: they embed the font.
+
+**Before 1.000**, spacing, kerning and line height may still change in any
+release. If a document must keep its layout, keep the font version you set
+it with; earlier versions stay available on the releases page.
+
+**From 1.000 on**, these stay fixed until a 2.000:
+
+- the line height (vertical metrics);
+- the widths of the space, figures, punctuation, small capitals and the
+  common letters of Latin, Greek and Cyrillic;
+- the kerning between them.
+
+New characters and optional features can still be added, and letters
+redrawn within their width. Rare letters, such as phonetic symbols, may
+still have their spacing corrected; FONTLOG.txt will say so. A release that
+changes any of the fixed points will be numbered 2.000 and will warn that
+text can reflow.
+
+Full Charis coverage is not a condition for 1.000. The steps before it are:
+
+1. a last pass over the spacing and kerning of the common letters in all
+   four styles;
+2. a line height that also fits the tallest and deepest letters still
+   planned;
+3. a 0.95 release to be tried on real texts;
+4. an automatic test that fails when a fixed width, kerning pair or the
+   line height changes.
+
 ## Credits
 
 - Theano Didot: Alexey Kryukov (2007–2011), the base of the Regular.
