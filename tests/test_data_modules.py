@@ -1,5 +1,5 @@
 """The generators' data modules hold data only (T5, docs/claude/tables.md):
-each imports only other data modules, italic_geometry, recipe_bands (the
+each imports only other data modules, italic_geometry, hyphen_pairs, recipe_bands (the
 bands that read their base, 2026-11-27: at import only the standard library,
 held below) and the standard library, its functions read nothing but their own arguments and math,
 and its generator re-exports every name, so GENERATOR.NAME still reads
@@ -35,7 +35,7 @@ def test_imports_only_data(path):
             continue
         for mod in mods:
             top = mod.split(".")[0]
-            assert (top.startswith("data_") or top in ("italic_geometry", "recipe_bands")
+            assert (top.startswith("data_") or top in ("italic_geometry", "recipe_bands", "hyphen_pairs")
                     or top in sys.stdlib_module_names), \
                 f"{path.name}:{node.lineno} imports {mod}"
 

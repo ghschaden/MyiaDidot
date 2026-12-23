@@ -11,6 +11,7 @@ from functools import partial
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS, belt_bold_L, belt_bold_l
 from data_italic import hook_n_stem, hung_tail, run_j_loop_low
 from data_regular import lari
+from hyphen_pairs import beside_hyphen
 from italic_geometry import SLANT, XH
 from recipe_bands import (
     BIG,
@@ -1494,6 +1495,13 @@ ITALIC_ANCHOR_NUDGE = {("u", "Horn"): 45, ("e", "Dotaccent"): 93, ("z", "Dotacce
 # Most pairs had no source pair adjustment. va overrides its inherited class
 # pair; fr is made 33 units looser relative to the references' range.
 ITALIC_BOLD_KERNING = {
+    # capitals beside a hyphen (2026-12-23): just inside the references' range (sign_pairs.py); 0: not the Italic's
+    **beside_hyphen({
+        "-J": 0, "-S": -49, "-X": -39, "-Z": -27, "-Σ": 0, "-Ω": 23,
+        "-Ж": -33, "-Ч": -51, "-Э": 0, "-Я": -56, "B-": 0, "J-": 46, "N-": 45, "Q-": -38,
+        "U-": 24, "Z-": 0, "Δ-": -128, "Λ-": 0, "Σ-": 45, "Φ-": 0, "Ψ-": 101, "Ђ-": -40,
+        "Ћ-": 0, "Б-": 28, "Ф-": 0, "Ц-": 0, "Щ-": 0, "Ґ-": 0,
+    }),
     # quotes and hyphens (2026-12-22): the median of the reference italics, the
     # Italic's and the Bold Italic's together (a hyphen after a capital: the
     # Italic's, scaled); the rule sets A” and a hyphen before one plain by their sign

@@ -143,6 +143,23 @@ def unicodes(gs):
     return glyphsets.unicodes_per_glyphset(gs)
 
 
+# The common letters: their widths and kerning stay fixed from 1.000 on
+# (README.md, "Versions and layout stability"). The alphabets of the languages
+# README names; GF's Cyrillic Core also has Kazakh's, so Cyrillic is spelled out.
+COMMON_SETS = ["GF_Latin_Core", "GF_Latin_Vietnamese", "GF_Latin_PriAfrican", "GF_Greek_Core", "GF_Greek_Plus"]
+COMMON_MORE = (
+    "ƏəƉɖƑƒƔɣƲʋǍǎǏǐǑǒ"  # Azerbaijani, Ewe, Lingala
+    "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЁІЇЄҐЎЂЃЅЈЉЊЋЌЏ"
+    "абвгдежзийклмнопрстуфхцчшщъыьэюяёіїєґўђѓѕјљњћќџ"
+)
+
+
+def common_letters():
+    """The code points of the common letters."""
+    cps = {cp for gs in COMMON_SETS for cp in unicodes(gs)}
+    return {cp for cp in cps if unicodedata.category(chr(cp)).startswith("L")} | {ord(c) for c in COMMON_MORE}
+
+
 def classify(cp, have):
     nfd = unicodedata.normalize("NFD", chr(cp))
     if len(nfd) == 1:

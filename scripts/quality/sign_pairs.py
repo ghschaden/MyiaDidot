@@ -26,7 +26,16 @@ import italic_kerning  # noqa: E402
 PAIRS = ("T-", "V-", "W-", "Y-", "-T", "-V", "-W", "-Y", "“A", "‘A", "A”", "A’")
 TWINS = {"Т": "T", "Τ": "T", "У": "Y", "Υ": "Y", "Ѵ": "V"}
 PAIRS += tuple(p for c in (*TWINS, "Г", "Γ") for p in (f"{c}-", f"-{c}"))
+TWINS |= dict(zip("АВЕКМНОРСХЅІЈΑΒΕΖΗΙΚΜΝΟΡΧ", "ABEKMHOPCXSIJABEZHIKMNOPX"))
 MARGIN = 5  # thousandths of the em past the range
+# the other capitals beside a hyphen, held less closely. Not measured: Ў, У's
+# with its breve the outermost ink
+MORE = tuple(p for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯЂЋЉЊЏЄІЇЈЅҐ"
+             "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ" for p in (f"{c}-", f"-{c}") if p not in PAIRS)
+MORE_MARGIN = 10
+# tight only by a tail or foot below the hyphen, the white at its height being
+# plain (no fault: the designer's sheet of 2026-12-23)
+LOW = ("Є-", "-Э", "-Д", "-Δ")
 
 
 def whites(path):
@@ -45,7 +54,7 @@ def whites(path):
         return (buf.glyph_positions[0].x_advance - left.bounds[2] + right.bounds[0]) * 1000 / em
 
     return {p: white(p) - white("".join("H" if c.isalpha() else c for c in p))
-            for p in PAIRS if all(ord(c) in cmap for c in p)}
+            for p in PAIRS + MORE if all(ord(c) in cmap for c in p)}
 
 
 def outside(style, otf):
@@ -58,7 +67,9 @@ def outside(style, otf):
         theirs = [r[p] for r in refs for p in {pair, twin} if p in r]
         low, high = min(theirs), max(theirs)
         off = w - high if w > high else w - low if w < low else 0
-        if abs(off) > MARGIN:
+        if off < 0 and pair in LOW:
+            continue
+        if abs(off) > (MARGIN if pair in PAIRS else MORE_MARGIN):
             out[pair] = round(off)
     return out
 

@@ -903,6 +903,11 @@
 			<key>zerosuperior</key>
 			<integer>8</integer>
 		</dict>
+		<key>Q</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>-38</integer>
+		</dict>
 		<key>R</key>
 		<dict>
 			<key>e</key>
@@ -1059,6 +1064,26 @@
 			<integer>8</integer>
 			<key>zeta</key>
 			<integer>92</integer>
+		</dict>
+		<key>Z</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
+		</dict>
+		<key>Zacute</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
+		</dict>
+		<key>Zcaron</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
+		</dict>
+		<key>Zdotaccent</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
 		</dict>
 		<key>a</key>
 		<dict>
@@ -4316,6 +4341,8 @@
 			<integer>-60</integer>
 			<key>public.kern2.Y.sc</key>
 			<integer>109</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
 			<key>uni1D6C</key>
 			<integer>8</integer>
 		</dict>
@@ -4344,6 +4371,8 @@
 			<integer>-112</integer>
 			<key>public.kern2.Upsilon</key>
 			<integer>-19</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
 			<key>uni1F08</key>
 			<integer>-11</integer>
 			<key>uni1F09</key>
@@ -4474,6 +4503,8 @@
 			<integer>-116</integer>
 			<key>public.kern2.Theta</key>
 			<integer>-92</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>-128</integer>
 			<key>public.kern2.quoteright</key>
 			<integer>-196</integer>
 		</dict>
@@ -4681,6 +4712,8 @@
 			<integer>0</integer>
 			<key>public.kern2.AE</key>
 			<integer>-65</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>46</integer>
 			<key>u1DF05</key>
 			<integer>50</integer>
 			<key>u1DF11</key>
@@ -5007,6 +5040,8 @@
 			<integer>-37</integer>
 			<key>public.kern2.epsilontonos</key>
 			<integer>-33</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
 			<key>public.kern2.omega</key>
 			<integer>-29</integer>
 			<key>public.kern2.omicron</key>
@@ -5090,6 +5125,8 @@
 			<integer>0</integer>
 			<key>public.kern2.O</key>
 			<integer>-22</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>45</integer>
 			<key>u1DF05</key>
 			<integer>68</integer>
 			<key>u1DF11</key>
@@ -5204,6 +5241,8 @@
 			<integer>-69</integer>
 			<key>public.kern2.Theta</key>
 			<integer>-69</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>45</integer>
 			<key>public.kern2.uni03F9</key>
 			<integer>-67</integer>
 			<key>uni03DF</key>
@@ -5432,6 +5471,8 @@
 			<integer>-171</integer>
 			<key>public.kern2.comma</key>
 			<integer>-166</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
 			<key>uni1F08</key>
 			<integer>-105</integer>
 			<key>uni1F0A</key>
@@ -5505,6 +5546,8 @@
 			<integer>-206</integer>
 			<key>public.kern2.epsilontonos</key>
 			<integer>-162</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>101</integer>
 			<key>public.kern2.omega</key>
 			<integer>-141</integer>
 			<key>public.kern2.omicron</key>
@@ -5701,6 +5744,8 @@
 		</dict>
 		<key>public.kern1.Sigma</key>
 		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>45</integer>
 			<key>uni03E1</key>
 			<integer>72</integer>
 			<key>uni1F32</key>
@@ -5922,6 +5967,8 @@
 			<integer>-19</integer>
 			<key>public.kern2.g</key>
 			<integer>-10</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>24</integer>
 			<key>u1DF05</key>
 			<integer>74</integer>
 			<key>u1DF11</key>
@@ -6791,6 +6838,11 @@
 			<key>public.kern2.O.sc</key>
 			<integer>-102</integer>
 		</dict>
+		<key>public.kern1.Zeta</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
+		</dict>
 		<key>public.kern1.a</key>
 		<dict>
 			<key>public.kern2.c</key>
@@ -6911,6 +6963,36 @@
 		</dict>
 		<key>public.kern1.hyphen</key>
 		<dict>
+			<key>S</key>
+			<integer>-49</integer>
+			<key>Sacute</key>
+			<integer>-49</integer>
+			<key>Scaron</key>
+			<integer>-49</integer>
+			<key>Scedilla</key>
+			<integer>-49</integer>
+			<key>Scircumflex</key>
+			<integer>-49</integer>
+			<key>Scommaaccent</key>
+			<integer>-49</integer>
+			<key>Z</key>
+			<integer>-27</integer>
+			<key>Zacute</key>
+			<integer>-27</integer>
+			<key>Zcaron</key>
+			<integer>-27</integer>
+			<key>Zdotaccent</key>
+			<integer>-27</integer>
+			<key>Zeta</key>
+			<integer>-27</integer>
+			<key>public.kern2.Chi</key>
+			<integer>-39</integer>
+			<key>public.kern2.J</key>
+			<integer>0</integer>
+			<key>public.kern2.Omegagreek</key>
+			<integer>23</integer>
+			<key>public.kern2.Sigma</key>
+			<integer>0</integer>
 			<key>public.kern2.T</key>
 			<integer>-46</integer>
 			<key>public.kern2.Tau</key>
@@ -6919,20 +7001,50 @@
 			<integer>-70</integer>
 			<key>public.kern2.V</key>
 			<integer>-36</integer>
+			<key>public.kern2.X</key>
+			<integer>-39</integer>
 			<key>public.kern2.Y</key>
 			<integer>-70</integer>
 			<key>public.kern2.uni0402</key>
 			<integer>-46</integer>
 			<key>public.kern2.uni040E</key>
 			<integer>-70</integer>
+			<key>public.kern2.uni0416</key>
+			<integer>-33</integer>
+			<key>public.kern2.uni0425</key>
+			<integer>-39</integer>
+			<key>public.kern2.uni0427</key>
+			<integer>-51</integer>
+			<key>public.kern2.uni042F</key>
+			<integer>-56</integer>
 			<key>public.kern2.uni0474</key>
 			<integer>-36</integer>
 			<key>uni0402</key>
 			<integer>0</integer>
+			<key>uni0405</key>
+			<integer>-49</integer>
 			<key>uni040B</key>
 			<integer>0</integer>
 			<key>uni042A</key>
 			<integer>0</integer>
+			<key>uni042D</key>
+			<integer>0</integer>
+			<key>uni1E60</key>
+			<integer>-49</integer>
+			<key>uni1E62</key>
+			<integer>-49</integer>
+			<key>uni1E64</key>
+			<integer>-49</integer>
+			<key>uni1E66</key>
+			<integer>-49</integer>
+			<key>uni1E68</key>
+			<integer>-49</integer>
+			<key>uni1E90</key>
+			<integer>-27</integer>
+			<key>uni1E92</key>
+			<integer>-27</integer>
+			<key>uni1E94</key>
+			<integer>-27</integer>
 		</dict>
 		<key>public.kern1.k</key>
 		<dict>
@@ -7141,6 +7253,8 @@
 		</dict>
 		<key>public.kern1.uni0402</key>
 		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>-40</integer>
 			<key>public.kern2.uni040E</key>
 			<integer>-98</integer>
 			<key>public.kern2.uni0410</key>
@@ -7169,6 +7283,8 @@
 		</dict>
 		<key>public.kern1.uni0408</key>
 		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>46</integer>
 			<key>public.kern2.uni0410</key>
 			<integer>-171</integer>
 			<key>uni04BB</key>
@@ -7501,6 +7617,8 @@
 		<dict>
 			<key>public.kern2.comma</key>
 			<integer>-50</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
 			<key>public.kern2.uni0409</key>
 			<integer>-23</integer>
 			<key>public.kern2.uni040E</key>
@@ -7732,6 +7850,8 @@
 		</dict>
 		<key>public.kern1.uni0490</key>
 		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
 			<key>public.kern2.uni0409</key>
 			<integer>-283</integer>
 			<key>public.kern2.uni0410</key>
@@ -13628,13 +13748,25 @@
 			<key>uni0410</key>
 			<integer>20</integer>
 		</dict>
+		<key>uni040B</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
+		</dict>
 		<key>uni0410</key>
 		<dict>
 			<key>uni042D</key>
 			<integer>3</integer>
 		</dict>
+		<key>uni0411</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>28</integer>
+		</dict>
 		<key>uni0412</key>
 		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
 			<key>uni1D6C</key>
 			<integer>8</integer>
 		</dict>
@@ -13643,10 +13775,20 @@
 			<key>uni1D6C</key>
 			<integer>42</integer>
 		</dict>
+		<key>uni0426</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
+		</dict>
 		<key>uni0427</key>
 		<dict>
 			<key>public.kern2.uni043B</key>
 			<integer>-110</integer>
+		</dict>
+		<key>uni0429</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
 		</dict>
 		<key>uni0430.sc</key>
 		<dict>
@@ -14742,6 +14884,21 @@
 		<dict>
 			<key>zerosuperior</key>
 			<integer>14</integer>
+		</dict>
+		<key>uni1E90</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
+		</dict>
+		<key>uni1E92</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
+		</dict>
+		<key>uni1E94</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>0</integer>
 		</dict>
 		<key>uni1E98.sc</key>
 		<dict>

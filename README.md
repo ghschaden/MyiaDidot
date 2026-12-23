@@ -139,13 +139,12 @@ text can reflow.
 
 Full Charis coverage is not a condition for 1.000. The steps before it are:
 
-1. a last pass over the spacing and kerning of the common letters in all
-   four styles;
-2. a line height that also fits the tallest and deepest letters still
-   planned;
-3. a 0.95 release to be tried on real texts;
-4. an automatic test that fails when a fixed width, kerning pair or the
-   line height changes.
+1. a last pass over the spacing, kerning and drawing of the common letters
+   in all four styles;
+2. an automatic test that fails when a fixed width, kerning pair or the
+   line height changes (the line height stays as it is: the letters still
+   planned fit it);
+3. a 0.95 release to be tried on real texts.
 
 ## Credits
 

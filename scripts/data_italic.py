@@ -12,6 +12,7 @@ import math
 from functools import partial
 
 from data_regular import BIG, lari, topbar_beak
+from hyphen_pairs import beside_hyphen
 from italic_geometry import SLANT
 from recipe_bands import (
     ESH_CURL,
@@ -1409,20 +1410,26 @@ LOWER_ALONG = {"uni01B7": (850, 240)}
 # (docs/claude/spacing.md, "What stays a hand exception"): f, its top
 # hanging over, closer to the letters with a stem
 ITALIC_KERNING = {
+    # capitals beside a hyphen (2026-12-23): just inside the references' range (sign_pairs.py); 0: not the Regular's
+    **beside_hyphen({
+        "-J": -23, "-S": -23, "-X": -60, "-Z": -46, "-Σ": -60, "-Ђ": -67, "-Ћ": -67, "-Ч": -22,
+        "-Э": -31, "-Я": -42, "B-": 31, "Z-": -55, "Δ-": -83, "Λ-": -27, "Φ-": -34, "Ђ-": -24,
+        "Ћ-": -27, "Ф-": -34, "Ц-": -45, "Щ-": -47, "Ґ-": 0,
+    }),
     # quotes and hyphens (2026-12-22): the median of the reference italics, the
     # Italic's and the Bold Italic's together; the rule sets A” plain by its sign
     ("public.kern1.quoteleft", "public.kern2.A"): -101, ("public.kern1.A", "public.kern2.quoteright"): -119,
     ("public.kern1.quoteleft", "public.kern2.uni0410"): -101, ("public.kern1.uni0410", "public.kern2.quoteright"): -119,
     # (the flat hyphen, 2026-12-23: looser before T V W Y, its bar fills the width the wave only reached at its ends)
-    ("public.kern1.T", "public.kern2.hyphen"): -135, ("public.kern1.V", "public.kern2.hyphen"): -112,
+    ("public.kern1.T", "public.kern2.hyphen"): -126, ("public.kern1.V", "public.kern2.hyphen"): -112,
     ("public.kern1.W", "public.kern2.hyphen"): -70, ("public.kern1.Y", "public.kern2.hyphen"): -121,
     ("public.kern1.hyphen", "public.kern2.T"): 30, ("public.kern1.hyphen", "public.kern2.V"): 0,
     ("public.kern1.hyphen", "public.kern2.Y"): -36,
     # Cyrillic and Greek capitals beside a hyphen, as their Latin twins T Y V
-    # (Ъ Ћ Ђ, in Т's group, as before: their bars overhang less)
-    ("public.kern1.hyphen", "uni0402"): 0, ("public.kern1.hyphen", "uni040B"): 0, ("public.kern1.hyphen", "uni042A"): 0,
+    # (Ъ, in Т's group, as before: its bar overhangs less; Ћ Ђ above)
+    ("public.kern1.hyphen", "uni042A"): 0,
     # (Г Γ have none: into the references' range)
-    ("public.kern1.uni0422", "public.kern2.hyphen"): -135, ("public.kern1.Tau", "public.kern2.hyphen"): -135,
+    ("public.kern1.uni0422", "public.kern2.hyphen"): -126, ("public.kern1.Tau", "public.kern2.hyphen"): -126,
     ("public.kern1.hyphen", "public.kern2.uni0402"): 30, ("public.kern1.hyphen", "public.kern2.Tau"): 30,
     ("public.kern1.uni0423", "public.kern2.hyphen"): -121, ("public.kern1.Upsilon", "public.kern2.hyphen"): -121,
     ("public.kern1.hyphen", "public.kern2.uni040E"): -48, ("public.kern1.hyphen", "public.kern2.Upsilon"): -36,

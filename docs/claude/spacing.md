@@ -139,6 +139,18 @@ sign_pairs allows a letter its twin's range too (TWINS). Г Γ have no twin:
 brought into the range in the italics, plain in the uprights. Ъ Ћ Ђ, in Т's
 group, have an exception of 0 before them; the other letters are plain.
 
+Every other capital of the three scripts is measured too since 2026-12-23,
+held to 10 thousandths of the em (MORE_MARGIN) where T V W Y are held to 5;
+look-alikes share their Latin twin's range (TWINS). What stood outside is
+just inside the range (form A of
+`proofs/2026-12/capitals-hyphen-trial-2026-12-23.pdf`; the median set the
+italics too tight). The values are by letter in each style's kerning table,
+`beside_hyphen({"-S": -23})`, expanded by `scripts/hyphen_pairs.py`; a later
+entry of the same table overrides them. The Bold Italic has 0 where the
+Italic's scaled value is not wanted. The measure takes the inks' extremes, so
+a tail or foot below the hyphen (Є- -Э -Д -Δ) reads as tight: LOW leaves
+those out. The case hyphen beside capitals is not measured.
+
 ## Letters of a transcription kept apart (2026-12-22)
 
 The hooks and tails that overhang their advance (data_regular.SPACING) ran

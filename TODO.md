@@ -2,22 +2,23 @@
 
 Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed design backlog in [FONT-DESIGN.md](FONT-DESIGN.md), publication steps in [DEVELOPMENT.md](DEVELOPMENT.md), and ground rules in [CLAUDE.md](CLAUDE.md).
 
-## First: quality (review of 2026-12-23)
+## 1.000 release
+
+What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
+
+- [ ] **Letter pairs**: spacing and kerning of the common letters (`common_letters()` in `scripts/coverage.py`, 743) in all four styles, ranked by how often a pair occurs and how far it stands from the references (`scripts/quality/corpus_audit.py`); the Bold first, its list of known pairs is the longest. The case hyphen beside capitals is not measured yet.
+- [ ] **Unjudged findings, common letters**: 1,187 lines in `tests/data/quality*.txt` are still marked `candidate` (Regular 151, Italic 305, Bold 323, Bold Italic 408); many inherited, sort with `scripts/quality/families.py`. First count those of the common letters and judge these: a redrawn letter may need another width. The others can wait.
+- [ ] **Metrics test**: fails when a fixed advance width, kerning pair or the line height changes. The line height stays as it is (1962/-630): of the letters Charis has and Myia lacks only `Ꝕ` would stand above it (about 2100, inside winAscent 2248), as `Ắ` does.
+- [ ] **0.95 release**, to be tried on real texts for some weeks; then only what that shows.
+- [ ] Run full QA (`make qa`, `make udhr`, `make reproduce`, `make precommit`).
+- [ ] Update `README.md`, `FONTLOG.txt`, and specimen/CTAN docs with final counts and coverage.
+- [ ] Run `make release`, verify on clean machines, tag and publish `v1.000`.
+
+## Left of the quality review of 2026-12-23
 
 Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly the uprights' Theano drawing against the italics' Old Standard one. Done from the same review: `Þ € °`, dashes, maths signs, `Ф` `У`, `ẞ` `ß.sc`, `@` hyphen fraction slash `ª º`, letter colour, `¬`, PANOSE (FONTLOG 2026-12-23). Each wants a trial and a sheet first.
 
 - [ ] **Left of the small-cap signs** (optional): tabular small-cap figures (`tnum` in small caps gives the full-height ones); the Bold Italic slashed zero's nick of a few units where the slash meets the bowl.
-- [ ] **Unjudged findings**: 1,187 lines in `tests/data/quality*.txt` are still marked `candidate` (Regular 151, Italic 305, Bold 323, Bold Italic 408); many inherited, sort with `scripts/quality/families.py`.
-
-## Next: coverage (Phase 11)
-
-Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: Latin 841/980, Phonetic 481/481; see `scripts/coverage_refs.py`). Add each target set to `scripts/coverage.py` before drawing, build Regular first with each style derived from its own final base, and pass collision, kerning-group, and pair tests as each batch lands.
-
-- [ ] **Remaining Latin blocks** (new drawing last):
-  - Latin Extended-D and -E (`U+A720–A7FF`, `U+AB30–AB6F`: medievalist, Germanist)
-- [ ] **Optional coverage follow-ups**:
-  - Unify Regular/Bold `ɠ.sc`/`ʛ` with `u10794`'s rising hook.
-  - Align Bold Italic base `ː`/`ˑ` triangles with Bold weight.
 
 ## Verification & proofing follow-ups
 
@@ -28,10 +29,6 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
 
 ## Optional glyph & recipe follow-ups
 
-- [ ] **Capitals looser than every reference beside a hyphen** (measured 2026-12-22 as `scripts/quality/sign_pairs.py` does, thousandths of the em past the range; its `PAIRS` do not list them yet). Worst first; Greek mostly against EB Garamond and Libertinus only:
-  - Italic: `Δ-` 40, `-Х -Χ` 35, `-Ћ -Ђ` 33, `Х- Χ-` 30, `-X -Σ` 29, `Ζ-` 26, `Щ- -Ζ` 22, `Ц-` 21, `-Я` 20, `Ф- Φ-` 16, `-Э` 14, `Ћ- Λ-` 13, `-Ч Ђ-` 11.
-  - Bold Italic: `Δ-` 62, `-Я` 27, `-Ч` 25, `Ђ- -Ζ` 19, `-X -Х -Χ` 18, `-Ж` 16, `-Ε` 13.
-  - Uprights: Regular `С-` 19; Bold `-Ζ` 19, `-Е -Ε` 17.
 - [ ] **Curl/ball/flag polish**: Regular `Ƙ ƴ ⱳ ƴ.sc` curl balls (normal-aligned) and `ʋ`'s ball (designer review first); Bold `Ƙ Ⱳ ⱳ` / `ʝ.sc` joins and `Ƴ` inner curl join (`2.8°`); Bold `æ.sc`/`œ.sc` counter check after `bold_flags`; Bold `2`'s ball (not matched by `bold_balls`); Bold `₡` kink/stub and `S` top-flag bracket.
 - [ ] **`derive.tail_path` foot mode**: switch from reading `italicAngle` (`0` in `make_italic`'s upright frame) to `derive.italic()` when adding Italic's own `Ҳ` recipe; fix Bold Italic generator's `Ҳ` if ever released from `drawn`.
 - [ ] **Bold `ц.loclBGR.hist` / `щ.loclBGR.hist`**: `2.6°` smooth at tail top (optional; in `derive`'s shared union).
@@ -75,17 +72,15 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
 - [ ] **T10**: clear `build/` of stale review folders, logs, and scratch not produced by any target (confirm before deleting).
 - [ ] **Optional quality checks**: needle detector (outline geometry, not handles) and S-inflection detector (with length threshold) in `glyph_lint`; `<12 u` segment-corner check in `checks.construction`.
 
-## 1.000 release
+## After 1.000: coverage (Phase 11)
 
-What stays fixed from 1.000 on: README.md, "Versions and layout stability". Full Charis coverage is not a condition. In this order:
+Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: Latin 841/980, Phonetic 481/481; see `scripts/coverage_refs.py`). Add each target set to `scripts/coverage.py` before drawing, build Regular first with each style derived from its own final base, and pass collision, kerning-group, and pair tests as each batch lands.
 
-- [ ] **Last spacing pass**: spacing and kerning of the common letters in all four styles, the capitals beside a hyphen (above) included. First write down which letters are "common" (proposal: those of the languages README.md names).
-- [ ] **Line height**: vertical metrics that also fit the tallest and deepest letters still planned (`make winmetrics` follows the glyphs there are).
-- [ ] **0.95 release**, to be tried on real texts.
-- [ ] **Metrics test**: fails when a fixed advance width, kerning pair or the line height changes.
-- [ ] Run full QA (`make qa`, `make udhr`, `make reproduce`, `make precommit`).
-- [ ] Update `README.md`, `FONTLOG.txt`, and specimen/CTAN docs with final counts and coverage.
-- [ ] Run `make release`, verify on clean machines, tag and publish `v1.000`.
+- [ ] **Remaining Latin blocks** (new drawing last):
+  - Latin Extended-D and -E (`U+A720–A7FF`, `U+AB30–AB6F`: medievalist, Germanist)
+- [ ] **Optional coverage follow-ups**:
+  - Unify Regular/Bold `ɠ.sc`/`ʛ` with `u10794`'s rising hook.
+  - Align Bold Italic base `ː`/`ˑ` triangles with Bold weight.
 
 ## Not planned
 

@@ -26,6 +26,29 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 Hyphen and dashes raised to half the x-height; capitals beside a hyphen kerned
+  - Approved by the designer on
+    proofs/2026-12/hyphen-raised-text-2026-12-23.pdf (running text) and
+    proofs/2026-12/capitals-hyphen-trial-2026-12-23.pdf (kerning, form A).
+  - Hyphen +30, en and em dash +22 in all four styles: the middle of each at
+    442, half the x-height; the hyphen stood at 0.47 of it, in the Regular
+    below every reference (0.50 to 0.60), the dashes 8 above it. Widths
+    unchanged. The case forms, scaled from them, now stand at half the cap
+    height (+48, dashes +36). The uprights' U+2E17 with the hyphen (+30); the
+    italics', Old Standard's own drawing, as it was.
+  - Capitals beside a hyphen that stood 10 thousandths of the em or more
+    outside the references' range brought just inside it: 1 in the Regular, 8 in the
+    Bold, 20 in the Italic, 16 in the Bold Italic, with their accented forms
+    and Greek and Cyrillic twins (scripts/hyphen_pairs.py). By the other
+    measure, the white in the rows facing (italic_kerning's share), two
+    were then just outside and set back: the Bold Italic's U- 24 for 35,
+    and the Italic's T- 9 looser, as the raised bar meets T elsewhere.
+  - sign_pairs.py and test_quotes_and_hyphens now take in every capital of
+    the three scripts but U+040E. Not counted: U+0404, U+042D, U+0414 and Delta
+    where only a tail or foot below the hyphen comes near it.
+  - scripts/coverage.py, common_letters(): the 743 letters whose widths and
+    kerning stay fixed from 1.000 on.
+
 2026-12-23 Palatal and retroflex hooks joined clean; ʮ ʯ of the italics
   - The hooks of ᶀ-ᶚ, ƫ, Ᶎ and 𝼅-𝼝 (recipe_bands.palatal_tail,
     retroflex_tail): the stem began 6 units inside the turn, where the turn
@@ -9136,6 +9159,7 @@ TODO.md.
 
 From "First: quality (review of 2026-12-23)":
 
+- [x] (2026-12-23, see the ChangeLog) **Capitals looser than every reference beside a hyphen**: measured again with the flat hyphen, both sides of the range, and kerned just inside it.
 - [x] (2026-12-23, see the ChangeLog) **8 pt in print**: the printed read of 2026-12-23 ("not looking great, especially the italic") stands as seen with the naked eye. On the paper the bars of `t` and `e` are there; under magnification fine white fractures run through the stems of all four styles (laser toner, not the font, and no reason for the Italic to be worse). Next: print `proofs/2026-12/print-control-8pt-2026-12-23.pdf` (Myia as it is, 10 units thicker, four references) and judge it by eye on paper: mend the Italic if it reads worse than Old Standard and Bodoni Moda, or clearly better 10 units thicker. Measured meanwhile: the Italic's `o e` hairline is 38 units (0.148 pt at 8 pt), the Regular's 48 (0.188), Old Standard's italic 0.192; the Bold Italic's `o` 0.169 against its `e` 0.215.
 - [x] (2026-12-23, see the ChangeLog) **Left of the letter colour**: Bold Italic figures `9` dark (1.17, range 1.00–1.02), `3` dark (1.04, 0.88–0.95), `8` light (1.01, 1.11–1.21), listed by `colour.py` as measured since 2026-12-23, not judged.
 - [x] (2026-12-23, see the ChangeLog) **`¬`**: the Bold Italic's is still heavier than the Bold's (ink 205 against 180), left out of the maths signs of 2026-12-23.

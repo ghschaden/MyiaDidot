@@ -11,6 +11,7 @@ from functools import partial
 
 from data_regular import RECIPES as _REG_RECIPES
 from data_regular import lari, topbar_beak
+from hyphen_pairs import beside_hyphen
 from recipe_bands import (
     BIG,
     ESH_CURL,
@@ -755,6 +756,10 @@ BOLD_SIDEBEARINGS = {"u1DF0C": (90, 0),  # 𝼌: room for its round loop (2026-1
                      "N": (37, 45), "n.sc": (39, 40)}
 # Pair-level corrections measured after the Bold's global kerning scale.
 BOLD_KERNING = {
+    # capitals beside a hyphen (2026-12-23): just inside the references' range (sign_pairs.py)
+    **beside_hyphen({
+        "-E": -35, "-M": 22, "-Z": -29, "G-": 25, "U-": 32, "З-": 28, "П-": 21, "Ґ-": -35,
+    }),
     # ƴ: its hook sets its right side; the diagonal under it stood far
     # from a, o, e (kerned until the hook comes near a's terminal)
     ("uni01B4", "public.kern2.a"): -60,
