@@ -26,6 +26,23 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 The frequent lowercase pairs, all four styles
+  - Approved by the designer on proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf.
+  - The a-z pairs of 13 languages that stood outside the five references, weighted by
+    how often they occur (435 pairs), were mostly one side of a letter. Mean distance
+    outside the range, in units: Regular 1.4 -> 0.6, Bold 1.3 -> 0.4, Italic 3.5 -> 1.8,
+    Bold Italic 3.1 -> 0.6. No outline changed.
+  - Sides: in the Regular a k x nearer on the right, i j looser on the left; in the Bold
+    g and x nearer on both sides, k y on the right; in the Italic e g v w looser on the
+    right, f d h i on the left. The Bold Italic has a lowercase table now: v w (vi wi
+    stood tighter than in any reference), g q b e on the right, t f i k y p on the left.
+  - Kerning for what the sides leave: Bold te to ta k t; Italic us ls nt; Bold Italic
+    ls pi ti. Cyrillic back inside its references: U+0430 U+0442 (Regular),
+    U+0443 U+0432 (Bold), U+0447 U+0438 (Bold Italic).
+  - Letters whose side was taken for another letter's by its shape are named in the
+    tables: U+0111 (d with stroke) stood 11 units wide of d on the right in the Regular
+    since the lowercase's sides; in the Bold Italic the kin of h and l, and the short f.
+
 2026-12-23 The capitals' side bearings in the italics
   - Approved by the designer on proofs/2026-12/capitals-sides-italics-trial-2026-12-23.pdf:
     form B in both.
@@ -12193,3 +12210,8 @@ D: Co-author of the Myia Didot extensions (generators, glyph tools,
 
 2026-12-23 Letter pairs, third step: the italics' capitals
   Form B of the trial in both. See the ChangeLog, 2026-12-23.
+
+2026-12-23 Letter pairs, fourth step: the frequent lowercase pairs
+  Planned as kerning (Bold te eg ge ga, Regular an am kt, Bold Italic vi ei wi pi);
+  mostly one side of a letter again, so sides first and kerning for the rest. The
+  Italic, not in the plan, taken along. See the ChangeLog, 2026-12-23.

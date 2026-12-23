@@ -1410,6 +1410,8 @@ LOWER_ALONG = {"uni01B7": (850, 240)}
 # (docs/claude/spacing.md, "What stays a hand exception"): f, its top
 # hanging over, closer to the letters with a stem
 ITALIC_KERNING = {
+    # what the lowercase's sides leave tight (2026-12-23, proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf)
+    ("u", "s"): 26, ("l", "s"): 22, ("n", "t"): 20,
     # as it was: the Regular's moved for its capitals' new sides (2026-12-23)
     ("public.kern1.S", "public.kern2.Y"): 0,
     # after the lowercase's new sides (2026-12-23): just inside the references' range
@@ -1767,10 +1769,10 @@ ITALIC_FIGURE_SIDES = {
 # references. respace.side_table gives them to the letters shaped alike, after the recipes.
 # The Italic: f y g t v stood tight (the Bold Italic's were mended on 2026-12-12)
 ITALIC_LOWER_SIDES = {
-    "f": (55, 0), "g": (0, 42), "y": (30, 12), "v": (20, 18), "w": (6, 10), "t": (18, -15),
-    "h": (10, 0), "e": (0, 20), "k": (6, 14), "n": (-10, 8), "m": (-10, 8), "æ": (0, 20),
-    "œ": (0, 20), "ę": (0, 20), "ŧ": (18, -15),
-    "ỽ": (20, 18),
+    "f": (73, 0), "g": (0, 62), "y": (30, 12), "v": (20, 32), "w": (6, 26), "t": (18, -15),
+    "h": (22, 0), "e": (0, 36), "d": (12, 0), "i": (12, 0), "k": (6, 14), "n": (-10, 8), "m": (-10, 8), "æ": (0, 36),
+    "œ": (0, 36), "ę": (0, 36), "ŧ": (18, -15),
+    "ỽ": (20, 32), "ʈ": (10, 0), "𝼉": (10, 0),  # (on the left as h by chance)
     # the capitals (the designer, 2026-12-23, form B of
     # proofs/2026-12/capitals-sides-italics-trial-2026-12-23.pdf): the straight ones stood
     # looser than in any reference; Y's arm all but met U and V

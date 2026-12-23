@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="itilde" format="2">
 	<unicode hex="0129"/>
-	<advance width="540"/>
+	<advance width="548"/>
 	<outline>
-		<component base="tilde.i" xOffset="-183"/>
+		<component base="tilde.i" xOffset="-175"/>
 		<component base="dotlessi"/>
 	</outline>
-	<anchor name="DotBelow" x="281" y="-20"/>
-	<anchor name="Bottom" x="281" y="0"/>
+	<anchor name="DotBelow" x="289" y="-20"/>
+	<anchor name="Bottom" x="289" y="0"/>
 </glyph>

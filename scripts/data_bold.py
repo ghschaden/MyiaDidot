@@ -802,15 +802,18 @@ BOLD_KERNING = {
     # (greek_pairs.py --script cyrillic)
     ("public.kern1.uni0433", "public.kern2.uni0434"): -150,  # гд (the Regular's -40, scaled)
     ("public.kern1.uni0443", "public.kern2.uni0447"): 52,  # уч
+    ("public.kern1.uni0443", "public.kern2.uni0433"): 6,  # ув, after y's right side came in (2026-12-23)
     ("public.kern1.uni044A", "public.kern2.uni0447"): -26,  # ъч (-75)
     # after emboldening by weight: ње tight (њ shares ъ's right side), уд loose
     ("public.kern1.uni044A", "public.kern2.uni0435"): 40,  # ње
     ("public.kern1.uni0443", "public.kern2.uni0434"): -210,  # уд (the -160 it had, 50 tighter)
     ("n", "t"): -26,
     ("a", "t"): -45,
+    ("t", "public.kern2.c"): -22,  # te to, by far the most frequent pairs outside (2026-12-23,
+    ("t", "public.kern2.egrave"): -22, ("t", "public.kern2.a"): 10, ("t", "public.kern2.agrave"): 10,  # proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf)
     ("a", "s"): -29,
     ("a", "u"): -24,
-    ("k", "t"): -113,  # -44, then still loose against the Bold references (pairs.py)
+    ("k", "t"): -83,  # -113 before k's right side came in (2026-12-23)
     ("z", "t"): -25,
     ("f", "s"): -41,
     ("S", "m"): -28,
@@ -844,10 +847,10 @@ SLASHED = {"Oslash": "O", "oslash": "o", "oslash.sc": "o.sc"}
 # letters stood loose on the left, the rounds and the open right sides tight, against the five
 # references. respace.side_table gives them to the letters shaped alike, after the recipes
 BOLD_LOWER_SIDES = {
-    "a": (22, -11), "b": (-9, 7), "c": (20, 24), "d": (20, -11), "e": (20, 12), "h": (-9, -11),
-    "i": (-9, -11), "k": (-9, 0), "l": (-9, -11), "m": (-9, -11), "n": (-9, -11), "o": (20, 7),
+    "a": (22, -11), "b": (-9, 7), "c": (20, 24), "d": (20, -11), "e": (20, 12), "g": (-20, -14), "h": (-9, -11),
+    "i": (-9, -11), "k": (-9, -18), "l": (-9, -11), "m": (-9, -11), "n": (-9, -11), "o": (20, 7),
     "p": (-9, 7), "q": (20, 0), "r": (-9, 31), "s": (11, 12), "t": (-11, 28), "u": (-9, -11),
-    "v": (7, 5), "w": (5, 4), "æ": (22, 12), "œ": (20, 12), "ð": (20, 7), "ŧ": (-11, 28),
+    "v": (7, 5), "w": (5, 4), "x": (-16, -16), "y": (0, -28), "æ": (22, 12), "œ": (20, 12), "ð": (20, 7), "ŧ": (-11, 28),
     "ę": (20, 12),
     "ỽ": (7, 5),
     # the capitals (the designer, 2026-12-23, form B of

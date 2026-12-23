@@ -1470,12 +1470,14 @@ FIGURE_SIDES = {
 # references. respace.side_table gives them to the letters shaped alike, and undo() takes them off
 # for the recipes
 LOWER_SIDES = {
-    "a": (20, -11), "b": (-9, 7), "c": (20, 28), "d": (20, -11), "e": (20, 17), "h": (-9, -11),
-    "i": (-9, -11), "k": (-9, 0), "l": (-9, -11), "m": (-9, -11), "n": (-9, -11), "o": (20, 7),
+    "a": (20, -23), "b": (-9, 7), "c": (20, 28), "d": (20, -11), "e": (20, 17), "h": (-9, -11),
+    "i": (-1, -11), "j": (12, 0), "k": (-9, -18), "l": (-9, -11), "m": (-9, -11), "n": (-9, -11), "o": (20, 7),
     "p": (-9, 7), "q": (20, 0), "r": (-9, 42), "s": (12, 10), "t": (-18, 0), "u": (-9, -11),
-    "v": (8, 24), "w": (5, 12), "æ": (20, 17), "œ": (20, 17), "ð": (20, 7), "ŧ": (-18, 0),
+    "v": (8, 24), "w": (5, 12), "x": (0, -14), "æ": (20, 17), "œ": (20, 17), "ð": (20, 7), "ŧ": (-18, 0),
     "ę": (20, 17),
     "ỽ": (8, 24),
+    # shaped on the right as j or a by chance only (2026-12-23)
+    "đ": (20, -11), **{c: (20, 0) for c in "ɖɗᶑɋ"}, "ɉ": (12, 0), "ⱨ": (-9, -11), "ᶏ": (20, -11),
     # the capitals (the designer, 2026-12-23, form A of
     # proofs/2026-12/capitals-sides-trial-2026-12-23.pdf): the straight ones stood looser
     # than in any reference, the rounds in range

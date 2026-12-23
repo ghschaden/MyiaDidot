@@ -1495,6 +1495,10 @@ ITALIC_ANCHOR_NUDGE = {("u", "Horn"): 45, ("e", "Dotaccent"): 93, ("z", "Dotacce
 # Most pairs had no source pair adjustment. va overrides its inherited class
 # pair; fr is made 33 units looser relative to the references' range.
 ITALIC_BOLD_KERNING = {
+    # what the lowercase's sides leave outside (2026-12-23, proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf)
+    ("l", "s"): 28, ("public.kern1.b", "i"): 22, ("t", "i"): -12,
+    ("n", "t"): None, ("u", "s"): None,  # the Italic's, scaled: not wanted here
+    ("public.kern1.V", "public.kern2.i"): -28,  # Vi, just inside
     # as they were before the uprights' capitals got new sides (2026-12-23), which this one has not
     ("public.kern1.A", "public.kern2.T"): 0, ("public.kern1.T", "public.kern2.A"): -108,
     ("public.kern1.B", "public.kern2.AE"): -34, ("public.kern1.D", "public.kern2.AE"): -174,
@@ -1565,7 +1569,7 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.tau", "public.kern2.omega"): -45,  # τω (after the Greek +14 a side, 2026-12-13)
     ("public.kern1.tau", "public.kern2.omicron"): -45,  # το (same)
     ("public.kern1.theta", "public.kern2.nu"): 0,  # θν (74 -> 0, same)
-    ("uni0447", "public.kern2.uni0433"): -55,  # чн (after the Cyrillic +6 a side, 2026-12-13)
+    ("uni0447", "public.kern2.uni0433"): -50,  # чн (-55 after the Cyrillic +6 a side, 2026-12-13; чи out of range by a hair, 2026-12-23)
     ("public.kern1.epsilon", "public.kern2.lambda"): -75,  # ελ (2026-12-12)
     ("public.kern1.upsilon", "public.kern2.sigma1"): -80,  # υς
     ("public.kern1.tau", "public.kern2.epsilontonos"): -90,  # τε
@@ -1729,7 +1733,7 @@ BOLD_ITALIC_FIGURE_SIDES = {
 
 # The capitals' sides, (left, right) in units added by letter (the designer, 2026-12-23, form B
 # of proofs/2026-12/capitals-sides-italics-trial-2026-12-23.pdf): the straight ones stood looser
-# than in any reference, the rounds too. The lowercase has none here (mended on 2026-12-12)
+# than in any reference, the rounds too. The lowercase below
 BOLD_ITALIC_LOWER_SIDES = {
     **{c: (-40, 0) for c in "BEFKLPR"}, **{c: (-30, 0) for c in "CG"}, **{c: (-30, -20) for c in "OQ"},
     "D": (-40, -20), "H": (-40, -40), "I": (-40, -40), "M": (-30, -40), "N": (-30, -20),
@@ -1739,4 +1743,14 @@ BOLD_ITALIC_LOWER_SIDES = {
     **{c: (-40, 0) for c in "КҚБꞭ"}, **{c: (-40, -20) for c in "ÐƉƊЮ"},
     **{c: (-30, -20) for c in "ØƟΘϴӨѲɊ"}, **{c: (-30, 0) for c in "ŒƓǤȻЄϹ"}, **{c: (0, -30) for c in "ƆЭϽ"},
     "T_h": (-14, 0), "Q_u": (-30, 0),
+    # the lowercase (the designer, 2026-12-23, proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf):
+    # v w stood tight on the right, t f i k on the left
+    "b": (0, 16), "e": (0, 14), "f": (30, 0), "g": (0, 18), "i": (18, 0), "k": (16, 0), "p": (8, 0),
+    "q": (0, 18), "t": (32, 0), "v": (0, 40), "w": (0, 34), "y": (14, 0),
+    "æ": (0, 14), "œ": (0, 14), "ę": (0, 14), "ŧ": (32, 0), "ỽ": (0, 40),
+    # small capitals of the IPA, h's and l's kin, ɽ: f's, k's or p's side only by chance
+    **{c: (0, 0) for c in "ɪɴʜᴆᴇᴋᴎᴘⱻꜰꟺħɦɧⱨȴɭɮɽ"},
+    # as their letter, drawn too differently for side_table to see
+    **{c: (32, 0) for c in "ʈȶ𝼉"}, **{c: (30, 0) for c in "ᵮᶂ"}, **{c: (14, 0) for c in "ɏỿ"}, "ƥ": (8, 0),
+    "f.short": (30, 0), "ff.short": (30, 0),  # (f and ff at an offset)
 }

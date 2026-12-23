@@ -121,7 +121,7 @@ Moved from CLAUDE.md (its ground rules apply).
 `LOWER_SIDES` (data_regular.py), `BOLD_LOWER_SIDES`, `ITALIC_LOWER_SIDES`,
 `BOLD_ITALIC_LOWER_SIDES`: units
 added left and right by letter a-z, each style its own (the Bold's are not on top
-of the Regular's; the Bold Italic's has capitals only). `respace.side_table` finds the Latin
+of the Regular's; the Bold Italic's lowercase since the pairs' step below). `respace.side_table` finds the Latin
 letters whose side is shaped as one of these (ł as l, ɔ on the left as c on the
 right); letters it misses (æ œ) are named in the tables. Composites follow; Greek
 and small caps do not.
@@ -152,6 +152,15 @@ kerned pair read tight. How near the straight ones may come is set by the serifs
 (`Built.ink_distance("HH")`), not by the white. The share reads T O, D T, L O tight
 by T's and L's long arm serifs; their nearest ink is the references'. A rare
 member's fault (Ʌ c, Ɔ A, Ʋ c) is never mended through its group's key.
+
+**The frequent pairs** (later on 2026-12-23) were again mostly one side of a letter:
+fit the sides first (`n` kept, it is the rhythm), weighted by how often each pair
+occurs, then kern what is left. The share is told over `n n`: where that is open (the
+Italic) `en nd nt` read tight though their white is in the references' range; look at
+the white in thousandths of the em too. Cyrillic а х у к follow the Latin letters: run
+the Cyrillic pairs before generating. A kern of the Italic reaches the Bold Italic
+scaled: None in `ITALIC_BOLD_KERNING` where not wanted (n t, u s). Small capitals of
+the IPA (ɪ ɴ ʜ) match `f`'s left side by chance: (0, 0) in the Bold Italic's table.
 
 ## Quotes and hyphens beside capitals (2026-12-22)
 
