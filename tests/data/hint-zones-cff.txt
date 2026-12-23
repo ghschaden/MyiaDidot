@@ -1,5 +1,6 @@
 # Known scripts/quality/hint_zones.py (CFF) findings (cff glyph:zone sizes); fixing one = deleting its line.
 cff OE:bot-28 11                 # accepted retention accepted 2026-10-26: bottom 0.078–0.094 px below O at 22–32 ppem
 cff OE:top1462 18                # accepted retention accepted 2026-10-26: top 0.078–0.172 px above O at 15–32 ppem
+cff germandbls.sc:top1040 17     # candidate 2026-12-23: pointed form B approved by the designer (proofs/2026-12/sharp-s-trial-2026-12-23.pdf)
 cff oe.sc:top1060 15             # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-hint-zones-2026-12-15.pdf): small caps' overshoot 20 over the zone (2026-11-20): their tops and bottoms moved with it
 cff uni02AA:bot-16 11            # candidate Phase 11 IPA Extensions (2026-12-18): approved by designer (proofs/2026-12/p11-ipa-extensions-2026-12-18.pdf)

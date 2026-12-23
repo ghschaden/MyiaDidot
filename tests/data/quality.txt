@@ -21,7 +21,6 @@ four stroke 1                    # designed approved by the designer 2026-12-15 
 g stroke 1                       # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 137 against 164 (0.83, lighter)
 g.sc stroke 1                    # designed (as its base g) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 196 against 176 (1.11, darker)
 gamma stroke 1                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 70 against 164 (0.43, lighter)
-germandbls.sc smooth 3           # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 881,857 2.0 degrees; 428,119 2.3 degrees; 644,171 7.3 degrees
 hook kink 2                      # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 293,1313 5.8 degrees; 348,1274 2.0 degrees
 i accent 1                       # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): above dotaccent gap 350, usually 182
 integral smooth 2                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 264,-353 2.2 degrees; 942,1373 2.2 degrees
@@ -266,7 +265,7 @@ uni1DAB step 3                   # candidate phase 11 modifier letters (59, 2026
 uni1DB0 step 5                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 53,
 uni1DB8 step 4                   # candidate Phase 11 Uralic small caps: 299,1113 65 units aside; 452,1113 69 units aside; 580,1113 69 units aside; 118,1113 65 units aside
 uni1DBA step 3                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 135
-uni1E9E smooth 3                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 564,163 2.2 degrees; 828,231 5.2 degrees; 728,79 11.6 degrees
+uni1E9E smooth 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 728,79 11.6 degrees
 uni1E9E zone 2                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): bottom -17 from 0; top +15 from 1434
 uni1EFC base 1                   # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 8% of O kept (attach)
 uni1EFC smooth 1                 # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 787,983 2.4 degrees

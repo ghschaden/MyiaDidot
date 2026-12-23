@@ -4,9 +4,8 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 ## First: quality (review of 2026-12-23)
 
-Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly the uprights' Theano drawing against the italics' Old Standard one. Done from the same review: `Þ € °`, dashes, maths signs, `Ф` `У` (FONTLOG 2026-12-23). Each wants a trial and a sheet first.
+Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly the uprights' Theano drawing against the italics' Old Standard one. Done from the same review: `Þ € °`, dashes, maths signs, `Ф` `У`, `ẞ` `ß.sc` (FONTLOG 2026-12-23). Each wants a trial and a sheet first.
 
-- [ ] **`ẞ` `ß.sc`**: two constructions, round-topped in the uprights, with a pointed top and diagonal in the italics: choose one (`ẞ`'s weight: below).
 - [ ] **Small-cap signs**: `& ? ! ¿ ¡ ( ) [ ]`, quotes and figures have no small-cap forms and stay at full size in `smcp`/`c2sc` text.
 - [ ] **Signs that differ between uprights and italics**: `@` (bottom -400 / -35), the fraction slash (-16 / -326, so `½` and its kind), the hyphen (flat / wavy, near a tilde), `ª º` (underlined in the italics only).
 - [ ] **Letter colour** (`scripts/quality/colour.py`, past the references' range; judge on text sheets at 10–18 pt): Bold Italic `y` (1.05, range 0.70–0.82) `k g h ß T` dark; Italic `f l k` dark; Bold `g` light (0.75, range 0.88–0.93).
@@ -37,7 +36,7 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
   - Italic: `Δ-` 40, `-Х -Χ` 35, `-Ћ -Ђ` 33, `Х- Χ-` 30, `-X -Σ` 29, `Ζ-` 26, `Щ- -Ζ` 22, `Ц-` 21, `-Я` 20, `Ф- Φ-` 16, `-Э` 14, `Ћ- Λ-` 13, `-Ч Ђ-` 11.
   - Bold Italic: `Δ-` 62, `-Я` 27, `-Ч` 25, `Ђ- -Ζ` 19, `-X -Х -Χ` 18, `-Ж` 16, `-Ε` 13.
   - Uprights: Regular `С-` 19; Bold `-Ζ` 19, `-Е -Ε` 17.
-- [ ] **Regular `ẞ` weight** (reflagged by the designer 2026-12-20): looks heavier than the text around it? Measures match `B` (stem 208, lower bowl 224 against 232, hairlines 46–57 against 52–60, ink/box 0.384 against 0.395); `quality.txt` still has `uc 299 against 222 (1.35, darker)`, approved 2026-12-15 (which stroke it reads not traced). Judge on a text sheet at 10–18 pt beside `B S H`.
+- [ ] **Left of `ẞ`: the Regular's weight** (reflagged by the designer 2026-12-20 on the round form; redrawn 2026-12-23): ink per advance 0.353 against `B`'s 0.338 (was 0.346). Judge the new form on a text sheet at 10–18 pt beside `B S H`.
 - [ ] **Curl/ball/flag polish**: Regular `Ƙ ƴ ⱳ ƴ.sc` curl balls (normal-aligned) and `ʋ`'s ball (designer review first); Bold `Ƙ Ⱳ ⱳ` / `ʝ.sc` joins and `Ƴ` inner curl join (`2.8°`); Bold `æ.sc`/`œ.sc` counter check after `bold_flags`; Bold `2`'s ball (not matched by `bold_balls`); Bold `₡` kink/stub and `S` top-flag bracket.
 - [ ] **`derive.tail_path` foot mode**: switch from reading `italicAngle` (`0` in `make_italic`'s upright frame) to `derive.italic()` when adding Italic's own `Ҳ` recipe; fix Bold Italic generator's `Ҳ` if ever released from `drawn`.
 - [ ] **Bold `ц.loclBGR.hist` / `щ.loclBGR.hist`**: `2.6°` smooth at tail top (optional; in `derive`'s shared union).

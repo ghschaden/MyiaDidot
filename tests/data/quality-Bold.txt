@@ -21,8 +21,6 @@ fiveoldstyle stroke 1            # accepted Roman old-style set: modest Bold wei
 fraction width 1                 # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.45 of the Regular's, usually 1.09
 g stroke 1                       # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 218 against 261 (0.83, lighter)
 gamma stroke 1                   # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 185 against 261 (0.71, lighter)
-germandbls.sc kink 1             # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 741,173 6.9 degrees
-germandbls.sc smooth 2           # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 987,853 2.0 degrees; 426,122 2.2 degrees
 hook kink 3                      # designed (judged with its family, FONTLOG 2026-12-08) 2026-12-03: self-crossing contours resolved (proofs/2026-12/cross-cleanup-2026-12-03.pdf): 278,1313 5.2 degrees; 414,1311 2.6 degrees; 348,1270 1.7 degrees
 i accent 1                       # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): above dotaccent gap 346, usually 178
 iota stroke 1                    # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 222 against 261 (0.85, lighter)

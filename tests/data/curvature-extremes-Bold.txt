@@ -68,7 +68,7 @@ g extremes 1                     # 2026-12-10: accepted, not seen (sheet bi-extr
 g.sc extremes 1                  # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 6.3x at 955,1004 r 132|21
 gamma extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 33,722 r 259|154
 germandbls extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 754,1232 r 1109|2982
-germandbls.sc extremes 1         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 672,-14 r 423|202
+germandbls.sc extremes 3         # 2026-12-23: pointed form B approved by the designer (proofs/2026-12/sharp-s-trial-2026-12-23.pdf): 3.8x at 697,580 r 46|176 ; 3.1x at 759,908 r 160|495 ; 2.1x at 674,-14 r 423|202
 infinity extremes 2              # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 475,811 r 236|144 ; 1.6x at 1548,269 r 230|144
 integral extremes 2              # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 139.5x at 362,-370 r 67|0 ; 139.5x at 952,1390 r 67|0
 iogonek.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 431,-270 r 190|105 ; 1.7x at 345,-185 r 105|174
@@ -467,7 +467,7 @@ uni1DBE extremes 2               # phase 11 modifier letters (59, 2026-12-17): a
 uni1E9A extremes 1               # Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): 1.8x at 445,844 r 240|424
 uni1E9C extremes 1               # Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): 1.9x at 917,1328 r 128|237
 uni1E9D extremes 1               # Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): 1.9x at 917,1328 r 128|237
-uni1E9E extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 855,-17 r 481|252
+uni1E9E extremes 4               # 2026-12-23: pointed form B approved by the designer (proofs/2026-12/sharp-s-trial-2026-12-23.pdf): 6.8x at 955,1254 r 90|613 ; 5.4x at 986,372 r 2625|14257 ; 2.0x at 877,799 r 78|153 ; 1.9x at 858,-17
 uni1EFD.sc extremes 1            # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 8.9x at 654,659 r 44|388
 uni1EFF.sc extremes 1            # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 2.7x at 435,345 r 409|154
 uni1FBF extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 451,1264 r 214|357
