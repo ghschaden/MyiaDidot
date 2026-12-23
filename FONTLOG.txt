@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 Letter colour: the Bold g's link, and a fairer colour measure
+  - Bold g: the link (the heavy stroke between bowl and loop) was 160 units,
+    the Regular's 164: never emboldened, 0.60 of the stem where the
+    references have 0.84 to 0.97. Now 196 (0.74): its top edge 6 up, the
+    loop's counter 30 down. Chosen by the designer (B; C was 0.83) on
+    proofs/2026-12/bold-g-link-trial-2026-12-23.pdf.
+  - scripts/quality/colour.py measures a letter against the median of its
+    set, no longer against n: the italics' n has Old Standard's long entry
+    hook, which makes it light, and l f k h read as dark for it. And it
+    lists a letter only where the ink in the zone and the whole letter's are
+    both past the references' range: the zone cut g's link and loop off.
+  - The other letters of the review are kept: Italic f l k, Bold Italic
+    k g h ß and the uprights' g are no longer listed; Bold Italic y has the
+    two stems of Old Standard's italic y, which no bold reference has; Bold
+    Italic T has the thin strokes of E and F.
+
 2026-12-23 @, hyphen, fraction slash and ª º agreed between the uprights and the italics
   - Approved by the designer on
     proofs/2026-12/signs-at-hyphen-fraction-ordinals-trial-2026-12-23.pdf
@@ -9070,6 +9086,10 @@ Appendix: the plan's finished steps (moved from TODO.md, 2026-12-01)
 The finished steps of TODO.md as they stood on 2026-12-01, kept whole as
 the history, each under the heading it stood in; the open steps stay in
 TODO.md.
+
+From "First: quality (review of 2026-12-23)":
+
+- [x] (2026-12-23, see the ChangeLog) **Letter colour** (`scripts/quality/colour.py`, past the references' range; judge on text sheets at 10–18 pt): Bold Italic `y` (1.05, range 0.70–0.82) `k g h ß T` dark; Italic `f l k` dark; Bold `g` light (0.75, range 0.88–0.93).
 
 From "Done 2026-11-20: t's bar centred in all four styles (designer: "do 2"), step D's ƭ ⱦ":
 

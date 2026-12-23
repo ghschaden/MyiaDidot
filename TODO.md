@@ -7,7 +7,7 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly the uprights' Theano drawing against the italics' Old Standard one. Done from the same review: `Þ € °`, dashes, maths signs, `Ф` `У`, `ẞ` `ß.sc`, `@` hyphen fraction slash `ª º` (FONTLOG 2026-12-23). Each wants a trial and a sheet first.
 
 - [ ] **Left of the small-cap signs** (optional): tabular small-cap figures (`tnum` in small caps gives the full-height ones); the Bold Italic slashed zero's nick of a few units where the slash meets the bowl.
-- [ ] **Letter colour** (`scripts/quality/colour.py`, past the references' range; judge on text sheets at 10–18 pt): Bold Italic `y` (1.05, range 0.70–0.82) `k g h ß T` dark; Italic `f l k` dark; Bold `g` light (0.75, range 0.88–0.93).
+- [ ] **Left of the letter colour**: Bold Italic figures `9` dark (1.17, range 1.00–1.02), `3` dark (1.04, 0.88–0.95), `8` light (1.01, 1.11–1.21), listed by `colour.py` as measured since 2026-12-23, not judged.
 - [ ] **`¬`**: the Bold Italic's is still heavier than the Bold's (ink 205 against 180), left out of the maths signs of 2026-12-23.
 - [ ] **PANOSE**: the same in all four styles (weight 6, letterform 2): set the bolds' weight, the italics' letterform, and check the contrast digit.
 - [ ] **Unjudged findings**: 1,266 lines in `tests/data/quality*.txt` are still marked `candidate` (Regular 188, Italic 328, Bold 335, Bold Italic 415); many inherited, sort with `scripts/quality/families.py`.
