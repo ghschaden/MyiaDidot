@@ -3,8 +3,23 @@
 	<unicode hex="00BD"/>
 	<advance width="1540"/>
 	<outline>
-		<component base="fraction" xOffset="660"/>
-		<component base="twosuperior" xOffset="1135" yOffset="-656"/>
+		<component base="fraction" xOffset="697"/>
+		<component base="twosuperior" xOffset="880" yOffset="-656"/>
 		<component base="onesuperior"/>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-23</string>
+				<key>source</key>
+				<string>2a5c57f41071</string>
+				<key>why</key>
+				<string>agreed with the roman's sign, proofs/2026-12/signs-at-hyphen-fraction-ordinals-trial-2026-12-23.pdf</string>
+			</dict>
+			<key>org.myiadidot.italicSource</key>
+			<string>drawn</string>
+		</dict>
+	</lib>
 </glyph>

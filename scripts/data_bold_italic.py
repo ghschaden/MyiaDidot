@@ -1499,14 +1499,16 @@ ITALIC_BOLD_KERNING = {
     # quotes and hyphens (2026-12-22): the median of the reference italics, the
     # Italic's and the Bold Italic's together (a hyphen after a capital: the
     # Italic's, scaled); the rule sets A” and a hyphen before one plain by their sign
-    ("public.kern1.hyphen", "public.kern2.T"): -111, ("public.kern1.hyphen", "public.kern2.V"): -88,
-    ("public.kern1.hyphen", "public.kern2.Y"): -93,
+    # (the flat hyphen, 2026-12-23: looser before T V W Y, its bar fills the width the wave only reached at its ends)
+    ("public.kern1.T", "public.kern2.hyphen"): -126,  # as its twins below; the rule gave -76
+    ("public.kern1.hyphen", "public.kern2.T"): -46, ("public.kern1.hyphen", "public.kern2.V"): -36,
+    ("public.kern1.hyphen", "public.kern2.Y"): -70,
     # Cyrillic and Greek capitals beside a hyphen, as their Latin twins T Y V
     # (Ъ Ћ Ђ, in Т's group, as before: their bars overhang less)
     ("public.kern1.hyphen", "uni0402"): 0, ("public.kern1.hyphen", "uni040B"): 0, ("public.kern1.hyphen", "uni042A"): 0,
-    ("public.kern1.hyphen", "public.kern2.uni0402"): -111, ("public.kern1.hyphen", "public.kern2.Tau"): -111,
-    ("public.kern1.hyphen", "public.kern2.uni040E"): -93, ("public.kern1.hyphen", "public.kern2.Upsilon"): -93,
-    ("public.kern1.hyphen", "public.kern2.uni0474"): -88,
+    ("public.kern1.hyphen", "public.kern2.uni0402"): -46, ("public.kern1.hyphen", "public.kern2.Tau"): -46,
+    ("public.kern1.hyphen", "public.kern2.uni040E"): -70, ("public.kern1.hyphen", "public.kern2.Upsilon"): -70,
+    ("public.kern1.hyphen", "public.kern2.uni0474"): -36,
     # (before a hyphen its own T Y V's too: the Italic's scaled are tighter; Г Γ into the range)
     ("public.kern1.uni0422", "public.kern2.hyphen"): -126, ("public.kern1.Tau", "public.kern2.hyphen"): -126,
     ("public.kern1.uni0423", "public.kern2.hyphen"): -73, ("public.kern1.Upsilon", "public.kern2.hyphen"): -73,

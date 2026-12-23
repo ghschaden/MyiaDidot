@@ -1416,19 +1416,20 @@ ITALIC_KERNING = {
     # Italic's and the Bold Italic's together; the rule sets A” plain by its sign
     ("public.kern1.quoteleft", "public.kern2.A"): -101, ("public.kern1.A", "public.kern2.quoteright"): -119,
     ("public.kern1.quoteleft", "public.kern2.uni0410"): -101, ("public.kern1.uni0410", "public.kern2.quoteright"): -119,
-    ("public.kern1.T", "public.kern2.hyphen"): -150, ("public.kern1.V", "public.kern2.hyphen"): -112,
+    # (the flat hyphen, 2026-12-23: looser before T V W Y, its bar fills the width the wave only reached at its ends)
+    ("public.kern1.T", "public.kern2.hyphen"): -135, ("public.kern1.V", "public.kern2.hyphen"): -112,
     ("public.kern1.W", "public.kern2.hyphen"): -70, ("public.kern1.Y", "public.kern2.hyphen"): -121,
-    ("public.kern1.hyphen", "public.kern2.T"): -60, ("public.kern1.hyphen", "public.kern2.V"): -28,
-    ("public.kern1.hyphen", "public.kern2.Y"): -111,
+    ("public.kern1.hyphen", "public.kern2.T"): 30, ("public.kern1.hyphen", "public.kern2.V"): 0,
+    ("public.kern1.hyphen", "public.kern2.Y"): -36,
     # Cyrillic and Greek capitals beside a hyphen, as their Latin twins T Y V
     # (Ъ Ћ Ђ, in Т's group, as before: their bars overhang less)
     ("public.kern1.hyphen", "uni0402"): 0, ("public.kern1.hyphen", "uni040B"): 0, ("public.kern1.hyphen", "uni042A"): 0,
     # (Г Γ have none: into the references' range)
-    ("public.kern1.uni0422", "public.kern2.hyphen"): -150, ("public.kern1.Tau", "public.kern2.hyphen"): -150,
-    ("public.kern1.hyphen", "public.kern2.uni0402"): -60, ("public.kern1.hyphen", "public.kern2.Tau"): -60,
+    ("public.kern1.uni0422", "public.kern2.hyphen"): -135, ("public.kern1.Tau", "public.kern2.hyphen"): -135,
+    ("public.kern1.hyphen", "public.kern2.uni0402"): 30, ("public.kern1.hyphen", "public.kern2.Tau"): 30,
     ("public.kern1.uni0423", "public.kern2.hyphen"): -121, ("public.kern1.Upsilon", "public.kern2.hyphen"): -121,
-    ("public.kern1.hyphen", "public.kern2.uni040E"): -111, ("public.kern1.hyphen", "public.kern2.Upsilon"): -111,
-    ("public.kern1.uni0474", "public.kern2.hyphen"): -112, ("public.kern1.hyphen", "public.kern2.uni0474"): -28,
+    ("public.kern1.hyphen", "public.kern2.uni040E"): -48, ("public.kern1.hyphen", "public.kern2.Upsilon"): -36,
+    ("public.kern1.uni0474", "public.kern2.hyphen"): -112, ("public.kern1.hyphen", "public.kern2.uni0474"): 0,
     ("public.kern1.uni0413", "public.kern2.hyphen"): -45, ("public.kern1.Gamma", "public.kern2.hyphen"): -45,
     # W e, Y e 30 tighter than their group (the designer, 2026-12-20, after
     # e was slanted 3 degrees more: its top stands further from the arms);

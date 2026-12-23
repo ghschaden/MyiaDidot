@@ -4,62 +4,56 @@
 	<advance width="787"/>
 	<outline>
 		<contour>
-			<point x="178" y="992" type="curve" smooth="yes"/>
-			<point x="178" y="1159"/>
-			<point x="295" y="1408"/>
-			<point x="510" y="1408" type="curve" smooth="yes"/>
-			<point x="555" y="1408"/>
-			<point x="593" y="1383"/>
-			<point x="613" y="1348" type="curve"/>
-			<point x="623" y="1395" type="line"/>
-			<point x="787" y="1395" type="line"/>
-			<point x="673" y="968" type="line" smooth="yes"/>
-			<point x="663" y="928"/>
-			<point x="658" y="896"/>
-			<point x="650" y="860" type="curve"/>
-			<point x="649" y="856"/>
-			<point x="649" y="851"/>
-			<point x="657" y="851" type="curve" smooth="yes"/>
-			<point x="706" y="851"/>
-			<point x="776" y="1017"/>
-			<point x="788" y="1054" type="curve"/>
-			<point x="821" y="1040" type="line"/>
-			<point x="794" y="962"/>
-			<point x="730" y="790"/>
-			<point x="621" y="790" type="curve" smooth="yes"/>
-			<point x="583" y="790"/>
-			<point x="503" y="811"/>
-			<point x="499" y="872" type="curve"/>
-			<point x="465" y="827"/>
-			<point x="415" y="789"/>
-			<point x="362" y="789" type="curve" smooth="yes"/>
-			<point x="246" y="789"/>
-			<point x="178" y="886"/>
+			<point x="188" y="1030" type="curve" smooth="yes"/>
+			<point x="188" y="1197"/>
+			<point x="305" y="1446"/>
+			<point x="520" y="1446" type="curve" smooth="yes"/>
+			<point x="565" y="1446"/>
+			<point x="603" y="1421"/>
+			<point x="623" y="1386" type="curve"/>
+			<point x="633" y="1433" type="line"/>
+			<point x="797" y="1433" type="line"/>
+			<point x="683" y="1006" type="line" smooth="yes"/>
+			<point x="673" y="966"/>
+			<point x="668" y="934"/>
+			<point x="660" y="898" type="curve"/>
+			<point x="659" y="894"/>
+			<point x="659" y="889"/>
+			<point x="667" y="889" type="curve" smooth="yes"/>
+			<point x="716" y="889"/>
+			<point x="786" y="1055"/>
+			<point x="798" y="1092" type="curve"/>
+			<point x="831" y="1078" type="line"/>
+			<point x="804" y="1000"/>
+			<point x="740" y="828"/>
+			<point x="631" y="828" type="curve" smooth="yes"/>
+			<point x="593" y="828"/>
+			<point x="513" y="849"/>
+			<point x="509" y="910" type="curve"/>
+			<point x="475" y="865"/>
+			<point x="425" y="827"/>
+			<point x="372" y="827" type="curve" smooth="yes"/>
+			<point x="256" y="827"/>
+			<point x="188" y="924"/>
 		</contour>
 		<contour>
-			<point x="346" y="895" type="curve" smooth="yes"/>
-			<point x="346" y="877"/>
-			<point x="350" y="834"/>
-			<point x="384" y="834" type="curve" smooth="yes"/>
-			<point x="477" y="834"/>
-			<point x="529" y="1051"/>
-			<point x="543" y="1109" type="curve" smooth="yes"/>
-			<point x="543" y="1110" type="line"/>
-			<point x="559" y="1176" type="line" smooth="yes"/>
-			<point x="568" y="1212"/>
-			<point x="573" y="1264"/>
-			<point x="573" y="1287" type="curve" smooth="yes"/>
-			<point x="573" y="1330"/>
-			<point x="555" y="1362"/>
-			<point x="509" y="1362" type="curve" smooth="yes"/>
-			<point x="397" y="1362"/>
-			<point x="346" y="958"/>
-		</contour>
-		<contour>
-			<point x="163" y="694" type="line"/>
-			<point x="180" y="750" type="line"/>
-			<point x="697" y="750" type="line"/>
-			<point x="680" y="694" type="line"/>
+			<point x="356" y="933" type="curve" smooth="yes"/>
+			<point x="356" y="915"/>
+			<point x="360" y="872"/>
+			<point x="394" y="872" type="curve" smooth="yes"/>
+			<point x="487" y="872"/>
+			<point x="539" y="1089"/>
+			<point x="553" y="1147" type="curve" smooth="yes"/>
+			<point x="553" y="1148" type="line"/>
+			<point x="569" y="1214" type="line" smooth="yes"/>
+			<point x="578" y="1250"/>
+			<point x="583" y="1302"/>
+			<point x="583" y="1325" type="curve" smooth="yes"/>
+			<point x="583" y="1368"/>
+			<point x="565" y="1400"/>
+			<point x="519" y="1400" type="curve" smooth="yes"/>
+			<point x="407" y="1400"/>
+			<point x="356" y="996"/>
 		</contour>
 	</outline>
 	<lib>
@@ -67,11 +61,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-18</string>
+				<string>2026-12-23</string>
 				<key>glyph</key>
-				<string>c93868837131</string>
+				<string>6b7deb076630</string>
 				<key>review</key>
-				<string>proofs/2026-12/p11-cap-extipa-turnedk-2026-12-18.pdf</string>
+				<string>proofs/2026-12/signs-at-hyphen-fraction-ordinals-trial-2026-12-23.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-23</string>
+				<key>source</key>
+				<string>1bec42fdecdf</string>
+				<key>why</key>
+				<string>agreed with the roman's sign (Bold Italic), proofs/2026-12/signs-at-hyphen-fraction-ordinals-trial-2026-12-23.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>Old Standard</string>

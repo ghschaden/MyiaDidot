@@ -4,42 +4,45 @@
 	<advance width="720"/>
 	<outline>
 		<contour>
-			<point x="158" y="702" type="line"/>
-			<point x="172" y="748" type="line"/>
-			<point x="649" y="748" type="line"/>
-			<point x="635" y="702" type="line"/>
+			<point x="366" y="986" type="curve" smooth="yes"/>
+			<point x="366" y="918"/>
+			<point x="385" y="872"/>
+			<point x="442" y="872" type="curve" smooth="yes"/>
+			<point x="567" y="872"/>
+			<point x="658" y="1119"/>
+			<point x="658" y="1280" type="curve" smooth="yes"/>
+			<point x="658" y="1351"/>
+			<point x="639" y="1407"/>
+			<point x="577" y="1407" type="curve" smooth="yes"/>
+			<point x="454" y="1407"/>
+			<point x="366" y="1145"/>
 		</contour>
 		<contour>
-			<point x="355" y="944" type="curve" smooth="yes"/>
-			<point x="355" y="876"/>
-			<point x="374" y="830"/>
-			<point x="431" y="830" type="curve" smooth="yes"/>
-			<point x="556" y="830"/>
-			<point x="647" y="1077"/>
-			<point x="647" y="1238" type="curve" smooth="yes"/>
-			<point x="647" y="1309"/>
-			<point x="628" y="1365"/>
-			<point x="566" y="1365" type="curve" smooth="yes"/>
-			<point x="443" y="1365"/>
-			<point x="355" y="1103"/>
-		</contour>
-		<contour>
-			<point x="246" y="996" type="curve" smooth="yes"/>
-			<point x="246" y="1170"/>
-			<point x="394" y="1404"/>
-			<point x="576" y="1404" type="curve" smooth="yes"/>
-			<point x="684" y="1404"/>
-			<point x="755" y="1314"/>
-			<point x="755" y="1189" type="curve" smooth="yes"/>
-			<point x="755" y="1017"/>
-			<point x="605" y="795"/>
-			<point x="422" y="795" type="curve" smooth="yes"/>
-			<point x="317" y="795"/>
-			<point x="246" y="874"/>
+			<point x="257" y="1038" type="curve" smooth="yes"/>
+			<point x="257" y="1212"/>
+			<point x="405" y="1446"/>
+			<point x="587" y="1446" type="curve" smooth="yes"/>
+			<point x="695" y="1446"/>
+			<point x="766" y="1356"/>
+			<point x="766" y="1231" type="curve" smooth="yes"/>
+			<point x="766" y="1059"/>
+			<point x="616" y="837"/>
+			<point x="433" y="837" type="curve" smooth="yes"/>
+			<point x="328" y="837"/>
+			<point x="257" y="916"/>
 		</contour>
 	</outline>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-23</string>
+				<key>source</key>
+				<string>d2c9a7712d9b</string>
+				<key>why</key>
+				<string>agreed with the roman's sign, proofs/2026-12/signs-at-hyphen-fraction-ordinals-trial-2026-12-23.pdf</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>Old Standard</string>
 		</dict>

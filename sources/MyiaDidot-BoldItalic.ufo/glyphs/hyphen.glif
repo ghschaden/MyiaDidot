@@ -4,41 +4,25 @@
 	<advance width="858"/>
 	<outline>
 		<contour>
-			<point x="133" y="370" type="line"/>
-			<point x="132" y="467"/>
-			<point x="179" y="562"/>
-			<point x="303" y="562" type="curve" smooth="yes"/>
-			<point x="665" y="562" type="line" smooth="yes"/>
-			<point x="702" y="562"/>
-			<point x="693" y="582"/>
-			<point x="693" y="607" type="curve"/>
-			<point x="780" y="607" type="line"/>
-			<point x="781" y="509"/>
-			<point x="734" y="414"/>
-			<point x="610" y="414" type="curve" smooth="yes"/>
-			<point x="248" y="414" type="line" smooth="yes"/>
-			<point x="211" y="414"/>
-			<point x="220" y="394"/>
-			<point x="220" y="370" type="curve"/>
+			<point x="133" y="343" type="line"/>
+			<point x="133" y="482" type="line"/>
+			<point x="780" y="482" type="line"/>
+			<point x="780" y="343" type="line"/>
 		</contour>
 	</outline>
 	<lib>
 		<dict>
-			<key>org.myiadidot.italicSource</key>
-			<string>drawn</string>
-			<key>org.myiadidot.redrawn</key>
+			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-16</string>
-				<key>from</key>
-				<string>a6d871ad0984</string>
-				<key>review</key>
-				<string>proofs/2026-11/italic-redraw-signs-2026-11-16.pdf</string>
+				<string>2026-12-23</string>
 				<key>source</key>
-				<string>Old Standard</string>
-				<key>tol</key>
-				<integer>2</integer>
+				<string>abf150dc5c6b</string>
+				<key>why</key>
+				<string>agreed with the roman's sign (Bold Italic), proofs/2026-12/signs-at-hyphen-fraction-ordinals-trial-2026-12-23.pdf</string>
 			</dict>
+			<key>org.myiadidot.italicSource</key>
+			<string>drawn</string>
 		</dict>
 	</lib>
 </glyph>

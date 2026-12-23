@@ -68,7 +68,7 @@ JOINS = {
     # with Ж (uni0416) redrawn onto clean nodes (2026-12-11)
     "uni0496": [(1033, -314), (944, -237), (1774, 297), (1447, 268)],
     "u1D510": [(1838, 92)],
-    "ordfeminine": [(649, 865)],
+    "ordfeminine": [(659, 903)],  # was 649,865: ª without its line, raised 38 (2026-12-23)
     "uni044F.sc": [(428, 168)],  # was 465,195: the Italic's lighter small-cap stem (2026-12-14)
     # ⱦ: the slash's lower edge into the stem's inner curve, a 4-unit crumb
     # there (2026-11-09, its slash drawn at this weight)

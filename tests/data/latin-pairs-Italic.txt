@@ -1,4 +1,5 @@
 # Latin pairs outside the references' range (pair  # off N: why), N in n n gaps; fixing one = deleting its line.
+-W       # off -0.075: the flat hyphen (2026-12-23), plain at V's group; looser it leaves the plain white's range (sign_pairs.py), the measure for hyphens
 BW       # off -0.043: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 DW       # off -0.083: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 DÆ       # off -0.088: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12

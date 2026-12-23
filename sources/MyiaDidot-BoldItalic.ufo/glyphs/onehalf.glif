@@ -3,8 +3,14 @@
 	<unicode hex="00BD"/>
 	<advance width="1688"/>
 	<outline>
-		<component base="fraction" xOffset="706"/>
-		<component base="twosuperior" xOffset="1192" yOffset="-656"/>
+		<component base="fraction" xOffset="744"/>
+		<component base="twosuperior" xOffset="926" yOffset="-656"/>
 		<component base="onesuperior"/>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.italicSource</key>
+			<string>drawn</string>
+		</dict>
+	</lib>
 </glyph>

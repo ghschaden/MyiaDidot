@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 @, hyphen, fraction slash and ª º agreed between the uprights and the italics
+  - Approved by the designer on
+    proofs/2026-12/signs-at-hyphen-fraction-ordinals-trial-2026-12-23.pdf
+    (fractions: form C). Only the Italic and Bold Italic change.
+  - @: lowered 285 to the uprights' centre (-320..1188, was -35..1473);
+    @.case stands where it did.
+  - Hyphen: flat, at the uprights' height and thickness (132, 139 in the
+    Bold Italic); it was wavy, near a tilde. Its width and place are kept.
+  - Fraction slash: cut to the uprights' height (-16..1462, was -326..1473),
+    its slope kept.
+  - ½ ¼ ¾: the lower figure and the slash where ⅓ ⅛ have them; the figure
+    stood 255 further right at the same advance and ran into what followed.
+  - ª º: without the line, their tops at the uprights' 1446.
+  - Kerning: the flat bar fills the width the wave only reached at its ends,
+    so capitals after it stood too close: -T -V -W -Y looser (Italic +90,
+    +28, +75; Bold Italic +65, +52, +23), T- in the Italic +15, their Greek
+    and Cyrillic twins with them (proofs/2026-12/hyphen-kerning-2026-12-23.pdf).
+    kern_clear loosens some letters before the raised ª º by up to 34.
+  - Baselines: the shaping of those pairs; the stem bends of ª and the Bold
+    Italic's @ at their new places; -W listed in the Italic (its group is V's).
+
 2026-12-23 Small-cap figures, & ? ! ¿ ¡ and brackets (all four styles)
   - smcp and c2sc now set the lining figures (and the slashed zero), & ? ! ¿
     ¡ and ( ) [ ] { } at the small-cap height; before, they stood at full
@@ -11986,6 +12007,7 @@ From "First: quality (review of 2026-12-23)" (done 2026-12-23):
 - [x] **`Ф` `У` (and `Ў Ӯ`, `ф.sc у.sc`), Regular and Bold**: they hung to -516 and -490; set on the baseline as the italics' and every reference's (the designer reopened the decision of 2026-10-14).
 - [x] **`ẞ` `ß.sc`**: two constructions, round-topped in the uprights and pointed in the italics; the uprights now pointed too (form B of the trial).
 - [x] **`ẞ`'s weight** (reflagged by the designer 2026-12-20, from "Optional glyph & recipe follow-ups"): lighter and wider in all four styles, with `ß.sc`.
+- [x] **Signs that differ between uprights and italics**: `@` (bottom -400 / -35), the fraction slash (-16 / -326, so `½` and its kind), the hyphen (flat / wavy, near a tilde), `ª º` (underlined in the italics only); the italics now follow the uprights.
 
 Acknowledgements
 ----------------
