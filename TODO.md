@@ -36,7 +36,6 @@ Aim: full IPA and Latin coverage matching Charis SIL (currently vs. Charis SIL: 
   - Italic: `Δ-` 40, `-Х -Χ` 35, `-Ћ -Ђ` 33, `Х- Χ-` 30, `-X -Σ` 29, `Ζ-` 26, `Щ- -Ζ` 22, `Ц-` 21, `-Я` 20, `Ф- Φ-` 16, `-Э` 14, `Ћ- Λ-` 13, `-Ч Ђ-` 11.
   - Bold Italic: `Δ-` 62, `-Я` 27, `-Ч` 25, `Ђ- -Ζ` 19, `-X -Х -Χ` 18, `-Ж` 16, `-Ε` 13.
   - Uprights: Regular `С-` 19; Bold `-Ζ` 19, `-Е -Ε` 17.
-- [ ] **Left of `ẞ`: the Regular's weight** (reflagged by the designer 2026-12-20 on the round form; redrawn 2026-12-23): ink per advance 0.353 against `B`'s 0.338 (was 0.346). Judge the new form on a text sheet at 10–18 pt beside `B S H`.
 - [ ] **Curl/ball/flag polish**: Regular `Ƙ ƴ ⱳ ƴ.sc` curl balls (normal-aligned) and `ʋ`'s ball (designer review first); Bold `Ƙ Ⱳ ⱳ` / `ʝ.sc` joins and `Ƴ` inner curl join (`2.8°`); Bold `æ.sc`/`œ.sc` counter check after `bold_flags`; Bold `2`'s ball (not matched by `bold_balls`); Bold `₡` kink/stub and `S` top-flag bracket.
 - [ ] **`derive.tail_path` foot mode**: switch from reading `italicAngle` (`0` in `make_italic`'s upright frame) to `derive.italic()` when adding Italic's own `Ҳ` recipe; fix Bold Italic generator's `Ҳ` if ever released from `drawn`.
 - [ ] **Bold `ц.loclBGR.hist` / `щ.loclBGR.hist`**: `2.6°` smooth at tail top (optional; in `derive`'s shared union).

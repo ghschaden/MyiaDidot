@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 ẞ and ß.sc lighter and wider in all four styles
+  - The designer found them too heavy in every style, the small caps most;
+    trial 2 of proofs/2026-12/sharp-s-lighter-trial-2026-12-23.pdf chosen.
+  - Ink per advance against B's in the same style, before and after: Regular
+    1.04 to 0.89, Bold 1.03 to 0.89, Italic 0.99 to 0.82, Bold Italic 1.02
+    to 0.87; small caps 0.94-0.98 to 0.77-0.83. Charis, Libertinus and
+    Bodoni Moda 0.82-0.90 (Old Standard 0.99-1.08).
+  - The swelling top, the ball and the lower bowl thinner, the stem kept.
+    Advances: ẞ 1350, 1443, 1592, 1703 (Regular, Bold, Italic, Bold Italic;
+    were 1270, 1360, 1512, 1629), ß.sc 1060, 1145, 1181, 1264 (were 996,
+    1079, 1121, 1206).
+  - Since the sheet: the Regular ß.sc's tip 12 units lower, under the
+    small-cap height, and three handles at the balls put in line.
+  - The Italic's ẞ and ß.sc are kept as drawn; the bolds are generated.
+  - Kerning: kern_clear's pairs after ẞ follow the new outline (Regular ȉ,
+    Bold ȉ; Bold Italic ł and ẗ added). No sequence changed.
+  - Baselines: ẞ's "darker" lines gone in both italics; one CFF hint zone at
+    the Regular ß.sc's top, two curvature jumps in the Bold ß.sc.
+
 2026-12-23 ẞ and ß.sc with the pointed top in the uprights (Regular, Bold)
   - Approved by the designer (form B) on
     proofs/2026-12/sharp-s-trial-2026-12-23.pdf. The uprights' were round-topped,
@@ -11941,6 +11960,7 @@ From "First: quality (review of 2026-12-23)" (done 2026-12-23):
 
 - [x] **`Ф` `У` (and `Ў Ӯ`, `ф.sc у.sc`), Regular and Bold**: they hung to -516 and -490; set on the baseline as the italics' and every reference's (the designer reopened the decision of 2026-10-14).
 - [x] **`ẞ` `ß.sc`**: two constructions, round-topped in the uprights and pointed in the italics; the uprights now pointed too (form B of the trial).
+- [x] **`ẞ`'s weight** (reflagged by the designer 2026-12-20, from "Optional glyph & recipe follow-ups"): lighter and wider in all four styles, with `ß.sc`.
 
 Acknowledgements
 ----------------
