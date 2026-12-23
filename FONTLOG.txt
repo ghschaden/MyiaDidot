@@ -26,6 +26,21 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 Bold Italic 8, ¬ of both bolds, PANOSE
+  - Bold Italic 8: its two thin sides heavier from the inside (lower left 34,
+    upper right 28); colour 1.01 to 1.07 of the figures' median, references
+    1.11 to 1.21. 8.sc follows. 9 (1.17) and 3 (1.04) stay as they are: their
+    strokes are as thick as the references', the Italic's measure the same,
+    the darkness is Old Standard's form. Decided by the designer on
+    proofs/2026-12/bi-figures-not-trial-2026-12-23.pdf.
+  - ¬: one sign in both bolds, line 120 and width 1288 as − + =, arm 140, kept
+    as drawn. The Bold's still had the line of 103, the Bold Italic's 126
+    with uneven corners. Same sheet. Shaping: only its width changes.
+  - PANOSE measured after its published tables, set by the generators; it was
+    the Regular's in all four styles. Weight: Italic 5, both bolds 7 (cap
+    height over E's stem 4.7 and 5.1; 8 is under 4.5). Contrast: Bold 7.
+    Letterform: italics 9, oblique.
+
 2026-12-23 Letter colour: the Bold g's link, and a fairer colour measure
   - Bold g: the link (the heavy stroke between bowl and loop) was 160 units,
     the Regular's 164: never emboldened, 0.60 of the stem where the
@@ -9089,6 +9104,9 @@ TODO.md.
 
 From "First: quality (review of 2026-12-23)":
 
+- [x] (2026-12-23, see the ChangeLog) **Left of the letter colour**: Bold Italic figures `9` dark (1.17, range 1.00–1.02), `3` dark (1.04, 0.88–0.95), `8` light (1.01, 1.11–1.21), listed by `colour.py` as measured since 2026-12-23, not judged.
+- [x] (2026-12-23, see the ChangeLog) **`¬`**: the Bold Italic's is still heavier than the Bold's (ink 205 against 180), left out of the maths signs of 2026-12-23.
+- [x] (2026-12-23, see the ChangeLog) **PANOSE**: the same in all four styles (weight 6, letterform 2): set the bolds' weight, the italics' letterform, and check the contrast digit.
 - [x] (2026-12-23, see the ChangeLog) **Letter colour** (`scripts/quality/colour.py`, past the references' range; judge on text sheets at 10–18 pt): Bold Italic `y` (1.05, range 0.70–0.82) `k g h ß T` dark; Italic `f l k` dark; Bold `g` light (0.75, range 0.88–0.93).
 
 From "Done 2026-11-20: t's bar centred in all four styles (designer: "do 2"), step D's ƭ ⱦ":

@@ -2574,6 +2574,11 @@ def name_style(font):
     info.copyright = info.copyright.replace(
         " Copyright 2012", " Copyright 2006-2008 Alexey Kryukov (Old Standard Italic). Copyright 2012", 1)
     # (the italic bit comes from styleMapStyleName; USE_TYPO_METRICS stays)
+    # PANOSE as measured (its Latin Text tables): weight 5, cap height over E's
+    # stem 8.1; letterform 9, oblique; contrast stays 6, O's thin over thick 0.27
+    panose = list(info.openTypeOS2Panose)
+    panose[2], panose[7] = 5, 9
+    info.openTypeOS2Panose = panose
 
 
 def restore_kept(font, previous, kept):

@@ -1,15 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="logicalnot" format="2">
 	<unicode hex="00AC"/>
-	<advance width="1282"/>
+	<advance width="1288"/>
 	<outline>
 		<contour>
-			<point x="64" y="644" type="line"/>
-			<point x="64" y="747" type="line"/>
-			<point x="1204" y="747" type="line"/>
-			<point x="1204" y="272" type="line"/>
-			<point x="1037" y="272" type="line"/>
-			<point x="1037" y="644" type="line"/>
+			<point x="56" y="638" type="line"/>
+			<point x="56" y="758" type="line"/>
+			<point x="1232" y="758" type="line"/>
+			<point x="1232" y="272" type="line"/>
+			<point x="1092" y="272" type="line"/>
+			<point x="1092" y="638" type="line"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-23</string>
+				<key>source</key>
+				<string>83ef63110497</string>
+				<key>why</key>
+				<string>line 120 and width as the bolds' other maths signs, arm 140, proofs/2026-12/bi-figures-not-trial-2026-12-23.pdf</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

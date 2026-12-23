@@ -1895,6 +1895,12 @@ def name_style(font, italic):
     info.styleName = "Bold Italic" if italic else "Bold"
     info.styleMapStyleName = "bold italic" if italic else "bold"
     info.openTypeOS2WeightClass = 700
+    # PANOSE as measured: weight 7, cap height over E's stem 4.7 and 5.1 (8 is
+    # under 4.5); contrast, O's thin over thick, 0.18 and 0.21 (7 up to 0.20);
+    # the Bold Italic has the Italic's letterform
+    panose = list(info.openTypeOS2Panose)
+    panose[2], panose[4] = 7, 6 if italic else 7
+    info.openTypeOS2Panose = panose
     info.postscriptFontName = "MyiaDidot-BoldItalic" if italic else "MyiaDidot-Bold"
     info.postscriptFullName = "Myia Didot Bold Italic" if italic else "Myia Didot Bold"
     # USE_TYPO_METRICS (bit 7) kept, as in the Regular: without it Word spaces
