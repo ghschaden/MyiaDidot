@@ -1,20 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="less" format="2">
 	<unicode hex="003C"/>
-	<advance width="1291"/>
+	<advance width="1281"/>
 	<outline>
 		<contour>
-			<point x="80" y="444" type="line"/>
-			<point x="78" y="574" type="line"/>
-			<point x="1126" y="1077" type="line"/>
-			<point x="1197" y="954" type="line"/>
-			<point x="332" y="518" type="line"/>
-			<point x="1212" y="74" type="line"/>
-			<point x="1145" y="-55" type="line"/>
+			<point x="86" y="457" type="line"/>
+			<point x="86" y="570" type="line"/>
+			<point x="1145" y="1098" type="line"/>
+			<point x="1216" y="962" type="line"/>
+			<point x="306" y="513" type="line"/>
+			<point x="1216" y="66" type="line"/>
+			<point x="1145" y="-70" type="line"/>
 		</contour>
 	</outline>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-23</string>
+				<key>source</key>
+				<string>2d0a27b192b5</string>
+				<key>why</key>
+				<string>maths signs of one weight in both bolds, &lt; &gt; heavier than the lines (Bold Italic), proofs/2026-12/signs-trial*-2026-12-23.pdf</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>roman</string>
 		</dict>

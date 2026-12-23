@@ -921,8 +921,15 @@ RECIPES = [
     ("ɫ.sc", "midtilde", "l.sc", ("s", None, "first")),
     # ʀ.sc: the small-cap Ʀ (c2sc), r.sc lowered as Ʀ is R, in proportion
     ("ʀ.sc", "lower", "r.sc", ("s", 145)),
-    ("ɬ.sc", "attach", "l.sc", ("s", [], [("degree", (-BIG, -BIG, BIG, BIG), (576, 1118),
-                                           (0.4, 0.4, 227, 530)),
+    # ɬ.sc: the loop's own outline (it was the degree sign's ring until 2026-12-23,
+    # when ° became the italics' oval)
+    ("ɬ.sc", "attach", "l.sc", ("s", [], [("poly", [(247, 679.6), (227, 679.6),
+                                                    ((140.6, 679.6), (76.6, 616.4), (76.6, 530)),
+                                                    ((76.6, 443.6), (140.6, 380.4), (227, 380.4)),
+                                                    (247, 380.4), (247, 412.4), (227, 412.4),
+                                                    ((159.8, 412.4), (108.6, 462.8), (108.6, 530)),
+                                                    ((108.6, 597.2), (159.8, 647.6), (227, 647.6)),
+                                                    (247, 647.6)], (0, 0), (1, 1, 0, 0)),
                                           ("rect", (227, 380, 553, 436), (0, 0), (1, 1, 0, 0))])),
     ("ң.sc", "tail", "h.sc", ("s", "stem")),
     ("ҷ.sc", "tail", "uni0447.sc", ("s", "stem")),

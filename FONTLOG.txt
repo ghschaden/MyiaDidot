@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 Signs agreed between the uprights and the italics (Þ € ° dashes, maths signs)
+  - Approved by the designer on proofs/2026-12/signs-trial-2026-12-23.pdf,
+    signs-trial-2-2026-12-23.pdf and signs-trial-3-2026-12-23.pdf. The
+    uprights' signs were Theano's, the italics' Old Standard's.
+  - Þ þ.sc (Regular; the Bold follows): on the baseline, the bowl raised by
+    130 and 95, the serif's stub left of the stem gone. They hung to -520
+    and -381; every reference stands on the line.
+  - € (all four): C's own outline, width and serifs with two bars of 84
+    (bolds 112). The uprights' was a monoline sans, 1600 wide for 1446.
+  - ° (Regular, Bold): the italics' sign, its heavier left side kept, set
+    upright; it was a ring of one thickness.
+  - Dashes: – — centred on 420 in every style (the italics' stood on 508 and
+    488), 96 thick in the Regular and Italic, 120 in both bolds (were 96,
+    70, 103, 84). The case forms follow.
+  - Maths signs: the Bold's level lines 120 (were 103); < > heavier, 167, and
+    in ≤ ≥ 160 over a line of 122; the Bold Italic has the Bold's signs (its
+    own were 126 for the lines and 185 for < >).
+  - Kept as drawn (scripts/drawn.py) where a generator would make them anew;
+    so are both bolds' ± ÷ and figure dash, whose parts are the drawn + −.
+  - ɬ.sc: its recipe took the degree sign's ring for the loop; the loop is
+    drawn in the recipe now, the letter unchanged in every style (the Bold's
+    kept as approved 2026-12-06).
+  - Two lines gone from tests/data/stem-lines.txt (€'s old bars).
+
 2026-12-22 The Regular's other stale recipes mended (₹ ₪ ɮ Ɩ Ә Ɣ ә.sc)
   - Run again they give the saved letters (overlap 0.99 to 1.0; before 0.40
     to 0.90); no other of the 833 Regular recipes changed.

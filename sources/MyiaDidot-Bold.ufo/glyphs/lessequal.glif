@@ -4,19 +4,32 @@
 	<advance width="1286"/>
 	<outline>
 		<contour>
-			<point x="101" y="558" type="line"/>
-			<point x="101" y="651" type="line"/>
-			<point x="1140" y="1140" type="line"/>
-			<point x="1193" y="1038" type="line"/>
-			<point x="267" y="605" type="line"/>
-			<point x="1193" y="173" type="line"/>
-			<point x="1140" y="71" type="line"/>
+			<point x="50" y="18" type="line"/>
+			<point x="1228" y="18" type="line"/>
+			<point x="1228" y="-104" type="line"/>
+			<point x="50" y="-104" type="line"/>
 		</contour>
 		<contour>
-			<point x="59" y="9" type="line"/>
-			<point x="1219" y="9" type="line"/>
-			<point x="1219" y="-95" type="line"/>
-			<point x="59" y="-95" type="line"/>
+			<point x="85" y="569" type="line"/>
+			<point x="85" y="682" type="line"/>
+			<point x="1147" y="1182" type="line"/>
+			<point x="1215" y="1052" type="line"/>
+			<point x="305" y="626" type="line"/>
+			<point x="1215" y="201" type="line"/>
+			<point x="1147" y="71" type="line"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-23</string>
+				<key>source</key>
+				<string>48cb1892fa94</string>
+				<key>why</key>
+				<string>maths signs of one weight in both bolds, &lt; &gt; heavier than the lines, proofs/2026-12/signs-trial*-2026-12-23.pdf</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

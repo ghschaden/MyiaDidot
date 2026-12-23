@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="plusminus" format="2">
 	<unicode hex="00B1"/>
-	<advance width="1300"/>
+	<advance width="1288"/>
 	<outline>
 		<component base="plus" yOffset="96"/>
 		<component base="minus" yOffset="-563"/>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-23</string>
+				<key>source</key>
+				<string>6b87b4b4f515</string>
+				<key>why</key>
+				<string>its parts are the drawn plus and minus (Bold Italic), proofs/2026-12/signs-trial-2-2026-12-23.pdf</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

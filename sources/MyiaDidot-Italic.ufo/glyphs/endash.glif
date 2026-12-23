@@ -4,10 +4,10 @@
 	<advance width="1228"/>
 	<outline>
 		<contour>
-			<point x="161" y="473" type="line"/>
-			<point x="161" y="543" type="line"/>
-			<point x="1161" y="543" type="line"/>
-			<point x="1161" y="473" type="line"/>
+			<point x="161" y="372" type="line"/>
+			<point x="161" y="468" type="line"/>
+			<point x="1161" y="468" type="line"/>
+			<point x="1161" y="372" type="line"/>
 		</contour>
 	</outline>
 	<lib>
@@ -15,27 +15,14 @@
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-16</string>
+				<string>2026-12-23</string>
 				<key>source</key>
 				<string>40e254852471</string>
 				<key>why</key>
-				<string>redrawn onto clean nodes, proofs/2026-11/italic-redraw-signs-2026-11-16.pdf</string>
+				<string>one height and weight with the roman's, proofs/2026-12/signs-trial*-2026-12-23.pdf</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
-			<key>org.myiadidot.redrawn</key>
-			<dict>
-				<key>date</key>
-				<string>2026-11-16</string>
-				<key>from</key>
-				<string>1e08804016f5</string>
-				<key>review</key>
-				<string>proofs/2026-11/italic-redraw-signs-2026-11-16.pdf</string>
-				<key>source</key>
-				<string>Old Standard</string>
-				<key>tol</key>
-				<integer>2</integer>
-			</dict>
 		</dict>
 	</lib>
 </glyph>

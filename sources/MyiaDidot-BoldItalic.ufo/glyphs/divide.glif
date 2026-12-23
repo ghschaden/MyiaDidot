@@ -1,10 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="divide" format="2">
 	<unicode hex="00F7"/>
-	<advance width="1300"/>
+	<advance width="1288"/>
 	<outline>
-		<component base="period" xOffset="359" yOffset="724"/>
+		<component base="period" xOffset="373" yOffset="724"/>
 		<component base="minus"/>
-		<component base="period" xOffset="359" yOffset="96"/>
+		<component base="period" xOffset="373" yOffset="96"/>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-23</string>
+				<key>source</key>
+				<string>12debcb1b11d</string>
+				<key>why</key>
+				<string>its parts are the drawn minus and the dots, centred (Bold Italic), proofs/2026-12/signs-trial-2-2026-12-23.pdf</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

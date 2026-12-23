@@ -1,25 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="plus" format="2">
 	<unicode hex="002B"/>
-	<advance width="1300"/>
+	<advance width="1288"/>
 	<outline>
 		<contour>
-			<point x="88" y="451" type="line"/>
-			<point x="87" y="576" type="line"/>
-			<point x="558" y="576" type="line"/>
-			<point x="553" y="1028" type="line"/>
-			<point x="723" y="1028" type="line"/>
-			<point x="728" y="576" type="line"/>
-			<point x="1200" y="576" type="line"/>
-			<point x="1202" y="450" type="line"/>
-			<point x="730" y="450" type="line"/>
-			<point x="736" y="0" type="line"/>
-			<point x="566" y="0" type="line"/>
-			<point x="560" y="451" type="line"/>
+			<point x="56" y="454" type="line"/>
+			<point x="56" y="574" type="line"/>
+			<point x="556" y="574" type="line"/>
+			<point x="556" y="1036" type="line"/>
+			<point x="732" y="1036" type="line"/>
+			<point x="732" y="574" type="line"/>
+			<point x="1232" y="574" type="line"/>
+			<point x="1232" y="454" type="line"/>
+			<point x="732" y="454" type="line"/>
+			<point x="732" y="-8" type="line"/>
+			<point x="556" y="-8" type="line"/>
+			<point x="556" y="454" type="line"/>
 		</contour>
 	</outline>
 	<lib>
 		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-23</string>
+				<key>source</key>
+				<string>7c2a788917dc</string>
+				<key>why</key>
+				<string>maths signs of one weight in both bolds, &lt; &gt; heavier than the lines (Bold Italic), proofs/2026-12/signs-trial*-2026-12-23.pdf</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>roman</string>
 		</dict>
