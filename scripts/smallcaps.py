@@ -134,6 +134,9 @@ SMALLCAP_KERNING = {
         ("r.sc", "florin.sc"): 56,
         ("x.sc", "florin.sc"): 86,
         ("z.sc", "florin.sc"): 31,
+        # not as Ҳ Н and Ƙ H, opened for the capitals' nearer sides (2026-12-23), which these have not
+        ("uni04B3.sc", "h.sc"): 17,
+        ("uni0199.sc", "h.sc"): 38,
     },
 }
 

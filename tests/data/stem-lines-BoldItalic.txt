@@ -1,17 +1,17 @@
 # Stems not straight into their joins (kind glyph x,y # degrees or units), tests/test_stem_lines.py,
 # mending one = deleting its line. Bends are candidates for the eye.
-bend Q_u 1863,377 # 5.6
-bend Q_u 1969,613 # 6.7
-bend Q_u 2611,261 # 10.9
-bend T_h 1866,648 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 5.7
-bend T_h 2072,498 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 4.5
-bend U 241,461 # 10.2
-bend U 516,409 # 12.2
-bend U.horn 241,461 # 10.2
-bend U.horn 516,409 # 12.2
-bend Uogonek 241,461 # 10.7
-bend Uogonek 516,409 # 11.4
-bend Y 441,1261 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 6
+bend Q_u 1833,377 # 5.6
+bend Q_u 1939,613 # 6.7
+bend Q_u 2581,261 # 10.9
+bend T_h 1852,648 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 5.7
+bend T_h 2058,498 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 4.5
+bend U 217,461 # 10.2
+bend U 492,409 # 12.2
+bend U.horn 217,461 # 10.2
+bend U.horn 492,409 # 12.2
+bend Uogonek 217,461 # 10.7
+bend Uogonek 492,409 # 11.4
+bend Y 477,1261 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 6
 bend a 888,252 # 11.1
 bend a.ipa 791,192 # 5.6
 bend a.ipa 887,546 # 12.9
@@ -126,14 +126,14 @@ bend u1DF17 321,214 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026
 bend u1DF19 886,252 # Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 21.3
 bend u1DF1C 321,214 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 12.9
 bend uni0185 205,330 # 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 8.7
-bend uni0187 1588,1305 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 5.2
+bend uni0187 1558,1305 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 5.2
 bend uni018C 898,252 # 20.5
-bend uni0193 1558,1320 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 9.2
+bend uni0193 1528,1320 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 9.2
 bend uni0195 809,214 # 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 15.1
 bend uni0196 102,477 # 27.5
 bend uni0199 524,990 # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): 14.4
-bend uni019C 1323,409 # 12.3
-bend uni019C 516,409 # 12.2
+bend uni019C 1299,409 # 12.3
+bend uni019C 492,409 # 12.2
 bend uni019E 1018,499 # Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 17.2
 bend uni019E 300,599 # Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 11.3
 bend uni019E 841,647 # Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 4.7
@@ -141,17 +141,17 @@ bend uni019E.sc 822,754 # Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/202
 bend uni01AA 559,-76 # 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 24
 bend uni01AB 298,211 # phase 11 palatal hooks (2026-12-18): 15.5
 bend uni01AD 323,215 # 14.5
-bend uni01AE 685,-110 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 11.4
-bend uni01B2 241,461 # N/U/K/M family brackets, z.sc, ʒ.sc ƹ.sc, ⱳ.sc, ꞌ, л mended 2026-12-09 (proofs/2026-12/family-mends-2026-12-09.pdf): 10.2
-bend uni01B2 516,409 # 12.2
-bend uni01B3 441,1261 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 6
+bend uni01AE 671,-110 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 11.4
+bend uni01B2 217,461 # N/U/K/M family brackets, z.sc, ʒ.sc ƹ.sc, ⱳ.sc, ꞌ, л mended 2026-12-09 (proofs/2026-12/family-mends-2026-12-09.pdf): 10.2
+bend uni01B2 492,409 # 12.2
+bend uni01B3 477,1261 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 6
 bend uni01B4 327,607 # 9.5
 bend uni01BF 500,384 # 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): 40.9
 bend uni0235 297,600 # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 10.9
 bend uni0237 373,614 # 11.1
-bend uni0244 240,461 # 11.1
-bend uni0244 517,409 # 11
-bend uni024E 441,1261 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 6.2
+bend uni0244 216,461 # 11.1
+bend uni0244 493,409 # 11
+bend uni024E 477,1261 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 6.2
 bend uni024F 780,626 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 7.4
 bend uni0250 159,338 # 11.9
 bend uni0250 255,692 # 5.1
@@ -222,12 +222,12 @@ bend uni03DE 275,576 # 60.5
 bend uni03DF.sc 146,420 # BI small caps gain 0.8 (TODO 3a): 50.2
 bend uni03DF.sc 891,582 # BI small caps gain 0.8 (TODO 3a): 18.7
 bend uni040B 1302,461 # 13.1
-bend uni040F 505,-245 # 11.3
-bend uni040F 747,-246 # 9.8
+bend uni040F 465,-245 # 11.3
+bend uni040F 707,-246 # 9.8
 bend uni0423 535,1262 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
-bend uni0426.hist 1365,223 # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 6.6
+bend uni0426.hist 1325,223 # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 6.6
 bend uni0427 617,919 # 12.2
-bend uni0429.hist 2091,223 # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 6.6
+bend uni0429.hist 2051,223 # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 6.6
 bend uni0438 922,262 # 11.6
 bend uni043A 297,592 # 12.4
 bend uni043B 817,270 # 13.2
@@ -258,12 +258,12 @@ bend uni045F 405,212 # 15.4
 bend uni045F 922,261 # 10.9
 bend uni0463 297,600 # 11.9
 bend uni0496 1741,170 # 13.4
-bend uni049A 1126,200 # 15.5
+bend uni049A 1086,200 # 15.5
 bend uni049B 797,200 # 7.5
 bend uni04A3 298,592 # 11.9
 bend uni04B6 617,919 # 12.2
 bend uni04B7.sc 452,667 # BI small caps gain 0.8 (TODO 3a): 9.9
-bend uni04BA 1036,515 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
+bend uni04BA 1006,515 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 bend uni04BB.sc 743,373 # BI small caps gain 0.8 (TODO 3a): 9.5
 bend uni1D1C 394,254 # Phase 11 Uralic small caps: 8.5
 bend uni1D41 470,884 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.9
@@ -325,7 +325,7 @@ bend uni20BC 1422,717 # 6.7
 bend uni20BC 470,714 # 35.4
 bend uni2113 585,1146 # 21.1 designed 2026-12-15 by the designer: the narrow counter's round top stands almost straight above the stem's line (proofs/2026-12/ell-checks-shekel-trial-2026-12-15.pdf)
 bend uni2144 1235,173 # 2026-12-11 Bold Italic capitals redrawn onto clean nodes (proofs/2026-12/bi-core-caps-2026-12-11.pdf, -followers-, -stemlines-, -curls-, approved by the designer): 6
-bend uni2C64 408,-110 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 10.9
+bend uni2C64 368,-110 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 10.9
 bend uni2C65 889,252 # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes, followers approved by the designer (proofs/2026-12/bi-core-lc1-stemlines-2026-12-10.pdf): 11.3
 bend uni2C66 298,211 # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): 15.5
 bend uni2C68 787,213 # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, stroke, stu
@@ -385,7 +385,7 @@ knee uni0497.sc 861,923 # BI small caps gain 0.8 (TODO 3a): 6.5
 knee uni0497.sc 865,946 # BI small caps gain 0.8 (TODO 3a): 3.4
 knee uni0497.sc 917,105 # BI small caps gain 0.8 (TODO 3a): 10.8
 knee uni04B1.sc 485,936 # BI small caps gain 0.8 (TODO 3a): 4.6
-knee uni04B2 833,1248 # 2
+knee uni04B2 813,1248 # 2
 knee uni1D07 274,791 # Phase 11 Uralic small caps: 2.1
 knee uni1D0B 582,76 # Phase 11 Uralic small caps: 4.2
 knee uni1D0B 583,106 # Phase 11 Uralic small caps: 5.3
@@ -413,8 +413,8 @@ knee uni1EFB.sc 464,92 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 3.4
 knee uni1EFF.sc 485,917 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 12.3
 knee uni1EFF.sc 485,936 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 4.6
 knee uni209A 42,-684 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.5
-knee uni2C69 941,158 # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, stroke, stu
-knee uni2C69 947,126 # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, stroke, stu
+knee uni2C69 901,158 # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, stroke, stu
+knee uni2C69 907,126 # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, stroke, stu
 knee uni2C7B 724,93 # Phase 11 phonetic ext singles: 2.1
 knee uniA730 274,791 # Phase 11 Uralic small caps: 2.1
 knee uniA7FA 265,800 # Phase 11 Uralic small caps: 2
@@ -424,19 +424,19 @@ knee y.sc 485,936 # BI small caps gain 0.8 (TODO 3a): 4.6
 offset A 928,468 # 11.9
 offset Aogonek 928,468 # 11.9
 offset Aringacute 928,468 # 11.9
-offset K 609,614 # 10
-offset Lslash 302,544 # 4.5
-offset Lslash 625,690 # 5.7
+offset K 569,614 # 10
+offset Lslash 262,544 # 4.5
+offset Lslash 585,690 # 5.7
 offset Phi 1167,1126 # 8.4
 offset Phi 641,220 # 7.9
 offset Phi 878,1127 # 5.4
 offset Phi 916,220 # 5.8
-offset Theta 609,561 # 9.1
-offset Theta 927,561 # 6.1
-offset Thorn 539,371 # 3.2
-offset Thorn 715,1011 # 6.3
+offset Theta 579,561 # 9.1
+offset Theta 897,561 # 6.1
+offset Thorn 499,371 # 3.2
+offset Thorn 675,1011 # 6.3
 offset W 1036,953 # 4.2
-offset X 878,555 # 5
+offset X 858,555 # 5
 offset a.ipa 599,457 # 7.2
 offset a.sc 669,337 # BI small caps gain 0.8 (TODO 3a): 9.7
 offset ae 628,447 # 7.3
@@ -495,17 +495,17 @@ offset u1DF10 729,386 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/20
 offset u1DF17 209,799 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 10.2
 offset u1DF1C 209,799 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 10.2
 offset uni0180 145,1164 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 9
-offset uni0198 609,614 # 10
+offset uni0198 569,614 # 10
 offset uni01A2 1292,1294 # 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 7.8
-offset uni01A6 718,1028 # 6.3
+offset uni01A6 678,1028 # 6.3
 offset uni01AD 230,799 # 10.6
 offset uni01C2 371,554 # 1.9
-offset uni01E4 1491,296 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 3.7
+offset uni01E4 1461,296 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 3.7
 offset uni023A 928,468 # 11.9
 offset uni0249.sc 699,486 # BI small caps gain 0.8 (TODO 3a): 1.7
-offset uni024C -11,69 # 9.4
-offset uni024C 239,323 # 2
-offset uni024C 525,323 # 2.3
+offset uni024C -51,69 # 9.4
+offset uni024C 199,323 # 2
+offset uni024C 485,323 # 2.3
 offset uni024D.sc 134,228 # BI small caps gain 0.8 (TODO 3a): 3.6
 offset uni024D.sc 384,228 # BI small caps gain 0.8 (TODO 3a): 7.2
 offset uni0250 439,374 # 6.3
@@ -522,15 +522,15 @@ offset uni029E.sc 755,502 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic
 offset uni02A6 205,799 # p11-ipa-extensions: 11.5
 offset uni02A7 369,7 # p11-ipa-extensions: 11.4
 offset uni02B6 453,926 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.4
-offset uni03CF 614,613 # 10.6
+offset uni03CF 574,613 # 10.6
 offset uni03D7.sc 457,462 # BI small caps gain 0.8 (TODO 3a): 6.5
 offset uni03DD 284,213 # 6.1
 offset uni03DD.sc 468,527 # BI small caps gain 0.8 (TODO 3a): 6.1
 offset uni0402 879,566 # 2.8
-offset uni040A 1454,690 # 3.7
+offset uni040A 1414,690 # 3.7
 offset uni040B 912,649 # 7
-offset uni0418 1247,986 # 3.3
-offset uni0418 484,204 # 3.3
+offset uni0418 1207,986 # 3.3
+offset uni0418 444,204 # 3.3
 offset uni0424 1167,1126 # 8.4
 offset uni0424 641,220 # 7.9
 offset uni0424 878,1127 # 5.4
@@ -555,17 +555,17 @@ offset uni0497 926,415 # 5.9
 offset uni049B.sc 451,462 # BI small caps gain 0.8 (TODO 3a): 7.1
 offset uni04A3 670,250 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 offset uni04A3 712,415 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
-offset uni04B0 529,323 # 4.8
-offset uni04B0 812,323 # 2.3
+offset uni04B0 565,323 # 4.8
+offset uni04B0 848,323 # 2.3
 offset uni04B1 201,-229 # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes, followers approved by the designer (proofs/2026-12/bi-core-lc1-stemlines-2026-12-10.pdf): 2.4
 offset uni04B1.sc 345,228 # BI small caps gain 0.8 (TODO 3a): 5.4
 offset uni04B1.sc 589,228 # BI small caps gain 0.8 (TODO 3a): 7.3
-offset uni04B2 879,555 # 5.9
+offset uni04B2 859,555 # 5.9
 offset uni04B6 994,645 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 offset uni04B7 684,407 # 11.8
 offset uni04B7.sc 665,300 # BI small caps gain 0.8 (TODO 3a): 7.1
 offset uni04B7.sc 714,475 # BI small caps gain 0.8 (TODO 3a): 7.4
-offset uni04BA 643,702 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
+offset uni04BA 613,702 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 offset uni04BB.sc 473,509 # BI small caps gain 0.8 (TODO 3a): 7.5
 offset uni0E3F 1063,1350 # 6.2
 offset uni0E3F 606,0 # 6
@@ -614,15 +614,15 @@ offset uni20BC 880,1385 # 3
 offset uni20BD 557,296 # 4.5
 offset uni24B6 995,504 # 11.4
 offset uni24D0 971,647 # 2.6
-offset uni2C60 142,672 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 1.9
-offset uni2C60 371,820 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 1.9
+offset uni2C60 102,672 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 1.9
+offset uni2C60 331,820 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 1.9
 offset uni2C61 -40,474 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 2.2
 offset uni2C61 548,474 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 2.2
-offset uni2C63 -11,69 # 6.5
-offset uni2C63 239,323 # 2
-offset uni2C63 525,323 # 3.1
+offset uni2C63 -51,69 # 6.5
+offset uni2C63 199,323 # 2
+offset uni2C63 485,323 # 3.1
 offset uni2C65.sc 653,337 # BI small caps gain 0.8 (TODO 3a): 10.3
-offset uni2C69 609,614 # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, stroke, stu
+offset uni2C69 569,614 # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, stroke, stu
 offset uni2C6A.sc 451,462 # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, stroke, stu
 offset uni2C6D 1293,1294 # 6.8
 offset uni2C6F 728,895 # 11.9

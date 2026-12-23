@@ -1413,14 +1413,14 @@ ITALIC_KERNING = {
     # as it was: the Regular's moved for its capitals' new sides (2026-12-23)
     ("public.kern1.S", "public.kern2.Y"): 0,
     # after the lowercase's new sides (2026-12-23): just inside the references' range
-    ("public.kern1.V", "ae"): -119, ("public.kern1.F", "uni018C"): -118,
+    ("public.kern1.V", "ae"): -166, ("public.kern1.F", "uni018C"): -118,
     # as they were: the Regular's moved for its own new sides
     ("public.kern1.A", "public.kern2.c"): -35, ("public.kern1.uni0430", "public.kern2.uni0442"): -68,
     # capitals beside a hyphen (2026-12-23): just inside the references' range (sign_pairs.py); 0: not the Regular's
     **beside_hyphen({
-        "-J": -23, "-S": -23, "-X": -60, "-Z": -46, "-Σ": -60, "-Ђ": -67, "-Ћ": -67, "-Ч": -22,
-        "-Э": -31, "-Я": -42, "B-": 31, "Z-": -55, "Δ-": -83, "Λ-": -27, "Φ-": -34, "Ђ-": -24,
-        "Ћ-": -27, "Ф-": -34, "Ц-": -45, "Щ-": -47, "Ґ-": 0,
+        "-J": -62, "-S": -23, "-X": -83, "-Z": -46, "-Σ": -99, "-Ђ": -106, "-Ћ": -106, "-Ч": -61,
+        "-Э": -70, "-Я": -81, "B-": 31, "Z-": -94, "Δ-": -122, "Λ-": -66, "Φ-": -73, "Ђ-": -63,
+        "Ћ-": -66, "Ф-": -73, "Ц-": -84, "Щ-": -86, "Ґ-": 0, "Q-": -47, "-Ж": -55,
     }),
     # quotes and hyphens (2026-12-22): the median of the reference italics, the
     # Italic's and the Bold Italic's together; the rule sets A” plain by its sign
@@ -1430,17 +1430,17 @@ ITALIC_KERNING = {
     ("public.kern1.T", "public.kern2.hyphen"): -126, ("public.kern1.V", "public.kern2.hyphen"): -112,
     ("public.kern1.W", "public.kern2.hyphen"): -70, ("public.kern1.Y", "public.kern2.hyphen"): -121,
     ("public.kern1.hyphen", "public.kern2.T"): 30, ("public.kern1.hyphen", "public.kern2.V"): 0,
-    ("public.kern1.hyphen", "public.kern2.Y"): -36,
+    ("public.kern1.hyphen", "public.kern2.Y"): -93,
     # Cyrillic and Greek capitals beside a hyphen, as their Latin twins T Y V
     # (Ъ, in Т's group, as before: its bar overhangs less; Ћ Ђ above)
-    ("public.kern1.hyphen", "uni042A"): 0,
+    ("public.kern1.hyphen", "uni042A"): -45,
     # (Г Γ have none: into the references' range)
     ("public.kern1.uni0422", "public.kern2.hyphen"): -126, ("public.kern1.Tau", "public.kern2.hyphen"): -126,
     ("public.kern1.hyphen", "public.kern2.uni0402"): 30, ("public.kern1.hyphen", "public.kern2.Tau"): 30,
     ("public.kern1.uni0423", "public.kern2.hyphen"): -121, ("public.kern1.Upsilon", "public.kern2.hyphen"): -121,
-    ("public.kern1.hyphen", "public.kern2.uni040E"): -48, ("public.kern1.hyphen", "public.kern2.Upsilon"): -36,
+    ("public.kern1.hyphen", "public.kern2.uni040E"): -87, ("public.kern1.hyphen", "public.kern2.Upsilon"): -36,
     ("public.kern1.uni0474", "public.kern2.hyphen"): -112, ("public.kern1.hyphen", "public.kern2.uni0474"): 0,
-    ("public.kern1.uni0413", "public.kern2.hyphen"): -45, ("public.kern1.Gamma", "public.kern2.hyphen"): -45,
+    ("public.kern1.uni0413", "public.kern2.hyphen"): -84, ("public.kern1.Gamma", "public.kern2.hyphen"): -45,
     # W e, Y e 30 tighter than their group (the designer, 2026-12-20, after
     # e was slanted 3 degrees more: its top stands further from the arms);
     # kern_clear loosens any whose mark would meet
@@ -1477,7 +1477,7 @@ ITALIC_KERNING = {
     # the rule stops at the Regular's -35 (no tightening), 0.002 looser
     # than the references' range
     ("seven", "one"): -5,
-    ("two", "public.kern2.comma"): -38,
+    ("two", "public.kern2.comma"): -85,
     # [j (j {j looser: j's ball tucks under the bracket's foot, near on
     # the diagonal though 56 units clear across, so kern_clear leaves it
     # (chosen +60 of +20..+80 on
@@ -1513,6 +1513,42 @@ ITALIC_KERNING = {
     ("public.kern1.uni0490", "public.kern2.uni0443"): -168,  # Ґу (-348)
     ("public.kern1.uni0433", "public.kern2.uni043B"): -72,  # гл (-156)
     ("public.kern1.uni0430", "public.kern2.uni0475"): -32,  # аѵ (-124)
+    # after the capitals' new sides (2026-12-23): back inside the references' range
+    ("public.kern1.F", "public.kern2.comma"): -185,  # F,
+    ("public.kern1.F", "public.kern2.A"): -138,  # FA
+    ("public.kern1.P", "public.kern2.V"): 4,  # PW
+    ("public.kern1.P", "public.kern2.a"): -52,  # Pæ
+    ("public.kern1.V", "public.kern2.a"): -151,  # Va
+    ("public.kern1.V", "public.kern2.v"): -28,  # Vv
+    ("public.kern1.V", "public.kern2.y"): -58,  # Vy
+    ("public.kern1.V", "public.kern2.agrave"): -109,  # Và
+    ("public.kern1.V", "public.kern2.egrave"): -141,  # Vè
+    ("public.kern1.W", "public.kern2.AE"): -365,  # WÆ
+    ("public.kern1.A", "public.kern2.hyphen"): -25,  # A-
+    ("public.kern1.hyphen", "public.kern2.C"): -37,  # -C
+    ("public.kern1.F", "public.kern2.hyphen"): -45,  # F-
+    ("public.kern1.O", "public.kern2.hyphen"): -47,  # O-
+    ("public.kern1.hyphen", "public.kern2.O"): -41,  # -O
+    ("public.kern1.hyphen", "public.kern2.U"): -39,  # -U
+    ("public.kern1.uni0410", "public.kern2.hyphen"): -25,  # А-
+    ("uni0414", "public.kern2.hyphen"): -53,  # Д-
+    ("public.kern1.hyphen", "public.kern2.uni0417"): -35,  # -З
+    ("public.kern1.hyphen", "public.kern2.uni0409"): -39,  # -Л
+    ("public.kern1.uni041E", "public.kern2.hyphen"): -47,  # О-
+    ("public.kern1.hyphen", "public.kern2.uni041E"): -41,  # -О
+    ("public.kern1.hyphen", "public.kern2.uni0404"): -37,  # -С
+    ("public.kern1.hyphen", "public.kern2.uni0424"): -45,  # -Ф
+    ("public.kern1.uni042D", "public.kern2.hyphen"): -53,  # Э-
+    ("public.kern1.uni0404", "public.kern2.hyphen"): -39,  # Є-
+    ("public.kern1.hyphen", "public.kern2.uni0408"): -27,  # -Ј
+    ("public.kern1.Alpha", "public.kern2.hyphen"): -25,  # Α-
+    ("public.kern1.Theta", "public.kern2.hyphen"): -49,  # Θ-
+    ("public.kern1.hyphen", "public.kern2.Theta"): -41,  # -Θ
+    ("public.kern1.hyphen", "public.kern2.Lambda"): -31,  # -Λ
+    ("public.kern1.Omicron", "public.kern2.hyphen"): -47,  # Ο-
+    ("public.kern1.hyphen", "public.kern2.Omicron"): -41,  # -Ο
+    ("public.kern1.hyphen", "public.kern2.Phi"): -45,  # -Φ
+    ("public.kern1.hyphen", "public.kern2.Psi"): -51,  # -Ψ
 }
 # the Regular's pairs the Italic does without (the Latin ones the rule
 # drops itself): Cyrillic pairs made for upright forms, in range unkerned
@@ -1735,4 +1771,12 @@ ITALIC_LOWER_SIDES = {
     "h": (10, 0), "e": (0, 20), "k": (6, 14), "n": (-10, 8), "m": (-10, 8), "æ": (0, 20),
     "œ": (0, 20), "ę": (0, 20), "ŧ": (18, -15),
     "ỽ": (20, 18),
+    # the capitals (the designer, 2026-12-23, form B of
+    # proofs/2026-12/capitals-sides-italics-trial-2026-12-23.pdf): the straight ones stood
+    # looser than in any reference; Y's arm all but met U and V
+    **{c: (-37, 0) for c in "BDEFKLPR"}, **{c: (-37, -37) for c in "HIM"},
+    "N": (-37, -20), "S": (-40, 0), "T": (-12, -24), "U": (-12, -12), "V": (0, -10),
+    "W": (0, -10), "X": (-16, -30), "Y": (28, -10), "Z": (-24, 0),
+    # shaped as one of these, drawn too differently for side_table to see
+    **{c: (-37, 0) for c in "КҚБ"}, "Ҷ": (0, -37), "T_h": (-12, 0),
 }

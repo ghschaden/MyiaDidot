@@ -26,6 +26,20 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 The capitals' side bearings in the italics
+  - Approved by the designer on proofs/2026-12/capitals-sides-italics-trial-2026-12-23.pdf:
+    form B in both.
+  - The straight capitals stood looser than in any reference: H H 265 thousandths of
+    the em in the Italic, 253 in the Bold Italic, the references 186-229 and 179-234.
+    Now 229 and 214; between the serifs 46 and 54, it was 82 and 94. In the Bold
+    Italic the rounds came in too (O 30 left, 20 right); Y has more room on the left
+    in both, its arm all but met U and V.
+  - ITALIC_LOWER_SIDES has the capitals too, BOLD_ITALIC_LOWER_SIDES (new) only these:
+    Latin, Greek and Cyrillic capitals of the same shape. No outline changed.
+  - Kerning put back inside the ranges: V before a e v y, F and 2 before the comma, F A,
+    W AE, and capitals beside a hyphen, in all three scripts.
+  - Listed Latin pairs: Italic 43 -> 19, Bold Italic 65 -> 49.
+
 2026-12-23 The capitals' side bearings in the uprights; the Bold's tight capital pairs
   - Approved by the designer on proofs/2026-12/capitals-sides-trial-2026-12-23.pdf:
     form B in the Bold, form A in the Regular.
@@ -12176,3 +12190,6 @@ D: Co-author of the Myia Didot extensions (generators, glyph tools,
 2026-12-23 Letter pairs, second step: the Bold's capital pairs
   Planned as kerning; the measures showed the straight capitals' side bearings,
   in both uprights. See the ChangeLog, 2026-12-23.
+
+2026-12-23 Letter pairs, third step: the italics' capitals
+  Form B of the trial in both. See the ChangeLog, 2026-12-23.

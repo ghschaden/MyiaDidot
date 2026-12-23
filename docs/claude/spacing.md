@@ -118,9 +118,10 @@ Moved from CLAUDE.md (its ground rules apply).
 
 ## The letters' sides (2026-12-23)
 
-`LOWER_SIDES` (data_regular.py), `BOLD_LOWER_SIDES`, `ITALIC_LOWER_SIDES`: units
+`LOWER_SIDES` (data_regular.py), `BOLD_LOWER_SIDES`, `ITALIC_LOWER_SIDES`,
+`BOLD_ITALIC_LOWER_SIDES`: units
 added left and right by letter a-z, each style its own (the Bold's are not on top
-of the Regular's; the Bold Italic has none). `respace.side_table` finds the Latin
+of the Regular's; the Bold Italic's has capitals only). `respace.side_table` finds the Latin
 letters whose side is shaped as one of these (ł as l, ɔ on the left as c on the
 right); letters it misses (æ œ) are named in the tables. Composites follow; Greek
 and small caps do not.
@@ -134,9 +135,15 @@ value goes into the table, never into the UFO. A drawn glyph moved by hand keeps
 its place less the table's. `italic_kerning` compares both fonts without them.
 Test: tests/test_lower_sides.py.
 
-**The capitals** are in the same tables by A-Z (the uprights only), matched by shape
+**The capitals** are in the same tables by A-Z, matched by shape
 up to the cap height in all three scripts, since Η Н are made of H and Π И stand
-beside them. П Ш Џ keep their right side: it stood 20 nearer than H's already.
+beside them. П Ш Џ keep their right side: it stood 20 nearer than H's already
+(the uprights). A letter of the same shape that side_table does not see is named in the
+table (К Қ Б of the italics, Ø Œ Θ Э of the Bold Italic), a ligature by
+glyph name (T_h, Q_u): list what each capital gained
+before generating. A small cap takes its capital pair's kerning scaled, so a capital
+pair opened for the new sides opens the small one too, which has not moved: pinned in
+`smallcaps.SMALLCAP_KERNING` (ҳ ƙ before h).
 Ĳ, the capital digraphs and Ⅰ-Ⅿ (`respace.ROWS`) move each letter by what those
 before it gained; in Ή Ἰ and their kind the sign keeps its place and the right side is
 the letter's. **When all of a style's capital pairs are off one way, look at

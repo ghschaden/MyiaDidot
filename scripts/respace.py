@@ -164,7 +164,7 @@ def side_table(font, sides):
     out = _sides_alike(font, sides, "abcdefghijklmnopqrstuvwxyz", font.info.xHeight)
     if any(c in sides for c in CAPITALS):
         out |= _sides_alike(font, sides, CAPITALS, font.info.capHeight)
-    return out
+    return out | {n: v for n, v in sides.items() if len(n) > 1 and n in font}  # by glyph name: T_h
 
 
 def _sides_alike(font, sides, letters, top):

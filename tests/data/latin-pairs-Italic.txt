@@ -1,44 +1,20 @@
 # Latin pairs outside the references' range (pair  # off N: why), N in n n gaps; fixing one = deleting its line.
--W       # off -0.071: the flat hyphen (2026-12-23), plain at V's group; looser it leaves the plain white's range (sign_pairs.py), the measure for hyphens
-BW       # off -0.043: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-DW       # off -0.083: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-DÆ       # off -0.088: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-KO       # off -0.005: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-KƢ       # off -0.172: Phase 11 Ƣ (2026-12-22) at O's kerning, its left side O's or further in; Libertinus kerns KO WO, not KƢ WƢ
-L’       # off -0.100: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-NC       # off -0.038: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-NO       # off -0.046: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-PA       # off -0.112: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-PW       # off -0.134: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-Pa       # off -0.056: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-PÆ       # off -0.021: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-Pæ       # off -0.164: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-Pȡ       # off +0.109: (0.074 before n moved, 2026-12-23) Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf)
-Pȸ       # off +0.108: (0.073 before n moved, 2026-12-23) Phase 11 ȸ (2026-12-22) in c's group on the left, at d's kerning, its left side d's own; Libertinus kerns Wd, not Wȸ
-P…       # off -0.101: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-RC       # off -0.075: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-TA       # off -0.137: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-TÆ       # off -0.026: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-Ug       # off -0.041: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-W,       # off -0.101: W's own left group since 2026-11-13 (split from V's) makes it measured; as tight at HEAD under V's values, for the designer (phase 2)
-W.       # off -0.087: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-WA       # off -0.075: W's own left group since 2026-11-13 (split from V's) makes it measured; as tight at HEAD under V's values, for the designer (phase 2)
-WÆ       # off -0.196: W's own left group since 2026-11-13 (split from V's) makes it measured; as tight at HEAD under V's values, for the designer (phase 2)
-WƢ       # off -0.077: Phase 11 Ƣ (2026-12-22) at O's kerning, its left side O's or further in; Libertinus kerns KO WO, not KƢ WƢ
-Wȸ       # off -0.109: Phase 11 ȸ (2026-12-22) in c's group on the left, at d's kerning, its left side d's own; Libertinus kerns Wd, not Wȸ
-W…       # off -0.087: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-YA       # off -0.068: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-YÆ       # off -0.079: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-ad       # off -0.023: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ađ       # off -0.023: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-Ľ’       # off -0.623: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ƆA       # off -0.178: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ƆV       # off -0.021: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ƆX       # off -0.018: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ƆY       # off -0.074: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ƆÆ       # off -0.235: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ƲA       # off -0.219: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ƲO       # off -0.004: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-Ʋa       # off -0.088: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-Ʋg       # off -0.077: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ƲÆ       # off -0.283: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
+Fƌ       # off +0.104: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
+Fȡ       # off +0.051: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
+Fȸ       # off +0.051: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
+Fⱷ       # off +0.080: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
+NƢ       # off +0.001: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
+Pƌ       # off +0.023: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
+Pȡ       # off +0.254: (0.074 before n moved, 2026-12-23) Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf)
+Pȸ       # off +0.254: (0.073 before n moved, 2026-12-23) Phase 11 ȸ (2026-12-22) in c's group on the left, at d's kerning, its left side d's own; Libertinus kerns Wd, not Wȸ
+Uⱷ       # off +0.010: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
+Vƌ       # off +0.063: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
+VƢ       # off +0.035: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
+ad       # off -0.017: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
+ađ       # off -0.017: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
+Ľ’       # off -0.571: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
+ƆA       # off -0.036: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
+ƆÆ       # off -0.093: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
+ƲA       # off -0.066: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
+ƲC       # off +0.016: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
+ƲÆ       # off -0.121: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)

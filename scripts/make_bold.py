@@ -96,6 +96,7 @@ from data_bold_italic import (
     BOLD_ITALIC_CUT_GREEK,
     BOLD_ITALIC_FIGURE_SIDES,  # noqa: F401  (read by space_figures.py)
     BOLD_ITALIC_LOWER_LOOSER,
+    BOLD_ITALIC_LOWER_SIDES,
     CURL_ARM,  # noqa: F401  (read as make_bold.CURL_ARM elsewhere)
     CURL_CAP,  # noqa: F401  (read as make_bold.CURL_CAP elsewhere)
     CURL_LOW,  # noqa: F401  (read as make_bold.CURL_LOW elsewhere)
@@ -2524,7 +2525,7 @@ def main():
             print(f"{args.bold}: no Bold beside {args.regular}, kerned against {upright}")
         if not only_ctx:  # (--only: the kerning stays the target's)
             beside = ufoLib2.Font.open(upright)
-            sides_off(beside)  # (this style has none)
+            sides_off(beside)  # (this style's own are given below)
             kerned = italic_kerning(beside, font, skip=set(BOLD_KERNING))
             print(f"{args.bold}: {kerned[0]} Latin pairs computed against {upright.name} ({kerned[1]} set plain, at 0)")
             for pair, value in ITALIC_BOLD_KERNING.items():
@@ -2532,8 +2533,8 @@ def main():
                     font.kerning.pop(pair, None)
                 else:
                     font.kerning[pair] = value
-    if not italic:
-        sides_on(font, BOLD_LOWER_SIDES, only_ctx and only_ctx.target)  # (off again for write()'s finishing passes)
+    sides_on(font, BOLD_ITALIC_LOWER_SIDES if italic else BOLD_LOWER_SIDES,
+             only_ctx and only_ctx.target)  # (off again for write()'s finishing passes)
     if not only_ctx:  # (--only: the kerning stays the target's, said in the run's output)
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)

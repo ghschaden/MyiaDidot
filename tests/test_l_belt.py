@@ -8,6 +8,7 @@ from conftest import DATA, ROOT, respaced
 from fontTools.ufoLib.glifLib import readGlyphFromString
 from glyph_lint import lint
 from l_belt import finish
+from respace import sides_off
 
 
 def test_belted_l_comes_joined_from_the_heavier_stem():
@@ -29,6 +30,7 @@ def test_belted_l_comes_joined_from_the_heavier_stem():
 @pytest.mark.parametrize('name', ['uniA7AD'])
 def test_belts_join_and_preserve_surroundings(name):
     font = ufoLib2.Font.open(ROOT / 'sources/MyiaDidot-Italic.ufo')
+    sides_off(font)  # (as finish has it: style_write)
     expected = deepcopy(font[name])
     glyph = font[name]
     glyph.clearContours()
@@ -71,6 +73,7 @@ def test_other_styles_keep_their_belt_outlines():
 @pytest.mark.parametrize('name,base', [('uni026C', 'l'), ('uniA7AD', 'L')])
 def test_bold_belts_keep_spacing_and_follow_final_base(name, base):
     font = ufoLib2.Font.open(ROOT / 'sources/MyiaDidot-BoldItalic.ufo')
+    sides_off(font)  # (recorded without)
     glyph = font[name]
     before = deepcopy(glyph)
     before.clearContours()

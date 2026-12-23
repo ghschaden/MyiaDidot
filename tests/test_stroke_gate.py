@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "quality"))
 from checks import construction, reversals
 from fair_arcs import segments
 from marks_below import MARKS
+from respace import sides_off
 from stroke_bold import bends, compared, dbez, ddbez, guarded, pieces
 from test_stroke_steps import FIXED
 
@@ -258,7 +259,9 @@ def test_refused_where_it_adds_a_fault():
 
 @pytest.fixture(scope="module")
 def bold_italic():
-    return ufoLib2.Font.open(SOURCES / "MyiaDidot-BoldItalic.ufo")
+    font = ufoLib2.Font.open(SOURCES / "MyiaDidot-BoldItalic.ufo")
+    sides_off(font)  # the letters before are without the capitals' sides (2026-12-23)
+    return font
 
 
 def before(name, fixture="steps-before"):

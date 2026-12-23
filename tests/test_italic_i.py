@@ -6,6 +6,7 @@ from conftest import ROOT
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ufoLib.glifLib import readGlyphFromString
 from italic_i import DATA, install
+from respace import sides_off
 from ufoLib2.objects import Glyph
 
 
@@ -17,6 +18,7 @@ def outline(glyph):
 
 def test_production_i_matches_approved_trial():
     font = ufoLib2.Font.open(ROOT / "sources/MyiaDidot-Italic.ufo")
+    sides_off(font)  # approved before I had sides of its own (ITALIC_LOWER_SIDES)
     approved = Glyph()
     readGlyphFromString(DATA.read_text(), glyphObject=approved, pointPen=approved.getPointPen())
     assert outline(font["I"]) == outline(approved)

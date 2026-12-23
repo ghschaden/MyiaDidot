@@ -1,48 +1,33 @@
 # Latin pairs outside the references' range (pair  # off N: why), N in n n gaps; fixing one = deleting its line.
--E       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--M       # off -0.004: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Z       # off -0.112: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--È       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--É       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ê       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ë       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ē       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ĕ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ė       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ę       # off -0.046: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ě       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ȅ       # off -0.117: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ȇ       # off -0.117: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ȩ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ḕ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ḗ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ḙ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ḛ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ḝ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ḿ       # off -0.004: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ṁ       # off -0.004: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ṃ       # off -0.004: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ẹ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ẻ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ẽ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ế       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ề       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ể       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ễ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
--Ệ       # off -0.048: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
-71       # off -0.114: 2026-11-14 7 1 kerned in the Regular (-50) brings it into the measured pairs; the Bold Italic sets it unkerned (the rule drops it). Over its own H H, which is loose (0.32 of the cap height, references 0.22-0.25), every figure pair reads tight; over the cap height 7 1 is in the references' range (figure_pairs.py's absolute fit, proofs/2026-11/figures-italics-2026-11-14.pdf)
-AǪ       # off -0.128: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-KǪ       # off -0.023: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-Pæ       # off -0.083: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-TA       # off -0.008: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-Ua       # off -0.001: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
-UŒ       # off -0.046: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-UǪ       # off -0.098: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-W,       # off -0.080: W's own left group since 2026-11-13 (split from V's) makes it measured; as tight at HEAD under V's values, for the designer (phase 2; comma -18L, 2026-12-12)
-Wc       # off -0.031: 2026-11-14 W c -140, W a -80, W u -80 in the Regular (the designer, proofs/2026-11/w-lowercase-2026-11-14.pdf); the italics keep the rule's values (proofs/2026-11/w-italics-2026-11-14.pdf)
-Wd       # off -0.010: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-Wu       # off -0.043: 2026-11-14 W c -140, W a -80, W u -80 in the Regular (the designer, proofs/2026-11/w-lowercase-2026-11-14.pdf); the italics keep the rule's values (proofs/2026-11/w-italics-2026-11-14.pdf)
-WÆ       # off -0.045: W's own left group since 2026-11-13 (split from V's) makes it measured; as tight at HEAD under V's values, for the designer (phase 2)
+-E       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Z       # off -0.027: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-È       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-É       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ê       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ë       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ē       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ĕ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ė       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ę       # off -0.015: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ě       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ȅ       # off -0.086: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ȇ       # off -0.086: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ȩ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ḕ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ḗ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ḙ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ḛ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ḝ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ẹ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ẻ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ẽ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ế       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ề       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ể       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ễ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+-Ệ       # off -0.017: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+G-       # off +0.053: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+U-       # off +0.116: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
 ad       # off -0.006: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 at       # off -0.014: too tight, phase 3's rule (no tightening) leaves it; 2026-11-12
 ađ       # off -0.006: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
@@ -52,15 +37,14 @@ tf       # off -0.091: too tight, phase 3's rule (no tightening) leaves it; 2026
 væ       # off -0.063: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 vđ       # off -0.029: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
 yæ       # off -0.027: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-Ĝ-       # off +0.066: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
-Ğ-       # off +0.066: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
-Ġ-       # off +0.066: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
-Ģ-       # off +0.066: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+Ĝ-       # off +0.202: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+Ğ-       # off +0.202: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+Ġ-       # off +0.202: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+Ģ-       # off +0.202: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
 ſg       # off -0.016: 2026-11-21 phase 6 step C: ſ, the f-ligatures and k on the raised Italic; the built ligatures' node pairs for phase 8, ſg a hair tight (designer)
-Ǵ-       # off +0.066: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
-Ḡ-       # off +0.066: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
-ⱣA       # off -0.408: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ⱣV       # off -0.122: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ⱣY       # off -0.256: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-Ᵽa       # off -0.050: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
-ⱣÆ       # off -0.427: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
+Ǵ-       # off +0.202: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+Ḡ-       # off +0.202: beside a hyphen, kerned by the inks' extremes (sign_pairs.py, approved 2026-12-23); the rows facing are too few for this measure
+ⱣA       # off -0.194: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
+ⱣY       # off -0.018: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
+ⱣÆ       # off -0.211: measured since 2026-12-11 (widening: uprights + alike > 0.05, docs/claude/spacing.md)
+Ᵽè       # off +0.117: a rare member of a group whose model is in range; not mended through the group's key (docs/claude/spacing.md, the letters' sides, 2026-12-23)
