@@ -124,11 +124,10 @@ u1DF02 step 1                    # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF02 style 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): closer to the Regular's u1DF02 (1.00) than to uni0262 (0.69)
 u1DF02 zone 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): top +20 from 884
 u1DF04 style 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): closer to the Regular's u1DF04 (0.97) than to uni029F (0.78)
-u1DF05 kink 2                    # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 203,-500 5.3 degrees; 350,-415 1.0 degrees
+u1DF05 kink 1                    # candidate hook joins (2026-12-23): 350,-415 1.0 degrees
 u1DF06 style 1                   # candidate Phase 11 Latin Extended-G completion (𝼆 𝼞, approved proofs/2026-12/p11-latin-ext-g-two-2026-12-20.pdf): closer to the Regular's u1DF06 (0.97) than to uni028E (0.77)
 u1DF09 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 811,1412 3.8 degrees
 u1DF09 style 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): closer to the Regular's u1DF09 (0.81) than to uni01AD (0.67)
-u1DF0A kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 310,-199 5.3 degrees
 u1DF0C kink 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 171,116 2.2 degrees; 178,140 1.2 degrees
 u1DF0D zone 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): top +15 from 884
 u1DF0E smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 225,290 2.4 degrees
@@ -138,19 +137,17 @@ u1DF0F smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF10 style 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): closer to the Regular's u1DF10 (1.00) than to uni1D0B (0.79)
 u1DF11 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 254,268 3.0 degrees
 u1DF12 kink 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 918,187 7.4 degrees; 1240,706 3.9 degrees
-u1DF12 smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1794,-180 2.3 degrees
-u1DF14 smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1083,-180 2.3 degrees
-u1DF15 kink 1                    # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 571,-19 5.7 degrees
-u1DF16 smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 312,-180 2.4 degrees
+u1DF12 smooth 1                  # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1794,-180 2.3 degrees
+u1DF14 smooth 1                  # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1083,-180 2.3 degrees
+u1DF16 smooth 1                  # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 312,-180 2.4 degrees
 u1DF16 step 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 90,50 67 units aside
 u1DF17 smooth 2                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 817,-180 2.3 degrees; 434,290 2.1 degrees
 u1DF18 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 480,706 3.9 degrees
 u1DF18 slant 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 17.2 degrees, not 15.2
-u1DF18 smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1034,-180 2.3 degrees
+u1DF18 smooth 1                  # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1034,-180 2.3 degrees
 u1DF18 stroke 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): lc 107 against 167 (0.64, lighter)
 u1DF19 kink 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 918,187 7.4 degrees; 1240,706 3.9 degrees
-u1DF19 smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 793,-546 3.3 degrees
-u1DF1A kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 298,-118 5.1 degrees
+u1DF19 smooth 2                  # candidate hook joins (2026-12-23): 856,-647 2.2 degrees; 792,-546 3.3 degrees
 u1DF1C smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 434,290 2.1 degrees
 u1DF1E stroke 1                  # candidate Phase 11 Latin Extended-G completion (𝼆 𝼞, approved proofs/2026-12/p11-latin-ext-g-two-2026-12-20.pdf): lc 137 against 167 (0.82, lighter)
 uni0185 base 1                   # candidate 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 38% of uni044C kept (attach)
@@ -177,7 +174,7 @@ uni01A5 stroke 1                 # designed reviewed 2026-12-15 by the designer,
 uni01A5.sc smooth 1              # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 uni01A8 stroke 1                 # candidate Phase 11 Ƶ ƶ ƻ Ƨ ƨ (2026-12-21, proofs/2026-12/p11-latin-stroked-tone-2026-12-21.pdf): as their bases' own entries (Z z.sc slant, S s s.sc two strokes and curvature, z's stub; ƻ measured as
 uni01AA style 1                  # candidate 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): closer to the Regular's uni01AA (0.74) than to uni0285 (0.47)
-uni01AB smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 239,-180 2.4 degrees
+uni01AB smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 239,-180 2.4 degrees
 uni01AD kink 1                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 811,1412 3.8 degrees
 uni01B4 slant 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 17.8 degrees, not 15.2
 uni01B5 slant 1                  # candidate Phase 11 Ƶ ƶ ƻ Ƨ ƨ (2026-12-21, proofs/2026-12/p11-latin-stroked-tone-2026-12-21.pdf): as their bases' own entries (Z z.sc slant, S s s.sc two strokes and curvature, z's stub; ƻ measured as
@@ -322,9 +319,6 @@ uni02AC stroke 1                 # candidate p11-ipa-extensions: lc 133 against 
 uni02AD base 1                   # candidate p11-ipa-extensions: 3% of H kept (attach)
 uni02AD stroke 1                 # candidate p11-ipa-extensions: lc 110 against 167 (0.66, lighter)
 uni02AD style 1                  # candidate p11-ipa-extensions: closer to the Regular's uni02AD (0.82) than to H (0.20)
-uni02AE kink 2                   # candidate p11-ipa-extensions: 268,384 3.2 degrees; 304,480 7.2 degrees
-uni02AF kink 6                   # candidate p11-ipa-extensions: 779,-210 3.0 degrees; 738,-331 3.1 degrees; 609,-175 3.4 degrees; 651,-50 2.6 degrees; 268,384 3.2 degrees; 304,480 7.2 degrees
-uni02AF smooth 1                 # candidate p11-ipa-extensions: 882,-414 2.7 degrees
 uni0359 kink 2                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): -589,-247 4.8 degrees; -471,-417 1.3 degrees
 uni03D7 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 131 against 183 (0.72, lighter)
 uni03DB stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 64 against 183 (0.35, lighter)
@@ -456,28 +450,27 @@ uni1D7C stroke 1                 # candidate Phase 11 phonetic ext singles: lc 1
 uni1D7C zone 1                   # candidate Phase 11 phonetic ext singles: top -23 from 884
 uni1D7F smooth 1                 # candidate Phase 11 phonetic ext singles: 923,722 2.0 degrees
 uni1D7F zone 1                   # candidate Phase 11 phonetic ext singles: top -16 from 884
-uni1D81 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 754,-180 2.4 degrees
-uni1D82 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 434,-180 2.3 degrees
-uni1D83 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 914,-180 2.3 degrees
+uni1D81 smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 754,-180 2.4 degrees
+uni1D82 smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 434,-180 2.3 degrees
+uni1D83 smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 914,-180 2.3 degrees
 uni1D84 kink 1                   # candidate phase 11 palatal hooks (2026-12-18): 611,207 1.5 degrees
-uni1D84 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 609,-180 2.3 degrees
-uni1D85 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 224,-180 2.5 degrees
+uni1D84 smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 609,-180 2.3 degrees
+uni1D85 smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 224,-180 2.5 degrees
 uni1D86 slant 1                  # candidate phase 11 palatal hooks (2026-12-18): 18.3 degrees, not 15.2
-uni1D86 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 1319,-180 2.3 degrees
+uni1D86 smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 1319,-180 2.3 degrees
 uni1D87 slant 1                  # candidate phase 11 palatal hooks (2026-12-18): 19.7 degrees, not 15.2
-uni1D87 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 824,-180 2.4 degrees
+uni1D87 smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 824,-180 2.4 degrees
 uni1D88 stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 188 against 171 (1.10, darker)
-uni1D89 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 234,-180 2.3 degrees
+uni1D89 smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 234,-180 2.3 degrees
 uni1D8A stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 145 against 167 (0.87, lighter)
-uni1D8B smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 449,-180 2.3 degrees
+uni1D8B smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 449,-180 2.3 degrees
 uni1D8C kink 1                   # candidate phase 11 palatal hooks (2026-12-18): 342,29 3.4 degrees
 uni1D8C slant 1                  # candidate phase 11 palatal hooks (2026-12-18): 23.8 degrees, not 15.2
-uni1D8C smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 369,-180 2.5 degrees
-uni1D8D smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 697,-180 2.3 degrees
+uni1D8C smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 369,-180 2.5 degrees
+uni1D8D smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 697,-180 2.3 degrees
 uni1D8E stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 75 against 167 (0.45, lighter)
 uni1D8E.sc slant 1               # candidate phase 11 palatal hooks + U+A7C6 (2026-12-18): 18.8 degrees, not 15.2
 uni1D8E.sc stroke 1              # candidate phase 11 palatal hooks + U+A7C6 (2026-12-18): sc 193 against 173 (1.12, darker)
-uni1D8F kink 1                   # candidate baseline: 803,-48 2.4 degrees
 uni1D8F zone 1                   # candidate baseline: top +16 from 884
 uni1D90 kink 1                   # candidate baseline: 723,-118 4.8 degrees
 uni1D90 smooth 1                 # candidate baseline: 849,-37 2.4 degrees

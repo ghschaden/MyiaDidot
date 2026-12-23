@@ -23,11 +23,11 @@ from recipe_bands import (
     Tail,
     c_curl,
     didot_esh_curl_stroke,
-    didot_fishhook_top,
     didot_foot_curl_stroke,
     didot_omega_cap,
     didot_palatal_poly,
     didot_retroflex_poly,
+    fishhook_leg,
     foot_curl,
     hook_swash_recipes,
     hooked_q,
@@ -47,6 +47,7 @@ from recipe_bands import (
     spacing_mod_geometric,
     spacing_mod_mark_recipes,
     swash_cap_recipes,
+    tail_on_stem,
     welsh_recipes,
 )
 
@@ -1162,12 +1163,8 @@ ITALIC_BOLD_RECIPES = {
                                  ("curl", {"at": ("pt", 465, -132, 62), "dir": 0, "turn": "cw",
                                            "r": (350, 420), "sweep": 88, "ball": 0, "t": (145, 62), "lead": 10},
                                   (0, 0), (1, 1, 0, 0))])),
-    "ʮ": ("attach", "uni0265", ("x", [(-BIG, 520, 560, BIG)],
-                                [("poly", didot_fishhook_top(218, 491, 520, 884, sx=0.80, bold=True),
-                                  (0, 0), (1, 1, 0, 0))])),
-    "ʯ": ("attach", "ʮ", ("x", [(560, -BIG, BIG, -210)],
-                          [("poly", didot_retroflex_poly(734, 980, -50, -220, 391, sx=0.90, bold=True),
-                            (0, 0), (1, 1, 0, 0))], 1350)),
+    "ʮ": ("attach", "uni0265", Stroke("uni0265", 470, fishhook_leg(412, 470, 884, sx=0.80, bold=True), pick=0, at2=390, frame="x")),
+    "ʯ": ("attach", "ʮ", Stroke("uni02AE", -200, tail_on_stem(-166, -50, -220, 391, 1350, sx=0.90, bold=True), frame="x")),
     "ʬ": ("attach", "w", ("x", [(-BIG, -BIG, BIG, BIG)],
                           [("uni02B7", (-BIG, -BIG, BIG, BIG), (61, 637), (1.17, 1.17, 70, 0)),
                            ("uni02B7", (-BIG, -BIG, BIG, BIG), (61, 1160), (1.17, 1.17, 70, 1434))], 1082)),
@@ -1431,6 +1428,7 @@ ITALIC_SIDEBEARINGS = {
                        "u1DF0B": (215, 135), "u1DF0C": (139, 40),
                        # ȡ ȴ ȵ ȶ (2026-12-22): the loops as far from what follows as the Italic's
                        # Ȿ ȿ.sc Ƞ ƞ.sc on S's, s.sc's, H's, h.sc's final sides (2026-12-22)
+                       "uni02AF": (-80, 86),  # ʯ on ʮ's final left side, its own right side as before (2026-12-23)
                        "uni0195": (22, 6),  # ƕ on h's final left side (2026-12-22)
                        "uni2C7E": (41, 39), "uni023F.sc": (0, 32), "uni0220": (-28, 0), "uni019E.sc": (-13, 0),
                        "uni024A": (41, 0),  # Ɋ as far from what precedes it as O

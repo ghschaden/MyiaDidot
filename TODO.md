@@ -7,7 +7,7 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly the uprights' Theano drawing against the italics' Old Standard one. Done from the same review: `Þ € °`, dashes, maths signs, `Ф` `У`, `ẞ` `ß.sc`, `@` hyphen fraction slash `ª º`, letter colour, `¬`, PANOSE (FONTLOG 2026-12-23). Each wants a trial and a sheet first.
 
 - [ ] **Left of the small-cap signs** (optional): tabular small-cap figures (`tnum` in small caps gives the full-height ones); the Bold Italic slashed zero's nick of a few units where the slash meets the bowl.
-- [ ] **Unjudged findings**: 1,266 lines in `tests/data/quality*.txt` are still marked `candidate` (Regular 188, Italic 328, Bold 335, Bold Italic 415); many inherited, sort with `scripts/quality/families.py`.
+- [ ] **Unjudged findings**: 1,187 lines in `tests/data/quality*.txt` are still marked `candidate` (Regular 151, Italic 305, Bold 323, Bold Italic 408); many inherited, sort with `scripts/quality/families.py`.
 
 ## Next: coverage (Phase 11)
 

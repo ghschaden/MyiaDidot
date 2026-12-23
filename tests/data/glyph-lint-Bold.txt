@@ -1,15 +1,12 @@
 # Known glyph_lint.py findings (glyph kind count); fixing one = deleting its line.
 u10783 stub 1                    # candidate Phase 11 cap modifiers, extIPA, turned k: 513,905
 u10794 stub 1                    # candidate Phase 11 cap modifiers, extIPA, turned k: 439,1122
-u1DF14 stub 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1585,-49
-u1DF18 stub 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1633,-49
 u1DF19 stub 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1282,-434 ; 1283,-379
 uni021D stub 1                   # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): 412,360
 uni023C.sc stub 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 873,1024
 uni0249.sc stub 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 326,170
 uni1D7F stub 1                   # candidate Phase 11 phonetic ext singles: 212,691
 uni1D93 stub 1                   # candidate baseline: 536,40
-uni1D98 stub 1                   # candidate baseline: -58,-694
 uni1D9A stub 1                   # candidate baseline: 622,-376
 uni1DAA stub 1                   # candidate phase 11 palatal hooks (2026-12-18): 263,641
 uni1DB3 stub 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 373

@@ -13,9 +13,9 @@
 			<point x="455" y="884" type="line"/>
 			<point x="455" y="55" type="line"/>
 			<point x="506" y="55" type="line" smooth="yes"/>
-			<point x="590" y="53"/>
-			<point x="658" y="7"/>
-			<point x="663" y="-50" type="curve"/>
+			<point x="593" y="53"/>
+			<point x="662" y="5"/>
+			<point x="663" y="-55" type="curve" smooth="yes"/>
 			<point x="663" y="-224" type="line" smooth="yes"/>
 			<point x="663" y="-320"/>
 			<point x="663" y="-385"/>
@@ -65,8 +65,8 @@
 			<point x="193" y="1277"/>
 		</contour>
 	</outline>
-	<anchor name="Bottom" x="326" y="-360"/>
-	<anchor name="DotBelow" x="326" y="-20"/>
+	<anchor name="Bottom" x="327" y="-360"/>
+	<anchor name="DotBelow" x="327" y="-20"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.draft</key>

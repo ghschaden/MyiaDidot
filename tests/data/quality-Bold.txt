@@ -147,7 +147,7 @@ u1DF00 smooth 2                  # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF00 wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 3 against 2: 640,1456 10 degrees; 890,1322 180 degrees; 1132,1322 180 degrees
 u1DF02 step 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 420,583 62 units aside
 u1DF05 base 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 26% of uni026E kept (attach)
-u1DF05 kink 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 569,-474 5.0 degrees; 439,210 2.2 degrees
+u1DF05 kink 1                    # candidate hook joins (2026-12-23): 439,210 2.2 degrees
 u1DF05 wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 3 against 0: 762,428 15 degrees; 809,-702 4 degrees; 814,-717 12 degrees
 u1DF09 smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 610,1328 2.5 degrees
 u1DF09 wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2 against 0: 620,1362 17 degrees; 623,1392 13 degrees
@@ -159,14 +159,11 @@ u1DF0F smooth 2                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls 
 u1DF0F stroke 1                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): lc 290 against 261 (1.11, darker)
 u1DF12 wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2 against 0: 870,-67 7 degrees; 1301,428 15 degrees
 u1DF14 smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 653,-430 2.5 degrees
-u1DF15 smooth 1                  # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 730,-250 2.3 degrees
 u1DF15 width 1                   # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 1.23 of the Regular's, usually 1.08
 u1DF17 smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 607,-325 2.4 degrees
 u1DF17 width 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1.21 of the Regular's, usually 1.08
 u1DF17 wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2 against 0: 1075,1369 18 degrees; 1078,1392 16 degrees
-u1DF19 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1093,-492 4.5 degrees
 u1DF19 wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1 against 0: 1301,428 15 degrees
-u1DF1A kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 432,-126 6.9 degrees
 u1DF1A width 1                   # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 1.33 of the Regular's, usually 1.08
 u1DF1C smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 607,-325 2.4 degrees
 u1DF1C wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2 against 0: 1075,1369 18 degrees; 1078,1392 16 degrees
@@ -418,16 +415,7 @@ uni1D8A stroke 1                 # candidate phase 11 palatal hooks (2026-12-18)
 uni1D8C step 1                   # candidate phase 11 palatal hooks (2026-12-18): 539,-18 61 units aside
 uni1D8D smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 1026,63 2.2 degrees
 uni1D8E.sc stroke 1              # candidate phase 11 palatal hooks + U+A7C6 + uni1D8E.sc (2026-12-18): sc 234 against 273 (0.86, lighter)
-uni1D8F kink 1                   # candidate baseline: 1068,-60 3.6 degrees
-uni1D90 kink 1                   # candidate baseline: 1163,-50 5.0 degrees
-uni1D92 kink 1                   # candidate baseline: 821,-79 4.6 degrees
-uni1D93 kink 1                   # candidate baseline: 801,-87 4.8 degrees
-uni1D94 kink 1                   # candidate baseline: 202,-70 4.7 degrees
-uni1D95 kink 1                   # candidate baseline: 1196,266 4.6 degrees
-uni1D96 kink 1                   # candidate baseline: 801,-71 5.0 degrees
 uni1D96 width 1                  # candidate baseline: 1.22 of the Regular's, usually 1.08
-uni1D99 kink 1                   # candidate baseline: 1376,-71 5.0 degrees
-uni1D9A kink 1                   # candidate baseline: 371,-509 4.6 degrees
 uni1D9A smooth 1                 # candidate baseline: 687,-708 2.3 degrees
 uni1DA0 step 2                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 84,
 uni1DA0 width 1                  # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1.2

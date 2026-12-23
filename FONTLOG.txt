@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 Palatal and retroflex hooks joined clean; ʮ ʯ of the italics
+  - The hooks of ᶀ-ᶚ, ƫ, Ᶎ and 𝼅-𝼝 (recipe_bands.palatal_tail,
+    retroflex_tail): the stem began 6 units inside the turn, where the turn
+    is not yet upright, a kink of 3 to 5 degrees; it begins 1 unit inside
+    now, its edges on whole units. The flag's node (didot_retroflex_poly):
+    equal whole offsets to its two handles, which rounding had turned 2
+    degrees apart. Regular 45 findings to 5; points move 6 units at most.
+    proofs/2026-12/hook-joins-2026-12-23.pdf (approved).
+  - The dot-below anchors of the Regular's 𝼅 𝼜 below the hook, not in it.
+  - Italic and Bold Italic ʮ ʯ: the hooked top follows the lean of the leg
+    it stands on (it stood at the normal slope, an 8 degree corner), and
+    ʯ's tail takes its edges from the stem (a copied number had left it 20
+    units out: a swelling at the foot). The Bold Italic's right stem is
+    246-247 throughout, and its ʯ is no longer emboldened whole.
+    proofs/2026-12/turned-h-fishhook-2026-12-23.pdf
+    (approved).
+  - The flag's 2 degrees left in the Italic are the slant's rounding, half a
+    unit: accepted.
+
 2026-12-23 8 pt in print: read, nothing changed
   - scripts/text_sizes.py sets 8 pt too. Printed on a laser printer, 8 pt
     was "not looking great, especially the italic" to the designer; 9 to 12 pt

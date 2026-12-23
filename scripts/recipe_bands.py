@@ -486,14 +486,17 @@ def didot_retroflex_poly(l, r, y_top, y_base, depth, sx=0.80, bold=False):
         ]
     x_bot = round(r + 127 * sx, 1)
     x_h1 = round(l + (x_bot - l) * 0.40, 1)
+    # the flag's node: whole and equal offsets to its two handles, so the grid turns neither
+    fx, fy = round(r + 186 * sx, 1), round(y_base - 208 * sy, 1)
+    hx, hy = round(5 * sx), round(21.5 * sy)
     return [
         (l, y_top),
         (r, y_top),
         (r, round(y_base - 119 * sy, 1)),
         ((r, round(y_base - 268 * sy, 1)), (round(r + 20 * sx, 1), round(y_base - 374 * sy, 1)), (round(r + 110 * sx, 1), round(y_base - 374 * sy, 1))),
         ((round(r + 172 * sx, 1), round(y_base - 374 * sy, 1)), (round(r + 196 * sx, 1), round(y_base - 333 * sy, 1)), (round(r + 196 * sx, 1), round(y_base - 279 * sy, 1))),
-        ((round(r + 196 * sx, 1), round(y_base - 262 * sy, 1)), (round(r + 191 * sx, 1), round(y_base - 230 * sy, 1)), (round(r + 186 * sx, 1), round(y_base - 208 * sy, 1))),
-        ((round(r + 181 * sx, 1), round(y_base - 187 * sy, 1)), (round(r + 177 * sx, 1), round(y_base - 160 * sy, 1)), (round(r + 177 * sx, 1), round(y_base - 144 * sy, 1))),
+        ((round(r + 196 * sx, 1), round(y_base - 262 * sy, 1)), (round(fx + hx, 1), round(fy - hy, 1)), (fx, fy)),
+        ((round(fx - hx, 1), round(fy + hy, 1)), (round(r + 177 * sx, 1), round(y_base - 160 * sy, 1)), (round(r + 177 * sx, 1), round(y_base - 144 * sy, 1))),
         ((round(r + 177 * sx, 1), round(y_base - 92 * sy, 1)), (round(r + 210 * sx, 1), round(y_base - 69 * sy, 1)), (round(r + 253 * sx, 1), round(y_base - 69 * sy, 1))),
         ((round(r + 305 * sx, 1), round(y_base - 69 * sy, 1)), (round(r + 352 * sx, 1), round(y_base - 108 * sy, 1)), (round(r + 352 * sx, 1), round(y_base - 195 * sy, 1))),
         ((round(r + 352 * sx, 1), round(y_base - 332 * sy, 1)), (round(r + 245 * sx, 1), round(y_base - depth, 1)), (x_bot, round(y_base - depth, 1))),
@@ -537,11 +540,12 @@ def retroflex_tail(x, y, t, side, w_stem=140, rx_in=120, ry_in=90, y_bot=-420,
     underside at x (y, slope), for the fillet that replaces the tilted
     ring's underside (_under_fillet)."""
     k = math.radians(rise)
-    if side == "right":
-        d_in, t_in, xs = rise, "cw", x + rx_in * (1 + math.sin(k))
-    else:
-        d_in, t_in, xs = 180, "ccw", x - rx_in
-    y_stem_top = round(y - ry_in * math.cos(k) + 6, 1)
+    d_in, t_in, out = (rise, "cw", 1 + math.sin(k)) if side == "right" else (180, "ccw", -1)
+    # the stem's edges on the grid, its top 1 unit into the turn: as palatal_tail's
+    edge = x + rx_in * out - w_stem / 2
+    rx_in += (round(edge) - edge) / out
+    xs = x + rx_in * out
+    y_stem_top = round(y - ry_in * math.cos(k) + 1, 1)
     y_base = y_bot + hook_depth
     pad = (56 if bold else 48) * (hook_depth / 420.0)
     if y_base + pad > y_stem_top - 4:
@@ -553,7 +557,7 @@ def retroflex_tail(x, y, t, side, w_stem=140, rx_in=120, ry_in=90, y_bot=-420,
                   "r": (rx_in, ry_in), "sweep": 90 + rise,
                   "ball": min(40, round(t * 0.8)) if ball is None else ball,
                   "lead": lead, "raw": raw, "t": (w_stem, t)}, (0, 0), (1, 1, 0, 0)),
-        *(_under_fillet(x, under, l, y_stem_top - 6, t) if under and side == "right" else ()),
+        *(_under_fillet(x, under, l, y_stem_top - 1, t) if under and side == "right" else ()),
         ("poly", didot_retroflex_poly(l, r, y_stem_top, y_base, hook_depth, sx=sx, bold=bold),
          (0, 0), (1, 1, 0, 0)),
     ]
@@ -575,6 +579,24 @@ def retroflex_tail_stroke(side, x_cut, cut_top=None, cuts=None, **kw):
             cs = [(-BIG, -BIG, x_cut, cut_top)]
         _, _, pieces = retroflex_tail(x_cut, y, t, side, **kw)
         return cs, pieces
+    return _build
+
+
+def fishhook_leg(y_cut, y_bot, y_top, **kw):
+    """Stroke's make: didot_fishhook_top on a leaning leg, read at y_bot and 80 below (at2). The
+    leg is cut at y_cut, where the piece's outer edge starts to curve (56 units under y_bot, scaled)."""
+    def _build(l, r, l2, r2, t):
+        lean = (l + r - l2 - r2) / 2 / 80
+        return ([(-BIG, y_cut, r + 90, BIG)],
+                [("poly", didot_fishhook_top(l, r, y_bot, y_top, overlap=y_bot - y_cut + 2, lean=lean, **kw), (0, 0), (1, 1, 0, 0))])
+    return _build
+
+
+def tail_on_stem(y_cut, y_top, y_base, depth, width, **kw):
+    """Stroke's make: didot_retroflex_poly hung from the stem's own edges."""
+    def _build(l, r, t):
+        return ([(l - 160, -BIG, BIG, y_cut)],
+                [("poly", didot_retroflex_poly(l, r, y_top, y_base, depth, **kw), (0, 0), (1, 1, 0, 0))], width)
     return _build
 
 
@@ -674,8 +696,12 @@ def palatal_tail(x, y, t, w_stem=105, rx_in=65, ry_in=68, y_bot=-420,
     into an upright stem of width w_stem, ending in didot_palatal_poly.
     raw, rise, under: as retroflex_tail's."""
     k = math.radians(rise)
+    # the stem's edges on the grid: on half units they rounded apart, 2 degrees on a line of 24
+    edge = x + rx_in * (1 + math.sin(k)) - w_stem / 2
+    rx_in += (round(edge) - edge) / (1 + math.sin(k))
     xs = x + rx_in * (1 + math.sin(k))
-    y_stem_top = round(y - ry_in * math.cos(k) + 6, 1)
+    # 1 unit into the turn's end, where it is upright (6 cut it at 5 degrees: a kink)
+    y_stem_top = round(y - ry_in * math.cos(k) + 1, 1)
     y_base = y_bot + hook_depth
     pad = (56 if bold else 48) * (hook_depth / 420.0)
     if y_base + pad > y_stem_top - 4:
@@ -691,7 +717,7 @@ def palatal_tail(x, y, t, w_stem=105, rx_in=65, ry_in=68, y_bot=-420,
         ("curl", {"at": ("pt", x, y, t), "dir": rise, "turn": "cw",
                   "r": (rx_in, ry_in), "sweep": 90 + rise, "ball": ball_r, "lead": lead,
                   "raw": raw, "t": (w_stem, t)}, (0, 0), (1, 1, 0, 0)),
-        *(_under_fillet(x, under, l, y_stem_top - 6, t) if under else ()),
+        *(_under_fillet(x, under, l, y_stem_top - 1, t) if under else ()),
         ("poly", didot_palatal_poly(l, r, y_stem_top, y_base, hook_depth, sx=sx, bold=bold),
          (0, 0), (1, 1, 0, 0)),
     ])
@@ -733,7 +759,7 @@ def didot_omega_cap(x_lo, x_li, x_ri, x_ro, y_base=440, y_top=900, hair=48, over
     ]
 
 
-def didot_fishhook_top(l, r, y_bot, y_top, sx=0.80, bold=False, overlap=40):
+def didot_fishhook_top(l, r, y_bot, y_top, sx=0.80, bold=False, overlap=40, lean=0):
     """Top-left Didot fishhook rising straight out of stem [l, r] at y_bot up to
     y_top (vertical mirror of didot_palatal_poly): straight vertical stem at bottom,
     smooth taper into a Didot teardrop ball curling left at top."""
@@ -741,7 +767,8 @@ def didot_fishhook_top(l, r, y_bot, y_top, sx=0.80, bold=False, overlap=40):
     raw = didot_palatal_poly(l, r, y_top=depth + overlap, y_base=depth, depth=depth, sx=sx, bold=bold)
 
     def flip(pt):
-        return (pt[0], round(y_top - pt[1], 1))
+        y = round(y_top - pt[1], 1)
+        return (round(pt[0] + lean * (y - y_bot), 1), y)
 
     out = []
     for item in raw:
