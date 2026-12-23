@@ -1410,6 +1410,10 @@ LOWER_ALONG = {"uni01B7": (850, 240)}
 # (docs/claude/spacing.md, "What stays a hand exception"): f, its top
 # hanging over, closer to the letters with a stem
 ITALIC_KERNING = {
+    # after the lowercase's new sides (2026-12-23): just inside the references' range
+    ("public.kern1.V", "ae"): -119, ("public.kern1.F", "uni018C"): -118,
+    # as they were: the Regular's moved for its own new sides
+    ("public.kern1.A", "public.kern2.c"): -35, ("public.kern1.uni0430", "public.kern2.uni0442"): -68,
     # capitals beside a hyphen (2026-12-23): just inside the references' range (sign_pairs.py); 0: not the Regular's
     **beside_hyphen({
         "-J": -23, "-S": -23, "-X": -60, "-Z": -46, "-Σ": -60, "-Ђ": -67, "-Ћ": -67, "-Ч": -22,
@@ -1717,4 +1721,16 @@ ROUND_PLAIN = ("uni2135", "uni026C", "uniA7AD", "uni0237", "uni01B9", "eight", "
 ITALIC_FIGURE_SIDES = {
     "zero": (-55, -100), "one": (85, 40), "two": (5, -60), "three": (25, -75), "four": (45, -45),
     "five": (0, -25), "six": (-55, -50), "seven": (35, 0), "eight": (-40, -90), "nine": (-10, -90),
+}
+
+# The lowercase's sides, (left, right) in units added by letter (the designer,
+# 2026-12-23, form B of proofs/2026-12/lowercase-sides-trial-2026-12-23.pdf): the straight
+# letters stood loose on the left, the rounds and the open right sides tight, against the five
+# references. respace.side_table gives them to the letters shaped alike, after the recipes.
+# The Italic: f y g t v stood tight (the Bold Italic's were mended on 2026-12-12)
+ITALIC_LOWER_SIDES = {
+    "f": (55, 0), "g": (0, 42), "y": (30, 12), "v": (20, 18), "w": (6, 10), "t": (18, -15),
+    "h": (10, 0), "e": (0, 20), "k": (6, 14), "n": (-10, 8), "m": (-10, 8), "æ": (0, 20),
+    "œ": (0, 20), "ę": (0, 20), "ŧ": (18, -15),
+    "ỽ": (20, 18),
 }

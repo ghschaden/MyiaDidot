@@ -102,12 +102,12 @@ def test_bold_batch1_serif_gaps_and_lowercase_clean():
         assert len(runs) == expected_runs, f"{gn}: expected {expected_runs} top serif runs, got {runs}"
         for i in range(len(runs) - 1):
             assert runs[i + 1][0] - runs[i][1] >= 40, f"{gn}: top gap {i} too narrow"
-    # c, t, z, y: drawn Batch 1 letters clean; t right stem straight at x=455 above and below crossbar
+    # c, t, z, y: drawn Batch 1 letters clean; t right stem straight (x=455 before its side, 2026-12-23) above and below crossbar
     for gn in ("c", "t", "z", "y"):
         assert not checks.construction(bold[gn]), f"{gn}: {checks.construction(bold[gn])}"
         assert not curvature.jumps(bold[gn]), f"{gn}: {curvature.jumps(bold[gn])}"
     tp = bold["t"].contours[0].points
-    assert round(tp[12].x) == round(tp[15].x) == 455
+    assert round(tp[12].x) == round(tp[15].x) == 455 + make_bold.BOLD_LOWER_SIDES["t"][0]
 
 
 

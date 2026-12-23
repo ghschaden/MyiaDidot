@@ -756,16 +756,23 @@ BOLD_SIDEBEARINGS = {"u1DF0C": (90, 0),  # 𝼌: room for its round loop (2026-1
                      "N": (37, 45), "n.sc": (39, 40)}
 # Pair-level corrections measured after the Bold's global kerning scale.
 BOLD_KERNING = {
+    # after the lowercase's new sides (BOLD_LOWER_SIDES, 2026-12-23): back inside the
+    # references' range, by the share (Latin) and greek_pairs.py (Greek, Cyrillic)
+    ("public.kern1.x", "public.kern2.c"): -79, ("uni028B", "public.kern2.c"): -54,
+    ("public.kern1.P", "uni2C77"): -70, ("public.kern1.k", "uni2C77"): -89,
+    ("public.kern1.x", "uni2C77"): -83, ("public.kern1.y", "uni2C77"): -64,
+    ("public.kern1.uni0430", "uni043C"): 20, ("uni0438", "uni043C"): 10, ("uni0435", "public.kern2.uni0434"): -10,
+    ("public.kern1.mugreek", "public.kern2.alphatonos"): 10,
     # capitals beside a hyphen (2026-12-23): just inside the references' range (sign_pairs.py)
     **beside_hyphen({
         "-E": -35, "-M": 22, "-Z": -29, "G-": 25, "U-": 32, "З-": 28, "П-": 21, "Ґ-": -35,
     }),
     # ƴ: its hook sets its right side; the diagonal under it stood far
     # from a, o, e (kerned until the hook comes near a's terminal)
-    ("uni01B4", "public.kern2.a"): -60,
-    ("uni01B4", "public.kern2.agrave"): -60,
-    ("uni01B4", "public.kern2.c"): -60,
-    ("uni01B4", "public.kern2.egrave"): -60,
+    ("uni01B4", "public.kern2.a"): -99,
+    ("uni01B4", "public.kern2.agrave"): -99,
+    ("uni01B4", "public.kern2.c"): -113,
+    ("uni01B4", "public.kern2.egrave"): -113,
     ("public.kern1.X.sc", "k.sc"): -30,  # wide beside the pairs around it (BOXKÄMPFER, 2026-11-01)
     # Greek: σ's right side stood tight against the Greek references, as
     # the Bold's Latin sets them (scripts/quality/greek_pairs.py); what is
@@ -785,7 +792,7 @@ BOLD_KERNING = {
     # after emboldening by weight: ње tight (њ shares ъ's right side), уд loose
     ("public.kern1.uni044A", "public.kern2.uni0435"): 40,  # ње
     ("public.kern1.uni0443", "public.kern2.uni0434"): -210,  # уд (the -160 it had, 50 tighter)
-    ("n", "t"): -28,
+    ("n", "t"): -26,
     ("a", "t"): -45,
     ("a", "s"): -29,
     ("a", "u"): -24,
@@ -817,3 +824,16 @@ OVALS = {"o", "O", "zero"}
 # ring swelled where the slash crosses it (Ø not O with a stroke through);
 # the ring is the round's own, the slash emboldened apart (slashed)
 SLASHED = {"Oslash": "O", "oslash": "o", "oslash.sc": "o.sc"}
+
+# The lowercase's sides, (left, right) in units added by letter (the designer,
+# 2026-12-23, form B of proofs/2026-12/lowercase-sides-trial-2026-12-23.pdf): the straight
+# letters stood loose on the left, the rounds and the open right sides tight, against the five
+# references. respace.side_table gives them to the letters shaped alike, after the recipes
+BOLD_LOWER_SIDES = {
+    "a": (22, -11), "b": (-9, 7), "c": (20, 24), "d": (20, -11), "e": (20, 12), "h": (-9, -11),
+    "i": (-9, -11), "k": (-9, 0), "l": (-9, -11), "m": (-9, -11), "n": (-9, -11), "o": (20, 7),
+    "p": (-9, 7), "q": (20, 0), "r": (-9, 31), "s": (11, 12), "t": (-11, 28), "u": (-9, -11),
+    "v": (7, 5), "w": (5, 4), "æ": (22, 12), "œ": (20, 12), "ð": (20, 7), "ŧ": (-11, 28),
+    "ę": (20, 12),
+    "ỽ": (7, 5),
+}

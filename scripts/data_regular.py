@@ -1463,3 +1463,17 @@ FIGURE_SIDES = {
     "zero": (-5, 25), "one": (150, 155), "two": (60, 55), "three": (75, 55), "four": (125, 105),
     "five": (25, 60), "six": (20, 60), "seven": (85, 75), "eight": (0, 40), "nine": (30, 35),
 }
+
+# The lowercase's sides, (left, right) in units added by letter (the designer,
+# 2026-12-23, form B of proofs/2026-12/lowercase-sides-trial-2026-12-23.pdf): the straight
+# letters stood loose on the left, the rounds and the open right sides tight, against the five
+# references. respace.side_table gives them to the letters shaped alike, and undo() takes them off
+# for the recipes
+LOWER_SIDES = {
+    "a": (20, -11), "b": (-9, 7), "c": (20, 28), "d": (20, -11), "e": (20, 17), "h": (-9, -11),
+    "i": (-9, -11), "k": (-9, 0), "l": (-9, -11), "m": (-9, -11), "n": (-9, -11), "o": (20, 7),
+    "p": (-9, 7), "q": (20, 0), "r": (-9, 42), "s": (12, 10), "t": (-18, 0), "u": (-9, -11),
+    "v": (8, 24), "w": (5, 12), "æ": (20, 17), "œ": (20, 17), "ð": (20, 7), "ŧ": (-18, 0),
+    "ę": (20, 17),
+    "ỽ": (8, 24),
+}

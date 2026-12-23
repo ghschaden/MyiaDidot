@@ -99,12 +99,17 @@ def strip(font):
     return out
 
 
-def saved(path):
+def saved(path, plain=False):
     """{name: glyph} of the glyphs marked drawn in the UFO at path (empty
-    when it does not exist yet)"""
+    when it does not exist yet); plain: without the style's LOWER_SIDES,
+    as the generators know them"""
+    from respace import sides_off
+
     if not Path(path).exists():
         return {}
     font = ufoLib2.Font.open(path)
+    if plain:
+        sides_off(font)
     return {g.name: copy.deepcopy(g) for g in font if is_drawn(g)}
 
 

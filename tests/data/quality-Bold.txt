@@ -157,6 +157,7 @@ u1DF0E kink 2                    # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF0E zone 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): bottom -30 from 0
 u1DF0F smooth 2                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 46,-167 2.3 degrees; 46,434 2.3 degrees
 u1DF0F stroke 1                  # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): lc 290 against 261 (1.11, darker)
+u1DF11 width 1                   # candidate outline as before, moved by the new side bearings; only the measure's rounding or its median shifted (2026-12-23): 1.20 of the Regular's, usually 1.08
 u1DF12 wobble 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2 against 0: 870,-67 7 degrees; 1301,428 15 degrees
 u1DF14 smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 653,-430 2.5 degrees
 u1DF15 width 1                   # candidate Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 1.23 of the Regular's, usually 1.08
@@ -349,12 +350,10 @@ uni1D09 zone 1                   # candidate Phase 11 phonetic ext singles: bott
 uni1D0A smooth 1                 # candidate Phase 11 Uralic small caps: 278,93 2.8 degrees
 uni1D0D step 1                   # candidate Phase 11 Uralic small caps: 1277,827 58 units aside
 uni1D11 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 66 against 261 (0.25, lighter)
-uni1D11 width 1                  # candidate Phase 11 phonetic ext singles: 0.96 of the Regular's, usually 1.08
 uni1D12 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 90 against 261 (0.35, lighter)
 uni1D12 width 1                  # candidate Phase 11 phonetic ext singles: 0.96 of the Regular's, usually 1.08
 uni1D12 zone 2                   # candidate Phase 11 phonetic ext singles: bottom +5 from 0; top -6 from 884
 uni1D13 stroke 1                 # candidate Phase 11 phonetic ext singles: lc 67 against 261 (0.26, lighter)
-uni1D13 width 1                  # candidate Phase 11 phonetic ext singles: 0.96 of the Regular's, usually 1.08
 uni1D15 kink 2                   # candidate ᴕ ᴽ 2026-12-20: inherited from ȣ.sc and Ȣ (proofs/2026-12/p11-ou-four-styles-sloped-2026-12-20.pdf): 377,538 4.0 degrees; 384,373 7.6 degrees
 uni1D15 stroke 1                 # candidate ᴕ ᴽ 2026-12-20: inherited from ȣ.sc and Ȣ (proofs/2026-12/p11-ou-four-styles-sloped-2026-12-20.pdf); Bold Italic ᴕ smooth 2.4 and ᴽ wobble 4 degrees new, minor: lc 187 against 261
 uni1D15 zone 1                   # candidate ᴕ ᴽ 2026-12-20: inherited from ȣ.sc and Ȣ (proofs/2026-12/p11-ou-four-styles-sloped-2026-12-20.pdf); Bold Italic ᴕ smooth 2.4 and ᴽ wobble 4 degrees new, minor: top -5 from 884
@@ -401,6 +400,7 @@ uni1D63 wobble 1                 # designed phase 11 subscripts (27, 2026-12-17)
 uni1D64 wobble 1                 # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1 against 0: 432,-361 4 degrees
 uni1D65 step 2                   # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 357,-15 54 units aside; 109,-15 70 units aside
 uni1D65 width 1                  # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1.20 of the Regular's, usually 1.08
+uni1D67 width 1                  # candidate outline as before, moved by the new side bearings; only the measure's rounding or its median shifted (2026-12-23): 1.19 of the Regular's, usually 1.08
 uni1D68 width 1                  # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1.21 of the Regular's, usually 1.08
 uni1D68 wobble 1                 # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 1 against 0: 205,-494 34 degrees
 uni1D6A smooth 1                 # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): 255,-766 2.4 degrees

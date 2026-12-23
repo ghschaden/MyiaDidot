@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="aring" format="2">
 	<unicode hex="00E5"/>
-	<advance width="950"/>
+	<advance width="959"/>
 	<outline>
-		<component base="ring" xOffset="-16"/>
+		<component base="ring" xOffset="4"/>
 		<component base="a"/>
 	</outline>
-	<anchor name="DotBelow" x="476" y="-20"/>
-	<anchor name="Bottom" x="476" y="0"/>
+	<anchor name="DotBelow" x="496" y="-20"/>
+	<anchor name="Bottom" x="496" y="0"/>
 </glyph>

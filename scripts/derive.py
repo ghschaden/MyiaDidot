@@ -71,6 +71,7 @@ from data_regular import (
     F_TOP,  # noqa: F401  (read as derive.F_TOP elsewhere)
     FIGURE_SIDES,  # noqa: F401  (read by space_figures.py; derive re-exports every data name)
     J_TAIL,  # noqa: F401  (read as derive.J_TAIL elsewhere)
+    LOWER_SIDES,
     NARROW,
     RECIPES,
     ROUND_SMOOTHLY,
@@ -3247,9 +3248,9 @@ def main():
 
     # built on the spacing the recipes were tuned on, then cut again
     # (scripts/respace.py): scaled letters (small caps) keep the cut whole
-    from respace import CUT_KEY, classifier, respace, sidebearings, undo
+    from respace import CUT_KEY, SIDES_KEY, classifier, respace, sidebearings, sides_on, undo
 
-    done = font.lib.get(CUT_KEY)
+    done, sided = font.lib.get(CUT_KEY), SIDES_KEY in font.lib
     undo(font)
     cmap = {u: g.name for g in font for u in g.unicodes}
     made, kept, built = [], [], []
@@ -3328,6 +3329,8 @@ def main():
     if done:
         respace(font, classifier(font, done["cut"], done["greekLower"]))
         font.lib[CUT_KEY] = done
+    if sided:
+        sides_on(font, LOWER_SIDES)
     # an alias follows its source's outline, and its width too where the
     # cut moved neither (ʛ kept the width ɠ.sc had before it was redrafted)
     for name, source in aliases:

@@ -7,6 +7,7 @@ from fontTools.pens.recordingPen import RecordingPen
 from glyph_lint import INK_KINDS, lint_glyph
 from italic_ligatures import F_LIGATURES, LONGS, NAMES, make
 from quality.checks import construction
+from respace import sides_off
 
 
 @pytest.fixture(autouse=True)
@@ -21,6 +22,13 @@ def _rounded_as_generated(request, monkeypatch):
         monkeypatch.setattr(derive, "ROUNDING", derive.Rounding(joined=ufo.info.styleName != "Bold Italic"))
 
 
+def plain(font):
+    """a copy without the Italic's LOWER_SIDES, as the generator builds the ligatures"""
+    font = deepcopy(font)
+    sides_off(font)
+    return font
+
+
 def outline(glyph):
     pen = RecordingPen()
     glyph.draw(pen)
@@ -30,6 +38,7 @@ def outline(glyph):
 def test_italic_ligatures_are_reproducible_and_clean(ufo):
     if not ufo.info.italicAngle:
         pytest.skip("italic construction")
+    ufo = plain(ufo)
     trial = deepcopy(ufo)
     assert set(make(trial)) == set(NAMES)
     mend_font(trial, NAMES)  # as the writer does after the finishing passes
@@ -52,6 +61,7 @@ def test_italic_ligatures_are_reproducible_and_clean(ufo):
 def test_ligatures_follow_their_final_base(ufo):
     if not ufo.info.italicAngle:
         pytest.skip("italic construction")
+    ufo = plain(ufo)
     trial = deepcopy(ufo)
     for contour in trial["b"].contours:
         for point in contour.points:

@@ -1495,6 +1495,9 @@ ITALIC_ANCHOR_NUDGE = {("u", "Horn"): 45, ("e", "Dotaccent"): 93, ("z", "Dotacce
 # Most pairs had no source pair adjustment. va overrides its inherited class
 # pair; fr is made 33 units looser relative to the references' range.
 ITALIC_BOLD_KERNING = {
+    # as they were before the other styles' LOWER_SIDES (2026-12-23), which this one has not
+    ("public.kern1.V", "ae"): None, ("public.kern1.F", "uni018C"): None,
+    ("public.kern1.A", "public.kern2.c"): -14, ("public.kern1.uni0430", "public.kern2.uni0442"): -71,
     # capitals beside a hyphen (2026-12-23): just inside the references' range (sign_pairs.py); 0: not the Italic's
     **beside_hyphen({
         "-J": 0, "-S": -49, "-X": -39, "-Z": -27, "-Σ": 0, "-Ω": 23,

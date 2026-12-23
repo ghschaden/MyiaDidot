@@ -236,12 +236,17 @@ def write(font, path, smooth=True, separate_stacks=False, plain=(), kept=None):
     from accepted import acceptances, carry
     from draft_ligatures import carets
     from drawn import restore
+    from respace import sides_again, sides_off
     from ufo_io import save_font
     from winding import orient
 
+    # the finishing passes and the drawn glyphs know the letters without the
+    # style's LOWER_SIDES
+    sides = sides_off(font)
     finalize(font, smooth=smooth, separate_stacks=separate_stacks, plain=plain)
-    carry(acceptances(ufoLib2.Font.open(path)) if Path(path).exists() else {}, font)
     restore(kept or {}, font)
+    sides_again(font, sides)
+    carry(acceptances(ufoLib2.Font.open(path)) if Path(path).exists() else {}, font)
     # anchors, no part of a drawing: the drawn glyphs' too
     marks_below.finish(font)
     carets(font)

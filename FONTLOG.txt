@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 The lowercase's side bearings set to the references' middle (Regular, Bold, Italic)
+  - Approved by the designer on proofs/2026-12/lowercase-sides-trial-2026-12-23.pdf
+    (form B). Measured on the a-z pairs of 13 languages, weighted by how often they
+    occur, each side against the five references: in the uprights the straight
+    letters and t stood loose on the left (n 16 units past the range), the rounds
+    tight on the left (a 11-19, o 7-15), c r v t tight on the right (up to 33); in
+    the Italic f (66) and y (20) tight on the left. Now all within 14 units of the
+    range or inside it. Pairs outside it (corpus_audit.py, 1,755): Regular
+    561 -> 322, Bold 632 -> 471, Italic 395 -> 326.
+  - The values by letter: LOWER_SIDES, BOLD_LOWER_SIDES, ITALIC_LOWER_SIDES
+    (data_regular.py, data_bold.py, data_italic.py). respace.sides_on gives them to
+    the letters, their accented forms and the Latin letters shaped alike, with the
+    Cyrillic made of Latin letters; not to the Greek or the small caps. No outline
+    changed. The Bold Italic has none of its own and stays as it was.
+  - Kerning put back inside the ranges after it: k a, A c, a t (Cyrillic) in the
+    Regular; x c, n t, U+028B c, U+01B4 before a c, U+2C77, three Cyrillic pairs
+    and Greek mu alpha in the Bold; V ae and F U+018C in the Italic. The italics'
+    computed kerning is taken without the new sides, so it stands as approved.
+  - f before r-caron, t-dot and r with dot below and macron is the short f.
+  - Baselines: shaping of 1,673,524 strings (Regular), 1,676,564 (Bold), 716,278
+    (Italic): advances and mark places by the letters' own change and the kerning,
+    the glyphs the same but for the short f in 6; Bold Italic those 6 only. 18
+    listed Latin pairs of the uprights and 11 of the Italic fell away.
+
 2026-12-23 Hyphen and dashes raised to half the x-height; capitals beside a hyphen kerned
   - Approved by the designer on
     proofs/2026-12/hyphen-raised-text-2026-12-23.pdf (running text) and
@@ -12124,3 +12148,8 @@ W: https://claude.com/claude-code
 D: Co-author of the Myia Didot extensions (generators, glyph tools,
    tests, outline and spacing work), under Gerhard Schaden's direction
    and review
+
+2026-12-23 Letter pairs, first step: the lowercase's side bearings
+  The plan had pairs first, the Bold before the others. The audit showed
+  one letter's pairs off the same way in both uprights: side bearings, not
+  pairs (spacing.md, "Spacing or pair"). See the ChangeLog, 2026-12-23.

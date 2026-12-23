@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni1E6B" format="2">
 	<unicode hex="1E6B"/>
-	<advance width="730"/>
+	<advance width="712"/>
 	<outline>
 		<component base="t"/>
-		<component base="dotaccent" xOffset="-148" yOffset="280"/>
+		<component base="dotaccent" xOffset="-166" yOffset="280"/>
 	</outline>
-	<anchor name="DotBelow" x="393" y="-20"/>
-	<anchor name="Cedilla" x="392" y="0"/>
-	<anchor name="Bottom" x="392" y="0"/>
+	<anchor name="DotBelow" x="375" y="-20"/>
+	<anchor name="Cedilla" x="374" y="0"/>
+	<anchor name="Bottom" x="374" y="0"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
@@ -16,7 +16,7 @@
 				<key>date</key>
 				<string>2026-11-20</string>
 				<key>glyph</key>
-				<string>18d2d75e8468</string>
+				<string>4772c3860b90</string>
 				<key>review</key>
 				<string>proofs/2026-11/t-bar-centred-2026-11-20.pdf</string>
 			</dict>

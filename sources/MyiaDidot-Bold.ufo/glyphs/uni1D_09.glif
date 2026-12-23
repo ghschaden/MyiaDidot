@@ -1,37 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni1D09" format="2">
 	<unicode hex="1D09"/>
-	<advance width="632"/>
+	<advance width="614"/>
 	<outline>
 		<contour>
-			<point x="579" y="883" type="line"/>
-			<point x="579" y="829" type="line"/>
-			<point x="438" y="829" type="line"/>
-			<point x="438" y="55" type="line"/>
-			<point x="579" y="55" type="line"/>
-			<point x="579" y="1" type="line"/>
-			<point x="177" y="0" type="line"/>
-			<point x="177" y="829" type="line"/>
-			<point x="36" y="829" type="line"/>
-			<point x="36" y="883" type="line"/>
+			<point x="570" y="883" type="line"/>
+			<point x="570" y="829" type="line"/>
+			<point x="429" y="829" type="line"/>
+			<point x="429" y="55" type="line"/>
+			<point x="570" y="55" type="line"/>
+			<point x="570" y="1" type="line"/>
+			<point x="168" y="0" type="line"/>
+			<point x="168" y="829" type="line"/>
+			<point x="27" y="829" type="line"/>
+			<point x="27" y="883" type="line"/>
 		</contour>
 		<contour>
-			<point x="439" y="-469" type="curve" smooth="yes"/>
-			<point x="439" y="-544"/>
-			<point x="381" y="-602"/>
-			<point x="306" y="-602" type="curve" smooth="yes"/>
-			<point x="231" y="-602"/>
-			<point x="173" y="-544"/>
-			<point x="173" y="-469" type="curve" smooth="yes"/>
-			<point x="173" y="-393"/>
-			<point x="231" y="-335"/>
-			<point x="306" y="-335" type="curve" smooth="yes"/>
-			<point x="381" y="-335"/>
-			<point x="439" y="-393"/>
+			<point x="430" y="-469" type="curve" smooth="yes"/>
+			<point x="430" y="-544"/>
+			<point x="372" y="-602"/>
+			<point x="297" y="-602" type="curve" smooth="yes"/>
+			<point x="222" y="-602"/>
+			<point x="164" y="-544"/>
+			<point x="164" y="-469" type="curve" smooth="yes"/>
+			<point x="164" y="-393"/>
+			<point x="222" y="-335"/>
+			<point x="297" y="-335" type="curve" smooth="yes"/>
+			<point x="372" y="-335"/>
+			<point x="430" y="-393"/>
 		</contour>
 	</outline>
-	<anchor name="Bottom" x="308" y="-542"/>
-	<anchor name="DotBelow" x="308" y="-562"/>
+	<anchor name="Bottom" x="298" y="-542"/>
+	<anchor name="DotBelow" x="298" y="-562"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.draft</key>

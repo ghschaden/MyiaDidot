@@ -67,6 +67,7 @@ from data_bold import (
     BOLD_HOOK_JOIN,
     BOLD_KEEP_WHOLE,
     BOLD_KERNING,
+    BOLD_LOWER_SIDES,
     BOLD_REBUILD,
     BOLD_RECIPES,
     BOLD_REFERENCE_BY_WEIGHT,
@@ -157,7 +158,7 @@ from make_italic import (
     straighten_run,
     uncrossed,
 )
-from respace import CUT_KEY, classifier, respace, sidebearings
+from respace import CUT_KEY, classifier, respace, sidebearings, sides_off, sides_on
 from space_figures import space as space_figures
 from stroke_bold import SLIVER, emboldened, smooth_counter
 from style_write import (
@@ -2060,9 +2061,12 @@ def main():
 
     # the glyphs kept as drawn (drawn.py), as last saved: put back before
     # anything is derived from them, and again at the end
-    kept = saved(args.bold)
+    kept = saved(args.bold, plain=True)
     regular = ufoLib2.Font.open(args.regular)
     font = ufoLib2.Font.open(args.regular)
+    # each style has its own LOWER_SIDES, given at the end
+    sides_off(regular)
+    sides_off(font)
     # the source style's drawn marks are its own: this style keeps only
     # what it marked itself (kept, above; docs/claude/drawn.md, rule 5)
     strip(font)
@@ -2519,13 +2523,17 @@ def main():
             upright = ROOT / "sources" / upright.name
             print(f"{args.bold}: no Bold beside {args.regular}, kerned against {upright}")
         if not only_ctx:  # (--only: the kerning stays the target's)
-            kerned = italic_kerning(ufoLib2.Font.open(upright), font, skip=set(BOLD_KERNING))
+            beside = ufoLib2.Font.open(upright)
+            sides_off(beside)  # (this style has none)
+            kerned = italic_kerning(beside, font, skip=set(BOLD_KERNING))
             print(f"{args.bold}: {kerned[0]} Latin pairs computed against {upright.name} ({kerned[1]} set plain, at 0)")
             for pair, value in ITALIC_BOLD_KERNING.items():
                 if value is None:
                     font.kerning.pop(pair, None)
                 else:
                     font.kerning[pair] = value
+    if not italic:
+        sides_on(font, BOLD_LOWER_SIDES, only_ctx and only_ctx.target)  # (off again for write()'s finishing passes)
     if not only_ctx:  # (--only: the kerning stays the target's, said in the run's output)
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)

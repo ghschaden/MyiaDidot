@@ -369,9 +369,11 @@ def test_the_stroker_input_names_the_cuts_of_pathops():
     """merged_input: the Italic fl (upright frame) cut by pathops at its S's
     inflection, 521,1369, among the cuts; none of the outline's own nodes"""
     import make_bold as mb
+    from respace import sides_off
     from stroke_bold import merged_input
 
     italic = ufoLib2.Font.open(SOURCES / "MyiaDidot-Italic.ufo")
+    sides_off(italic)  # as make_bold reads it
     slant = math.tan(math.radians(-italic.info.italicAngle))
     rec = RecordingPen()
     mb.contours_only(italic["fl"]).replay(TransformPen(TransformPen(rec, (mb.KX, 0, 0, 1, 0, 0)), (1, 0, -slant, 1, 0, 0)))

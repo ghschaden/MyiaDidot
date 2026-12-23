@@ -80,6 +80,7 @@ from data_italic import (
     ITALIC_JOINS_THROUGH,
     ITALIC_KERNING,
     ITALIC_LOCL,
+    ITALIC_LOWER_SIDES,
     ITALIC_MARK_SCALE,
     ITALIC_ONE_LINE,
     ITALIC_RECIPES,
@@ -129,7 +130,7 @@ from drawn import is_drawn
 from fontforge_inputs import source_font
 from italic_geometry import ANGLE, CAP, EXTREME_PAST, SLANT, XH, shear, upright
 from l_belt import TARGETS as BELTED
-from respace import CUT_KEY, classifier, respace, sidebearings, undo
+from respace import CUT_KEY, classifier, respace, sidebearings, sides_off, sides_on, undo
 from smallcaps import ink_bounds, ink_slice
 from space_figures import space as space_figures
 from style_write import WHOLE_KEY, mark_like, redraw, write
@@ -2641,6 +2642,8 @@ def main():
         only_ctx.cut(font)  # --only: what is not read is not made
     oldstd = source_font()  # fontforge_inputs: converted once, kept in sources/oldstand
     previous = ufoLib2.Font.open(args.italic) if (Path(args.italic) / "metainfo.plist").exists() else None
+    if previous is not None:
+        sides_off(previous)  # the drawn letters where the recipes and passes know them
 
     marks = {g.name for g in regular if mark_like(g)}
     for g in regular:
@@ -2766,13 +2769,18 @@ def main():
     # (italic_kerning.py, docs/claude/spacing.md), then the reviewed exceptions
     from italic_kerning import apply as italic_kerning
 
-    # against the Regular as saved (the one above has respace undone)
+    # against the Regular as saved (the one above has respace undone), both without
+    # their LOWER_SIDES: those were chosen per style with the kerning as it stood
     kerned = (0, 0)
     if not only_ctx:  # (--only: the kerning stays the target's)
-        kerned = italic_kerning(ufoLib2.Font.open(args.regular), font)
+        upright = ufoLib2.Font.open(args.regular)
+        sides_off(upright)
+        kerned = italic_kerning(upright, font)
         font.kerning.update(ITALIC_KERNING)
         for pair in ITALIC_UNKERNED:
             font.kerning.pop(pair, None)
+    sides_on(font, ITALIC_LOWER_SIDES, only_ctx and only_ctx.target)  # (off again for write()'s finishing passes)
+    if not only_ctx:
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
     write(font, Path(args.italic), plain=ROUND_PLAIN)

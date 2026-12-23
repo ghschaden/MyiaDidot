@@ -116,6 +116,24 @@ Moved from CLAUDE.md (its ground rules apply).
   data_italic.py ITALIC_SIDEBEARINGS and ITALIC_KERNING; one-off sidebearing
   changes with respace.sidebearings() (it carries composites along).
 
+## The lowercase's sides (2026-12-23)
+
+`LOWER_SIDES` (data_regular.py), `BOLD_LOWER_SIDES`, `ITALIC_LOWER_SIDES`: units
+added left and right by letter a-z, each style its own (the Bold's are not on top
+of the Regular's; the Bold Italic has none). `respace.side_table` finds the Latin
+letters whose side is shaped as one of these (ł as l, ɔ on the left as c on the
+right); letters it misses (æ œ) are named in the tables. Composites follow; Greek
+and small caps do not.
+
+**The recipes, the drawn glyphs' places and the finishing passes know the letters
+without them.** `respace.undo` and `sides_off` take them off (lib
+`org.myiadidot.sides`), `sides_on` / `sides_again` put them on: derive.main at
+its end, the generators before kern_clear, style_write.write around finalize.
+So an x-coordinate for a recipe or pass is read after `sides_off`, and a changed
+value goes into the table, never into the UFO. A drawn glyph moved by hand keeps
+its place less the table's. `italic_kerning` compares both fonts without them.
+Test: tests/test_lower_sides.py.
+
 ## Quotes and hyphens beside capitals (2026-12-22)
 
 A hyphen or a quote faces a capital in too few rows for the share below,

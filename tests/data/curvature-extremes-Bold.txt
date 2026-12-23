@@ -180,6 +180,7 @@ u1DF0C extremes 1                # Phase 11 Latin Extended-G (29 glyphs, approve
 u1DF0D extremes 1                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 12.9x at 235,-235 r 54|696
 u1DF0E extremes 1                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 16.1x at 346,240 r 864|54
 u1DF0F extremes 2                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2.2x at 666,602 r 79|173 ; 1.9x at 908,657 r 86|159
+u1DF11 extremes 1                # outline as before, moved by the new side bearings; only the measure's rounding or its median shifted (2026-12-23): 3.6x at 655,793 r 480|134
 u1DF12 extremes 5                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 4.5x at 1078,128 r 54|243 ; 3.5x at 1457,53 r 3821|1085 ; 2.5x at 2096,-378 r 119|47 ; 1.7x at 1276,-379
 u1DF13 extremes 1                # Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext-g-landing-2026-12-20.pdf, -v2, -v3): 2.5x at 502,-378 r 119|47
 u1DF14 extremes 2                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 55.1x at 632,-502 r 24|1323 ; 2.5x at 1387,-378 r 119|47
@@ -192,7 +193,6 @@ u1DF1A extremes 1                # Phase 11 Ext-G follow-ups (approved proofs/20
 u1DF1B extremes 1                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2.8x at 317,-366 r 36|100
 u1DF1C extremes 2                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2.7x at 517,-908 r 69|184 ; 1.6x at 1033,1456 r 266|161
 u1DF1D extremes 3                # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 2.6x at 771,-385 r 58|150 ; 2.2x at 666,602 r 79|173 ; 1.9x at 908,657 r 86|159
-u1DF1E extremes 1                # Phase 11 Latin Extended-G completion (𝼆 𝼞, approved proofs/2026-12/p11-latin-ext-g-two-2026-12-20.pdf): 2.0x at 94,658 r 444|222
 uni0181 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 83,1246 r 276|148 ; 1.7x at 1373,404 r 1699|2915
 uni0184 extremes 1               # 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 11.5x at 1085,517 r 2169|24843
 uni0185.sc extremes 1            # 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 2.1x at 713,660 r 242|499
@@ -321,7 +321,7 @@ uni02A0 extremes 1               # p11-ipa-extensions: 1.8x at 1469,1269 r 155|2
 uni02A1 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 682,1152 r 854|1560
 uni02A2 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 332,1152 r 1560|854
 uni02A4 extremes 4               # p11-ipa-extensions: 4.5x at 1078,128 r 54|243 ; 3.5x at 1457,53 r 3821|1085 ; 1.7x at 1276,-379 r 311|187 ; 1.6x at 1242,7 r 113|183
-uni02A6 extremes 3               # p11-ipa-extensions: 5.3x at 1081,854 r 17|91 ; 4.5x at 528,75 r 248|55 ; 1.8x at 587,662 r 377|212
+uni02A6 extremes 2               # outline as before, moved by the new side bearings; only the measure's rounding or its median shifted (2026-12-23): 5.3x at 1070,854 r 17|91 ; 4.5x at 517,75 r 248|55
 uni02A7 extremes 2               # p11-ipa-extensions: 46.9x at 484,-484 r 30|1387 ; 1.6x at 1033,1456 r 266|161
 uni02A8 extremes 2               # p11-ipa-extensions: 3.0x at 892,460 r 2109|713 ; 2.4x at 1178,612 r 47|113
 uni02A9 extremes 2               # p11-ipa-extensions: 51.7x at 1153,-502 r 26|1323 ; 1.6x at 621,1456 r 266|161
