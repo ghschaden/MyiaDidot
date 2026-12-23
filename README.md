@@ -97,6 +97,9 @@ These localized forms are available:
 
 ## Known limitations
 
+- **Small sizes:** the thin strokes of a Didot are meant for 9 pt and larger in
+  print (footnotes to 11 or 12 pt text included). At 8 pt the text is usable but
+  pale, the Italic most of all; there is no separate cut for small sizes.
 - **Generated styles:** the Bold and Bold Italic are derived from the
   Regular and Italic, then corrected by hand. A few details still differ
   from a fully hand-drawn bold. The open points are listed in

@@ -6,7 +6,6 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly the uprights' Theano drawing against the italics' Old Standard one. Done from the same review: `Þ € °`, dashes, maths signs, `Ф` `У`, `ẞ` `ß.sc`, `@` hyphen fraction slash `ª º`, letter colour, `¬`, PANOSE (FONTLOG 2026-12-23). Each wants a trial and a sheet first.
 
-- [ ] **8 pt in print** (the designer's printed read, 2026-12-23: "not looking great, especially the italic"; 9 to 12 pt hold): the Italic's `o e` hairline is 38 units (0.148 pt at 8 pt), the Regular's 48 (0.188), Old Standard's own italic 0.192; the Bold Italic's `o` 0.169 against its `e` 0.215. First a trial of the Italic's lowercase hairlines at the Regular's 48, printed at 8 to 10 pt; a caption cut only if that is not enough.
 - [ ] **Left of the small-cap signs** (optional): tabular small-cap figures (`tnum` in small caps gives the full-height ones); the Bold Italic slashed zero's nick of a few units where the slash meets the bowl.
 - [ ] **Unjudged findings**: 1,266 lines in `tests/data/quality*.txt` are still marked `candidate` (Regular 188, Italic 328, Bold 335, Bold Italic 415); many inherited, sort with `scripts/quality/families.py`.
 

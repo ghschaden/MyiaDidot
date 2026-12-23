@@ -26,6 +26,19 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 8 pt in print: read, nothing changed
+  - scripts/text_sizes.py sets 8 pt too. Printed on a laser printer, 8 pt
+    was "not looking great, especially the italic" to the designer; 9 to 12 pt
+    hold.
+  - Control page, proofs/2026-12/print-control-8pt-2026-12-23.pdf: the same
+    sentence in Myia, in Myia with every stroke 10 units thicker, and in four
+    references. EB Garamond looked no better than Myia, and the thicker form
+    not obviously better by the naked eye. So no letter changes and no caption
+    cut; README recommends 9 pt and larger.
+  - A second reader's view of the page may reopen it. Then first the Italic's o e hairline, 38 units (0.148
+    pt at 8 pt) against the Regular's 48 and Old Standard's 0.192 pt; the Bold
+    Italic's o 0.169 pt against its e 0.215.
+
 2026-12-23 Bold Italic 8, ¬ of both bolds, PANOSE
   - Bold Italic 8: its two thin sides heavier from the inside (lower left 34,
     upper right 28); colour 1.01 to 1.07 of the figures' median, references
@@ -9104,6 +9117,7 @@ TODO.md.
 
 From "First: quality (review of 2026-12-23)":
 
+- [x] (2026-12-23, see the ChangeLog) **8 pt in print**: the printed read of 2026-12-23 ("not looking great, especially the italic") stands as seen with the naked eye. On the paper the bars of `t` and `e` are there; under magnification fine white fractures run through the stems of all four styles (laser toner, not the font, and no reason for the Italic to be worse). Next: print `proofs/2026-12/print-control-8pt-2026-12-23.pdf` (Myia as it is, 10 units thicker, four references) and judge it by eye on paper: mend the Italic if it reads worse than Old Standard and Bodoni Moda, or clearly better 10 units thicker. Measured meanwhile: the Italic's `o e` hairline is 38 units (0.148 pt at 8 pt), the Regular's 48 (0.188), Old Standard's italic 0.192; the Bold Italic's `o` 0.169 against its `e` 0.215.
 - [x] (2026-12-23, see the ChangeLog) **Left of the letter colour**: Bold Italic figures `9` dark (1.17, range 1.00–1.02), `3` dark (1.04, 0.88–0.95), `8` light (1.01, 1.11–1.21), listed by `colour.py` as measured since 2026-12-23, not judged.
 - [x] (2026-12-23, see the ChangeLog) **`¬`**: the Bold Italic's is still heavier than the Bold's (ink 205 against 180), left out of the maths signs of 2026-12-23.
 - [x] (2026-12-23, see the ChangeLog) **PANOSE**: the same in all four styles (weight 6, letterform 2): set the bolds' weight, the italics' letterform, and check the contrast digit.
