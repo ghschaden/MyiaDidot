@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 У and Ф on the baseline (Regular, Bold), with У.sc Ф.sc
+  - Approved by the designer on
+    proofs/2026-12/u-ef-baseline-trial-2026-12-23.pdf; it reopens the
+    decision of 2026-10-14, which kept Theano's hanging forms. The italics,
+    Old Standard, Charis and Libertinus stand on the line.
+  - У: from -490 to -28 (small cap -360 to -22). The thin line, tail and
+    ball are moved up along the thin line's slope, their shape kept; the
+    thick diagonal joins at 340 (266), its weight kept, 32 degrees from the
+    upright (was 22).
+  - Ф: from -516 to 0 (small cap -378 to 0); the bowls 990 tall between 222
+    and 1212 (were 1160), 161 to 879 in the small cap, hairlines and widths
+    kept.
+  - Ў Ӯ and their small caps follow. The Bold is generated from the Regular,
+    no recipe changed.
+  - У.sc joins at 266, not the sheet's 246: a shorter straight before the
+    tail made the Bold's stroker double the hairline and kink (80 for 40).
+  - Baselines: advances of У Ў Ӯ Ф in the Bold by 1-2 units, no sequence or
+    offset; the Italic's Ф ф.sc unchanged, listed since the Regular's moved.
+  - Kerning unchanged: У's white to its neighbours hardly moves, and ФА АФ
+    ФД ХФ, tighter than every reference before, now stand near their range.
+
 2026-12-23 Signs agreed between the uprights and the italics (Þ € ° dashes, maths signs)
   - Approved by the designer on proofs/2026-12/signs-trial-2026-12-23.pdf,
     signs-trial-2-2026-12-23.pdf and signs-trial-3-2026-12-23.pdf. The
@@ -11895,6 +11916,10 @@ From "Left of the quality review (2026-12-22)" (done 2026-12-22):
 From "Next: coverage (Phase 11)" (done 2026-12-22):
 
 - [x] **Construction manifest**: build on `main` (base, transform, operations per derived letter) before the largest derived batches so they remain checkable.
+
+From "First: quality (review of 2026-12-23)" (done 2026-12-23):
+
+- [x] **`Ф` `У` (and `Ў Ӯ`, `ф.sc у.sc`), Regular and Bold**: they hung to -516 and -490; set on the baseline as the italics' and every reference's (the designer reopened the decision of 2026-10-14).
 
 Acknowledgements
 ----------------
