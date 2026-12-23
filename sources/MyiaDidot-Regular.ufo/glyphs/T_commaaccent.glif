@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="Tcommaaccent" format="2">
 	<unicode hex="0162"/>
-	<advance width="1524"/>
+	<advance width="1500"/>
 	<outline>
-		<component base="Cedilla" xOffset="352" yOffset="122"/>
+		<component base="Cedilla" xOffset="338" yOffset="122"/>
 		<component base="T"/>
 	</outline>
-	<anchor name="DotBelow" x="792" y="-20"/>
-	<anchor name="Bottom" x="792" y="0"/>
-	<anchor name="TopCap" x="792" y="1580"/>
-	<anchor name="Cedilla" x="792" y="0"/>
+	<anchor name="DotBelow" x="778" y="-20"/>
+	<anchor name="Bottom" x="778" y="0"/>
+	<anchor name="TopCap" x="778" y="1580"/>
+	<anchor name="Cedilla" x="778" y="0"/>
 </glyph>

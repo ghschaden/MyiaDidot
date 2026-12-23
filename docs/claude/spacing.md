@@ -116,7 +116,7 @@ Moved from CLAUDE.md (its ground rules apply).
   data_italic.py ITALIC_SIDEBEARINGS and ITALIC_KERNING; one-off sidebearing
   changes with respace.sidebearings() (it carries composites along).
 
-## The lowercase's sides (2026-12-23)
+## The letters' sides (2026-12-23)
 
 `LOWER_SIDES` (data_regular.py), `BOLD_LOWER_SIDES`, `ITALIC_LOWER_SIDES`: units
 added left and right by letter a-z, each style its own (the Bold's are not on top
@@ -133,6 +133,18 @@ So an x-coordinate for a recipe or pass is read after `sides_off`, and a changed
 value goes into the table, never into the UFO. A drawn glyph moved by hand keeps
 its place less the table's. `italic_kerning` compares both fonts without them.
 Test: tests/test_lower_sides.py.
+
+**The capitals** are in the same tables by A-Z (the uprights only), matched by shape
+up to the cap height in all three scripts, since Η Н are made of H and Π И stand
+beside them. П Ш Џ keep their right side: it stood 20 nearer than H's already.
+Ĳ, the capital digraphs and Ⅰ-Ⅿ (`respace.ROWS`) move each letter by what those
+before it gained; in Ή Ἰ and their kind the sign keeps its place and the right side is
+the letter's. **When all of a style's capital pairs are off one way, look at
+`H H` first**: the share is told over it, and the Bold's wide `H H` made every
+kerned pair read tight. How near the straight ones may come is set by the serifs
+(`Built.ink_distance("HH")`), not by the white. The share reads T O, D T, L O tight
+by T's and L's long arm serifs; their nearest ink is the references'. A rare
+member's fault (Ʌ c, Ɔ A, Ʋ c) is never mended through its group's key.
 
 ## Quotes and hyphens beside capitals (2026-12-22)
 

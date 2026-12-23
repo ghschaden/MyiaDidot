@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 The capitals' side bearings in the uprights; the Bold's tight capital pairs
+  - Approved by the designer on proofs/2026-12/capitals-sides-trial-2026-12-23.pdf:
+    form B in the Bold, form A in the Regular.
+  - The Bold's capital pairs (A T, A Y, W A, K O ...) read tight because its straight
+    capitals stood looser than in any reference: H H 244 thousandths of the em, the
+    references 179-216; the Regular's 254, the references 191-239. Now 217 and 241,
+    as near as the serifs allow in the Bold (41 between them; it was 68). The rounds
+    were in range and stay.
+  - LOWER_SIDES and BOLD_LOWER_SIDES have the capitals too; respace.sides_on gives
+    them to Latin, Greek and Cyrillic capitals of the same shape. In the capital
+    digraphs, U+0132 and the capital Roman numerals each letter follows the advance
+    of the one before; Greek capitals with a sign in front (U+0389, U+1F28) keep its
+    place and take the letter's right side. No outline changed; the small caps keep their places, but for
+    ij.sc (1 unit) and tau.sc's anchors (1 to 3). Both italics are unchanged.
+  - Kerning put back inside the ranges: in the Bold A T, T A, Y J, W comma and B D O W
+    before AE opened, B A, S V, S Y, V v, V a-grave, 2 comma, U+0427 U+043B and ten
+    capitals beside a hyphen; S Y in the Regular.
+  - Listed Latin pairs: Bold 77 -> 29, Regular 31 -> 22.
+
 2026-12-23 The lowercase's side bearings set to the references' middle (Regular, Bold, Italic)
   - Approved by the designer on proofs/2026-12/lowercase-sides-trial-2026-12-23.pdf
     (form B). Measured on the a-z pairs of 13 languages, weighted by how often they
@@ -12153,3 +12172,7 @@ D: Co-author of the Myia Didot extensions (generators, glyph tools,
   The plan had pairs first, the Bold before the others. The audit showed
   one letter's pairs off the same way in both uprights: side bearings, not
   pairs (spacing.md, "Spacing or pair"). See the ChangeLog, 2026-12-23.
+
+2026-12-23 Letter pairs, second step: the Bold's capital pairs
+  Planned as kerning; the measures showed the straight capitals' side bearings,
+  in both uprights. See the ChangeLog, 2026-12-23.

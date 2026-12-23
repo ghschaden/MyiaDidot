@@ -1495,6 +1495,18 @@ ITALIC_ANCHOR_NUDGE = {("u", "Horn"): 45, ("e", "Dotaccent"): 93, ("z", "Dotacce
 # Most pairs had no source pair adjustment. va overrides its inherited class
 # pair; fr is made 33 units looser relative to the references' range.
 ITALIC_BOLD_KERNING = {
+    # as they were before the uprights' capitals got new sides (2026-12-23), which this one has not
+    ("public.kern1.A", "public.kern2.T"): 0, ("public.kern1.T", "public.kern2.A"): -108,
+    ("public.kern1.B", "public.kern2.AE"): -34, ("public.kern1.D", "public.kern2.AE"): -174,
+    ("public.kern1.O", "public.kern2.AE"): -135, ("public.kern1.W", "public.kern2.AE"): -383,
+    ("public.kern1.W", "public.kern2.comma"): -187, ("public.kern1.Y", "public.kern2.J"): -146,
+    ("public.kern1.B", "public.kern2.A"): 0, ("public.kern1.S", "public.kern2.V"): 0,
+    ("public.kern1.S", "public.kern2.Y"): 0, ("public.kern1.V", "public.kern2.v"): 0,
+    ("public.kern1.V", "public.kern2.agrave"): -92, ("two", "public.kern2.comma"): -36,
+    ("public.kern1.A", "public.kern2.hyphen"): None, ("public.kern1.uni041A", "public.kern2.hyphen"): None,
+    ("public.kern1.hyphen", "public.kern2.uni0424"): None,
+    ("public.kern1.uni042A", "public.kern2.hyphen"): None,
+    ("public.kern1.hyphen", "public.kern2.Deltagreek"): None,
     # as they were before the other styles' LOWER_SIDES (2026-12-23), which this one has not
     ("public.kern1.V", "ae"): None, ("public.kern1.F", "uni018C"): None,
     ("public.kern1.A", "public.kern2.c"): -14, ("public.kern1.uni0430", "public.kern2.uni0442"): -71,

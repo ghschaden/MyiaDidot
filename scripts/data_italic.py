@@ -1410,6 +1410,8 @@ LOWER_ALONG = {"uni01B7": (850, 240)}
 # (docs/claude/spacing.md, "What stays a hand exception"): f, its top
 # hanging over, closer to the letters with a stem
 ITALIC_KERNING = {
+    # as it was: the Regular's moved for its capitals' new sides (2026-12-23)
+    ("public.kern1.S", "public.kern2.Y"): 0,
     # after the lowercase's new sides (2026-12-23): just inside the references' range
     ("public.kern1.V", "ae"): -119, ("public.kern1.F", "uni018C"): -118,
     # as they were: the Regular's moved for its own new sides

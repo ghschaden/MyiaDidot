@@ -29,7 +29,11 @@ import ufoLib2
 from fontTools import agl
 
 CUT_KEY = "org.myiadidot.respaced"
+# letters side by side in one glyph (Ĳ, the capital digraphs, Ⅰ-Ⅿ): under LOWER_SIDES each
+# letter stands by the advance of the one before (sidebearings, rows)
+ROWS = {0x132, 0x1C4, 0x1C5, 0x1C7, 0x1C8, 0x1CA, 0x1CB, 0x1F1, 0x1F2, *range(0x2160, 0x2170)}
 SIDES_KEY = "org.myiadidot.sides"  # {glyph: [left, right]}: LOWER_SIDES as applied (sides_on)
+CAPITALS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 LETTERS = {"Lu", "Ll", "Lt", "Lo"}
 NAMES = {"idotaccent": "i"}  # base names neither the font nor the AGL knows (i̇ is a letter)
 
@@ -92,12 +96,13 @@ def respace(font, cut_for, names=None):
     return changed
 
 
-def sidebearings(font, deltas):
+def sidebearings(font, deltas, rows=()):
     """Change sidebearings: deltas {glyph: (left, right)} in units (positive:
     more space). The glyphs built on one (accented letters, aliases: one of
     their components, at no offset) change with it; their marks move with
     the letter. Glyphs that use one otherwise keep their ink where it was.
-    Returns the names changed."""
+    rows: code points of letters side by side in one glyph, each moved by what
+    those before it gained. Returns the names changed."""
     d = dict(deltas)
     grown = True
     while grown:  # composites on composites
@@ -110,7 +115,17 @@ def sidebearings(font, deltas):
             if base:
                 d[g.name] = d[base]
                 grown = True
+    inline = {g.name for g in font if g.unicode in rows and any(c.baseGlyph in d for c in g.components)}
+    for name in inline:
+        g, gained = font[name], 0
+        for c in sorted(g.components, key=lambda c: c.transformation[4]):
+            xx, xy, yx, yy, dx, dy = c.transformation
+            c.transformation = (xx, xy, yx, yy, dx + gained, dy)
+            gained += sum(d.get(c.baseGlyph, (0, 0)))
+        g.width += gained
     for name, (dl, dr) in d.items():
+        if name in inline:
+            continue
         g = font[name]
         for c in g.contours:
             for p in c.points:
@@ -125,13 +140,16 @@ def sidebearings(font, deltas):
         g.width += dl + dr
     # glyphs that use one elsewhere (ʼ as Ľ's caron, in ŉ) keep their ink
     for g in font:
-        if g.name in d:
+        if g.name in d or g.name in inline:
             continue
+        # Ή Ἰ: the sign before the letter keeps its place, the right side is the letter's
+        if rows and g.unicode and is_greek(chr(g.unicode)) and unicodedata.category(chr(g.unicode)) in ("Lu", "Lt"):
+            g.width += sum(d[c.baseGlyph][1] for c in g.components if c.baseGlyph in d)
         for c in g.components:
             if d.get(c.baseGlyph, (0, 0))[0]:
                 xx, xy, yx, yy, dx, dy = c.transformation
                 c.transformation = (xx, xy, yx, yy, dx - d[c.baseGlyph][0], dy)
-    return list(d)
+    return list(d | dict.fromkeys(inline))
 
 
 def side_table(font, sides):
@@ -139,14 +157,25 @@ def side_table(font, sides):
     side: the letter itself, the Latin lowercase and ligatures whose side has
     the outline of one of a-z as far in (ł ŋ fi), or of one turned or mirrored
     (ɔ on the left as c on the right). Not the Greek, which is measured
-    against its own references. {glyph: (left, right)}; what is composed on
-    one follows in sidebearings()."""
+    against its own references. The capitals, where the table has any, by A-Z in
+    the same way, but in all three scripts (Π И as H: they stand in one line
+    with Η Н, which are made of it). {glyph: (left, right)}; what is composed
+    on one follows in sidebearings()."""
+    out = _sides_alike(font, sides, "abcdefghijklmnopqrstuvwxyz", font.info.xHeight)
+    if any(c in sides for c in CAPITALS):
+        out |= _sides_alike(font, sides, CAPITALS, font.info.capHeight)
+    return out
+
+
+def _sides_alike(font, sides, letters, top):
+    """side_table for the glyphs of one case: letters a-z or A-Z, compared up to top."""
     import numpy as np
     from italic_kerning import YS, Profiles
 
     prof = Profiles(font)
-    xh = font.info.xHeight
-    rows = np.flatnonzero((YS > 0) & (YS < xh))
+    rows = np.flatnonzero((YS > 0) & (YS < top))
+    upper = letters == CAPITALS
+    cases = {"Lu", "Lt"} if upper else {"Ll"}
     named = {g.name: chr(g.unicode) for g in font if g.unicode is not None}
 
     def side(name, right):
@@ -163,8 +192,8 @@ def side_table(font, sides):
         return float(np.minimum(d, 40).mean()) if np.mean(d <= 10) > 0.7 else None
 
     bases = {n: sides.get(c, (0, 0)) for n, c in
-             [*((n, c) for n, c in named.items() if c in "abcdefghijklmnopqrstuvwxyz"),
-              ("dotlessi", "i"), ("dotlessj", "j"), ("uni0237", "j")] if n in font}
+             [*((n, c) for n, c in named.items() if c in letters),
+              *(() if upper else (("dotlessi", "i"), ("dotlessj", "j"), ("uni0237", "j")))] if n in font}
     known = {(n, r): side(n, r) for n in bases for r in (False, True)}
     # as they stand, then turned (upside down) and mirrored
     ways = [[(v, r, bases[n][r]) for (n, r), v in known.items()],
@@ -174,17 +203,18 @@ def side_table(font, sides):
     latin = {c.baseGlyph for g in font for c in g.components if len(g.components) == 1
              and "LATIN" in unicodedata.name(named.get(g.name, "\0"), "")}
     out = {n: v for n, v in bases.items() if v != (0, 0)}
-    out.update({n: sides[c] for n, c in named.items() if c in sides})  # (æ œ, by hand)
+    out.update({n: sides[c] for n, c in named.items()
+                if c in sides and unicodedata.category(c) in cases})  # (æ œ, by hand)
     for g in font:
         stem, _, suffix = g.name.partition(".")
         first = named.get(g.name) or named.get(stem.split("_")[0]) or ""
         if (suffix.split(".")[0] in ("sc", "c2sc") or g.name in bases or g.name in out or not first
-                or unicodedata.category(first) != "Ll" or not g.width):
+                or unicodedata.category(first) not in cases or not g.width):
             continue
-        if is_greek(first):
+        if is_greek(first) and not upper:
             out[g.name] = (0, 0)  # (ο made of o keeps its own)
             continue
-        if not g.contours or not ("LATIN" in unicodedata.name(first, "") or g.name in latin or suffix.startswith("locl")):
+        if not g.contours or not (upper or "LATIN" in unicodedata.name(first, "") or g.name in latin or suffix.startswith("locl")):
             continue
         mine = [side(g.name, right) for right in (False, True)]
         d = []
@@ -205,7 +235,7 @@ def side_table(font, sides):
 def sides_on(font, sides, target=None):
     """The style's LOWER_SIDES given to the letters, recorded in the lib.
     target: the style's UFO as saved, under --only: the partial font lacks
-    letters to compare with, so all but a-z get what the whole run gave them."""
+    letters to compare with, so all but the table's own get what the whole run gave them."""
     before = {g.name: g.width for g in font}
     table = side_table(font, sides)
     if target:
@@ -213,7 +243,7 @@ def sides_on(font, sides, target=None):
         whole = saved.lib.get(SIDES_KEY, {})
         table = {n: v for n, v in table.items() if n not in saved or any(chr(u) in sides for u in saved[n].unicodes)} | {
             n: tuple(v) for n, v in whole.items() if n in font and not any(chr(u) in sides for u in saved[n].unicodes)}
-    names = sidebearings(font, table)
+    names = sidebearings(font, table, ROWS)
     font.lib[SIDES_KEY] = {n: list(table[n]) for n in sorted(names) if n in table}
     return [n for n in names if font[n].width != before[n]]
 
@@ -224,14 +254,14 @@ def sides_off(font):
     Returns what was taken off, for sides_again()."""
     done = font.lib.pop(SIDES_KEY, None)
     if done:
-        sidebearings(font, {n: (-a, -b) for n, (a, b) in done.items() if n in font})
+        sidebearings(font, {n: (-a, -b) for n, (a, b) in done.items() if n in font}, ROWS)
     return done
 
 
 def sides_again(font, done):
     """What sides_off() took off, put back."""
     if done:
-        sidebearings(font, {n: (a, b) for n, (a, b) in done.items() if n in font})
+        sidebearings(font, {n: (a, b) for n, (a, b) in done.items() if n in font}, ROWS)
         font.lib[SIDES_KEY] = done
 
 

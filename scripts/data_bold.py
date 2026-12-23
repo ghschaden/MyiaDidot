@@ -756,6 +756,20 @@ BOLD_SIDEBEARINGS = {"u1DF0C": (90, 0),  # 𝼌: room for its round loop (2026-1
                      "N": (37, 45), "n.sc": (39, 40)}
 # Pair-level corrections measured after the Bold's global kerning scale.
 BOLD_KERNING = {
+    # after the capitals' new sides (2026-12-23): back inside the references' range, by the
+    # share, sign_pairs.py (beside a hyphen) and greek_pairs.py (Cyrillic)
+    ("public.kern1.A", "public.kern2.T"): -142, ("public.kern1.T", "public.kern2.A"): -102,
+    ("public.kern1.B", "public.kern2.AE"): -127, ("public.kern1.D", "public.kern2.AE"): -180,
+    ("public.kern1.O", "public.kern2.AE"): -196, ("public.kern1.W", "public.kern2.AE"): -347,
+    ("public.kern1.W", "public.kern2.comma"): -160, ("public.kern1.Y", "public.kern2.J"): -112,
+    ("public.kern1.B", "public.kern2.A"): -80, ("public.kern1.S", "public.kern2.V"): -75,
+    ("public.kern1.S", "public.kern2.Y"): -107, ("public.kern1.V", "public.kern2.v"): -80,
+    ("public.kern1.V", "public.kern2.agrave"): -107, ("two", "public.kern2.comma"): -63,
+    ("public.kern1.uni0413", "public.kern2.hyphen"): -25, ("public.kern1.Gamma", "public.kern2.hyphen"): -20,
+    ("public.kern1.A", "public.kern2.hyphen"): -33, ("public.kern1.uni041A", "public.kern2.hyphen"): -39,
+    ("public.kern1.hyphen", "public.kern2.uni0416"): -39, ("public.kern1.hyphen", "public.kern2.uni0424"): -31,
+    ("public.kern1.uni042A", "public.kern2.hyphen"): -33,
+    ("public.kern1.hyphen", "public.kern2.Deltagreek"): -29, ("uni0427", "public.kern2.uni043B"): 12,
     # after the lowercase's new sides (BOLD_LOWER_SIDES, 2026-12-23): back inside the
     # references' range, by the share (Latin) and greek_pairs.py (Greek, Cyrillic)
     ("public.kern1.x", "public.kern2.c"): -79, ("uni028B", "public.kern2.c"): -54,
@@ -765,7 +779,7 @@ BOLD_KERNING = {
     ("public.kern1.mugreek", "public.kern2.alphatonos"): 10,
     # capitals beside a hyphen (2026-12-23): just inside the references' range (sign_pairs.py)
     **beside_hyphen({
-        "-E": -35, "-M": 22, "-Z": -29, "G-": 25, "U-": 32, "З-": 28, "П-": 21, "Ґ-": -35,
+        "-E": -35, "-M": 22, "-Z": -29, "G-": 25, "U-": 32, "З-": 28, "Ґ-": -66,
     }),
     # ƴ: its hook sets its right side; the diagonal under it stood far
     # from a, o, e (kerned until the hook comes near a's terminal)
@@ -836,4 +850,11 @@ BOLD_LOWER_SIDES = {
     "v": (7, 5), "w": (5, 4), "æ": (22, 12), "œ": (20, 12), "ð": (20, 7), "ŧ": (-11, 28),
     "ę": (20, 12),
     "ỽ": (7, 5),
+    # the capitals (the designer, 2026-12-23, form B of
+    # proofs/2026-12/capitals-sides-trial-2026-12-23.pdf): the straight ones stood looser
+    # than in any reference, the rounds in range
+    **{c: (-28, 0) for c in "BDEFKLPR"}, "H": (-28, -28), "I": (-28, -28), "M": (5, -28),
+    "N": (-20, 0), "S": (-40, -20), "T": (-28, -20), "U": (0, 10), "Z": (-28, -10),
+    # right sides U's only by chance: already as near as H's new one
+    **{c: (-28, 0) for c in "ШЏǶ"}, "Ŋ": (0, -6),
 }

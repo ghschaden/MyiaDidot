@@ -1476,4 +1476,9 @@ LOWER_SIDES = {
     "v": (8, 24), "w": (5, 12), "æ": (20, 17), "œ": (20, 17), "ð": (20, 7), "ŧ": (-18, 0),
     "ę": (20, 17),
     "ỽ": (8, 24),
+    # the capitals (the designer, 2026-12-23, form A of
+    # proofs/2026-12/capitals-sides-trial-2026-12-23.pdf): the straight ones stood looser
+    # than in any reference, the rounds in range
+    **{c: (-14, 0) for c in "BDEFKLPR"}, "H": (-14, -14), "I": (-14, -14), "M": (-14, -14),
+    "N": (-14, 0), "S": (-20, -10), "T": (-14, -10), "U": (-8, -2), "Z": (-14, -5),
 }
