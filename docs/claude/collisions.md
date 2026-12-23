@@ -47,8 +47,10 @@ Pairs swept, left glyph then right:
 3. `OPENERS × (LETTERS ∪ FIGURES)`
 4. the case forms, as `case` sets them in capitals: `CAPITALS × c.case`
    for each closer `c` that has a `.case` glyph, and `o.case × CAPITALS`
-   for each opener; small caps are not set with case forms.
-5. `OPENERS × CLOSERS` is not swept (`()` is nobody's text), nor marks,
+   for each opener; small caps are not set with case forms;
+5. the small-cap signs (`( .sc`, `? .sc` ...) beside the small caps, their
+   figures and the capitals (2026-12-23).
+6. `OPENERS × CLOSERS` is not swept (`()` is nobody's text), nor marks,
    nor glyphs without an advance.
 
 A triple such as `(f)` is its two pairs. About 1500 × 30 pairs a style;

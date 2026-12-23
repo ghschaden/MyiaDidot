@@ -450,6 +450,65 @@
 			<key>uni0191</key>
 			<integer>156</integer>
 		</dict>
+		<key>braceleft.sc</key>
+		<dict>
+			<key>florin.sc</key>
+			<integer>200</integer>
+			<key>icircumflex.sc</key>
+			<integer>10</integer>
+			<key>idieresis.sc</key>
+			<integer>44</integer>
+			<key>iotadieresis.sc</key>
+			<integer>44</integer>
+			<key>itilde.sc</key>
+			<integer>108</integer>
+			<key>uni0191</key>
+			<integer>146</integer>
+			<key>uni019D</key>
+			<integer>16</integer>
+			<key>uni01AC</key>
+			<integer>68</integer>
+			<key>uni020B.sc</key>
+			<integer>68</integer>
+			<key>uni0253.sc</key>
+			<integer>192</integer>
+			<key>uni0257.sc</key>
+			<integer>192</integer>
+			<key>uni0434.sc</key>
+			<integer>2</integer>
+			<key>uni0457.sc</key>
+			<integer>44</integer>
+			<key>uni1E2F.sc</key>
+			<integer>44</integer>
+			<key>uni1F0B</key>
+			<integer>126</integer>
+			<key>uni1F0D</key>
+			<integer>36</integer>
+			<key>uni1F1B</key>
+			<integer>126</integer>
+			<key>uni1F1D</key>
+			<integer>36</integer>
+			<key>uni1F2B</key>
+			<integer>126</integer>
+			<key>uni1F2D</key>
+			<integer>36</integer>
+			<key>uni1F3B</key>
+			<integer>126</integer>
+			<key>uni1F3D</key>
+			<integer>36</integer>
+			<key>uni1F4B</key>
+			<integer>126</integer>
+			<key>uni1F4D</key>
+			<integer>36</integer>
+			<key>uni1F5B</key>
+			<integer>126</integer>
+			<key>uni1F5D</key>
+			<integer>36</integer>
+			<key>uni1F6B</key>
+			<integer>126</integer>
+			<key>uni1F6D</key>
+			<integer>36</integer>
+		</dict>
 		<key>bracketleft</key>
 		<dict>
 			<key>florin</key>
@@ -560,6 +619,63 @@
 			<key>uni0191</key>
 			<integer>154</integer>
 		</dict>
+		<key>bracketleft.sc</key>
+		<dict>
+			<key>florin.sc</key>
+			<integer>198</integer>
+			<key>icircumflex.sc</key>
+			<integer>14</integer>
+			<key>idieresis.sc</key>
+			<integer>30</integer>
+			<key>iotadieresis.sc</key>
+			<integer>30</integer>
+			<key>itilde.sc</key>
+			<integer>106</integer>
+			<key>uni0191</key>
+			<integer>136</integer>
+			<key>uni019D</key>
+			<integer>14</integer>
+			<key>uni01AC</key>
+			<integer>66</integer>
+			<key>uni020B.sc</key>
+			<integer>64</integer>
+			<key>uni0253.sc</key>
+			<integer>84</integer>
+			<key>uni0257.sc</key>
+			<integer>84</integer>
+			<key>uni0457.sc</key>
+			<integer>30</integer>
+			<key>uni1E2F.sc</key>
+			<integer>30</integer>
+			<key>uni1F0B</key>
+			<integer>122</integer>
+			<key>uni1F0D</key>
+			<integer>30</integer>
+			<key>uni1F1B</key>
+			<integer>122</integer>
+			<key>uni1F1D</key>
+			<integer>30</integer>
+			<key>uni1F2B</key>
+			<integer>122</integer>
+			<key>uni1F2D</key>
+			<integer>30</integer>
+			<key>uni1F3B</key>
+			<integer>122</integer>
+			<key>uni1F3D</key>
+			<integer>30</integer>
+			<key>uni1F4B</key>
+			<integer>122</integer>
+			<key>uni1F4D</key>
+			<integer>30</integer>
+			<key>uni1F5B</key>
+			<integer>122</integer>
+			<key>uni1F5D</key>
+			<integer>30</integer>
+			<key>uni1F6B</key>
+			<integer>122</integer>
+			<key>uni1F6D</key>
+			<integer>30</integer>
+		</dict>
 		<key>chi</key>
 		<dict>
 			<key>Psi</key>
@@ -657,6 +773,13 @@
 			<integer>32</integer>
 			<key>uni1F6B</key>
 			<integer>26</integer>
+		</dict>
+		<key>exclamdown.sc</key>
+		<dict>
+			<key>uni0253.sc</key>
+			<integer>240</integer>
+			<key>uni0257.sc</key>
+			<integer>240</integer>
 		</dict>
 		<key>f</key>
 		<dict>
@@ -771,6 +894,15 @@
 			<key>two</key>
 			<integer>-45</integer>
 		</dict>
+		<key>five.sc</key>
+		<dict>
+			<key>one.sc</key>
+			<integer>-47</integer>
+			<key>seven.sc</key>
+			<integer>-44</integer>
+			<key>two.sc</key>
+			<integer>-33</integer>
+		</dict>
 		<key>florin</key>
 		<dict>
 			<key>braceright</key>
@@ -830,6 +962,10 @@
 		</dict>
 		<key>icircumflex.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>44</integer>
+			<key>bracketright.sc</key>
+			<integer>46</integer>
 			<key>eightsuperior</key>
 			<integer>82</integer>
 			<key>exclam</key>
@@ -840,6 +976,8 @@
 			<integer>108</integer>
 			<key>ordmasculine</key>
 			<integer>30</integer>
+			<key>parenright.sc</key>
+			<integer>28</integer>
 			<key>question</key>
 			<integer>40</integer>
 			<key>quotedblleft</key>
@@ -857,6 +995,8 @@
 		</dict>
 		<key>idieresis.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>14</integer>
 			<key>eightsuperior</key>
 			<integer>44</integer>
 			<key>ninesuperior</key>
@@ -907,6 +1047,8 @@
 		</dict>
 		<key>iotadieresis.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>14</integer>
 			<key>eightsuperior</key>
 			<integer>44</integer>
 			<key>ninesuperior</key>
@@ -967,6 +1109,10 @@
 		</dict>
 		<key>jcircumflex.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>34</integer>
+			<key>bracketright.sc</key>
+			<integer>38</integer>
 			<key>eightsuperior</key>
 			<integer>74</integer>
 			<key>exclam</key>
@@ -977,6 +1123,8 @@
 			<integer>100</integer>
 			<key>ordmasculine</key>
 			<integer>22</integer>
+			<key>parenright.sc</key>
+			<integer>18</integer>
 			<key>question</key>
 			<integer>30</integer>
 			<key>quotedblleft</key>
@@ -1284,6 +1432,51 @@
 		<dict>
 			<key>uni0191</key>
 			<integer>122</integer>
+		</dict>
+		<key>parenleft.sc</key>
+		<dict>
+			<key>florin.sc</key>
+			<integer>174</integer>
+			<key>itilde.sc</key>
+			<integer>84</integer>
+			<key>uni0191</key>
+			<integer>102</integer>
+			<key>uni01AC</key>
+			<integer>42</integer>
+			<key>uni020B.sc</key>
+			<integer>34</integer>
+			<key>uni0253.sc</key>
+			<integer>144</integer>
+			<key>uni0257.sc</key>
+			<integer>144</integer>
+			<key>uni1F0B</key>
+			<integer>100</integer>
+			<key>uni1F0D</key>
+			<integer>8</integer>
+			<key>uni1F1B</key>
+			<integer>100</integer>
+			<key>uni1F1D</key>
+			<integer>8</integer>
+			<key>uni1F2B</key>
+			<integer>100</integer>
+			<key>uni1F2D</key>
+			<integer>8</integer>
+			<key>uni1F3B</key>
+			<integer>100</integer>
+			<key>uni1F3D</key>
+			<integer>8</integer>
+			<key>uni1F4B</key>
+			<integer>100</integer>
+			<key>uni1F4D</key>
+			<integer>8</integer>
+			<key>uni1F5B</key>
+			<integer>100</integer>
+			<key>uni1F5D</key>
+			<integer>8</integer>
+			<key>uni1F6B</key>
+			<integer>100</integer>
+			<key>uni1F6D</key>
+			<integer>8</integer>
 		</dict>
 		<key>periodcentered</key>
 		<dict>
@@ -4315,6 +4508,13 @@
 			<key>uni1D8B</key>
 			<integer>26</integer>
 		</dict>
+		<key>questiondown.sc</key>
+		<dict>
+			<key>uni0253.sc</key>
+			<integer>82</integer>
+			<key>uni0257.sc</key>
+			<integer>82</integer>
+		</dict>
 		<key>quotedblbase</key>
 		<dict>
 			<key>florin.sc</key>
@@ -4413,6 +4613,15 @@
 			<key>three</key>
 			<integer>-40</integer>
 		</dict>
+		<key>seven.sc</key>
+		<dict>
+			<key>one.sc</key>
+			<integer>-36</integer>
+			<key>public.kern2.comma</key>
+			<integer>-51</integer>
+			<key>three.sc</key>
+			<integer>-29</integer>
+		</dict>
 		<key>t</key>
 		<dict>
 			<key>f</key>
@@ -4424,6 +4633,11 @@
 		<dict>
 			<key>public.kern2.comma</key>
 			<integer>-35</integer>
+		</dict>
+		<key>two.sc</key>
+		<dict>
+			<key>public.kern2.comma</key>
+			<integer>-25</integer>
 		</dict>
 		<key>u1D459</key>
 		<dict>
@@ -4608,6 +4822,8 @@
 		<dict>
 			<key>H</key>
 			<integer>20</integer>
+			<key>exclam.sc</key>
+			<integer>44</integer>
 			<key>l</key>
 			<integer>64</integer>
 		</dict>
@@ -4635,6 +4851,15 @@
 		<dict>
 			<key>uni0209</key>
 			<integer>104</integer>
+		</dict>
+		<key>uni01A6</key>
+		<dict>
+			<key>braceright.sc</key>
+			<integer>68</integer>
+			<key>bracketright.sc</key>
+			<integer>64</integer>
+			<key>parenright.sc</key>
+			<integer>32</integer>
 		</dict>
 		<key>uni01A9</key>
 		<dict>
@@ -4672,6 +4897,10 @@
 		</dict>
 		<key>uni01B0.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>6</integer>
+			<key>bracketright.sc</key>
+			<integer>4</integer>
 			<key>eightsuperior</key>
 			<integer>18</integer>
 			<key>ninesuperior</key>
@@ -4805,12 +5034,18 @@
 		</dict>
 		<key>uni020B.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>40</integer>
+			<key>bracketright.sc</key>
+			<integer>38</integer>
 			<key>eightsuperior</key>
 			<integer>46</integer>
 			<key>fivesuperior</key>
 			<integer>4</integer>
 			<key>ninesuperior</key>
 			<integer>70</integer>
+			<key>parenright.sc</key>
+			<integer>8</integer>
 			<key>sevensuperior</key>
 			<integer>24</integer>
 			<key>sixsuperior</key>
@@ -4874,14 +5109,20 @@
 		<dict>
 			<key>braceright.case</key>
 			<integer>72</integer>
+			<key>braceright.sc</key>
+			<integer>104</integer>
 			<key>bracketright.case</key>
 			<integer>68</integer>
+			<key>bracketright.sc</key>
+			<integer>98</integer>
 			<key>ibreve</key>
 			<integer>54</integer>
 			<key>napostrophe</key>
 			<integer>2</integer>
 			<key>parenright.case</key>
 			<integer>26</integer>
+			<key>parenright.sc</key>
+			<integer>76</integer>
 			<key>uni019B</key>
 			<integer>52</integer>
 			<key>uni01D0</key>
@@ -4896,6 +5137,15 @@
 			<integer>4</integer>
 			<key>uni1E97</key>
 			<integer>50</integer>
+		</dict>
+		<key>uni024B.sc</key>
+		<dict>
+			<key>braceright.sc</key>
+			<integer>104</integer>
+			<key>bracketright.sc</key>
+			<integer>98</integer>
+			<key>parenright.sc</key>
+			<integer>76</integer>
 		</dict>
 		<key>uni024E</key>
 		<dict>
@@ -6054,6 +6304,8 @@
 		</dict>
 		<key>uni0457.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>14</integer>
 			<key>eightsuperior</key>
 			<integer>44</integer>
 			<key>ninesuperior</key>
@@ -6483,6 +6735,13 @@
 			<key>uni0209</key>
 			<integer>104</integer>
 		</dict>
+		<key>uni1E2D.sc</key>
+		<dict>
+			<key>braceright.sc</key>
+			<integer>22</integer>
+			<key>bracketright.sc</key>
+			<integer>18</integer>
+		</dict>
 		<key>uni1E2E</key>
 		<dict>
 			<key>uni0209</key>
@@ -6492,6 +6751,8 @@
 		</dict>
 		<key>uni1E2F.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>14</integer>
 			<key>eightsuperior</key>
 			<integer>44</integer>
 			<key>ninesuperior</key>
@@ -7107,6 +7368,10 @@
 		</dict>
 		<key>uni1EE9.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>6</integer>
+			<key>bracketright.sc</key>
+			<integer>4</integer>
 			<key>eightsuperior</key>
 			<integer>18</integer>
 			<key>ninesuperior</key>
@@ -7129,6 +7394,10 @@
 		</dict>
 		<key>uni1EEB.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>6</integer>
+			<key>bracketright.sc</key>
+			<integer>4</integer>
 			<key>eightsuperior</key>
 			<integer>18</integer>
 			<key>ninesuperior</key>
@@ -7151,6 +7420,10 @@
 		</dict>
 		<key>uni1EED.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>6</integer>
+			<key>bracketright.sc</key>
+			<integer>4</integer>
 			<key>eightsuperior</key>
 			<integer>18</integer>
 			<key>ninesuperior</key>
@@ -7173,6 +7446,10 @@
 		</dict>
 		<key>uni1EEF.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>6</integer>
+			<key>bracketright.sc</key>
+			<integer>4</integer>
 			<key>eightsuperior</key>
 			<integer>18</integer>
 			<key>ninesuperior</key>
@@ -7195,6 +7472,10 @@
 		</dict>
 		<key>uni1EF1.sc</key>
 		<dict>
+			<key>braceright.sc</key>
+			<integer>6</integer>
+			<key>bracketright.sc</key>
+			<integer>4</integer>
 			<key>eightsuperior</key>
 			<integer>18</integer>
 			<key>ninesuperior</key>

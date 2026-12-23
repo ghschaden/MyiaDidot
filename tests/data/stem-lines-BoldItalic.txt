@@ -27,7 +27,11 @@ bend eng 841,647 # 4.6
 bend eta 280,600 # 10.9
 bend exclam 352,697 # 53.5
 bend exclam 521,668 # 44.1
+bend exclam.sc 255,505 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 26.6
+bend exclam.sc 404,483 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 19
 bend exclamdown 221,197 # 49.6
+bend exclamdown.sc 300,557 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 19
+bend exclamdown.sc 449,535 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 26.6
 bend f_f_h 1855,648 # 6
 bend f_f_h 1934,213 # 4.2
 bend f_f_h 2061,498 # 4.4
@@ -344,6 +348,8 @@ bend w 906,211 # 11.3
 bend y 327,607 # 9.5
 knee aogonek.sc 657,94 # BI small caps gain 0.8 (TODO 3a): 3.1
 knee eth.sc 90,96 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 2.7
+knee four.sc 535,82 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 17.1
+knee four.sc 536,87 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 14.6
 knee n.sc 379,150 # BI small caps gain 0.8 (TODO 3a): 2
 knee n.sc 989,876 # BI small caps gain 0.8 (TODO 3a): 5.6
 knee n.sc 992,886 # BI small caps gain 0.8 (TODO 3a): 13.3
@@ -444,6 +450,7 @@ offset f_t 1009,799 # 10
 offset f_t 756,799 # 10.5
 offset four 475,396 # 2.9
 offset four 778,396 # 7.6
+offset four.sc 340,286 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 10.2
 offset fouroldstyle 708,-4 # 10.1
 offset hbar 145,1164 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 7
 offset hbar.sc 1294,798 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 5.4

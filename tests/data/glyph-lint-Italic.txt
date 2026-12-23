@@ -1,6 +1,7 @@
 # Known glyph_lint.py findings (glyph kind count); fixing one = deleting its line.
 f_f_t stub 1                     # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 1197,101
 f_t stub 1                       # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 702,101
+five.sc step 1                   # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 350,593 2.2 units
 longs_longs_t stub 1             # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 1197,101
 longs_t stub 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 702,101
 u1078F stub 1                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 514,949
@@ -52,7 +53,7 @@ uni1DB5 stub 2                   # candidate phase 11 palatal hooks (2026-12-18)
 uni1DBB stub 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-lint-2026-12-15.pdf): 2026-11-27: a curve under 16 units between two corners (degenerate.py stub; found when the zero segments were mended), listed to be sorted: drawn serif corner or crumb: 544,957
 uni1DBC stub 2                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 649,435 ; 456,659
 uni1DBD stub 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 544
-uni1EFF stub 1                   # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 344,661 
+uni1EFF stub 1                   # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 344,661
 uni2098 notch 1                  # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 101,-150 31 px
 uni209C stub 1                   # designed phase 11 subscripts (27, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-subscripts-2026-12-17.pdf): -52,-518
 uni2C6C stub 1                   # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s

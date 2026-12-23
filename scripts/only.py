@@ -144,6 +144,12 @@ def _name_edges(font, edges):
         if name.endswith(".sc") and "." not in name[:-3]:
             for other in smcp_partners(name[:-3], names):
                 edges[name].add(other)
+    # the small signs (smallcaps.build_signs): O to o.sc, ¿ ¡ from the small ? !
+    for name in smallcaps.SIGNS:
+        if f"{name}.sc" in names:
+            turned = smallcaps.TURNED.get(name)
+            reads_ = (name, f"{turned}.sc", "h.sc") if turned else (name, "O", "o.sc")
+            edges[f"{name}.sc"].update(n for n in reads_ if n in names)
     # a mark is placed by the anchor rule in the variant its base wants (.cap
     # over a capital, .i over i ...): it reads them all
     cats = font.lib.get("public.openTypeCategories", {})

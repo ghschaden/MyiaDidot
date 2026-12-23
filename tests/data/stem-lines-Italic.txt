@@ -15,8 +15,12 @@ bend eng 915,500 # 16.9
 bend eta 301,601 # 14.6
 bend exclam 328,700 # 26.8
 bend exclam 444,671 # 15.5
+bend exclam.sc 241,508 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 23.2
+bend exclam.sc 341,486 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 13.8
 bend exclamdown 194,194 # 20.7
 bend exclamdown 309,165 # 23.1
+bend exclamdown.sc 252,554 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 13.8
+bend exclamdown.sc 352,532 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 23.2
 bend f 4,-33 # 6.9
 bend f_b 6,-33 # 12
 bend f_f_b 501,-33 # 13.4
@@ -267,6 +271,7 @@ bend uogonek 847,260 # 14.6
 knee a.sc 643,81 # 4.3
 knee aogonek.sc 643,87 # 2.9
 knee bracketright 552,1301 # 15.2
+knee bracketright.sc 431,1080 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 15.2
 knee q 448,-364 # 7.2
 knee s_p 662,-381 # 9
 knee u10784 211,709 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 5.8
@@ -395,6 +400,8 @@ offset f_t 725,806 # 9.2
 offset f_t 892,806 # 8.9
 offset florin.sc 438,486 # 2.7
 offset four 732,403 # 2.2
+offset four.sc 380,291 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 6.7
+offset four.sc 547,291 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 6.5
 offset foursuperior 470,861 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 2.2
 offset foursuperior 597,861 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 3.3
 offset h.sc 383,490 # 2.1

@@ -18,12 +18,15 @@ asterisk extremes 4              # 2026-12-11 Bold Italic pre-spacing Batch A (p
 b extremes 1                     # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 2.0x at
 b.sc extremes 1                  # BI small caps gain 0.8 (TODO 3a): 1.8x at 865,795 r 547|998
 betasymbolgreek extremes 1       # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 554,775 r 992|581
+braceleft.sc extremes 1          # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 3.3x at 340,-24 r 83|273
+braceright.sc extremes 1         # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 2.9x at 469,1046 r 97|279
 c extremes 1                     # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.4x at 664,787 r 76|32
 c_t extremes 1                   # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 2.4x at 664,787 r 78|32
 caroncommaaccent extremes 1      # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 196,1379 r 137|85
 cedilla extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 10.1x at 279,-430 r 684|68
 dollar extremes 3                # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
 e extremes 1                     # ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 2.6x at 636,829
+eight.sc extremes 2              # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 2.1x at 203,702 r 170|349 ; 1.6x at 762,268 r 173|273
 eng extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.2x at 426,-397 r 52|16
 eth extremes 2                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 13.9x at 986,731 r 8580|617 ; 2.0x at 681,707 r 292|577
 exclamdown extremes 1            # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
@@ -82,19 +85,24 @@ pi extremes 1                    # 2026-12-11 Bold Italic Greek and Cyrillic red
 pisymbolgreek extremes 2         # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 14.1x at 1128,570 r 4177|297 ; 2.9x at 380,939 r 557|193
 q.sc extremes 1                  # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 question extremes 2              # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.3x at 1094,1034 r 573|171 ; 1.8x at 289,490 r 217|122
+question.sc extremes 2           # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 3.2x at 820,748 r 386|120 ; 1.6x at 194,755 r 96|154
 questiondown extremes 2          # baseline: 1.9x at 823,374 r 213|114 ; 1.6x at 845,-158 r 128|205
+questiondown.sc extremes 2       # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 3.2x at 150,292 r 386|120 ; 1.6x at 776,285 r 96|154
 registered extremes 1            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.4x at 1291,914 r 328|138
 rho extremes 1                   # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 s extremes 1                     # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 1.9x at 389,698 r 176|341
 section extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 9.6x at 843,-10 r 3456|359 ; 3.8x at 984,1128 r 6|24 ; 2.0x at 306,-99 r 9|18
 seven extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.4x at 528,1187 r 115|34
+seven.sc extremes 1              # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 8.8x at 670,747 r 26|227
 sevensuperior extremes 1         # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 1.9x at 428,636 r 377|195
 t_h extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.9x at 1345,820 r 39|191
 theta extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 10.8x at 797,1200 r 388|36
 thetasymbolgreek extremes 1      # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 750,1392 r 293|165
 thorn.sc extremes 1              # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 three extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 1195,1035 r 469|223
+three.sc extremes 3              # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 6.3x at 412,827 r 18|115 ; 2.3x at 894,749 r 307|132 ; 1.8x at 794,308 r 152|280
 two extremes 4                   # 2026-12-11 Bold Italic figures, punctuation, and f-ligatures redrawn onto clean nodes; exclam/exclamdown gap 100 + dot shift 20; longs_* cut=920 (proofs/2026-12/bi-core-figs-2026-12-11.pdf, -punc-flig
+two.sc extremes 2                # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 1.9x at 885,729 r 435|226 ; 1.6x at 539,1021 r 421|684
 twooldstyle extremes 1           # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 914,650 r 271|151
 u10784 extremes 1                # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.5x at 548,797 r 217|968
 u10785 extremes 2                # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.1x at 205,804 r 189|400 ; 2.0x at 622,1522 r 316|160

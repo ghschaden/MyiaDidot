@@ -30,7 +30,9 @@ Moved from CLAUDE.md (its ground rules apply).
 - Carets inside ligatures: `draft_ligatures.carets`, last on the Regular and in
   `style_write.write`, for a ligature that has none.
 - Small caps: `scripts/smallcaps.py UFO` rebuilds aliases, accented small
-  caps, specials, scaled kerning and the generated smcp/c2sc block in
+  caps, specials, the small signs (`SIGNS`: & ? ! ¿ ¡, brackets, lining
+  figures; the quotes stay full size; their lookup stands after the figure
+  forms so onum, tnum, frac win), scaled kerning and the generated smcp/c2sc block in
   features.fea (between BEGIN/END markers; never hand-edit it). It never
   overwrites outlines. Drafts from `smallcaps_draft.py` carry lib key
   `org.myiadidot.smallcapDraft`; clear it once a glyph is reviewed. Other

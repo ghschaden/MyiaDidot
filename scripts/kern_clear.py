@@ -144,9 +144,9 @@ def sets(font):
     figures, lining = [], []
     for g in font:
         base, *suffixes = g.name.split(".")
-        if base in LINING_FIGURES + oldstyle and set(suffixes) <= FIGURE_SUFFIXES:
+        if base in LINING_FIGURES + oldstyle and set(suffixes) <= FIGURE_SUFFIXES | {"sc"}:
             figures.append(g.name)
-            if base in LINING_FIGURES:
+            if base in LINING_FIGURES and "sc" not in suffixes:
                 lining.append(g.name)
 
     def first_char(name):
@@ -209,7 +209,8 @@ def sets(font):
 def sign_entries(font):
     """The glyph pairs of a sign and a letter or figure: every opening sign
     before one, every closing sign and superior after one, and the case forms
-    beside the capitals (reviewed 2026-11-13). Each glyph pair its own entry,
+    beside the capitals (reviewed 2026-11-13), the small-cap signs beside
+    the small caps, their figures and the capitals. Each glyph pair its own entry,
     so that one member's overhang does not loosen its group."""
     s = sets(font)
     words = s["LETTERS"] + s["FIGURES"]
@@ -217,6 +218,10 @@ def sign_entries(font):
     out += [(a, c) for a in words for c in s["CLOSERS"] + s["SUPERIORS"]]
     out += [(o + ".case", b) for o in s["OPENERS"] if o + ".case" in font for b in s["CAPITALS"]]
     out += [(a, c + ".case") for c in s["CLOSERS"] if c + ".case" in font for a in s["CAPITALS"]]
+    small = [n for n in words if n.partition(".")[2].split(".")[-1] == "sc"]
+    small += [n for n in s["CAPITALS"] if n in s["LETTERS"]]
+    out += [(o + ".sc", b) for o in s["OPENERS"] if o + ".sc" in font for b in small]
+    out += [(a, c + ".sc") for a in small for c in s["CLOSERS"] if c + ".sc" in font]
     return list(dict.fromkeys(out))
 
 
@@ -352,7 +357,7 @@ def clearance(left, right):
     letter, MARK_CLEAR for ! ? after one, CLOSE_CLEAR for the other
     closing signs, SUPERIOR_CLEAR for a superior figure), else CLEAR. left and right are glyph names or kerning
     keys; “ ‘ open before a letter and close after one."""
-    a, b = (n.removesuffix(".case") for n in (left, right))
+    a, b = (n.removesuffix(".case").removesuffix(".sc") for n in (left, right))
     if not SIGN_NAMES:
         SIGN_NAMES.update(sign_names())
     if a in SIGN_NAMES["open"]:

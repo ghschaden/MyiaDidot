@@ -26,6 +26,30 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-23 Small-cap figures, & ? ! ¿ ¡ and brackets (all four styles)
+  - smcp and c2sc now set the lining figures (and the slashed zero), & ? ! ¿
+    ¡ and ( ) [ ] { } at the small-cap height; before, they stood at full
+    size among the small caps. The quotes stay as they are (the designer).
+    Approved on proofs/2026-12/smallcap-signs-2-2026-12-23.pdf. Minion,
+    Spectral and Noto Serif have small & ? ! ¿ ¡, Spectral figures at the
+    small-cap height, Noto Serif small brackets.
+  - 22 glyphs a style, made by scripts/smallcaps.py (build_signs) from each
+    style's own full-size signs: scaled by 1040/1434, the thick strokes half
+    of the way to the small caps' weight. All of the way (the first sheet)
+    closed the joints of 4 5 7 & and was darker than the small caps in the
+    bolds. The brackets are centred on the small caps; ¿ ¡ are ? ! turned,
+    on the baseline.
+  - Their lookup stands after the figure features, so onum, tnum, frac and
+    sups keep their own figures in small caps; tnum's are full height.
+  - Since the sheet: handles of very short curves shortened (the Bold's 2 5
+    6 9, a few units).
+  - Kerning: the figures' own pairs scaled, and kern_clear's for the signs
+    beside small caps, their figures and capitals. No earlier pair changed,
+    no earlier glyph.
+  - Baselines: the lookup lists; the signs' lines in the quality, lint,
+    curvature and stem lists, most of them the full-size drawing's own (the
+    taper of !, the figures' overshoot), as candidates.
+
 2026-12-23 ẞ and ß.sc lighter and wider in all four styles
   - The designer found them too heavy in every style, the small caps most;
     trial 2 of proofs/2026-12/sharp-s-lighter-trial-2026-12-23.pdf chosen.
@@ -11958,6 +11982,7 @@ From "Next: coverage (Phase 11)" (done 2026-12-22):
 
 From "First: quality (review of 2026-12-23)" (done 2026-12-23):
 
+- [x] **Small-cap signs**: `& ? ! ¿ ¡`, brackets and figures at the small-cap height in `smcp`/`c2sc`, all four styles; the quotes left at full size by the designer's decision (ChangeLog 2026-12-23).
 - [x] **`Ф` `У` (and `Ў Ӯ`, `ф.sc у.sc`), Regular and Bold**: they hung to -516 and -490; set on the baseline as the italics' and every reference's (the designer reopened the decision of 2026-10-14).
 - [x] **`ẞ` `ß.sc`**: two constructions, round-topped in the uprights and pointed in the italics; the uprights now pointed too (form B of the trial).
 - [x] **`ẞ`'s weight** (reflagged by the designer 2026-12-20, from "Optional glyph & recipe follow-ups"): lighter and wider in all four styles, with `ß.sc`.

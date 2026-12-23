@@ -7,17 +7,33 @@ S stroke 1                       # designed (judged with its family, FONTLOG 202
 Sigma stroke 1                   # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 267 against 306 (0.87, lighter)
 Xi stroke 1                      # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 151 against 306 (0.49, lighter)
 anoteleia width 1                # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
+braceleft.sc stroke 1            # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 177 against 273 (0.65, lighter)
+braceright.sc stroke 1           # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 177 against 273 (0.65, lighter)
+bracketleft.sc stroke 1          # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 197 against 273 (0.72, lighter)
+bracketright.sc stroke 1         # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 197 against 273 (0.72, lighter)
 caroncommaaccent width 1         # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.32 of the Regular's, usually 1.09
 comma width 1                    # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
 copyright wobble 1               # designed 2026-12-08 approved (the designer); 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 0: 1126,1163 106 degrees; 1071,421 3 degrees; 1129,323 105 degrees
 delta stroke 1                   # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 202 against 261 (0.77, lighter)
 delta.sc stroke 1                # designed (as the Regular's line) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: sc 221 against 273 (0.81, lighter)
 eight stroke 1                   # designed (judged with its family, FONTLOG 2026-12-08) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 250 against 306 (0.82, lighter)
+eight.sc stroke 1                # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 200 against 273 (0.73, lighter)
+eight.sc zone 2                  # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): bottom -13 from 1; top +13 from 1039
 eightoldstyle stroke 1           # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 224 against 261 (0.86, lighter)
 eng.sc wobble 1                  # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 2 against 0: 751,-238 7 degrees; 740,-262 19 degrees
 epsilon stroke 1                 # designed (judged with its family, FONTLOG 2026-12-08) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 176 against 261 (0.67, lighter)
 estimated smooth 2               # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 152,743 2.3 degrees; 1673,743 2.3 degrees
+exclam.sc stroke 1               # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 151 against 273 (0.55, lighter)
+exclam.sc width 1                # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 1.19 of the Regular's, usually 1.08
+exclam.sc zone 1                 # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): top -25 from 1039
+exclamdown.sc stroke 1           # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 232 against 273 (0.85, lighter)
+exclamdown.sc width 1            # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 1.19 of the Regular's, usually 1.08
+exclamdown.sc zone 1             # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): bottom +25 from 1
+five.sc stroke 1                 # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 238 against 273 (0.87, lighter)
+five.sc zone 1                   # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): bottom -13 from 1
 fiveoldstyle stroke 1            # accepted Roman old-style set: modest Bold weight increase preserves figure contrast; lc 218 against 261 (0.83, lighter)
+four.sc kink 1                   # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 141,372 2.4 degrees
+four.sc stroke 1                 # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 231 against 273 (0.85, lighter)
 fraction width 1                 # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.45 of the Regular's, usually 1.09
 g stroke 1                       # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 218 against 261 (0.83, lighter)
 gamma stroke 1                   # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 185 against 261 (0.71, lighter)
@@ -43,11 +59,18 @@ ltonestaff.5 width 1             # candidate left-stem tone contours: disc joins
 m.sc step 1                      # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-27 step check added (checks.py step): a candidate to review: 1318,988 60 units aside
 m.sc zone 1                      # designed (judged with its family, FONTLOG 2026-12-08) baseline: bottom -7 from 1
 mugreek.sc zone 1                # designed (as its base m.sc) baseline: bottom -7 from 1
+nine.sc zone 2                   # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): bottom -13 from 1; top +13 from 1039
 nu stroke 1                      # designed (judged with its family, FONTLOG 2026-12-08) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: lc 222 against 261 (0.85, lighter)
 nu zone 1                        # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): bottom -24 from 0
 omicron stroke 1                 # designed (judged with its family, FONTLOG 2026-12-08) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 218 against 261 (0.83, lighter)
+one.sc stroke 1                  # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 231 against 273 (0.85, lighter)
+one.sc zone 1                    # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): top +10 from 1039
 oslash zone 2                    # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): bottom -26 from 0; top +26 from 884
 oslashacute.sc accent 1          # designed (as its base Oslashacute) Private Use code points removed (53: old-style figures, capital accents, Greek letters with marks), reached by features and components; old-style figures named one.osf in the compiled fonts (the perso
+parenleft.sc stroke 1            # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 204 against 273 (0.75, lighter)
+parenleft.sc width 1             # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 1.21 of the Regular's, usually 1.08
+parenright.sc stroke 1           # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 205 against 273 (0.75, lighter)
+parenright.sc width 1            # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 1.21 of the Regular's, usually 1.08
 period width 1                   # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
 phi stroke 1                     # designed (judged with its family, FONTLOG 2026-12-08) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 209 against 261 (0.80, lighter)
 phi zone 1                       # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): top +24 from 884
@@ -55,6 +78,12 @@ phisymbolgreek stroke 1          # designed (judged with its family, FONTLOG 202
 pi stroke 1                      # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 227 against 261 (0.87, lighter)
 psi stroke 1                     # designed (judged with its family, FONTLOG 2026-12-08) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 201 against 261 (0.77, lighter)
 psi.sc extreme 1                 # designed 2026-12-08 right arm's pocket tip redrawn (drawn), the left arm approved (the designer): 215,819 7 units past
+question.sc stroke 1             # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 117 against 273 (0.43, lighter)
+question.sc wobble 1             # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 1 against 0: 545,371 5 degrees
+question.sc zone 1               # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): top -25 from 1039
+questiondown.sc stroke 1         # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 211 against 273 (0.77, lighter)
+questiondown.sc wobble 1         # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 1 against 0: 245,669 5 degrees
+questiondown.sc zone 1           # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): bottom +25 from 1
 quoteleft width 1                # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
 quotereversed width 1            # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
 quoteright width 1               # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
@@ -64,13 +93,18 @@ s stroke 1                       # designed (judged with its family, FONTLOG 202
 s.sc stroke 1                    # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 223 against 273 (0.82, lighter)
 s.sc wobble 1                    # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 702,1015 123 degrees
 seven stroke 1                   # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 213 against 306 (0.70, lighter)
+seven.sc stroke 1                # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 159 against 273 (0.58, lighter)
+seven.sc zone 1                  # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): bottom -13 from 1
 sevenoldstyle stroke 1           # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 155 against 261 (0.59, lighter)
 sigma.sc stroke 1                # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 199 against 273 (0.73, lighter)
 sigma1 stroke 1                  # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 155 against 261 (0.60, lighter)
 sigmalunatesymbolgreek stroke 1  # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 171 against 261 (0.65, lighter)
+six.sc zone 2                    # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): bottom -13 from 1; top +13 from 1039
 tau stroke 1                     # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 158 against 261 (0.61, lighter)
 theta stroke 1                   # designed (judged with its family, FONTLOG 2026-12-08) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: lc 208 against 261 (0.80, lighter)
 thetasymbolgreek stroke 1        # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 200 against 261 (0.77, lighter)
+three.sc stroke 1                # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 228 against 273 (0.84, lighter)
+three.sc zone 2                  # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): bottom -13 from 1; top +13 from 1039
 threeoldstyle stroke 1           # accepted Roman old-style set: balanced optical Bold contrast and spacing; see docs/2026-10/roman-oldstyle-redesign-2026-10-25.md: lc 220 against 261 (0.84, lighter)
 toneseg.12 smooth 2              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 482,446 2.1 degrees; 567,336 2.6 degrees
 toneseg.15 smooth 1              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 458,1388 2.5 degrees
@@ -82,6 +116,8 @@ toneseg.51 smooth 1              # candidate tone contours (calt), ̚ spacing, c
 toneseg.54 smooth 2              # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 567,1098 2.6 degrees; 482,988 2.1 degrees
 tonestaff width 1                # candidate tone contours (calt), ̚ spacing, contour marks redrawn: 0.96 of the Regular's, usually 1.08
 two stroke 1                     # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 226 against 306 (0.74, lighter)
+two.sc stroke 1                  # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 180 against 273 (0.66, lighter)
+two.sc zone 1                    # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): top +13 from 1039
 u10781 width 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 1.35 of the Regular's, usually 1.08
 u10782 width 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 1.36 of the Regular's, usually 1.08
 u10784 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k: 47,680 64 units aside; 111,1105 64 units aside
@@ -514,4 +550,8 @@ x.sc stroke 1                    # designed (as the Regular's line) contrast-awa
 xi stroke 1                      # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 148 against 261 (0.57, lighter)
 xi.sc stroke 1                   # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 136 against 273 (0.50, lighter)
 z.sc stroke 1                    # designed (judged with its family, FONTLOG 2026-12-08) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: sc 234 against 273 (0.86, lighter)
+zero.sc stroke 1                 # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 244 against 273 (0.89, lighter)
+zero.sc zone 2                   # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): bottom -13 from 1; top +13 from 1039
+zero.zero.sc stroke 1            # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): sc 243 against 273 (0.89, lighter)
+zero.zero.sc zone 2              # candidate small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): bottom -13 from 1; top +13 from 1039
 zeta stroke 1                    # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 153 against 261 (0.59, lighter)

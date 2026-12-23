@@ -1,6 +1,7 @@
 # Known scripts/quality/curvature.py runs findings (glyph kind count); fixing one = deleting its line.
 S runs 1                         # Bold Batch 2: bold_flags (flags at 1.3x the Regular's tip) and its followers, approved 2026-12-06: +0.75 at 900,1286 r 798/286
 ae runs 1                        # 2026-12-03: derive.uncross preserves contour order, restoring Bold ae comparison against Regular: +0.75 at 347,177 r 665/332
+ampersand.sc runs 1              # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): +0.80 at 679,868 r 697/250
 caroncommaaccent runs 1          # 2026-11-27: accepted by the designer from the curvature sheets: -1.31 at 263,1323 r 9/639
 dcaron runs 1                    # 2026-11-27: accepted by the designer from the curvature sheets: -1.27 at 1219,1323 r 9/639
 eng runs 1                       # 2026-12-03: Bold self-crossing contours resolved (make_bold.uncross, proofs/2026-12/bold-uncross-2026-12-03.pdf): -0.76 at 415,-339 r 112/410
@@ -20,6 +21,7 @@ pisymbolgreek runs 1             # 2026-12-01 reweight batch 2 (scripts/reweight
 rhosymbolgreek runs 2            # ϱ built on the Bold o: its bowl is the o's, not the Regular's tilted one (2026-12-08): +1.91 at 678,563 r 1285/175 ; +1.05 at 99,223 r 2000/623
 section runs 1                   # 2026-11-27: accepted by the designer from the curvature sheets: -0.74 at 286,691 r 30/199
 tcaron runs 1                    # 2026-11-27: accepted by the designer from the curvature sheets: -1.26 at 656,1323 r 9/639
+two.sc runs 2                    # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): -0.98 at 219,698 r 58/271 ; +0.85 at 202,673 r 8/53
 u107A0 runs 1                    # Phase 11 cap modifiers, extIPA, turned k: -0.71 at 342,1160 r 46/240
 u1DF00 runs 1                    # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): -0.76 at 936,-339 r 112/410
 u1DF0F runs 1                    # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): +0.89 at 342,237 r 2000/874

@@ -73,7 +73,7 @@ each feature.
 
 | Feature | What it does |
 |---|---|
-| `smcp`, `c2sc` | Small capitals, made from lowercase and from capitals |
+| `smcp`, `c2sc` | Small capitals, made from lowercase and from capitals, with figures, `& ? ! ¿ ¡` and brackets to match |
 | `onum`, `lnum` | Old-style and lining figures (lining is the default) |
 | `tnum`, `pnum` | Tabular figures for tables; proportional is the default (since 0.900) |
 | `sups`, `subs`, `sinf`, `numr`, `dnom`, `frac`, `ordn` | Superiors, inferiors, fractions and ordinals |
