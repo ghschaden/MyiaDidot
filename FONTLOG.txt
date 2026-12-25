@@ -26,6 +26,14 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 Tooling: make generate in a copy
+  - scripts/generate_copy.py: the generators read and write copies of the UFOs, and
+    sources/ is written once every style asked for is made. A run stopped or failing
+    used to leave one style new and another old. An edit made to a generated UFO during
+    the run is kept, and nothing written back.
+  - make check-regular leaves out the test that repeats its own steps where these
+    changed nothing.
+
 2026-12-25 Tooling: the Bold Italic's strokes quicker; needles and small S found
   - scripts/fair_arcs.py: a solve's derivatives are taken in one call over all the
     parameters, and distances without (.., .., 2) arrays: the same operations in the same

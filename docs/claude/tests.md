@@ -38,6 +38,15 @@ Moved from CLAUDE.md (its ground rules apply).
   `make reproduce` on the staged tree, so they need not be run by hand
   as well (2026-11-14: a batch took six 25-minute rounds, five of them
   failing on what the Regular alone showed).
+  Where the steps leave the Regular as it was, `check-regular` leaves out
+  `test_regular_generated_parts_current`, which would run the same steps on
+  the same files again (`build/regular-steps-current`; every other run has it).
+- `make generate` works in a copy too (`scripts/generate_copy.py`,
+  2026-12-25): the four UFOs are copied to `build/generate/`, the generators
+  read and write there (`--out`), and the styles made and the drafts store
+  are written back at the end. A failed or stopped run leaves `sources/` as
+  it was. If a UFO to be replaced was edited meanwhile, nothing is written
+  back and the edit stays.
 - The hook runs pytest without `-x`: a failing commit lists every
   failure, so one round of baselines takes them all. The hook's cache key
   (`rerun_plan.py tree-key`, 2026-12-04) hashes only test-relevant paths

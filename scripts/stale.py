@@ -234,7 +234,7 @@ def makefile_part(path=None):
     return "\n".join(kept) if found == set(MAKE_TARGETS) else text
 
 
-def proof_inputs(style):
+def proof_inputs(style, sources=None):
     """a digest of everything a run of style reads: its source UFO (as
     ufo_digest reads it: the acceptances accepted.py writes after a run left
     out, or accepting the Italic's glyphs unproved the Bold Italic made from
@@ -243,7 +243,7 @@ def proof_inputs(style):
     and unrelated diagnostic scripts), the build files and the toolchain."""
     from build_support import content_hash, json_digest, toolchain
 
-    parts = {"source": ufo_digest(SOURCES / f"{FAMILY}-{SOURCE_OF[style]}.ufo"),
+    parts = {"source": ufo_digest(Path(sources or SOURCES) / f"{FAMILY}-{SOURCE_OF[style]}.ufo"),
              "scripts": style_scripts_digest(style),
              "files": {n: content_hash(ROOT / n) for n in PROOF_FILES if (ROOT / n).exists()},
              "make": makefile_part(),
@@ -326,11 +326,13 @@ def begin(*styles):
     from build_support import atomic_output
 
     run = "reproduce" if "--reproduce" in styles else "generate"
-    styles = [s for s in styles if s != "--reproduce"] or STYLES
+    # --copy: the source UFOs as the run reads them (generate_copy.py)
+    where = [ROOT / "build" / "generate"] if "--copy" in styles else []
+    styles = [s for s in styles if s not in ("--reproduce", "--copy")] or STYLES
     unknown = [s for s in styles if s not in STYLES]
     if unknown:
         raise SystemExit(f"stale.py begin: no such style {unknown}")
-    begun = {s: proof_inputs(s) for s in styles}
+    begun = {s: proof_inputs(s, *where) for s in styles}
     path = DIR / BEGUN.format(run)
     old = json.loads(path.read_text()) if path.exists() else {}
     with atomic_output(path) as temporary:

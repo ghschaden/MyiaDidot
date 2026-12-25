@@ -43,6 +43,7 @@ test:
 check-regular:
 	$(PY) scripts/regular_steps.py
 	@status=0; flock $(VALIDATE_LOCK) .venv/bin/pytest -n $(JOBS) -q -p no:cacheprovider --durations=30 \
+	    $$(test ! -f build/regular-steps-current || echo --deselect tests/test_generated_current.py::test_regular_generated_parts_current) \
 	    -k "not MyiaDidot-Italic and not MyiaDidot-Bold and not test_class_holds_the_measured_letters[Bold]" \
 	    || status=$$?; $(PY) scripts/stale.py mark-regular $$status; exit $$status
 
@@ -284,6 +285,8 @@ strokes:
 ALL_STYLES := Italic Bold BoldItalic
 GEN_STYLES = $(strip $(if $(filter auto,$(STYLES)),$(shell $(PY) scripts/stale.py styles),$(or $(STYLES),$(ALL_STYLES))))
 gen_has = $(filter $(1),$(GEN_STYLES))
+# made in a copy, written back when all of them are (scripts/generate_copy.py)
+GEN_WORK := build/generate/$(FAMILY)
 
 generate: $(if $(GEN_STYLES),generate-styles,generate-nothing)
 
@@ -295,23 +298,25 @@ generate-styles:
 	@$(PY) scripts/stale.py guard
 	@for s in $(GEN_STYLES); do case " $(ALL_STYLES) " in *" $$s "*) ;; *) echo "make generate: no style $$s"; exit 2;; esac; done
 	@echo "make generate: $(GEN_STYLES)"
-	@$(PY) scripts/stale.py begin $(GEN_STYLES)
+	@$(PY) scripts/generate_copy.py begin
+	@$(PY) scripts/stale.py begin $(GEN_STYLES) --copy
 	@$(PY) scripts/progress.py begin generate 4
 	@$(PY) scripts/progress.py step generate 1 "$(strip $(call gen_has,Italic) $(call gen_has,Bold)) and their small caps"
 	italic=0; bold=0; \
-	$(if $(call gen_has,Italic),$(PY) scripts/make_italic.py $(if $(KEEP_DRAFTS),--keep-drafts) > build/make-italic.log 2>&1 & ipid=$$!;) \
-	$(if $(call gen_has,Bold),$(PY) scripts/make_bold.py && $(PY) scripts/smallcaps.py sources/$(FAMILY)-Bold.ufo; bold=$$?;) \
+	$(if $(call gen_has,Italic),$(PY) scripts/make_italic.py $(GEN_WORK)-Regular.ufo sources/$(FAMILY)-Italic.ufo --out $(GEN_WORK)-Italic.ufo $(if $(KEEP_DRAFTS),--keep-drafts) > build/make-italic.log 2>&1 & ipid=$$!;) \
+	$(if $(call gen_has,Bold),$(PY) scripts/make_bold.py $(GEN_WORK)-Regular.ufo sources/$(FAMILY)-Bold.ufo --out $(GEN_WORK)-Bold.ufo && $(PY) scripts/smallcaps.py $(GEN_WORK)-Bold.ufo; bold=$$?;) \
 	$(if $(call gen_has,Italic),wait $$ipid; italic=$$?; cat build/make-italic.log;) \
 	[ $$italic -eq 0 ] || { echo "make_italic.py failed"; exit 1; }; [ $$bold -eq 0 ]
 	@$(PY) scripts/progress.py step generate 2 "Bold Italic"
 	# made from the Italic just written: normalized first, as make reproduce
 	# reads it, and what the run begins with recorded again (stale.py begin)
-	$(if $(call gen_has,BoldItalic),$(if $(call gen_has,Italic),$(MAKE) normalize NORMALIZE_UFOS=sources/$(FAMILY)-Italic.ufo; $(PY) scripts/stale.py begin BoldItalic),@true)
-	$(if $(call gen_has,BoldItalic),$(PY) scripts/make_bold.py sources/$(FAMILY)-Italic.ufo sources/$(FAMILY)-BoldItalic.ufo,@echo "Bold Italic: not made")
+	$(if $(call gen_has,BoldItalic),$(if $(call gen_has,Italic),$(MAKE) normalize NORMALIZE_UFOS=$(GEN_WORK)-Italic.ufo; $(PY) scripts/stale.py begin BoldItalic --copy),@true)
+	$(if $(call gen_has,BoldItalic),$(PY) scripts/make_bold.py $(GEN_WORK)-Italic.ufo sources/$(FAMILY)-BoldItalic.ufo --out $(GEN_WORK)-BoldItalic.ufo,@echo "Bold Italic: not made")
 	@$(PY) scripts/progress.py step generate 3 "Bold Italic small caps"
-	$(if $(call gen_has,BoldItalic),$(PY) scripts/smallcaps.py sources/$(FAMILY)-BoldItalic.ufo,@true)
+	$(if $(call gen_has,BoldItalic),$(PY) scripts/smallcaps.py $(GEN_WORK)-BoldItalic.ufo,@true)
 	@$(PY) scripts/progress.py step generate 4 "normalize"
-	$(MAKE) normalize NORMALIZE_UFOS="$(patsubst %,sources/$(FAMILY)-%.ufo,$(GEN_STYLES))"
+	$(MAKE) normalize NORMALIZE_UFOS="$(patsubst %,$(GEN_WORK)-%.ufo,$(GEN_STYLES))"
+	$(PY) scripts/generate_copy.py finish $(GEN_STYLES)
 	@if find sources -iname '*conflict*' | grep -q .; then \
 	    echo "sync conflicts in sources/:"; find sources -iname '*conflict*'; exit 1; fi
 	@$(PY) scripts/stale.py stamp $(GEN_STYLES) $(if $(KEEP_DRAFTS),--no-proof)

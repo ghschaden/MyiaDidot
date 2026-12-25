@@ -121,7 +121,7 @@ def test_makefile_part_holds_what_makes_the_styles(tmp_path):
     assert part("# one test or validation run", "# a test or validation run") == base
     # a variable, the recipe of a style, the normalizer's: not
     assert part("JOBS ?= 6", "JOBS ?= 5") != base
-    assert part("scripts/make_bold.py &&", "scripts/make_bold.py --x &&") != base
+    assert part("scripts/smallcaps.py $(GEN_WORK)-Bold.ufo;", "scripts/smallcaps.py --x $(GEN_WORK)-Bold.ufo;") != base
     assert part("ufonormalizer -m $$u & pids", "ufonormalizer $$u & pids") != base
     # a target not found: the whole file
     assert part("\ngenerate-styles:", "\ngenerate-all:") == path.read_text()

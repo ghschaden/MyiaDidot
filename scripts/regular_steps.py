@@ -14,10 +14,13 @@ replaced whole, and the files the steps removed deleted. A failing or
 interrupted run leaves the UFO as it was (2026-12-25: an interrupted
 in-place run had left three small caps between two steps). As the test
 shows, the steps make the same on a copy as in place.
+
+Where STEPS alone leave the UFO as it was, that test's own question is
+answered (the same steps on the same files): build/regular-steps-current is
+written, and `make check-regular` leaves the test out of its run. Where they
+changed something, the test runs: whether they come to rest is not known yet.
 """
 
-import filecmp
-import os
 import shutil
 import subprocess
 import sys
@@ -26,33 +29,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tests"))
 from test_generated_current import STEPS  # noqa: E402
+from write_back import write_back  # noqa: E402
+
+CURRENT = ROOT / "build" / "regular-steps-current"
 
 
-def write_back(work, ufo):
-    """Make ufo's files those of work: differing and new files replaced
-    whole (written beside, then renamed), files work lacks deleted.
-    Returns the number of files written and deleted."""
-    n = 0
-    for root, _, files in os.walk(work):
-        rel = Path(root).relative_to(work)
-        (ufo / rel).mkdir(parents=True, exist_ok=True)
-        for f in files:
-            src, dst = Path(root) / f, ufo / rel / f
-            if dst.exists() and filecmp.cmp(src, dst, shallow=False):
-                continue
-            tmp = dst.with_name(dst.name + ".regular-steps")
-            shutil.copy2(src, tmp)
-            tmp.replace(dst)
-            n += 1
-    for root, _dirs, files in os.walk(ufo, topdown=False):
-        rel = Path(root).relative_to(ufo)
-        for f in files:
-            if not (work / rel / f).exists():
-                (Path(root) / f).unlink()
-                n += 1
-        if not (work / rel).exists():
-            Path(root).rmdir()
-    return n
+def same(a, b):
+    return subprocess.run(["diff", "-rq", str(a), str(b)], capture_output=True, check=False).returncode == 0
 
 
 def main():
@@ -60,7 +43,13 @@ def main():
     work = ROOT / "build" / "regular-steps" / ufo.name
     shutil.rmtree(work, ignore_errors=True)
     shutil.copytree(ufo, work)
+    CURRENT.unlink(missing_ok=True)
+    normalize = [str(ROOT / ".venv/bin/ufonormalizer"), "-q", "-a", "-m", str(work)]
+    current = False
     for script, *args in [*STEPS, ["scripts/nfd_compose.py"]]:
+        if script == "scripts/nfd_compose.py":  # (not one of the test's steps)
+            subprocess.run(normalize, check=True)
+            current = same(ufo, work)
         r = subprocess.run([sys.executable, "-I", str(ROOT / script), str(work), *args],
                            capture_output=True, text=True)
         last = (r.stdout.strip().splitlines() or [""])[-1]
@@ -69,8 +58,11 @@ def main():
             print(r.stderr[-2000:], file=sys.stderr)
             print(f"{ufo.name} left as it was; the steps' state: {work}", file=sys.stderr)
             return 1
-    subprocess.run([str(ROOT / ".venv/bin/ufonormalizer"), "-q", "-m", str(work)], check=True)
-    print(f"{write_back(work, ufo)} files changed in {ufo.name}")
+    subprocess.run(normalize, check=True)
+    changed = write_back(work, ufo)
+    print(f"{changed} files changed in {ufo.name}")
+    if current and not changed and ufo == ROOT / "sources" / "MyiaDidot-Regular.ufo":
+        CURRENT.touch()
     shutil.rmtree(work)
     return 0
 
