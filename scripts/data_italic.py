@@ -1405,6 +1405,14 @@ LEAN_AS = {"Lambda": "A", "Deltagreek": "A"}
 # height, depth, upright frame): Ƹ and ǯ's Ǯ follow
 LOWER_ALONG = {"uni01B7": (850, 240)}
 
+# e s looser than in any reference; the accented forms alike (the designer,
+# 2026-12-25, proofs/2026-12/italic-en-nd-na-es-2026-12-25.pdf)
+E_BEFORE_S = {(e, s): -20
+              for e in ("e", "eacute", "ebreve", "ecaron", "ecircumflex", "edieresis", "edotaccent", "egrave", "emacron",
+                        "eogonek", "uni0205", "uni0207", "uni0229", "uni1E15", "uni1E17", "uni1E19", "uni1E1B", "uni1E1D",
+                        "uni1EB9", "uni1EBB", "uni1EBD", "uni1EBF", "uni1EC1", "uni1EC3", "uni1EC5", "uni1EC7")
+              for s in ("s", "sacute", "scaron", "scedilla", "scircumflex", "scommaaccent", "uni1E61", "uni1E63",
+                        "uni1E65", "uni1E67", "uni1E69")}
 # the Italic's own kerning, over the Latin pairs computed from the Regular's
 # (italic_kerning.py) and the Regular's others; the reviewed exceptions
 # (docs/claude/spacing.md, "What stays a hand exception"): f, its top
@@ -1412,6 +1420,7 @@ LOWER_ALONG = {"uni01B7": (850, 240)}
 ITALIC_KERNING = {
     # what the lowercase's sides leave tight (2026-12-23, proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf)
     ("u", "s"): 26, ("l", "s"): 22, ("n", "t"): 20,
+    **E_BEFORE_S,
     # as it was: the Regular's moved for its capitals' new sides (2026-12-23)
     ("public.kern1.S", "public.kern2.Y"): 0,
     # after the lowercase's new sides (2026-12-23): just inside the references' range

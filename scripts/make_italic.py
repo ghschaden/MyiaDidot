@@ -65,6 +65,7 @@ from data_italic import (
     CAP_WEIGHT,
     CLICK_GAP,  # noqa: F401  (ǁ's, read through ITALIC_RECIPES)
     DESC,  # noqa: F401  (the descenders' Tail bands, read through ITALIC_RECIPES)
+    E_BEFORE_S,  # noqa: F401  (in ITALIC_KERNING)
     GREEK_CAP_SAMPLES,
     HORN_NUDGE,
     ITALIC_ALIASES,

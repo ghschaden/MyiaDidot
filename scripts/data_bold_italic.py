@@ -9,7 +9,7 @@ import math
 from functools import partial
 
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS, belt_bold_L, belt_bold_l
-from data_italic import hook_n_stem, hung_tail, run_j_loop_low
+from data_italic import E_BEFORE_S, hook_n_stem, hung_tail, run_j_loop_low
 from data_regular import lari
 from hyphen_pairs import beside_case_hyphen, beside_hyphen
 from italic_geometry import SLANT, XH
@@ -1498,6 +1498,7 @@ ITALIC_BOLD_KERNING = {
     # what the lowercase's sides leave outside (2026-12-23, proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf)
     ("l", "s"): 28, ("public.kern1.b", "i"): 22, ("t", "i"): -12,
     ("n", "t"): None, ("u", "s"): None,  # the Italic's, scaled: not wanted here
+    **dict.fromkeys(E_BEFORE_S),  # inside the references' range here without it (2026-12-25)
     ("public.kern1.V", "public.kern2.i"): -28,  # Vi, just inside
     # as they were before the uprights' capitals got new sides (2026-12-23), which this one has not
     ("public.kern1.A", "public.kern2.T"): 0, ("public.kern1.T", "public.kern2.A"): -108,

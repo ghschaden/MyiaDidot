@@ -26,6 +26,16 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 The Italic's e s nearer
+  - Approved by the designer on proofs/2026-12/italic-en-nd-na-es-2026-12-25.pdf.
+  - e s stood looser than in any of the references, 39.1 per cent of the x-height
+    against 27.6-37.5; kerned -20 it is 36.8. All accented e before all forms of s
+    alike (E_BEFORE_S in data_italic.py, 286 pairs). c s and o s are in range.
+  - en nd na stay: inside the references' white, and Old Standard's stand
+    tighter still against its n n. The Bold Italic's e s is in range without
+    kerning and stays as it was.
+  - Baselines: the shaping of those 286 pairs in the Italic, 20 nearer, nothing else.
+
 2026-12-25 The common letters' unjudged findings judged: kept as they are
   - 140 of the 1,186 candidate lines in tests/data/quality*.txt were on
     Latin-1, Latin Extended-A, basic Greek and Cyrillic, punctuation and
@@ -9296,6 +9306,7 @@ TODO.md.
 
 From "1.000 release":
 
+- [x] (2026-12-25, see the ChangeLog) **Left of the letter pairs**: the Italic's `es` kerned, `en nd na` kept.
 - [x] (2026-12-25, see the ChangeLog) **Unjudged findings, common letters**: 140 lines counted and judged, all kept; the rare signs' lines stay open in TODO.md.
 
 From "First: quality (review of 2026-12-23)":
