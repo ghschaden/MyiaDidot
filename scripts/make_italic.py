@@ -93,6 +93,7 @@ from data_italic import (
     ITALIC_SLANT_COMPOSITES,
     ITALIC_SMOOTH_CURVES,
     ITALIC_STANDS_AS,
+    ITALIC_TABULAR_NARROWER,  # noqa: F401  (read by space_figures.py)
     ITALIC_UNKERNED,
     ITALIC_VERTICAL_CARON,
     KEPT_SLOPED,

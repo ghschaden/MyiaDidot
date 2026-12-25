@@ -2142,6 +2142,8 @@
 			<string>added</string>
 			<key>chi p</key>
 			<string>added</string>
+			<key>chi semicolon</key>
+			<string>added</string>
 			<key>chi uni025F</key>
 			<string>added</string>
 			<key>chi uni0272</key>
@@ -4660,9 +4662,13 @@
 			<string>added</string>
 			<key>uni0198 H</key>
 			<string>added</string>
+			<key>uni0198 colon</key>
+			<string>added</string>
 			<key>uni0198 exclam.sc</key>
 			<string>added</string>
 			<key>uni0198 l</key>
+			<string>added</string>
+			<key>uni0198 semicolon</key>
 			<string>added</string>
 			<key>uni019D b</key>
 			<string>added</string>
@@ -5976,6 +5982,8 @@
 			<string>added</string>
 			<key>uni026D p</key>
 			<string>added</string>
+			<key>uni026D semicolon</key>
+			<string>added</string>
 			<key>uni026D uni025F</key>
 			<string>added</string>
 			<key>uni026D uni0260</key>
@@ -6037,6 +6045,8 @@
 			<key>uni0273 j</key>
 			<string>added</string>
 			<key>uni0273 p</key>
+			<string>added</string>
+			<key>uni0273 semicolon</key>
 			<string>added</string>
 			<key>uni0273 uni025F</key>
 			<string>added</string>
@@ -6726,6 +6736,8 @@
 			<string>added</string>
 			<key>uni02A7 zerosuperior</key>
 			<string>added</string>
+			<key>uni02A8 semicolon</key>
+			<string>added</string>
 			<key>uni02A8 twosuperior</key>
 			<string>added</string>
 			<key>uni02A8 uni025B</key>
@@ -6918,6 +6930,8 @@
 			<string>added</string>
 			<key>uni049A l</key>
 			<integer>4</integer>
+			<key>uni049A semicolon</key>
+			<string>added</string>
 			<key>uni04AF.sc zerosuperior</key>
 			<string>added</string>
 			<key>uni04B1.sc zerosuperior</key>
@@ -7020,6 +7034,8 @@
 			<string>added</string>
 			<key>uni1D82 zerosuperior</key>
 			<string>added</string>
+			<key>uni1D8B colon</key>
+			<string>added</string>
 			<key>uni1D8B eightsuperior</key>
 			<string>added</string>
 			<key>uni1D8B exclam</key>
@@ -7033,6 +7049,8 @@
 			<key>uni1D8B quotedblright</key>
 			<string>added</string>
 			<key>uni1D8B quoteright</key>
+			<string>added</string>
+			<key>uni1D8B semicolon</key>
 			<string>added</string>
 			<key>uni1D8B sevensuperior</key>
 			<string>added</string>
@@ -10430,6 +10448,8 @@
 			<string>added</string>
 			<key>uniAB53 public.kern2.comma</key>
 			<string>added</string>
+			<key>uniAB53 semicolon</key>
+			<string>added</string>
 			<key>uniAB53 uni0263</key>
 			<string>added</string>
 			<key>uogonek public.kern2.j</key>
@@ -11277,6 +11297,16 @@
 				<integer>0</integer>
 				<integer>0</integer>
 			</array>
+			<key>colon</key>
+			<array>
+				<integer>-65</integer>
+				<integer>-35</integer>
+			</array>
+			<key>comma</key>
+			<array>
+				<integer>-65</integer>
+				<integer>-35</integer>
+			</array>
 			<key>d</key>
 			<array>
 				<integer>20</integer>
@@ -11306,6 +11336,11 @@
 			<array>
 				<integer>29</integer>
 				<integer>-3</integer>
+			</array>
+			<key>ellipsis</key>
+			<array>
+				<integer>-65</integer>
+				<integer>-35</integer>
 			</array>
 			<key>eng</key>
 			<array>
@@ -11657,6 +11692,11 @@
 				<integer>-9</integer>
 				<integer>7</integer>
 			</array>
+			<key>period</key>
+			<array>
+				<integer>-65</integer>
+				<integer>-35</integer>
+			</array>
 			<key>phi</key>
 			<array>
 				<integer>0</integer>
@@ -11716,6 +11756,11 @@
 			<array>
 				<integer>11</integer>
 				<integer>0</integer>
+			</array>
+			<key>semicolon</key>
+			<array>
+				<integer>-65</integer>
+				<integer>-35</integer>
 			</array>
 			<key>sevenoldstyle</key>
 			<array>

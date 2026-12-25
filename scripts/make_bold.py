@@ -98,6 +98,7 @@ from data_bold_italic import (
     BOLD_ITALIC_FIGURE_SIDES,  # noqa: F401  (read by space_figures.py)
     BOLD_ITALIC_LOWER_LOOSER,
     BOLD_ITALIC_LOWER_SIDES,
+    BOLD_ITALIC_TABULAR_NARROWER,  # noqa: F401  (read by space_figures.py)
     CURL_ARM,  # noqa: F401  (read as make_bold.CURL_ARM elsewhere)
     CURL_CAP,  # noqa: F401  (read as make_bold.CURL_CAP elsewhere)
     CURL_LOW,  # noqa: F401  (read as make_bold.CURL_LOW elsewhere)
@@ -161,7 +162,7 @@ from make_italic import (
     uncrossed,
 )
 from respace import CUT_KEY, classifier, respace, sidebearings, sides_off, sides_on
-from space_figures import slashed_as_zero
+from space_figures import slashed_as_zero, tabular_width
 from space_figures import space as space_figures
 from stroke_bold import SLIVER, emboldened, smooth_counter
 from style_write import (
@@ -276,10 +277,10 @@ FIGURE_NAMES = {f"{n}{s}" for n in ("zero", "one", "two", "three", "four", "five
 
 def tabular_figures(font):
     """The figure space and the figure dash as wide as the tabular figures
-    (the 0's width, space_figures.py: the figures themselves are
+    (space_figures.tabular_width: the figures themselves are
     proportional, their .tf forms tabular), the difference split evenly
     between their sides. Returns the width."""
-    width = font["zero"].width
+    width = tabular_width(font)
     deltas = {}
     for n in ("uni2007", "figuredash"):
         if n not in font:  # (--only: what is not read is absent)

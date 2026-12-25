@@ -204,6 +204,18 @@ def style_sides(font):
     return None
 
 
+def tabular_width(font):
+    """The width of the tabular figures: the 0's, less the style's own amount."""
+    style = font.info.styleName
+    if style == "Italic":
+        from data_italic import ITALIC_TABULAR_NARROWER as less
+    elif style == "Bold Italic":
+        from data_bold_italic import BOLD_ITALIC_TABULAR_NARROWER as less
+    else:
+        less = 0
+    return font["zero"].width - less
+
+
 def _fit(font, name, h, target, floor=None):
     """name moved and widened so each side's optical space over 0..h is
     target (one value, or (left, right)), and its ink across the foot band
@@ -268,8 +280,8 @@ def space(font):
         for d in lining:
             _fit(font, d, ch, [target + s for s in FIGURE_SIDES.get(d, (0, 0))], floor)
     slashed(font)  # of the zeros as spaced
-    # the tabular forms: each figure centred in the 0's width
-    tab = font["zero"].width
+    # the tabular forms: each figure centred in one width
+    tab = tabular_width(font)
     tabular = [n for n in lining + ["zero.zero"] + done + ["zerooldstyle.zero"] if n in font]
     for name in tabular:
         _component(font, name + ".tf", name, tab, round((tab - font[name].width) / 2))

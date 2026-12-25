@@ -760,12 +760,33 @@ BOLD_KERNING = {
     # 4's bar all but touched the 5. No more than 70: from about 100 on a PDF reader takes the
     # gap for a space (14 50, tests/test_text_extraction.py); the rest is in the figures' sides
     ("fouroldstyle", "fiveoldstyle"): 70,
+    # beside the signs' new sides (2026-12-25, proofs/2026-12/signs-spacing-trial-2026-12-25.pdf):
+    # the pairs the shift would set tighter than any reference (spacing_audit.py) keep their room
+    # (the colon alone, not its group: the Greek raised dot in it has not moved)
+    ("public.kern1.Y", "public.kern2.comma"): -197,
+    ("public.kern1.v", "public.kern2.comma"): -107,
+    ("public.kern1.y", "public.kern2.comma"): -100,
+    ("public.kern1.Phi", "public.kern2.comma"): -100,
+    ("public.kern1.Psi", "public.kern2.comma"): -141,
+    ("public.kern1.chi", "public.kern2.comma"): -101,
+    ("public.kern1.zeta", "colon"): -123, ("zeta", "colon"): -123,
+    ("public.kern1.uni0404", "public.kern2.comma"): 55,
+    ("public.kern1.uni0404", "colon"): 40,
+    ("public.kern1.uni0404", "semicolon"): 45,
+    ("uni0452", "public.kern2.comma"): 50,
+    ("public.kern1.Sigma", "public.kern2.comma"): 45,
+    ("public.kern1.Sigma", "colon"): 65,
+    ("public.kern1.Sigma", "semicolon"): 65,
+    ("public.kern1.Tau", "colon"): 65,
+    ("public.kern1.Tau", "semicolon"): 65,
+    ("public.kern1.Gamma", "colon"): 65,
+    ("public.kern1.Gamma", "semicolon"): 65,
     # after the capitals' new sides (2026-12-23): back inside the references' range, by the
     # share, sign_pairs.py (beside a hyphen) and greek_pairs.py (Cyrillic)
     ("public.kern1.A", "public.kern2.T"): -142, ("public.kern1.T", "public.kern2.A"): -102,
     ("public.kern1.B", "public.kern2.AE"): -127, ("public.kern1.D", "public.kern2.AE"): -180,
     ("public.kern1.O", "public.kern2.AE"): -196, ("public.kern1.W", "public.kern2.AE"): -347,
-    ("public.kern1.W", "public.kern2.comma"): -160, ("public.kern1.Y", "public.kern2.J"): -112,
+    ("public.kern1.W", "public.kern2.comma"): -97, ("public.kern1.Y", "public.kern2.J"): -112,
     ("public.kern1.B", "public.kern2.A"): -80, ("public.kern1.S", "public.kern2.V"): -75,
     ("public.kern1.S", "public.kern2.Y"): -107, ("public.kern1.V", "public.kern2.v"): -80,
     ("public.kern1.V", "public.kern2.agrave"): -107, ("two", "public.kern2.comma"): -63,
@@ -870,4 +891,9 @@ BOLD_LOWER_SIDES = {
     "zerooldstyle": (-10, -10), "oneoldstyle": (-7, 44), "twooldstyle": (-4, 2), "threeoldstyle": (85, -10),
     "fouroldstyle": (30, 35), "fiveoldstyle": (65, 20), "sixoldstyle": (-10, 22), "sevenoldstyle": (-8, 44),
     "eightoldstyle": (29, -3), "nineoldstyle": (-10, -7), "zerooldstyle.zero": (-10, -10),
+    # the stops (the designer, 2026-12-25,
+    # proofs/2026-12/signs-spacing-trial-2026-12-25.pdf): they stood further from the letter before than in any
+    # reference. Here, not in the glyphs, so that no computed kerning takes it back
+    "period": (-65, -35), "ellipsis": (-65, -35), "comma": (-65, -35),
+    "colon": (-65, -35), "semicolon": (-65, -35),
 }

@@ -1422,6 +1422,37 @@ ITALIC_KERNING = {
     # 4's bar all but touched the 5. No more than 70: from about 100 on a PDF reader takes the
     # gap for a space (14 50, tests/test_text_extraction.py); the rest is in the figures' sides
     ("fouroldstyle", "fiveoldstyle"): 70,
+    # beside the signs' new sides (2026-12-25, proofs/2026-12/signs-spacing-trial-2026-12-25.pdf):
+    # the pairs the shift would set tighter than any reference (spacing_audit.py) keep their room
+    ("public.kern1.uni0404", "endash"): 60,
+    ("public.kern1.uni0404", "emdash"): 75,
+    ("public.kern1.Sigma", "endash"): 60,
+    ("public.kern1.Sigma", "emdash"): 75,
+    ("public.kern1.Zeta", "endash"): 60,
+    ("public.kern1.Zeta", "emdash"): 75,
+    ("public.kern1.Epsilon", "endash"): 60,
+    ("public.kern1.Epsilon", "emdash"): 75,
+    ("public.kern1.kappa", "endash"): 60,
+    ("public.kern1.kappa", "emdash"): 75,
+    ("public.kern1.eta", "endash"): 60,
+    ("public.kern1.eta", "emdash"): 75,
+    ("public.kern1.Kappa", "endash"): 60,
+    ("public.kern1.Kappa", "emdash"): 75,
+    ("public.kern1.C", "endash"): 60,
+    ("public.kern1.C", "emdash"): 75,
+    ("uni0415", "endash"): 60,
+    ("uni0415", "emdash"): 75,
+    ("public.kern1.hyphen", "sevenoldstyle"): 80,
+    ("quotedblleft", "sevenoldstyle"): 65,
+    ("quoteleft", "sevenoldstyle"): 40,
+    ("quotedblleft", "fiveoldstyle"): 30,
+    ("questiondown", "nineoldstyle"): 45,
+    ("questiondown", "sixoldstyle"): 25,
+    ("backslash", "fiveoldstyle"): 65,
+    # the slash all but touched the hook; no more than 90 (a PDF reader takes a kern from about 100 on for a space)
+    ("slash", "uni0283"): 90,
+    ("slash", "uni0282"): 90,
+    ("slash", "uni0284"): 90,
     # what the lowercase's sides leave tight (2026-12-23, proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf)
     ("u", "s"): 26, ("l", "s"): 22, ("n", "t"): 20,
     **E_BEFORE_S,
@@ -1779,6 +1810,10 @@ ITALIC_FIGURE_SIDES = {
     "five": (0, -25), "six": (-55, -50), "seven": (35, 0), "eight": (-40, -90), "nine": (-10, -90),
 }
 
+# the tabular figures narrower than the 0 by this (the designer, 2026-12-25,
+# proofs/2026-12/signs-spacing-trial-2026-12-25.pdf): in columns they stood looser than in any reference
+ITALIC_TABULAR_NARROWER = 40
+
 # The lowercase's sides, (left, right) in units added by letter (the designer,
 # 2026-12-23, form B of proofs/2026-12/lowercase-sides-trial-2026-12-23.pdf): the straight
 # letters stood loose on the left, the rounds and the open right sides tight, against the five
@@ -1800,7 +1835,15 @@ ITALIC_LOWER_SIDES = {
     # the old-style figures (the designer, 2026-12-25,
     # proofs/2026-12/oldstyle-figures-spacing-2026-12-25.pdf): tighter than in any reference,
     # 1 3 7 most; the tabular forms stay as they are
-    "zerooldstyle": (-10, 1), "oneoldstyle": (104, 86), "twooldstyle": (20, 2), "threeoldstyle": (96, 26),
-    "fouroldstyle": (20, 42), "fiveoldstyle": (4, 16), "sixoldstyle": (-10, -10), "sevenoldstyle": (28, 71),
-    "eightoldstyle": (40, 56), "nineoldstyle": (-10, -4), "zerooldstyle.zero": (-10, 1),
+    # then all 80 to the left in their width (the designer, 2026-12-25,
+    # proofs/2026-12/signs-spacing-trial-2026-12-25.pdf): they stood tight before letters and
+    # signs, loose after them; figure to figure is as before
+    "zerooldstyle": (-90, 81), "oneoldstyle": (24, 166), "twooldstyle": (-60, 82), "threeoldstyle": (16, 106),
+    "fouroldstyle": (-60, 122), "fiveoldstyle": (-76, 96), "sixoldstyle": (-90, 70), "sevenoldstyle": (-52, 151),
+    "eightoldstyle": (-40, 136), "nineoldstyle": (-90, 76), "zerooldstyle.zero": (-90, 81),
+    # the dashes (the designer, 2026-12-25,
+    # proofs/2026-12/signs-spacing-trial-2026-12-25.pdf): they stood further from the letter before than in any
+    # reference. Here, not in the glyphs, so that no computed kerning takes it back
+    "endash": (-60, 0), "endash.case": (-60, 0),
+    "emdash": (-75, 0), "emdash.case": (-75, 0), "uni2015.case": (-75, 0),
 }

@@ -1499,6 +1499,57 @@ ITALIC_BOLD_KERNING = {
     # 4's bar all but touched the 5. No more than 70: from about 100 on a PDF reader takes the
     # gap for a space (14 50, tests/test_text_extraction.py); the rest is in the figures' sides
     ("fouroldstyle", "fiveoldstyle"): 70,
+    # beside the signs' new sides (2026-12-25, proofs/2026-12/signs-spacing-trial-2026-12-25.pdf):
+    # the pairs the shift would set tighter than any reference (spacing_audit.py) keep their room
+    # (the colon alone, not its group: the Greek raised dot in it has not moved)
+    ("public.kern1.zeta", "colon"): 60,
+    ("public.kern1.Zeta", "endash"): 90,
+    ("public.kern1.Zeta", "emdash"): 90,
+    ("public.kern1.Epsilon", "endash"): 90,
+    ("public.kern1.Epsilon", "emdash"): 90,
+    ("public.kern1.Sigma", "endash"): 90,
+    ("public.kern1.Sigma", "emdash"): 90,
+    ("uni0415", "endash"): 90,
+    ("uni0415", "emdash"): 90,
+    ("public.kern1.uni0404", "endash"): 65,
+    ("public.kern1.uni0404", "emdash"): 65,
+    ("public.kern1.kappa", "endash"): 60,
+    ("public.kern1.kappa", "emdash"): 65,
+    ("public.kern1.eta", "endash"): 55,
+    ("public.kern1.eta", "emdash"): 60,
+    ("public.kern1.kappa", "public.kern2.hyphen"): 35,
+    ("public.kern1.eta", "public.kern2.hyphen"): 35,
+    ("public.kern1.eta", "colon"): 75,
+    ("public.kern1.eta", "semicolon"): 75,
+    ("public.kern1.kappa", "colon"): 70,
+    ("public.kern1.kappa", "semicolon"): 70,
+    ("public.kern1.zeta", "semicolon"): 60,
+    ("public.kern1.Gamma", "colon"): 95,
+    ("public.kern1.Gamma", "semicolon"): 95,
+    ("public.kern1.Tau", "colon"): 95,
+    ("public.kern1.Tau", "semicolon"): 95,
+    ("public.kern1.kappa", "public.kern2.comma"): 60,
+    ("nine", "public.kern2.comma"): 60,
+    ("public.kern1.Phi", "public.kern2.comma"): -96,
+    ("public.kern1.Upsilon", "public.kern2.comma"): -99,
+    ("public.kern1.uni0443", "public.kern2.comma"): 45,
+    ("public.kern1.v", "public.kern2.comma"): 0,  # as computed; in BOLD_KERNING, so no longer computed here
+    ("questiondown", "nineoldstyle"): 60,
+    ("backslash", "fiveoldstyle"): 40,
+    # the Italic's, not wanted here
+    ("public.kern1.C", "endash"): 0,
+    ("public.kern1.C", "emdash"): 0,
+    ("public.kern1.Kappa", "endash"): 0,
+    ("public.kern1.Kappa", "emdash"): 0,
+    ("public.kern1.hyphen", "sevenoldstyle"): 0,
+    ("quotedblleft", "sevenoldstyle"): 0,
+    ("quoteleft", "sevenoldstyle"): 0,
+    ("quotedblleft", "fiveoldstyle"): 0,
+    ("questiondown", "sixoldstyle"): 0,
+    # the slash all but touched the hook; no more than 90 (a PDF reader takes a kern from about 100 on for a space)
+    ("slash", "uni0283"): 90,
+    ("slash", "uni0282"): 90,
+    ("slash", "uni0284"): 90,
     # what the lowercase's sides leave outside (2026-12-23, proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf)
     ("l", "s"): 28, ("public.kern1.b", "i"): 22, ("t", "i"): -12,
     ("n", "t"): None, ("u", "s"): None,  # the Italic's, scaled: not wanted here
@@ -1508,7 +1559,7 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.A", "public.kern2.T"): 0, ("public.kern1.T", "public.kern2.A"): -108,
     ("public.kern1.B", "public.kern2.AE"): -34, ("public.kern1.D", "public.kern2.AE"): -174,
     ("public.kern1.O", "public.kern2.AE"): -135, ("public.kern1.W", "public.kern2.AE"): -383,
-    ("public.kern1.W", "public.kern2.comma"): -187, ("public.kern1.Y", "public.kern2.J"): -146,
+    ("public.kern1.W", "public.kern2.comma"): -178, ("public.kern1.Y", "public.kern2.J"): -146,
     ("public.kern1.B", "public.kern2.A"): 0, ("public.kern1.S", "public.kern2.V"): 0,
     ("public.kern1.S", "public.kern2.Y"): 0, ("public.kern1.V", "public.kern2.v"): 0,
     ("public.kern1.V", "public.kern2.agrave"): -92, ("two", "public.kern2.comma"): -36,
@@ -1626,7 +1677,7 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.chi", "public.kern2.Chi"): -90,
     ("public.kern1.chi", "public.kern2.Deltagreek"): -70,
     ("public.kern1.chi", "public.kern2.delta"): -20,
-    ("public.kern1.chi", "public.kern2.comma"): -125,
+    ("public.kern1.chi", "public.kern2.comma"): -50,  # (-125 before the comma came nearer, 2026-12-25)
     # tight against the references after the spacing of 2026-10-20
     ("public.kern1.delta", "public.kern2.etatonos"): 62,  # δη
     ("public.kern1.rho", "public.kern2.etatonos"): 60,  # ρη
@@ -1739,6 +1790,10 @@ BOLD_ITALIC_FIGURE_SIDES = {
     "five": (-35, -30), "six": (-65, -45), "seven": (35, -10), "eight": (-60, -75), "nine": (-15, -85),
 }
 
+# the tabular figures narrower than the 0 by this (the designer, 2026-12-25,
+# proofs/2026-12/signs-spacing-trial-2026-12-25.pdf): in columns they stood looser than in any reference
+BOLD_ITALIC_TABULAR_NARROWER = 50
+
 # The capitals' sides, (left, right) in units added by letter (the designer, 2026-12-23, form B
 # of proofs/2026-12/capitals-sides-italics-trial-2026-12-23.pdf): the straight ones stood looser
 # than in any reference, the rounds too. The lowercase below
@@ -1764,7 +1819,20 @@ BOLD_ITALIC_LOWER_SIDES = {
     # the old-style figures (the designer, 2026-12-25,
     # proofs/2026-12/oldstyle-figures-spacing-2026-12-25.pdf): tighter than in any reference,
     # 1 3 7 most; the tabular forms stay as they are
-    "zerooldstyle": (-10, -6), "oneoldstyle": (74, 66), "twooldstyle": (28, 13), "threeoldstyle": (74, 29),
-    "fouroldstyle": (62, 66), "fiveoldstyle": (35, 34), "sixoldstyle": (-10, 22), "sevenoldstyle": (32, 73),
-    "eightoldstyle": (35, 36), "nineoldstyle": (-10, -10), "zerooldstyle.zero": (-10, -6),
+    # then all 80 to the left in their width (the designer, 2026-12-25,
+    # proofs/2026-12/signs-spacing-trial-2026-12-25.pdf): they stood tight before letters and
+    # signs, loose after them; figure to figure is as before
+    "zerooldstyle": (-90, 74), "oneoldstyle": (-6, 146), "twooldstyle": (-52, 93), "threeoldstyle": (-6, 109),
+    "fouroldstyle": (-18, 146), "fiveoldstyle": (-45, 114), "sixoldstyle": (-90, 102), "sevenoldstyle": (-48, 153),
+    "eightoldstyle": (-45, 116), "nineoldstyle": (-90, 70), "zerooldstyle.zero": (-90, 74),
+    # the stops, the hyphen and the dashes (the designer, 2026-12-25,
+    # proofs/2026-12/signs-spacing-trial-2026-12-25.pdf): they stood further from the letter before than in any
+    # reference. Here, not in the glyphs, so that no computed kerning takes it back
+    "period": (-75, 0), "ellipsis": (-75, 0), "comma": (-60, 0),
+    "colon": (-100, 0), "semicolon": (-90, 0),
+    "quotesinglbase": (-60, 0), "quotedblbase": (-60, 0),  # where the comma stands (ITALIC_STANDS_AS)
+    "hyphen": (-35, 0), "hyphen.case": (-35, 0),
+    "uni2010.case": (-35, 0), "uni2011.case": (-35, 0),
+    "endash": (-100, -15), "endash.case": (-100, -15),
+    "emdash": (-140, -20), "emdash.case": (-140, -20), "uni2015.case": (-140, -20),
 }

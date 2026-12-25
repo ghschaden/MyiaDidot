@@ -2517,6 +2517,11 @@
 			<key>uni0285</key>
 			<integer>94</integer>
 		</dict>
+		<key>backslash</key>
+		<dict>
+			<key>fiveoldstyle</key>
+			<integer>65</integer>
+		</dict>
 		<key>beta</key>
 		<dict>
 			<key>uni026B</key>
@@ -5634,8 +5639,6 @@
 		</dict>
 		<key>fouroldstyle</key>
 		<dict>
-			<key>bracketright</key>
-			<integer>18</integer>
 			<key>fiveoldstyle</key>
 			<integer>70</integer>
 		</dict>
@@ -6927,6 +6930,10 @@
 		</dict>
 		<key>public.kern1.C</key>
 		<dict>
+			<key>emdash</key>
+			<integer>75</integer>
+			<key>endash</key>
+			<integer>60</integer>
 			<key>public.kern2.AE</key>
 			<integer>-33</integer>
 			<key>uni01AA</key>
@@ -7049,6 +7056,10 @@
 		</dict>
 		<key>public.kern1.Epsilon</key>
 		<dict>
+			<key>emdash</key>
+			<integer>75</integer>
+			<key>endash</key>
+			<integer>60</integer>
 			<key>uni03E1</key>
 			<integer>42</integer>
 			<key>uni1F32</key>
@@ -7562,6 +7573,10 @@
 		<dict>
 			<key>Omicrontonos</key>
 			<integer>69</integer>
+			<key>emdash</key>
+			<integer>75</integer>
+			<key>endash</key>
+			<integer>60</integer>
 			<key>public.kern2.Omicron</key>
 			<integer>-132</integer>
 			<key>public.kern2.Phi</key>
@@ -8394,6 +8409,10 @@
 		</dict>
 		<key>public.kern1.Sigma</key>
 		<dict>
+			<key>emdash</key>
+			<integer>75</integer>
+			<key>endash</key>
+			<integer>60</integer>
 			<key>uni03E1</key>
 			<integer>42</integer>
 			<key>uni1F32</key>
@@ -9626,6 +9645,10 @@
 		</dict>
 		<key>public.kern1.Zeta</key>
 		<dict>
+			<key>emdash</key>
+			<integer>75</integer>
+			<key>endash</key>
+			<integer>60</integer>
 			<key>public.kern2.hyphen</key>
 			<integer>-94</integer>
 		</dict>
@@ -9759,6 +9782,10 @@
 		</dict>
 		<key>public.kern1.eta</key>
 		<dict>
+			<key>emdash</key>
+			<integer>75</integer>
+			<key>endash</key>
+			<integer>60</integer>
 			<key>public.kern2.nu</key>
 			<integer>86</integer>
 			<key>public.kern2.rho</key>
@@ -9848,6 +9875,8 @@
 			<integer>-81</integer>
 			<key>public.kern2.uni0474</key>
 			<integer>0</integer>
+			<key>sevenoldstyle</key>
+			<integer>80</integer>
 			<key>uni0402</key>
 			<integer>-106</integer>
 			<key>uni0405</key>
@@ -9887,6 +9916,13 @@
 			<integer>0</integer>
 			<key>public.kern2.v</key>
 			<integer>0</integer>
+		</dict>
+		<key>public.kern1.kappa</key>
+		<dict>
+			<key>emdash</key>
+			<integer>75</integer>
+			<key>endash</key>
+			<integer>60</integer>
 		</dict>
 		<key>public.kern1.lambda</key>
 		<dict>
@@ -10059,6 +10095,10 @@
 		</dict>
 		<key>public.kern1.uni0404</key>
 		<dict>
+			<key>emdash</key>
+			<integer>75</integer>
+			<key>endash</key>
+			<integer>60</integer>
 			<key>public.kern2.hyphen</key>
 			<integer>-39</integer>
 			<key>public.kern2.uni0410</key>
@@ -10917,8 +10957,12 @@
 			<integer>82</integer>
 			<key>florin.sc</key>
 			<integer>242</integer>
+			<key>nineoldstyle</key>
+			<integer>45</integer>
 			<key>public.kern2.j</key>
 			<integer>120</integer>
+			<key>sixoldstyle</key>
+			<integer>25</integer>
 			<key>u1DF00</key>
 			<integer>236</integer>
 			<key>u1DF0B</key>
@@ -13371,8 +13415,12 @@
 			<integer>26</integer>
 			<key>f_t</key>
 			<integer>26</integer>
+			<key>fiveoldstyle</key>
+			<integer>30</integer>
 			<key>psi.sc</key>
 			<integer>10</integer>
+			<key>sevenoldstyle</key>
+			<integer>65</integer>
 			<key>t_h</key>
 			<integer>2</integer>
 			<key>t_t</key>
@@ -13560,6 +13608,8 @@
 			<integer>136</integer>
 			<key>Omicrontonos</key>
 			<integer>136</integer>
+			<key>sevenoldstyle</key>
+			<integer>40</integer>
 			<key>uni01A5.sc</key>
 			<integer>56</integer>
 			<key>uni0209.sc</key>
@@ -13724,10 +13774,14 @@
 			<key>three.sc</key>
 			<integer>-9</integer>
 		</dict>
-		<key>sevenoldstyle</key>
+		<key>slash</key>
 		<dict>
-			<key>twosuperior</key>
-			<integer>6</integer>
+			<key>uni0282</key>
+			<integer>90</integer>
+			<key>uni0283</key>
+			<integer>90</integer>
+			<key>uni0284</key>
+			<integer>90</integer>
 		</dict>
 		<key>t</key>
 		<dict>
@@ -13754,11 +13808,6 @@
 		<dict>
 			<key>public.kern2.comma</key>
 			<integer>-62</integer>
-		</dict>
-		<key>twooldstyle</key>
-		<dict>
-			<key>twosuperior</key>
-			<integer>2</integer>
 		</dict>
 		<key>u</key>
 		<dict>
@@ -18121,6 +18170,13 @@
 		<dict>
 			<key>public.kern2.hyphen</key>
 			<integer>-53</integer>
+		</dict>
+		<key>uni0415</key>
+		<dict>
+			<key>emdash</key>
+			<integer>75</integer>
+			<key>endash</key>
+			<integer>60</integer>
 		</dict>
 		<key>uni0417</key>
 		<dict>

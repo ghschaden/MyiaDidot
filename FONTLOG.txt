@@ -26,6 +26,29 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 Stops, dashes and figures at the references' distances (Italic, Bold, Bold Italic)
+  - Approved by the designer on proofs/2026-12/signs-spacing-trial-2026-12-25.pdf. Only sides
+    and kerning move; no outline changes. The Regular is as before.
+  - The bolds' . , : ; ... stood further from the letter or figure before them than in any
+    reference: 65 units nearer in the Bold, with 35 less after them; 60 to 100 nearer in
+    the Bold Italic, whose low quotes go with the comma. The punctuation space follows the
+    full stop.
+  - The dashes stood far from the letter before them in the italics: the en dash 60 nearer in
+    the Italic and 100 in the Bold Italic, the em dash 75 and 140, the Bold Italic's hyphen 35.
+  - The italics' old-style figures stood right of the middle of their width, tight before
+    letters and signs and loose after them. All 80 to the left; their widths and the
+    distance from figure to figure are as before.
+  - The italics' tabular figures 40 and 50 narrower, the figure space and the figure dash
+    with them.
+  - The italics' slash before the esh and the two hooked letters like it is kerned 90: it all
+    but touched the hook.
+  - The signs' sides are in the LOWER_SIDES tables, put on after the computed kerning. Pairs that
+    the change set tighter than any reference are kerned back: most of them Greek and
+    Cyrillic, and W Y v y before the Bold's comma. Before and after:
+    proofs/2026-12/signs-spacing-2026-12-25.pdf.
+  - Baselines: widths and kerning of the common glyphs, lookup order, and the shaping of all
+    strings with these signs or figures, the same glyphs at the new distances.
+
 2026-12-25 The Regular's old-style figures, 4 5, and marks at the letter's middle
   - Approved by the designer on proofs/2026-12/oldstyle-figures-regular-trial-2026-12-25.pdf,
     oldstyle-four-five-2026-12-25.pdf (step C in the Regular, B in the other styles) and

@@ -162,6 +162,38 @@ the Cyrillic pairs before generating. A kern of the Italic reaches the Bold Ital
 scaled: None in `ITALIC_BOLD_KERNING` where not wanted (n t, u s). Small capitals of
 the IPA (ɪ ɴ ʜ) match `f`'s left side by chance: (0, 0) in the Bold Italic's table.
 
+## The signs' sides (2026-12-25)
+
+The stops and dashes of the bolds and the italics have entries by glyph name in
+the LOWER_SIDES tables, not in the SIDEBEARINGS ones: those are applied after
+`italic_kerning`, which computes a pair from its unkerned white and would take a
+sidebearing back in every kerned pair. A form with a component at a height
+(`endash.case`) needs its own entry; an alias (`uni2010`) follows. Values from
+`scripts/quality/spacing_audit.py`; pairs a side sets too tight are kerned back in
+the style's kerning table (no more than about 90: a PDF reader takes a larger kern
+for a space). The tabular figures are narrower than the 0 by
+`ITALIC_TABULAR_NARROWER` and `BOLD_ITALIC_TABULAR_NARROWER`
+(`space_figures.tabular_width`).
+
+When a sign's side moves (learned 2026-12-25: `W, Y, v, y,` in the Bold came out too
+tight, found by the tests only after a whole generate run):
+
+- Check every group kerned with the sign again: the old kern was fitted to the old
+  side, and the two add up.
+- Before the long `make generate`, run the strict tests on trial UFOs
+  (`MYIA_SOURCES=build/trial`, the four styles; a folder outside the repository fails):
+  `tests/test_latin_pairs.py`, `test_collisions.py`, `test_kerning_groups.py` (pairs,
+  the low quotes standing as the comma, a member tighter than its group).
+- A finding on one member of a kerning group counts for the group (`y...` for `y,`).
+- Kern the sign that moved, not its group, where the group has members that stay: the
+  colon's holds the Greek raised dot.
+- A pair added to BOLD_KERNING is no longer computed for the Bold Italic, which then has the
+  Italic's scaled value: give it one in ITALIC_BOLD_KERNING.
+
+`spacing_audit.py` does not replace them. It looks for whole kinds that are off and is
+lenient with a single pair: outside only where white and share agree, and over more
+references than the pair test (Old Standard too), whose rhythm is another as well.
+
 ## Quotes and hyphens beside capitals (2026-12-22)
 
 A hyphen or a quote faces a capital in too few rows for the share below,

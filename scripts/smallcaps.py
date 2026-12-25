@@ -118,6 +118,13 @@ CAP_SC_KERNING = {
 # (approved 2026-11-07, docs/2026-11/hook-reference-reset-review-2026-11-07.md).
 # Final values: first whole-unit separation plus 16 units of clearance.
 SMALLCAP_KERNING = {
+    "Bold": {
+        # the stops nearer (data_bold.BOLD_LOWER_SIDES, 2026-12-25): these keep their room
+        ("g.sc", "public.kern2.comma"): 65,
+        ("g.sc", "colon"): 40,
+        ("g.sc", "semicolon"): 45,
+        ("ae.sc", "public.kern2.comma"): 55,
+    },
     "Italic": {
         ("q.sc", "florin.sc"): 73,
         ("r.sc", "florin.sc"): 29,

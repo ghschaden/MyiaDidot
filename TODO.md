@@ -6,7 +6,7 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
-- [ ] **Left of the spacing audit of 2026-12-25** (`scripts/quality/spacing_audit.py`; page 2 of `proofs/2026-12/audit-marks-and-spacing-2026-12-25.pdf`), a trial sheet first: the bolds' `. , : ;` 25–55 units too far from letters and lining figures; the Bold Italic's hyphens and dashes 40–75 too far from the letter before, the Italic's less so; the Italic's `/ʃ` nearly touching; tabular figures of the italics 20–40 loose.
+- [ ] **Left of the spacing audit of 2026-12-25** (`scripts/quality/spacing_audit.py`), optional, a trial sheet first: in the bolds the closing signs after letters and before stops, and the opening signs before capitals, stand looser than in any reference; Greek beside `/` in the italics.
 - [ ] **An accented narrow letter after `ʃ f`** (`ʃĩ ʃï fɪ̃ fɨ̃`): the accent meets the hook, in all four styles; kerning.
 - [ ] **Left of the marks**: 90 combinations that touch (`tests/data/marks-on-letters.txt`), `ɳ̰ ʐ̰ ɖ̰` first; stacked marks past the Windows clipping heights (up to 2617 against 2342, down to −1520 against −987).
 - [ ] **Marks on superscript letters and digits** (`ʰ̃ ⁿ̥ 1̅`): none attaches; anchors at build time as the letters' (`scripts/mark_anchors.py`).

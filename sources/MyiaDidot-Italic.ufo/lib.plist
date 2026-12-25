@@ -5138,8 +5138,6 @@
 			<string>added</string>
 			<key>ff.short zerosuperior</key>
 			<string>added</string>
-			<key>fouroldstyle bracketright</key>
-			<string>added</string>
 			<key>g uni0285</key>
 			<string>added</string>
 			<key>h uni026B</key>
@@ -10872,15 +10870,11 @@
 			<string>added</string>
 			<key>s uni0285</key>
 			<string>added</string>
-			<key>sevenoldstyle twosuperior</key>
-			<string>added</string>
 			<key>t uni0285</key>
 			<string>added</string>
 			<key>theta uni0282</key>
 			<string>added</string>
 			<key>theta uni0285</key>
-			<string>added</string>
-			<key>twooldstyle twosuperior</key>
 			<string>added</string>
 			<key>u uni026B</key>
 			<string>added</string>
@@ -19787,8 +19781,28 @@
 			</array>
 			<key>eightoldstyle</key>
 			<array>
-				<integer>40</integer>
-				<integer>56</integer>
+				<integer>-40</integer>
+				<integer>136</integer>
+			</array>
+			<key>emdash</key>
+			<array>
+				<integer>-75</integer>
+				<integer>0</integer>
+			</array>
+			<key>emdash.case</key>
+			<array>
+				<integer>-75</integer>
+				<integer>0</integer>
+			</array>
+			<key>endash</key>
+			<array>
+				<integer>-60</integer>
+				<integer>0</integer>
+			</array>
+			<key>endash.case</key>
+			<array>
+				<integer>-60</integer>
+				<integer>0</integer>
 			</array>
 			<key>eogonek</key>
 			<array>
@@ -19877,8 +19891,8 @@
 			</array>
 			<key>fiveoldstyle</key>
 			<array>
-				<integer>4</integer>
-				<integer>16</integer>
+				<integer>-76</integer>
+				<integer>96</integer>
 			</array>
 			<key>fl</key>
 			<array>
@@ -19887,8 +19901,8 @@
 			</array>
 			<key>fouroldstyle</key>
 			<array>
-				<integer>20</integer>
-				<integer>42</integer>
+				<integer>-60</integer>
+				<integer>122</integer>
 			</array>
 			<key>g</key>
 			<array>
@@ -19982,8 +19996,8 @@
 			</array>
 			<key>nineoldstyle</key>
 			<array>
-				<integer>-10</integer>
-				<integer>-4</integer>
+				<integer>-90</integer>
+				<integer>76</integer>
 			</array>
 			<key>nu</key>
 			<array>
@@ -20042,8 +20056,8 @@
 			</array>
 			<key>oneoldstyle</key>
 			<array>
-				<integer>104</integer>
-				<integer>86</integer>
+				<integer>24</integer>
+				<integer>166</integer>
 			</array>
 			<key>phi</key>
 			<array>
@@ -20082,8 +20096,8 @@
 			</array>
 			<key>sevenoldstyle</key>
 			<array>
-				<integer>28</integer>
-				<integer>71</integer>
+				<integer>-52</integer>
+				<integer>151</integer>
 			</array>
 			<key>sigma</key>
 			<array>
@@ -20102,8 +20116,8 @@
 			</array>
 			<key>sixoldstyle</key>
 			<array>
-				<integer>-10</integer>
-				<integer>-10</integer>
+				<integer>-90</integer>
+				<integer>70</integer>
 			</array>
 			<key>t</key>
 			<array>
@@ -20132,13 +20146,13 @@
 			</array>
 			<key>threeoldstyle</key>
 			<array>
-				<integer>96</integer>
-				<integer>26</integer>
+				<integer>16</integer>
+				<integer>106</integer>
 			</array>
 			<key>twooldstyle</key>
 			<array>
-				<integer>20</integer>
-				<integer>2</integer>
+				<integer>-60</integer>
+				<integer>82</integer>
 			</array>
 			<key>u1DF00</key>
 			<array>
@@ -21370,6 +21384,11 @@
 				<integer>0</integer>
 				<integer>0</integer>
 			</array>
+			<key>uni2015.case</key>
+			<array>
+				<integer>-75</integer>
+				<integer>0</integer>
+			</array>
 			<key>uni2C60</key>
 			<array>
 				<integer>-37</integer>
@@ -21532,13 +21551,13 @@
 			</array>
 			<key>zerooldstyle</key>
 			<array>
-				<integer>-10</integer>
-				<integer>1</integer>
+				<integer>-90</integer>
+				<integer>81</integer>
 			</array>
 			<key>zerooldstyle.zero</key>
 			<array>
-				<integer>-10</integer>
-				<integer>1</integer>
+				<integer>-90</integer>
+				<integer>81</integer>
 			</array>
 			<key>zeta</key>
 			<array>
