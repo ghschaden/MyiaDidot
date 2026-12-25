@@ -756,6 +756,10 @@ BOLD_SIDEBEARINGS = {"u1DF0C": (90, 0),  # 𝼌: room for its round loop (2026-1
                      "N": (37, 45), "n.sc": (39, 40)}
 # Pair-level corrections measured after the Bold's global kerning scale.
 BOLD_KERNING = {
+    # 4 5 (the designer, 2026-12-25, proofs/2026-12/oldstyle-four-five-2026-12-25.pdf): the
+    # 4's bar all but touched the 5. No more than 70: from about 100 on a PDF reader takes the
+    # gap for a space (14 50, tests/test_text_extraction.py); the rest is in the figures' sides
+    ("fouroldstyle", "fiveoldstyle"): 70,
     # after the capitals' new sides (2026-12-23): back inside the references' range, by the
     # share, sign_pairs.py (beside a hyphen) and greek_pairs.py (Cyrillic)
     ("public.kern1.A", "public.kern2.T"): -142, ("public.kern1.T", "public.kern2.A"): -102,
@@ -864,6 +868,6 @@ BOLD_LOWER_SIDES = {
     # proofs/2026-12/oldstyle-figures-spacing-2026-12-25.pdf): tighter than in any reference,
     # 1 3 7 most; the tabular forms stay as they are
     "zerooldstyle": (-10, -10), "oneoldstyle": (-7, 44), "twooldstyle": (-4, 2), "threeoldstyle": (85, -10),
-    "fouroldstyle": (30, 20), "fiveoldstyle": (50, 20), "sixoldstyle": (-10, 22), "sevenoldstyle": (-8, 44),
+    "fouroldstyle": (30, 35), "fiveoldstyle": (65, 20), "sixoldstyle": (-10, 22), "sevenoldstyle": (-8, 44),
     "eightoldstyle": (29, -3), "nineoldstyle": (-10, -7), "zerooldstyle.zero": (-10, -10),
 }

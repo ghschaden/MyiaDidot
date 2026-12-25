@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 The Regular's old-style figures, 4 5, and marks at the letter's middle
+  - Approved by the designer on proofs/2026-12/oldstyle-figures-regular-trial-2026-12-25.pdf,
+    oldstyle-four-five-2026-12-25.pdf (step C in the Regular, B in the other styles) and
+    marks-on-d-and-a-2026-12-25.pdf. Only sides, kerning and marks move; no outline changes.
+  - The Regular's old-style figures have more room at their sides, by figure (LOWER_SIDES), as
+    the other styles' since the same day; the tabular forms are as before.
+  - 4 5 stood nearly touching in all four styles, the 4's bar at the 5: the mean of the white
+    had not shown it, the nearest distance does. Now inside the references' range by that. The
+    pair is kerned 70 and the rest is in the sides of 4 and 5: from about 100 on a PDF reader
+    takes a kern for a space (14 50).
+  - The marks on D stood 10 to 17 % of its width to the left of its middle in all styles, those
+    below B 11 % in the italics; D's small cap alike. All moved, the precomposed letters too.
+  - In the italics a second accent on a letter drawn with its first (Ǻ̃ Ǻ̂ ǘ̃) stood to the left:
+    scripts/mark_anchors.py now takes the middle along the slant.
+  - tests/test_mark_anchors.py holds marks to the letter's middle.
+
 2026-12-25 Marks stand clear of every letter
   - Approved by the designer on proofs/2026-12/marks-on-letters-2026-12-25.pdf, pages
     1 and 2; pages 3 and 4 show what was added at the designer's word after them.
@@ -9396,6 +9412,7 @@ TODO.md.
 From "1.000 release":
 
 - [x] (2026-12-25, see the ChangeLog) **Marks on every letter**: anchors, second accents, tie bars, lost dots, small caps.
+- [x] (2026-12-25, see the ChangeLog) **The Regular's old-style figures**, 4 5 in all styles, the marks on D and B.
 - [x] (2026-12-25, see the ChangeLog) **Old-style figures' spacing** in the Italic and the bolds; the Bold Italic's old-style slashed zero.
 - [x] (2026-12-25, see the ChangeLog) **Metrics test**, and before it the figure dash and the Italic's slashed zero.
 - [x] (2026-12-25, see the ChangeLog) **Left of the letter pairs**: the Italic's `es` kerned, `en nd na` kept.

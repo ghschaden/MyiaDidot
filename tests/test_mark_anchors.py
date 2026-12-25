@@ -168,3 +168,35 @@ def test_the_marks_stand_over_every_letter(ttfont, shaper):
             if not left <= middle <= right:
                 loose.append(c + m)
     assert not loose, " ".join(loose)
+
+
+def test_marks_stand_at_the_letters_middle(ttfont, shaper):
+    """Along the slant: a mark below a capital or its small cap within 8 % of
+    the letter's width (D's stood 11 to 17 % to the left, the italics' B 11),
+    a second accent over a letter drawn with its first within 5 % of the
+    x-height (the italics' Ǻ̃: 26). The designer saw both, 2026-12-25."""
+    glyphs, slope = ttfont.getGlyphSet(), math.tan(math.radians(-ttfont["post"].italicAngle))
+
+    def off(text, features=None):
+        """the last mark's middle from the letter's, and the letter's width"""
+        x, spans = 0, []
+        for name, advance, dx, dy in shaper.shape(text, features):
+            pen = BoundsPen(glyphs)
+            glyphs[name].draw(TransformPen(pen, (1, 0, -slope, 1, x + dx - dy * slope, 0)))
+            spans.append((pen.bounds[0], pen.bounds[2]))
+            x += advance
+        assert len(spans) == 2, text
+        (a, b), (c, d) = spans
+        return (c + d - a - b) / 2, b - a
+
+    bad = []
+    for c in "ABDEHIKLMNORSTUVWXYZ":
+        for text, features in ((c + "\u0329", None), (c.lower() + "\u0329", {"smcp": True})):
+            by, width = off(text, features)
+            if abs(by) > 0.08 * width:
+                bad.append(f"{text} {'small cap ' if features else ''}{100 * by / width:+.0f} % of its width")
+    for text in ("Ǻ\u0303", "Ǻ\u0302", "ǘ\u0303"):
+        by, _ = off(text)
+        if abs(by) > 0.05 * ttfont["OS/2"].sxHeight:
+            bad.append(f"{text} {100 * by / ttfont['OS/2'].sxHeight:+.0f} % of the x-height")
+    assert not bad, "; ".join(bad)

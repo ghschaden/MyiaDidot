@@ -1483,4 +1483,12 @@ LOWER_SIDES = {
     # than in any reference, the rounds in range
     **{c: (-14, 0) for c in "BDEFKLPR"}, "H": (-14, -14), "I": (-14, -14), "M": (-14, -14),
     "N": (-14, 0), "S": (-20, -10), "T": (-14, -10), "U": (-8, -2), "Z": (-14, -5),
+    # the old-style figures (the designer, 2026-12-25,
+    # proofs/2026-12/oldstyle-figures-regular-trial-2026-12-25.pdf, the 4's right from
+    # oldstyle-four-five-2026-12-25.pdf, step C; the pair 4 5 is kerned in the UFO, 70
+    # at most: more reads as a space in a PDF); the
+    # tabular forms stay as they are
+    "zerooldstyle": (-10, -10), "oneoldstyle": (27, 40), "twooldstyle": (16, 6), "threeoldstyle": (76, -10),
+    "fouroldstyle": (23, 80), "fiveoldstyle": (10, 53), "sixoldstyle": (-4, 42), "sevenoldstyle": (35, 30),
+    "eightoldstyle": (35, 10), "nineoldstyle": (-10, -10), "zerooldstyle.zero": (-10, -10),
 }

@@ -1495,6 +1495,10 @@ ITALIC_ANCHOR_NUDGE = {("u", "Horn"): 45, ("e", "Dotaccent"): 93, ("z", "Dotacce
 # Most pairs had no source pair adjustment. va overrides its inherited class
 # pair; fr is made 33 units looser relative to the references' range.
 ITALIC_BOLD_KERNING = {
+    # 4 5 (the designer, 2026-12-25, proofs/2026-12/oldstyle-four-five-2026-12-25.pdf): the
+    # 4's bar all but touched the 5. No more than 70: from about 100 on a PDF reader takes the
+    # gap for a space (14 50, tests/test_text_extraction.py); the rest is in the figures' sides
+    ("fouroldstyle", "fiveoldstyle"): 70,
     # what the lowercase's sides leave outside (2026-12-23, proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf)
     ("l", "s"): 28, ("public.kern1.b", "i"): 22, ("t", "i"): -12,
     ("n", "t"): None, ("u", "s"): None,  # the Italic's, scaled: not wanted here
@@ -1761,6 +1765,6 @@ BOLD_ITALIC_LOWER_SIDES = {
     # proofs/2026-12/oldstyle-figures-spacing-2026-12-25.pdf): tighter than in any reference,
     # 1 3 7 most; the tabular forms stay as they are
     "zerooldstyle": (-10, -6), "oneoldstyle": (74, 66), "twooldstyle": (28, 13), "threeoldstyle": (74, 29),
-    "fouroldstyle": (62, 21), "fiveoldstyle": (25, 34), "sixoldstyle": (-10, 22), "sevenoldstyle": (32, 73),
+    "fouroldstyle": (62, 66), "fiveoldstyle": (35, 34), "sixoldstyle": (-10, 22), "sevenoldstyle": (32, 73),
     "eightoldstyle": (35, 36), "nineoldstyle": (-10, -10), "zerooldstyle.zero": (-10, -6),
 }

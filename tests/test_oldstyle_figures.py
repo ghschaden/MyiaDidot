@@ -4,6 +4,7 @@ from copy import deepcopy
 
 import pytest
 import ufoLib2
+from built_from import KEY, stamp
 from conftest import ROOT
 from glyph_lint import lint_glyph
 from oldstyle_figures import FIGURES, finish
@@ -15,6 +16,8 @@ from respace import sides_off
 def test_approved_figures_rebuild_and_tabular_forms_follow(style):
     font = ufoLib2.Font.open(ROOT / f'sources/MyiaDidot-{style}.ufo')
     sides_off(font)  # the drawings as approved, without the style's own sides (as style_write runs finish)
+    if KEY in font['zerooldstyle.zero'].lib:
+        stamp(font, 'zerooldstyle.zero', ['zerooldstyle'])  # recorded with the sides on
     names = [d + 'oldstyle' for d in FIGURES] + ['zerooldstyle.zero']
     affected = set(names + [n + '.tf' for n in names])
     before = deepcopy(font)

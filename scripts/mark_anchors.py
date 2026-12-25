@@ -39,6 +39,8 @@ from pathlib import Path
 
 import pathops
 import ufoLib2
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mark_forms  # noqa: E402
@@ -151,7 +153,9 @@ def finish(font):
         if b is None:
             continue
         have = {a.name: a for a in g.anchors}
-        middle = (b.xMin + b.xMax) / 2 - (b.yMin + b.yMax) / 2 * slope
+        pen = BoundsPen(font)  # along the slant: a tall letter's upright box leans to the right
+        g.draw(TransformPen(pen, (1, 0, -slope, 1, 0, 0)))
+        middle = (pen.bounds[0] + pen.bounds[2]) / 2
         accents = [(n, x + dx, y + dy) for name, dx, dy in parts(font, g) for n, x, y in on.get(name, ())]
         tops = [t for t in accents if t[0] == "TopMark" and t[2] > b.yMax - 5]
         feet = [t for t in accents if t[0] == "BottomMark" and t[2] < b.yMin + 5]

@@ -7,12 +7,12 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
 - [ ] **Left of the spacing audit of 2026-12-25** (`scripts/quality/spacing_audit.py`; page 2 of `proofs/2026-12/audit-marks-and-spacing-2026-12-25.pdf`), a trial sheet first: the bolds' `. , : ;` 25–55 units too far from letters and lining figures; the Bold Italic's hyphens and dashes 40–75 too far from the letter before, the Italic's less so; the Italic's `/ʃ` nearly touching; tabular figures of the italics 20–40 loose.
-- [ ] **The Regular's old-style figures**: the trial on `proofs/2026-12/oldstyle-figures-regular-trial-2026-12-25.pdf` to be judged.
 - [ ] **An accented narrow letter after `ʃ f`** (`ʃĩ ʃï fɪ̃ fɨ̃`): the accent meets the hook, in all four styles; kerning.
 - [ ] **Left of the marks**: 90 combinations that touch (`tests/data/marks-on-letters.txt`), `ɳ̰ ʐ̰ ɖ̰` first; stacked marks past the Windows clipping heights (up to 2617 against 2342, down to −1520 against −987).
 - [ ] **Marks on superscript letters and digits** (`ʰ̃ ⁿ̥ 1̅`): none attaches; anchors at build time as the letters' (`scripts/mark_anchors.py`).
 - [ ] **Tests still to write**: spacing by kind; letters that must differ (the Italic's `a ɑ`, `ɣ γ`); line height with stacked marks; plain text set as before a change in the build step (the shaping report compiles both sides with the new step); features two and three together; accents, dashes and signs at matching heights in the four styles; the thinnest hairline of superscripts and at footnote sizes.
-- [ ] **By hand, with 0.95**: Word, InDesign and macOS (their own shapers); print at 8–10 pt; the trial book set again with the new build.
+- [ ] **By hand, with 0.95**: print at 8–10 pt; the trial book set again with the new build.
+- [ ] **Shapers not at hand**: the designer has no InDesign and no macOS. Core Text (macOS) and DirectWrite (Windows, Word) could be tried on GitHub's own runners with the page of `tests/test_latex_marks.py`; InDesign only by a tester of 0.95, and the release notes say it is untested.
 - [ ] **0.95 release**, to be tried on real texts for some weeks; then only what that shows.
 - [ ] Run full QA (`make qa`, `make udhr`, `make reproduce`, `make precommit`).
 - [ ] Update `README.md`, `FONTLOG.txt`, and specimen/CTAN docs with final counts and coverage.
@@ -22,6 +22,7 @@ What stays fixed from 1.000 on: README.md, "Versions and layout stability". New 
 
 Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly the uprights' Theano drawing against the italics' Old Standard one. Done from the same review: `Þ € °`, dashes, maths signs, `Ф` `У`, `ẞ` `ß.sc`, `@` hyphen fraction slash `ª º`, letter colour, `¬`, PANOSE (FONTLOG 2026-12-23). Each wants a trial and a sheet first.
 
+- [ ] **Left of the marks on D** (2026-12-25): the Regular's Ꟈ and its small cap (`uniA7C7`, `uniA7C8.sc`; the Bold follows) still have D's old anchors, to the left of the middle.
 - [ ] **Left of the small-cap signs** (optional): tabular small-cap figures (`tnum` in small caps gives the full-height ones); the Bold Italic slashed zero's nick of a few units where the slash meets the bowl.
 
 ## Verification & proofing follow-ups

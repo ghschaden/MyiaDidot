@@ -1418,6 +1418,10 @@ E_BEFORE_S = {(e, s): -20
 # (docs/claude/spacing.md, "What stays a hand exception"): f, its top
 # hanging over, closer to the letters with a stem
 ITALIC_KERNING = {
+    # 4 5 (the designer, 2026-12-25, proofs/2026-12/oldstyle-four-five-2026-12-25.pdf): the
+    # 4's bar all but touched the 5. No more than 70: from about 100 on a PDF reader takes the
+    # gap for a space (14 50, tests/test_text_extraction.py); the rest is in the figures' sides
+    ("fouroldstyle", "fiveoldstyle"): 70,
     # what the lowercase's sides leave tight (2026-12-23, proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf)
     ("u", "s"): 26, ("l", "s"): 22, ("n", "t"): 20,
     **E_BEFORE_S,
@@ -1797,6 +1801,6 @@ ITALIC_LOWER_SIDES = {
     # proofs/2026-12/oldstyle-figures-spacing-2026-12-25.pdf): tighter than in any reference,
     # 1 3 7 most; the tabular forms stay as they are
     "zerooldstyle": (-10, 1), "oneoldstyle": (104, 86), "twooldstyle": (20, 2), "threeoldstyle": (96, 26),
-    "fouroldstyle": (20, 7), "fiveoldstyle": (4, 16), "sixoldstyle": (-10, -10), "sevenoldstyle": (28, 71),
+    "fouroldstyle": (20, 42), "fiveoldstyle": (4, 16), "sixoldstyle": (-10, -10), "sevenoldstyle": (28, 71),
     "eightoldstyle": (40, 56), "nineoldstyle": (-10, -4), "zerooldstyle.zero": (-10, 1),
 }
