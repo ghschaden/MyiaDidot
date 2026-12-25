@@ -860,4 +860,10 @@ BOLD_LOWER_SIDES = {
     "N": (-20, 0), "S": (-40, -20), "T": (-28, -20), "U": (0, 10), "Z": (-28, -10),
     # right sides U's only by chance: already as near as H's new one
     **{c: (-28, 0) for c in "ШЏǶ"}, "Ŋ": (0, -6),
+    # the old-style figures (the designer, 2026-12-25,
+    # proofs/2026-12/oldstyle-figures-spacing-2026-12-25.pdf): tighter than in any reference,
+    # 1 3 7 most; the tabular forms stay as they are
+    "zerooldstyle": (-10, -10), "oneoldstyle": (-7, 44), "twooldstyle": (-4, 2), "threeoldstyle": (85, -10),
+    "fouroldstyle": (30, 20), "fiveoldstyle": (50, 20), "sixoldstyle": (-10, 22), "sevenoldstyle": (-8, 44),
+    "eightoldstyle": (29, -3), "nineoldstyle": (-10, -7), "zerooldstyle.zero": (-10, -10),
 }

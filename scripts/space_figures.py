@@ -309,6 +309,25 @@ def space(font):
     return done
 
 
+def slashed_as_zero(font):
+    """Each slashed zero as wide as its zero and its ink where the zero's
+    is, its tabular form as the zero's. For a zero put back as drawn after
+    space() (make_bold.py): the slashed one was made of it as fitted, and
+    the Bold Italic's old-style one stood 12 wider (2026-12-25)."""
+    for base in SLASHES:
+        name = base + ".zero"
+        if base not in font or name not in font:
+            continue
+        zero, g = font[base], font[name]
+        g.move((round(zero.getBounds(font).xMin - g.getBounds(font).xMin), 0))
+        g.width = zero.width
+        if base + ".tf" in font and name + ".tf" in font:
+            tab, tabular = font[base + ".tf"], font[name + ".tf"]
+            place = tab.components[0].transformation[4]
+            if (tabular.width, tabular.components[0].transformation[4]) != (tab.width, place):
+                _component(font, name + ".tf", name, tab.width, place)
+
+
 def _component(font, name, base, width, dx):
     if name in font:
         del font[name]

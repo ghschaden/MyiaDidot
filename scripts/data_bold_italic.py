@@ -1757,4 +1757,10 @@ BOLD_ITALIC_LOWER_SIDES = {
     # as their letter, drawn too differently for side_table to see
     **{c: (32, 0) for c in "ʈȶ𝼉"}, **{c: (30, 0) for c in "ᵮᶂ"}, **{c: (14, 0) for c in "ɏỿ"}, "ƥ": (8, 0),
     "f.short": (30, 0), "ff.short": (30, 0),  # (f and ff at an offset)
+    # the old-style figures (the designer, 2026-12-25,
+    # proofs/2026-12/oldstyle-figures-spacing-2026-12-25.pdf): tighter than in any reference,
+    # 1 3 7 most; the tabular forms stay as they are
+    "zerooldstyle": (-10, -6), "oneoldstyle": (74, 66), "twooldstyle": (28, 13), "threeoldstyle": (74, 29),
+    "fouroldstyle": (62, 21), "fiveoldstyle": (25, 34), "sixoldstyle": (-10, 22), "sevenoldstyle": (32, 73),
+    "eightoldstyle": (35, 36), "nineoldstyle": (-10, -10), "zerooldstyle.zero": (-10, -6),
 }

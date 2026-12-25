@@ -161,6 +161,7 @@ from make_italic import (
     uncrossed,
 )
 from respace import CUT_KEY, classifier, respace, sidebearings, sides_off, sides_on
+from space_figures import slashed_as_zero
 from space_figures import space as space_figures
 from stroke_bold import SLIVER, emboldened, smooth_counter
 from style_write import (
@@ -2545,6 +2546,7 @@ def main():
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
     place_livonian(font, kept)
+    slashed_as_zero(font)  # the drawn zeros are back as saved
     blank_spaces.set_widths(font, regular)  # last: recipes are built on the space
     write(font, Path(args.bold), separate_stacks=True, kept=kept)
     construction_log.write({**dict.fromkeys(followed, "the style's base, its piece emboldened"), **whole}, drawn=kept)

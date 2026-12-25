@@ -1793,4 +1793,10 @@ ITALIC_LOWER_SIDES = {
     "W": (0, -10), "X": (-16, -30), "Y": (28, -10), "Z": (-24, 0),
     # shaped as one of these, drawn too differently for side_table to see
     **{c: (-37, 0) for c in "КҚБ"}, "Ҷ": (0, -37), "T_h": (-12, 0),
+    # the old-style figures (the designer, 2026-12-25,
+    # proofs/2026-12/oldstyle-figures-spacing-2026-12-25.pdf): tighter than in any reference,
+    # 1 3 7 most; the tabular forms stay as they are
+    "zerooldstyle": (-10, 1), "oneoldstyle": (104, 86), "twooldstyle": (20, 2), "threeoldstyle": (96, 26),
+    "fouroldstyle": (20, 7), "fiveoldstyle": (4, 16), "sixoldstyle": (-10, -10), "sevenoldstyle": (28, 71),
+    "eightoldstyle": (40, 56), "nineoldstyle": (-10, -4), "zerooldstyle.zero": (-10, 1),
 }

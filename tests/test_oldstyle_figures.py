@@ -8,11 +8,13 @@ from conftest import ROOT
 from glyph_lint import lint_glyph
 from oldstyle_figures import FIGURES, finish
 from quality.checks import construction
+from respace import sides_off
 
 
 @pytest.mark.parametrize("style", ("Regular", "Italic"))
 def test_approved_figures_rebuild_and_tabular_forms_follow(style):
     font = ufoLib2.Font.open(ROOT / f'sources/MyiaDidot-{style}.ufo')
+    sides_off(font)  # the drawings as approved, without the style's own sides (as style_write runs finish)
     names = [d + 'oldstyle' for d in FIGURES] + ['zerooldstyle.zero']
     affected = set(names + [n + '.tf' for n in names])
     before = deepcopy(font)
@@ -45,6 +47,7 @@ def test_approved_figures_rebuild_and_tabular_forms_follow(style):
 def test_other_styles_do_not_load_italic_drawings():
     for style in ('Bold', 'BoldItalic'):
         font = ufoLib2.Font.open(ROOT / f'sources/MyiaDidot-{style}.ufo')
+        sides_off(font)
         before = deepcopy(font['nineoldstyle'])
         finish(font)
         assert font['nineoldstyle'] == before
@@ -62,6 +65,7 @@ def test_bold_reduced_figures_keep_weight_and_room():
     from quality.strokes import strokes
 
     font = ufoLib2.Font.open(ROOT / 'sources/MyiaDidot-Bold.ufo')
+    sides_off(font)
     names = [d+'oldstyle' for d in FIGURES] + ['zerooldstyle.zero']
     before = {name: deepcopy(font[name]) for name in names}
     finish(font)
@@ -79,3 +83,14 @@ def test_bold_reduced_figures_keep_weight_and_room():
     assert left > 0 and glyph.width-right > 0
     assert glyph.width == 820
     assert all(not construction(font[name]) for name in names)
+
+
+@pytest.mark.parametrize("style", ("Regular", "Italic", "Bold", "BoldItalic"))
+def test_slashed_zeros_stand_as_the_zeros(style):
+    """as wide as the zero, the ink where its ink is, in every form"""
+    font = ufoLib2.Font.open(ROOT / f'sources/MyiaDidot-{style}.ufo')
+    for zero, slash in (("zero", "zero.zero"), ("zero.tf", "zero.zero.tf"), ("zero.sc", "zero.zero.sc"),
+                        ("zerooldstyle", "zerooldstyle.zero"), ("zerooldstyle.tf", "zerooldstyle.zero.tf")):
+        a, b = font[zero], font[slash]
+        assert a.width == b.width, slash
+        assert abs(a.getBounds(font).xMin - b.getBounds(font).xMin) <= 1, slash
