@@ -124,6 +124,7 @@ Moved from CLAUDE.md (its ground rules apply).
   builds the release's OTF, TTF and WOFF2 (`build_font.py`) and wants the
   shaping of the tests' own OTF (`font_builds.py`); `tests/test_latex_marks.py`
   compares a page of marks from LuaLaTeX (both renderers) and XeLaTeX;
+  `tests/test_mark_kerning.py` holds an accent clear of the hook before it;
   `tests/test_mark_anchors.py` puts the common marks on every letter;
   `tests/test_linguistic_text.py` reads the corpus lines under "Linguistics".
 - The outline lint's findings are kept per glyph (`scripts/lint_cache.py`,

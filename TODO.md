@@ -7,7 +7,6 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
 - [ ] **Left of the spacing audit of 2026-12-25** (`scripts/quality/spacing_audit.py`), optional, a trial sheet first: in the bolds the closing signs after letters and before stops, and the opening signs before capitals, stand looser than in any reference; Greek beside `/` in the italics.
-- [ ] **An accented narrow letter after `ʃ f`** (`ʃĩ ʃï fɪ̃ fɨ̃`): the accent meets the hook, in all four styles; kerning.
 - [ ] **Left of the marks**: 90 combinations that touch (`tests/data/marks-on-letters.txt`), `ɳ̰ ʐ̰ ɖ̰` first; stacked marks past the Windows clipping heights (up to 2617 against 2342, down to −1520 against −987).
 - [ ] **Marks on superscript letters and digits** (`ʰ̃ ⁿ̥ 1̅`): none attaches; anchors at build time as the letters' (`scripts/mark_anchors.py`).
 - [ ] **Tests still to write**: spacing by kind; letters that must differ (the Italic's `a ɑ`, `ɣ γ`); line height with stacked marks; plain text set as before a change in the build step (the shaping report compiles both sides with the new step); features two and three together; accents, dashes and signs at matching heights in the four styles; the thinnest hairline of superscripts and at footnote sizes.

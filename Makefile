@@ -83,12 +83,12 @@ ctan: otf
 	scripts/ctan.sh
 
 # PostScript hints: zones and stems measured per style, then otfautohint.
-fonts/otf/%.otf: sources/%.ufo $(UFO_FILES) scripts/add_stat.py scripts/ps_hints.py scripts/build_font.py scripts/mark_anchors.py scripts/mark_forms.py scripts/marks_below.py scripts/build_support.py uv.lock
+fonts/otf/%.otf: sources/%.ufo $(UFO_FILES) scripts/add_stat.py scripts/ps_hints.py scripts/build_font.py scripts/mark_anchors.py scripts/mark_forms.py scripts/mark_kerning.py scripts/marks_below.py scripts/build_support.py uv.lock
 	$(PY) scripts/build_font.py otf $< $@
 
 # Unhinted TTF in build/, then ttfautohint (with a control file made for the
 # font, kept in build/hinting/) into fonts/ttf.
-build/unhinted/%.ttf: sources/%.ufo $(UFO_FILES) scripts/build_font.py scripts/mark_anchors.py scripts/mark_forms.py scripts/marks_below.py scripts/build_support.py uv.lock
+build/unhinted/%.ttf: sources/%.ufo $(UFO_FILES) scripts/build_font.py scripts/mark_anchors.py scripts/mark_forms.py scripts/mark_kerning.py scripts/marks_below.py scripts/build_support.py uv.lock
 	$(PY) scripts/build_font.py unhinted $< $@
 
 fonts/ttf/%.ttf: build/unhinted/%.ttf scripts/add_stat.py scripts/hint_control.py scripts/quality/hint_zones.py scripts/build_font.py scripts/build_support.py uv.lock
@@ -104,7 +104,7 @@ fonts/webfonts/%.woff2: fonts/ttf/%.ttf scripts/build_font.py scripts/build_supp
 build/reference/TheanoDidot-Regular.otf: $(UPSTREAM) scripts/sfd_reference.py scripts/build_reference.py scripts/build_support.py
 	$(PY) scripts/build_reference.py $< build/reference
 
-build/compare/%.otf: sources/%.ufo $(UFO_FILES) scripts/build_font.py scripts/mark_anchors.py scripts/mark_forms.py scripts/marks_below.py scripts/build_support.py uv.lock
+build/compare/%.otf: sources/%.ufo $(UFO_FILES) scripts/build_font.py scripts/mark_anchors.py scripts/mark_forms.py scripts/mark_kerning.py scripts/marks_below.py scripts/build_support.py uv.lock
 	$(PY) scripts/build_font.py compare $< $@
 
 compare: build/reference/TheanoDidot-Regular.otf build/compare/$(FAMILY)-Regular.otf

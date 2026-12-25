@@ -22,7 +22,8 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 ROOT_SCRIPTS = Path(__file__).resolve().parent
-COMPILERS = ("font_builds.py", "mark_anchors.py", "mark_forms.py", "marks_below.py")  # their code decides the result
+COMPILERS = ("font_builds.py", "mark_anchors.py", "mark_forms.py", "mark_kerning.py", "marks_below.py", "kern_clear.py",
+             "draft_ligatures.py")  # their code decides the result
 CACHE_DIR = None  # override in tests
 PRUNE_DAYS = 30
 OPTIONS = {

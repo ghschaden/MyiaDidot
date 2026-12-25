@@ -23,7 +23,7 @@ letter and small cap gets what it lacks:
 The marks below get BottomMark and _BottomMark, as those above have TopMark.
 An anchor that is there is left alone, but one whose mark would run through the
 letter (ɸ above, a small cap's tail below), where no letter is built on it.
-The dotless letters and the tie bars' other heights: mark_forms.py.
+The dotless letters and the tie bars' other heights: mark_forms.py. The room for an accent after a hook (ʃɪ̃): mark_kerning.py.
 
 Made at build time, on the compiler's copy of the UFO (font_builds.py,
 build_font.py), as the kerning and mark tables are: nothing of it is in the
@@ -44,6 +44,7 @@ from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mark_forms  # noqa: E402
+import mark_kerning  # noqa: E402
 from marks_below import RAISE, path_of  # noqa: E402
 
 TALL, TOP, CAP, SMALL, OVER_T = 1400, 1528, 1580, 1156, 57  # b d h: ink from TALL up, Top at TOP; A O: TopCap; small caps: Top at SMALL over 1040; t: Top over its head
@@ -225,6 +226,7 @@ def finish(font):
             if y is not None and name not in have:
                 put(g, name, g.width, y)
     mark_forms.write(font, forms, [(g, b) for g, _ in letters(font) if (b := g.getBounds(font))])
+    mark_kerning.finish(font)
     return done
 
 

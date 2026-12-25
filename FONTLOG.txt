@@ -26,6 +26,19 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 An accent stands clear of the hook before it
+  - Approved by the designer on proofs/2026-12/hook-accents-trial-2026-12-25.pdf (form B). The
+    hooks of the esh, f, the long s, the tesh digraph, the esh with curl and above all the
+    implosives reached into the accent of a narrow letter after them, in all four styles.
+  - In the Regular and the Bold the esh and the long s take a shorter hook before such an
+    accent, as f has done before accented i, made from the finished letter; f also before
+    a letter whose accent is typed after it. No room is added there, or next to none.
+  - Where the hook still meets the accent (the implosives, the digraph, the italics) the
+    letters are kerned apart, just enough to leave 40 units of white. Letters without an
+    accent stand as before.
+  - Made at build time (scripts/mark_kerning.py): no outline, width or kerning in the
+    sources changes. New test: tests/test_mark_kerning.py.
+
 2026-12-25 Stops, dashes and figures at the references' distances (Italic, Bold, Bold Italic)
   - Approved by the designer on proofs/2026-12/signs-spacing-trial-2026-12-25.pdf. Only sides
     and kerning move; no outline changes. The Regular is as before.
@@ -9434,6 +9447,7 @@ TODO.md.
 
 From "1.000 release":
 
+- [x] (2026-12-25, see the ChangeLog) **An accented narrow letter after a hook** (`ʃĩ ʃï fɪ̃ fɨ̃`, and `ɗ ʄ ɠ`), in all four styles.
 - [x] (2026-12-25, see the ChangeLog) **Marks on every letter**: anchors, second accents, tie bars, lost dots, small caps.
 - [x] (2026-12-25, see the ChangeLog) **The Regular's old-style figures**, 4 5 in all styles, the marks on D and B.
 - [x] (2026-12-25, see the ChangeLog) **Old-style figures' spacing** in the Italic and the bolds; the Bold Italic's old-style slashed zero.

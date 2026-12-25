@@ -36,6 +36,14 @@ Moved from CLAUDE.md (its ground rules apply).
   compile through these, not with fontmake on `sources/`. An anchor in the UFO
   wins. `tests/test_mark_anchors.py`; what still touches, with its reason:
   `tests/data/marks-on-letters.txt`.
+- An accent after a hook (`ʃɪ̃ fɨ̈ ɗə̃ ʃĩ`): `scripts/mark_kerning.py`, called last
+  by `mark_anchors.finish`, so at build time only too. The kern feature gets rules
+  by hook, letter and mark (a pair cannot see a mark typed after its letter), an
+  accented character its own pair; both leave `kern_clear.ACCENT_CLEAR`. In the
+  uprights ʃ and ſ take a short hook there (`uni0283.short`, `longs.short`, made as
+  f.short from the finished letter), f and ff theirs. The letters are those of a
+  transcription (`kern_clear.TRANSCRIPTION`): with all of them the rules added
+  a third to the font. `tests/test_mark_kerning.py`.
 - Carets inside ligatures: `draft_ligatures.carets`, last on the Regular and in
   `style_write.write`, for a ligature that has none.
 - Small caps: `scripts/smallcaps.py UFO` rebuilds aliases, accented small
