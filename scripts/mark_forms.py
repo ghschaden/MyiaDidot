@@ -24,6 +24,7 @@ KNOWN = {"i": "dotlessi", "j": "uni0237", "uni0456": "dotlessi", "uni0458": "uni
 NOT_ABOVE = {"uni0334", "uni0335", "uni0315"}  # through or beside the letter
 AT = "lookup ccmpDotlessVariants {"
 ROOM = 50
+LOFTY = 1800  # a letter with its accent from here up: its own anchor sets the tie bar at the high form's height
 
 
 def contours(font, name):
@@ -98,16 +99,17 @@ def dotless(font):
     return out
 
 
-def tie_forms(font, low, lower, high):
+def tie_forms(font, low, lower, high, foot):
     """The tie bars moved: low (the depth of a tail), lower (of a mark below),
-    high (the top of an accent on a tall letter)."""
+    high (the top of an accent on a tall letter), from
+    foot, where the anchors set the bar's lowest ink over the letters."""
     made = {}
     for base, suffix, to in (("uni035C", "low", low), ("uni035F", "low", low), ("uni035C", "lower", lower),
                              ("uni035F", "lower", lower), ("uni0361", "high", high)):
         if base not in font:
             continue
         b, new = font[base].getBounds(font), f"{base}.{suffix}"
-        dy = round(to + ROOM - b.yMin if suffix == "high" else to - ROOM - b.yMax)
+        dy = round(to + ROOM - foot if suffix == "high" else to - ROOM - b.yMax)
         if new not in font:
             g = font.newGlyph(new)
             g.getPen().addComponent(base, (1, 0, 0, 1, 0, dy))
@@ -144,6 +146,7 @@ def rules(font, forms, letters):
         tailed = any_ - level
         tall = {g.name for g, b in letters if 1400 <= b.yMax <= 1600}
         accented = {g.name for g, b in letters if b.yMax > 1600 and ".sc" not in g.name}
+        lofty = {g.name for g, b in letters if b.yMax > LOFTY and ".sc" not in g.name}
         for lookup, suffix, of in (("TieLow", "low", ties), ("TieLower", "lower", ties), ("TieHigh", "high", ["uni0361"])):
             lines += [f"lookup {lookup} {{", *(f"    sub \\{n} by \\{n}.{suffix};" for n in of), f"}} {lookup};"]
         t = cls(ties)
@@ -151,11 +154,12 @@ def rules(font, forms, letters):
                   f"    sub {cls(any_)} {t}' lookup TieLower {cls(any_)} {cls(below)};",
                   f"    sub {cls(below)} {t}' lookup TieLower;",
                   *([f"    sub {cls(level)} {t}' lookup TieLow {cls(tailed)};"] if tailed else []),
+                  # after Á the anchor has raised the bar (mark_anchors.py): not a second time
+                  *([f"    ignore sub {cls(lofty)} \\uni0361';"] if lofty else []),
                   f"    sub \\uni0361' lookup TieHigh {cls(tall)} {cls(over)};",
                   f"    sub \\uni0361' lookup TieHigh {cls(tall)} {cls(below)} {cls(over)};",
                   f"    sub {cls(tall)} {cls(over)} \\uni0361' lookup TieHigh;",
-                  *([f"    sub \\uni0361' lookup TieHigh {cls(accented)};",
-                     f"    sub {cls(accented)} \\uni0361' lookup TieHigh;"] if accented else []),
+                  *([f"    sub \\uni0361' lookup TieHigh {cls(accented)};"] if accented else []),
                   "} ccmpTieForms;", "feature ccmp {\n    lookup ccmpTieForms;\n} ccmp;"]
     return "\n".join(lines)
 

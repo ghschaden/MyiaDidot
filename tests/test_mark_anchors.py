@@ -91,6 +91,30 @@ def test_a_tie_bar_clears_the_marks_and_tails_beside_it(ttfont, shaper):
     assert not bad, " ".join(bad)
 
 
+def test_a_tie_bar_stands_near_its_letter(ttfont, shaper):
+    """Over Á ĺ Ґ the bar was raised twice, by its anchor and by its high form
+    (2026-12-25: some 1000 units of white)."""
+    glyphs, far = ttfont.getGlyphSet(), []
+
+    def box(name):
+        pen = BoundsPen(glyphs)
+        glyphs[name].draw(pen)
+        return pen.bounds
+
+    for c in (chr(u) for u in shaper.cmap if unicodedata.category(chr(u)) in ("Ll", "Lu", "Lo")):
+        if 0xFB00 <= ord(c) <= 0xFB06:
+            continue  # the ligatures' own code points: nothing to tie
+        for text in (c + "\u0361a", c + "\u0361\u00c1"):
+            shaped = shaper.shape(text)
+            tie = next(((n, dy) for n, _, _, dy in shaped if n.startswith("uni0361")), None)
+            if not tie:
+                continue
+            top = max(1530, *(box(n)[3] + dy for n, _, _, dy in shaped if n != tie[0] and box(n)))
+            if not 0 < box(tie[0])[1] + tie[1] - top <= (220 if text[-1] == "a" else 600):
+                far.append(text)
+    assert not far, " ".join(far)
+
+
 def clashes(ttfont, shaper, text):
     glyphs, x, placed = ttfont.getGlyphSet(), 0, []
     for name, advance, dx, dy in shaper.shape(text):

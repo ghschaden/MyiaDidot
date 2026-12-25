@@ -6,7 +6,6 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
-- [ ] **Left of the marks**: stacked marks past the Windows clipping heights (up to 2617 against 2342, down to −1520 against −987).
 - [ ] **The tilde and the bar through a tall letter** (`d̴ b̴ t̴`): they stand on the letter's Top, so in the ascender, not at the middle of the x-height; their own anchor since 2026-12-25 (`Through`, `scripts/mark_anchors.py`), its height still to be chosen on a sheet.
 - [ ] **Marks on superscript letters and digits** (`ʰ̃ ⁿ̥ 1̅`): none attaches; anchors at build time as the letters' (`scripts/mark_anchors.py`).
 - [ ] **Tests still to write**: spacing by kind; letters that must differ (the Italic's `a ɑ`, `ɣ γ`); line height with stacked marks; plain text set as before a change in the build step (the shaping report compiles both sides with the new step); features two and three together; accents, dashes and signs at matching heights in the four styles; the thinnest hairline of superscripts and at footnote size (9 pt).

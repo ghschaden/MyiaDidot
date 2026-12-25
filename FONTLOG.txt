@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 Windows clips no mark in use; the raised tie bar at its height
+  - The clipping limits (usWinAscent, usWinDescent) are 2377 and 1132, from 2342 and
+    987. scripts/set_win_metrics.py now measures the compiled fonts, every glyph and the
+    marks typed after a letter that are in use: any letter or IPA letter with one mark
+    below (y̥ ɣ̥ ʝ̥ were cut in the uprights), capitals and tall letters with a macron or
+    tilde and an acute or grave (l̄́ β̃́).
+  - Decided against: room for every stack (2595 and 1600). Two marks below a tail (ŋ̩̥),
+    a ring or circumflex with a second accent on a tall letter (k̊́) and a comma below a
+    tail may still be cut on Windows; Charis SIL and Gentium leave such stacks outside
+    too. Programs that take their line spacing from these values would pay in every line.
+  - The line spacing of programs that follow the font's typographic values is as before.
+    Those that take the Windows values set lines 5 % wider.
+  - The raised tie bar stood 480 units too high (b͡d̂), and after Á ĺ Ґ it was raised twice,
+    some 1000 units above the letter: its shift left out what the anchor had already
+    raised. Now 50 over a tall letter's accent. Before and after, not yet seen by the
+    designer: proofs/2026-12/tie-bar-raised-2026-12-25.pdf.
+  - tests/test_win_metrics.py; tests/test_mark_anchors.py holds the tie bar near its letter.
+  - Baselines: the two limits, and the shaping digests (the reports compile both sides with
+    the new build step and so show no change; the old and the new fonts compared directly
+    on 412,928 strings a style differ only where there is a tie bar).
+
 2026-12-25 Wide marks go under the tail; the italics' accents on t and the dot of ḣ
   - Approved by the designer on proofs/2026-12/marks-wide-below-trial-2026-12-25.pdf.
   - The tilde, macron, dieresis, caron, breves and the like below a letter have an anchor of
@@ -9486,6 +9507,7 @@ From "1.000 release":
 
 - [x] (2026-12-25, see the ChangeLog) **Left of the spacing audit**: the bolds' brackets and quotes; Greek beside the italics' slash found to be right.
 - [x] (2026-12-25, see the ChangeLog) **An accented narrow letter after a hook** (`ʃĩ ʃï fɪ̃ fɨ̃`, and `ɗ ʄ ɠ`), in all four styles.
+- [x] (2026-12-25, see the ChangeLog) **Stacked marks and the Windows clipping limits**; the raised tie bar's height.
 - [x] (2026-12-25, see the ChangeLog) **Marks on every letter**: anchors, second accents, tie bars, lost dots, small caps.
 - [x] (2026-12-25, see the ChangeLog) **The Regular's old-style figures**, 4 5 in all styles, the marks on D and B.
 - [x] (2026-12-25, see the ChangeLog) **Old-style figures' spacing** in the Italic and the bolds; the Bold Italic's old-style slashed zero.

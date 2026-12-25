@@ -56,7 +56,8 @@ Details by topic, read the one the task touches:
   `make test` / `make reproduce` and the commit checks take one lock
   (6 threads at most: `JOBS`/`MYIA_JOBS`; your own parallel runs too).
 - Git is the only sync; the working copy is not file-synced.
-- `make winmetrics` after adding tall or deep glyphs.
+- `make winmetrics` after adding tall or deep glyphs or moving marks
+  (`tests/test_win_metrics.py`).
 - Hinting is generated at build time, nothing in the UFOs.
 - Run Python as `.venv/bin/python -I`. Shaping tests explicitly default to English; language-specific checks
   pass `language="de"`, `language="tr"`, and others as needed.

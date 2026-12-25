@@ -238,6 +238,7 @@ def finish(font):
         if b and not any(a.name == "_BottomMark" for a in g.anchors):
             put(g, "_BottomMark", at.x - at.y * slope, b.yMax + GAP / 2)
             put(g, "BottomMark", at.x - at.y * slope, b.yMin - GAP / 2)
+    high = TIE_FOOT  # the foot of the raised tie bar
     if {"uni0325", "p", "b", "acutecomb"} <= font.keys():
         def reach(letter, anchor, mark):
             """The ink of a mark on a letter: its lowest and highest."""
@@ -246,8 +247,10 @@ def finish(font):
             b = font[mark].getBounds(font)
             return b.yMin + at.y - own.y, b.yMax + at.y - own.y
 
+        accent = reach("b", "Acute", "acutecomb")[1]
+        high = accent + mark_forms.ROOM
         mark_forms.tie_forms(font, font["p"].getBounds(font).yMin, reach("n", "Bottom", "uni0325")[0],
-                             reach("b", "Acute", "acutecomb")[1])
+                             accent, TIE_FOOT)
     ties = [g for g in font if any(a.name in ("_Double", "_DoubleBelow") for a in g.anchors)]
     for g in ties:
         for a in g.anchors:
@@ -344,7 +347,8 @@ def finish(font):
         if not any(a.name in ("DotBelow", "BottomMark") for a in g.anchors):
             foot = next(a for a in g.anchors if a.name == "Bottom")
             put(g, "DotBelow", foot.x - foot.y * slope, foot.y - 20)
-        for name, y in (("Double", above and max(TIE_FOOT, b.yMax + 50) - above.yMin),
+        tie = high if b.yMax > mark_forms.LOFTY and ".sc" not in g.name else TIE_FOOT
+        for name, y in (("Double", above and max(tie, b.yMax + 50) - above.yMin),
                         ("DoubleBelow", below and (0 if b.yMin > TAIL else b.yMin - 50 - below.yMax))):
             if y is not None and name not in have:
                 put(g, name, g.width, y)

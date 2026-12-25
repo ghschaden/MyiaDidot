@@ -110,6 +110,9 @@ These localized forms are available:
 - **Cyrillic й on screen:** the breve keeps Theano Didot's ball ends.
   Below about 15 px its thin middle greys out, and й can look like ӥ.
   Print is not affected.
+- **Stacked marks on Windows:** some programs may cut off rare stacks on
+  screen: two marks below a letter with a tail (ŋ̩̥), or a ring or circumflex
+  with a second accent on a tall letter (k̊́).
 - **Cyrillic:** only the basic set. Non-Slavic Cyrillic orthographies are
   not covered.
 - **No variable font:** the four styles are separate static fonts.
