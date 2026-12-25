@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 What stays fixed from 1.000 on is recorded and tested; two widths mended first
+  - scripts/layout_metrics.py and tests/test_layout_metrics.py: the line height, the
+    widths of the common glyphs and the kerning between them, as README promises
+    them, recorded per style in tests/data/layout-metrics*.json. Common:
+    coverage.common_letters(), the figures, punctuation, signs and spaces of the
+    same sets, and all forms of these (small capitals, figures, ligatures, local
+    forms). New glyphs and rare letters are free. Until 1.000 a reviewed change is
+    recorded with update_test_data.py --metrics, which lists it; from 1.000 on
+    that takes additions only, until the next major version.
+  - The figure dash as wide as the tabular figures in the Regular (1152 to 1172)
+    and the Italic (1152 to 1171), its bar in the middle (space_figures.py).
+  - The Italic's slashed zero stood 42 left of the zero and 23 narrower: drawn,
+    it had not followed when the zero was spaced. Now as wide and where the
+    zero is, with its tabular form (1171, so columns line up) and its small
+    cap; the outline as drawn. The pair that kept the inverted question mark off
+    the small cap (22) fell away, as the plain zero needs none.
+  - The bolds are unchanged. Baselines: the shaping of 4,008 strings with the
+    figure dash in the Regular and the Italic, its width only.
+
 2026-12-25 The word space of the bolds, and the other blank glyphs (all four styles)
   - Approved by the designer on proofs/2026-12/bold-word-space-2026-12-25.pdf.
   - The emboldening adds its advance to every glyph, to the blank ones too: the
@@ -9333,6 +9352,7 @@ TODO.md.
 
 From "1.000 release":
 
+- [x] (2026-12-25, see the ChangeLog) **Metrics test**, and before it the figure dash and the Italic's slashed zero.
 - [x] (2026-12-25, see the ChangeLog) **Left of the letter pairs**: the Italic's `es` kerned, `en nd na` kept.
 - [x] (2026-12-25, see the ChangeLog) **Unjudged findings, common letters**: 140 lines counted and judged, all kept; the rare signs' lines stay open in TODO.md.
 

@@ -209,3 +209,14 @@ Moved from CLAUDE.md (its ground rules apply).
   (winding.orient in style_write.write and smallcaps); a glyph drawn by
   hand or a script that writes a UFO directly must wind so too.
 
+## The layout metrics (2026-12-25)
+
+`tests/test_layout_metrics.py` holds what README ("Versions and layout
+stability") keeps fixed from 1.000 on: the line height, the common
+glyphs' widths and the kerning between them, against
+`tests/data/layout-metrics*.json`. `scripts/layout_metrics.py` says which
+glyphs are common. The kerning is compared as it falls on two glyphs, so
+moving a value between groups and exceptions is no change. An intended
+change before 1.000: `update_test_data.py --metrics --ufo UFO` lists what
+it records; read the list. From 1.000 on it refuses changes until
+`versionMajor` goes up. A new common glyph is held only once recorded.

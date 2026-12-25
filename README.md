@@ -142,8 +142,8 @@ Full Charis coverage is not a condition for 1.000. The steps before it are:
 1. a last pass over the spacing, kerning and drawing of the common letters
    in all four styles;
 2. an automatic test that fails when a fixed width, kerning pair or the
-   line height changes (the line height stays as it is: the letters still
-   planned fit it);
+   line height changes (done: `tests/test_layout_metrics.py`; the line height
+   stays as it is: the letters still planned fit it);
 3. a 0.95 release to be tried on real texts.
 
 ## Credits

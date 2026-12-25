@@ -272,6 +272,13 @@ def space(font):
     tabular = [n for n in lining + ["zero.zero"] + done + ["zerooldstyle.zero"] if n in font]
     for name in tabular:
         _component(font, name + ".tf", name, tab, round((tab - font[name].width) / 2))
+    # the figure dash as wide as they are, its bar (the minus) in the middle
+    if "figuredash" in font and font["figuredash"].width != tab:
+        dash = font["figuredash"]
+        dx = (tab - dash.width) // 2
+        for c in dash.components:
+            c.transformation = (*c.transformation[:4], c.transformation[4] + dx, c.transformation[5])
+        dash.width = tab
     # the proportional lining figures had their own glyphs before 2026-11-14
     gone = [d + ".pf" for d in FIGURES + ("zero.zero",) if d + ".pf" in font]
     for name in gone:

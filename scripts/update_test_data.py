@@ -11,6 +11,7 @@
     python scripts/update_test_data.py --emboldened --ufo UFO --reason "..."
     python scripts/update_test_data.py --styles --ufo UFO --reason "..."
     python scripts/update_test_data.py --lookups --ufo UFO
+    python scripts/update_test_data.py --metrics --ufo UFO
     python scripts/update_test_data.py --greek --ufo UFO --reason "..."
     python scripts/update_test_data.py --hinting --ufo UFO --reason "..."
 
@@ -48,7 +49,10 @@ tests/test_greek_pairs.py), each with how far off it is now. --cyrillic:
 the Cyrillic pairs outside the references' whole range (cyrillic-pairs.txt
 ..., tests/test_cyrillic_pairs.py). --latin: the italics' Latin pairs
 outside the reference italics' range (latin-pairs-Italic.txt ...,
-tests/test_latin_pairs.py), off in shares of the rhythm.
+tests/test_latin_pairs.py), off in shares of the rhythm. --metrics: the
+line height, the common glyphs' widths and their kerning
+(layout-metrics.json ..., scripts/layout_metrics.py), the changes listed;
+from 1.000 on it records additions only.
 """
 
 import argparse
@@ -169,6 +173,7 @@ def main():
     ap.add_argument("--styles", action="store_true")
     ap.add_argument("--hinting", action="store_true")
     ap.add_argument("--lookups", action="store_true")
+    ap.add_argument("--metrics", action="store_true")
     ap.add_argument("--greek", action="store_true")
     ap.add_argument("--cyrillic", action="store_true")
     ap.add_argument("--latin", action="store_true")
@@ -185,6 +190,21 @@ def main():
             raise SystemExit("baselines not written: source changed during review; retry")
         publish_files(outputs)
 
+    if args.metrics:
+        import layout_metrics
+
+        font, path = ufoLib2.Font.open(args.ufo), style_data("layout-metrics.json", args.ufo)
+        found = []
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            found = layout_metrics.changes(data, font)
+            print("\n".join(found))
+            if found and not layout_metrics.may_record(data, font):
+                raise SystemExit(f"{path.name} not written: {len(found)} changes, fixed until the next major version "
+                                 "(README.md, Versions and layout stability)")
+        new = layout_metrics.collect(font)
+        outputs[path] = json.dumps(new, ensure_ascii=False, indent=0) + "\n"
+        print(f"{path.name}: {len(new['widths'])} glyphs, {len(found)} changes")
     lists = []
     if args.lint:
         lists.append(("glyph-lint.txt", "glyph_lint.py", lambda: lint_keys(ufoLib2.Font.open(args.ufo))))
@@ -282,7 +302,7 @@ def main():
               f"{len(set(listed) - set(found))} gone")
     shaping = (args.golden, args.digest, args.cmap, args.exceptions, args.lookups, args.greek, args.cyrillic,
                args.latin)
-    if lists and not any(shaping):
+    if (lists or args.metrics) and not any(shaping):
         publish()
         return
     if not any(shaping):

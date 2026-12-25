@@ -1,44 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="zero.zero" format="2">
-	<advance width="1148"/>
+	<advance width="1171"/>
 	<outline>
 		<contour>
-			<point x="138" y="496" type="curve" smooth="yes"/>
-			<point x="138" y="884"/>
-			<point x="409" y="1408"/>
-			<point x="796" y="1408" type="curve" smooth="yes"/>
-			<point x="1017" y="1408"/>
-			<point x="1110" y="1163"/>
-			<point x="1110" y="830" type="curve" smooth="yes"/>
-			<point x="1110" y="442"/>
-			<point x="839" y="-31"/>
-			<point x="451" y="-31" type="curve" smooth="yes"/>
-			<point x="230" y="-31"/>
-			<point x="138" y="190"/>
+			<point x="180" y="496" type="curve" smooth="yes"/>
+			<point x="180" y="884"/>
+			<point x="451" y="1408"/>
+			<point x="838" y="1408" type="curve" smooth="yes"/>
+			<point x="1059" y="1408"/>
+			<point x="1152" y="1163"/>
+			<point x="1152" y="830" type="curve" smooth="yes"/>
+			<point x="1152" y="442"/>
+			<point x="881" y="-31"/>
+			<point x="493" y="-31" type="curve" smooth="yes"/>
+			<point x="272" y="-31"/>
+			<point x="180" y="190"/>
 		</contour>
 		<contour>
-			<point x="939" y="1002" type="curve"/>
-			<point x="306" y="256" type="line"/>
-			<point x="309" y="135"/>
-			<point x="338" y="31"/>
-			<point x="447" y="31" type="curve" smooth="yes"/>
-			<point x="638" y="31"/>
-			<point x="732" y="229"/>
-			<point x="811" y="461" type="curve" smooth="yes"/>
-			<point x="872" y="640"/>
-			<point x="927" y="842"/>
+			<point x="981" y="1002" type="curve"/>
+			<point x="348" y="256" type="line"/>
+			<point x="351" y="135"/>
+			<point x="380" y="31"/>
+			<point x="489" y="31" type="curve" smooth="yes"/>
+			<point x="680" y="31"/>
+			<point x="774" y="229"/>
+			<point x="853" y="461" type="curve" smooth="yes"/>
+			<point x="914" y="640"/>
+			<point x="969" y="842"/>
 		</contour>
 		<contour>
-			<point x="310" y="358" type="curve"/>
-			<point x="941" y="1100" type="line"/>
-			<point x="936" y="1229"/>
-			<point x="906" y="1339"/>
-			<point x="800" y="1339" type="curve" smooth="yes"/>
-			<point x="617" y="1339"/>
-			<point x="516" y="1120"/>
-			<point x="436" y="865" type="curve" smooth="yes"/>
-			<point x="378" y="694"/>
-			<point x="326" y="506"/>
+			<point x="352" y="358" type="curve"/>
+			<point x="983" y="1100" type="line"/>
+			<point x="978" y="1229"/>
+			<point x="948" y="1339"/>
+			<point x="842" y="1339" type="curve" smooth="yes"/>
+			<point x="659" y="1339"/>
+			<point x="558" y="1120"/>
+			<point x="478" y="865" type="curve" smooth="yes"/>
+			<point x="420" y="694"/>
+			<point x="368" y="506"/>
 		</contour>
 	</outline>
 	<lib>
@@ -48,11 +48,11 @@
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-13</string>
+				<string>2026-12-25</string>
 				<key>source</key>
 				<string>ad40aa641050</string>
 				<key>why</key>
-				<string>re-marked against the Regular of 2026-12-13: committed drawing kept (the designer, T7 audit of drawn.stale)</string>
+				<string>moved 42 right and 1171 wide, as the zero it is made of (respaced after it); the outline as drawn</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
