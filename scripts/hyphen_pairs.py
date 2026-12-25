@@ -13,7 +13,7 @@ HYPHEN_BEFORE = {
     "X": "public.kern2.X public.kern2.uni0425 public.kern2.Chi",
     "J": "public.kern2.J", "Э": "uni042D", "Ч": "public.kern2.uni0427", "Я": "public.kern2.uni042F",
     "Ж": "public.kern2.uni0416", "Ђ": "uni0402", "Ћ": "uni040B", "Σ": "public.kern2.Sigma",
-    "Ω": "public.kern2.Omegagreek",
+    "Ω": "public.kern2.Omegagreek", "Υ": "public.kern2.Upsilon",
 }
 HYPHEN_AFTER = {
     "Z": "Z Zacute Zcaron Zdotaccent uni1E90 uni1E92 uni1E94 public.kern1.Zeta",
@@ -31,4 +31,17 @@ def beside_hyphen(values):
     """{"-S": -23, "Z-": -55} as kerning pairs."""
     return {(("public.kern1.hyphen", n) if p[0] == "-" else (n, "public.kern2.hyphen")): v
             for p, v in values.items()
+            for n in (HYPHEN_BEFORE[p[1]] if p[0] == "-" else HYPHEN_AFTER[p[0]]).split()}
+
+
+# the case hyphens: in the hyphen's groups (the Regular's groups.plist), so
+# kerned as it is; an exception here where the raised hyphen meets a part of
+# the letter the plain one passes under
+CASE_HYPHENS = ("hyphen.case", "uni2010.case", "uni2011.case")
+
+
+def beside_case_hyphen(values):
+    """{"-Υ": 0} as kerning exceptions for the case hyphens."""
+    return {((h, n) if p[0] == "-" else (n, h)): v
+            for p, v in values.items() for h in CASE_HYPHENS
             for n in (HYPHEN_BEFORE[p[1]] if p[0] == "-" else HYPHEN_AFTER[p[0]]).split()}

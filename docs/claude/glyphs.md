@@ -10,7 +10,8 @@ Moved from CLAUDE.md (its ground rules apply).
   their NFKC letters side by side (`Builder.sequence`), each at the previous
   letter's advance plus their kerning in that style (as IJ ij); `ROMAN_NUMERALS`
   are rebuilt per style on final widths and kerning (`rebuild_sequences` in
-  `make_italic.py` and `make_bold.py`). Their sides kern as their letters
+  `make_italic.py` and `make_bold.py`; in the Regular `composites.py
+  --rebuild-sequences`, a step of `make check-regular`). Their sides kern as their letters
   (`kern_groups.ALIKE`); digraph small caps are the two small caps so set
   (`smallcaps.py`). Where a precomposed
   letter is drawn otherwise than its decomposition places the marks

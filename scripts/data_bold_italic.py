@@ -11,7 +11,7 @@ from functools import partial
 from data_bold import AY, BOLD_CUT, BOLD_CUT_GREEK, OVALS, belt_bold_L, belt_bold_l
 from data_italic import hook_n_stem, hung_tail, run_j_loop_low
 from data_regular import lari
-from hyphen_pairs import beside_hyphen
+from hyphen_pairs import beside_case_hyphen, beside_hyphen
 from italic_geometry import SLANT, XH
 from recipe_bands import (
     BIG,
@@ -1521,6 +1521,9 @@ ITALIC_BOLD_KERNING = {
         "U-": 24, "Z-": -49, "Δ-": -169, "Λ-": -25, "Σ-": 18, "Φ-": -31, "Ψ-": 101, "Ђ-": -83,
         "Ћ-": 0, "Б-": 5, "Ф-": -35, "Ц-": 0, "Щ-": 0, "Ґ-": 0,
     }),
+    # the case hyphen (2026-12-25) is kerned as the hyphen, but before Υ it meets
+    # the curl the plain one passes under: unkerned
+    **beside_case_hyphen({"-Υ": 0}),
     # quotes and hyphens (2026-12-22): the median of the reference italics, the
     # Italic's and the Bold Italic's together (a hyphen after a capital: the
     # Italic's, scaled); the rule sets A” and a hyphen before one plain by their sign

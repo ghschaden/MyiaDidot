@@ -9,7 +9,9 @@ inks' extremes, kerning on, less the same of H beside the sign, in
 thousandths of the em. Listed: the pairs outside the references' range.
 Myia's italics lean, so do the references'. Most references leave Greek and
 Cyrillic capitals unkerned there: a letter with a Latin twin (Т: T) may
-stand as either does in them.
+stand as either does in them. The hyphen pairs are measured again with case
+on ("T- case"), against the references' case forms (most have none: their
+plain hyphen).
 """
 
 import sys
@@ -41,20 +43,25 @@ LOW = ("Є-", "-Э", "-Д", "-Δ")
 def whites(path):
     font = TTFont(path)
     cmap, glyphs, em = font.getBestCmap(), font.getGlyphSet(), font["head"].unitsPerEm
+    order = font.getGlyphOrder()
     shaper = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
 
-    def white(pair):
+    def white(pair, features):
         buf = hb.Buffer()
         buf.add_str(pair)
         buf.guess_segment_properties()
-        hb.shape(shaper, buf)
+        hb.shape(shaper, buf, features)
         left, right = (BoundsPen(glyphs) for _ in pair)
-        glyphs[cmap[ord(pair[0])]].draw(left)
-        glyphs[cmap[ord(pair[1])]].draw(right)
+        glyphs[order[buf.glyph_infos[0].codepoint]].draw(left)
+        glyphs[order[buf.glyph_infos[1].codepoint]].draw(right)
         return (buf.glyph_positions[0].x_advance - left.bounds[2] + right.bounds[0]) * 1000 / em
 
-    return {p: white(p) - white("".join("H" if c.isalpha() else c for c in p))
-            for p in PAIRS + MORE if all(ord(c) in cmap for c in p)}
+    def less_h(pair, features):
+        return white(pair, features) - white("".join("H" if c.isalpha() else c for c in pair), features)
+
+    pairs = [p for p in PAIRS + MORE if all(ord(c) in cmap for c in p)]
+    return ({p: less_h(p, {}) for p in pairs}
+            | {f"{p} case": less_h(p, {"case": True}) for p in pairs if "-" in p})
 
 
 def outside(style, otf):
@@ -63,13 +70,14 @@ def outside(style, otf):
     refs = [whites(p) for p in italic_kerning.references(style)]
     out = {}
     for pair, w in mine.items():
-        twin = "".join(TWINS.get(c, c) for c in pair)
+        letters, case = pair.removesuffix(" case"), pair[len(pair.removesuffix(" case")):]
+        twin = "".join(TWINS.get(c, c) for c in letters) + case
         theirs = [r[p] for r in refs for p in {pair, twin} if p in r]
         low, high = min(theirs), max(theirs)
         off = w - high if w > high else w - low if w < low else 0
-        if off < 0 and pair in LOW:
+        if off < 0 and letters in LOW:
             continue
-        if abs(off) > (MARGIN if pair in PAIRS else MORE_MARGIN):
+        if abs(off) > (MARGIN if letters in PAIRS else MORE_MARGIN):
             out[pair] = round(off)
     return out
 

@@ -3,6 +3,7 @@
     python scripts/composites.py UFO --check            # rebuild existing, compare
     python scripts/composites.py UFO --anchors          # complete missing anchors
     python scripts/composites.py UFO --carry-anchors    # composites keep their base's free anchors
+    python scripts/composites.py UFO --rebuild-sequences  # Roman numerals from the font's widths and kerning
     python scripts/composites.py UFO --add U+1EA0 ...   # add composites
     python scripts/composites.py UFO --add-missing FONT # all 'compose' chars of
                                                         # the coverage target
@@ -621,6 +622,8 @@ def main():
                     help="give rule-made composites the base anchors no mark took")
     ap.add_argument("--rebuild-stacked", action="store_true",
                     help="regenerate composites with two or more top marks")
+    ap.add_argument("--rebuild-sequences", action="store_true",
+                    help="regenerate the Roman numerals from the letters' widths and kerning")
     ap.add_argument("--add", nargs="*", default=[])
     ap.add_argument("--add-missing", metavar="FONT")
     ap.add_argument("--dry-run", action="store_true")
@@ -668,6 +671,10 @@ def main():
             b.write(r)
             n += 1
         print(f"{n} stacked composites rebuilt")
+        changed = changed or bool(n)
+    if args.rebuild_sequences:
+        n = rebuild_sequences(font, ROMAN_NUMERALS)
+        print(f"{n} sequences rebuilt")
         changed = changed or bool(n)
     if args.check:
         check(font)

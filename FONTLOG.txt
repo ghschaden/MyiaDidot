@@ -26,6 +26,20 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 The case hyphen beside capitals; the Regular's Roman numerals
+  - Sheet: proofs/2026-12/case-hyphen-2026-12-25.pdf.
+  - The case hyphens (U+002D, U+2010, U+2011 with case on, as in all-capitals setting)
+    were in no kerning group, so the capitals beside them stood unkerned: up to 59
+    thousandths of the em outside the references' range in the Italic, 82 in the Bold
+    Italic. They are in the hyphen's groups now, kerned as it is; of the references only
+    Libertinus has a case hyphen, kerned as its plain one. In the italics the case hyphen
+    is unkerned before Upsilon, whose curl it meets where the plain one passes under it.
+  - scripts/quality/sign_pairs.py and its test measure every capital beside the hyphen
+    with case on as well.
+  - The Regular's Roman numerals U+2171-U+217B stood 12 units a letter wider than the
+    letters typed since i was tightened: they are made again from the letters' widths
+    and kerning as a step of the Regular's generated parts, as the other styles' are.
+
 2026-12-23 The frequent lowercase pairs, all four styles
   - Approved by the designer on proofs/2026-12/lowercase-pairs-trial-2026-12-23.pdf.
   - The a-z pairs of 13 languages that stood outside the five references, weighted by

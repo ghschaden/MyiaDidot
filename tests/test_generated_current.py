@@ -29,7 +29,7 @@ STEPS = [
     ["scripts/smallcaps.py"],
     ["scripts/adjust_accents.py"],
     ["scripts/marks_below.py"],
-    ["scripts/composites.py", "--carry-anchors", "--stack-anchors", "--rebuild-stacked"],
+    ["scripts/composites.py", "--carry-anchors", "--stack-anchors", "--rebuild-stacked", "--rebuild-sequences"],
     ["scripts/space_figures.py"],
     ["scripts/cpsp.py"],
     ["scripts/case_forms.py"],

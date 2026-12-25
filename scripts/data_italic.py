@@ -12,7 +12,7 @@ import math
 from functools import partial
 
 from data_regular import BIG, lari, topbar_beak
-from hyphen_pairs import beside_hyphen
+from hyphen_pairs import beside_case_hyphen, beside_hyphen
 from italic_geometry import SLANT
 from recipe_bands import (
     ESH_CURL,
@@ -1424,6 +1424,9 @@ ITALIC_KERNING = {
         "-Э": -70, "-Я": -81, "B-": 31, "Z-": -94, "Δ-": -122, "Λ-": -66, "Φ-": -73, "Ђ-": -63,
         "Ћ-": -66, "Ф-": -73, "Ц-": -84, "Щ-": -86, "Ґ-": 0, "Q-": -47, "-Ж": -55,
     }),
+    # the case hyphen (2026-12-25) is kerned as the hyphen, but before Υ it meets
+    # the curl the plain one passes under: unkerned
+    **beside_case_hyphen({"-Υ": 0}),
     # quotes and hyphens (2026-12-22): the median of the reference italics, the
     # Italic's and the Bold Italic's together; the rule sets A” plain by its sign
     ("public.kern1.quoteleft", "public.kern2.A"): -101, ("public.kern1.A", "public.kern2.quoteright"): -119,

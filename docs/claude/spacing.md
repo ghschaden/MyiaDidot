@@ -195,7 +195,19 @@ italics too tight). The values are by letter in each style's kerning table,
 entry of the same table overrides them. The Bold Italic has 0 where the
 Italic's scaled value is not wanted. The measure takes the inks' extremes, so
 a tail or foot below the hyphen (Є- -Э -Д -Δ) reads as tight: LOW leaves
-those out. The case hyphen beside capitals is not measured.
+those out.
+
+The case hyphens (`hyphen.case`, `uni2010.case`, `uni2011.case`, 2026-12-25)
+are in the hyphen's kerning groups (the Regular's groups.plist), so they are
+kerned as it is; sign_pairs.py measures every hyphen pair again with case
+on ("T- case"). Of the references only Libertinus has a case hyphen, and it
+kerns it as its plain one. By the nearest white row by row, the raised
+hyphen meets the letters where they are widest: P's bowl, Є Э Ч, the
+italics' rounds (their case hyphen is moved right for the slant) come
+nearer, all within what the plain hyphen's accepted pairs leave (the
+italics' -J and Z- at a fifth of H's white). The one exception: before Υ in
+the italics it meets the curl the plain one passes under, and is unkerned
+there (`beside_case_hyphen` in hyphen_pairs.py).
 
 ## Letters of a transcription kept apart (2026-12-22)
 
