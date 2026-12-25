@@ -76,6 +76,16 @@ def kappa(p, t):
     return (d1[..., 0] * d2[..., 1] - d1[..., 1] * d2[..., 0]) / np.maximum(sp, 1e-9) ** 3, sp
 
 
+def squares(a, b):
+    """the squared distance of each point of a to each of b, (len(a), len(b)):
+    np.linalg.norm's sum before its root, to the bit, without its (.., .., 2) arrays"""
+    dx, dy = a[:, 0, None] - b[None, :, 0], a[:, 1, None] - b[None, :, 1]
+    dx *= dx
+    dy *= dy
+    dx += dy
+    return dx
+
+
 def split(p, t):
     a, b = p[0] + (p[1] - p[0]) * t, p[1] + (p[2] - p[1]) * t
     c = p[2] + (p[3] - p[2]) * t
@@ -270,7 +280,7 @@ class Arc:
         ts = np.linspace(0, 1, DENSE)
         grid = np.concatenate([bez(s, ts) if len(s) == 4 else s[0] + ts[:, None] * (s[1] - s[0]) for s in segs])
         # (to 1/1000 unit: a sample on a node goes to the same side on any machine)
-        idx = np.round(np.linalg.norm(self.target[:, None] - grid[None], axis=2), 3).argmin(axis=1)
+        idx = np.round(np.sqrt(squares(self.target, grid)), 3).argmin(axis=1)
         self.nj, self.nt = idx // DENSE, ts[idx % DENSE]
         for j, s in enumerate(segs):
             sel = np.nonzero(self.nj == j)[0]
@@ -319,6 +329,60 @@ class Arc:
         out.append(HOLD * z)  # (no free valley: one optimum, the same on any machine)
         return np.concatenate(out)
 
+    def build_xs(self, Z):
+        """build_x for each row of Z, (rows, m, 4, 2): the same operations in
+        the same order, so the same bits"""
+        rows = len(Z)
+        k, nd = self.kind, self.node
+        P, T = np.repeat(self.P[None], rows, axis=0), np.repeat(self.T[None], rows, axis=0)
+        nrm = np.stack([-self.T[:, 1], self.T[:, 0]], axis=1)
+        P[:, nd["t"]] += Z[:, k["t"], None] * self.T[nd["t"]]
+        P[:, nd["n"]] += Z[:, k["n"], None] * nrm[nd["n"]]
+        turned = self.T[nd["a"]] + Z[:, k["a"], None] * nrm[nd["a"]]
+        T[:, nd["a"]] = turned / np.sqrt(np.sum(turned * turned, axis=2))[..., None]
+        hl = np.repeat(self.h0[None], rows, axis=0)
+        hl[:, nd["la"], 0] *= 1 + Z[:, k["la"]]
+        hl[:, nd["lb"], 1] *= 1 + Z[:, k["lb"]]
+        A, B = P[:, self.ia], P[:, self.ib]
+        cub = self.cubic[:, None]
+        X = np.empty((rows, self.m, 4, 2))
+        X[:, :, 0], X[:, :, 3] = A, B
+        X[:, :, 1] = np.where(cub, A + hl[:, :, :1] * T[:, self.ia], A + (B - A) / 3)
+        X[:, :, 2] = np.where(cub, B - hl[:, :, 1:] * T[:, self.ib], A + 2 * (B - A) / 3)
+        return X
+
+    def residual_rows(self, Z):
+        """residuals for each row of Z (tests/test_fair_arcs.py holds the two
+        equal to the bit): _residuals over all of them at once, a solve's
+        derivatives in one call instead of two a parameter"""
+        with np.errstate(invalid="ignore", divide="ignore", over="ignore"):
+            rows, m = len(Z), self.m
+            X = self.build_xs(Z)
+            at = X[:, self.nj].reshape(-1, 4, 2)
+            fit = np.einsum("nq,nqd->nd", np.tile(self.Bfit, (rows, 1)), at).reshape(rows, -1, 2)
+            out = [fit - self.target]
+            flat = X.reshape(-1, 4, 2)
+            D1 = np.einsum("kq,mqd->mkd", self.Bd1, flat).reshape(rows, m, NK, 2)
+            D2 = np.einsum("kq,mqd->mkd", self.Bd2, flat).reshape(rows, m, NK, 2)
+            sp = np.maximum(np.sqrt(D1[..., 0] * D1[..., 0] + D1[..., 1] * D1[..., 1]), 1e-9)
+            k = (D1[..., 0] * D2[..., 1] - D1[..., 1] * D2[..., 0]) / sp ** 3
+            k[:, ~self.cubic] = 0
+            c = self.cubic
+            ds = (sp[:, c, :-1] + sp[:, c, 1:]) / 2 / (NK - 1)
+            ak = np.sqrt(k * k + K0 * K0 / 100)
+            a = ak[:, c] + K0
+            out.append(math.sqrt(FAIR) * 2 * np.diff(a, axis=2) / (a[..., 1:] + a[..., :-1]) / np.sqrt(ds))
+            sign, fade = self.sign[:, None], self.fade[:, None]
+            out.append(below(BEND * sign * k) * (sign != 0))
+            dk = np.diff(ak, axis=2)
+            out.append(above(BEND * np.where(fade > 0, dk, -dk)) * (fade != 0))
+            out.append(JOIN * (k[:, self.ja, -1] - k[:, self.jb, 0]))
+            out.append(above(10 * (Z[:, self.handles] - 1.7)))
+            out.append(below(100 * (Z[:, self.handles] + 0.9)))
+            out.append(below(1000 * (Z[:, self.flat] - self.flat_min)))
+            out.append(HOLD * Z)
+            return np.concatenate([o.reshape(rows, -1) for o in out], axis=1)
+
     def solve(self):
         """Levenberg-Marquardt to convergence (a solve cut short ends where
         its path took it: the same arc on another machine came out a tenth
@@ -339,11 +403,9 @@ class Arc:
             if not np.isfinite(r).all():  # a curve with a cusp: left as it is
                 return self.old if _outer == 0 else self.build(z)
             for _ in range(INNER):
-                J = np.empty((len(r), len(z)))
-                for q in range(len(z)):
-                    dz = np.zeros(len(z))
-                    dz[q] = eps
-                    J[:, q] = (self.residuals(z + dz) - self.residuals(z - dz)) / (2 * eps)
+                dz = eps * np.eye(len(z))
+                both = self.residual_rows(np.concatenate([z + dz, z - dz]))
+                J = np.ascontiguousarray(((both[:len(z)] - both[len(z):]) / (2 * eps)).T)
                 A, g = J.T @ J, J.T @ r
                 cost = float(r @ r)
                 while lam <= 1e10:
@@ -366,13 +428,18 @@ def apart(a, b):
         return np.concatenate([bez(s, ts) if len(s) == 4 else s[0] + ts[:, None] * (s[1] - s[0]) for s in segs])
 
     def one_way(p, q):  # p's points to the polyline q
-        e = q[1:] - q[:-1]
+        # (x and y apart: the same sums as over (.., .., 2) arrays, quicker;
+        # the root is taken last, of the one distance returned)
+        ex, ey = (q[1:] - q[:-1]).T
+        ee = np.maximum(ex * ex + ey * ey, 1e-12)
         best = np.full(len(p), np.inf)
         for i in range(0, len(p), 200):
-            w = p[i:i + 200, None] - q[None, :-1]
-            t = np.clip(np.sum(w * e[None], axis=2) / np.maximum(np.sum(e * e, axis=1), 1e-12)[None], 0, 1)
-            best[i:i + 200] = np.linalg.norm(w - t[..., None] * e[None], axis=2).min(axis=1)
-        return best.max()
+            wx, wy = p[i:i + 200, 0, None] - q[None, :-1, 0], p[i:i + 200, 1, None] - q[None, :-1, 1]
+            t = np.clip((wx * ex + wy * ey) / ee, 0, 1)
+            wx -= t * ex
+            wy -= t * ey
+            best[i:i + 200] = (wx * wx + wy * wy).min(axis=1)
+        return math.sqrt(best.max())
     return max(one_way(pts(a, 60), pts(b, 300)), one_way(pts(b, 60), pts(a, 300)))
 
 

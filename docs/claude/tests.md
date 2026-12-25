@@ -111,6 +111,22 @@ Moved from CLAUDE.md (its ground rules apply).
   segments and unsmooth corners are mended exactly where every style is
   written (derive.py, smallcaps.py, style_write.finalize) and held at none;
   `degenerate.py UFO --fix` for drawn glyphs.
+- The outline lint's findings are kept per glyph (`scripts/lint_cache.py`,
+  2026-12-25; `~/.cache/myiadidot/lint.sqlite`), keyed by its decomposed
+  outline, its own points, the lint's code and the toolchain: a commit
+  lints the glyphs it changed. `MYIA_RECHECK=1` and CI lint all.
+- Needles and small S (`tests/test_needles.py`,
+  `scripts/quality/needles.py`, 2026-12-25): an outline coming back within
+  4 units of itself 30 units from a tip (a spike of ink, a slit of white; on
+  the merged ink), in every style; a curve bending back by 2-25 degrees over
+  8-60 units, in the Regular and the Italic (the bolds' are `checks.wobbles`,
+  against their source). Lists `needles*.txt`, all `candidate` as first
+  found; `update_test_data.py --needles --ufo UFO`.
+- After a pull that changed the Italic or the stroker, the post-merge hook
+  strokes the changed Bold Italic letters in the background
+  (`tools/git-hooks/fill-strokes`, lowest priority, 2 processes; output:
+  `build/fill-strokes.log`), so the next `make generate` finds them in the
+  stroke cache. Computed on this machine, not copied from the other.
 - Runs turning unlike their source's (`tests/test_curvature.py`,
   `scripts/quality/curvature.py`): the Bold's and the Bold Italic's runs
   whose radius leaves its trend against the Regular's or the Italic's,
@@ -141,7 +157,7 @@ Moved from CLAUDE.md (its ground rules apply).
   the guard walks; no list, no tolerance).
 - Exception lists in `tests/data/*.txt` only shrink: a test fails when an
   entry is no longer needed. Fixing an entry = deleting its line.
-- T9's status word: every line of `quality*.txt`, `glyph-lint*.txt` and
+- T9's status word: every line of `quality*.txt`, `glyph-lint*.txt`, `needles*.txt` and
   `hint-zones*.txt` opens its reason with `designed` (the designer's
   verdict: the form as meant), `accepted` (a known fault tolerated: sub-pixel,
   a trade-off) or `candidate` (not judged yet; `update_test_data.py` gives

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Myia Didot post-merge hook (after `git pull`): the Bold Italic's letters
+# that another machine's commits changed are stroked in the background, so
+# the next make generate finds them in this machine's stroke cache
+# (scripts/stroke_cache.py) instead of waiting for them. Computed here, not
+# copied: processors may round differently. Output: build/fill-strokes.log.
+
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+if git diff --name-only ORIG_HEAD HEAD 2>/dev/null |
+    grep -qE '^(sources/MyiaDidot-Italic\.ufo/|scripts/(stroke_|fair_arcs|make_bold|data_bold)|scripts/quality/checks\.py|uv\.lock)'; then
+    setsid sh tools/git-hooks/fill-strokes </dev/null >/dev/null 2>&1 &
+    echo "post-merge: stroking the changed Bold Italic letters in the background (build/fill-strokes.log)" >&2
+fi
+exit 0

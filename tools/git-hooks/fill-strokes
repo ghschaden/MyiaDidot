@@ -1,0 +1,23 @@
+#!/bin/sh
+# The Bold Italic made into a scratch UFO for its strokes only (started by
+# post-merge): make_bold.py keeps each in the stroke cache as it is done.
+# sources/ is only read, the scratch UFO goes again. It begins once no
+# validation is running, but does not hold their lock: at the lowest priority
+# with 2 processes, a test run or a make generate started meanwhile goes
+# first, and takes the strokes kept so far.
+
+lock="$(cd "$(git rev-parse --git-common-dir)" && pwd)/myia-validate.lock"
+for v in $(env | sed -n 's/^\(GIT_[A-Z_]*\)=.*/\1/p'); do unset "$v"; done
+[ -x .venv/bin/python ] || exit 0
+mkdir -p build
+exec 9>build/fill-strokes.lock
+flock -n 9 || exit 0  # one at a time
+
+flock "$lock" true
+
+out=build/fill-strokes
+MYIA_JOBS=2 nice -n 19 .venv/bin/python -I scripts/make_bold.py \
+    sources/MyiaDidot-Italic.ufo sources/MyiaDidot-BoldItalic.ufo \
+    --out "$out/MyiaDidot-BoldItalic.ufo" > build/fill-strokes.log 2>&1
+echo "exit $?" >> build/fill-strokes.log
+rm -rf "$out"

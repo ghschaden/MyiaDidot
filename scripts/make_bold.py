@@ -2111,7 +2111,7 @@ def main():
     gapped = []  # gaps between facing serifs kept in proportion (keep_gaps)
     simple = []  # emboldened the rounder way (a slit otherwise)
     # the Bold Italic's letters emboldened by their strokes, all at once in
-    # a pool (each about half a second); a glyph's own outline is looked up,
+    # a pool (each some seconds); a glyph's own outline is looked up,
     # another (part_serifs' shortened serifs) drawn when asked
     def strokes_job(name, w, sc):
         gain = sc * ITALIC_BOLD_HEAVIER.get(name, 1.0)
@@ -2133,14 +2133,19 @@ def main():
                 contours_only(g).replay(TransformPen(TransformPen(wide, (KX * narrower.get(g.name, 1.0), 0, 0, 1, 0, 0)), up))
                 jobs.append(strokes_job(g.name, wide, small_scale if g.name in small else 1.0))
         # those stroked before with the same outline, arguments and code
-        # come from the cache (stroke_cache: 9 of make generate's 11 minutes)
+        # come from the cache (stroke_cache: most of make generate's time);
+        # the new ones are kept as they come, so a run stopped, or another
+        # beside it (tools/git-hooks/fill-strokes), loses few
         done = cache.get(jobs)
         todo = [job for job in jobs if job[0] not in done]
         if todo:
             with ProcessPoolExecutor(JOBS) as pool:
-                new = dict(pool.map(emboldened, todo, chunksize=8))
-            cache.put(todo, new)
-            done.update(new)
+                results = pool.map(emboldened, todo, chunksize=8)
+                for i in range(0, len(todo), 32):
+                    part = todo[i:i + 32]
+                    new = dict(next(results) for _ in part)
+                    cache.put(part, new)
+                    done.update(new)
         if cache.db is not None:
             print(f"  emboldened by strokes: {len(jobs) - len(todo)} from the cache, {len(todo)} stroked")
         stroked = {repr(job[1]): done[job[0]] for job in jobs}

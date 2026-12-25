@@ -1,0 +1,10 @@
+# Known scripts/quality/needles.py findings (glyph kind count); fixing one = deleting its line.
+Hook s 1                         # candidate 2026-12-25: 410,1810 14.4 degrees back over 31 units
+Q_u needle 1                     # candidate 2026-12-25: 2445,-150 3.0 units wide at 30
+m.sc needle 1                    # candidate 2026-12-25: 256,996 3.5 units wide at 30
+uni0271.sc needle 1              # candidate 2026-12-25: 256,996 3.5 units wide at 30
+uni028A s 1                      # candidate 2026-12-25: 153,707 15.7 degrees back over 54 units
+uni02B6 s 1                      # candidate 2026-12-25: 590,1205 2.1 degrees back over 9 units
+uni1D79.sc s 1                   # candidate 2026-12-25: 434,676 3.1 degrees back over 13 units
+uni1D7F s 1                      # candidate 2026-12-25: 168,707 15.7 degrees back over 54 units
+uni1DB7 s 2                      # candidate 2026-12-25: 464,1046 12.3 degrees back over 23 units; 460,1061 6.9 degrees back over 9 units

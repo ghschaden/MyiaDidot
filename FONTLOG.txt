@@ -26,6 +26,20 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 Tooling: the Bold Italic's strokes quicker; needles and small S found
+  - scripts/fair_arcs.py: a solve's derivatives are taken in one call over all the
+    parameters, and distances without (.., .., 2) arrays: the same operations in the same
+    order, so the same outlines to the bit (tests/test_fair_arcs.py), in about half to
+    three quarters of the time a letter. No glyph changes.
+  - make_bold.py keeps the strokes as they come: a run stopped loses few. A post-merge
+    hook strokes the letters a pull changed in the background (tools/git-hooks/
+    post-merge, fill-strokes).
+  - scripts/lint_cache.py keeps the outline lint's findings by outline and code: the
+    tests lint the glyphs changed.
+  - scripts/quality/needles.py, new: outlines running to a point and back (spikes of ink,
+    slits of white) and curves with a small S in them. The first finds are listed as
+    candidates (tests/data/needles*.txt), not judged yet.
+
 2026-12-25 Tooling: a style's proof is over what its run began with
   - scripts/stale.py took the inputs of a style's proof at the end of make generate: a
     generator edited after its style was made, but before the end, was vouched for unread,

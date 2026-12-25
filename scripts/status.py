@@ -5,8 +5,8 @@
 Reads the source UFOs directly (no build): glyph count, characters still
 missing from the coverage target, and the last test run recorded in
 build/test-status.json by the test suite. --long and --json add the open
-review lines: the 'candidate' lines of tests/data/quality*, glyph-lint*
-and hint-zones* per style and kind (T9; designed and accepted ones are
+review lines: the 'candidate' lines of tests/data/quality*, glyph-lint*,
+needles* and hint-zones* per style and kind (T9; designed and accepted ones are
 closed).
 """
 
@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 CACHE = ROOT / "build" / "target-unicodes.json"
 DATA = ROOT / "tests" / "data"
 # T9: lists whose lines carry a status word first in their reason
-STATUS_LISTS = ("quality", "glyph-lint", "hint-zones", "hint-zones-cff")
+STATUS_LISTS = ("quality", "glyph-lint", "needles", "hint-zones", "hint-zones-cff")
 STATUS_WORDS = ("designed", "accepted", "candidate")
 
 
@@ -41,7 +41,7 @@ def review_lines():
                 if head.strip():
                     word = why.split(None, 1)[0] if why.strip() else None
                     fields = head.split()
-                    kind = fields[1] if name in ("quality", "glyph-lint") else fields[0]
+                    kind = fields[1] if name in ("quality", "glyph-lint", "needles") else fields[0]
                     out.append((name, style, fields[0], kind, word if word in STATUS_WORDS else None))
     return out
 

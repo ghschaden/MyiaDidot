@@ -10,7 +10,8 @@ After an intended change: scripts/update_test_data.py --lint.
 
 import pathops
 from conftest import style_data
-from glyph_lint import cross_findings, lint
+from glyph_lint import cross_findings
+from lint_cache import lint
 from make_bold import uncross
 from test_composites import read_list
 from ufoLib2.objects import Glyph

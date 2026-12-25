@@ -5,6 +5,7 @@
     python scripts/update_test_data.py --lint --ufo UFO --reason "..."
     python scripts/update_test_data.py --quality --ufo UFO --reason "..."
     python scripts/update_test_data.py --curvature --ufo UFO --reason "..."
+    python scripts/update_test_data.py --needles --ufo UFO --reason "..."
     python scripts/update_test_data.py --stem-lines --ufo UFO --reason "..."
     python scripts/update_test_data.py --node-economy --ufo UFO --reason "..."
     python scripts/update_test_data.py --emboldened --ufo UFO --reason "..."
@@ -161,6 +162,7 @@ def main():
     ap.add_argument("--lint", action="store_true")
     ap.add_argument("--quality", action="store_true")
     ap.add_argument("--curvature", action="store_true")
+    ap.add_argument("--needles", action="store_true")
     ap.add_argument("--stem-lines", action="store_true")
     ap.add_argument("--node-economy", action="store_true")
     ap.add_argument("--emboldened", action="store_true")
@@ -189,6 +191,12 @@ def main():
     if args.quality:
         lists.append(("quality.txt", "scripts/quality/checks.py",
                       lambda: quality_keys(ufoLib2.Font.open(args.ufo), args.ufo)))
+    if args.needles:
+        sys.path.insert(0, str(ROOT / "scripts" / "quality"))
+        import needles
+
+        lists.append(("needles.txt", "scripts/quality/needles.py",
+                      lambda: needles.keys(ufoLib2.Font.open(args.ufo), args.ufo)))
     if args.curvature:
         sys.path.insert(0, str(ROOT / "scripts" / "quality"))
         import curvature
