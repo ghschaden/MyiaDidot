@@ -80,6 +80,13 @@ def main():
         expected = content_hash(source)
         if expected != content_hash(args.source):
             raise RuntimeError("source changed while taking the build snapshot; retry")
+        if args.kind in ("otf", "unhinted", "compare"):
+            import mark_anchors
+            import ufoLib2
+
+            font = ufoLib2.Font.open(source)  # the snapshot, not the sources
+            mark_anchors.finish(font)
+            font.save()
         output = work / args.destination.name
         build(args.kind, source, output)
         revision = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"],

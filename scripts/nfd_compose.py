@@ -26,6 +26,7 @@ make_bold.py carry it to the other styles.
 """
 
 import argparse
+import copy
 import sys
 import tempfile
 import unicodedata
@@ -47,11 +48,14 @@ LOOKUP = "ccmpComposeAsDrawn"
 def mismatches(font):
     """{code point: text} of characters whose NFC and NFD forms draw apart,
     as they are or as small caps."""
+    import mark_anchors
     from font_shaping import Shaper
     from test_composites import nfd_mismatches, smallcap_mismatches
 
     with tempfile.TemporaryDirectory() as tmp:
         a = Path(tmp) / "a.otf"
+        font = copy.deepcopy(font)  # the anchors made at build time, not saved
+        mark_anchors.finish(font)
         ufo2ft.compileOTF(font, useProductionNames=False, optimizeCFF=0).save(a)
         t = TTFont(a)
         for table in t["cmap"].tables:

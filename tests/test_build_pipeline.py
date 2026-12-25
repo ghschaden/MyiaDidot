@@ -263,6 +263,7 @@ def test_compilation_cache_keys_sources_and_options(tmp_path, monkeypatch):
     monkeypatch.setattr(font_builds, "CACHE_DIR", tmp_path / "compiled")
     monkeypatch.setattr(font_builds, "toolchain", lambda: {"compiler": "test"})
     monkeypatch.setattr(font_builds.ufoLib2.Font, "open", lambda *_: object())
+    monkeypatch.setattr(font_builds.mark_anchors, "finish", lambda font: [])
     builds = []
 
     class Font:
@@ -314,6 +315,7 @@ def test_compilation_cache_shared_across_roots(tmp_path, monkeypatch):
     monkeypatch.setenv("MYIA_COMPILED_CACHE", str(shared))
     monkeypatch.setattr(font_builds, "toolchain", lambda: {"compiler": "test"})
     monkeypatch.setattr(font_builds.ufoLib2.Font, "open", lambda *_: object())
+    monkeypatch.setattr(font_builds.mark_anchors, "finish", lambda font: [])
     builds = []
 
     class Font:

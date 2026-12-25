@@ -26,6 +26,35 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 Marks stand clear of every letter
+  - Approved by the designer on proofs/2026-12/marks-on-letters-2026-12-25.pdf, pages
+    1 and 2; pages 3 and 4 show what was added at the designer's word after them.
+    Found by the audit of the same day: only the combinations that exist as single
+    characters had been tested. On many phonetic, Greek and Cyrillic letters a mark
+    typed after the letter ran through it, a second accent stood on the first, and
+    the tie bars cut the ascenders.
+  - scripts/mark_anchors.py gives every letter and small cap the anchors it lacks, and
+    scripts/mark_forms.py the forms beside a mark: the dotted letters
+    without their dot under an accent (also with a mark below between), the tie bars
+    lower under tails and marks below, higher over an accented tall letter. Both
+    are made at build time from the finished letters; the sources keep their anchors.
+  - The capital accents after every encoded capital (435 were missing from the rule),
+    the accents on small caps at their height, the small cap of į with an accent,
+    Ὼ composed as its sisters are.
+  - No letter's outline, width or kerning has changed.
+  - tests/test_mark_anchors.py: every letter with the common marks, second accents, tie
+    bars, small caps, lost dots. 90 combinations still touch in the four styles
+    together (a wide mark under a tail, t and Ґ in the italics), listed in
+    tests/data/marks-on-letters.txt.
+  - The Windows clipping limits hold the raised and the lowered tie bar (2342 and 987, from
+    2248 and 946); set_win_metrics.py measures the glyphs as built. The line spacing
+    comes from the other values and is as before.
+  - Three tests more: tests/test_release_fonts.py (the OTF, TTF and WOFF2 as given out set
+    text as the fonts the tests compile), tests/test_latex_marks.py (the marks stand alike
+    in LuaLaTeX's two renderers and XeLaTeX), and a linguist's text in the shaping corpus
+    (transcription, glosses, reconstructions, references), where
+    tests/test_linguistic_text.py wants every character there and no mark on a letter.
+
 2026-12-25 The old-style figures' spacing (Italic, Bold, Bold Italic)
   - Approved by the designer on proofs/2026-12/oldstyle-figures-spacing-2026-12-25.pdf.
     The figures stood tighter than in every reference in 61 pairs of 100 in the
@@ -9366,6 +9395,7 @@ TODO.md.
 
 From "1.000 release":
 
+- [x] (2026-12-25, see the ChangeLog) **Marks on every letter**: anchors, second accents, tie bars, lost dots, small caps.
 - [x] (2026-12-25, see the ChangeLog) **Old-style figures' spacing** in the Italic and the bolds; the Bold Italic's old-style slashed zero.
 - [x] (2026-12-25, see the ChangeLog) **Metrics test**, and before it the figure dash and the Italic's slashed zero.
 - [x] (2026-12-25, see the ChangeLog) **Left of the letter pairs**: the Italic's `es` kerned, `en nd na` kept.

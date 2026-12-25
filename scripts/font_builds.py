@@ -14,12 +14,15 @@ import time
 from functools import cached_property
 from pathlib import Path
 
+import mark_anchors
 import ufo2ft
 import ufoLib2
 from build_support import atomic_output, content_hash, file_lock, json_digest, toolchain
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
+ROOT_SCRIPTS = Path(__file__).resolve().parent
+COMPILERS = ("font_builds.py", "mark_anchors.py", "mark_forms.py", "marks_below.py")  # their code decides the result
 CACHE_DIR = None  # override in tests
 PRUNE_DAYS = 30
 OPTIONS = {
@@ -67,7 +70,7 @@ def compiled_variant(source, variant):
     kind, options = OPTIONS[variant]
     digest = content_hash(source)
     key = json_digest({"source": digest, "variant": variant, "options": options,
-                       "toolchain": toolchain(), "compiler_helper": content_hash(Path(__file__))})
+                       "toolchain": toolchain(), "compiler_helper": [content_hash(ROOT_SCRIPTS / n) for n in COMPILERS]})
     directory = cache_dir()
     path = directory / f"{key}.{kind}"
     with file_lock(path.with_suffix(path.suffix + ".lock")):
@@ -88,6 +91,7 @@ def compiled_variant(source, variant):
             if content_hash(copy) != digest:
                 raise RuntimeError("source changed during compilation snapshot; retry")
             font = ufoLib2.Font.open(copy)
+            mark_anchors.finish(font)
             with atomic_output(path) as temporary:
                 compiler = ufo2ft.compileOTF if kind == "otf" else ufo2ft.compileTTF
                 compiler(font, **options).save(temporary)

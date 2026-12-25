@@ -120,6 +120,12 @@ Moved from CLAUDE.md (its ground rules apply).
   segments and unsmooth corners are mended exactly where every style is
   written (derive.py, smallcaps.py, style_write.finalize) and held at none;
   `degenerate.py UFO --fix` for drawn glyphs.
+- The fonts given out and the engines (2026-12-25): `tests/test_release_fonts.py`
+  builds the release's OTF, TTF and WOFF2 (`build_font.py`) and wants the
+  shaping of the tests' own OTF (`font_builds.py`); `tests/test_latex_marks.py`
+  compares a page of marks from LuaLaTeX (both renderers) and XeLaTeX;
+  `tests/test_mark_anchors.py` puts the common marks on every letter;
+  `tests/test_linguistic_text.py` reads the corpus lines under "Linguistics".
 - The outline lint's findings are kept per glyph (`scripts/lint_cache.py`,
   2026-12-25; `~/.cache/myiadidot/lint.sqlite`), keyed by its decomposed
   outline, its own points, the lint's code and the toolchain: a commit

@@ -6,21 +6,28 @@ Windows clips glyphs outside the win metrics, so they must cover every
 glyph; all the UFOs given (the styles of one family) get the same values,
 the largest over all of them, so the styles keep one line spacing on
 Windows. Line spacing elsewhere comes from the typo/hhea values
-(USE_TYPO_METRICS) and is not affected.
+(USE_TYPO_METRICS) and is not affected. The glyphs are measured as built,
+with the forms mark_forms.py makes at build time (the raised tie bar).
 """
 
 import sys
+from pathlib import Path
 
 import ufoLib2
 from fontTools.pens.boundsPen import ControlBoundsPen
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mark_anchors
 
 
 def main():
     ufos = [(path, ufoLib2.Font.open(path)) for path in sys.argv[1:]]
     ymin, ymax = 0, 0
-    for _path, ufo in ufos:
-        for g in ufo:
-            pen = ControlBoundsPen(ufo)
+    for path, _ in ufos:
+        built = ufoLib2.Font.open(path)  # a copy: what the build adds is not saved
+        mark_anchors.finish(built)
+        for g in built:
+            pen = ControlBoundsPen(built)
             g.draw(pen)
             if pen.bounds:
                 ymin, ymax = min(ymin, pen.bounds[1]), max(ymax, pen.bounds[3])

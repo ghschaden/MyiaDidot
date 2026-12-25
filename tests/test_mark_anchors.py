@@ -1,0 +1,170 @@
+"""Marks typed after a letter stand clear of it (scripts/mark_anchors.py).
+
+test_composites.py compares a precomposed letter with its decomposition, and
+so sees only the combinations Unicode has a code point for. Here every letter
+takes the common marks, accented letters a second one, and pairs of letters
+the tie bars (2026-12-25: ʃ́ θ̃ ʔ̃ ran through the letter, ä̂ ĩ̂ on each other,
+t͡ʃ d͡ʒ through the ascenders, and no test said so).
+"""
+
+import math
+import unicodedata
+from functools import cache
+
+import pathops
+import pytest
+from conftest import DATA
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.transformPen import TransformPen
+from mark_anchors import TOUCH
+
+ONE = "\u0301\u0303\u0302\u0308\u0304\u0325\u0329\u0330\u0323\u0331"
+FIRST, SECOND = "\u0303\u0308\u0304\u0306\u0301\u0302\u030c", "\u0301\u0302\u0300\u030c\u0303\u0304"
+BELOW = "\u0325\u0329\u0330\u0323"
+TIES = ("ã͡ĩ é͡á á͡ɪ́ d̥͡ʒ̊ t͡ɬ̃ n̩͡m̩ ŋ̊͡m̊ ʈ͡ʂ ɖ͡ʐ q͡χ ɡ͡ɣ b͡β t͡θ d͡ð b͡v u͜ɪ̯ o͜ʊ̯ k͜p ɡ͜b ɖ͜ʐ t̪͜s̪ n̩͜m̩ t͜q t͟s k͟p "
+        "\u25cc\u0361\u25cc \u25cc\u035c\u25cc").split()
+TIED = "tdkɡpbqnŋmaeoszʈɖcɟʃf", "ʃʒpbfvsztdkɪʊimɬɮχ"
+
+
+@pytest.fixture(scope="module")
+def ink(ttfont, shaper):
+    glyphs = ttfont.getGlyphSet()
+
+    @cache
+    def path(name, dx, dy):
+        out = pathops.Path()
+        glyphs[name].draw(TransformPen(out.getPen(glyphSet=glyphs), (1, 0, 0, 1, dx, dy)))
+        return out
+
+    def last_mark_touches(text, features=None):
+        """Whether the last mark of text meets what stands before it."""
+        x, placed = 0, []
+        for name, advance, dx, dy in shaper.shape(text, features):
+            placed.append((path(name, x + dx, dy), advance))
+            x += advance
+        marks = [p for p, advance in placed if not advance]
+        if len(placed) < 2 or not marks:
+            return False
+        mark = marks[-1]
+        rest = [p for p, _ in placed if p is not mark]
+        a = mark.bounds
+        return any(b[0] < a[2] and a[0] < b[2] and b[1] < a[3] and a[1] < b[3]
+                   and abs(pathops.op(p, mark, pathops.PathOp.INTERSECTION).area) > TOUCH
+                   for p in rest if (b := p.bounds) is not None)
+
+    return last_mark_touches
+
+
+def known(style):
+    """Accepted: "STYLE LETTER U+MARK  # reason" (LETTER.sc: its small cap)"""
+    lines = (DATA / "marks-on-letters.txt").read_text(encoding="utf-8").splitlines()
+    rows = [line.split("#")[0].split() for line in lines]
+    return {(r[1], r[2]) for r in rows if r and r[0] == style}
+
+
+def test_a_mark_clears_every_letter(ink, shaper, ufo_path):
+    letters = [chr(u) for u in shaper.cmap if u < 0x2000 and unicodedata.category(chr(u)) in ("Ll", "Lu", "Lo")]
+    found = {(c, f"U+{ord(m):04X}") for c in letters for m in ONE if ink(c + m)}
+    held(found, {k for k in known(ufo_path.stem.removeprefix("MyiaDidot-")) if ".sc" not in k[0]})
+
+
+def held(found, listed):
+    assert not found - listed, "a mark through its letter: " + " ".join(f"{c} {m}" for c, m in sorted(found - listed))
+    assert not listed - found, f"mended (delete the lines in marks-on-letters.txt): {sorted(listed - found)}"
+
+
+def test_a_second_mark_clears_the_first(ink):
+    texts = [c + a + b for c in "aeiouəɛɔɑʃnyɨæAEO" for a in FIRST for b in SECOND]
+    texts += [c + a + b for c in "aeouəɛɔnŋʃmlr" for a in BELOW for b in BELOW[:2] if a != b]
+    bad = [t for t in texts if ink(unicodedata.normalize("NFC", t))]
+    assert not bad, " ".join(bad)
+
+
+def test_tie_bars_clear_the_ascenders(ink):
+    bad = [a + "\u0361" + b for a in TIED[0] for b in TIED[1] if ink(a + "\u0361" + b)]
+    assert not bad, " ".join(bad)
+
+
+def test_a_tie_bar_clears_the_marks_and_tails_beside_it(ttfont, shaper):
+    """mark_forms.py: k͜p u͜ɪ̯ t͡ɬ̃."""
+    bad = [t for t in TIES if clashes(ttfont, shaper, t)]
+    assert not bad, " ".join(bad)
+
+
+def clashes(ttfont, shaper, text):
+    glyphs, x, placed = ttfont.getGlyphSet(), 0, []
+    for name, advance, dx, dy in shaper.shape(text):
+        path = pathops.Path()
+        glyphs[name].draw(TransformPen(path.getPen(glyphSet=glyphs), (1, 0, 0, 1, x + dx, dy)))
+        placed.append((path, advance))
+        x += advance
+    return any(abs(pathops.op(p, q, pathops.PathOp.INTERSECTION).area) > TOUCH
+               for i, (p, a) in enumerate(placed) for q, b in placed[:i] if not (a and b))
+
+
+def test_no_dot_under_an_accent(shaper):
+    """Unicode's soft-dotted letters lose their dot under a mark above, a mark
+    below between them or not."""
+    kept = [c + m for c in "ij\u012f\u0268\u029d\u1ecb\u0456\u0458\u1e2d\u0249" for m in ("\u0301", "\u0303", "\u0325\u0301")
+            if shaper.shape(c + m)[0][0] == shaper.cmap[ord(c)]]
+    assert not kept, " ".join(kept)
+
+
+def test_an_accented_dotless_letter_has_its_small_cap(shaper):
+    for c in "i\u012f\u0268\u1ecb":
+        names = [g[0] for g in shaper.shape(c + "\u0301", {"smcp": True})]
+        assert ".sc" in names[0], names
+
+
+def test_marks_on_small_caps(ink, ttfont, shaper, ufo_path):
+    """Clear of the letter, and at the accents' own height over it: without
+    their anchor the capital accents stood far above (б́ ф́ as small caps)."""
+    glyphs = ttfont.getGlyphSet()
+
+    def top(name):
+        pen = BoundsPen(glyphs)
+        glyphs[name].draw(pen)
+        return pen.bounds
+
+    bad = set()
+    for c in (chr(u) for u in shaper.cmap if u < 0x530 and unicodedata.category(chr(u)) in ("Ll", "Lu")):
+        feature = {"smcp" if c.islower() else "c2sc": True}
+        plain = shaper.shape(c, feature)
+        if len(plain) != 1 or not plain[0][0].endswith(".sc"):
+            continue
+        for m in "\u0301\u0303\u0304\u0325\u0323\u0331":
+            shaped = shaper.shape(c + m, feature)
+            if len(shaped) != 2 or shaped[1][1]:
+                continue
+            above = top(shaped[1][0])[1] + shaped[1][3] - top(shaped[0][0])[3]
+            if ink(c + m, feature) or m in "\u0301\u0303\u0304" and above > 300:
+                bad.add((c + ".sc", f"U+{ord(m):04X}"))
+    held(bad, {k for k in known(ufo_path.stem.removeprefix("MyiaDidot-")) if ".sc" in k[0]})
+
+
+def test_the_marks_stand_over_every_letter(ttfont, shaper):
+    """The middle of a mark lies within its letter's ink, both along the
+    slant: a mark without an anchor stands beside it."""
+    glyphs = ttfont.getGlyphSet()
+    slope = math.tan(math.radians(-ttfont["post"].italicAngle))
+
+    @cache
+    def sides(name):
+        pen = BoundsPen(glyphs)
+        glyphs[name].draw(TransformPen(pen, (1, 0, -slope, 1, 0, 0)))
+        return pen.bounds and (pen.bounds[0], pen.bounds[2])
+
+    letters = [chr(u) for u in shaper.cmap if u < 0x2000 and unicodedata.category(chr(u)) in ("Ll", "Lu", "Lo")]
+    letters.remove("ŉ")  # deprecated; its mark stands over the n, past the apostrophe
+    loose = []
+    for c in letters:
+        for m in "\u0303\u0325":
+            shaped = shaper.shape(c + m)
+            if len(shaped) != 2 or shaped[1][1]:
+                continue
+            (base, advance, _, _), (mark, _, dx, dy) = shaped
+            left, right = sides(base)
+            middle = sum(sides(mark)) / 2 + advance + dx - dy * slope
+            if not left <= middle <= right:
+                loose.append(c + m)
+    assert not loose, " ".join(loose)

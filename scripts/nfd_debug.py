@@ -17,7 +17,8 @@ import ufoLib2
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tests"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mark_anchors
 from font_shaping import Shaper
 
 
@@ -36,6 +37,7 @@ def main():
     ufo = ufoLib2.Font.open(sys.argv[1])
     with tempfile.TemporaryDirectory() as tmp:
         full = Path(tmp) / "full.otf"
+        mark_anchors.finish(ufo)
         ufo2ft.compileOTF(ufo, useProductionNames=False, optimizeCFF=0).save(full)
         font = TTFont(full)
         for table in font["cmap"].tables:

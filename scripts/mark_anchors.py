@@ -1,0 +1,234 @@
+"""The anchors a letter lacks for the marks typed after it.
+
+    python scripts/mark_anchors.py UFO          # what it would set, nothing written
+
+ʃ́ θ̃ β̂ ʔ̃ had no anchor for a mark above, ä ĩ none for a second one, and no
+letter the one the tie bars ask for (t͡ʃ d͡ʒ): the mark stood where its zero
+width put it, through the letter or on the first accent (2026-12-25). Every
+letter and small cap gets what it lacks:
+
+    TopMark, BottomMark   an accented letter's: its accent's own, so that the
+                          next mark stands on the accent as mark on mark does
+    Top (Acute, Grave, Dotaccent), TopCap
+                          over the ink's middle, at the height of the font's
+                          own letters of that height (a, t, b); a Greek letter
+                          with GreekTop: there
+    Bottom, DotBelow      under the ink's middle; under a tail as marks_below
+                          hangs a mark there
+    Double, DoubleBelow   for the tie bars, where the next letter begins:
+                          above, one height over the ascenders whatever the
+                          letters (as Charis and Libertinus have it); below,
+                          under the letter's own tail
+
+The marks below get BottomMark and _BottomMark, as those above have TopMark.
+An anchor that is there is left alone, but one whose mark would run through the
+letter (ɸ above, a small cap's tail below), where no letter is built on it.
+The dotless letters and the tie bars' other heights: mark_forms.py.
+
+Made at build time, on the compiler's copy of the UFO (font_builds.py,
+build_font.py), as the kerning and mark tables are: nothing of it is in the
+sources, where an anchor counts as part of an accepted glyph and is read by
+the generators. fontmake run on sources/ by hand leaves it out.
+tests/test_mark_anchors.py.
+"""
+
+import math
+import sys
+import unicodedata
+from pathlib import Path
+
+import pathops
+import ufoLib2
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mark_forms  # noqa: E402
+from marks_below import RAISE, path_of  # noqa: E402
+
+TALL, TOP, CAP, SMALL, OVER_T = 1400, 1528, 1580, 1156, 57  # b d h: ink from TALL up, Top at TOP; A O: TopCap; small caps: Top at SMALL over 1040; t: Top over its head
+GAP = 60  # between two marks below
+TIE_FOOT = 1580  # the tie bar's lowest ink, over the ascenders (1512) and β θ (1548)
+TIES_BELOW = ("uni035C", "uni035F")
+TAIL = -80
+TOUCH = 400
+
+
+def letters(font):
+    """Encoded letters (no modifiers), and the forms of letters without a code
+    point (small caps, local forms): name, whether a capital."""
+    code = {g.name: chr(g.unicode) for g in font if g.unicode}
+    marks = {n for n, c in font.lib.get("public.openTypeCategories", {}).items() if c in ("mark", "ligature")}
+    for g in font:
+        c = code.get(g.name) or code.get(g.name.split(".")[0], "")
+        if g.name in marks or not g.width or not c or unicodedata.category(c) not in ("Lu", "Ll", "Lo", "Lt"):
+            continue
+        yield g, unicodedata.category(c) == "Lu" and ".sc" not in g.name
+
+
+def greek_letter(g):
+    return bool(g.unicode) and unicodedata.name(chr(g.unicode), "").startswith("GREEK")
+
+
+def stacked(font):
+    """{glyph a mark is made of: [(anchor, x, y)]}: the mark's own anchors for
+    the next mark, from the origin of that glyph."""
+    out = {}
+    for g in sorted(font, key=lambda g: (len(g.name), g.name)):
+        own = [a for a in g.anchors if a.name in ("TopMark", "BottomMark")]
+        if not own:
+            continue
+        out.setdefault(g.name, [(a.name, a.x, a.y) for a in own])
+        if len(g.components) == 1:
+            c = g.components[0]
+            if tuple(c.transformation)[:4] == (1, 0, 0, 1):
+                dx, dy = c.transformation[4:]
+                out.setdefault(c.baseGlyph, [(a.name, a.x - dx, a.y - dy) for a in own])
+    return out
+
+
+def parts(font, g, dx=0, dy=0):
+    """The glyphs g is composed of, at every depth, with their offsets."""
+    for c in g.components:
+        t = tuple(c.transformation)
+        yield c.baseGlyph, dx + t[4], dy + t[5]
+        if t[:4] == (1, 0, 0, 1):
+            yield from parts(font, font[c.baseGlyph], dx + t[4], dy + t[5])
+
+
+def finish(font):
+    """The anchors set: "glyph anchor"."""
+    slope = math.tan(math.radians(-(font.info.italicAngle or 0)))
+    done, xh = [], font.info.xHeight
+    forms = mark_forms.dotless(font)
+
+    def put(g, name, x, y):
+        """x: on the baseline, where the slant carries it from"""
+        g.appendAnchor({"name": name, "x": round(x + y * slope), "y": round(y)})
+        done.append(f"{g.name} {name}")
+
+    # marks below stand on each other as those above do
+    for g in font:
+        at = next((a for a in g.anchors if a.name == "_Bottom" or (a.name == "_DotBelow")), None)
+        b = g.getBounds(font) if at else None
+        if b and not any(a.name == "_BottomMark" for a in g.anchors):
+            put(g, "_BottomMark", at.x - at.y * slope, b.yMax + GAP / 2)
+            put(g, "BottomMark", at.x - at.y * slope, b.yMin - GAP / 2)
+    if {"uni0325", "p", "b", "acutecomb"} <= font.keys():
+        def reach(letter, anchor, mark):
+            """The ink of a mark on a letter: its lowest and highest."""
+            at = next(a for a in font[letter].anchors if a.name == anchor)
+            own = next(a for a in font[mark].anchors if a.name == "_" + anchor)
+            b = font[mark].getBounds(font)
+            return b.yMin + at.y - own.y, b.yMax + at.y - own.y
+
+        mark_forms.tie_forms(font, font["p"].getBounds(font).yMin, reach("n", "Bottom", "uni0325")[0],
+                             reach("b", "Acute", "acutecomb")[1])
+    ties = [g for g in font if any(a.name in ("_Double", "_DoubleBelow") for a in g.anchors)]
+    for g in ties:
+        for a in g.anchors:
+            if a.name == "_Double" and g.name.split(".")[0] in TIES_BELOW:
+                a.name = "_DoubleBelow"
+    above = font["uni0361"].getBounds(font) if "uni0361" in font else None
+    below = font["uni035C"].getBounds(font) if "uni035C" in font else None
+    on = stacked(font)
+    built = {c.baseGlyph for g in font if len(g.components) > 1 for c in g.components}
+    tilde = next((a for a in font["tildecomb"].anchors if a.name == "_Top"), None) if "tildecomb" in font else None
+    shift = {}  # from a mark's _GreekTop to its _Top, _Acute ...
+    for g in font:
+        own = {a.name: a for a in g.anchors}
+        if "_GreekTop" in own:
+            for n in ("Top", "Acute", "Grave", "Dotaccent"):
+                if "_" + n in own:
+                    shift.setdefault(n, (own["_" + n].x - own["_GreekTop"].x, own["_" + n].y - own["_GreekTop"].y))
+    lowest = {g.name: b.yMin for g in font if (b := g.getBounds(font))}
+    under = {c.baseGlyph for g in font if len(g.components) > 1 for c in g.components  # built on with a mark below
+             if lowest.get(g.name, 0) < lowest.get(c.baseGlyph, 0) - 5}
+    if "uni25CC" in font:  # ◌͡◌ in the tables of diacritics
+        for name, ink in (("Double", above), ("DoubleBelow", below)):
+            if ink and not any(a.name == name for a in font["uni25CC"].anchors):
+                put(font["uni25CC"], name, font["uni25CC"].width, TIE_FOOT - above.yMin if name == "Double" else 0)
+    for g, capital in letters(font):
+        b = g.getBounds(font)
+        if b is None:
+            continue
+        have = {a.name: a for a in g.anchors}
+        middle = (b.xMin + b.xMax) / 2 - (b.yMin + b.yMax) / 2 * slope
+        accents = [(n, x + dx, y + dy) for name, dx, dy in parts(font, g) for n, x, y in on.get(name, ())]
+        tops = [t for t in accents if t[0] == "TopMark" and t[2] > b.yMax - 5]
+        feet = [t for t in accents if t[0] == "BottomMark" and t[2] < b.yMin + 5]
+        if have.keys().isdisjoint(("Top", "TopMark") if not capital else ("Top", "TopCap", "TopMark")):
+            if tops:
+                _, x, y = max(tops, key=lambda t: t[2])
+                put(g, "TopMark", x - y * slope, y)
+            elif ".sc" in g.name:
+                top = max(SMALL, b.yMax + SMALL - 1040)
+                for n, dy in (("Top", 0), ("Acute", -20), ("Grave", -20), ("Dotaccent", 20)):
+                    if n not in have:
+                        put(g, n, middle, top + dy)
+                put(g, "TopCap", middle, top + 30)
+            elif capital:
+                put(g, "TopCap", middle, max(CAP, b.yMax + 68))
+            else:
+                greek = have.get("GreekTop")
+                x = greek.x - greek.y * slope if greek else have["Bottom"].x - have["Bottom"].y * slope \
+                    if "Bottom" in have and b.yMax < TALL and b.yMin > TAIL else middle
+                y = greek.y + 20 if greek else 1000 if b.yMax <= xh + 36 else \
+                    max(TOP, b.yMax + 16) if b.yMax >= TALL else b.yMax + OVER_T
+                for n, dy in (("Top", 0), ("Acute", -20), ("Grave", -20), ("Dotaccent", 20)):
+                    if n not in have:
+                        put(g, n, x, y + dy)
+                        if greek and n in shift:  # the mark where GreekTop puts it, to the unit
+                            g.anchors[-1].x, g.anchors[-1].y = greek.x + shift[n][0], greek.y + shift[n][1]
+            if greek_letter(g) and not capital and not tops and "GreekTop" not in have:
+                at = next(a for a in g.anchors if a.name == "Top")
+                put(g, "GreekTop", at.x - at.y * slope, at.y - 20)
+        elif "Top" in have and tilde and b.yMax > have["Top"].y and g.name not in built:
+            a, dx, dy = have["Top"], have["Top"].x - tilde.x, have["Top"].y - tilde.y
+
+            hit = pathops.op(path_of(font, g.name), path_of(font, "tildecomb", dx, dy), pathops.PathOp.INTERSECTION)
+            if abs(hit.area) > TOUCH:
+                y = max(TOP, b.yMax + 16)
+                up = y - a.y
+                for n in ("Top", "Acute", "Grave", "Dotaccent"):
+                    if n in have:
+                        have[n].x, have[n].y = round(have[n].x + up * slope), round(have[n].y + up)
+        if ".sc" in g.name and "Top" in have and have.keys().isdisjoint(("TopCap", "TopMark")):
+            put(g, "TopCap", have["Top"].x - have["Top"].y * slope, have["Top"].y + 30)
+        for n, mark in (("Bottom", "uni0325"), ("DotBelow", "dotbelowcomb")):
+            # a mark below that would run through a cedilla or a tail: under it
+            foot = have.get(n)
+            if not foot or mark not in font or b.yMin >= TAIL or foot.y <= b.yMin + RAISE[n] \
+                    or not g.components and g.name in under:
+                continue
+            own = next(a for a in font[mark].anchors if a.name == "_" + n)
+            hit = pathops.op(path_of(font, g.name), path_of(font, mark, foot.x - own.x, foot.y - own.y),
+                             pathops.PathOp.INTERSECTION)
+            if abs(hit.area) > TOUCH:
+                y = b.yMin + RAISE[n]
+                foot.x, foot.y = round(foot.x + (y - foot.y) * slope), round(y)
+        if have.keys().isdisjoint(("Bottom", "BottomMark")):
+            if feet:
+                _, x, y = min(feet, key=lambda t: t[2])
+                put(g, "BottomMark", x - y * slope, y)
+            else:
+                dot = have.get("DotBelow")
+                x = dot.x - dot.y * slope if dot and b.yMin > TAIL else middle
+                put(g, "Bottom", x, 0 if b.yMin > TAIL else b.yMin + RAISE["Bottom"])
+        if not any(a.name in ("DotBelow", "BottomMark") for a in g.anchors):
+            foot = next(a for a in g.anchors if a.name == "Bottom")
+            put(g, "DotBelow", foot.x - foot.y * slope, foot.y - 20)
+        for name, y in (("Double", above and max(TIE_FOOT, b.yMax + 50) - above.yMin),
+                        ("DoubleBelow", below and (0 if b.yMin > TAIL else b.yMin - 50 - below.yMax))):
+            if y is not None and name not in have:
+                put(g, name, g.width, y)
+    mark_forms.write(font, forms, [(g, b) for g, _ in letters(font) if (b := g.getBounds(font))])
+    return done
+
+
+def main():
+    done = finish(ufoLib2.Font.open(sys.argv[1]))
+    print(*sorted(done), sep="\n")
+    print(f"{Path(sys.argv[1]).name}: {len(done)} anchors for marks", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
