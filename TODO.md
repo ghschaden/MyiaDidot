@@ -6,6 +6,8 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
+- [ ] **Figure dash**: narrower than the tabular figures in the Regular (1152 against 1172) and the Italic (1152 against 1171); the bolds' matches (`make_bold.tabular_figures`). Before the metrics test, which locks widths.
+- [ ] **Italic tabular slashed zero**: `zero.zero.tf` is 1148 wide, the other tabular figures 1171, so columns with `zero` and `tnum` do not line up; the other styles' match. Before the metrics test.
 - [ ] **Metrics test**: fails when a fixed advance width, kerning pair or the line height changes. The line height stays as it is (1962/-630): of the letters Charis has and Myia lacks only `Ꝕ` would stand above it (about 2100, inside winAscent 2248), as `Ắ` does.
 - [ ] **0.95 release**, to be tried on real texts for some weeks; then only what that shows.
 - [ ] Run full QA (`make qa`, `make udhr`, `make reproduce`, `make precommit`).

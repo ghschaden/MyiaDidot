@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 The word space of the bolds, and the other blank glyphs (all four styles)
+  - Approved by the designer on proofs/2026-12/bold-word-space-2026-12-25.pdf.
+  - The emboldening adds its advance to every glyph, to the blank ones too: the
+    word space was 639 in the Bold and 678 in the Bold Italic (0.73 and 0.77 of
+    the x-height; the references 0.36-0.60), the Bold's em space 2220 on an em of
+    2048. Now the word space is that of the style each is made from: 528 and 554.
+    Text set in the bolds runs shorter.
+  - One rule for all blanks, scripts/blank_spaces.py, called last by make_italic.py
+    and make_bold.py: em, en and their fractions exact parts of the em (the
+    Italic's em was 1980); the figure space as a tabular figure (Regular 1152 to
+    1172, Italic 1148 to 1171); the punctuation space as the full stop (Bold Italic
+    678 to 618); the bolds' thin and hair spaces those of their source.
+    tests/test_blank_spaces.py holds the styles to it.
+  - No other width, no kerning and no outline changed. Baselines: the shaping of
+    3, 10, 27 and 28 strings with a blank in them (Regular, Italic, Bold, Bold
+    Italic), the same glyphs.
+  - Found and left for TODO.md: the figure dash in the Regular and the Italic, and
+    the Italic's tabular slashed zero, narrower than the tabular figures.
+
 2026-12-25 The Bold Italic's e s nearer, as the Italic's
   - Approved by the designer on proofs/2026-12/bolditalic-es-2026-12-25.pdf (-20;
     -40 would stand tighter than c s).

@@ -50,6 +50,7 @@ from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arithmetic  # noqa: F401  (first: one thread, AVX2 at most, before numpy loads)
+import blank_spaces
 import case_forms
 import construction_log
 import derive
@@ -2784,6 +2785,7 @@ def main():
     if not only_ctx:
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
+    blank_spaces.set_widths(font)  # last: recipes are built on the space
     write(font, Path(args.italic), plain=ROUND_PLAIN)
     construction_log.write({g.name: origin(g) for g in font}, drawn=kept)
     if only_ctx:
