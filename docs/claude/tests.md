@@ -25,8 +25,11 @@ Moved from CLAUDE.md (its ground rules apply).
   commit ...` runs `make reproduce` regardless.
 - After a change to the Regular, `make check-regular` first (a minute or
   two): its generated parts made again (scripts/regular_steps.py: the
-  STEPS of tests/test_generated_current.py, then nfd_compose.py) and the
-  tests but the generated styles' own. Only then `make generate`, and
+  STEPS of tests/test_generated_current.py, then nfd_compose.py, on a copy
+  in build/regular-steps/ whose differing files are written back only when
+  all passed: a failed or stopped run leaves the Regular as it was) and the
+  tests but the generated styles' own. `make test`, `make check-regular`
+  and the hook list the 30 slowest tests at the end of their output. Only then `make generate`, and
   after reviewing the baselines commit: the hook runs `make test` and
   `make reproduce` on the staged tree, so they need not be run by hand
   as well (2026-11-14: a batch took six 25-minute rounds, five of them

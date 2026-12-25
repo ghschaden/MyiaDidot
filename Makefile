@@ -34,7 +34,7 @@ VALIDATE_LOCK = $(shell cd "$$(git rev-parse --git-common-dir)" && pwd)/myia-val
 
 test:
 	@$(PY) scripts/progress.py begin test 1; $(PY) scripts/progress.py step test 1 "pytest"
-	rc=0; flock $(VALIDATE_LOCK) .venv/bin/pytest -n $(JOBS) || rc=$$?; $(PY) scripts/progress.py end test; exit $$rc
+	rc=0; flock $(VALIDATE_LOCK) .venv/bin/pytest -n $(JOBS) --durations=30 || rc=$$?; $(PY) scripts/progress.py end test; exit $$rc
 
 # After a change to the Regular, before `make generate`: its generated parts
 # made again (scripts/regular_steps.py) and its own tests, a minute or two;
@@ -42,7 +42,7 @@ test:
 # The generated styles' per-style tests are left out (they are made next).
 check-regular:
 	$(PY) scripts/regular_steps.py
-	@status=0; flock $(VALIDATE_LOCK) .venv/bin/pytest -n $(JOBS) -q -p no:cacheprovider \
+	@status=0; flock $(VALIDATE_LOCK) .venv/bin/pytest -n $(JOBS) -q -p no:cacheprovider --durations=30 \
 	    -k "not MyiaDidot-Italic and not MyiaDidot-Bold and not test_class_holds_the_measured_letters[Bold]" \
 	    || status=$$?; $(PY) scripts/stale.py mark-regular $$status; exit $$status
 

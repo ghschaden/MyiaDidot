@@ -68,6 +68,7 @@ Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly 
   | `sc_clearance` (skips drawn) | FP | BI | `ы.sc ψ.sc` | `test_sc_clearance` | — |
   | `upright_aleph.install` | `smallcaps.py` | It B BI | `ℵ ℵ.sc` | — | — |
 
+- [ ] **T12 — Runs robust and quicker** (2026-12-25; `make check-regular` now works on a copy): `make generate` the same way (the generators' `--out` into `build/`, small caps and normalizing there, changed files written back at the end); then the slowest tests the runs now list (`--durations=30`): `test_only`'s samples (Bold 82 s, Bold Italic 66 s, Italic 36 s), `test_regular_generated_parts_current` (65 s, repeats in `check-regular` the steps just run), `test_stale` (some 250 s over its cases).
 - [ ] **T8**: if pushes become batched, split checks into a fast pre-commit tier (ruff, UFO integrity, reproduction and tests for touched styles) and the full suite on push and CI.
 - [ ] **T10**: clear `build/` of stale review folders, logs, and scratch not produced by any target (confirm before deleting).
 - [ ] **Optional quality checks**: needle detector (outline geometry, not handles) and S-inflection detector (with length threshold) in `glyph_lint`; `<12 u` segment-corner check in `checks.construction`.
