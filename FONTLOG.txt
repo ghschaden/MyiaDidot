@@ -26,6 +26,21 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 Brackets and quotes nearer to the letters inside them (Bold, Bold Italic)
+  - Approved by the designer on proofs/2026-12/brackets-quotes-bolds-trial-2026-12-25.pdf
+    (form A). Only sides and kerning move; no outline changes. The Regular and the Italic
+    are as before.
+  - They stood further from the letters inside them than in any reference. In the Bold the
+    parentheses stand 45 units nearer, the quotes 50, brackets and braces 20 to 25, the low
+    quotes 30; in the Bold Italic the parentheses 60 and 70, the opening quotes 55, the
+    closing ones 40, the low quotes 20. What follows a closing parenthesis stands 20
+    nearer in the Bold and 60 in the Bold Italic, there after a closing bracket too.
+  - Pairs the shift set tighter than any reference are kerned back, most of them Greek
+    and Cyrillic; L before a closing quote in the Bold. An opening sign keeps the
+    100 units of white it had before letters that reach to it (kern_clear.py).
+  - Greek beside the slash in the italics, a finding of the same audit, is no fault: the
+    references that have Greek set it there as they set their Latin, and so do ours.
+
 2026-12-25 An accent stands clear of the hook before it
   - Approved by the designer on proofs/2026-12/hook-accents-trial-2026-12-25.pdf (form B). The
     hooks of the esh, f, the long s, the tesh digraph, the esh with curl and above all the
@@ -9447,6 +9462,7 @@ TODO.md.
 
 From "1.000 release":
 
+- [x] (2026-12-25, see the ChangeLog) **Left of the spacing audit**: the bolds' brackets and quotes; Greek beside the italics' slash found to be right.
 - [x] (2026-12-25, see the ChangeLog) **An accented narrow letter after a hook** (`ʃĩ ʃï fɪ̃ fɨ̃`, and `ɗ ʄ ɠ`), in all four styles.
 - [x] (2026-12-25, see the ChangeLog) **Marks on every letter**: anchors, second accents, tie bars, lost dots, small caps.
 - [x] (2026-12-25, see the ChangeLog) **The Regular's old-style figures**, 4 5 in all styles, the marks on D and B.

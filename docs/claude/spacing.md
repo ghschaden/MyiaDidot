@@ -190,6 +190,16 @@ tight, found by the tests only after a whole generate run):
 - A pair added to BOLD_KERNING is no longer computed for the Bold Italic, which then has the
   Italic's scaled value: give it one in ITALIC_BOLD_KERNING.
 
+- test_latin_pairs judges a rare pair only once it is kerned: `{ɬ`, tight all along, failed
+  when it got its first kern.
+- With the brackets and quotes (the bolds, the same day): a base pair kerned back (`“a`)
+  wants its accented group too (`“à`), and `L’` failed test_latin_pairs though the audit
+  passed it. A trial UFO made with `sides_on` on a finished font matches the ligatures' sides
+  otherwise than the generators do: give only the changed entries.
+- A kind outside the range of two references only: look first at how those two set
+  Latin there (Greek beside the slash in the italics read loose; it is as ours and
+  theirs are in Latin).
+
 `spacing_audit.py` does not replace them. It looks for whole kinds that are off and is
 lenient with a single pair: outside only where white and share agree, and over more
 references than the pair test (Old Standard too), whose rhythm is another as well.

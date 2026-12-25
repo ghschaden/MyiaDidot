@@ -845,6 +845,41 @@ BOLD_KERNING = {
     ("t", "r"): -40,
     ("a", "g"): -56,
     ("x", "t"): -77,
+    # beside the brackets' and quotes' new sides (2026-12-25, proofs/2026-12/brackets-quotes-bolds-trial-2026-12-25.pdf):
+    # what the shift would set tighter than any reference (spacing_audit.py) keeps its room
+    ("public.kern1.Psi", "public.kern2.quoteright"): 50,  # Ψ”
+    ("public.kern1.delta", "public.kern2.quoteright"): 50,  # δ”
+    ("public.kern1.quoteleft", "m.sc"): 50,  # ‘m
+    ("public.kern1.Upsilon", "public.kern2.quoteright"): 50,  # Υ”
+    ("uni0268", "public.kern2.quoteright"): 64,  # ɨ”
+    ("public.kern1.Mu", "public.kern2.quoteright"): 50,  # Μ”
+    ("public.kern1.quoteleft", "public.kern2.uni0437"): 50,  # ‘э
+    ("public.kern1.Upsilon", "bracketright"): 20,  # Υ]
+    ("public.kern1.delta", "parenright"): 45,  # δ)
+    ("public.kern1.uni0413", "public.kern2.quoteright"): 49,  # Г”
+    ("public.kern1.Psi", "bracketright"): 20,  # Ψ]
+    ("public.kern1.Deltagreek", "public.kern2.quoteright"): -149,  # Δ”
+    ("public.kern1.quoteleft", "fiveoldstyle"): 45,  # ‘5
+    ("public.kern1.quoteleft", "public.kern2.y"): 44,  # ‘y
+    ("public.kern1.quoteleft", "public.kern2.uni0443"): 44,  # ‘у
+    ("public.kern1.Psi", "parenright"): 43,  # Ψ)
+    ("quotedblbase", "threeoldstyle"): 30,  # „3
+    ("public.kern1.Alpha", "public.kern2.quoteright"): -150,  # Α”
+    ("public.kern1.uni0411", "public.kern2.quoteright"): 36,  # Б”
+    ("quoteleft", "x.sc"): 44,  # ‘x
+    ("public.kern1.quoteleft", "oneoldstyle"): 34,  # ‘1
+    ("braceleft", "uni026C"): 80,  # {ɬ (stood tight before, unseen)
+    ("threeoldstyle", "public.kern2.quoteright"): 29,  # 3”
+    ("g.sc", "parenright"): 29,  # g)
+    ("quotedblleft", "x.sc"): 36,  # “x
+    ("public.kern1.lambda", "public.kern2.quoteright"): 28,  # λ”
+    ("public.kern1.quoteleft", "z.sc"): 26,  # ‘z
+    ("public.kern1.Mu", "parenright"): 22,  # Μ)
+    ("public.kern1.Lambda", "public.kern2.quoteright"): -165,  # Λ”
+    ("public.kern1.x", "public.kern2.quoteright"): 18,  # x”
+    ("public.kern1.L", "public.kern2.quoteright"): -135, ("uni0245", "public.kern2.quoteright"): -124,  # L” Ʌ” (test_latin_pairs)
+    ("public.kern1.F", "public.kern2.quoteright"): 16,  # F”
+    ("public.kern1.quoteleft", "public.kern2.pi"): 16,  # ‘π
 }
 
 # the horn on u a little left: where the Regular's sits, the Bold's heavier
@@ -896,4 +931,15 @@ BOLD_LOWER_SIDES = {
     # reference. Here, not in the glyphs, so that no computed kerning takes it back
     "period": (-65, -35), "ellipsis": (-65, -35), "comma": (-65, -35),
     "colon": (-65, -35), "semicolon": (-65, -35),
+    # the brackets and quotes (the designer, 2026-12-25, form A of
+    # proofs/2026-12/brackets-quotes-bolds-trial-2026-12-25.pdf): further from the letters inside
+    # them than in any reference. The low quotes are made of the comma's kin and have their own
+    "parenleft": (0, -45), "parenleft.case": (0, -45),
+    "parenright": (-45, -20), "parenright.case": (-45, -20),
+    "bracketleft": (0, -25), "bracketleft.case": (0, -25),
+    "bracketright": (-20, 0), "bracketright.case": (-20, 0),
+    "braceleft": (0, -25), "braceleft.case": (0, -25),
+    "braceright": (-25, 0), "braceright.case": (-25, 0),
+    "quoteleft": (0, -50), "quotedblleft": (0, -50), "quoteright": (-50, 0), "quotedblright": (-50, 0),
+    "quotesinglbase": (0, -30), "quotedblbase": (0, -30),
 }

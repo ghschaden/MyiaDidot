@@ -6,11 +6,11 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
-- [ ] **Left of the spacing audit of 2026-12-25** (`scripts/quality/spacing_audit.py`), optional, a trial sheet first: in the bolds the closing signs after letters and before stops, and the opening signs before capitals, stand looser than in any reference; Greek beside `/` in the italics.
 - [ ] **Left of the marks**: 90 combinations that touch (`tests/data/marks-on-letters.txt`), `ɳ̰ ʐ̰ ɖ̰` first; stacked marks past the Windows clipping heights (up to 2617 against 2342, down to −1520 against −987).
 - [ ] **Marks on superscript letters and digits** (`ʰ̃ ⁿ̥ 1̅`): none attaches; anchors at build time as the letters' (`scripts/mark_anchors.py`).
-- [ ] **Tests still to write**: spacing by kind; letters that must differ (the Italic's `a ɑ`, `ɣ γ`); line height with stacked marks; plain text set as before a change in the build step (the shaping report compiles both sides with the new step); features two and three together; accents, dashes and signs at matching heights in the four styles; the thinnest hairline of superscripts and at footnote sizes.
-- [ ] **By hand, with 0.95**: print at 8–10 pt; the trial book set again with the new build.
+- [ ] **Tests still to write**: spacing by kind; letters that must differ (the Italic's `a ɑ`, `ɣ γ`); line height with stacked marks; plain text set as before a change in the build step (the shaping report compiles both sides with the new step); features two and three together; accents, dashes and signs at matching heights in the four styles; the thinnest hairline of superscripts and at footnote size (9 pt).
+- [ ] **Spacing the tests do not see**, before 0.95: `test_latin_pairs` judges only pairs that are kerned (`{ɬ` stood tight unseen until it had a kern): the common pairs without a kern too; and a test that holds the kinds' medians of `scripts/quality/spacing_audit.py` (brackets, quotes, stops, dashes, figures), not its single pairs, which are too noisy.
+- [ ] **By hand, with 0.95**: print at the sizes the README names, text at 10–12 pt and footnotes at 9 pt (8 pt is warned against there: no test); the trial book set again with the new build.
 - [ ] **Shapers not at hand**: the designer has no InDesign and no macOS. Core Text (macOS) and DirectWrite (Windows, Word) could be tried on GitHub's own runners with the page of `tests/test_latex_marks.py`; InDesign only by a tester of 0.95, and the release notes say it is untested.
 - [ ] **0.95 release**, to be tried on real texts for some weeks; then only what that shows.
 - [ ] Run full QA (`make qa`, `make udhr`, `make reproduce`, `make precommit`).
@@ -74,6 +74,7 @@ Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly 
   | `upright_aleph.install` | `smallcaps.py` | It B BI | `ℵ ℵ.sc` | — | — |
 
 - [ ] **Left of T12 (runs robust and quicker)**: the slowest tests the runs list (`--durations=30`): `test_only`'s samples (Bold, Bold Italic, Italic), then the shaping digests.
+- [ ] **T14 — One-off scripts**: 18 that no script, test or Makefile target names: `draw_oq`, `f_hook`, `p_hook_join`, `italic_long`, `italic_round_sc`, `italic_slashed`, `italic_smallcap_repairs`, `italic_yu_smallcap_repair`, `italic_greek_smallcap_repairs`, `italic_gamma_glottal_smallcaps`, `bold_italic_b_q_smallcaps`, `bold_italic_vw_hook`, `regular_vw_curl`, `hook_reference_candidates`, `g_hook_review`, `italic_ri_review`, `roman_t_dot_review`, `italic_ligature_review`. Look at each and at what the documentation says of it, then remove (git keeps them).
 - [ ] **T8**: if pushes become batched, split checks into a fast pre-commit tier (ruff, UFO integrity, reproduction and tests for touched styles) and the full suite on push and CI.
 - [ ] **T10**: clear `build/` of stale review folders, logs, and scratch not produced by any target (confirm before deleting).
 - [ ] **Left of the optional quality checks**: the first finds of `scripts/quality/needles.py` to judge (`tests/data/needles*.txt`, all `candidate`: 21 needles or slits, among them the Bold `Ɋ`, the Italic `ɖ`, the Bold Italic `ꞯ`; 52 glyphs with a small S in the Regular and the Italic); `<12 u` segment-corner check in `checks.construction`.
