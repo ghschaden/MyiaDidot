@@ -7,7 +7,6 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
 - [ ] **Left of the letter pairs** (side bearings and the frequent lowercase pairs set 2026-12-23, all four styles): In the Italic `en nd na` still read a little tight and `es` a little loose by the share, all inside the references' white in absolute terms: `nn` is open.
-- [ ] **Unjudged findings, common letters**: 1,187 lines in `tests/data/quality*.txt` are still marked `candidate` (Regular 151, Italic 305, Bold 323, Bold Italic 408); many inherited, sort with `scripts/quality/families.py`. First count those of the common letters and judge these: a redrawn letter may need another width. The others can wait.
 - [ ] **Metrics test**: fails when a fixed advance width, kerning pair or the line height changes. The line height stays as it is (1962/-630): of the letters Charis has and Myia lacks only `Ꝕ` would stand above it (about 2100, inside winAscent 2248), as `Ắ` does.
 - [ ] **0.95 release**, to be tried on real texts for some weeks; then only what that shows.
 - [ ] Run full QA (`make qa`, `make udhr`, `make reproduce`, `make precommit`).
@@ -29,6 +28,7 @@ Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly 
 
 ## Optional glyph & recipe follow-ups
 
+- [ ] **Left of the unjudged findings** (the common letters' 140 judged 2026-12-25): 1,046 lines in `tests/data/quality*.txt` still marked `candidate` (Regular 122, Italic 273, Bold 281, Bold Italic 370), on phonetic, modifier, medievalist and tone signs and `⁵ ⁶`; sort with `scripts/quality/families.py`. Not before 1.000.
 - [ ] **Curl/ball/flag polish**: Regular `Ƙ ƴ ⱳ ƴ.sc` curl balls (normal-aligned) and `ʋ`'s ball (designer review first); Bold `Ƙ Ⱳ ⱳ` / `ʝ.sc` joins and `Ƴ` inner curl join (`2.8°`); Bold `æ.sc`/`œ.sc` counter check after `bold_flags`; Bold `2`'s ball (not matched by `bold_balls`); Bold `₡` kink/stub and `S` top-flag bracket.
 - [ ] **`derive.tail_path` foot mode**: switch from reading `italicAngle` (`0` in `make_italic`'s upright frame) to `derive.italic()` when adding Italic's own `Ҳ` recipe; fix Bold Italic generator's `Ҳ` if ever released from `drawn`.
 - [ ] **Bold `ц.loclBGR.hist` / `щ.loclBGR.hist`**: `2.6°` smooth at tail top (optional; in `derive`'s shared union).

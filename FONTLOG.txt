@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 The common letters' unjudged findings judged: kept as they are
+  - 140 of the 1,186 candidate lines in tests/data/quality*.txt were on
+    Latin-1, Latin Extended-A, basic Greek and Cyrillic, punctuation and
+    their small caps and variants; none on a full-size letter in its default
+    form. All are now "designed", approved by the designer. No glyph changes,
+    so no width does.
+  - 129 are the small-cap figures, & ? ! and brackets of 2026-12-23: 121
+    measure the approved design (half-weight strokes, scaled overshoot,
+    width), 8 are outline details of a few units. The other 11: the
+    historical forms of ts and shch, and the Bold Italic small-cap eth and
+    t with bar.
+  - Enlarged with their nodes, the 19 outline lines:
+    proofs/2026-12/common-candidates-closeups-2026-12-25.pdf. Seen there and
+    kept: the pinch above the tail in the Bold Italic's historical ts and
+    shch.
+
 2026-12-25 Tooling: make generate in a copy
   - scripts/generate_copy.py: the generators read and write copies of the UFOs, and
     sources/ is written once every style asked for is made. A run stopped or failing
@@ -9277,6 +9293,10 @@ Appendix: the plan's finished steps (moved from TODO.md, 2026-12-01)
 The finished steps of TODO.md as they stood on 2026-12-01, kept whole as
 the history, each under the heading it stood in; the open steps stay in
 TODO.md.
+
+From "1.000 release":
+
+- [x] (2026-12-25, see the ChangeLog) **Unjudged findings, common letters**: 140 lines counted and judged, all kept; the rare signs' lines stay open in TODO.md.
 
 From "First: quality (review of 2026-12-23)":
 
