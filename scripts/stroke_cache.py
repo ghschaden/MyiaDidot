@@ -33,6 +33,7 @@ import platform
 import sqlite3
 import sys
 import time
+from functools import lru_cache
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -66,6 +67,18 @@ def unknown(environ=None):
     return sorted(k for k in (os.environ if environ is None else environ) if k.startswith("MYIA_") and k not in KNOWN)
 
 
+@lru_cache(maxsize=512)
+def _imports(source):
+    """the top-level names of the modules source imports, at any depth in it"""
+    names = []
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            names += [alias.name.split(".")[0] for alias in node.names]
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+            names.append(node.module.split(".")[0])
+    return tuple(names)
+
+
 def modules(entry=ENTRY, skip=()):
     """{module name: sha256 of its code_bytes} for entry (a module name or
     iterable of module names) and the project modules they import at any depth
@@ -81,11 +94,7 @@ def modules(entry=ENTRY, skip=()):
             continue
         source = path.read_bytes()
         seen[name] = hashlib.sha256(code_bytes(path)).hexdigest()
-        for node in ast.walk(ast.parse(source)):
-            if isinstance(node, ast.Import):
-                todo += [alias.name.split(".")[0] for alias in node.names]
-            elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
-                todo.append(node.module.split(".")[0])
+        todo += _imports(source)
     return seen
 
 

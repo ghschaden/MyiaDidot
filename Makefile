@@ -295,6 +295,7 @@ generate-styles:
 	@$(PY) scripts/stale.py guard
 	@for s in $(GEN_STYLES); do case " $(ALL_STYLES) " in *" $$s "*) ;; *) echo "make generate: no style $$s"; exit 2;; esac; done
 	@echo "make generate: $(GEN_STYLES)"
+	@$(PY) scripts/stale.py begin $(GEN_STYLES)
 	@$(PY) scripts/progress.py begin generate 4
 	@$(PY) scripts/progress.py step generate 1 "$(strip $(call gen_has,Italic) $(call gen_has,Bold)) and their small caps"
 	italic=0; bold=0; \
@@ -303,6 +304,9 @@ generate-styles:
 	$(if $(call gen_has,Italic),wait $$ipid; italic=$$?; cat build/make-italic.log;) \
 	[ $$italic -eq 0 ] || { echo "make_italic.py failed"; exit 1; }; [ $$bold -eq 0 ]
 	@$(PY) scripts/progress.py step generate 2 "Bold Italic"
+	# made from the Italic just written: normalized first, as make reproduce
+	# reads it, and what the run begins with recorded again (stale.py begin)
+	$(if $(call gen_has,BoldItalic),$(if $(call gen_has,Italic),$(MAKE) normalize NORMALIZE_UFOS=sources/$(FAMILY)-Italic.ufo; $(PY) scripts/stale.py begin BoldItalic),@true)
 	$(if $(call gen_has,BoldItalic),$(PY) scripts/make_bold.py sources/$(FAMILY)-Italic.ufo sources/$(FAMILY)-BoldItalic.ufo,@echo "Bold Italic: not made")
 	@$(PY) scripts/progress.py step generate 3 "Bold Italic small caps"
 	$(if $(call gen_has,BoldItalic),$(PY) scripts/smallcaps.py sources/$(FAMILY)-BoldItalic.ufo,@true)
@@ -352,8 +356,9 @@ construction:
 
 reproduce:
 	@$(PY) scripts/progress.py begin reproduce 1; $(PY) scripts/progress.py step reproduce 1 "Italic Bold BoldItalic"
+	$(PY) scripts/stale.py begin --reproduce
 	rc=0; flock $(VALIDATE_LOCK) $(PY) scripts/check_reproducible.py || rc=$$?; \
-	[ $$rc -ne 0 ] || $(PY) scripts/stale.py record-proof build/stale/stamp.json Italic Bold BoldItalic >/dev/null 2>&1 || true; \
+	[ $$rc -ne 0 ] || $(PY) scripts/stale.py record-proof build/stale/stamp.json Italic Bold BoldItalic --begun || true; \
 	$(PY) scripts/progress.py end reproduce; exit $$rc
 
 pairs: $(OTF)

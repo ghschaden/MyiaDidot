@@ -23,6 +23,7 @@ def stamped(tmp_path_factory):
     mp.setattr(stale, "DIR", tmp)
     mp.setattr(stale, "STAMP", tmp / "stamp.json")
     with contextlib.redirect_stdout(io.StringIO()):
+        stale.begin()
         stale.stamp()
     yield stale.STAMP.read_text()
     mp.undo()
@@ -74,6 +75,56 @@ def test_partial_stamp_keeps_the_others(stamped):
     with contextlib.redirect_stdout(io.StringIO()):
         stale.stamp("BoldItalic")
     assert styles() == ["Bold"]
+
+
+def test_an_input_changed_during_the_run_gives_no_proof(stamped, monkeypatch, capsys):
+    """the proof is over what the run began with (2026-12-25): a file edited
+    before the stamp, or a run whose start is not recorded, proves nothing"""
+    monkeypatch.setattr(stale, "plain_run", lambda: True)
+    inputs = stale.proof_inputs
+
+    def proofs():
+        return {s for s, v in json.loads(stale.STAMP.read_text())["styles"].items() if "proof" in v}
+
+    stale.STAMP.write_text(stamped)
+    stale.begin("Italic", "Bold")
+    monkeypatch.setattr(stale, "proof_inputs", lambda s: inputs(s) + ("x" if s == "Bold" else ""))
+    stale.stamp("Italic", "Bold")
+    assert "Italic" in proofs() and "Bold" not in proofs()
+    assert "no proof for Bold" in capsys.readouterr().out
+    stale.stamp("Italic")  # the start was used up
+    assert "Italic" not in proofs()
+
+    monkeypatch.setattr(stale, "proof_inputs", inputs)
+    stale.STAMP.write_text(json.dumps({"styles": {}}))
+    stale.begin("--reproduce")
+    monkeypatch.setattr(stale, "proof_inputs", lambda s: inputs(s) + ("x" if s == "Bold" else ""))
+    stale.record_proof(stale.STAMP, *stale.STYLES, "--begun")
+    assert proofs() == {"Italic", "BoldItalic"}
+
+
+def test_makefile_part_holds_what_makes_the_styles(tmp_path):
+    text = (stale.ROOT / "Makefile").read_text()
+    path = tmp_path / "Makefile"
+
+    def part(*change):
+        assert not change or change[0] in text
+        path.write_text(text.replace(*change) if change else text)
+        return stale.makefile_part(path)
+
+    base = part()
+    assert base != text
+    for command in ("scripts/make_italic.py", "scripts/make_bold.py", "scripts/smallcaps.py", "ufonormalizer"):
+        assert command in base
+    # another target's recipe, a comment: the same
+    assert part("--durations=30", "--durations=31") == base
+    assert part("# one test or validation run", "# a test or validation run") == base
+    # a variable, the recipe of a style, the normalizer's: not
+    assert part("JOBS ?= 6", "JOBS ?= 5") != base
+    assert part("scripts/make_bold.py &&", "scripts/make_bold.py --x &&") != base
+    assert part("ufonormalizer -m $$u & pids", "ufonormalizer $$u & pids") != base
+    # a target not found: the whole file
+    assert part("\ngenerate-styles:", "\ngenerate-all:") == path.read_text()
 
 
 def test_no_stamp_makes_all(stamped):

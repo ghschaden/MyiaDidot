@@ -1,11 +1,12 @@
 """What the generated styles would change if they were made again: in seconds.
 
     python scripts/stale.py                  # glyphs whose source changed since the last generate
+    python scripts/stale.py begin [STYLE ...]  # record what a run is about to read (make generate, before each part)
     python scripts/stale.py stamp [STYLE ...]  # record the sources as generated, for those styles (make generate does)
     python scripts/stale.py styles           # the styles a run must make (make generate STYLES=auto)
     python scripts/stale.py proven [STAMP]   # exit 0 if make reproduce would only repeat the last run
     python scripts/stale.py unproven [STAMP] # the styles make reproduce must make again (the hook's)
-    python scripts/stale.py record-proof STAMP STYLE ...  # record passing reproduce proofs into STAMP
+    python scripts/stale.py record-proof STAMP STYLE ... [--begun]  # record passing reproduce proofs into STAMP
     python scripts/stale.py mark-regular [STATUS]  # record that make check-regular ran on this Regular
     python scripts/stale.py guard            # exit 1 unless they did for the Regular as it is now
 
@@ -40,7 +41,9 @@ import hashlib
 import json
 import os
 import plistlib
+import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import ufoLib2
@@ -53,6 +56,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources"
 DIR = ROOT / "build" / "stale"
 STAMP = DIR / "stamp.json"
+BEGUN = "begun-{}.json"  # in DIR: what the generate or reproduce in progress began with
 REGULAR_MARK = DIR / "regular-checked.json"
 FAMILY = "MyiaDidot"
 
@@ -112,7 +116,15 @@ EXTRA_FILES = ("kerning.plist", "groups.plist", "features.fea")
 
 
 def fingerprints(style):
+    from build_support import content_hash
+
     path = SOURCES / f"{FAMILY}-{style}.ufo"
+    return dict(_fingerprints(path, content_hash(path)))
+
+
+@lru_cache(maxsize=16)
+def _fingerprints(path, _content):
+    """kept by the UFO's content (_content), as _ufo_digest"""
     font = ufoLib2.Font.open(path)
     out = {g.name: fingerprint(font, g.name) for g in font}
     for name in EXTRA_FILES:
@@ -189,10 +201,37 @@ def style_scripts_digest(style, root=None):
 
 # what a style's proof is taken over: a run of the generators made these
 # outputs from these inputs (the hook's `proven`, instead of make reproduce)
-PROOF_FILES = ("Makefile", "pyproject.toml", "uv.lock", ".python-version",
+PROOF_FILES = ("pyproject.toml", "uv.lock", ".python-version",
                # read by make_italic and make_bold (their NFD check)
                "tests/data/nfd-exceptions.txt")
+# the targets of the Makefile that make the styles
+MAKE_TARGETS = ("generate", "generate-styles", "normalize")
+RULE = re.compile(r"([^=#]*?)\s*::?(?![:=])")  # a rule's head, not an assignment (:= ::=)
 DRAFTS = SOURCES / "drafts" / "Italic-smallcaps.ufo"
+
+
+def makefile_part(path=None):
+    """What the Makefile contributes to a run: its variables and directives
+    (any line outside a recipe that is no rule's head, comments left out) and
+    the rules of MAKE_TARGETS, so an edit to the tests' or the proofs' targets
+    keeps the proofs (2026-12-25: --durations given to pytest had cost a make
+    reproduce of all styles). The whole file if one of the targets is not found."""
+    text = Path(path or ROOT / "Makefile").read_text()
+    kept, found, ours = [], set(), False
+    for line in text.replace("\\\n", " ").splitlines():  # (a line going on after a backslash is one)
+        if line.startswith("\t"):
+            keep = ours
+        elif not line.strip() or line.lstrip().startswith("#"):
+            continue
+        elif head := RULE.match(line):
+            names = set(head.group(1).split()) & set(MAKE_TARGETS)
+            found |= names
+            keep = ours = bool(names)
+        else:
+            keep, ours = True, False
+        if keep:
+            kept.append(line)
+    return "\n".join(kept) if found == set(MAKE_TARGETS) else text
 
 
 def proof_inputs(style):
@@ -207,6 +246,7 @@ def proof_inputs(style):
     parts = {"source": ufo_digest(SOURCES / f"{FAMILY}-{SOURCE_OF[style]}.ufo"),
              "scripts": style_scripts_digest(style),
              "files": {n: content_hash(ROOT / n) for n in PROOF_FILES if (ROOT / n).exists()},
+             "make": makefile_part(),
              "toolchain": toolchain()}
     if style == "Italic":
         parts["oldstand"] = content_hash(SOURCES / "oldstand")
@@ -217,6 +257,16 @@ def ufo_digest(path):
     """the UFO's content, without the acceptances accepted.py writes into a
     generated style after its run (glyph lib KEY; the generators carry them
     over, so they are not what a run makes)"""
+    from build_support import content_hash
+
+    path = Path(path)
+    return _ufo_digest(path, content_hash(path))
+
+
+@lru_cache(maxsize=16)
+def _ufo_digest(path, _content):
+    """ufo_digest, kept by the UFO's content (_content, every file of it): a
+    changed file is always read anew"""
     from accepted import KEY
 
     font = ufoLib2.Font.open(path, lazy=False)
@@ -268,6 +318,37 @@ def load():
     return {s: {"source": data["sources"][SOURCE_OF[s]], "generators": data["generators"]} for s in STYLES}
 
 
+def begin(*styles):
+    """Record what the run about to start reads for styles, so the proof given
+    at its end (stamp, record_proof) is over what the run began with: an input
+    edited while it went gives no proof (2026-12-25: the proof was taken at
+    the end only, and vouched for a file the run had not read)."""
+    from build_support import atomic_output
+
+    run = "reproduce" if "--reproduce" in styles else "generate"
+    styles = [s for s in styles if s != "--reproduce"] or STYLES
+    unknown = [s for s in styles if s not in STYLES]
+    if unknown:
+        raise SystemExit(f"stale.py begin: no such style {unknown}")
+    begun = {s: proof_inputs(s) for s in styles}
+    path = DIR / BEGUN.format(run)
+    old = json.loads(path.read_text()) if path.exists() else {}
+    with atomic_output(path) as temporary:
+        temporary.write_text(json.dumps({**old, **begun}))
+    return 0
+
+
+def begun(run="generate"):
+    """{style: the inputs its run began with}, taken once: a later stamp
+    without a run of its own finds none"""
+    path = DIR / BEGUN.format(run)
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text())
+    path.unlink()
+    return data
+
+
 def stamp(*styles):
     proof = "--no-proof" not in styles
     styles = [s for s in styles if s != "--no-proof"] or STYLES
@@ -278,20 +359,32 @@ def stamp(*styles):
     data, code = load(), generator_hashes()
     prints = {src: fingerprints(src) for src in {SOURCE_OF[s] for s in styles}}
     proof = proof and plain_run()
+    started, moved = begun(), []
     for s in styles:
         data[s] = {"source": prints[SOURCE_OF[s]], "generators": code}
         if proof:
-            data[s]["proof"] = {"inputs": proof_inputs(s), "output": proof_output(s)}
+            inputs = proof_inputs(s)
+            if started.get(s) == inputs:
+                data[s]["proof"] = {"inputs": inputs, "output": proof_output(s)}
+            else:
+                moved.append(s)
     STAMP.write_text(json.dumps({"styles": data}))
     print(f"stamped {', '.join(styles)}: {sum(len(v) for v in prints.values())} source entries, "
           f"{len(code)} generator files" + ("" if proof else " (no proof: not a plain run)"))
+    if moved:
+        print(f"no proof for {', '.join(moved)}: an input changed while the run went, or its start was not "
+              "recorded (stale.py begin); the commit checks make it again")
 
 
 def record_proof(stamp_path, *styles):
     """Record passing check_reproducible.py proofs for styles into stamp_path
-    without clobbering other styles or non-proof fields."""
+    without clobbering other styles or non-proof fields. With --begun (make
+    reproduce, in the working copy; the hook's snapshot cannot change) only
+    where the inputs are still those `begin --reproduce` recorded."""
     from build_support import atomic_output
 
+    started = begun("reproduce") if "--begun" in styles else None
+    styles = [s for s in styles if s != "--begun"]
     styles = [s for s in styles] or STYLES
     unknown = [s for s in styles if s not in STYLES]
     if unknown:
@@ -308,13 +401,17 @@ def record_proof(stamp_path, *styles):
             data = {}
     code = None
     for s in styles:
+        inputs = proof_inputs(s)
+        if started is not None and started.get(s) != inputs:
+            print(f"no proof for {s}: an input changed while make reproduce went")
+            continue
         entry = dict(data.get(s, {}))
         if "source" not in entry:
             entry["source"] = fingerprints(SOURCE_OF[s])
         if "generators" not in entry:
             code = code if code is not None else generator_hashes()
             entry["generators"] = code
-        entry["proof"] = {"inputs": proof_inputs(s), "output": proof_output(s)}
+        entry["proof"] = {"inputs": inputs, "output": proof_output(s)}
         data[s] = entry
     with atomic_output(path) as temporary:
         temporary.write_text(json.dumps({"styles": data}))
@@ -437,7 +534,7 @@ def guard():
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "report"
     rest = sys.argv[2:]
-    sys.exit({"report": report, "stamp": lambda: stamp(*rest) or 0, "styles": styles, "proven": lambda: proven(*rest),
+    sys.exit({"report": report, "begin": lambda: begin(*rest), "stamp": lambda: stamp(*rest) or 0, "styles": styles, "proven": lambda: proven(*rest),
               "record-proof": lambda: record_proof(*rest),
               "unproven": lambda: print(" ".join(unproven(*rest, say=lambda m: print(m, file=sys.stderr)))) or 0,
               "mark-regular": lambda: mark_regular(*rest) or 0, "guard": guard}[cmd]())

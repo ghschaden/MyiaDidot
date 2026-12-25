@@ -11,19 +11,14 @@ import subprocess
 import tempfile
 import unicodedata
 from contextlib import ExitStack, contextmanager
-from functools import cache
+from functools import cache, lru_cache
 from pathlib import Path
 
 
-def code_bytes(path):
-    """What a script file contributes to a run: for Python its syntax tree
-    without docstrings (comments are not in it, line numbers left out), so an
-    edit to comments or docstrings alone keeps caches and proofs; any other
-    file, or Python that does not parse, as its raw bytes."""
-    path = Path(path)
-    data = path.read_bytes()
-    if path.suffix != ".py":
-        return data
+@lru_cache(maxsize=512)
+def _python_code(data):
+    """code_bytes of Python source data (kept by its bytes, so an edited file
+    is always read anew; parsing scripts/ took most of the proof check)"""
     try:
         tree = ast.parse(data)
     except (SyntaxError, ValueError):
@@ -35,6 +30,16 @@ def code_bytes(path):
                 and isinstance(body[0].value.value, str)):
             node.body = body[1:]
     return ast.dump(tree).encode()
+
+
+def code_bytes(path):
+    """What a script file contributes to a run: for Python its syntax tree
+    without docstrings (comments are not in it, line numbers left out), so an
+    edit to comments or docstrings alone keeps caches and proofs; any other
+    file, or Python that does not parse, as its raw bytes."""
+    path = Path(path)
+    data = path.read_bytes()
+    return _python_code(data) if path.suffix == ".py" else data
 
 
 def content_hash(path):

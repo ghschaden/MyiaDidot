@@ -14,9 +14,13 @@ Moved from CLAUDE.md (its ground rules apply).
   none: skipped), 2026-11-21. A style has one when a plain `make generate`
   made it and nothing it read or wrote has changed since: each style's proof in
   `build/stale/stamp.json` is a digest of its inputs (its source UFO, all
-  of scripts/, Makefile, pyproject.toml, uv.lock, .python-version, the
+  of scripts/, the Makefile's variables and the rules that make the styles
+  (`stale.makefile_part`; its other targets are not read, 2026-12-25), pyproject.toml, uv.lock, .python-version, the
   toolchain with FontForge) and of the UFO it wrote (accepted.py's review
-  marks left out). No proof after `KEEP_DRAFTS` or a `MYIA_*` switch that
+  marks left out). The inputs are recorded when the run begins (`stale.py
+  begin`; the Bold Italic's once the Italic is written) and compared at its
+  end: one edited meanwhile gives no proof, and the hook makes that style
+  again (2026-12-25; `make reproduce` likewise). No proof after `KEEP_DRAFTS` or a `MYIA_*` switch that
   is not one that only steers; after `STYLES=` the styles not made keep
   their proofs, which hold while scripts/ and their source are unchanged
   (a hand fix in the Italic: the Bold Italic alone is made again; a

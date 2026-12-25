@@ -26,6 +26,17 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 Tooling: a style's proof is over what its run began with
+  - scripts/stale.py took the inputs of a style's proof at the end of make generate: a
+    generator edited after its style was made, but before the end, was vouched for unread,
+    and the commit's checks skipped make reproduce. They are recorded at the start now
+    (stale.py begin) and compared at the end; an input changed meanwhile gives no proof.
+    make reproduce likewise. The Italic is normalized before the Bold Italic is made from it.
+  - Of the Makefile only the variables and the rules that make the styles enter the proof:
+    an edit to the tests' or the proofs' targets no longer costs a make reproduce.
+  - The proof check parses each script and reads each UFO once a process, kept by content:
+    a repeated check is about eight times quicker, tests/test_stale.py likewise.
+
 2026-12-25 The case hyphen beside capitals; the Regular's Roman numerals
   - Sheet: proofs/2026-12/case-hyphen-2026-12-25.pdf.
   - The case hyphens (U+002D, U+2010, U+2011 with case on, as in all-capitals setting)
