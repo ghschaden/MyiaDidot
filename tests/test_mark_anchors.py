@@ -18,7 +18,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 from mark_anchors import TOUCH
 
-ONE = "\u0301\u0303\u0302\u0308\u0304\u0325\u0329\u0330\u0323\u0331"
+ONE = "\u0301\u0303\u0302\u0308\u0304\u0325\u0329\u0330\u0323\u0331\u0324\u032c\u032f"
 FIRST, SECOND = "\u0303\u0308\u0304\u0306\u0301\u0302\u030c", "\u0301\u0302\u0300\u030c\u0303\u0304"
 BELOW = "\u0325\u0329\u0330\u0323"
 TIES = ("ã͡ĩ é͡á á͡ɪ́ d̥͡ʒ̊ t͡ɬ̃ n̩͡m̩ ŋ̊͡m̊ ʈ͡ʂ ɖ͡ʐ q͡χ ɡ͡ɣ b͡β t͡θ d͡ð b͡v u͜ɪ̯ o͜ʊ̯ k͜p ɡ͜b ɖ͜ʐ t̪͜s̪ n̩͜m̩ t͜q t͟s k͟p "
@@ -136,7 +136,7 @@ def test_marks_on_small_caps(ink, ttfont, shaper, ufo_path):
             shaped = shaper.shape(c + m, feature)
             if len(shaped) != 2 or shaped[1][1]:
                 continue
-            above = top(shaped[1][0])[1] + shaped[1][3] - top(shaped[0][0])[3]
+            above = top(shaped[1][0])[1] + shaped[1][3] - max(top(shaped[0][0])[3], 1040)  # the small caps' height
             if ink(c + m, feature) or m in "\u0301\u0303\u0304" and above > 300:
                 bad.add((c + ".sc", f"U+{ord(m):04X}"))
     held(bad, {k for k in known(ufo_path.stem.removeprefix("MyiaDidot-")) if ".sc" in k[0]})
@@ -168,6 +168,12 @@ def test_the_marks_stand_over_every_letter(ttfont, shaper):
             if not left <= middle <= right:
                 loose.append(c + m)
     assert not loose, " ".join(loose)
+
+
+def test_an_accent_on_a_turned_t_stands_at_the_x_height(ttfont, shaper):
+    """As high over ʇ as over ə: it took t's anchors, and floated."""
+    acute = [shaper.shape(c + "\u0301")[-1][3] for c in "ʇə"]
+    assert abs(acute[0] - acute[1]) <= 5, acute
 
 
 def test_marks_stand_at_the_letters_middle(ttfont, shaper):

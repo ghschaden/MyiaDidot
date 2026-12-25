@@ -15,6 +15,11 @@ letter and small cap gets what it lacks:
                           with GreekTop: there
     Bottom, DotBelow      under the ink's middle; under a tail as marks_below
                           hangs a mark there
+    BottomWide            for the wide marks below (WIDE), whose anchor it is
+                          instead of Bottom: Bottom's place, but under the
+                          tail or the serif where a wide mark would meet it
+                          and the ring beside it does not (ɳ̰ ʐ̤ ɖ̬)
+    Through               for the tilde and the bar through a letter
     Double, DoubleBelow   for the tie bars, where the next letter begins:
                           above, one height over the ascenders whatever the
                           letters (as Charis and Libertinus have it); below,
@@ -22,7 +27,9 @@ letter and small cap gets what it lacks:
 
 The marks below get BottomMark and _BottomMark, as those above have TopMark.
 An anchor that is there is left alone, but one whose mark would run through the
-letter (ɸ above, a small cap's tail below), where no letter is built on it.
+letter (ɸ above, a small cap's tail below), where no letter is built on it,
+and one above whose marks meet the letter's own top (t and Ґ in the italics,
+Ȼ̂, an o with a horn): moved by the least that clears them, up or to a side.
 The dotless letters and the tie bars' other heights: mark_forms.py. The room for an accent after a hook (ʃɪ̃): mark_kerning.py.
 
 Made at build time, on the compiler's copy of the UFO (font_builds.py,
@@ -53,6 +60,13 @@ TIE_FOOT = 1580  # the tie bar's lowest ink, over the ascenders (1512) and β θ
 TIES_BELOW = ("uni035C", "uni035F")
 TAIL = -80
 TOUCH = 400
+WIDE = tuple(f"uni{u:04X}" for u in (0x324, 0x32C, 0x32D, 0x32E, 0x32F, 0x330, 0x331, 0x332, 0x33C))
+ABOVE = {"Acute": ("acutecomb",), "Grave": ("gravecomb",), "Dotaccent": ("uni0307",),
+         "Top": ("circumflexcmb", "tildecomb", "macroncmb", "uni0308")}
+THROUGH = ("uni0334", "uni0335")  # the tilde and the bar through a letter: on Top as drawn,
+THROUGH_T = 1221  # but the italics' t (Top at 1351 and 1361 for its accents), as the upright t's
+WHITE = 30  # between a mark above and the letter it was moved from
+FARTHEST, ASIDE = 150, 100  # that move, up and to a side
 
 
 def letters(font):
@@ -95,6 +109,115 @@ def parts(font, g, dx=0, dy=0):
         yield c.baseGlyph, dx + t[4], dy + t[5]
         if t[:4] == (1, 0, 0, 1):
             yield from parts(font, font[c.baseGlyph], dx + t[4], dy + t[5])
+
+
+def own_anchor(font, mark, name):
+    return next((a for a in font[mark].anchors if a.name == "_" + name), None) if mark in font else None
+
+
+def meets(font, name, at, marks, anchor, dx=0, dy=0, white=0):
+    """Whether a mark on the anchor at, moved, meets the letter (white: comes nearer than that)."""
+    ink = path_of(font, name)
+    for mark in marks:
+        own = own_anchor(font, mark, anchor)
+        if own is None:
+            continue
+        for ex, ey in ((white, 0), (-white, 0), (0, white), (0, -white)) if white else ((0, 0),):
+            hit = pathops.op(ink, path_of(font, mark, at.x - own.x + dx + ex, at.y - own.y + dy + ey),
+                             pathops.PathOp.INTERSECTION)
+            if abs(hit.area) > (0 if white else TOUCH):
+                return True
+    return False
+
+
+def lower_turned(font, slope):
+    """A letter of the x-height with the anchors of the tall one it is turned
+    from (ʇ, from t): over its own ink's middle, at the x-height's 1000."""
+    moved = []
+    for g, capital in letters(font):
+        have = {a.name: a for a in g.anchors}
+        if capital or ".sc" in g.name or "Top" not in have or have["Top"].y <= 1150:
+            continue
+        pen = BoundsPen(font)
+        g.draw(TransformPen(pen, (1, 0, -slope, 1, 0, 0)))
+        if pen.bounds is None or pen.bounds[3] > font.info.xHeight + 36:
+            continue
+        for n, y in (("Top", 1000), ("Acute", 980), ("Grave", 980), ("Dotaccent", 1020)):
+            if n in have:
+                have[n].x, have[n].y = round((pen.bounds[0] + pen.bounds[2]) / 2 + y * slope), y
+        moved.append(f"{g.name} turned")
+    return moved
+
+
+def clear_above(font, slope):
+    """Anchors above moved by the least that takes the marks off the letter's
+    own top; the names moved. The circumflex, the lowest and widest, is given
+    up where only the others can be cleared (Ґ̂)."""
+    moved = []
+    for g, _ in letters(font):
+        have = {a.name: a for a in g.anchors}
+        if "Horn" in have or any("horn" in n.lower() for n, *_ in parts(font, g)):
+            continue  # no second mark beside a horn in any language; it would stand off the middle
+        if "TopCap" in have:
+            groups = [{"TopCap": tuple(m + ".cap" for marks in ABOVE.values() for m in marks)}]
+        else:
+            groups = [{n: ABOVE[n] for n in ("Top", "Acute", "Grave") if n in have},
+                      {n: ABOVE[n] for n in ("Dotaccent",) if n in have}]
+        for group in groups:
+            if not any(meets(font, g.name, have[n], marks, n) for n, marks in group.items() if n in have):
+                continue
+            steps = sorted(((d * slope if up else d * side, d if up else 0) for d in range(10, FARTHEST + 1, 10)
+                            for up, side in ((True, 0), (False, 1), (False, -1)) if up or d <= ASIDE),
+                           key=lambda s: max(abs(s[0]), s[1]))
+            for drop in ("", "circumflexcmb"):
+                sets = {n: [m for m in marks if not drop or not m.startswith(drop)]
+                        for n, marks in group.items() if n in have}
+                if drop and not any(meets(font, g.name, have[n], m, n) for n, m in sets.items()):
+                    break
+                step = next(((dx, dy) for dx, dy in steps
+                             if not any(meets(font, g.name, have[n], m, n, dx, dy, WHITE) for n, m in sets.items())), None)
+                if step:
+                    for n in sets:
+                        have[n].x, have[n].y = round(have[n].x + step[0]), round(have[n].y + step[1])
+                    moved.append(f"{g.name} {' '.join(sets)} {step[0]:+.0f} {step[1]:+.0f}")
+                    break
+    return moved
+
+
+def wide_below(font, slope):
+    """BottomWide on every glyph with Bottom, and the wide marks on it; the
+    letters where it stands lower than Bottom."""
+    wide = [m for m in WIDE if own_anchor(font, m, "Bottom")]
+    meeting = [m for m in wide if m != "uni0332"]  # joins its neighbours: set as the others are
+    names = {g.name for g, _ in letters(font)}
+    lowered = []
+    for g in font:
+        at = next((a for a in g.anchors if a.name == "Bottom"), None)
+        b = g.getBounds(font) if at else None
+        if at is None:
+            continue
+        x, y = at.x, at.y
+        if b and wide and g.name in names and b.yMin + RAISE["Bottom"] < y and meets(font, g.name, at, meeting, "Bottom"):
+            y = round(b.yMin + RAISE["Bottom"])
+            x = round(at.x + (y - at.y) * slope)
+            lowered.append(g.name)
+        g.appendAnchor({"name": "BottomWide", "x": x, "y": y})
+    for m in wide:
+        own_anchor(font, m, "Bottom").name = "_BottomWide"
+    return lowered
+
+
+def through(font, slope):
+    """The marks through a letter on an anchor of their own, Through: Top's
+    place, which the accents' height no longer moves on t."""
+    set_ = [m for m in THROUGH if own_anchor(font, m, "Top")]
+    for g in font:
+        at = next((a for a in g.anchors if a.name == "Top"), None)
+        if at and set_:
+            y = THROUGH_T if THROUGH_T < at.y < TALL else at.y
+            g.appendAnchor({"name": "Through", "x": round(at.x + (y - at.y) * slope), "y": y})
+    for m in set_:
+        own_anchor(font, m, "Top").name = "_Through"
 
 
 def finish(font):
@@ -225,8 +348,12 @@ def finish(font):
                         ("DoubleBelow", below and (0 if b.yMin > TAIL else b.yMin - 50 - below.yMax))):
             if y is not None and name not in have:
                 put(g, name, g.width, y)
+    done += lower_turned(font, slope)
+    through(font, slope)
+    done += clear_above(font, slope)
     mark_forms.write(font, forms, [(g, b) for g, _ in letters(font) if (b := g.getBounds(font))])
     mark_kerning.finish(font)
+    done += [f"{n} BottomWide" for n in wide_below(font, slope)]
     return done
 
 

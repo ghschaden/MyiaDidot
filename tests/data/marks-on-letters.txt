@@ -1,92 +1,21 @@
 # A letter and a mark typed after it that touch (tests/test_mark_anchors.py): STYLE LETTER U+MARK  # reason; LETTER.sc: the small cap.
 # Mending one = deleting its line.
-Regular ƞ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular ƞ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular Ƞ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular Ƞ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular Ȥ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular Ȼ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-Regular Ɇ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-Regular ɖ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular ɖ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular ɳ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular ʐ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular ʐ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular ʤ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular Ϡ.sc U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
-Regular ᶑ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Regular ᶑ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Italic t U+0301  # 2026-12-25: the acute meets the letter; its anchor left as drawn
-Italic t U+0303  # 2026-12-25: the tilde meets the letter; its anchor left as drawn
-Italic t U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
-Italic Ȥ.sc U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Italic ȥ.sc U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Italic Ɇ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-Italic Ɋ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Italic ʑ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Italic ʤ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Italic ʩ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Italic ʩ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
 Italic Ґ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-Italic Ґ U+0303  # 2026-12-25: the tilde meets the letter; its anchor left as drawn
-Italic Ґ U+0308  # 2026-12-25: the dieresis meets the letter; its anchor left as drawn
 Italic Ґ.sc U+0303  # 2026-12-25: the tilde meets the letter; its anchor left as drawn
 Italic Ґ.sc U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
 Italic ґ.sc U+0303  # 2026-12-25: the tilde meets the letter; its anchor left as drawn
 Italic ґ.sc U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
-Italic Җ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Italic ᶙ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Italic ḣ U+0323  # 2026-12-25: the dot below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Italic ḣ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Bold Ƈ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
 Bold Ơ.sc U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
 Bold ơ.sc U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
-Bold Ȥ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Bold Ȼ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-Bold Ⱦ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-Bold Ɇ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-Bold Ɋ.sc U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Bold ɋ.sc U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Bold ɳ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Bold ɳ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Bold ʤ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-Bold Ϡ.sc U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
-Bold Ґ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-Bold Ґ.sc U+0303  # 2026-12-25: the tilde meets the letter; its anchor left as drawn
-Bold ґ.sc U+0303  # 2026-12-25: the tilde meets the letter; its anchor left as drawn
 Bold ẚ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-BoldItalic f U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic f U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic t U+0301  # 2026-12-25: the acute meets the letter; its anchor left as drawn
-BoldItalic t U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-BoldItalic t U+0303  # 2026-12-25: the tilde meets the letter; its anchor left as drawn
-BoldItalic t U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
 BoldItalic Ơ.sc U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
 BoldItalic ơ.sc U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
-BoldItalic Ȼ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-BoldItalic Ɇ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-BoldItalic Ɋ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic ɲ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic ɲ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic ʐ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic ʐ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic ʤ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic ʤ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic σ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
 BoldItalic Ґ U+0302  # 2026-12-25: the circumflex meets the letter; its anchor left as drawn
-BoldItalic Ґ U+0303  # 2026-12-25: the tilde meets the letter; its anchor left as drawn
-BoldItalic Ґ U+0308  # 2026-12-25: the dieresis meets the letter; its anchor left as drawn
 BoldItalic Ґ.sc U+0301  # 2026-12-25: the acute meets the letter; its anchor left as drawn
 BoldItalic Ґ.sc U+0303  # 2026-12-25: the tilde meets the letter; its anchor left as drawn
 BoldItalic Ґ.sc U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
 BoldItalic ґ.sc U+0301  # 2026-12-25: the acute meets the letter; its anchor left as drawn
 BoldItalic ґ.sc U+0303  # 2026-12-25: the tilde meets the letter; its anchor left as drawn
 BoldItalic ґ.sc U+0304  # 2026-12-25: the macron meets the letter; its anchor left as drawn
-BoldItalic ᵮ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic ᵮ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic ḟ U+0330  # 2026-12-25: the tilde below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic ḟ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic ḣ U+0323  # 2026-12-25: the dot below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
-BoldItalic ḣ U+0331  # 2026-12-25: the macron below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
 BoldItalic Ỡ U+0323  # 2026-12-25: the dot below meets the tail or the serif; the anchor, as drawn, clears the ring and the syllabic stroke
 BoldItalic Ợ U+0303  # 2026-12-25: the tilde meets the letter; its anchor left as drawn

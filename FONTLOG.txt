@@ -26,6 +26,28 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-25 Wide marks go under the tail; the italics' accents on t and the dot of ḣ
+  - Approved by the designer on proofs/2026-12/marks-wide-below-trial-2026-12-25.pdf.
+  - The tilde, macron, dieresis, caron, breves and the like below a letter have an anchor of
+    their own (BottomWide, scripts/mark_anchors.py): under the tail or the serif where they
+    would meet it (ɳ̰ ʐ̤ ɖ̬, f and ɲ in the italics). The ring and the syllabic stroke,
+    which fit beside the tail, stay.
+  - Marks above that met the letter's own top are moved by the least that clears them: up on
+    σ in the Bold Italic, on Ȼ Ɇ Ƈ Ⱦ and for the dot of ħ; to the left on Ґ. At build time too.
+  - In the italics the accents on t stood at the height of a lower t and ran into its stem;
+    they stand 130 and 140 units higher, ẗ with them. The dot of ḣ had joined the ascender: 50
+    to the right in the Italic, 90 in the Bold Italic. Anchors only, on the drawn letters.
+  - The letters made of t and h take the same heights with them. Accents on the turned ʇ and
+    𝼍 (and the italics' ѣ ⱶ), which floated at the tall letter's height, stand at the
+    x-height; the tilde and the bar through a letter have their own anchor (Through) and
+    do not rise with the accents. Kerning changes only beside ẗ, whose dots are higher.
+  - Baselines: the shaping of 754 strings in the Italic and 728 in the Bold Italic, all of t
+    and h with a mark or ẗ; the lookup order (two anchor classes more).
+  - tests/test_mark_anchors.py tries the dieresis, the caron and the inverted breve below as
+    well, and measures an accent's height on a small cap from the small caps' height. 71 of
+    the 90 combinations listed are mended; the 19 left (Ґ̂, small-cap Ґ, a second mark
+    beside a horn, ẚ̂) are written in no language known to us.
+
 2026-12-25 Brackets and quotes nearer to the letters inside them (Bold, Bold Italic)
   - Approved by the designer on proofs/2026-12/brackets-quotes-bolds-trial-2026-12-25.pdf
     (form A). Only sides and kerning move; no outline changes. The Regular and the Italic

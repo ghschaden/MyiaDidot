@@ -36,6 +36,10 @@ Moved from CLAUDE.md (its ground rules apply).
   compile through these, not with fontmake on `sources/`. An anchor in the UFO
   wins. `tests/test_mark_anchors.py`; what still touches, with its reason:
   `tests/data/marks-on-letters.txt`.
+  Wide marks below (`WIDE`) take `BottomWide`, under a tail they would meet;
+  `clear_above` moves a letter's top anchors off its own ink. An anchor on a
+  letter marked drawn is kept as saved, whatever `ANCHOR_NUDGE` says: move it in
+  that UFO (t, h in the italics), then `make generate` for its composites.
 - An accent after a hook (`ʃɪ̃ fɨ̈ ɗə̃ ʃĩ`): `scripts/mark_kerning.py`, called last
   by `mark_anchors.finish`, so at build time only too. The kern feature gets rules
   by hook, letter and mark (a pair cannot see a mark typed after its letter), an

@@ -58,7 +58,7 @@ GSUB liga type4 x1: longs longs_longs
 GSUB liga type4 x1: f ff
 GSUB dlig type4 x1: Q T c s ...
 GSUB dlig type4 x1: f ff
-GSUB calt type6 x36: f
+GSUB calt type6 x34: f
 GSUB - type1 x1: f ff
 GSUB calt type6 x1: f ff
 GSUB - type1 x1: f ff
@@ -195,13 +195,7 @@ GPOS - type1 x1: uni0260
 GPOS - type1 x1: uni0260
 GPOS - type1 x1: uni0260
 GPOS - type1 x1: uni0260
-GPOS kern type8 x1: uni0281
-GPOS - type1 x1: uni0281
-GPOS - type1 x1: uni0281
-GPOS - type1 x1: uni0281
-GPOS - type1 x1: uni0281
-GPOS - type1 x1: uni0281
-GPOS - type1 x1: uni0281
+GPOS kern type8 x4: uni0281
 GPOS - type1 x1: uni0281
 GPOS - type1 x1: uni0281
 GPOS kern type8 x1: uni0283
@@ -341,8 +335,9 @@ GPOS kern type2 x2: parenleft hyphen slash B ...
 GPOS kern type2 x2: hyphen two five seven ...
 GPOS cpsp type1 x1: A B C D ...
 GPOS mark type4 x1: acutecomb
-GPOS mark type4 x1: uni0316 uni0317 uni0324 uni0325 ...
+GPOS mark type4 x1: uni0316 uni0317 uni0325 uni0326 ...
 GPOS mark type4 x1: uni0316 uni0317 dotbelowcomb uni0324 ...
+GPOS mark type4 x1: uni0324 uni032C uni032D uni032E ...
 GPOS mark type4 x1: uni0327 uni0327.cap
 GPOS mark type4 x1: dotbelowcomb uni0359
 GPOS mark type4 x1: uni0307
@@ -353,6 +348,7 @@ GPOS mark type4 x1: uni0313_uni0342 uni0314_uni0342 gravecomb.grek acutecomb.gre
 GPOS mark type4 x1: macroncmb brevecmb uni0308 uni0342 ...
 GPOS mark type4 x1: horncomb horncomb.cap
 GPOS mark type4 x1: uni0345
+GPOS mark type4 x1: uni0334 uni0335
 GPOS mark type4 x1: circumflexcmb tildecomb macroncmb uni0305 ...
 GPOS mark type4 x1: gravecomb.cap acutecomb.cap circumflexcmb.cap tildecomb.cap ...
 GPOS mark type4 x1: gravecomb acutecomb circumflexcmb tildecomb ...
