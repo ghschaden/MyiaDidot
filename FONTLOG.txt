@@ -26,6 +26,24 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 Marks on small letters above and below the line, and on digits; the overline at one height
+  - Approved by the designer on proofs/2026-12/marks-on-superscripts-trial-2026-12-26.pdf; as
+    built, with the overline on tall letters: marks-on-superscripts-2026-12-26.pdf.
+  - No mark attached to them (ʰ̃ ⁿ̥ ₙ̃ 2̃): it ran through the letter or stood beside it. Now the marks
+    stand at their full size near the small letter's own ink, as in Charis SIL and Gentium,
+    and to the side where the letter it is made from carries them. Digits take them in all
+    their forms (lining, old-style, tabular, small caps), the tie bar too.
+  - ⁱ ʲ ᶤ ᶨ ᵢ ⱼ lose their dot under an accent.
+  - The overline stands at one height on lowercase letters, capitals and digits. On capitals it had
+    no anchor and stood far to the right (X̅ V̅), on b d h some 530 units higher than on n. An
+    accented or very tall letter has it as near as its accent allows. Small caps as before.
+    On small letters and digits it is narrower: at its full width it ran into the letter before (x₁̅).
+  - Left: a full-size mark on a narrow small letter can touch its neighbour (dʲ̥; in the Italic
+    dˡ̥ dᵊ̥, and a tilde on some letters below the line).
+  - All at build time (mark_anchors.on_signs, overline; mark_forms.small_overline); no letter
+    changes. tests/test_mark_anchors.py.
+  - Baselines: lookup order (the narrow overline's rule and the overline's anchor), shaping digests.
+
 2026-12-26 The tilde and the bar through a letter: one height, and wider where they were lost
   - Chosen by the designer on two trial sheets: A on proofs/2026-12/through-marks-trial-2026-12-26.pdf,
     E on through-marks-lost-trial-2026-12-26.pdf. As built, before and after:
@@ -9526,6 +9544,7 @@ From "1.000 release":
 - [x] (2026-12-25, see the ChangeLog) **Left of the spacing audit**: the bolds' brackets and quotes; Greek beside the italics' slash found to be right.
 - [x] (2026-12-25, see the ChangeLog) **An accented narrow letter after a hook** (`ʃĩ ʃï fɪ̃ fɨ̃`, and `ɗ ʄ ɠ`), in all four styles.
 - [x] (2026-12-26, see the ChangeLog) **The tilde and the bar through a letter**: one height, wider where lost.
+- [x] (2026-12-26, see the ChangeLog) **Marks on superscript letters and digits**, subscripts too; the overline at one height.
 - [x] (2026-12-25, see the ChangeLog) **Stacked marks and the Windows clipping limits**; the raised tie bar's height.
 - [x] (2026-12-25, see the ChangeLog) **Marks on every letter**: anchors, second accents, tie bars, lost dots, small caps.
 - [x] (2026-12-25, see the ChangeLog) **The Regular's old-style figures**, 4 5 in all styles, the marks on D and B.

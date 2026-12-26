@@ -6,7 +6,6 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
-- [ ] **Marks on superscript letters and digits** (`ʰ̃ ⁿ̥ 1̅`): none attaches; anchors at build time as the letters' (`scripts/mark_anchors.py`).
 - [ ] **Tests still to write**: spacing by kind; letters that must differ (the Italic's `a ɑ`, `ɣ γ`); line height with stacked marks; plain text set as before a change in the build step (the shaping report compiles both sides with the new step); features two and three together; accents, dashes and signs at matching heights in the four styles; the thinnest hairline of superscripts and at footnote size (9 pt).
 - [ ] **Spacing the tests do not see**, before 0.95: `test_latin_pairs` judges only pairs that are kerned (`{ɬ` stood tight unseen until it had a kern): the common pairs without a kern too; and a test that holds the kinds' medians of `scripts/quality/spacing_audit.py` (brackets, quotes, stops, dashes, figures), not its single pairs, which are too noisy.
 - [ ] **By hand, with 0.95**: print at the sizes the README names, text at 10–12 pt and footnotes at 9 pt (8 pt is warned against there: no test); the trial book set again with the new build.

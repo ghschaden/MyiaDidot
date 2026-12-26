@@ -16,7 +16,7 @@ import pytest
 from conftest import DATA
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
-from mark_anchors import TOUCH
+from mark_anchors import SMALL_SIGN, TOUCH
 from mark_forms import LOST
 
 ONE = "\u0301\u0303\u0302\u0308\u0304\u0325\u0329\u0330\u0323\u0331\u0324\u032c\u032f"
@@ -157,6 +157,57 @@ def test_marks_through_letters_are_not_lost(ttfont, shaper):
                 assert abs(pathops.op(placed, beside, pathops.PathOp.INTERSECTION).area) < TOUCH, name
     assert wide >= 2 * len(LOST) - 2
     assert "." not in shaper.shape("s\u0335", {"smcp": True})[1][0]
+
+
+def small_signs(shaper):
+    return [chr(u) for u in sorted(shaper.cmap) if unicodedata.category(chr(u)) in ("Lm", "No")
+            and SMALL_SIGN.match(unicodedata.name(chr(u), ""))]
+
+
+def test_marks_on_digits_and_small_letters(ttfont, shaper):
+    """ʰ̃ ⁿ̥ 1̅ ₙ̃: none attached (2026-12-26). The mark stands clear of the ink and
+    near it, and over or under it, along the slant."""
+    glyphs, slope = ttfont.getGlyphSet(), math.tan(math.radians(-ttfont["post"].italicAngle))
+
+    @cache
+    def box(name, lean=0):
+        pen = BoundsPen(glyphs)
+        glyphs[name].draw(TransformPen(pen, (1, 0, -lean, 1, 0, 0)))
+        return pen.bounds
+
+    bad, small = [], small_signs(shaper)
+    assert len(small) > 150 and set("ʰⁿ¹₁ₙᵢˀᴺ") <= set(small)
+    for texts, features in ((small, None), ("0123456789", None), ("0123456789", {"onum": True}),
+                            ("0123456789", {"smcp": True}), ("0123456789", {"tnum": True})):
+        for c in texts:
+            for m in ONE + "\u0305\u0300\u0307":
+                (base, advance, _, _), (mark, _, dx, dy) = shaper.shape(c + m, features)
+                (l, low, r, high), (_, foot, _, top) = box(base, slope), box(mark, slope)
+                white = foot + dy - high if foot + dy > low else low - top - dy
+                sides = box(mark, slope)
+                middle = (sides[0] + sides[2]) / 2 + advance + dx - dy * slope
+                far = 850 if m == "\u0305" and features else 330  # one height over the old-style and small-cap digits
+                if not 20 <= white <= far or not l - 20 <= middle <= r + 20:
+                    bad.append(f"{c}{m} {base} {white:.0f} {l:.0f} {middle:.0f} {r:.0f}")
+    assert not bad, "; ".join(bad)
+
+
+def test_no_dot_under_an_accent_on_a_small_letter(shaper):
+    kept = [c + m for c in "ⁱʲᶤᶨᵢⱼ" for m in ("\u0301", "\u0303", "\u0325\u0301")
+            if c in small_signs(shaper) and shaper.shape(c + m)[0][0] == shaper.cmap[ord(c)]]
+    assert not kept, " ".join(kept)
+
+
+def test_the_overline_stands_at_one_height(ttfont, shaper):
+    """One height, so that X̅V̅ and 1̅1̅ join; X̅'s stood a third of the letter to the
+    right, b̅'s 530 units over n̅'s."""
+    at = {c: shaper.shape(c + "\u0305")[1][3] for c in "AVXILCDM0123456789nxbdhklt"}
+    assert len(set(at.values())) == 1, at
+
+
+def test_the_overline_of_a_small_digit_clears_the_letter_before(ttfont, shaper):
+    bad = [t for c in "xanHX" for d in "₁₀₂¹⁰²" if clashes(ttfont, shaper, t := c + d + "\u0305")]
+    assert not bad, " ".join(bad)
 
 
 def clashes(ttfont, shaper, text):

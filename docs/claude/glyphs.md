@@ -40,6 +40,10 @@ Moved from CLAUDE.md (its ground rules apply).
   `clear_above` moves a letter's top anchors off its own ink. An anchor on a
   letter marked drawn is kept as saved, whatever `ANCHOR_NUDGE` says: move it in
   that UFO (t, h in the italics), then `make generate` for its composites.
+- Digits and the small letters and digits above and below the line (`ʰ̃ 1̅ ₙ̃`):
+  `mark_anchors.on_signs`, marks at full size near the small letter's own ink; `ⁱ ʲ ᵢ`
+  lose their dot (`.nodot`). The overline has an anchor of its own, `Over`, one
+  height on letters, capitals and digits, and a narrower form on small signs.
 - An accent after a hook (`ʃɪ̃ fɨ̈ ɗə̃ ʃĩ`): `scripts/mark_kerning.py`, called last
   by `mark_anchors.finish`, so at build time only too. The kern feature gets rules
   by hook, letter and mark (a pair cannot see a mark typed after its letter), an

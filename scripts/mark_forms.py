@@ -5,10 +5,12 @@ dot under the accent, and a tie bar ran through the tail or the marks of the
 second letter (k͜p u͜ɪ̯ t͡ɬ̃; 2026-12-25). mark_anchors.finish calls this first,
 on the compiler's copy of the UFO:
 
+    X.nodot              the same of the small letters over and under the line (ⁱ̃ ʲ̃ ᵢ̃)
     X.dotless            the letter as finished in its style, without its dot
                          (і and ј take i's and j's own dotless forms)
     uni035C.low .lower   the tie bars under a tail, under a mark below
     uni0361.high         the tie bar over an accent on a tall letter
+    uni0305.small        the overline over them, narrower (x₁̅)
     uni0334.a uni0335.s  the tilde and the bar through a letter whose own
                          strokes hid them (LOST), wider than its ink there
 
@@ -17,6 +19,7 @@ the small caps of the dotless forms (į́ too, which stayed a lowercase letter).
 Nothing here is drawn: a changed letter changes its form with it.
 """
 
+import math
 import re
 
 import pathops
@@ -25,6 +28,7 @@ from fontTools.pens.transformPen import TransformPen
 from marks_below import path_of
 
 DOTLESS = ("uni0268", "uni029D", "uni0249", "uni1ECB", "uni1E2D")
+SMALL_DOTTED = ("uni2071", "uni02B2", "uni1DA4", "uni1DA8", "uni1D62", "uni2C7C")  # ⁱ ʲ ᶤ ᶨ ᵢ ⱼ
 KNOWN = {"i": "dotlessi", "j": "uni0237", "uni0456": "dotlessi", "uni0458": "uni0237", "iogonek": "iogonek.dotless"}
 NOT_ABOVE = {"uni0334", "uni0335", "uni0315"}  # through or beside the letter
 AT = "lookup ccmpDotlessVariants {"
@@ -60,6 +64,23 @@ def dot_of(font, name):
         return [], None
     b = [box(c) for c in dots]
     return dots, ((min(v[0] for v in b) + max(v[2] for v in b)) / 2, (min(v[1] for v in b) + max(v[3] for v in b)) / 2)
+
+
+def small_dot(font, name):
+    """The contours over the body of a small dotted letter, and their middle."""
+    all_ = contours(font, name)
+    body = max(all_, key=lambda c: box(c)[3] - box(c)[1])
+    dots = [c for c in all_ if box(c)[1] > box(body)[3]]
+    if not dots:
+        return [], None
+    b = [box(c) for c in dots]
+    return dots, ((min(v[0] for v in b) + max(v[2] for v in b)) / 2, (min(v[1] for v in b) + max(v[3] for v in b)) / 2)
+
+
+def soft_dot(font, name):
+    """Where the dot stood of a small letter's form without it; None for others."""
+    base, _, form = name.partition(".")
+    return small_dot(font, base)[1] if form == "nodot" else None
 
 
 def like(font, new, of, category):
@@ -103,6 +124,20 @@ def dotless(font):
                 g.appendAnchor({"name": a.name, "x": a.x, "y": a.y})
         for n, (dx, dy) in tops.items():
             g.appendAnchor({"name": n, "x": round(at[0] + dx), "y": round(at[1] + dy)})
+        like(font, new, name, "base")
+        out[name] = new
+    for name in SMALL_DOTTED:  # their anchors: mark_anchors.on_signs
+        new = name + ".nodot"
+        dots, _ = small_dot(font, name) if name in font and new not in font else ([], None)
+        if not dots:
+            continue
+        g = font.newGlyph(new)
+        g.width = font[name].width
+        pen = g.getPen()
+        for c in contours(font, name):
+            if c not in dots:
+                for op, args in c:
+                    getattr(pen, op)(*args)
         like(font, new, name, "base")
         out[name] = new
     return out
@@ -187,6 +222,30 @@ def wide_through(font, marks):
             like(font, new, mark, "mark")
             out.append((name, mark, new))
     return out
+
+
+def small_overline(font, mark, letters):
+    """The overline of the small letters and digits, as wide as a small digit:
+    at its full width it ran into the letter before (x₁̅). Those of neighbours join."""
+    text, new = font.features.text or "", mark + ".small"
+    if mark not in font or new in font or not letters or "onesuperior" not in font:
+        return
+    own = next(a for a in font[mark].anchors if a.name in ("_Top", "_Over"))
+    b = font[mark].getBounds(font)
+    middle = own.x + ((b.yMin + b.yMax) / 2 - own.y) * math.tan(math.radians(-(font.info.italicAngle or 0)))
+    k = (font["onesuperior"].width + 20) / (b.xMax - b.xMin)
+    g, recorded = font.newGlyph(new), DecomposingRecordingPen(font)
+    font[mark].draw(recorded)
+    recorded.replay(TransformPen(g.getPen(), (k, 0, 0, 1, middle * (1 - k), 0)))
+    for contour in g.contours:
+        for p in contour.points:
+            p.x, p.y = round(p.x), round(p.y)
+    for a in font[mark].anchors:
+        g.appendAnchor({"name": a.name, "x": a.x, "y": a.y})
+    like(font, new, mark, "mark")
+    font.features.text = "\n".join([
+        text, "lookup OverlineSmall {", "    lookupflag 0;", f"    sub {cls(letters)} \\{mark}' by \\{new};",
+        "} OverlineSmall;", "feature rlig {\n    lookup OverlineSmall;\n} rlig;", ""])
 
 
 def write_through(font, forms):

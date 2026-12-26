@@ -22,10 +22,17 @@ letter and small cap gets what it lacks:
     Through               for the tilde and the bar through a letter: one height
                           for all lowercase letters, the middle of the x-height
                           (d̴ as n̴), as Charis, Gentium and Libertinus have it
+    Over                  for the overline, which joins its neighbours: one height
+                          on letters, capitals and digits; Top's on small caps
     Double, DoubleBelow   for the tie bars, where the next letter begins:
                           above, one height over the ascenders whatever the
                           letters (as Charis and Libertinus have it); below,
                           under the letter's own tail
+
+Digits, and the letters and digits set small above or below the line (ʰ̃ ⁿ̥ 1̅ ₙ̃),
+get all of these too (signs, on_signs): the marks at their full size, near the small
+letter's own ink, as Charis and Gentium have them, and to the side where the letter
+it is made from carries them.
 
 The marks below get BottomMark and _BottomMark, as those above have TopMark.
 An anchor that is there is left alone, but one whose mark would run through the
@@ -42,6 +49,7 @@ tests/test_mark_anchors.py.
 """
 
 import math
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -67,6 +75,11 @@ ABOVE = {"Acute": ("acutecomb",), "Grave": ("gravecomb",), "Dotaccent": ("uni030
          "Top": ("circumflexcmb", "tildecomb", "macroncmb", "uni0308")}
 THROUGH = ("uni0334", "uni0335")  # the tilde and the bar through a letter: on Top as drawn,
 THROUGH_AT = 1000  # but no higher than on a letter of the x-height: through its middle
+OVERLINE = "uni0305"
+SMALL_SIGN = re.compile(r"MODIFIER LETTER (SMALL|CAPITAL|CYRILLIC|(REVERSED )?GLOTTAL|.*CLICK)"
+                        r"|SUPERSCRIPT|((LATIN|GREEK) )?SUBSCRIPT")
+LINING = 1350  # the lining digits reach higher, the old-style 6 and 8 less
+OVER_SMALL = 60  # Top over a low superscript (ⁿ); a tall one (ʰ ¹ ᴺ) has it with b d h, at TOP
 WHITE = 30  # between a mark above and the letter it was moved from
 FARTHEST, ASIDE = 150, 100  # that move, up and to a side
 
@@ -81,6 +94,96 @@ def letters(font):
         if g.name in marks or not g.width or not c or unicodedata.category(c) not in ("Lu", "Ll", "Lo", "Lt"):
             continue
         yield g, unicodedata.category(c) == "Lu" and ".sc" not in g.name
+
+
+def signs(font):
+    """The digits in their forms, and the letters and digits set small above or
+    below the line: glyph, its character, whether small."""
+    code = {g.name: chr(g.unicode) for g in font if g.unicode}
+    for g in font:
+        c = code.get(g.name) or code.get(re.sub(r"oldstyle|\..*", "", g.name), "")
+        if not c or not g.width or g.name.endswith((".dnom", ".numr")):
+            continue
+        if unicodedata.category(c) == "Nd" and c.isascii():
+            yield g, c, False
+        elif unicodedata.category(c) in ("Lm", "No") and SMALL_SIGN.match(unicodedata.name(c, "")):
+            yield g, c, True
+
+
+def on_signs(font, slope, put, above, below):
+    """Every anchor of the signs; after the letters', whose places they take."""
+    names = {g.unicode: g.name for g in font if g.unicode}
+
+    def upright(g):
+        pen = BoundsPen(font)
+        g.draw(TransformPen(pen, (1, 0, -slope, 1, 0, 0)))
+        return pen.bounds
+
+    def side(g, c, anchors):
+        """x on the baseline: as far along the ink as on the letter it is made from."""
+        left, _, right, _ = upright(g)
+        kind, _, of = unicodedata.decomposition(c).partition(" ")
+        base = names.get(int(of, 16)) if kind in ("<super>", "<sub>") and " " not in of else None
+        at = next((a for n in anchors for a in font[base].anchors if a.name == n), None) if base else None
+        if at is None:
+            return (left + right) / 2
+        b = upright(font[base])
+        return left + (right - left) * min(max((at.x - at.y * slope - b[0]) / (b[2] - b[0]), 0), 1)
+
+    # all is reckoned as for a superscript, and as much lower for a subscript
+    high = font["uni207F"].getBounds(font) if "uni207F" in font else None
+    low = font["uni2099"].getBounds(font) if "uni2099" in font else None
+    for g, c, small in list(signs(font)):
+        b = g.getBounds(font)
+        if b is None or small and not (high and low):
+            continue
+        down = low.yMax - high.yMax if small and "<sub>" in unicodedata.decomposition(c) else 0
+        top, foot, dot = b.yMax - down, b.yMin - down, mark_forms.soft_dot(font, g.name)
+        if small:
+            y = max(TOP, top + 16) if top >= TALL else (high.yMax if abs(top - high.yMax) < 25 else top) + OVER_SMALL
+            line = foot + RAISE["Bottom"] if foot < high.yMin - 40 else foot if foot > high.yMin + 40 else high.yMin
+            over = 1000 if top >= TALL else 1000 - TOP + y
+            tie = foot - 50 - below.yMax if below and foot < high.yMin - 40 else high.yMin
+            waist = (max(foot, high.yMin) + min(top, high.yMax)) / 2
+        else:
+            y = SMALL if ".sc" in g.name else 1000 if top <= font.info.xHeight + 36 else \
+                max(TOP, top + 16) if top > LINING else top + OVER_T
+            line = tie = 0 if foot > TAIL else foot + RAISE["Bottom"]
+            tie = tie and foot - 50 - below.yMax if below else 0
+            over, waist = 1000, (max(foot, 0) + top) / 2
+        x = dot[0] - dot[1] * slope if dot else side(g, c, ("Top", "TopCap"))
+        under = side(g, c, ("Bottom",))
+        have = {a.name for a in g.anchors}
+        for name, at, height in (
+                ("Top", x, y), ("Acute", x, y - 20), ("Grave", x, y - 20), ("Dotaccent", x, y + 20), ("Over", x, over),
+                ("TopCap", x, y + 30 if ".sc" in g.name else None), ("Bottom", under, line), ("DotBelow", under, line - 20),
+                ("Through", side(g, c, ()), THROUGH_AT + waist - font.info.xHeight / 2),
+                ("Double", None, max(TIE_FOOT, top + 50) - above.yMin if above else None),
+                ("DoubleBelow", None, tie if below else None)):
+            if height is not None and name not in have:
+                put(g, name, g.width if at is None else at, height + down)
+
+
+def overline(font, slope):
+    """The overline on an anchor of its own. A capital had none for it (X̅), and
+    a tall letter's stood 700 units above it (b̅)."""
+    marks = [own for m in (OVERLINE, OVERLINE + ".small") if (own := own_anchor(font, m, "Top"))]
+    if not marks:
+        return
+    for g in font:
+        have = {a.name: a for a in g.anchors}
+        if "Over" in have:
+            continue
+        if at := have.get("Top"):
+            y = at.y
+            if ".sc" not in g.name and y > 1000 and (b := g.getBounds(font)):  # b̅ as n̅ and X̅
+                y = min(y, 1000 + max(0, b.yMax - CAP))
+            g.appendAnchor({"name": "Over", "x": round(at.x + (y - at.y) * slope), "y": round(y)})
+        elif at := have.get("TopCap"):
+            y = 1000 + max(0, at.y - CAP)
+            g.appendAnchor({"name": "Over", "x": round(at.x + (y - at.y) * slope), "y": y})
+    for own in marks:
+        own.name = "_Over"
 
 
 def greek_letter(g):
@@ -217,7 +320,7 @@ def through(font, slope):
     lower = {g.name for g, capital in letters(font) if not capital and ".sc" not in g.name}
     for g in font:
         at = next((a for a in g.anchors if a.name == "Top"), None)
-        if at and set_:
+        if at and set_ and not any(a.name == "Through" for a in g.anchors):
             y = min(at.y, THROUGH_AT) if g.name in lower else at.y
             g.appendAnchor({"name": "Through", "x": round(at.x + (y - at.y) * slope), "y": y})
     for m in set_:
@@ -357,6 +460,7 @@ def finish(font):
                         ("DoubleBelow", below and (0 if b.yMin > TAIL else b.yMin - 50 - below.yMax))):
             if y is not None and name not in have:
                 put(g, name, g.width, y)
+    on_signs(font, slope, put, above, below)
     done += lower_turned(font, slope)
     through(font, slope)
     done += clear_above(font, slope)
@@ -364,7 +468,9 @@ def finish(font):
     done += [f"{a} {b}" for a, _, b in through_forms]
     mark_forms.write(font, forms, [(g, b) for g, _ in letters(font) if (b := g.getBounds(font))])
     mark_forms.write_through(font, through_forms)
+    mark_forms.small_overline(font, OVERLINE, [g.name for g, _, small in signs(font) if small])
     mark_kerning.finish(font)
+    overline(font, slope)
     done += [f"{n} BottomWide" for n in wide_below(font, slope)]
     return done
 
