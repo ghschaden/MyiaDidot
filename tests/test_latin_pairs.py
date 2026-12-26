@@ -5,7 +5,9 @@ model: italic_kerning.alike_outliers, docs/claude/spacing.md point 4), set
 in the built font with kerning, their white over the style's own rhythm
 (n n, H H, H n, n H: scripts/italic_kerning.py, share), against the same in
 Bodoni Moda, Libre Bodoni, EB Garamond, Libertinus and Charis
-(docs/claude/spacing.md, "One measure for Latin kerning"). Each style's
+(docs/claude/spacing.md, "One measure for Latin kerning"). With them the pairs
+common in text, kerned or not (data/common-pairs.txt): these where they are
+more than COMMON_MARGIN off and Libertinus and Charis both on that side. Each style's
 known ones are in data/latin-pairs.txt, latin-pairs-Italic.txt,
 latin-pairs-Bold.txt, and latin-pairs-BoldItalic.txt, "pair  # off N:
 reason", N past the range in shares of the rhythm (+ loose, - tight). A new
@@ -26,6 +28,12 @@ from test_composites import read_list
 
 sys.path.insert(0, str(ROOT / "scripts"))
 SLACK = 0.03
+COMMON_MARGIN = 0.05
+
+
+def common_pairs():
+    lines = (ROOT / "tests" / "data" / "common-pairs.txt").read_text(encoding="utf-8").splitlines()
+    return [p for line in lines if not line.startswith("#") for p in line.split()]
 
 
 def latin_findings(ufo_path, otf):
@@ -36,9 +44,11 @@ def latin_findings(ufo_path, otf):
     if style not in italic_kerning.ALL_STYLES:
         return {}
     try:
-        return italic_kerning.outside(style, otf, include_alike=True)
+        kerned = italic_kerning.outside(style, otf, include_alike=True)
+        common = italic_kerning.outside(style, otf, pairs=common_pairs(), cl_agree=True)
     except FileNotFoundError:
         return None
+    return {p: off for p, off in common.items() if abs(off) > COMMON_MARGIN} | kerned
 
 
 def test_latin_pairs(otf_path, ufo_path):

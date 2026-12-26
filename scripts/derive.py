@@ -67,6 +67,7 @@ import construction_log
 import marks_below
 from data_regular import (
     BIG,
+    COMMON_PAIRS,  # noqa: F401
     DRAWN_WHOLE,
     ENLARGE_LIKE,
     F_HOOK,  # noqa: F401  (read as derive.F_HOOK elsewhere)

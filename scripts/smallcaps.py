@@ -69,16 +69,17 @@ CAP_SC_KERNING = {
         ("public.kern1.Lambda", "public.kern2.Psi.sc"): -89,  # Λψ
     },
     "Italic": {
+        # (B and R less by what their right sides gained, 2026-12-26: as far as they were)
         ("public.kern1.S", "public.kern2.Y.sc"): 94,  # Sy
         ("public.kern1.A", "public.kern2.Y.sc"): 68,  # Ay
         ("public.kern1.T", "public.kern2.J.sc"): 53,  # Tj
-        ("public.kern1.R", "public.kern2.C.sc"): 193,  # Rc
+        ("public.kern1.R", "public.kern2.C.sc"): 148,  # Rc
         ("public.kern1.S", "public.kern2.V.sc"): 56,  # Sv
         ("public.kern1.L", "public.kern2.T.sc"): 57,  # Lt
-        ("public.kern1.B", "public.kern2.Y.sc"): 137,  # By
-        ("public.kern1.R", "public.kern2.U.sc"): 158,  # Ru
-        ("public.kern1.B", "public.kern2.V.sc"): 100,  # Bv
-        ("public.kern1.R", "public.kern2.V.sc"): 62,  # Rv
+        ("public.kern1.B", "public.kern2.Y.sc"): 112,  # By
+        ("public.kern1.R", "public.kern2.U.sc"): 113,  # Ru
+        ("public.kern1.B", "public.kern2.V.sc"): 75,  # Bv
+        ("public.kern1.R", "public.kern2.V.sc"): 17,  # Rv
     },
     "Bold": {
         ("public.kern1.F", "public.kern2.J.sc"): 46,  # Fj
@@ -660,7 +661,10 @@ def scale_kerning(font, log):
     for k in [k for k in font.kerning if k[0].endswith(".sc") or k[1].endswith(".sc")]:
         del font.kerning[k]
     n = 0
-    for (left, right), value in list(font.kerning.items()):
+    # the capitals' common pairs are fitted to the capitals' own white and sides
+    from common_kerning import before
+
+    for (left, right), value in before(font).items():
         l2, r2 = side(left), side(right)
         if l2 and r2:
             font.kerning[(l2, r2)] = round(value * SCALE)

@@ -6,7 +6,7 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
-- [ ] **Spacing the tests do not see**, before 0.95: `test_latin_pairs` judges only pairs that are kerned (`{ɬ` stood tight unseen until it had a kern): the common pairs without a kern too. (Whole kinds: `tests/test_spacing_kinds.py`.)
+- [ ] **Left of the common pairs** (2026-12-26), optional: the small caps were not measured and do not have them (`scripts/common_kerning.py`); accented letters and signs are not in `tests/data/common-pairs.txt`.
 - [ ] **By hand, with 0.95**: print at the sizes the README names, text at 10–12 pt and footnotes at 9 pt (8 pt is warned against there: no test); the trial book set again with the new build.
 - [ ] **Shapers not at hand**: the designer has no InDesign and no macOS. Core Text (macOS) and DirectWrite (Windows, Word) could be tried on GitHub's own runners with the page of `tests/test_latex_marks.py`; InDesign only by a tester of 0.95, and the release notes say it is untested.
 - [ ] **0.95 release**, to be tried on real texts for some weeks; then only what that shows.

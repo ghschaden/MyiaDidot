@@ -123,12 +123,14 @@ def rhythm(font, prof):
 def upright_kerning(font):
     """The upright's kerning before kern_clear loosened it for its own
     outlines (as the generators start from it)."""
+    import common_kerning
     import kern_clear
 
     f = copy.copy(font)
     f.kerning = dict(font.kerning)
     f.lib = copy.deepcopy(dict(font.lib))
     kern_clear.undo(f)
+    common_kerning.off(f)  # (each style has its own)
     return f.kerning
 
 

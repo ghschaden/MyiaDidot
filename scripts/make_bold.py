@@ -50,6 +50,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arithmetic  # noqa: F401  (first: one thread, AVX2 at most, before numpy loads)
 import blank_spaces
 import case_forms
+import common_kerning
 import construction_log
 import derive
 import italic_inside
@@ -62,6 +63,8 @@ from data_bold import (
     AX,
     AY,
     BOLD_BY_WEIGHT,
+    BOLD_COMMON_MOVED,  # noqa: F401
+    BOLD_COMMON_PAIRS,  # noqa: F401
     BOLD_CUT,
     BOLD_CUT_GREEK,
     BOLD_FIGURE_CUT,
@@ -94,6 +97,7 @@ from data_bold import (
 from data_bold_italic import (
     BI_DESC,  # noqa: F401  (the descenders' Tail bands, read through ITALIC_BOLD_RECIPES)
     BI_J_LOOP,  # noqa: F401  (ʝ's loop radii, read through ITALIC_BOLD_RECIPES)
+    BOLD_ITALIC_COMMON_PAIRS,  # noqa: F401
     BOLD_ITALIC_CUT,
     BOLD_ITALIC_CUT_GREEK,
     BOLD_ITALIC_FIGURE_SIDES,  # noqa: F401  (read by space_figures.py)
@@ -2083,6 +2087,7 @@ def main():
     # what it marked itself (kept, above; docs/claude/drawn.md, rule 5)
     strip(font)
     kern_clear.undo(font)  # the source's loosened pairs: this style finds its own
+    common_kerning.off(font)  # and its own common pairs
     step = only_ctx.step if only_ctx else (lambda label, function, *args, **kwargs: function(*args, **kwargs))
     if only_ctx:
         import finalization
@@ -2555,6 +2560,7 @@ def main():
     sides_on(font, BOLD_ITALIC_LOWER_SIDES if italic else BOLD_LOWER_SIDES,
              only_ctx and only_ctx.target)  # (off again for write()'s finishing passes)
     if not only_ctx:  # (--only: the kerning stays the target's, said in the run's output)
+        common_kerning.on(font, *common_kerning.tables()["BoldItalic" if italic else "Bold"])
         kern_twins.apply(font)  # Cyrillic and Greek twins kerned beside signs as their Latin letter
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)

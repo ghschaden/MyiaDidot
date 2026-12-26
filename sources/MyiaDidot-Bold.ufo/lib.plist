@@ -2,6 +2,711 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
+		<key>org.myiadidot.commonPairs</key>
+		<dict>
+			<key>E public.kern2.X</key>
+			<string>none</string>
+			<key>E public.kern2.Y</key>
+			<string>none</string>
+			<key>Eacute public.kern2.X</key>
+			<string>none</string>
+			<key>Eacute public.kern2.Y</key>
+			<string>none</string>
+			<key>Ebreve public.kern2.X</key>
+			<string>none</string>
+			<key>Ebreve public.kern2.Y</key>
+			<string>none</string>
+			<key>Ecaron public.kern2.X</key>
+			<string>none</string>
+			<key>Ecaron public.kern2.Y</key>
+			<string>none</string>
+			<key>Ecircumflex public.kern2.X</key>
+			<string>none</string>
+			<key>Ecircumflex public.kern2.Y</key>
+			<string>none</string>
+			<key>Edieresis public.kern2.X</key>
+			<string>none</string>
+			<key>Edieresis public.kern2.Y</key>
+			<string>none</string>
+			<key>Edotaccent public.kern2.X</key>
+			<string>none</string>
+			<key>Edotaccent public.kern2.Y</key>
+			<string>none</string>
+			<key>Egrave public.kern2.X</key>
+			<string>none</string>
+			<key>Egrave public.kern2.Y</key>
+			<string>none</string>
+			<key>Emacron public.kern2.X</key>
+			<string>none</string>
+			<key>Emacron public.kern2.Y</key>
+			<string>none</string>
+			<key>Eogonek public.kern2.X</key>
+			<string>none</string>
+			<key>Eogonek public.kern2.Y</key>
+			<string>none</string>
+			<key>G public.kern2.Y</key>
+			<string>none</string>
+			<key>Gbreve public.kern2.Y</key>
+			<string>none</string>
+			<key>Gcircumflex public.kern2.Y</key>
+			<string>none</string>
+			<key>Gcommaaccent public.kern2.Y</key>
+			<string>none</string>
+			<key>Gdotaccent public.kern2.Y</key>
+			<string>none</string>
+			<key>Z public.kern2.T</key>
+			<string>none</string>
+			<key>Z public.kern2.V</key>
+			<string>none</string>
+			<key>Z public.kern2.Y</key>
+			<string>none</string>
+			<key>Zacute public.kern2.T</key>
+			<string>none</string>
+			<key>Zacute public.kern2.V</key>
+			<string>none</string>
+			<key>Zacute public.kern2.Y</key>
+			<string>none</string>
+			<key>Zcaron public.kern2.T</key>
+			<string>none</string>
+			<key>Zcaron public.kern2.V</key>
+			<string>none</string>
+			<key>Zcaron public.kern2.Y</key>
+			<string>none</string>
+			<key>Zdotaccent public.kern2.T</key>
+			<string>none</string>
+			<key>Zdotaccent public.kern2.V</key>
+			<string>none</string>
+			<key>Zdotaccent public.kern2.Y</key>
+			<string>none</string>
+			<key>public.kern1.A public.kern2.a</key>
+			<string>none</string>
+			<key>public.kern1.A public.kern2.agrave</key>
+			<string>none</string>
+			<key>public.kern1.A public.kern2.u</key>
+			<string>none</string>
+			<key>public.kern1.A q</key>
+			<string>none</string>
+			<key>public.kern1.A t</key>
+			<string>none</string>
+			<key>public.kern1.A tcaron</key>
+			<string>none</string>
+			<key>public.kern1.A tcommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.A uni021B</key>
+			<string>none</string>
+			<key>public.kern1.A uni1E6B</key>
+			<string>none</string>
+			<key>public.kern1.A uni1E6D</key>
+			<string>none</string>
+			<key>public.kern1.A uni1E6F</key>
+			<string>none</string>
+			<key>public.kern1.A uni1E71</key>
+			<string>none</string>
+			<key>public.kern1.A uni1E97</key>
+			<string>none</string>
+			<key>public.kern1.D public.kern2.i</key>
+			<string>none</string>
+			<key>public.kern1.K public.kern2.T</key>
+			<string>none</string>
+			<key>public.kern1.K public.kern2.V</key>
+			<string>none</string>
+			<key>public.kern1.K public.kern2.Y</key>
+			<string>none</string>
+			<key>public.kern1.K public.kern2.v</key>
+			<string>none</string>
+			<key>public.kern1.K public.kern2.y</key>
+			<string>none</string>
+			<key>public.kern1.K t</key>
+			<string>none</string>
+			<key>public.kern1.K tcaron</key>
+			<string>none</string>
+			<key>public.kern1.K tcommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.K uni021B</key>
+			<string>none</string>
+			<key>public.kern1.K uni1E6B</key>
+			<string>none</string>
+			<key>public.kern1.K uni1E6D</key>
+			<string>none</string>
+			<key>public.kern1.K uni1E6F</key>
+			<string>none</string>
+			<key>public.kern1.K uni1E71</key>
+			<string>none</string>
+			<key>public.kern1.K uni1E97</key>
+			<string>none</string>
+			<key>public.kern1.L public.kern2.j</key>
+			<string>none</string>
+			<key>public.kern1.N public.kern2.A</key>
+			<integer>-52</integer>
+			<key>public.kern1.N public.kern2.AE</key>
+			<integer>-104</integer>
+			<key>public.kern1.N public.kern2.C</key>
+			<integer>-23</integer>
+			<key>public.kern1.N public.kern2.O</key>
+			<integer>-29</integer>
+			<key>public.kern1.N public.kern2.a</key>
+			<string>none</string>
+			<key>public.kern1.N public.kern2.agrave</key>
+			<string>none</string>
+			<key>public.kern1.Nu public.kern2.Alpha</key>
+			<integer>-75</integer>
+			<key>public.kern1.Nu public.kern2.Deltagreek</key>
+			<integer>-92</integer>
+			<key>public.kern1.Nu public.kern2.Deltagreek.sc</key>
+			<integer>-60</integer>
+			<key>public.kern1.Nu public.kern2.Lambda</key>
+			<integer>-75</integer>
+			<key>public.kern1.Nu public.kern2.Omicron</key>
+			<integer>-69</integer>
+			<key>public.kern1.Nu public.kern2.Theta</key>
+			<integer>-69</integer>
+			<key>public.kern1.Nu public.kern2.uni03F9</key>
+			<integer>-67</integer>
+			<key>public.kern1.O uni1E91</key>
+			<string>none</string>
+			<key>public.kern1.O uni1E93</key>
+			<string>none</string>
+			<key>public.kern1.O uni1E95</key>
+			<string>none</string>
+			<key>public.kern1.O z</key>
+			<string>none</string>
+			<key>public.kern1.O zacute</key>
+			<string>none</string>
+			<key>public.kern1.O zcaron</key>
+			<string>none</string>
+			<key>public.kern1.O zdotaccent</key>
+			<string>none</string>
+			<key>public.kern1.T f</key>
+			<string>none</string>
+			<key>public.kern1.T public.kern2.u</key>
+			<string>none</string>
+			<key>public.kern1.T public.kern2.v</key>
+			<string>none</string>
+			<key>public.kern1.T public.kern2.y</key>
+			<string>none</string>
+			<key>public.kern1.T r</key>
+			<string>none</string>
+			<key>public.kern1.T racute</key>
+			<string>none</string>
+			<key>public.kern1.T rcaron</key>
+			<string>none</string>
+			<key>public.kern1.T rcommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.T s</key>
+			<string>none</string>
+			<key>public.kern1.T sacute</key>
+			<string>none</string>
+			<key>public.kern1.T scaron</key>
+			<string>none</string>
+			<key>public.kern1.T scedilla</key>
+			<string>none</string>
+			<key>public.kern1.T scircumflex</key>
+			<string>none</string>
+			<key>public.kern1.T scommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.T uni0211</key>
+			<string>none</string>
+			<key>public.kern1.T uni0213</key>
+			<string>none</string>
+			<key>public.kern1.T uni1E1F</key>
+			<string>none</string>
+			<key>public.kern1.T uni1E59</key>
+			<string>none</string>
+			<key>public.kern1.T uni1E5B</key>
+			<string>none</string>
+			<key>public.kern1.T uni1E5D</key>
+			<string>none</string>
+			<key>public.kern1.T uni1E5F</key>
+			<string>none</string>
+			<key>public.kern1.T uni1E61</key>
+			<string>none</string>
+			<key>public.kern1.T uni1E63</key>
+			<string>none</string>
+			<key>public.kern1.T uni1E65</key>
+			<string>none</string>
+			<key>public.kern1.T uni1E67</key>
+			<string>none</string>
+			<key>public.kern1.T uni1E69</key>
+			<string>none</string>
+			<key>public.kern1.U s</key>
+			<string>none</string>
+			<key>public.kern1.U sacute</key>
+			<string>none</string>
+			<key>public.kern1.U scaron</key>
+			<string>none</string>
+			<key>public.kern1.U scedilla</key>
+			<string>none</string>
+			<key>public.kern1.U scircumflex</key>
+			<string>none</string>
+			<key>public.kern1.U scommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.U uni1E61</key>
+			<string>none</string>
+			<key>public.kern1.U uni1E63</key>
+			<string>none</string>
+			<key>public.kern1.U uni1E65</key>
+			<string>none</string>
+			<key>public.kern1.U uni1E67</key>
+			<string>none</string>
+			<key>public.kern1.U uni1E69</key>
+			<string>none</string>
+			<key>public.kern1.V S</key>
+			<string>none</string>
+			<key>public.kern1.V Sacute</key>
+			<string>none</string>
+			<key>public.kern1.V Scaron</key>
+			<string>none</string>
+			<key>public.kern1.V Scedilla</key>
+			<string>none</string>
+			<key>public.kern1.V Scircumflex</key>
+			<string>none</string>
+			<key>public.kern1.V Scommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.V Z</key>
+			<string>none</string>
+			<key>public.kern1.V Zacute</key>
+			<string>none</string>
+			<key>public.kern1.V Zcaron</key>
+			<string>none</string>
+			<key>public.kern1.V Zdotaccent</key>
+			<string>none</string>
+			<key>public.kern1.V m</key>
+			<string>none</string>
+			<key>public.kern1.V r</key>
+			<string>none</string>
+			<key>public.kern1.V racute</key>
+			<string>none</string>
+			<key>public.kern1.V rcaron</key>
+			<string>none</string>
+			<key>public.kern1.V rcommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.V s</key>
+			<string>none</string>
+			<key>public.kern1.V sacute</key>
+			<string>none</string>
+			<key>public.kern1.V scaron</key>
+			<string>none</string>
+			<key>public.kern1.V scedilla</key>
+			<string>none</string>
+			<key>public.kern1.V scircumflex</key>
+			<string>none</string>
+			<key>public.kern1.V scommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.V uni0211</key>
+			<string>none</string>
+			<key>public.kern1.V uni0213</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E3F</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E41</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E43</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E59</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E5B</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E5D</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E5F</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E60</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E61</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E62</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E63</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E64</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E65</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E66</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E67</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E68</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E69</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E90</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E91</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E92</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E93</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E94</key>
+			<string>none</string>
+			<key>public.kern1.V uni1E95</key>
+			<string>none</string>
+			<key>public.kern1.V z</key>
+			<string>none</string>
+			<key>public.kern1.V zacute</key>
+			<string>none</string>
+			<key>public.kern1.V zcaron</key>
+			<string>none</string>
+			<key>public.kern1.V zdotaccent</key>
+			<string>none</string>
+			<key>public.kern1.Y S</key>
+			<string>none</string>
+			<key>public.kern1.Y Sacute</key>
+			<string>none</string>
+			<key>public.kern1.Y Scaron</key>
+			<string>none</string>
+			<key>public.kern1.Y Scedilla</key>
+			<string>none</string>
+			<key>public.kern1.Y Scircumflex</key>
+			<string>none</string>
+			<key>public.kern1.Y Scommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.Y f</key>
+			<string>none</string>
+			<key>public.kern1.Y s</key>
+			<string>none</string>
+			<key>public.kern1.Y sacute</key>
+			<string>none</string>
+			<key>public.kern1.Y scaron</key>
+			<string>none</string>
+			<key>public.kern1.Y scedilla</key>
+			<string>none</string>
+			<key>public.kern1.Y scircumflex</key>
+			<string>none</string>
+			<key>public.kern1.Y scommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.Y t</key>
+			<string>none</string>
+			<key>public.kern1.Y tcaron</key>
+			<string>none</string>
+			<key>public.kern1.Y tcommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.Y uni021B</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E1F</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E60</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E61</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E62</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E63</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E64</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E65</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E66</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E67</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E68</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E69</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E6B</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E6D</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E6F</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E71</key>
+			<string>none</string>
+			<key>public.kern1.Y uni1E97</key>
+			<string>none</string>
+			<key>public.kern1.x public.kern2.x</key>
+			<string>none</string>
+			<key>public.kern1.x s</key>
+			<string>none</string>
+			<key>public.kern1.x sacute</key>
+			<string>none</string>
+			<key>public.kern1.x scaron</key>
+			<string>none</string>
+			<key>public.kern1.x scedilla</key>
+			<string>none</string>
+			<key>public.kern1.x scircumflex</key>
+			<string>none</string>
+			<key>public.kern1.x scommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.x uni1E61</key>
+			<string>none</string>
+			<key>public.kern1.x uni1E63</key>
+			<string>none</string>
+			<key>public.kern1.x uni1E65</key>
+			<string>none</string>
+			<key>public.kern1.x uni1E67</key>
+			<string>none</string>
+			<key>public.kern1.x uni1E69</key>
+			<string>none</string>
+			<key>public.kern1.y public.kern2.g</key>
+			<string>none</string>
+			<key>public.kern1.y t</key>
+			<string>none</string>
+			<key>public.kern1.y tcaron</key>
+			<string>none</string>
+			<key>public.kern1.y tcommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.y uni021B</key>
+			<string>none</string>
+			<key>public.kern1.y uni1E6B</key>
+			<string>none</string>
+			<key>public.kern1.y uni1E6D</key>
+			<string>none</string>
+			<key>public.kern1.y uni1E6F</key>
+			<string>none</string>
+			<key>public.kern1.y uni1E71</key>
+			<string>none</string>
+			<key>public.kern1.y uni1E97</key>
+			<string>none</string>
+			<key>t public.kern2.x</key>
+			<string>none</string>
+			<key>t uni1E91</key>
+			<string>none</string>
+			<key>t uni1E93</key>
+			<string>none</string>
+			<key>t uni1E95</key>
+			<string>none</string>
+			<key>t z</key>
+			<string>none</string>
+			<key>t zacute</key>
+			<string>none</string>
+			<key>t zcaron</key>
+			<string>none</string>
+			<key>t zdotaccent</key>
+			<string>none</string>
+			<key>tcaron public.kern2.x</key>
+			<string>none</string>
+			<key>tcaron uni1E91</key>
+			<string>none</string>
+			<key>tcaron uni1E93</key>
+			<string>none</string>
+			<key>tcaron uni1E95</key>
+			<string>none</string>
+			<key>tcaron z</key>
+			<string>none</string>
+			<key>tcaron zacute</key>
+			<string>none</string>
+			<key>tcaron zcaron</key>
+			<string>none</string>
+			<key>tcaron zdotaccent</key>
+			<string>none</string>
+			<key>tcommaaccent public.kern2.x</key>
+			<string>none</string>
+			<key>tcommaaccent uni1E91</key>
+			<string>none</string>
+			<key>tcommaaccent uni1E93</key>
+			<string>none</string>
+			<key>tcommaaccent uni1E95</key>
+			<string>none</string>
+			<key>tcommaaccent z</key>
+			<string>none</string>
+			<key>tcommaaccent zacute</key>
+			<string>none</string>
+			<key>tcommaaccent zcaron</key>
+			<string>none</string>
+			<key>tcommaaccent zdotaccent</key>
+			<string>none</string>
+			<key>uni01E6 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni01F4 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni0204 public.kern2.X</key>
+			<string>none</string>
+			<key>uni0204 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni0206 public.kern2.X</key>
+			<string>none</string>
+			<key>uni0206 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni021B public.kern2.x</key>
+			<string>none</string>
+			<key>uni021B uni1E91</key>
+			<string>none</string>
+			<key>uni021B uni1E93</key>
+			<string>none</string>
+			<key>uni021B uni1E95</key>
+			<string>none</string>
+			<key>uni021B z</key>
+			<string>none</string>
+			<key>uni021B zacute</key>
+			<string>none</string>
+			<key>uni021B zcaron</key>
+			<string>none</string>
+			<key>uni021B zdotaccent</key>
+			<string>none</string>
+			<key>uni0228 public.kern2.X</key>
+			<string>none</string>
+			<key>uni0228 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1E14 public.kern2.X</key>
+			<string>none</string>
+			<key>uni1E14 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1E16 public.kern2.X</key>
+			<string>none</string>
+			<key>uni1E16 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1E18 public.kern2.X</key>
+			<string>none</string>
+			<key>uni1E18 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1E1A public.kern2.X</key>
+			<string>none</string>
+			<key>uni1E1A public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1E1C public.kern2.X</key>
+			<string>none</string>
+			<key>uni1E1C public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1E20 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1E6B public.kern2.x</key>
+			<string>none</string>
+			<key>uni1E6B uni1E91</key>
+			<string>none</string>
+			<key>uni1E6B uni1E93</key>
+			<string>none</string>
+			<key>uni1E6B uni1E95</key>
+			<string>none</string>
+			<key>uni1E6B z</key>
+			<string>none</string>
+			<key>uni1E6B zacute</key>
+			<string>none</string>
+			<key>uni1E6B zcaron</key>
+			<string>none</string>
+			<key>uni1E6B zdotaccent</key>
+			<string>none</string>
+			<key>uni1E6D public.kern2.x</key>
+			<string>none</string>
+			<key>uni1E6D uni1E91</key>
+			<string>none</string>
+			<key>uni1E6D uni1E93</key>
+			<string>none</string>
+			<key>uni1E6D uni1E95</key>
+			<string>none</string>
+			<key>uni1E6D z</key>
+			<string>none</string>
+			<key>uni1E6D zacute</key>
+			<string>none</string>
+			<key>uni1E6D zcaron</key>
+			<string>none</string>
+			<key>uni1E6D zdotaccent</key>
+			<string>none</string>
+			<key>uni1E6F public.kern2.x</key>
+			<string>none</string>
+			<key>uni1E6F uni1E91</key>
+			<string>none</string>
+			<key>uni1E6F uni1E93</key>
+			<string>none</string>
+			<key>uni1E6F uni1E95</key>
+			<string>none</string>
+			<key>uni1E6F z</key>
+			<string>none</string>
+			<key>uni1E6F zacute</key>
+			<string>none</string>
+			<key>uni1E6F zcaron</key>
+			<string>none</string>
+			<key>uni1E6F zdotaccent</key>
+			<string>none</string>
+			<key>uni1E71 public.kern2.x</key>
+			<string>none</string>
+			<key>uni1E71 uni1E91</key>
+			<string>none</string>
+			<key>uni1E71 uni1E93</key>
+			<string>none</string>
+			<key>uni1E71 uni1E95</key>
+			<string>none</string>
+			<key>uni1E71 z</key>
+			<string>none</string>
+			<key>uni1E71 zacute</key>
+			<string>none</string>
+			<key>uni1E71 zcaron</key>
+			<string>none</string>
+			<key>uni1E71 zdotaccent</key>
+			<string>none</string>
+			<key>uni1E90 public.kern2.T</key>
+			<string>none</string>
+			<key>uni1E90 public.kern2.V</key>
+			<string>none</string>
+			<key>uni1E90 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1E91 public.kern2.v</key>
+			<string>none</string>
+			<key>uni1E92 public.kern2.T</key>
+			<string>none</string>
+			<key>uni1E92 public.kern2.V</key>
+			<string>none</string>
+			<key>uni1E92 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1E93 public.kern2.v</key>
+			<string>none</string>
+			<key>uni1E94 public.kern2.T</key>
+			<string>none</string>
+			<key>uni1E94 public.kern2.V</key>
+			<string>none</string>
+			<key>uni1E94 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1E95 public.kern2.v</key>
+			<string>none</string>
+			<key>uni1E97 public.kern2.x</key>
+			<string>none</string>
+			<key>uni1E97 uni1E91</key>
+			<string>none</string>
+			<key>uni1E97 uni1E93</key>
+			<string>none</string>
+			<key>uni1E97 uni1E95</key>
+			<string>none</string>
+			<key>uni1E97 z</key>
+			<string>none</string>
+			<key>uni1E97 zacute</key>
+			<string>none</string>
+			<key>uni1E97 zcaron</key>
+			<string>none</string>
+			<key>uni1E97 zdotaccent</key>
+			<string>none</string>
+			<key>uni1EB8 public.kern2.X</key>
+			<string>none</string>
+			<key>uni1EB8 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1EBA public.kern2.X</key>
+			<string>none</string>
+			<key>uni1EBA public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1EBC public.kern2.X</key>
+			<string>none</string>
+			<key>uni1EBC public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1EBE public.kern2.X</key>
+			<string>none</string>
+			<key>uni1EBE public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1EC0 public.kern2.X</key>
+			<string>none</string>
+			<key>uni1EC0 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1EC2 public.kern2.X</key>
+			<string>none</string>
+			<key>uni1EC2 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1EC4 public.kern2.X</key>
+			<string>none</string>
+			<key>uni1EC4 public.kern2.Y</key>
+			<string>none</string>
+			<key>uni1EC6 public.kern2.X</key>
+			<string>none</string>
+			<key>uni1EC6 public.kern2.Y</key>
+			<string>none</string>
+			<key>z public.kern2.v</key>
+			<string>none</string>
+			<key>zacute public.kern2.v</key>
+			<string>none</string>
+			<key>zcaron public.kern2.v</key>
+			<string>none</string>
+			<key>zdotaccent public.kern2.v</key>
+			<string>none</string>
+		</dict>
 		<key>org.myiadidot.emboldenedWhole</key>
 		<dict>
 			<key>u1DF05</key>
@@ -80,7 +785,15 @@
 			<string>added</string>
 			<key>Eng lslash</key>
 			<string>added</string>
+			<key>Eng napostrophe</key>
+			<string>added</string>
+			<key>Eng quotedblright</key>
+			<string>added</string>
+			<key>Eng quoteright</key>
+			<string>added</string>
 			<key>Eng thorn</key>
+			<string>added</string>
+			<key>Eng threesuperior</key>
 			<string>added</string>
 			<key>Eng u1DF05</key>
 			<string>added</string>
@@ -100,6 +813,8 @@
 			<string>added</string>
 			<key>Eng uni019B</key>
 			<string>added</string>
+			<key>Eng uni01AA</key>
+			<string>added</string>
 			<key>Eng uni01C9</key>
 			<string>added</string>
 			<key>Eng uni01D0</key>
@@ -108,7 +823,11 @@
 			<string>added</string>
 			<key>Eng uni01F0</key>
 			<string>added</string>
+			<key>Eng uni0201</key>
+			<string>added</string>
 			<key>Eng uni0209</key>
+			<string>added</string>
+			<key>Eng uni0211</key>
 			<string>added</string>
 			<key>Eng uni021F</key>
 			<string>added</string>
@@ -3196,9 +3915,13 @@
 			<string>added</string>
 			<key>public.kern1.N u1DF11</key>
 			<string>added</string>
+			<key>public.kern1.N u1DF13</key>
+			<string>added</string>
 			<key>public.kern1.N uni0180</key>
 			<string>added</string>
 			<key>public.kern1.N uni0183</key>
+			<string>added</string>
+			<key>public.kern1.N uni0185</key>
 			<string>added</string>
 			<key>public.kern1.N uni0195</key>
 			<string>added</string>
@@ -3220,6 +3943,8 @@
 			<string>added</string>
 			<key>public.kern1.N uni0234</key>
 			<string>added</string>
+			<key>public.kern1.N uni026C</key>
+			<string>added</string>
 			<key>public.kern1.N uni026D</key>
 			<string>added</string>
 			<key>public.kern1.N uni026E</key>
@@ -3227,6 +3952,10 @@
 			<key>public.kern1.N uni02AA</key>
 			<string>added</string>
 			<key>public.kern1.N uni02AB</key>
+			<string>added</string>
+			<key>public.kern1.N uni02AC</key>
+			<string>added</string>
+			<key>public.kern1.N uni02AD</key>
 			<string>added</string>
 			<key>public.kern1.N uni1D6C</key>
 			<string>added</string>
@@ -3298,6 +4027,8 @@
 			<string>added</string>
 			<key>public.kern1.Nu uni1F33</key>
 			<string>added</string>
+			<key>public.kern1.Nu uni1F34</key>
+			<string>added</string>
 			<key>public.kern1.Nu uni1F36</key>
 			<string>added</string>
 			<key>public.kern1.Nu uni1F37</key>
@@ -3309,6 +4040,8 @@
 			<key>public.kern1.Nu uni1F4C</key>
 			<string>added</string>
 			<key>public.kern1.Nu uni1F4D</key>
+			<string>added</string>
+			<key>public.kern1.Nu uni1F76</key>
 			<string>added</string>
 			<key>public.kern1.Nu uni1F8A</key>
 			<string>added</string>
@@ -3497,6 +4230,10 @@
 			<key>public.kern1.T uni0209</key>
 			<string>added</string>
 			<key>public.kern1.T uni020B</key>
+			<string>added</string>
+			<key>public.kern1.T uni0215</key>
+			<string>added</string>
+			<key>public.kern1.T uni0263</key>
 			<string>added</string>
 			<key>public.kern1.T uni1D6C</key>
 			<string>added</string>
@@ -3806,6 +4543,8 @@
 			<string>added</string>
 			<key>public.kern1.V lslash</key>
 			<string>added</string>
+			<key>public.kern1.V scaron</key>
+			<integer>-132</integer>
 			<key>public.kern1.V thorn</key>
 			<string>added</string>
 			<key>public.kern1.V u1DF05</key>
@@ -3900,6 +4639,8 @@
 			<string>added</string>
 			<key>public.kern1.V uni1E3D</key>
 			<string>added</string>
+			<key>public.kern1.V uni1E67</key>
+			<integer>-132</integer>
 			<key>public.kern1.V uni1E96</key>
 			<string>added</string>
 			<key>public.kern1.V uni1E97</key>
@@ -4175,7 +4916,7 @@
 			<key>public.kern1.Y uni1E96</key>
 			<string>added</string>
 			<key>public.kern1.Y uni1E97</key>
-			<string>added</string>
+			<integer>-60</integer>
 			<key>public.kern1.Y uni1EAF</key>
 			<string>added</string>
 			<key>public.kern1.Y uni1EB1</key>
@@ -12219,7 +12960,7 @@
 			<key>Eng</key>
 			<array>
 				<integer>0</integer>
-				<integer>-6</integer>
+				<integer>-28</integer>
 			</array>
 			<key>Eogonek</key>
 			<array>
@@ -12289,7 +13030,7 @@
 			<key>N</key>
 			<array>
 				<integer>-20</integer>
-				<integer>0</integer>
+				<integer>-22</integer>
 			</array>
 			<key>P</key>
 			<array>
@@ -14134,6 +14875,11 @@
 			<key>uni04A3</key>
 			<array>
 				<integer>-9</integer>
+				<integer>0</integer>
+			</array>
+			<key>uni04B6</key>
+			<array>
+				<integer>0</integer>
 				<integer>0</integer>
 			</array>
 			<key>uni04E9</key>

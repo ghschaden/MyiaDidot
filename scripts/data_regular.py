@@ -1521,3 +1521,15 @@ LOWER_SIDES = {
     # signs
     "uni2116": (0, -260), "endash": (0, 26), "emdash": (0, 26),
 }
+
+# Common pairs of letters outside the references' range, moved to its nearer edge, no pair
+# opened past 90 (a PDF reader takes more for a space): units on top of the kerning the pair has
+# (common_kerning.py; the designer, 2026-12-26,
+# proofs/2026-12/common-pairs-trial-2026-12-26.pdf). T O, O T, L O, L G, T G and D T stay as they
+# stood: by the measure too tight, by eye right
+COMMON_PAIRS = {
+    "DZ": 26, "Di": 30, "Dj": 29, "FU": 37, "HJ": 34, "IJ": 33, "KT": -73, "Li": 22, "Lj": 24,
+    "Lo": 25, "Oz": 38, "PT": 47, "RJ": 41, "TU": 40, "Tf": 38, "Ti": 56, "Tw": -28, "Vs": -70,
+    "Wi": 28, "Zi": 23, "Zj": 24, "cy": -29, "gg": -61, "ks": -20, "rh": -30, "tx": -57, "xa": -21,
+    "xt": -26, "yg": -35,
+}

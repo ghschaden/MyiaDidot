@@ -652,3 +652,25 @@ Fitting: solve all sides of a kind together over its pairs (each pair's distance
 range, medians by letter, left and right in half steps); a side fitted alone takes its
 neighbours' looseness too. A kind of Greek or phonetic letters beside a sign with two or
 three references: compare first with our Latin beside that sign and all references' Latin.
+
+## Common pairs, kerned or not (2026-12-26)
+
+`tests/data/common-pairs.txt` holds the letter pairs common in text; test_latin_pairs judges
+them in all four styles beside the kerned ones, but only where they are more than
+COMMON_MARGIN off and Libertinus and Charis agree. Accepted ones stand in latin-pairs*.txt.
+
+A pair is mended in its style's table (COMMON_PAIRS, ITALIC_, BOLD_, BOLD_ITALIC_COMMON_PAIRS:
+units on top of the kerning it has), given by `scripts/common_kerning.py` after the style's
+own kerning tables, before kern_twins and kern_clear. Recorded in the lib
+(`org.myiadidot.commonPairs`) and taken off when another style is made from it, as the sides
+are: a pair in the Regular's table is not carried to the italics or the bolds. After an edit
+of COMMON_PAIRS run `scripts/regular_steps.py` until it changes nothing (the digraphs Ǆ ǆ
+follow the final kerning, one run late).
+
+- A capital's side that moves: add it to the style's COMMON_MOVED, or all it is kerned with
+  moves along (its Cyrillic and Greek twins are seen to). side_table gives the new side to
+  letters alike only by chance too (Ц Щ from N): name them with their old one.
+  Its pairs with small caps are CAP_SC_KERNING's (smallcaps.py): take the change off there.
+- No pair is opened past 90 units. Capitals before b d h k l are kern_clear's (ASCENDER_CLEAR).
+- `"yg": 0` in the Italic: a pair of the Regular its guarded letters need, held at 0.
+- T O, O T, L O, L G, T G, D T in the uprights are right by eye though tight by the measure.

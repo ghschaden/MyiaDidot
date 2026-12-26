@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 Common pairs without a kern: judged, and the worst of them mended; B, N and R's right sides
+  - Approved by the designer on proofs/2026-12/common-pairs-trial-2026-12-26.pdf, all but
+    T O, O T, L O, L G, T G and D T in the uprights, which stay as they stood. No outline
+    changed; the small caps keep their kerning.
+  - test_latin_pairs judged only pairs that were kerned. It now also judges 1,386 pairs common
+    in text (tests/data/common-pairs.txt), kerned or not, where they are more than a
+    twentieth of the rhythm off and Libertinus and Charis are both on that side. It found
+    what s and z had been left out of: V s, T s, Y s, V z far too open in the Bold.
+  - Sides on the right: the Italic's R 45 and B 25 units opened (every capital after them
+    stood tight), the Bold's N 22 closed. What was kerned after them stays where it stood.
+  - Pairs: Regular 29, Italic 66, Bold 44, Bold Italic 42, each to the range's nearer edge
+    and none opened past 90 units (a PDF reader takes more for a space): the Italic's L y and
+    the Bold Italic's C y, G y stay a little tight by that. One table per style
+    (COMMON_PAIRS and its kind, scripts/common_kerning.py), taken off before the next style
+    is made, so that none reaches another style by itself.
+
 2026-12-26 Greek, Cyrillic and phonetic letters at the references' distances; the numero sign; one letterform, one distance
   - Approved by the designer on proofs/2026-12/kinds-sides-trial-2026-12-26.pdf. Only sides and
     kerning move; no outline changes.

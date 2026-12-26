@@ -1831,7 +1831,9 @@ ITALIC_LOWER_SIDES = {
     # the capitals (the designer, 2026-12-23, form B of
     # proofs/2026-12/capitals-sides-italics-trial-2026-12-23.pdf): the straight ones stood
     # looser than in any reference; Y's arm all but met U and V
-    **{c: (-37, 0) for c in "BDEFKLPR"}, **{c: (-37, -37) for c in "HIM"},
+    **{c: (-37, 0) for c in "DEFKLP"}, **{c: (-37, -37) for c in "HIM"},
+    # B and R stood too near what follows (2026-12-26, common-pairs-trial-2026-12-26.pdf)
+    "B": (-37, 25), "R": (-37, 45),
     "N": (-37, -20), "S": (-40, 0), "T": (-12, -24), "U": (-12, -12), "V": (0, -10),
     "W": (0, -10), "X": (-16, -30), "Y": (28, -10), "Z": (-24, 0),
     # shaped as one of these, drawn too differently for side_table to see
@@ -1867,3 +1869,21 @@ ITALIC_LOWER_SIDES = {
     "ʢ": (0, -60), "uni02B2": (-10, 0), "uni02E0": (-21, 0), "uni207F": (-24, 0), "uni02BC": (0, -51),
     "uni02D0": (-13, -15),
 }
+
+# Common pairs of letters outside the references' range, moved to its nearer edge, no pair
+# opened past 90 (a PDF reader takes more for a space): units on top of the kerning the pair has
+# (common_kerning.py; the designer, 2026-12-26,
+# proofs/2026-12/common-pairs-trial-2026-12-26.pdf).
+ITALIC_COMMON_PAIRS = {
+    "yg": 0,  # the Regular's, held at 0: the accented ǧ keeps clear of ỵ (kern_clear's guard)
+    "BK": 33, "BR": 31, "By": 43, "CC": 73, "CI": 24, "CO": 59, "CR": 40, "Cy": 90, "DT": 74,
+    "Di": 58, "Dj": 50, "Dm": 50, "Dr": 42, "EC": 29, "ED": 29, "EO": 25, "ER": 37, "Eg": 45,
+    "Fi": -33, "Gy": 90, "IZ": 37, "LG": 58, "LO": 29, "Ly": 90, "Om": 45, "On": 30, "Or": 35,
+    "PT": 82, "Qi": 55, "Qr": 35, "RB": 39, "RF": 49, "RH": 31, "RI": 35, "RJ": 53, "RK": 60,
+    "RM": 83, "RN": 54, "RR": 52, "RZ": 36, "Ra": 37, "Ry": 25, "Rz": 90, "SI": 25, "SJ": 52,
+    "Sy": 46, "TG": 45, "TO": 90, "Vj": -47, "Vs": -24, "Vz": -45, "Xi": -44, "Xj": -49, "ZG": 75,
+    "ZO": 28, "Zg": 45, "bn": 20, "dy": 32, "gy": -22, "ly": 33, "nd": 22, "nf": 23, "nq": 27,
+    "pm": 32, "py": 39, "qi": 24,
+}
+# the right sides ITALIC_LOWER_SIDES opened with them: what was kerned after these stays
+ITALIC_COMMON_MOVED = {"R": 45, "B": 25}

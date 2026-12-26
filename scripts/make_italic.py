@@ -52,6 +52,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arithmetic  # noqa: F401  (first: one thread, AVX2 at most, before numpy loads)
 import blank_spaces
 import case_forms
+import common_kerning
 import construction_log
 import derive
 import kern_clear
@@ -71,6 +72,8 @@ from data_italic import (
     GREEK_CAP_SAMPLES,
     HORN_NUDGE,
     ITALIC_ALIASES,
+    ITALIC_COMMON_MOVED,  # noqa: F401
+    ITALIC_COMMON_PAIRS,  # noqa: F401
     ITALIC_CORNERS,
     ITALIC_CUT,
     ITALIC_CUT_GREEK,
@@ -2644,6 +2647,7 @@ def main():
     undo(regular)
     undo(font)
     kern_clear.undo(font)  # the Regular's loosened pairs: the Italic finds its own
+    common_kerning.off(font)  # and its own common pairs
     step = only_ctx.step if only_ctx else (lambda label, function, *args, **kwargs: function(*args, **kwargs))
     if only_ctx:
         import finalization
@@ -2791,6 +2795,7 @@ def main():
             font.kerning.pop(pair, None)
     sides_on(font, ITALIC_LOWER_SIDES, only_ctx and only_ctx.target)  # (off again for write()'s finishing passes)
     if not only_ctx:
+        common_kerning.on(font, *common_kerning.tables()["Italic"])
         kern_twins.apply(font)  # Cyrillic and Greek twins kerned beside signs as their Latin letter
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)

@@ -25,6 +25,7 @@ from conftest import ROOT, SOURCES
 STEPS = [
     ["scripts/derive.py"],
     ["scripts/kern_groups.py"],
+    ["scripts/common_kerning.py"],
     ["scripts/kern_clear.py"],
     ["scripts/smallcaps.py"],
     ["scripts/adjust_accents.py"],

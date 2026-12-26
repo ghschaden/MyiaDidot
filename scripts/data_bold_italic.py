@@ -1921,3 +1921,15 @@ BOLD_ITALIC_LOWER_SIDES = {
     "uni02B2": (-42, 0), "uni02E0": (-60, 0), "uni02E4": (0, -34), "uni207F": (-51, 0),
     "uni02BC": (-25, -60), "uni02D0": (-60, -60),
 }
+
+# Common pairs of letters outside the references' range, moved to its nearer edge, no pair
+# opened past 90 (a PDF reader takes more for a space): units on top of the kerning the pair has
+# (common_kerning.py; the designer, 2026-12-26,
+# proofs/2026-12/common-pairs-trial-2026-12-26.pdf).
+BOLD_ITALIC_COMMON_PAIRS = {
+    "By": 87, "Cy": 90, "Di": 30, "Dj": 35, "EC": 22, "EO": 26, "EU": 24, "Ey": 24, "Fi": -56,
+    "Ft": 31, "Fy": -24, "Gr": -38, "Gy": 90, "IZ": 29, "Ly": 90, "Py": -57, "RE": 36, "RH": 28,
+    "RJ": 60, "RK": 30, "RM": 40, "RZ": 27, "Rz": 90, "SJ": 28, "TG": 44, "TO": 44, "Tf": 36,
+    "Vj": -39, "Vz": -37, "ZG": 24, "Zg": 54, "Zj": -21, "Zo": 23, "df": 26, "dh": 35, "gf": -46,
+    "lh": 20, "py": 27, "uh": 24, "uv": 27, "yf": 59, "yg": 24,
+}

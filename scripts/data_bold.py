@@ -923,9 +923,12 @@ BOLD_LOWER_SIDES = {
     # proofs/2026-12/capitals-sides-trial-2026-12-23.pdf): the straight ones stood looser
     # than in any reference, the rounds in range
     **{c: (-28, 0) for c in "BDEFKLPR"}, "H": (-28, -28), "I": (-28, -28), "M": (5, -28),
-    "N": (-20, 0), "S": (-40, -20), "T": (-28, -20), "U": (0, 10), "Z": (-28, -10),
+    "N": (-20, -22),  # (the right: 2026-12-26, common-pairs-trial-2026-12-26.pdf)
+    "S": (-40, -20), "T": (-28, -20), "U": (0, 10), "Z": (-28, -10),
     # right sides U's only by chance: already as near as H's new one
-    **{c: (-28, 0) for c in "ШЏǶ"}, "Ŋ": (0, -6),
+    **{c: (-28, 0) for c in "ШЏǶ"}, "Ŋ": (0, -28),
+    # not N's right side (2026-12-26)
+    **{c: (-28, 0) for c in "ЦЩҢⱧ"}, "uni0426.hist": (-28, 0), "uni0429.hist": (-28, 0), "Ҷ": (0, 0),
     # the old-style figures (the designer, 2026-12-25,
     # proofs/2026-12/oldstyle-figures-spacing-2026-12-25.pdf): tighter than in any reference,
     # 1 3 7 most; the tabular forms stay as they are
@@ -977,3 +980,19 @@ BOLD_LOWER_SIDES = {
     "foursuperior": (-9, -9), "fivesuperior": (-9, -9), "sixsuperior": (-9, -9), "sevensuperior": (-9, -9),
     "eightsuperior": (-9, -9), "ninesuperior": (-9, -9),
 }
+
+# Common pairs of letters outside the references' range, moved to its nearer edge, no pair
+# opened past 90 (a PDF reader takes more for a space): units on top of the kerning the pair has
+# (common_kerning.py; the designer, 2026-12-26,
+# proofs/2026-12/common-pairs-trial-2026-12-26.pdf). T O, O T, L O, L G, T G and D T stay as they
+# stood: by the measure too tight, by eye right
+BOLD_COMMON_PAIRS = {
+    "Aa": -30, "Aq": -32, "At": -39, "Au": -20, "Di": 28, "EX": -26, "EY": -43, "GY": -47,
+    "KT": -110, "KV": -72, "KY": -63, "Kt": -27, "Kv": -75, "Ky": -64, "Lj": 20, "Na": -24,
+    "Oz": 28, "Tf": 36, "Tr": -84, "Ts": -87, "Tu": -61, "Tw": -62, "Ty": -57, "Us": -27, "VS": -48,
+    "VZ": -25, "Vm": -23, "Vr": -23, "Vs": -132, "Vz": -105, "YS": -30, "Yf": -28, "Ys": -75,
+    "Yt": -60, "ZT": -63, "ZV": -30, "ZY": -30, "tx": -50, "tz": -44, "xs": -33, "xx": -27,
+    "yg": -55, "yt": -22, "zw": -33,
+}
+# the right side BOLD_LOWER_SIDES closed with them: what was kerned after it stays
+BOLD_COMMON_MOVED = {"N": -22}
