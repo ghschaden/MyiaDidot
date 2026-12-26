@@ -1937,4 +1937,12 @@ BOLD_ITALIC_COMMON_PAIRS = {
     # judged again with the references' composites at their size, 2026-12-26
     # (common-pairs-trial-2-2026-12-26.pdf); Ľ its own glyph alone
     "gj": -61, "tj": -53, "jf": 30, "iq": 26, "iv": 26, "jv": 26, "ja": 24, "jg": 24, "uj": -20,
+    # letters beside signs, 2026-12-26 (sign-pairs-trial-2026-12-26.pdf)
+    "’A": -106, "i‘": -46, "Z‘": -79, "’j": -60, "’i": -60, "’Y": -81, "’W": -67, "-J": 71, "’B": -40,
+    "’D": -40, "’S": -58, "j“": -57, "g]": -53, "’5": -53, "’3": -49, "’h": -44, "’T": -47, "’X": -45,
+    "’k": -44, "’L": -40, "g)": -41, "’N": -40, "’7": -41, "’E": -40, "’F": -40, "’H": -40, "’I": -40,
+    "’K": -40, "’M": -40, "’P": -40, "’R": -40, "’b": -44, "’l": -44,
+    # the slash before capitals (slash-capitals-trial-2026-12-26.pdf); W has V's
+    "/B": -45, "/D": -45, "/E": -45, "/F": -45, "/H": -45, "/I": -45, "/K": -45, "/L": -45, "/M": -45,
+    "/N": -45, "/P": -45, "/R": -45, "/T": -85, "/V": -85, "/X": -85, "/Y": -85, "/U": -32,
 }

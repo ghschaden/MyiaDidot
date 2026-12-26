@@ -2460,10 +2460,8 @@
 			<integer>121</integer>
 			<key>public.kern2.quoteleft</key>
 			<integer>205</integer>
-			<key>quotedblright</key>
-			<integer>1</integer>
-			<key>quoteright</key>
-			<integer>1</integer>
+			<key>public.kern2.quoteright</key>
+			<integer>75</integer>
 			<key>sevensuperior</key>
 			<integer>18</integer>
 			<key>sixsuperior</key>
@@ -3109,7 +3107,7 @@
 			<key>public.kern2.g</key>
 			<integer>45</integer>
 			<key>public.kern2.hyphen</key>
-			<integer>-94</integer>
+			<integer>-42</integer>
 			<key>public.kern2.j</key>
 			<integer>-46</integer>
 		</dict>
@@ -3122,7 +3120,7 @@
 			<key>public.kern2.g</key>
 			<integer>45</integer>
 			<key>public.kern2.hyphen</key>
-			<integer>-94</integer>
+			<integer>-42</integer>
 			<key>public.kern2.j</key>
 			<integer>-46</integer>
 		</dict>
@@ -3135,7 +3133,7 @@
 			<key>public.kern2.g</key>
 			<integer>45</integer>
 			<key>public.kern2.hyphen</key>
-			<integer>-94</integer>
+			<integer>-42</integer>
 			<key>public.kern2.j</key>
 			<integer>-46</integer>
 		</dict>
@@ -3148,7 +3146,7 @@
 			<key>public.kern2.g</key>
 			<integer>45</integer>
 			<key>public.kern2.hyphen</key>
-			<integer>-94</integer>
+			<integer>-42</integer>
 			<key>public.kern2.j</key>
 			<integer>-46</integer>
 		</dict>
@@ -6354,6 +6352,8 @@
 		</dict>
 		<key>g</key>
 		<dict>
+			<key>public.kern2.comma</key>
+			<integer>-23</integer>
 			<key>public.kern2.j</key>
 			<integer>-60</integer>
 			<key>public.kern2.y</key>
@@ -6363,6 +6363,8 @@
 		</dict>
 		<key>gbreve</key>
 		<dict>
+			<key>public.kern2.comma</key>
+			<integer>-23</integer>
 			<key>public.kern2.j</key>
 			<integer>-60</integer>
 			<key>public.kern2.y</key>
@@ -6370,6 +6372,8 @@
 		</dict>
 		<key>gcircumflex</key>
 		<dict>
+			<key>public.kern2.comma</key>
+			<integer>-23</integer>
 			<key>public.kern2.j</key>
 			<integer>-60</integer>
 			<key>public.kern2.y</key>
@@ -6377,6 +6381,8 @@
 		</dict>
 		<key>gcommaaccent</key>
 		<dict>
+			<key>public.kern2.comma</key>
+			<integer>-23</integer>
 			<key>public.kern2.j</key>
 			<integer>-60</integer>
 			<key>public.kern2.y</key>
@@ -6384,6 +6390,8 @@
 		</dict>
 		<key>gdotaccent</key>
 		<dict>
+			<key>public.kern2.comma</key>
+			<integer>-23</integer>
 			<key>public.kern2.j</key>
 			<integer>-60</integer>
 			<key>public.kern2.y</key>
@@ -11195,7 +11203,7 @@
 		<key>public.kern1.Zeta</key>
 		<dict>
 			<key>public.kern2.hyphen</key>
-			<integer>-94</integer>
+			<integer>-42</integer>
 		</dict>
 		<key>public.kern1.a</key>
 		<dict>
@@ -11372,12 +11380,20 @@
 			<integer>-46</integer>
 			<key>Zeta</key>
 			<integer>-46</integer>
+			<key>l</key>
+			<integer>21</integer>
+			<key>lacute</key>
+			<integer>21</integer>
+			<key>lcaron</key>
+			<integer>21</integer>
+			<key>lcommaaccent</key>
+			<integer>21</integer>
 			<key>public.kern2.C</key>
 			<integer>-37</integer>
 			<key>public.kern2.Chi</key>
 			<integer>-83</integer>
 			<key>public.kern2.J</key>
-			<integer>-62</integer>
+			<integer>6</integer>
 			<key>public.kern2.Lambda</key>
 			<integer>-31</integer>
 			<key>public.kern2.O</key>
@@ -11406,12 +11422,14 @@
 			<integer>-83</integer>
 			<key>public.kern2.Y</key>
 			<integer>-93</integer>
+			<key>public.kern2.g</key>
+			<integer>45</integer>
 			<key>public.kern2.uni0402</key>
 			<integer>30</integer>
 			<key>public.kern2.uni0404</key>
 			<integer>-37</integer>
 			<key>public.kern2.uni0408</key>
-			<integer>-62</integer>
+			<integer>6</integer>
 			<key>public.kern2.uni0409</key>
 			<integer>-39</integer>
 			<key>public.kern2.uni040E</key>
@@ -11444,6 +11462,14 @@
 			<integer>-45</integer>
 			<key>uni042D</key>
 			<integer>-70</integer>
+			<key>uni1E37</key>
+			<integer>21</integer>
+			<key>uni1E39</key>
+			<integer>21</integer>
+			<key>uni1E3B</key>
+			<integer>21</integer>
+			<key>uni1E3D</key>
+			<integer>21</integer>
 			<key>uni1E60</key>
 			<integer>-23</integer>
 			<key>uni1E62</key>
@@ -15324,6 +15350,11 @@
 			<key>uni1FF8</key>
 			<integer>144</integer>
 		</dict>
+		<key>quoteright</key>
+		<dict>
+			<key>public.kern2.A</key>
+			<integer>-79</integer>
+		</dict>
 		<key>r</key>
 		<dict>
 			<key>uni0264</key>
@@ -18198,6 +18229,8 @@
 		</dict>
 		<key>uni01E7</key>
 		<dict>
+			<key>public.kern2.comma</key>
+			<integer>-23</integer>
 			<key>public.kern2.j</key>
 			<integer>-60</integer>
 			<key>public.kern2.y</key>
@@ -18300,6 +18333,8 @@
 		</dict>
 		<key>uni01F5</key>
 		<dict>
+			<key>public.kern2.comma</key>
+			<integer>-23</integer>
 			<key>public.kern2.j</key>
 			<integer>-60</integer>
 			<key>public.kern2.y</key>
@@ -21755,6 +21790,8 @@
 		</dict>
 		<key>uni1E21</key>
 		<dict>
+			<key>public.kern2.comma</key>
+			<integer>-23</integer>
 			<key>public.kern2.j</key>
 			<integer>-60</integer>
 			<key>public.kern2.y</key>
@@ -23486,7 +23523,7 @@
 			<key>public.kern2.g</key>
 			<integer>45</integer>
 			<key>public.kern2.hyphen</key>
-			<integer>-94</integer>
+			<integer>-42</integer>
 			<key>public.kern2.j</key>
 			<integer>-46</integer>
 		</dict>
@@ -23524,7 +23561,7 @@
 			<key>public.kern2.g</key>
 			<integer>45</integer>
 			<key>public.kern2.hyphen</key>
-			<integer>-94</integer>
+			<integer>-42</integer>
 			<key>public.kern2.j</key>
 			<integer>-46</integer>
 		</dict>
@@ -23562,7 +23599,7 @@
 			<key>public.kern2.g</key>
 			<integer>45</integer>
 			<key>public.kern2.hyphen</key>
-			<integer>-94</integer>
+			<integer>-42</integer>
 			<key>public.kern2.j</key>
 			<integer>-46</integer>
 		</dict>

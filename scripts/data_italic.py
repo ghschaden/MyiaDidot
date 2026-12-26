@@ -1887,6 +1887,8 @@ ITALIC_COMMON_PAIRS = {
     # judged again with the references' composites at their size, 2026-12-26
     # (common-pairs-trial-2-2026-12-26.pdf); Ľ its own glyph alone
     "gj": -60, "Zj": -46, "Ej": -36, "tj": -32, "aj": -25, "ti": -23, "ĽT": 90,
+    # letters beside signs, 2026-12-26 (sign-pairs-trial-2026-12-26.pdf)
+    "-J": 68, "Z-": 52, "-g": 45, "g,": -23, "-l": 21, "’A": -79, "Ľ’": 238,
 }
 # the right sides ITALIC_LOWER_SIDES opened with them: what was kerned after these stays
 ITALIC_COMMON_MOVED = {"R": 45, "B": 25}

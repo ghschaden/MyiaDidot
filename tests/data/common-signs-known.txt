@@ -1,0 +1,8 @@
+# Common pairs beside signs and in small caps ("sc") outside the references' range, N in units, + loose
+# (tests/test_common_signs.py); fixing one = deleting its line.
+R?  # off +41: candidate, found when the test was made (2026-12-26)
+X“  # off +50: candidate, found when the test was made (2026-12-26)
+g]  # off +68: candidate, found when the test was made (2026-12-26)
+sc Tc  # off -33: candidate, found when the test was made (2026-12-26)
+sc To  # off -38: candidate, found when the test was made (2026-12-26)
+„T  # off +20: candidate, found when the test was made (2026-12-26)

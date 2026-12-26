@@ -30,25 +30,59 @@
 			<string>none</string>
 			<key>Lcaron public.kern2.T</key>
 			<string>none</string>
+			<key>Lcaron public.kern2.quoteright</key>
+			<string>none</string>
+			<key>c public.kern2.quoteright</key>
+			<string>none</string>
 			<key>c public.kern2.y</key>
+			<string>none</string>
+			<key>cacute public.kern2.quoteright</key>
 			<string>none</string>
 			<key>cacute public.kern2.y</key>
 			<string>none</string>
+			<key>ccaron public.kern2.quoteright</key>
+			<string>none</string>
 			<key>ccaron public.kern2.y</key>
+			<string>none</string>
+			<key>ccedilla public.kern2.quoteright</key>
 			<string>none</string>
 			<key>ccedilla public.kern2.y</key>
 			<string>none</string>
+			<key>ccircumflex public.kern2.quoteright</key>
+			<string>none</string>
 			<key>ccircumflex public.kern2.y</key>
+			<string>none</string>
+			<key>cdotaccent public.kern2.quoteright</key>
 			<string>none</string>
 			<key>cdotaccent public.kern2.y</key>
 			<string>none</string>
+			<key>g parenright</key>
+			<string>none</string>
+			<key>g public.kern2.comma</key>
+			<string>none</string>
 			<key>g public.kern2.g</key>
+			<string>none</string>
+			<key>gbreve parenright</key>
+			<string>none</string>
+			<key>gbreve public.kern2.comma</key>
 			<string>none</string>
 			<key>gbreve public.kern2.g</key>
 			<string>none</string>
+			<key>gcircumflex parenright</key>
+			<string>none</string>
+			<key>gcircumflex public.kern2.comma</key>
+			<string>none</string>
 			<key>gcircumflex public.kern2.g</key>
 			<string>none</string>
+			<key>gcommaaccent parenright</key>
+			<string>none</string>
+			<key>gcommaaccent public.kern2.comma</key>
+			<string>none</string>
 			<key>gcommaaccent public.kern2.g</key>
+			<string>none</string>
+			<key>gdotaccent parenright</key>
+			<string>none</string>
+			<key>gdotaccent public.kern2.comma</key>
 			<string>none</string>
 			<key>gdotaccent public.kern2.g</key>
 			<string>none</string>
@@ -69,6 +103,14 @@
 			<key>public.kern1.F public.kern2.U</key>
 			<string>none</string>
 			<key>public.kern1.K public.kern2.T</key>
+			<string>none</string>
+			<key>public.kern1.K public.kern2.quoteleft</key>
+			<string>none</string>
+			<key>public.kern1.K public.kern2.quoteright</key>
+			<string>none</string>
+			<key>public.kern1.Kappa public.kern2.quoteleft</key>
+			<string>none</string>
+			<key>public.kern1.Kappa public.kern2.quoteright</key>
 			<string>none</string>
 			<key>public.kern1.L public.kern2.c</key>
 			<string>none</string>
@@ -122,6 +164,8 @@
 			<string>none</string>
 			<key>public.kern1.V uni1E69</key>
 			<string>none</string>
+			<key>public.kern1.hyphen public.kern2.g</key>
+			<string>none</string>
 			<key>public.kern1.k s</key>
 			<string>none</string>
 			<key>public.kern1.k sacute</key>
@@ -147,6 +191,10 @@
 			<key>public.kern1.r h</key>
 			<string>none</string>
 			<key>public.kern1.r hcircumflex</key>
+			<string>none</string>
+			<key>public.kern1.r public.kern2.hyphen</key>
+			<string>none</string>
+			<key>public.kern1.r public.kern2.quoteright</key>
 			<string>none</string>
 			<key>public.kern1.r uni021F</key>
 			<string>none</string>
@@ -188,6 +236,8 @@
 			<string>none</string>
 			<key>seven one</key>
 			<integer>-50</integer>
+			<key>t public.kern2.quoteright</key>
+			<string>none</string>
 			<key>t public.kern2.x</key>
 			<string>none</string>
 			<key>t tcaron</key>
@@ -209,6 +259,8 @@
 			<key>t uni1E97</key>
 			<string>none</string>
 			<key>tcaron f</key>
+			<string>none</string>
+			<key>tcaron public.kern2.quoteright</key>
 			<string>none</string>
 			<key>tcaron public.kern2.x</key>
 			<string>none</string>
@@ -234,6 +286,8 @@
 			<string>none</string>
 			<key>tcommaaccent f</key>
 			<string>none</string>
+			<key>tcommaaccent public.kern2.quoteright</key>
+			<string>none</string>
 			<key>tcommaaccent public.kern2.x</key>
 			<string>none</string>
 			<key>tcommaaccent t</key>
@@ -258,7 +312,15 @@
 			<string>none</string>
 			<key>uni01CF public.kern2.J</key>
 			<string>none</string>
+			<key>uni01E7 parenright</key>
+			<string>none</string>
+			<key>uni01E7 public.kern2.comma</key>
+			<string>none</string>
 			<key>uni01E7 public.kern2.g</key>
+			<string>none</string>
+			<key>uni01F5 parenright</key>
+			<string>none</string>
+			<key>uni01F5 public.kern2.comma</key>
 			<string>none</string>
 			<key>uni01F5 public.kern2.g</key>
 			<string>none</string>
@@ -267,6 +329,8 @@
 			<key>uni020A public.kern2.J</key>
 			<string>none</string>
 			<key>uni021B f</key>
+			<string>none</string>
+			<key>uni021B public.kern2.quoteright</key>
 			<string>none</string>
 			<key>uni021B public.kern2.x</key>
 			<string>none</string>
@@ -292,7 +356,15 @@
 			<string>none</string>
 			<key>uni021E public.kern2.J</key>
 			<string>none</string>
+			<key>uni0441 public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1E09 public.kern2.quoteright</key>
+			<string>none</string>
 			<key>uni1E09 public.kern2.y</key>
+			<string>none</string>
+			<key>uni1E21 parenright</key>
+			<string>none</string>
+			<key>uni1E21 public.kern2.comma</key>
 			<string>none</string>
 			<key>uni1E21 public.kern2.g</key>
 			<string>none</string>
@@ -311,6 +383,8 @@
 			<key>uni1E2E public.kern2.J</key>
 			<string>none</string>
 			<key>uni1E6B f</key>
+			<string>none</string>
+			<key>uni1E6B public.kern2.quoteright</key>
 			<string>none</string>
 			<key>uni1E6B public.kern2.x</key>
 			<string>none</string>
@@ -336,6 +410,8 @@
 			<string>none</string>
 			<key>uni1E6D f</key>
 			<string>none</string>
+			<key>uni1E6D public.kern2.quoteright</key>
+			<string>none</string>
 			<key>uni1E6D public.kern2.x</key>
 			<string>none</string>
 			<key>uni1E6D t</key>
@@ -359,6 +435,8 @@
 			<key>uni1E6D uni1E97</key>
 			<string>none</string>
 			<key>uni1E6F f</key>
+			<string>none</string>
+			<key>uni1E6F public.kern2.quoteright</key>
 			<string>none</string>
 			<key>uni1E6F public.kern2.x</key>
 			<string>none</string>
@@ -384,6 +462,8 @@
 			<string>none</string>
 			<key>uni1E71 f</key>
 			<string>none</string>
+			<key>uni1E71 public.kern2.quoteright</key>
+			<string>none</string>
 			<key>uni1E71 public.kern2.x</key>
 			<string>none</string>
 			<key>uni1E71 t</key>
@@ -407,6 +487,8 @@
 			<key>uni1E71 uni1E97</key>
 			<string>none</string>
 			<key>uni1E97 f</key>
+			<string>none</string>
+			<key>uni1E97 public.kern2.quoteright</key>
 			<string>none</string>
 			<key>uni1E97 public.kern2.x</key>
 			<string>none</string>
@@ -433,6 +515,8 @@
 			<key>uni1EC8 public.kern2.J</key>
 			<string>none</string>
 			<key>uni1ECA public.kern2.J</key>
+			<string>none</string>
+			<key>zero public.kern2.hyphen</key>
 			<string>none</string>
 		</dict>
 		<key>org.myiadidot.figuresLightened</key>
@@ -627,10 +711,6 @@
 			<key>Lcaron public.kern2.V</key>
 			<string>added</string>
 			<key>Lcaron public.kern2.Y</key>
-			<string>added</string>
-			<key>Lcaron quotedblright</key>
-			<string>added</string>
-			<key>Lcaron quoteright</key>
 			<string>added</string>
 			<key>Lcaron uni2C6F</key>
 			<string>added</string>

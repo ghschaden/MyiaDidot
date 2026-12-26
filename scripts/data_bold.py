@@ -996,6 +996,10 @@ BOLD_COMMON_PAIRS = {
     # judged again with the references' composites at their size, 2026-12-26
     # (common-pairs-trial-2-2026-12-26.pdf); Ľ its own glyph alone
     "Vj": -63, "71": 52, "Pi": -39, "Pj": -39, "Vi": -27, "Ľ’": 124,
+    # letters beside signs, 2026-12-26 (sign-pairs-trial-2026-12-26.pdf)
+    "K“": -98, "h”": -89, "„T": -90, "t”": -86, "R“": -62, "S“": -66, "k”": -64, "K”": -62, "’A": -58,
+    "’d": -56, "9“": -55, "K)": -53, "i“": -51, "t“": -41, "j“": -47, "’G": -40, "0“": -45, "’3": -45,
+    "X“": -44, "R?": -43, "„Y": -43, "8“": -40, "’O": -35, "0-": -28, "-s": -20, "ť”": 86,
 }
 # the right side BOLD_LOWER_SIDES closed with them: what was kerned after it stays
 BOLD_COMMON_MOVED = {"N": -22}

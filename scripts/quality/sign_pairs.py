@@ -38,6 +38,10 @@ MORE_MARGIN = 10
 # tight only by a tail or foot below the hyphen, the white at its height being
 # plain (no fault: the designer's sheet of 2026-12-23)
 LOW = ("Є-", "-Э", "-Д", "-Δ")
+# loose only by the letters' extremes: at the hyphen's height J's stem and Z's foot are at the
+# references' near edge (approved with proofs/2026-12/sign-pairs-trial-2026-12-26.pdf); up to this far
+OPENED = {"Italic": ("-J", "-Ј", "Z-", "Ζ-"), "BoldItalic": ("-J", "-Ј")}
+OPENED_MAX = 35
 
 
 def whites(path):
@@ -76,6 +80,8 @@ def outside(style, otf):
         low, high = min(theirs), max(theirs)
         off = w - high if w > high else w - low if w < low else 0
         if off < 0 and letters in LOW:
+            continue
+        if 0 < off <= OPENED_MAX and letters in OPENED.get(style, ()):
             continue
         if abs(off) > (MARGIN if letters in PAIRS else MORE_MARGIN):
             out[pair] = round(off)

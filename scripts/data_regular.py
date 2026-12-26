@@ -1535,4 +1535,9 @@ COMMON_PAIRS = {
     # judged again with the references' composites at their size, 2026-12-26
     # (common-pairs-trial-2-2026-12-26.pdf); Ľ its own glyph alone
     "71": 50, "ĽT": 53,
+    # letters beside signs, 2026-12-26 (sign-pairs-trial-2026-12-26.pdf)
+    "r”": -74, "t”": -70, "K“": -61, "c”": -53, "K”": -49, "-g": -47, "g)": -46, "0-": -45, "g.": -26,
+    "r-": -22, "Ľ’": 78,
+    # Cyrillic с and Greek Κ as c and K (the Regular does not run kern_twins.py itself)
+    "с”": -53, "Κ“": -61, "Κ”": -49,
 }

@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 Common pairs beside signs: judged, and the worst of them mended; the Bold Italic's slash
+  - Approved by the designer on proofs/2026-12/sign-pairs-trial-2026-12-26.pdf and
+    proofs/2026-12/slash-capitals-trial-2026-12-26.pdf. No outline or width changed.
+  - Letters and figures beside stops, quotes, brackets, hyphens, kerned where two measures both
+    put them outside the references' range: Regular 11 pairs, Italic 7, Bold 25, Bold Italic 33.
+    The bolds had no kern after an apostrophe (l'Avril, d'Orsay, qu'il); closing quotes stood
+    far from t r K; the hyphen before J g l stood too near in the Italic.
+  - L with caron before a closing quote opened in the Regular and the Italic, as in the Bold.
+  - The Bold Italic's slash before capitals: 45 units nearer, before T V W X Y 85, U 32.
+  - The marks under and over the Regular's D with a short stroke (U+A7C7 and its small cap)
+    stand in the middle, as D's.
+  - scripts/quality/common_signs.py and tests/test_common_signs.py: the pairs common in text
+    beside signs (tests/data/common-signs.txt) and the small caps' common pairs are judged by
+    two measures each; the known ones in tests/data/common-signs-known*.txt.
+  - Baselines: kerning, shaping and lookups, every changed string checked against these kerns.
+
 2026-12-26 Common pairs of small caps and accented letters; the references' composites measured at their size
   - Approved by the designer on proofs/2026-12/smallcap-accent-pairs-trial-2026-12-26.pdf and
     proofs/2026-12/common-pairs-trial-2-2026-12-26.pdf. No outline changed.
@@ -9673,6 +9689,7 @@ TODO.md.
 
 From "1.000 release":
 
+- [x] (2026-12-26, see the ChangeLog) **Left of the common pairs**: letters beside signs judged and mended, `Ľ’` opened, a test for them and for the small caps' common pairs; and **Left of the marks on D** (Ꟈ and its small cap).
 - [x] (2026-12-26, see the ChangeLog) **Kinds of character spaced outside the references' range**: Greek, Cyrillic, the phonetic letters and modifiers mended or judged; and **`№` in the uprights**.
 - [x] (2026-12-26, see the ChangeLog) **Forms for phonetic text**: `ɣ` apart from Greek `γ`, `ɤ` with an open loop, the italics' `ɑ` apart from `a`, and the letters made from them.
 - [x] (2026-12-26, see the ChangeLog) **Tests still to write**: spacing by kind, letters that must differ, line height with stacked marks, plain text and the build step, features together, heights across the styles, hairlines at 9 pt.

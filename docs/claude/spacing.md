@@ -684,3 +684,18 @@ follow the final kerning, one run late).
   to it. Until 2026-12-26 composites of references not at 2048 to the em were scaled twice.
 - `"yg": 0` in the Italic: a pair of the Regular its guarded letters need, held at 0.
 - T O, O T, L O, L G, T G, D T in the uprights are right by eye though tight by the measure.
+
+**Beside signs, and small caps** (2026-12-26): `scripts/quality/common_signs.py` judges the pairs
+of `tests/data/common-signs.txt` and the small caps' common pairs by two measures each;
+tests/test_common_signs.py holds them, the known ones in `common-signs-known*.txt`.
+
+- One measure alone is not enough beside a sign: few rows face each other, and the white by rows
+  gave `3-` hundreds of units. The nearest distance of the inks has to agree.
+- One shape, one distance: the straight-stemmed capitals after `’` and `/` take one value, though
+  the measure finds some of them in range and others not.
+- `‘ “` share a group on either side, and so do `’ ”`: name a pair by one of them only.
+- An accented letter named itself (`"Ľ’"`, `"ť”"`) starts from its group's kern, and where it has
+  no group from its plain letter's: kern_clear may since have opened it further. Look at what the
+  font has before choosing the units.
+- The Regular runs no kern_twins step: a sign pair in COMMON_PAIRS wants its Cyrillic and Greek twins
+  named beside it (test_kern_twins tells which). The other styles' tables do not.

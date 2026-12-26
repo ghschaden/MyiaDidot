@@ -6,7 +6,6 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
-- [ ] **Left of the common pairs** (2026-12-26), optional: letters beside signs are not in `tests/data/common-pairs.txt`; no test judges the small caps' common pairs against the references; `Ľ’` in the Regular and the Italic is still nearer than in the references (0.16 and 0.20 of the rhythm).
 - [ ] **By hand, with 0.95**: print at the sizes the README names, text at 10–12 pt and footnotes at 9 pt (8 pt is warned against there: no test); the trial book set again with the new build.
 - [ ] **Shapers not at hand**: the designer has no InDesign and no macOS. Core Text (macOS) and DirectWrite (Windows, Word) could be tried on GitHub's own runners with the page of `tests/test_latex_marks.py`; InDesign only by a tester of 0.95, and the release notes say it is untested.
 - [ ] **0.95 release**, to be tried on real texts for some weeks; then only what that shows.
@@ -18,7 +17,6 @@ What stays fixed from 1.000 on: README.md, "Versions and layout stability". New 
 
 Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly the uprights' Theano drawing against the italics' Old Standard one. Done from the same review: `Þ € °`, dashes, maths signs, `Ф` `У`, `ẞ` `ß.sc`, `@` hyphen fraction slash `ª º`, letter colour, `¬`, PANOSE (FONTLOG 2026-12-23). Each wants a trial and a sheet first.
 
-- [ ] **Left of the marks on D** (2026-12-25): the Regular's Ꟈ and its small cap (`uniA7C7`, `uniA7C8.sc`; the Bold follows) still have D's old anchors, to the left of the middle.
 - [ ] **Left of the small-cap signs** (optional): tabular small-cap figures (`tnum` in small caps gives the full-height ones); the Bold Italic slashed zero's nick of a few units where the slash meets the bowl.
 
 ## Verification & proofing follow-ups
