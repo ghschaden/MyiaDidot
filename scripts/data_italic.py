@@ -1702,9 +1702,10 @@ ITALIC_STANDS_AS = {"quotesinglbase": "comma", "quotedblbase": "comma"}
 # - ("dots", w_factor): multi-dot signs sheared by dy*SLANT, advance widened by
 #   max_dy*SLANT*w_factor;
 # - ("lower", factor): lowered superior figures (inferiors, .dnom) shifted left
-#   by dy*SLANT*factor (0.72 centers H₂O / x₁₂ cleanly).
-# Bold Italic follows automatically via make_bold.tx_offset; divide & plusminus
-# stay upright (0.0 deg) to match upright plus & minus.
+#   by dy*SLANT*factor (0.72 centers H₂O / x₁₂ cleanly);
+# - ("place", base, offset, ...): that base's components at these offsets.
+# Bold Italic follows automatically via make_bold.tx_offset (divide is
+# drawn there); divide & plusminus stay upright (0.0 deg) to match upright plus & minus.
 ITALIC_SLANT_COMPOSITES = {
     "colon": ("stack", -20, 45),
     "semicolon": ("stack", -20, 45),
@@ -1722,6 +1723,8 @@ ITALIC_SLANT_COMPOSITES = {
     # lifted by +720 without slant shear.
     "ldot": ("shift", "dotaccent", -258),
     "Ldot": ("shift", "period", 68),
+    # both dots over the bar's middle, 139 from it (2026-12-26, proofs/2026-12/signs-sides-trial-2026-12-26.pdf)
+    "divide": ("place", "period", (334, 724), (334, 110)),
 }
 # the vertical caron of a SPECIAL composite (no anchor, so the rules cannot
 # follow its letter): letter, the caron's offset from the right edge of the
@@ -1863,4 +1866,7 @@ ITALIC_LOWER_SIDES = {
     # reference. Here, not in the glyphs, so that no computed kerning takes it back
     "endash": (-60, 0), "endash.case": (-60, 0),
     "emdash": (-75, 0), "emdash.case": (-75, 0), "uni2015.case": (-75, 0),
+    # it stood far from the word before it and ran into what follows (the designer,
+    # 2026-12-26, proofs/2026-12/signs-sides-trial-2026-12-26.pdf)
+    "trademark": (-190, 170),
 }

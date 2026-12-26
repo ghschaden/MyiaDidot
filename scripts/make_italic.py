@@ -2341,6 +2341,10 @@ def slant_composites(font, table=ITALIC_SLANT_COMPOSITES):
                 if c.baseGlyph == target:
                     xx, xy, yx, yy, dx, dy = c.transformation
                     c.transformation = (xx, xy, yx, yy, dx + shift_x, dy)
+        elif kind == "place":
+            _, target, *offsets = spec
+            for c, at in zip([c for c in g.components if c.baseGlyph == target], offsets, strict=True):
+                c.transformation = (*c.transformation[:4], *at)
         moved.append(name)
     return moved
 

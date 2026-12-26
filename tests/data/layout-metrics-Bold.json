@@ -178,8 +178,8 @@
 "alphatonos": 1118,
 "amacron": 1044,
 "amacron.sc": 1166,
-"ampersand": 1769,
-"ampersand.sc": 1317,
+"ampersand": 1729,
+"ampersand.sc": 1288,
 "anoteleia": 639,
 "aogonek": 1044,
 "aogonek.sc": 1184,
@@ -187,7 +187,7 @@
 "aring.sc": 1166,
 "asciicircum": 1152,
 "asciitilde": 1280,
-"asterisk": 1238,
+"asterisk": 1098,
 "at": 1832,
 "at.case": 1832,
 "atilde": 1044,
@@ -243,7 +243,7 @@
 "dcaron.sc": 1247,
 "dcroat": 1239,
 "dcroat.sc": 1245,
-"degree": 932,
+"degree": 842,
 "delta": 935,
 "delta.sc": 1053,
 "dieresis": 880,
@@ -480,14 +480,14 @@
 "otilde.sc": 1282,
 "p": 1190,
 "p.sc": 1088,
-"paragraph": 1297,
+"paragraph": 1147,
 "parenleft": 729,
 "parenleft.case": 729,
 "parenleft.sc": 563,
 "parenright": 709,
 "parenright.case": 709,
 "parenright.sc": 548,
-"percent": 1670,
+"percent": 1590,
 "period": 539,
 "periodcentered": 456,
 "periodcentered.case": 456,
@@ -536,7 +536,7 @@
 "scedilla.sc": 997,
 "scommaaccent": 882,
 "scommaaccent.sc": 997,
-"section": 1146,
+"section": 966,
 "semicolon": 539,
 "seven": 1076,
 "seven.dnom": 771,
@@ -3081,7 +3081,7 @@
 "uni0253.sc": 246
 },
 "f": {
-"asterisk": 60,
+"asterisk": 134,
 "braceright": 64,
 "bracketright": 50,
 "eightsuperior": 136,
@@ -3127,7 +3127,7 @@
 "w": -44
 },
 "ff": {
-"asterisk": 22,
+"asterisk": 98,
 "braceright": 26,
 "bracketright": 12,
 "eightsuperior": 100,
@@ -3161,7 +3161,7 @@
 },
 "florin": {
 "a": -42,
-"asterisk": 12,
+"asterisk": 86,
 "braceright": 20,
 "bracketright": 6,
 "c": -62,
@@ -3226,6 +3226,7 @@
 "uni1FEA": -71
 },
 "icircumflex.sc": {
+"asterisk": 20,
 "braceright.sc": 42,
 "bracketright.sc": 28,
 "eightsuperior": 62,
@@ -3328,6 +3329,7 @@
 "uni1EF3.sc": -82
 },
 "lslash": {
+"asterisk": 44,
 "eightsuperior": 46,
 "foursuperior": 58,
 "sixsuperior": 84,
@@ -3718,6 +3720,7 @@
 "uni01B0.sc": {
 "a.sc": -87,
 "ae.sc": -106,
+"asterisk": 16,
 "braceright": 4,
 "braceright.sc": 32,
 "bracketright.sc": 4,
@@ -3764,7 +3767,7 @@
 "y": 54
 },
 "uni0257": {
-"asterisk": 108,
+"asterisk": 182,
 "b": 154,
 "beta": 70,
 "braceright": 112,
@@ -4222,6 +4225,7 @@
 "uni1EF3.sc": -211
 },
 "uni1EA7.sc": {
+"asterisk": 30,
 "braceright": 42,
 "bracketright": 26,
 "c.sc": -73,
@@ -4264,12 +4268,13 @@
 "parenright": 98
 },
 "uni1EC1": {
+"asterisk": 2,
 "eightsuperior": 2,
 "ninesuperior": 12,
 "twosuperior": 6
 },
 "uni1EC1.sc": {
-"asterisk": 10,
+"asterisk": 84,
 "braceright": 96,
 "bracketright": 80,
 "eightsuperior": 156,

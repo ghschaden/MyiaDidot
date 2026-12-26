@@ -953,4 +953,10 @@ BOLD_LOWER_SIDES = {
     "braceright": (-25, 0), "braceright.case": (-25, 0),
     "quoteleft": (0, -50), "quotedblleft": (0, -50), "quoteright": (-50, 0), "quotedblright": (-50, 0),
     "quotesinglbase": (0, -30), "quotedblbase": (0, -30),
+    # the signs (the designer, 2026-12-26, form A of
+    # proofs/2026-12/signs-sides-trial-2026-12-26.pdf): they stood further from letters and
+    # figures than in any reference
+    "ampersand": (-40, 0), "asterisk": (-75, -65), "percent": (-60, -20), "perthousand": (-60, -20),
+    "section": (-95, -85), "dagger": (-85, -75), "daggerdbl": (-85, -75), "paragraph": (-100, -50),
+    "degree": (-60, -30),
 }

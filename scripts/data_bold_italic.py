@@ -1930,4 +1930,12 @@ BOLD_ITALIC_LOWER_SIDES = {
     "parenright": (-70, -60), "parenright.case": (-70, -60),
     "bracketright": (0, -60), "bracketright.case": (0, -60),
     "quoteleft": (0, -55), "quotedblleft": (0, -55), "quoteright": (-40, 0), "quotedblright": (-40, 0),
+    # the signs (the designer, 2026-12-26, form A of
+    # proofs/2026-12/signs-sides-trial-2026-12-26.pdf): they stood further from letters and
+    # figures than in any reference
+    # (&: 58, not 55: its small cap, scaled and rounded, has a ripple or an uneven turn at 52-57)
+    "ampersand": (-58, -20), "asterisk": (-85, -140), "percent": (-70, -70), "perthousand": (-70, -70),
+    "section": (-105, -155), "dagger": (-55, -110), "daggerdbl": (-25, -65), "paragraph": (-120, -65),
+    "numbersign": (-70, -110), "degree": (-100, -210),
+    "trademark": (-190, 170),  # it ran into what follows, as in the Italic
 }

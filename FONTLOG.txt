@@ -26,6 +26,24 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 Signs nearer to letters and figures (Bold, Bold Italic); the division sign; the italics' trade mark
+  - Approved by the designer on proofs/2026-12/signs-sides-trial-2026-12-26.pdf (form A).
+  - & * % ‰ § † ‡ ¶ and the degree sign, and # in the Bold Italic, stood further from their neighbours
+    than in any reference: 40 to 100 units nearer on the left in the Bold and up to 85 on the
+    right; 25 to 120 and 20 to 210 in the Bold Italic. Sides only, no outline changes. The asterisk
+    is kerned apart from the hooks and accents that would now meet it (kern_clear.py).
+    The Bold Italic's & is 58 nearer, not the sheet's 55: its small cap, scaled and rounded, turned
+    unevenly at that value.
+  - The bolds' division sign: the lower dot stood some 50 units nearer to the bar than the upper
+    one, the dots being where the Regular's smaller ones are; both are now 126 from it. In the
+    Italic the dots stood 22 left of the bar's middle and at 139 and 153 from it: centred, 139.
+  - The italics' trade mark sign stood far from the word before it and ran into what follows:
+    190 nearer, and 170 more after it.
+  - Baselines: the widths of these signs, the kerning of the asterisk, the shaping of strings that
+    hold one of them. Seven lines leave spacing-kinds-Bold.txt and spacing-kinds-BoldItalic.txt; the
+    Bold Italic's word space stays there, kept as the Italic's. test_sign_heights.py has no
+    exception left.
+
 2026-12-26 Forms for phonetic text: ɣ apart from γ, ɤ with an open loop, the italics' ɑ apart from a
   - Chosen by the designer on proofs/2026-12/ipa-forms-trial-2026-12-26.pdf (A for ɣ). As built,
     before and after: proofs/2026-12/ipa-forms-2026-12-26.pdf.

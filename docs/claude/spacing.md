@@ -620,3 +620,12 @@ d e o in c's left-side one, n in i's).
   (cleared 2026-12-18 once `guard()` measured group exceptions on
   `italic_kerning.representative` alone, so taller/wider members take their
   own glyph-pair exception; all four `kern-accent*.txt` files are now empty).
+
+## The other signs' sides (2026-12-26)
+
+`& * % ‰ § † ‡ ¶ °` (and the Bold Italic's `#`, the italics' `™`) have entries by glyph name
+in the bolds' and the Italic's LOWER_SIDES tables, as the stops have. `@ © ®` were in range.
+The small-cap `&` follows through smallcaps.py. An asterisk set nearer meets the letters with
+a hook or a horn: kern_clear.py keeps those apart when the style is generated, so
+test_collisions fails on a trial UFO that has only the new sides. The word space of the Bold
+Italic stands in `spacing-kinds-BoldItalic.txt` for good: the Italic's (the designer, 2026-12-25).

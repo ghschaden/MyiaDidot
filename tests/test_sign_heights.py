@@ -21,9 +21,7 @@ SIGNS = LEVEL + "()[]{}|/\u201c\u201d\u2018\u2019.,:;\u00b7*\u2020\u2021%#&$\u00
 MARKS = "\u0300\u0301\u0302\u0303\u0304\u0306\u0307\u0308\u030a\u030b\u030c\u0323\u0327\u0328\u0331"
 MIDDLE, FOOT = 12, 8  # units
 STYLES = ("Regular", "Italic", "Bold", "BoldItalic")
-# "the bolds' upper dot stands 50 units further from the bar than the lower
-# one: candidate, 2026-12-26 (TODO.md)"
-CANDIDATE = {"\u00f7"}
+CANDIDATE = set()  # found, not judged
 
 
 @pytest.fixture(scope="module")
