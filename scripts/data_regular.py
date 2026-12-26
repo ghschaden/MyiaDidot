@@ -1528,8 +1528,11 @@ LOWER_SIDES = {
 # proofs/2026-12/common-pairs-trial-2026-12-26.pdf). T O, O T, L O, L G, T G and D T stay as they
 # stood: by the measure too tight, by eye right
 COMMON_PAIRS = {
-    "DZ": 26, "Di": 30, "Dj": 29, "FU": 37, "HJ": 34, "IJ": 33, "KT": -73, "Li": 22, "Lj": 24,
-    "Lo": 25, "Oz": 38, "PT": 47, "RJ": 41, "TU": 40, "Tf": 38, "Ti": 56, "Tw": -28, "Vs": -70,
-    "Wi": 28, "Zi": 23, "Zj": 24, "cy": -29, "gg": -61, "ks": -20, "rh": -30, "tx": -57, "xa": -21,
+    "DZ": 26, "FU": 37, "HJ": 34, "IJ": 33, "KT": -73,
+    "Lo": 25, "Oz": 38, "PT": 47, "RJ": 41, "TU": 40, "Tf": 38, "Tw": -28, "Vs": -70,
+    "cy": -29, "gg": -61, "ks": -20, "rh": -30, "tx": -57, "xa": -21,
     "xt": -26, "yg": -35,
+    # judged again with the references' composites at their size, 2026-12-26
+    # (common-pairs-trial-2-2026-12-26.pdf); Ľ its own glyph alone
+    "71": 50, "ĽT": 53,
 }

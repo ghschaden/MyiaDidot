@@ -38,8 +38,6 @@ from pathlib import Path
 
 import numpy as np
 import uharfbuzz as hb
-from fontTools.pens.recordingPen import DecomposingRecordingPen
-from fontTools.pens.transformPen import TransformPen
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "scripts" / "quality")]
@@ -89,20 +87,9 @@ BESIDE = (
 )
 
 
-class Built(K.Built):
-    """with the components of a glyph scaled once (TransformPen passes a
-    component on, and its glyph is scaled again when it is drawn)"""
-
-    class _Glyph(K.Built._Glyph):
-        def draw(self, pen):
-            rec = DecomposingRecordingPen(self._g.glyphSet)
-            self._g.draw(rec)
-            rec.replay(TransformPen(pen, (self._s, 0, 0, self._s, 0, 0)))
-
-
 class Font:
     def __init__(self, path):
-        self.b = b = Built(str(path))
+        self.b = b = K.Built(str(path))
         self.name, self.xh = b.name.rsplit("-", 1)[0], b.info.xHeight
         self.slope = math.tan(math.radians(-b.tt["post"].italicAngle))
         self.cap = K.YS[np.isfinite(b.prof[b.cmap[ord("H")]][0])].max()

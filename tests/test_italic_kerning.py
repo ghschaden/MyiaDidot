@@ -1,6 +1,7 @@
 """scripts/italic_kerning.py: an italic's kerning from the white its shapes leave."""
 
 import italic_kerning as K
+import numpy as np
 import pytest
 import ufoLib2
 from kern_coverage import Profiles
@@ -144,3 +145,38 @@ def test_spacing_or_pair_flags_sidebearing_bias():
     sop = spacing_or_pair(rows)
     g_right = [r for r in sop if r["letter"] == "g" and r["side"] == "right" and r["partner_case"] == "lower"]
     assert len(g_right) == 1 and g_right[0]["flagged"] and g_right[0]["delta"] == 30
+
+
+def test_a_composite_is_scaled_once(tmp_path):
+    """Built sets a font of another em at 2048: a letter made of components
+    has the ink its base has (EB Garamond's i and j came out twice scaled)."""
+    from fontTools.fontBuilder import FontBuilder
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+
+    def box(pen, x):
+        pen.moveTo((x, 0))
+        for p in ((x, 500), (x + 100, 500), (x + 100, 0)):
+            pen.lineTo(p)
+        pen.closePath()
+
+    order = [".notdef", "x", "xacute"]
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder(order)
+    fb.setupCharacterMap({ord("x"): "x", ord("y"): "xacute"})
+    base, made = TTGlyphPen(None), TTGlyphPen({"x": None})
+    box(base, 50)
+    made.addComponent("x", (1, 0, 0, 1, 30, 0))
+    fb.setupGlyf({".notdef": TTGlyphPen(None).glyph(), "x": base.glyph(), "xacute": made.glyph()})
+    fb.setupHorizontalMetrics({".notdef": (200, 0), "x": (200, 50), "xacute": (200, 80)})
+    fb.setupHorizontalHeader(ascent=800, descent=-200)
+    fb.setupOS2()
+    fb.setupPost()
+    path = tmp_path / "em1000.ttf"
+    fb.save(path)
+    font = K.Built(str(path))
+    left, right = font.prof["x"][:2]
+    left2, right2 = font.prof["xacute"][:2]
+    ink = np.isfinite(left)
+    assert ink.sum() == np.isfinite(left2).sum()
+    assert np.allclose(left2[ink] - left[ink], 30 * 2.048)
+    assert np.allclose(right2[ink] - right[ink], 30 * 2.048)

@@ -226,9 +226,14 @@ class Built:
             self.width = glyph.width * scale
 
         def draw(self, pen):
+            # decomposed first: TransformPen passes a component on, and its
+            # glyph would be scaled again when it is drawn
+            from fontTools.pens.recordingPen import DecomposingRecordingPen
             from fontTools.pens.transformPen import TransformPen
 
-            self._g.draw(TransformPen(pen, (self._s, 0, 0, self._s, 0, 0)))
+            rec = DecomposingRecordingPen(self._g.glyphSet)
+            self._g.draw(rec)
+            rec.replay(TransformPen(pen, (self._s, 0, 0, self._s, 0, 0)))
 
     class _Info:
         pass

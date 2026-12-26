@@ -672,5 +672,15 @@ follow the final kerning, one run late).
   letters alike only by chance too (Ц Щ from N): name them with their old one.
   Its pairs with small caps are CAP_SC_KERNING's (smallcaps.py): take the change off there.
 - No pair is opened past 90 units. Capitals before b d h k l are kern_clear's (ASCENDER_CLEAR).
+- An accented letter in a table (`"ĽT"`) is itself alone, on top of its group's value.
+- A kern written to a plain letter's own glyph (`("a", "g")` in BOLD_KERNING) is given to the
+  letters composed on it (`common_kerning.accented`, recorded and taken off with the pairs);
+  the groups of à and è after a letter keep their own values.
+- **Small caps**: `smallcaps.SMALLCAP_PAIRS` ("kt" two small caps, "Kt" a capital and one), on
+  top of the scaled capitals' and CAP_SC_KERNING's values. Only what `italic_kerning`'s share
+  and `capsc_pairs`' gap both put outside the range on the same side: the share alone reads
+  T's arms and whole sides as faults that are none (`sc_sides.py` finds the sides in range).
+- **An overlap or a wild value in a reference is a fault of the measure**: look before fitting
+  to it. Until 2026-12-26 composites of references not at 2048 to the em were scaled twice.
 - `"yg": 0` in the Italic: a pair of the Regular its guarded letters need, held at 0.
 - T O, O T, L O, L G, T G, D T in the uprights are right by eye though tight by the measure.

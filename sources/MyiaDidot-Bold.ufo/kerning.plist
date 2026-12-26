@@ -1805,6 +1805,8 @@
 			<integer>-112</integer>
 			<key>public.kern2.quoteleft</key>
 			<integer>0</integer>
+			<key>public.kern2.quoteright</key>
+			<integer>-11</integer>
 			<key>uni2C6F</key>
 			<integer>-76</integer>
 		</dict>
@@ -1941,6 +1943,67 @@
 		<key>S</key>
 		<dict>
 			<key>m</key>
+			<integer>-28</integer>
+			<key>uni1E3F</key>
+			<integer>-28</integer>
+			<key>uni1E41</key>
+			<integer>-28</integer>
+			<key>uni1E43</key>
+			<integer>-28</integer>
+		</dict>
+		<key>Sacute</key>
+		<dict>
+			<key>m</key>
+			<integer>-28</integer>
+			<key>uni1E3F</key>
+			<integer>-28</integer>
+			<key>uni1E41</key>
+			<integer>-28</integer>
+			<key>uni1E43</key>
+			<integer>-28</integer>
+		</dict>
+		<key>Scaron</key>
+		<dict>
+			<key>m</key>
+			<integer>-28</integer>
+			<key>uni1E3F</key>
+			<integer>-28</integer>
+			<key>uni1E41</key>
+			<integer>-28</integer>
+			<key>uni1E43</key>
+			<integer>-28</integer>
+		</dict>
+		<key>Scedilla</key>
+		<dict>
+			<key>m</key>
+			<integer>-28</integer>
+			<key>uni1E3F</key>
+			<integer>-28</integer>
+			<key>uni1E41</key>
+			<integer>-28</integer>
+			<key>uni1E43</key>
+			<integer>-28</integer>
+		</dict>
+		<key>Scircumflex</key>
+		<dict>
+			<key>m</key>
+			<integer>-28</integer>
+			<key>uni1E3F</key>
+			<integer>-28</integer>
+			<key>uni1E41</key>
+			<integer>-28</integer>
+			<key>uni1E43</key>
+			<integer>-28</integer>
+		</dict>
+		<key>Scommaaccent</key>
+		<dict>
+			<key>m</key>
+			<integer>-28</integer>
+			<key>uni1E3F</key>
+			<integer>-28</integer>
+			<key>uni1E41</key>
+			<integer>-28</integer>
+			<key>uni1E43</key>
 			<integer>-28</integer>
 		</dict>
 		<key>Upsilontonos</key>
@@ -2086,36 +2149,1353 @@
 		<dict>
 			<key>g</key>
 			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
 			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
 			<integer>-29</integer>
 			<key>t</key>
 			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
 			<key>u</key>
 			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
 			<key>uni028E</key>
 			<integer>6</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>aacute</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>abreve</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>acircumflex</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>adieresis</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
 		</dict>
 		<key>ae.sc</key>
 		<dict>
 			<key>public.kern2.comma</key>
 			<integer>55</integer>
 		</dict>
+		<key>agrave</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>amacron</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
 		<key>aogonek</key>
 		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
 			<key>public.kern2.j</key>
 			<integer>98</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
 			<key>uni01F0</key>
 			<integer>126</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
 			<key>uni0249</key>
 			<integer>126</integer>
 			<key>uni029D</key>
 			<integer>154</integer>
 			<key>uni03F3</key>
 			<integer>103</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
 			<key>y</key>
 			<integer>-51</integer>
 			<key>yacute</key>
 			<integer>-51</integer>
+		</dict>
+		<key>aring</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>aringacute</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>atilde</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
 		</dict>
 		<key>braceleft</key>
 		<dict>
@@ -2578,6 +3958,16 @@
 			<integer>158</integer>
 			<key>s</key>
 			<integer>-41</integer>
+			<key>sacute</key>
+			<integer>-41</integer>
+			<key>scaron</key>
+			<integer>-41</integer>
+			<key>scedilla</key>
+			<integer>-41</integer>
+			<key>scircumflex</key>
+			<integer>-41</integer>
+			<key>scommaaccent</key>
+			<integer>-41</integer>
 			<key>sevensuperior</key>
 			<integer>124</integer>
 			<key>sixsuperior</key>
@@ -2586,6 +3976,16 @@
 			<integer>140</integer>
 			<key>twosuperior</key>
 			<integer>150</integer>
+			<key>uni1E61</key>
+			<integer>-41</integer>
+			<key>uni1E63</key>
+			<integer>-41</integer>
+			<key>uni1E65</key>
+			<integer>-41</integer>
+			<key>uni1E67</key>
+			<integer>-41</integer>
+			<key>uni1E69</key>
+			<integer>-41</integer>
 			<key>zerosuperior</key>
 			<integer>134</integer>
 		</dict>
@@ -2767,30 +4167,292 @@
 		<dict>
 			<key>colon</key>
 			<integer>40</integer>
+			<key>h.sc</key>
+			<integer>22</integer>
+			<key>hcircumflex.sc</key>
+			<integer>22</integer>
+			<key>k.sc</key>
+			<integer>21</integer>
+			<key>kcommaaccent.sc</key>
+			<integer>21</integer>
 			<key>public.kern2.comma</key>
 			<integer>65</integer>
+			<key>r.sc</key>
+			<integer>20</integer>
+			<key>racute.sc</key>
+			<integer>20</integer>
+			<key>rcaron.sc</key>
+			<integer>20</integer>
+			<key>rcommaaccent.sc</key>
+			<integer>20</integer>
 			<key>semicolon</key>
 			<integer>45</integer>
+			<key>uni01E9.sc</key>
+			<integer>21</integer>
+			<key>uni0211.sc</key>
+			<integer>20</integer>
+			<key>uni0213.sc</key>
+			<integer>20</integer>
+			<key>uni021F.sc</key>
+			<integer>22</integer>
+			<key>uni1E23.sc</key>
+			<integer>22</integer>
+			<key>uni1E25.sc</key>
+			<integer>22</integer>
+			<key>uni1E27.sc</key>
+			<integer>22</integer>
+			<key>uni1E29.sc</key>
+			<integer>22</integer>
+			<key>uni1E2B.sc</key>
+			<integer>22</integer>
+			<key>uni1E31.sc</key>
+			<integer>21</integer>
+			<key>uni1E33.sc</key>
+			<integer>21</integer>
+			<key>uni1E35.sc</key>
+			<integer>21</integer>
+			<key>uni1E59.sc</key>
+			<integer>20</integer>
+			<key>uni1E5B.sc</key>
+			<integer>20</integer>
+			<key>uni1E5D.sc</key>
+			<integer>20</integer>
+			<key>uni1E5F.sc</key>
+			<integer>20</integer>
+			<key>uni1E96.sc</key>
+			<integer>22</integer>
 		</dict>
 		<key>gbreve</key>
 		<dict>
 			<key>fivesuperior</key>
 			<integer>4</integer>
 		</dict>
+		<key>gbreve.sc</key>
+		<dict>
+			<key>h.sc</key>
+			<integer>22</integer>
+			<key>hcircumflex.sc</key>
+			<integer>22</integer>
+			<key>k.sc</key>
+			<integer>21</integer>
+			<key>kcommaaccent.sc</key>
+			<integer>21</integer>
+			<key>r.sc</key>
+			<integer>20</integer>
+			<key>racute.sc</key>
+			<integer>20</integer>
+			<key>rcaron.sc</key>
+			<integer>20</integer>
+			<key>rcommaaccent.sc</key>
+			<integer>20</integer>
+			<key>uni01E9.sc</key>
+			<integer>21</integer>
+			<key>uni0211.sc</key>
+			<integer>20</integer>
+			<key>uni0213.sc</key>
+			<integer>20</integer>
+			<key>uni021F.sc</key>
+			<integer>22</integer>
+			<key>uni1E23.sc</key>
+			<integer>22</integer>
+			<key>uni1E25.sc</key>
+			<integer>22</integer>
+			<key>uni1E27.sc</key>
+			<integer>22</integer>
+			<key>uni1E29.sc</key>
+			<integer>22</integer>
+			<key>uni1E2B.sc</key>
+			<integer>22</integer>
+			<key>uni1E31.sc</key>
+			<integer>21</integer>
+			<key>uni1E33.sc</key>
+			<integer>21</integer>
+			<key>uni1E35.sc</key>
+			<integer>21</integer>
+			<key>uni1E59.sc</key>
+			<integer>20</integer>
+			<key>uni1E5B.sc</key>
+			<integer>20</integer>
+			<key>uni1E5D.sc</key>
+			<integer>20</integer>
+			<key>uni1E5F.sc</key>
+			<integer>20</integer>
+			<key>uni1E96.sc</key>
+			<integer>22</integer>
+		</dict>
 		<key>gcircumflex</key>
 		<dict>
 			<key>fivesuperior</key>
 			<integer>4</integer>
+		</dict>
+		<key>gcircumflex.sc</key>
+		<dict>
+			<key>h.sc</key>
+			<integer>22</integer>
+			<key>hcircumflex.sc</key>
+			<integer>22</integer>
+			<key>k.sc</key>
+			<integer>21</integer>
+			<key>kcommaaccent.sc</key>
+			<integer>21</integer>
+			<key>r.sc</key>
+			<integer>20</integer>
+			<key>racute.sc</key>
+			<integer>20</integer>
+			<key>rcaron.sc</key>
+			<integer>20</integer>
+			<key>rcommaaccent.sc</key>
+			<integer>20</integer>
+			<key>uni01E9.sc</key>
+			<integer>21</integer>
+			<key>uni0211.sc</key>
+			<integer>20</integer>
+			<key>uni0213.sc</key>
+			<integer>20</integer>
+			<key>uni021F.sc</key>
+			<integer>22</integer>
+			<key>uni1E23.sc</key>
+			<integer>22</integer>
+			<key>uni1E25.sc</key>
+			<integer>22</integer>
+			<key>uni1E27.sc</key>
+			<integer>22</integer>
+			<key>uni1E29.sc</key>
+			<integer>22</integer>
+			<key>uni1E2B.sc</key>
+			<integer>22</integer>
+			<key>uni1E31.sc</key>
+			<integer>21</integer>
+			<key>uni1E33.sc</key>
+			<integer>21</integer>
+			<key>uni1E35.sc</key>
+			<integer>21</integer>
+			<key>uni1E59.sc</key>
+			<integer>20</integer>
+			<key>uni1E5B.sc</key>
+			<integer>20</integer>
+			<key>uni1E5D.sc</key>
+			<integer>20</integer>
+			<key>uni1E5F.sc</key>
+			<integer>20</integer>
+			<key>uni1E96.sc</key>
+			<integer>22</integer>
 		</dict>
 		<key>gcommaaccent</key>
 		<dict>
 			<key>fivesuperior</key>
 			<integer>4</integer>
 		</dict>
+		<key>gcommaaccent.sc</key>
+		<dict>
+			<key>h.sc</key>
+			<integer>22</integer>
+			<key>hcircumflex.sc</key>
+			<integer>22</integer>
+			<key>k.sc</key>
+			<integer>21</integer>
+			<key>kcommaaccent.sc</key>
+			<integer>21</integer>
+			<key>r.sc</key>
+			<integer>20</integer>
+			<key>racute.sc</key>
+			<integer>20</integer>
+			<key>rcaron.sc</key>
+			<integer>20</integer>
+			<key>rcommaaccent.sc</key>
+			<integer>20</integer>
+			<key>uni01E9.sc</key>
+			<integer>21</integer>
+			<key>uni0211.sc</key>
+			<integer>20</integer>
+			<key>uni0213.sc</key>
+			<integer>20</integer>
+			<key>uni021F.sc</key>
+			<integer>22</integer>
+			<key>uni1E23.sc</key>
+			<integer>22</integer>
+			<key>uni1E25.sc</key>
+			<integer>22</integer>
+			<key>uni1E27.sc</key>
+			<integer>22</integer>
+			<key>uni1E29.sc</key>
+			<integer>22</integer>
+			<key>uni1E2B.sc</key>
+			<integer>22</integer>
+			<key>uni1E31.sc</key>
+			<integer>21</integer>
+			<key>uni1E33.sc</key>
+			<integer>21</integer>
+			<key>uni1E35.sc</key>
+			<integer>21</integer>
+			<key>uni1E59.sc</key>
+			<integer>20</integer>
+			<key>uni1E5B.sc</key>
+			<integer>20</integer>
+			<key>uni1E5D.sc</key>
+			<integer>20</integer>
+			<key>uni1E5F.sc</key>
+			<integer>20</integer>
+			<key>uni1E96.sc</key>
+			<integer>22</integer>
+		</dict>
 		<key>gdotaccent</key>
 		<dict>
 			<key>fivesuperior</key>
 			<integer>4</integer>
+		</dict>
+		<key>gdotaccent.sc</key>
+		<dict>
+			<key>h.sc</key>
+			<integer>22</integer>
+			<key>hcircumflex.sc</key>
+			<integer>22</integer>
+			<key>k.sc</key>
+			<integer>21</integer>
+			<key>kcommaaccent.sc</key>
+			<integer>21</integer>
+			<key>r.sc</key>
+			<integer>20</integer>
+			<key>racute.sc</key>
+			<integer>20</integer>
+			<key>rcaron.sc</key>
+			<integer>20</integer>
+			<key>rcommaaccent.sc</key>
+			<integer>20</integer>
+			<key>uni01E9.sc</key>
+			<integer>21</integer>
+			<key>uni0211.sc</key>
+			<integer>20</integer>
+			<key>uni0213.sc</key>
+			<integer>20</integer>
+			<key>uni021F.sc</key>
+			<integer>22</integer>
+			<key>uni1E23.sc</key>
+			<integer>22</integer>
+			<key>uni1E25.sc</key>
+			<integer>22</integer>
+			<key>uni1E27.sc</key>
+			<integer>22</integer>
+			<key>uni1E29.sc</key>
+			<integer>22</integer>
+			<key>uni1E2B.sc</key>
+			<integer>22</integer>
+			<key>uni1E31.sc</key>
+			<integer>21</integer>
+			<key>uni1E33.sc</key>
+			<integer>21</integer>
+			<key>uni1E35.sc</key>
+			<integer>21</integer>
+			<key>uni1E59.sc</key>
+			<integer>20</integer>
+			<key>uni1E5B.sc</key>
+			<integer>20</integer>
+			<key>uni1E5D.sc</key>
+			<integer>20</integer>
+			<key>uni1E5F.sc</key>
+			<integer>20</integer>
+			<key>uni1E96.sc</key>
+			<integer>22</integer>
 		</dict>
 		<key>h</key>
 		<dict>
@@ -2960,12 +4622,49 @@
 		<dict>
 			<key>t</key>
 			<integer>-83</integer>
+			<key>tcaron</key>
+			<integer>-83</integer>
+			<key>tcommaaccent</key>
+			<integer>-83</integer>
+			<key>uni021B</key>
+			<integer>-83</integer>
 			<key>uni028C</key>
 			<integer>8</integer>
 			<key>uni028D</key>
 			<integer>10</integer>
 			<key>uni028E</key>
 			<integer>28</integer>
+			<key>uni1E6B</key>
+			<integer>-83</integer>
+			<key>uni1E6D</key>
+			<integer>-83</integer>
+			<key>uni1E6F</key>
+			<integer>-83</integer>
+			<key>uni1E71</key>
+			<integer>-83</integer>
+			<key>uni1E97</key>
+			<integer>-83</integer>
+		</dict>
+		<key>kcommaaccent</key>
+		<dict>
+			<key>t</key>
+			<integer>-83</integer>
+			<key>tcaron</key>
+			<integer>-83</integer>
+			<key>tcommaaccent</key>
+			<integer>-83</integer>
+			<key>uni021B</key>
+			<integer>-83</integer>
+			<key>uni1E6B</key>
+			<integer>-83</integer>
+			<key>uni1E6D</key>
+			<integer>-83</integer>
+			<key>uni1E6F</key>
+			<integer>-83</integer>
+			<key>uni1E71</key>
+			<integer>-83</integer>
+			<key>uni1E97</key>
+			<integer>-83</integer>
 		</dict>
 		<key>l</key>
 		<dict>
@@ -3163,28 +4862,128 @@
 		<dict>
 			<key>t</key>
 			<integer>-26</integer>
+			<key>tcaron</key>
+			<integer>-26</integer>
+			<key>tcommaaccent</key>
+			<integer>-26</integer>
+			<key>uni021B</key>
+			<integer>-26</integer>
 			<key>uni028E</key>
 			<integer>12</integer>
+			<key>uni1E6B</key>
+			<integer>-26</integer>
+			<key>uni1E6D</key>
+			<integer>-26</integer>
+			<key>uni1E6F</key>
+			<integer>-26</integer>
+			<key>uni1E71</key>
+			<integer>-26</integer>
+			<key>uni1E97</key>
+			<integer>-26</integer>
 		</dict>
 		<key>n.sc</key>
 		<dict>
 			<key>zerosuperior</key>
 			<integer>14</integer>
 		</dict>
+		<key>nacute</key>
+		<dict>
+			<key>t</key>
+			<integer>-26</integer>
+			<key>tcaron</key>
+			<integer>-26</integer>
+			<key>tcommaaccent</key>
+			<integer>-26</integer>
+			<key>uni021B</key>
+			<integer>-26</integer>
+			<key>uni1E6B</key>
+			<integer>-26</integer>
+			<key>uni1E6D</key>
+			<integer>-26</integer>
+			<key>uni1E6F</key>
+			<integer>-26</integer>
+			<key>uni1E71</key>
+			<integer>-26</integer>
+			<key>uni1E97</key>
+			<integer>-26</integer>
+		</dict>
 		<key>nacute.sc</key>
 		<dict>
 			<key>zerosuperior</key>
 			<integer>14</integer>
+		</dict>
+		<key>ncaron</key>
+		<dict>
+			<key>t</key>
+			<integer>-26</integer>
+			<key>tcaron</key>
+			<integer>-26</integer>
+			<key>tcommaaccent</key>
+			<integer>-26</integer>
+			<key>uni021B</key>
+			<integer>-26</integer>
+			<key>uni1E6B</key>
+			<integer>-26</integer>
+			<key>uni1E6D</key>
+			<integer>-26</integer>
+			<key>uni1E6F</key>
+			<integer>-26</integer>
+			<key>uni1E71</key>
+			<integer>-26</integer>
+			<key>uni1E97</key>
+			<integer>-26</integer>
 		</dict>
 		<key>ncaron.sc</key>
 		<dict>
 			<key>zerosuperior</key>
 			<integer>14</integer>
 		</dict>
+		<key>ncommaaccent</key>
+		<dict>
+			<key>t</key>
+			<integer>-26</integer>
+			<key>tcaron</key>
+			<integer>-26</integer>
+			<key>tcommaaccent</key>
+			<integer>-26</integer>
+			<key>uni021B</key>
+			<integer>-26</integer>
+			<key>uni1E6B</key>
+			<integer>-26</integer>
+			<key>uni1E6D</key>
+			<integer>-26</integer>
+			<key>uni1E6F</key>
+			<integer>-26</integer>
+			<key>uni1E71</key>
+			<integer>-26</integer>
+			<key>uni1E97</key>
+			<integer>-26</integer>
+		</dict>
 		<key>ncommaaccent.sc</key>
 		<dict>
 			<key>zerosuperior</key>
 			<integer>14</integer>
+		</dict>
+		<key>ntilde</key>
+		<dict>
+			<key>t</key>
+			<integer>-26</integer>
+			<key>tcaron</key>
+			<integer>-26</integer>
+			<key>tcommaaccent</key>
+			<integer>-26</integer>
+			<key>uni021B</key>
+			<integer>-26</integer>
+			<key>uni1E6B</key>
+			<integer>-26</integer>
+			<key>uni1E6D</key>
+			<integer>-26</integer>
+			<key>uni1E6F</key>
+			<integer>-26</integer>
+			<key>uni1E71</key>
+			<integer>-26</integer>
+			<key>uni1E97</key>
+			<integer>-26</integer>
 		</dict>
 		<key>ntilde.sc</key>
 		<dict>
@@ -3519,7 +5318,7 @@
 			<key>public.kern2.U.sc</key>
 			<integer>-68</integer>
 			<key>public.kern2.V.sc</key>
-			<integer>-214</integer>
+			<integer>-174</integer>
 			<key>public.kern2.Y.sc</key>
 			<integer>-211</integer>
 		</dict>
@@ -3679,21 +5478,31 @@
 			<integer>-114</integer>
 			<key>public.kern2.Y</key>
 			<integer>-137</integer>
-			<key>public.kern2.i</key>
-			<integer>28</integer>
 		</dict>
 		<key>public.kern1.D.sc</key>
 		<dict>
+			<key>m.sc</key>
+			<integer>37</integer>
 			<key>public.kern2.A.sc</key>
 			<integer>-79</integer>
 			<key>public.kern2.AE.sc</key>
 			<integer>-131</integer>
+			<key>public.kern2.C.sc</key>
+			<integer>25</integer>
+			<key>public.kern2.O.sc</key>
+			<integer>25</integer>
 			<key>public.kern2.V.sc</key>
-			<integer>-67</integer>
+			<integer>-31</integer>
 			<key>public.kern2.X.sc</key>
 			<integer>-83</integer>
 			<key>public.kern2.Y.sc</key>
-			<integer>-99</integer>
+			<integer>-78</integer>
+			<key>uni1E3F.sc</key>
+			<integer>37</integer>
+			<key>uni1E41.sc</key>
+			<integer>37</integer>
+			<key>uni1E43.sc</key>
+			<integer>37</integer>
 		</dict>
 		<key>public.kern1.Deltagreek</key>
 		<dict>
@@ -3985,10 +5794,14 @@
 			<integer>-137</integer>
 			<key>public.kern2.T</key>
 			<integer>-110</integer>
+			<key>public.kern2.T.sc</key>
+			<integer>-77</integer>
 			<key>public.kern2.V</key>
 			<integer>-72</integer>
 			<key>public.kern2.Y</key>
 			<integer>-63</integer>
+			<key>public.kern2.Y.sc</key>
+			<integer>-61</integer>
 			<key>public.kern2.v</key>
 			<integer>-75</integer>
 			<key>public.kern2.y</key>
@@ -4018,6 +5831,12 @@
 			<integer>-77</integer>
 			<key>public.kern2.O.sc</key>
 			<integer>-99</integer>
+			<key>public.kern2.T.sc</key>
+			<integer>-113</integer>
+			<key>public.kern2.V.sc</key>
+			<integer>-23</integer>
+			<key>public.kern2.Y.sc</key>
+			<integer>-100</integer>
 		</dict>
 		<key>public.kern1.Kappa</key>
 		<dict>
@@ -4051,8 +5870,6 @@
 			<integer>-146</integer>
 			<key>public.kern2.Y</key>
 			<integer>-130</integer>
-			<key>public.kern2.j</key>
-			<integer>20</integer>
 			<key>public.kern2.quoteleft</key>
 			<integer>-210</integer>
 			<key>public.kern2.quoteright</key>
@@ -4174,6 +5991,8 @@
 			<integer>-1</integer>
 			<key>public.kern2.O</key>
 			<integer>-7</integer>
+			<key>public.kern2.X.sc</key>
+			<integer>-24</integer>
 			<key>public.kern2.a</key>
 			<integer>-24</integer>
 			<key>public.kern2.agrave</key>
@@ -4279,6 +6098,8 @@
 		</dict>
 		<key>public.kern1.N.sc</key>
 		<dict>
+			<key>m.sc</key>
+			<integer>32</integer>
 			<key>public.kern2.A.sc</key>
 			<integer>-38</integer>
 			<key>public.kern2.AE.sc</key>
@@ -4287,6 +6108,12 @@
 			<integer>-17</integer>
 			<key>public.kern2.O.sc</key>
 			<integer>-21</integer>
+			<key>uni1E3F.sc</key>
+			<integer>32</integer>
+			<key>uni1E41.sc</key>
+			<integer>32</integer>
+			<key>uni1E43.sc</key>
+			<integer>32</integer>
 		</dict>
 		<key>public.kern1.Nu</key>
 		<dict>
@@ -4413,6 +6240,8 @@
 			<integer>-87</integer>
 			<key>public.kern2.AE.sc</key>
 			<integer>-142</integer>
+			<key>public.kern2.C.sc</key>
+			<integer>22</integer>
 			<key>public.kern2.V.sc</key>
 			<integer>-60</integer>
 			<key>public.kern2.X.sc</key>
@@ -4464,6 +6293,10 @@
 		</dict>
 		<key>public.kern1.P</key>
 		<dict>
+			<key>icircumflex</key>
+			<integer>-25</integer>
+			<key>itilde</key>
+			<integer>-15</integer>
 			<key>public.kern2.A</key>
 			<integer>-183</integer>
 			<key>public.kern2.AE</key>
@@ -4484,10 +6317,14 @@
 			<integer>-75</integer>
 			<key>public.kern2.g</key>
 			<integer>-94</integer>
+			<key>public.kern2.i</key>
+			<integer>-39</integer>
+			<key>public.kern2.j</key>
+			<integer>-39</integer>
 			<key>u1DF06</key>
 			<integer>18</integer>
 			<key>uni020B</key>
-			<integer>2</integer>
+			<integer>1</integer>
 			<key>uni1D6C</key>
 			<integer>44</integer>
 			<key>uni2C77</key>
@@ -5361,7 +7198,7 @@
 			<key>hcircumflex</key>
 			<integer>28</integer>
 			<key>ibreve</key>
-			<integer>46</integer>
+			<integer>45</integer>
 			<key>k</key>
 			<integer>28</integer>
 			<key>kcommaaccent</key>
@@ -5383,7 +7220,7 @@
 			<key>public.kern2.A</key>
 			<integer>-262</integer>
 			<key>public.kern2.A.sc</key>
-			<integer>-59</integer>
+			<integer>-83</integer>
 			<key>public.kern2.AE</key>
 			<integer>-432</integer>
 			<key>public.kern2.C</key>
@@ -5394,6 +7231,8 @@
 			<integer>-56</integer>
 			<key>public.kern2.O</key>
 			<integer>-127</integer>
+			<key>public.kern2.Y.sc</key>
+			<integer>-61</integer>
 			<key>public.kern2.a</key>
 			<integer>-116</integer>
 			<key>public.kern2.agrave</key>
@@ -5409,7 +7248,9 @@
 			<key>public.kern2.hyphen</key>
 			<integer>-86</integer>
 			<key>public.kern2.i</key>
-			<integer>-26</integer>
+			<integer>-53</integer>
+			<key>public.kern2.j</key>
+			<integer>-63</integer>
 			<key>public.kern2.u</key>
 			<integer>-116</integer>
 			<key>public.kern2.v</key>
@@ -5459,17 +7300,17 @@
 			<key>uni01C9</key>
 			<integer>28</integer>
 			<key>uni01D0</key>
-			<integer>66</integer>
+			<integer>65</integer>
 			<key>uni01E9</key>
 			<integer>28</integer>
 			<key>uni01F0</key>
-			<integer>34</integer>
+			<integer>33</integer>
 			<key>uni0201</key>
 			<integer>-32</integer>
 			<key>uni0205</key>
 			<integer>-90</integer>
 			<key>uni0209</key>
-			<integer>160</integer>
+			<integer>159</integer>
 			<key>uni020D</key>
 			<integer>-108</integer>
 			<key>uni0211</key>
@@ -5772,7 +7613,7 @@
 		<key>public.kern1.W.sc</key>
 		<dict>
 			<key>public.kern2.A.sc</key>
-			<integer>-190</integer>
+			<integer>-148</integer>
 			<key>public.kern2.AE.sc</key>
 			<integer>-252</integer>
 			<key>public.kern2.C.sc</key>
@@ -5799,6 +7640,8 @@
 			<integer>-84</integer>
 			<key>public.kern2.O.sc</key>
 			<integer>-84</integer>
+			<key>public.kern2.T.sc</key>
+			<integer>-40</integer>
 		</dict>
 		<key>public.kern1.Y</key>
 		<dict>
@@ -5844,6 +7687,8 @@
 			<integer>34</integer>
 			<key>public.kern2.A</key>
 			<integer>-208</integer>
+			<key>public.kern2.A.sc</key>
+			<integer>-49</integer>
 			<key>public.kern2.AE</key>
 			<integer>-300</integer>
 			<key>public.kern2.C</key>
@@ -7685,7 +9530,7 @@
 		<key>seven</key>
 		<dict>
 			<key>one</key>
-			<integer>-52</integer>
+			<integer>0</integer>
 			<key>public.kern2.comma</key>
 			<integer>-73</integer>
 			<key>three</key>
@@ -7694,7 +9539,7 @@
 		<key>seven.sc</key>
 		<dict>
 			<key>one.sc</key>
-			<integer>-38</integer>
+			<integer>0</integer>
 			<key>public.kern2.comma</key>
 			<integer>-53</integer>
 			<key>three.sc</key>
@@ -7716,7 +9561,41 @@
 			<integer>-50</integer>
 			<key>r</key>
 			<integer>-40</integer>
+			<key>racute</key>
+			<integer>-40</integer>
+			<key>rcaron</key>
+			<integer>-40</integer>
+			<key>rcommaaccent</key>
+			<integer>-40</integer>
 			<key>t</key>
+			<integer>-34</integer>
+			<key>tcaron</key>
+			<integer>-34</integer>
+			<key>tcommaaccent</key>
+			<integer>-34</integer>
+			<key>uni0211</key>
+			<integer>-40</integer>
+			<key>uni0213</key>
+			<integer>-40</integer>
+			<key>uni021B</key>
+			<integer>-34</integer>
+			<key>uni1E1F</key>
+			<integer>-47</integer>
+			<key>uni1E59</key>
+			<integer>-40</integer>
+			<key>uni1E5B</key>
+			<integer>-40</integer>
+			<key>uni1E5D</key>
+			<integer>-40</integer>
+			<key>uni1E5F</key>
+			<integer>-40</integer>
+			<key>uni1E6B</key>
+			<integer>-34</integer>
+			<key>uni1E6D</key>
+			<integer>-34</integer>
+			<key>uni1E6F</key>
+			<integer>-34</integer>
+			<key>uni1E71</key>
 			<integer>-34</integer>
 			<key>uni1E91</key>
 			<integer>-44</integer>
@@ -7724,6 +9603,8 @@
 			<integer>-44</integer>
 			<key>uni1E95</key>
 			<integer>-44</integer>
+			<key>uni1E97</key>
+			<integer>-34</integer>
 			<key>z</key>
 			<integer>-44</integer>
 			<key>zacute</key>
@@ -7735,14 +9616,64 @@
 		</dict>
 		<key>tcaron</key>
 		<dict>
+			<key>f</key>
+			<integer>-47</integer>
+			<key>public.kern2.a</key>
+			<integer>10</integer>
+			<key>public.kern2.agrave</key>
+			<integer>10</integer>
+			<key>public.kern2.c</key>
+			<integer>-22</integer>
+			<key>public.kern2.egrave</key>
+			<integer>-22</integer>
 			<key>public.kern2.x</key>
 			<integer>-50</integer>
+			<key>r</key>
+			<integer>-40</integer>
+			<key>racute</key>
+			<integer>-40</integer>
+			<key>rcaron</key>
+			<integer>-40</integer>
+			<key>rcommaaccent</key>
+			<integer>-40</integer>
+			<key>t</key>
+			<integer>-34</integer>
+			<key>tcaron</key>
+			<integer>-34</integer>
+			<key>tcommaaccent</key>
+			<integer>-34</integer>
+			<key>uni0211</key>
+			<integer>-40</integer>
+			<key>uni0213</key>
+			<integer>-40</integer>
+			<key>uni021B</key>
+			<integer>-34</integer>
+			<key>uni1E1F</key>
+			<integer>-47</integer>
+			<key>uni1E59</key>
+			<integer>-40</integer>
+			<key>uni1E5B</key>
+			<integer>-40</integer>
+			<key>uni1E5D</key>
+			<integer>-40</integer>
+			<key>uni1E5F</key>
+			<integer>-40</integer>
+			<key>uni1E6B</key>
+			<integer>-34</integer>
+			<key>uni1E6D</key>
+			<integer>-34</integer>
+			<key>uni1E6F</key>
+			<integer>-34</integer>
+			<key>uni1E71</key>
+			<integer>-34</integer>
 			<key>uni1E91</key>
 			<integer>-44</integer>
 			<key>uni1E93</key>
 			<integer>-44</integer>
 			<key>uni1E95</key>
 			<integer>-44</integer>
+			<key>uni1E97</key>
+			<integer>-34</integer>
 			<key>z</key>
 			<integer>-44</integer>
 			<key>zacute</key>
@@ -7754,14 +9685,64 @@
 		</dict>
 		<key>tcommaaccent</key>
 		<dict>
+			<key>f</key>
+			<integer>-47</integer>
+			<key>public.kern2.a</key>
+			<integer>10</integer>
+			<key>public.kern2.agrave</key>
+			<integer>10</integer>
+			<key>public.kern2.c</key>
+			<integer>-22</integer>
+			<key>public.kern2.egrave</key>
+			<integer>-22</integer>
 			<key>public.kern2.x</key>
 			<integer>-50</integer>
+			<key>r</key>
+			<integer>-40</integer>
+			<key>racute</key>
+			<integer>-40</integer>
+			<key>rcaron</key>
+			<integer>-40</integer>
+			<key>rcommaaccent</key>
+			<integer>-40</integer>
+			<key>t</key>
+			<integer>-34</integer>
+			<key>tcaron</key>
+			<integer>-34</integer>
+			<key>tcommaaccent</key>
+			<integer>-34</integer>
+			<key>uni0211</key>
+			<integer>-40</integer>
+			<key>uni0213</key>
+			<integer>-40</integer>
+			<key>uni021B</key>
+			<integer>-34</integer>
+			<key>uni1E1F</key>
+			<integer>-47</integer>
+			<key>uni1E59</key>
+			<integer>-40</integer>
+			<key>uni1E5B</key>
+			<integer>-40</integer>
+			<key>uni1E5D</key>
+			<integer>-40</integer>
+			<key>uni1E5F</key>
+			<integer>-40</integer>
+			<key>uni1E6B</key>
+			<integer>-34</integer>
+			<key>uni1E6D</key>
+			<integer>-34</integer>
+			<key>uni1E6F</key>
+			<integer>-34</integer>
+			<key>uni1E71</key>
+			<integer>-34</integer>
 			<key>uni1E91</key>
 			<integer>-44</integer>
 			<key>uni1E93</key>
 			<integer>-44</integer>
 			<key>uni1E95</key>
 			<integer>-44</integer>
+			<key>uni1E97</key>
+			<integer>-34</integer>
 			<key>z</key>
 			<integer>-44</integer>
 			<key>zacute</key>
@@ -8822,6 +10803,127 @@
 			<key>xi</key>
 			<integer>16</integer>
 		</dict>
+		<key>uni01CE</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
 		<key>uni01CF</key>
 		<dict>
 			<key>b</key>
@@ -8977,6 +11079,248 @@
 			<key>zerosuperior</key>
 			<integer>46</integer>
 		</dict>
+		<key>uni01DF</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>uni01E1</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
 		<key>uni01E2</key>
 		<dict>
 			<key>uni0209</key>
@@ -8998,6 +11342,80 @@
 		<dict>
 			<key>fivesuperior</key>
 			<integer>4</integer>
+		</dict>
+		<key>uni01E7.sc</key>
+		<dict>
+			<key>h.sc</key>
+			<integer>22</integer>
+			<key>hcircumflex.sc</key>
+			<integer>22</integer>
+			<key>k.sc</key>
+			<integer>21</integer>
+			<key>kcommaaccent.sc</key>
+			<integer>21</integer>
+			<key>r.sc</key>
+			<integer>20</integer>
+			<key>racute.sc</key>
+			<integer>20</integer>
+			<key>rcaron.sc</key>
+			<integer>20</integer>
+			<key>rcommaaccent.sc</key>
+			<integer>20</integer>
+			<key>uni01E9.sc</key>
+			<integer>21</integer>
+			<key>uni0211.sc</key>
+			<integer>20</integer>
+			<key>uni0213.sc</key>
+			<integer>20</integer>
+			<key>uni021F.sc</key>
+			<integer>22</integer>
+			<key>uni1E23.sc</key>
+			<integer>22</integer>
+			<key>uni1E25.sc</key>
+			<integer>22</integer>
+			<key>uni1E27.sc</key>
+			<integer>22</integer>
+			<key>uni1E29.sc</key>
+			<integer>22</integer>
+			<key>uni1E2B.sc</key>
+			<integer>22</integer>
+			<key>uni1E31.sc</key>
+			<integer>21</integer>
+			<key>uni1E33.sc</key>
+			<integer>21</integer>
+			<key>uni1E35.sc</key>
+			<integer>21</integer>
+			<key>uni1E59.sc</key>
+			<integer>20</integer>
+			<key>uni1E5B.sc</key>
+			<integer>20</integer>
+			<key>uni1E5D.sc</key>
+			<integer>20</integer>
+			<key>uni1E5F.sc</key>
+			<integer>20</integer>
+			<key>uni1E96.sc</key>
+			<integer>22</integer>
+		</dict>
+		<key>uni01E9</key>
+		<dict>
+			<key>t</key>
+			<integer>-83</integer>
+			<key>tcaron</key>
+			<integer>-83</integer>
+			<key>tcommaaccent</key>
+			<integer>-83</integer>
+			<key>uni021B</key>
+			<integer>-83</integer>
+			<key>uni1E6B</key>
+			<integer>-83</integer>
+			<key>uni1E6D</key>
+			<integer>-83</integer>
+			<key>uni1E6F</key>
+			<integer>-83</integer>
+			<key>uni1E71</key>
+			<integer>-83</integer>
+			<key>uni1E97</key>
+			<integer>-83</integer>
 		</dict>
 		<key>uni01EE</key>
 		<dict>
@@ -9027,6 +11445,59 @@
 		<dict>
 			<key>fivesuperior</key>
 			<integer>4</integer>
+		</dict>
+		<key>uni01F5.sc</key>
+		<dict>
+			<key>h.sc</key>
+			<integer>22</integer>
+			<key>hcircumflex.sc</key>
+			<integer>22</integer>
+			<key>k.sc</key>
+			<integer>21</integer>
+			<key>kcommaaccent.sc</key>
+			<integer>21</integer>
+			<key>r.sc</key>
+			<integer>20</integer>
+			<key>racute.sc</key>
+			<integer>20</integer>
+			<key>rcaron.sc</key>
+			<integer>20</integer>
+			<key>rcommaaccent.sc</key>
+			<integer>20</integer>
+			<key>uni01E9.sc</key>
+			<integer>21</integer>
+			<key>uni0211.sc</key>
+			<integer>20</integer>
+			<key>uni0213.sc</key>
+			<integer>20</integer>
+			<key>uni021F.sc</key>
+			<integer>22</integer>
+			<key>uni1E23.sc</key>
+			<integer>22</integer>
+			<key>uni1E25.sc</key>
+			<integer>22</integer>
+			<key>uni1E27.sc</key>
+			<integer>22</integer>
+			<key>uni1E29.sc</key>
+			<integer>22</integer>
+			<key>uni1E2B.sc</key>
+			<integer>22</integer>
+			<key>uni1E31.sc</key>
+			<integer>21</integer>
+			<key>uni1E33.sc</key>
+			<integer>21</integer>
+			<key>uni1E35.sc</key>
+			<integer>21</integer>
+			<key>uni1E59.sc</key>
+			<integer>20</integer>
+			<key>uni1E5B.sc</key>
+			<integer>20</integer>
+			<key>uni1E5D.sc</key>
+			<integer>20</integer>
+			<key>uni1E5F.sc</key>
+			<integer>20</integer>
+			<key>uni1E96.sc</key>
+			<integer>22</integer>
 		</dict>
 		<key>uni01F6</key>
 		<dict>
@@ -9166,10 +11637,273 @@
 			<key>uni1D6C</key>
 			<integer>44</integer>
 		</dict>
+		<key>uni01F9</key>
+		<dict>
+			<key>t</key>
+			<integer>-26</integer>
+			<key>tcaron</key>
+			<integer>-26</integer>
+			<key>tcommaaccent</key>
+			<integer>-26</integer>
+			<key>uni021B</key>
+			<integer>-26</integer>
+			<key>uni1E6B</key>
+			<integer>-26</integer>
+			<key>uni1E6D</key>
+			<integer>-26</integer>
+			<key>uni1E6F</key>
+			<integer>-26</integer>
+			<key>uni1E71</key>
+			<integer>-26</integer>
+			<key>uni1E97</key>
+			<integer>-26</integer>
+		</dict>
 		<key>uni01F9.sc</key>
 		<dict>
 			<key>zerosuperior</key>
 			<integer>14</integer>
+		</dict>
+		<key>uni0201</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>uni0203</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
 		</dict>
 		<key>uni0204</key>
 		<dict>
@@ -9455,14 +12189,64 @@
 		</dict>
 		<key>uni021B</key>
 		<dict>
+			<key>f</key>
+			<integer>-47</integer>
+			<key>public.kern2.a</key>
+			<integer>10</integer>
+			<key>public.kern2.agrave</key>
+			<integer>10</integer>
+			<key>public.kern2.c</key>
+			<integer>-22</integer>
+			<key>public.kern2.egrave</key>
+			<integer>-22</integer>
 			<key>public.kern2.x</key>
 			<integer>-50</integer>
+			<key>r</key>
+			<integer>-40</integer>
+			<key>racute</key>
+			<integer>-40</integer>
+			<key>rcaron</key>
+			<integer>-40</integer>
+			<key>rcommaaccent</key>
+			<integer>-40</integer>
+			<key>t</key>
+			<integer>-34</integer>
+			<key>tcaron</key>
+			<integer>-34</integer>
+			<key>tcommaaccent</key>
+			<integer>-34</integer>
+			<key>uni0211</key>
+			<integer>-40</integer>
+			<key>uni0213</key>
+			<integer>-40</integer>
+			<key>uni021B</key>
+			<integer>-34</integer>
+			<key>uni1E1F</key>
+			<integer>-47</integer>
+			<key>uni1E59</key>
+			<integer>-40</integer>
+			<key>uni1E5B</key>
+			<integer>-40</integer>
+			<key>uni1E5D</key>
+			<integer>-40</integer>
+			<key>uni1E5F</key>
+			<integer>-40</integer>
+			<key>uni1E6B</key>
+			<integer>-34</integer>
+			<key>uni1E6D</key>
+			<integer>-34</integer>
+			<key>uni1E6F</key>
+			<integer>-34</integer>
+			<key>uni1E71</key>
+			<integer>-34</integer>
 			<key>uni1E91</key>
 			<integer>-44</integer>
 			<key>uni1E93</key>
 			<integer>-44</integer>
 			<key>uni1E95</key>
 			<integer>-44</integer>
+			<key>uni1E97</key>
+			<integer>-34</integer>
 			<key>z</key>
 			<integer>-44</integer>
 			<key>zacute</key>
@@ -9589,6 +12373,127 @@
 		<dict>
 			<key>uni0209</key>
 			<integer>8</integer>
+		</dict>
+		<key>uni0227</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
 		</dict>
 		<key>uni0228</key>
 		<dict>
@@ -11780,6 +14685,127 @@
 			<key>semicolon</key>
 			<integer>126</integer>
 		</dict>
+		<key>uni1E01</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
 		<key>uni1E14</key>
 		<dict>
 			<key>public.kern2.X</key>
@@ -11847,6 +14873,18 @@
 			<integer>158</integer>
 			<key>quoteright</key>
 			<integer>158</integer>
+			<key>s</key>
+			<integer>-41</integer>
+			<key>sacute</key>
+			<integer>-41</integer>
+			<key>scaron</key>
+			<integer>-41</integer>
+			<key>scedilla</key>
+			<integer>-41</integer>
+			<key>scircumflex</key>
+			<integer>-41</integer>
+			<key>scommaaccent</key>
+			<integer>-41</integer>
 			<key>sevensuperior</key>
 			<integer>124</integer>
 			<key>sixsuperior</key>
@@ -11855,6 +14893,16 @@
 			<integer>140</integer>
 			<key>twosuperior</key>
 			<integer>150</integer>
+			<key>uni1E61</key>
+			<integer>-41</integer>
+			<key>uni1E63</key>
+			<integer>-41</integer>
+			<key>uni1E65</key>
+			<integer>-41</integer>
+			<key>uni1E67</key>
+			<integer>-41</integer>
+			<key>uni1E69</key>
+			<integer>-41</integer>
 			<key>zerosuperior</key>
 			<integer>134</integer>
 		</dict>
@@ -11869,6 +14917,59 @@
 		<dict>
 			<key>fivesuperior</key>
 			<integer>4</integer>
+		</dict>
+		<key>uni1E21.sc</key>
+		<dict>
+			<key>h.sc</key>
+			<integer>22</integer>
+			<key>hcircumflex.sc</key>
+			<integer>22</integer>
+			<key>k.sc</key>
+			<integer>21</integer>
+			<key>kcommaaccent.sc</key>
+			<integer>21</integer>
+			<key>r.sc</key>
+			<integer>20</integer>
+			<key>racute.sc</key>
+			<integer>20</integer>
+			<key>rcaron.sc</key>
+			<integer>20</integer>
+			<key>rcommaaccent.sc</key>
+			<integer>20</integer>
+			<key>uni01E9.sc</key>
+			<integer>21</integer>
+			<key>uni0211.sc</key>
+			<integer>20</integer>
+			<key>uni0213.sc</key>
+			<integer>20</integer>
+			<key>uni021F.sc</key>
+			<integer>22</integer>
+			<key>uni1E23.sc</key>
+			<integer>22</integer>
+			<key>uni1E25.sc</key>
+			<integer>22</integer>
+			<key>uni1E27.sc</key>
+			<integer>22</integer>
+			<key>uni1E29.sc</key>
+			<integer>22</integer>
+			<key>uni1E2B.sc</key>
+			<integer>22</integer>
+			<key>uni1E31.sc</key>
+			<integer>21</integer>
+			<key>uni1E33.sc</key>
+			<integer>21</integer>
+			<key>uni1E35.sc</key>
+			<integer>21</integer>
+			<key>uni1E59.sc</key>
+			<integer>20</integer>
+			<key>uni1E5B.sc</key>
+			<integer>20</integer>
+			<key>uni1E5D.sc</key>
+			<integer>20</integer>
+			<key>uni1E5F.sc</key>
+			<integer>20</integer>
+			<key>uni1E96.sc</key>
+			<integer>22</integer>
 		</dict>
 		<key>uni1E22</key>
 		<dict>
@@ -12683,6 +15784,69 @@
 			<key>twosuperior</key>
 			<integer>10</integer>
 		</dict>
+		<key>uni1E31</key>
+		<dict>
+			<key>t</key>
+			<integer>-83</integer>
+			<key>tcaron</key>
+			<integer>-83</integer>
+			<key>tcommaaccent</key>
+			<integer>-83</integer>
+			<key>uni021B</key>
+			<integer>-83</integer>
+			<key>uni1E6B</key>
+			<integer>-83</integer>
+			<key>uni1E6D</key>
+			<integer>-83</integer>
+			<key>uni1E6F</key>
+			<integer>-83</integer>
+			<key>uni1E71</key>
+			<integer>-83</integer>
+			<key>uni1E97</key>
+			<integer>-83</integer>
+		</dict>
+		<key>uni1E33</key>
+		<dict>
+			<key>t</key>
+			<integer>-83</integer>
+			<key>tcaron</key>
+			<integer>-83</integer>
+			<key>tcommaaccent</key>
+			<integer>-83</integer>
+			<key>uni021B</key>
+			<integer>-83</integer>
+			<key>uni1E6B</key>
+			<integer>-83</integer>
+			<key>uni1E6D</key>
+			<integer>-83</integer>
+			<key>uni1E6F</key>
+			<integer>-83</integer>
+			<key>uni1E71</key>
+			<integer>-83</integer>
+			<key>uni1E97</key>
+			<integer>-83</integer>
+		</dict>
+		<key>uni1E35</key>
+		<dict>
+			<key>t</key>
+			<integer>-83</integer>
+			<key>tcaron</key>
+			<integer>-83</integer>
+			<key>tcommaaccent</key>
+			<integer>-83</integer>
+			<key>uni021B</key>
+			<integer>-83</integer>
+			<key>uni1E6B</key>
+			<integer>-83</integer>
+			<key>uni1E6D</key>
+			<integer>-83</integer>
+			<key>uni1E6F</key>
+			<integer>-83</integer>
+			<key>uni1E71</key>
+			<integer>-83</integer>
+			<key>uni1E97</key>
+			<integer>-83</integer>
+		</dict>
 		<key>uni1E3D</key>
 		<dict>
 			<key>parenright</key>
@@ -13027,36 +16191,225 @@
 			<key>uni2C6A</key>
 			<integer>2</integer>
 		</dict>
+		<key>uni1E45</key>
+		<dict>
+			<key>t</key>
+			<integer>-26</integer>
+			<key>tcaron</key>
+			<integer>-26</integer>
+			<key>tcommaaccent</key>
+			<integer>-26</integer>
+			<key>uni021B</key>
+			<integer>-26</integer>
+			<key>uni1E6B</key>
+			<integer>-26</integer>
+			<key>uni1E6D</key>
+			<integer>-26</integer>
+			<key>uni1E6F</key>
+			<integer>-26</integer>
+			<key>uni1E71</key>
+			<integer>-26</integer>
+			<key>uni1E97</key>
+			<integer>-26</integer>
+		</dict>
 		<key>uni1E45.sc</key>
 		<dict>
 			<key>zerosuperior</key>
 			<integer>14</integer>
+		</dict>
+		<key>uni1E47</key>
+		<dict>
+			<key>t</key>
+			<integer>-26</integer>
+			<key>tcaron</key>
+			<integer>-26</integer>
+			<key>tcommaaccent</key>
+			<integer>-26</integer>
+			<key>uni021B</key>
+			<integer>-26</integer>
+			<key>uni1E6B</key>
+			<integer>-26</integer>
+			<key>uni1E6D</key>
+			<integer>-26</integer>
+			<key>uni1E6F</key>
+			<integer>-26</integer>
+			<key>uni1E71</key>
+			<integer>-26</integer>
+			<key>uni1E97</key>
+			<integer>-26</integer>
 		</dict>
 		<key>uni1E47.sc</key>
 		<dict>
 			<key>zerosuperior</key>
 			<integer>14</integer>
 		</dict>
+		<key>uni1E49</key>
+		<dict>
+			<key>t</key>
+			<integer>-26</integer>
+			<key>tcaron</key>
+			<integer>-26</integer>
+			<key>tcommaaccent</key>
+			<integer>-26</integer>
+			<key>uni021B</key>
+			<integer>-26</integer>
+			<key>uni1E6B</key>
+			<integer>-26</integer>
+			<key>uni1E6D</key>
+			<integer>-26</integer>
+			<key>uni1E6F</key>
+			<integer>-26</integer>
+			<key>uni1E71</key>
+			<integer>-26</integer>
+			<key>uni1E97</key>
+			<integer>-26</integer>
+		</dict>
 		<key>uni1E49.sc</key>
 		<dict>
 			<key>zerosuperior</key>
 			<integer>14</integer>
+		</dict>
+		<key>uni1E4B</key>
+		<dict>
+			<key>t</key>
+			<integer>-26</integer>
+			<key>tcaron</key>
+			<integer>-26</integer>
+			<key>tcommaaccent</key>
+			<integer>-26</integer>
+			<key>uni021B</key>
+			<integer>-26</integer>
+			<key>uni1E6B</key>
+			<integer>-26</integer>
+			<key>uni1E6D</key>
+			<integer>-26</integer>
+			<key>uni1E6F</key>
+			<integer>-26</integer>
+			<key>uni1E71</key>
+			<integer>-26</integer>
+			<key>uni1E97</key>
+			<integer>-26</integer>
 		</dict>
 		<key>uni1E4B.sc</key>
 		<dict>
 			<key>zerosuperior</key>
 			<integer>14</integer>
 		</dict>
+		<key>uni1E60</key>
+		<dict>
+			<key>m</key>
+			<integer>-28</integer>
+			<key>uni1E3F</key>
+			<integer>-28</integer>
+			<key>uni1E41</key>
+			<integer>-28</integer>
+			<key>uni1E43</key>
+			<integer>-28</integer>
+		</dict>
+		<key>uni1E62</key>
+		<dict>
+			<key>m</key>
+			<integer>-28</integer>
+			<key>uni1E3F</key>
+			<integer>-28</integer>
+			<key>uni1E41</key>
+			<integer>-28</integer>
+			<key>uni1E43</key>
+			<integer>-28</integer>
+		</dict>
+		<key>uni1E64</key>
+		<dict>
+			<key>m</key>
+			<integer>-28</integer>
+			<key>uni1E3F</key>
+			<integer>-28</integer>
+			<key>uni1E41</key>
+			<integer>-28</integer>
+			<key>uni1E43</key>
+			<integer>-28</integer>
+		</dict>
+		<key>uni1E66</key>
+		<dict>
+			<key>m</key>
+			<integer>-28</integer>
+			<key>uni1E3F</key>
+			<integer>-28</integer>
+			<key>uni1E41</key>
+			<integer>-28</integer>
+			<key>uni1E43</key>
+			<integer>-28</integer>
+		</dict>
+		<key>uni1E68</key>
+		<dict>
+			<key>m</key>
+			<integer>-28</integer>
+			<key>uni1E3F</key>
+			<integer>-28</integer>
+			<key>uni1E41</key>
+			<integer>-28</integer>
+			<key>uni1E43</key>
+			<integer>-28</integer>
+		</dict>
 		<key>uni1E6B</key>
 		<dict>
+			<key>f</key>
+			<integer>-47</integer>
+			<key>public.kern2.a</key>
+			<integer>10</integer>
+			<key>public.kern2.agrave</key>
+			<integer>10</integer>
+			<key>public.kern2.c</key>
+			<integer>-22</integer>
+			<key>public.kern2.egrave</key>
+			<integer>-22</integer>
 			<key>public.kern2.x</key>
 			<integer>-50</integer>
+			<key>r</key>
+			<integer>-40</integer>
+			<key>racute</key>
+			<integer>-40</integer>
+			<key>rcaron</key>
+			<integer>-40</integer>
+			<key>rcommaaccent</key>
+			<integer>-40</integer>
+			<key>t</key>
+			<integer>-34</integer>
+			<key>tcaron</key>
+			<integer>-34</integer>
+			<key>tcommaaccent</key>
+			<integer>-34</integer>
+			<key>uni0211</key>
+			<integer>-40</integer>
+			<key>uni0213</key>
+			<integer>-40</integer>
+			<key>uni021B</key>
+			<integer>-34</integer>
+			<key>uni1E1F</key>
+			<integer>-47</integer>
+			<key>uni1E59</key>
+			<integer>-40</integer>
+			<key>uni1E5B</key>
+			<integer>-40</integer>
+			<key>uni1E5D</key>
+			<integer>-40</integer>
+			<key>uni1E5F</key>
+			<integer>-40</integer>
+			<key>uni1E6B</key>
+			<integer>-34</integer>
+			<key>uni1E6D</key>
+			<integer>-34</integer>
+			<key>uni1E6F</key>
+			<integer>-34</integer>
+			<key>uni1E71</key>
+			<integer>-34</integer>
 			<key>uni1E91</key>
 			<integer>-44</integer>
 			<key>uni1E93</key>
 			<integer>-44</integer>
 			<key>uni1E95</key>
 			<integer>-44</integer>
+			<key>uni1E97</key>
+			<integer>-34</integer>
 			<key>z</key>
 			<integer>-44</integer>
 			<key>zacute</key>
@@ -13068,14 +16421,64 @@
 		</dict>
 		<key>uni1E6D</key>
 		<dict>
+			<key>f</key>
+			<integer>-47</integer>
+			<key>public.kern2.a</key>
+			<integer>10</integer>
+			<key>public.kern2.agrave</key>
+			<integer>10</integer>
+			<key>public.kern2.c</key>
+			<integer>-22</integer>
+			<key>public.kern2.egrave</key>
+			<integer>-22</integer>
 			<key>public.kern2.x</key>
 			<integer>-50</integer>
+			<key>r</key>
+			<integer>-40</integer>
+			<key>racute</key>
+			<integer>-40</integer>
+			<key>rcaron</key>
+			<integer>-40</integer>
+			<key>rcommaaccent</key>
+			<integer>-40</integer>
+			<key>t</key>
+			<integer>-34</integer>
+			<key>tcaron</key>
+			<integer>-34</integer>
+			<key>tcommaaccent</key>
+			<integer>-34</integer>
+			<key>uni0211</key>
+			<integer>-40</integer>
+			<key>uni0213</key>
+			<integer>-40</integer>
+			<key>uni021B</key>
+			<integer>-34</integer>
+			<key>uni1E1F</key>
+			<integer>-47</integer>
+			<key>uni1E59</key>
+			<integer>-40</integer>
+			<key>uni1E5B</key>
+			<integer>-40</integer>
+			<key>uni1E5D</key>
+			<integer>-40</integer>
+			<key>uni1E5F</key>
+			<integer>-40</integer>
+			<key>uni1E6B</key>
+			<integer>-34</integer>
+			<key>uni1E6D</key>
+			<integer>-34</integer>
+			<key>uni1E6F</key>
+			<integer>-34</integer>
+			<key>uni1E71</key>
+			<integer>-34</integer>
 			<key>uni1E91</key>
 			<integer>-44</integer>
 			<key>uni1E93</key>
 			<integer>-44</integer>
 			<key>uni1E95</key>
 			<integer>-44</integer>
+			<key>uni1E97</key>
+			<integer>-34</integer>
 			<key>z</key>
 			<integer>-44</integer>
 			<key>zacute</key>
@@ -13087,14 +16490,64 @@
 		</dict>
 		<key>uni1E6F</key>
 		<dict>
+			<key>f</key>
+			<integer>-47</integer>
+			<key>public.kern2.a</key>
+			<integer>10</integer>
+			<key>public.kern2.agrave</key>
+			<integer>10</integer>
+			<key>public.kern2.c</key>
+			<integer>-22</integer>
+			<key>public.kern2.egrave</key>
+			<integer>-22</integer>
 			<key>public.kern2.x</key>
 			<integer>-50</integer>
+			<key>r</key>
+			<integer>-40</integer>
+			<key>racute</key>
+			<integer>-40</integer>
+			<key>rcaron</key>
+			<integer>-40</integer>
+			<key>rcommaaccent</key>
+			<integer>-40</integer>
+			<key>t</key>
+			<integer>-34</integer>
+			<key>tcaron</key>
+			<integer>-34</integer>
+			<key>tcommaaccent</key>
+			<integer>-34</integer>
+			<key>uni0211</key>
+			<integer>-40</integer>
+			<key>uni0213</key>
+			<integer>-40</integer>
+			<key>uni021B</key>
+			<integer>-34</integer>
+			<key>uni1E1F</key>
+			<integer>-47</integer>
+			<key>uni1E59</key>
+			<integer>-40</integer>
+			<key>uni1E5B</key>
+			<integer>-40</integer>
+			<key>uni1E5D</key>
+			<integer>-40</integer>
+			<key>uni1E5F</key>
+			<integer>-40</integer>
+			<key>uni1E6B</key>
+			<integer>-34</integer>
+			<key>uni1E6D</key>
+			<integer>-34</integer>
+			<key>uni1E6F</key>
+			<integer>-34</integer>
+			<key>uni1E71</key>
+			<integer>-34</integer>
 			<key>uni1E91</key>
 			<integer>-44</integer>
 			<key>uni1E93</key>
 			<integer>-44</integer>
 			<key>uni1E95</key>
 			<integer>-44</integer>
+			<key>uni1E97</key>
+			<integer>-34</integer>
 			<key>z</key>
 			<integer>-44</integer>
 			<key>zacute</key>
@@ -13106,14 +16559,64 @@
 		</dict>
 		<key>uni1E71</key>
 		<dict>
+			<key>f</key>
+			<integer>-47</integer>
+			<key>public.kern2.a</key>
+			<integer>10</integer>
+			<key>public.kern2.agrave</key>
+			<integer>10</integer>
+			<key>public.kern2.c</key>
+			<integer>-22</integer>
+			<key>public.kern2.egrave</key>
+			<integer>-22</integer>
 			<key>public.kern2.x</key>
 			<integer>-50</integer>
+			<key>r</key>
+			<integer>-40</integer>
+			<key>racute</key>
+			<integer>-40</integer>
+			<key>rcaron</key>
+			<integer>-40</integer>
+			<key>rcommaaccent</key>
+			<integer>-40</integer>
+			<key>t</key>
+			<integer>-34</integer>
+			<key>tcaron</key>
+			<integer>-34</integer>
+			<key>tcommaaccent</key>
+			<integer>-34</integer>
+			<key>uni0211</key>
+			<integer>-40</integer>
+			<key>uni0213</key>
+			<integer>-40</integer>
+			<key>uni021B</key>
+			<integer>-34</integer>
+			<key>uni1E1F</key>
+			<integer>-47</integer>
+			<key>uni1E59</key>
+			<integer>-40</integer>
+			<key>uni1E5B</key>
+			<integer>-40</integer>
+			<key>uni1E5D</key>
+			<integer>-40</integer>
+			<key>uni1E5F</key>
+			<integer>-40</integer>
+			<key>uni1E6B</key>
+			<integer>-34</integer>
+			<key>uni1E6D</key>
+			<integer>-34</integer>
+			<key>uni1E6F</key>
+			<integer>-34</integer>
+			<key>uni1E71</key>
+			<integer>-34</integer>
 			<key>uni1E91</key>
 			<integer>-44</integer>
 			<key>uni1E93</key>
 			<integer>-44</integer>
 			<key>uni1E95</key>
 			<integer>-44</integer>
+			<key>uni1E97</key>
+			<integer>-34</integer>
 			<key>z</key>
 			<integer>-44</integer>
 			<key>zacute</key>
@@ -13197,6 +16700,48 @@
 			<key>zerosuperior</key>
 			<integer>6</integer>
 		</dict>
+		<key>uni1E8B</key>
+		<dict>
+			<key>t</key>
+			<integer>-77</integer>
+			<key>tcaron</key>
+			<integer>-77</integer>
+			<key>tcommaaccent</key>
+			<integer>-77</integer>
+			<key>uni021B</key>
+			<integer>-77</integer>
+			<key>uni1E6B</key>
+			<integer>-77</integer>
+			<key>uni1E6D</key>
+			<integer>-77</integer>
+			<key>uni1E6F</key>
+			<integer>-77</integer>
+			<key>uni1E71</key>
+			<integer>-77</integer>
+			<key>uni1E97</key>
+			<integer>-77</integer>
+		</dict>
+		<key>uni1E8D</key>
+		<dict>
+			<key>t</key>
+			<integer>-77</integer>
+			<key>tcaron</key>
+			<integer>-77</integer>
+			<key>tcommaaccent</key>
+			<integer>-77</integer>
+			<key>uni021B</key>
+			<integer>-77</integer>
+			<key>uni1E6B</key>
+			<integer>-77</integer>
+			<key>uni1E6D</key>
+			<integer>-77</integer>
+			<key>uni1E6F</key>
+			<integer>-77</integer>
+			<key>uni1E71</key>
+			<integer>-77</integer>
+			<key>uni1E97</key>
+			<integer>-77</integer>
+		</dict>
 		<key>uni1E8F</key>
 		<dict>
 			<key>eightsuperior</key>
@@ -13228,6 +16773,24 @@
 		<dict>
 			<key>public.kern2.v</key>
 			<integer>-33</integer>
+			<key>t</key>
+			<integer>-25</integer>
+			<key>tcaron</key>
+			<integer>-25</integer>
+			<key>tcommaaccent</key>
+			<integer>-25</integer>
+			<key>uni021B</key>
+			<integer>-25</integer>
+			<key>uni1E6B</key>
+			<integer>-25</integer>
+			<key>uni1E6D</key>
+			<integer>-25</integer>
+			<key>uni1E6F</key>
+			<integer>-25</integer>
+			<key>uni1E71</key>
+			<integer>-25</integer>
+			<key>uni1E97</key>
+			<integer>-25</integer>
 		</dict>
 		<key>uni1E92</key>
 		<dict>
@@ -13244,6 +16807,24 @@
 		<dict>
 			<key>public.kern2.v</key>
 			<integer>-33</integer>
+			<key>t</key>
+			<integer>-25</integer>
+			<key>tcaron</key>
+			<integer>-25</integer>
+			<key>tcommaaccent</key>
+			<integer>-25</integer>
+			<key>uni021B</key>
+			<integer>-25</integer>
+			<key>uni1E6B</key>
+			<integer>-25</integer>
+			<key>uni1E6D</key>
+			<integer>-25</integer>
+			<key>uni1E6F</key>
+			<integer>-25</integer>
+			<key>uni1E71</key>
+			<integer>-25</integer>
+			<key>uni1E97</key>
+			<integer>-25</integer>
 		</dict>
 		<key>uni1E94</key>
 		<dict>
@@ -13260,17 +16841,85 @@
 		<dict>
 			<key>public.kern2.v</key>
 			<integer>-33</integer>
+			<key>t</key>
+			<integer>-25</integer>
+			<key>tcaron</key>
+			<integer>-25</integer>
+			<key>tcommaaccent</key>
+			<integer>-25</integer>
+			<key>uni021B</key>
+			<integer>-25</integer>
+			<key>uni1E6B</key>
+			<integer>-25</integer>
+			<key>uni1E6D</key>
+			<integer>-25</integer>
+			<key>uni1E6F</key>
+			<integer>-25</integer>
+			<key>uni1E71</key>
+			<integer>-25</integer>
+			<key>uni1E97</key>
+			<integer>-25</integer>
 		</dict>
 		<key>uni1E97</key>
 		<dict>
+			<key>f</key>
+			<integer>-47</integer>
+			<key>public.kern2.a</key>
+			<integer>10</integer>
+			<key>public.kern2.agrave</key>
+			<integer>10</integer>
+			<key>public.kern2.c</key>
+			<integer>-22</integer>
+			<key>public.kern2.egrave</key>
+			<integer>-22</integer>
 			<key>public.kern2.x</key>
 			<integer>-50</integer>
+			<key>r</key>
+			<integer>-40</integer>
+			<key>racute</key>
+			<integer>-40</integer>
+			<key>rcaron</key>
+			<integer>-40</integer>
+			<key>rcommaaccent</key>
+			<integer>-40</integer>
+			<key>t</key>
+			<integer>-34</integer>
+			<key>tcaron</key>
+			<integer>-34</integer>
+			<key>tcommaaccent</key>
+			<integer>-34</integer>
+			<key>uni0211</key>
+			<integer>-40</integer>
+			<key>uni0213</key>
+			<integer>-40</integer>
+			<key>uni021B</key>
+			<integer>-34</integer>
+			<key>uni1E1F</key>
+			<integer>-47</integer>
+			<key>uni1E59</key>
+			<integer>-40</integer>
+			<key>uni1E5B</key>
+			<integer>-40</integer>
+			<key>uni1E5D</key>
+			<integer>-40</integer>
+			<key>uni1E5F</key>
+			<integer>-40</integer>
+			<key>uni1E6B</key>
+			<integer>-34</integer>
+			<key>uni1E6D</key>
+			<integer>-34</integer>
+			<key>uni1E6F</key>
+			<integer>-34</integer>
+			<key>uni1E71</key>
+			<integer>-34</integer>
 			<key>uni1E91</key>
 			<integer>-44</integer>
 			<key>uni1E93</key>
 			<integer>-44</integer>
 			<key>uni1E95</key>
 			<integer>-44</integer>
+			<key>uni1E97</key>
+			<integer>-34</integer>
 			<key>z</key>
 			<integer>-44</integer>
 			<key>zacute</key>
@@ -13442,6 +17091,369 @@
 			<key>zerosuperior</key>
 			<integer>14</integer>
 		</dict>
+		<key>uni1EA1</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>uni1EA3</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>uni1EA5</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
 		<key>uni1EA5.sc</key>
 		<dict>
 			<key>braceright</key>
@@ -13454,6 +17466,127 @@
 			<integer>-79</integer>
 			<key>uni1ED7.sc</key>
 			<integer>-46</integer>
+		</dict>
+		<key>uni1EA7</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
 		</dict>
 		<key>uni1EA7.sc</key>
 		<dict>
@@ -13498,10 +17631,978 @@
 			<key>zerosuperior</key>
 			<integer>80</integer>
 		</dict>
+		<key>uni1EA9</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
 		<key>uni1EA9.sc</key>
 		<dict>
 			<key>parenright</key>
 			<integer>4</integer>
+		</dict>
+		<key>uni1EAB</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>uni1EAD</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>uni1EAF</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>uni1EB1</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>uni1EB3</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>uni1EB5</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
+		</dict>
+		<key>uni1EB7</key>
+		<dict>
+			<key>g</key>
+			<integer>-56</integer>
+			<key>gbreve</key>
+			<integer>-56</integer>
+			<key>gcircumflex</key>
+			<integer>-56</integer>
+			<key>gcommaaccent</key>
+			<integer>-56</integer>
+			<key>gdotaccent</key>
+			<integer>-56</integer>
+			<key>s</key>
+			<integer>-29</integer>
+			<key>sacute</key>
+			<integer>-29</integer>
+			<key>scaron</key>
+			<integer>-29</integer>
+			<key>scedilla</key>
+			<integer>-29</integer>
+			<key>scircumflex</key>
+			<integer>-29</integer>
+			<key>scommaaccent</key>
+			<integer>-29</integer>
+			<key>t</key>
+			<integer>-45</integer>
+			<key>tcaron</key>
+			<integer>-45</integer>
+			<key>tcommaaccent</key>
+			<integer>-45</integer>
+			<key>u</key>
+			<integer>-24</integer>
+			<key>uacute</key>
+			<integer>-24</integer>
+			<key>ubreve</key>
+			<integer>-24</integer>
+			<key>ucircumflex</key>
+			<integer>-24</integer>
+			<key>udieresis</key>
+			<integer>-24</integer>
+			<key>ugrave</key>
+			<integer>-24</integer>
+			<key>uhungarumlaut</key>
+			<integer>-24</integer>
+			<key>umacron</key>
+			<integer>-24</integer>
+			<key>uni01B0</key>
+			<integer>-24</integer>
+			<key>uni01D4</key>
+			<integer>-24</integer>
+			<key>uni01D6</key>
+			<integer>-24</integer>
+			<key>uni01D8</key>
+			<integer>-24</integer>
+			<key>uni01DA</key>
+			<integer>-24</integer>
+			<key>uni01DC</key>
+			<integer>-24</integer>
+			<key>uni01E7</key>
+			<integer>-56</integer>
+			<key>uni01F5</key>
+			<integer>-56</integer>
+			<key>uni0215</key>
+			<integer>-24</integer>
+			<key>uni0217</key>
+			<integer>-24</integer>
+			<key>uni021B</key>
+			<integer>-45</integer>
+			<key>uni1E21</key>
+			<integer>-56</integer>
+			<key>uni1E61</key>
+			<integer>-29</integer>
+			<key>uni1E63</key>
+			<integer>-29</integer>
+			<key>uni1E65</key>
+			<integer>-29</integer>
+			<key>uni1E67</key>
+			<integer>-29</integer>
+			<key>uni1E69</key>
+			<integer>-29</integer>
+			<key>uni1E6B</key>
+			<integer>-45</integer>
+			<key>uni1E6D</key>
+			<integer>-45</integer>
+			<key>uni1E6F</key>
+			<integer>-45</integer>
+			<key>uni1E71</key>
+			<integer>-45</integer>
+			<key>uni1E73</key>
+			<integer>-24</integer>
+			<key>uni1E75</key>
+			<integer>-24</integer>
+			<key>uni1E77</key>
+			<integer>-24</integer>
+			<key>uni1E79</key>
+			<integer>-24</integer>
+			<key>uni1E7B</key>
+			<integer>-24</integer>
+			<key>uni1E97</key>
+			<integer>-45</integer>
+			<key>uni1EE5</key>
+			<integer>-24</integer>
+			<key>uni1EE7</key>
+			<integer>-24</integer>
+			<key>uni1EE9</key>
+			<integer>-24</integer>
+			<key>uni1EEB</key>
+			<integer>-24</integer>
+			<key>uni1EED</key>
+			<integer>-24</integer>
+			<key>uni1EEF</key>
+			<integer>-24</integer>
+			<key>uni1EF1</key>
+			<integer>-24</integer>
+			<key>uogonek</key>
+			<integer>-24</integer>
+			<key>uring</key>
+			<integer>-24</integer>
+			<key>utilde</key>
+			<integer>-24</integer>
 		</dict>
 		<key>uni1EB8</key>
 		<dict>
@@ -15962,6 +21063,12 @@
 			<integer>4</integer>
 			<key>t</key>
 			<integer>-77</integer>
+			<key>tcaron</key>
+			<integer>-77</integer>
+			<key>tcommaaccent</key>
+			<integer>-77</integer>
+			<key>uni021B</key>
+			<integer>-77</integer>
 			<key>uni0253</key>
 			<integer>4</integer>
 			<key>uni0266</key>
@@ -15980,6 +21087,16 @@
 			<integer>34</integer>
 			<key>uni028E</key>
 			<integer>50</integer>
+			<key>uni1E6B</key>
+			<integer>-77</integer>
+			<key>uni1E6D</key>
+			<integer>-77</integer>
+			<key>uni1E6F</key>
+			<integer>-77</integer>
+			<key>uni1E71</key>
+			<integer>-77</integer>
+			<key>uni1E97</key>
+			<integer>-77</integer>
 			<key>x</key>
 			<integer>3</integer>
 		</dict>
@@ -16103,21 +21220,91 @@
 			<integer>-33</integer>
 			<key>t</key>
 			<integer>-25</integer>
+			<key>tcaron</key>
+			<integer>-25</integer>
+			<key>tcommaaccent</key>
+			<integer>-25</integer>
+			<key>uni021B</key>
+			<integer>-25</integer>
+			<key>uni1E6B</key>
+			<integer>-25</integer>
+			<key>uni1E6D</key>
+			<integer>-25</integer>
+			<key>uni1E6F</key>
+			<integer>-25</integer>
+			<key>uni1E71</key>
+			<integer>-25</integer>
+			<key>uni1E97</key>
+			<integer>-25</integer>
 		</dict>
 		<key>zacute</key>
 		<dict>
 			<key>public.kern2.v</key>
 			<integer>-33</integer>
+			<key>t</key>
+			<integer>-25</integer>
+			<key>tcaron</key>
+			<integer>-25</integer>
+			<key>tcommaaccent</key>
+			<integer>-25</integer>
+			<key>uni021B</key>
+			<integer>-25</integer>
+			<key>uni1E6B</key>
+			<integer>-25</integer>
+			<key>uni1E6D</key>
+			<integer>-25</integer>
+			<key>uni1E6F</key>
+			<integer>-25</integer>
+			<key>uni1E71</key>
+			<integer>-25</integer>
+			<key>uni1E97</key>
+			<integer>-25</integer>
 		</dict>
 		<key>zcaron</key>
 		<dict>
 			<key>public.kern2.v</key>
 			<integer>-33</integer>
+			<key>t</key>
+			<integer>-25</integer>
+			<key>tcaron</key>
+			<integer>-25</integer>
+			<key>tcommaaccent</key>
+			<integer>-25</integer>
+			<key>uni021B</key>
+			<integer>-25</integer>
+			<key>uni1E6B</key>
+			<integer>-25</integer>
+			<key>uni1E6D</key>
+			<integer>-25</integer>
+			<key>uni1E6F</key>
+			<integer>-25</integer>
+			<key>uni1E71</key>
+			<integer>-25</integer>
+			<key>uni1E97</key>
+			<integer>-25</integer>
 		</dict>
 		<key>zdotaccent</key>
 		<dict>
 			<key>public.kern2.v</key>
 			<integer>-33</integer>
+			<key>t</key>
+			<integer>-25</integer>
+			<key>tcaron</key>
+			<integer>-25</integer>
+			<key>tcommaaccent</key>
+			<integer>-25</integer>
+			<key>uni021B</key>
+			<integer>-25</integer>
+			<key>uni1E6B</key>
+			<integer>-25</integer>
+			<key>uni1E6D</key>
+			<integer>-25</integer>
+			<key>uni1E6F</key>
+			<integer>-25</integer>
+			<key>uni1E71</key>
+			<integer>-25</integer>
+			<key>uni1E97</key>
+			<integer>-25</integer>
 		</dict>
 		<key>zeta</key>
 		<dict>

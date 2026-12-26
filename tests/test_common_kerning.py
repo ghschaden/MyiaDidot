@@ -36,3 +36,38 @@ def test_a_moved_side_leaves_its_kerned_pairs():
     common_kerning.on(font, {"Ra": 10}, {"R": 45})
     assert dict(font.kerning) == {("public.kern1.R", "v"): -75, ("public.kern1.R", "a"): 10,
                                   ("public.kern1.R", "aacute"): 10}
+
+
+def test_accented_letters_take_a_plain_letters_kern():
+    """a g kerned by its glyphs is kerned in âg too; à's group keeps its own."""
+    font = ufoLib2.Font()
+    for ch in "agvâà":
+        font.newGlyph(f"uni{ord(ch):04X}").unicode = ord(ch)
+    a, g, v, acirc, agrave = (f"uni{ord(ch):04X}" for ch in "agvâà")
+    font.groups = {"public.kern1.a": [a, acirc, agrave], "public.kern2.agrave": [acirc, agrave]}
+    font.kerning = {(a, g): -56, (v, a): 20}
+    common_kerning.on(font, {})
+    assert dict(font.kerning) == {(a, g): -56, (acirc, g): -56, (agrave, g): -56, (v, a): 20}
+    common_kerning.off(font)
+    assert dict(font.kerning) == {(a, g): -56, (v, a): 20}
+
+
+def test_an_accented_letter_named_itself_leaves_its_group():
+    font = ufoLib2.Font()
+    for name, u in (("L", "L"), ("Lcaron", "\u013d"), ("T", "T")):
+        font.newGlyph(name).unicode = ord(u)
+    font.groups = {"public.kern1.L": ["L", "Lcaron"], "public.kern2.T": ["T"]}
+    font.kerning = {("public.kern1.L", "public.kern2.T"): -140}
+    common_kerning.on(font, {"\u013dT": 53})
+    assert dict(font.kerning) == {("public.kern1.L", "public.kern2.T"): -140, ("Lcaron", "public.kern2.T"): -87}
+
+
+def test_an_entry_against_the_accented_group_is_carried():
+    font = ufoLib2.Font()
+    for ch in "ta\u0165\u00e0":
+        font.newGlyph(f"uni{ord(ch):04X}").unicode = ord(ch)
+    t, a, tcaron, agrave = (f"uni{ord(ch):04X}" for ch in "ta\u0165\u00e0")
+    font.groups = {"public.kern2.a": [a], "public.kern2.agrave": [agrave]}
+    font.kerning = {(t, "public.kern2.a"): 10, (t, "public.kern2.agrave"): 10}
+    common_kerning.on(font, {})
+    assert font.kerning[tcaron, "public.kern2.a"] == font.kerning[tcaron, "public.kern2.agrave"] == 10

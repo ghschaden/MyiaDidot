@@ -6,12 +6,14 @@
    tests/data/kern-accent*.txt (lists that only shrink).
 2. No glyph-level member exception is tighter than its parent group pair,
    except documented hand-table entries (BOLD_KERNING, ITALIC_KERNING,
-   ITALIC_BOLD_KERNING) and Catalan small-cap l·l (l.sc periodcentered).
+   ITALIC_BOLD_KERNING), these on accented letters at the plain letters'
+   value (common_kerning.accented: Š m as S m) and Catalan small-cap l·l (l.sc periodcentered).
 3. Unit tests for scripts/kern_set.py (key resolution, conflict refusal,
    accented-group delta + floor propagation, tighter-exception refusal).
 """
 
 import copy
+import string
 import sys
 
 import pytest
@@ -19,6 +21,7 @@ import ufoLib2
 from conftest import DATA, ROOT, UFO_PATHS, style_data
 
 sys.path.insert(0, str(ROOT / "scripts"))
+import common_kerning
 import kern_clear
 import kern_set
 
@@ -94,8 +97,12 @@ def test_no_tighter_member_exceptions(ufo_path):
     m1, m2 = kern_set.group_maps(clean)
     allowed = _allowed_tighter(style_of(ufo_path))
     bad = []
+    plain = {}
+    for ch in string.ascii_letters:
+        plain |= dict.fromkeys(common_kerning.composed(clean, ch), ch)
     for (left, right), val in sorted(clean.kerning.items()):
-        if (left, right) in allowed:
+        base = (plain.get(left, left), plain.get(right, right))
+        if (left, right) in allowed or base in allowed and val == clean.kerning.get(base):
             continue
         l_g = left.startswith("public.kern1.")
         r_g = right.startswith("public.kern2.")

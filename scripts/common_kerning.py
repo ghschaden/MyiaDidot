@@ -13,6 +13,12 @@ moved: letters whose right side was changed after their pairs were chosen
 ({"R": 45}): what is already kerned after them, and after the Cyrillic and Greek
 letters drawn as they are, stays where it stood.
 
+An accented letter in a table ("ĽT") is itself alone, on top of what its
+group has.
+
+accented(): what is kerned by a plain letter's own glyph is given to the
+letters composed on it.
+
 on() records what was there (lib KEY) and off() puts it back, as
 respace.sides_on and sides_off do: a style is made from its source without
 the source's own common pairs, so none reaches another style by itself.
@@ -24,6 +30,7 @@ import argparse
 import sys
 import unicodedata
 from pathlib import Path
+from string import ascii_letters
 
 import ufoLib2
 
@@ -51,12 +58,52 @@ def keys(font, letter, side):
     groups = {m: g for g, members in font.groups.items() if g.startswith(f"public.kern{side}.") for m in members}
     names = {g.unicode: g.name for g in font if g.unicode is not None}
     name = names[ord(letter)]
+    if side == 1 and unicodedata.normalize("NFD", letter) != letter:
+        return [name]  # an accented letter named itself (Ľ): not its group
     if name in groups:
         group = groups[name]
         return [group] + ([FOLLOW[group]] if FOLLOW.get(group) in font.groups else [])
     accented = [n for u, n in sorted(names.items())
                 if n != name and n not in groups and unicodedata.normalize("NFD", chr(u))[0] == letter]
     return [name, *accented]
+
+
+def side_groups(font):
+    """{side: {glyph: its kerning group}}"""
+    return {s: {m: g for g, members in font.groups.items() if g.startswith(f"public.kern{s}.") for m in members}
+            for s in (1, 2)}
+
+
+def composed(font, letter):
+    """The letter's glyph and those of the Latin letters composed on it (a: à ą ạ)."""
+    names = {g.unicode: g.name for g in font if g.unicode is not None}
+    return [n for u, n in sorted(names.items()) if (u < 0x250 or 0x1E00 <= u < 0x1F00)
+            and unicodedata.normalize("NFD", chr(u))[0] == letter]
+
+
+def accented(font):
+    """{pair: value}: a kern written to a plain letter's own glyph (the Bold's
+    a g) for the letters composed on it too, which stand in its group and had
+    none (âg). Not where they have a value, nor for the groups of the accented a
+    and c e o after a letter, whose marks have theirs."""
+    names = {g.name: chr(g.unicode) for g in font if g.unicode is not None}
+    groups = side_groups(font)
+    kerning, out = dict(font.kerning), {}
+
+    def forms(key):
+        ch = names.get(key, "")
+        return [key] + ([n for n in composed(font, ch) if n != key] if ch in ascii_letters and ch else [])
+
+    for (a, b), value in kerning.items():
+        if any(x in names and names[x] not in ascii_letters or x.endswith(".sc") for x in (a, b)):
+            continue
+        for left in forms(a):
+            for right in forms(b):
+                lg, rg = groups[1].get(left, left), groups[2].get(right, right)
+                if right != b and rg in FOLLOW.values() or any(p in kerning for p in ((left, right), (lg, right), (left, rg))):
+                    continue
+                out[left, right] = value
+    return out
 
 
 def on(font, pairs, moved=None):
@@ -71,14 +118,20 @@ def on(font, pairs, moved=None):
         for pair in font.kerning:
             if pair[0] in same:
                 changes[pair] = changes.get(pair, 0) - d
+    groups = side_groups(font)[1]
     for (a, b), d in pairs.items():
         for left in keys(font, a, 1):
             for right in keys(font, b, 2):
                 changes[left, right] = changes.get((left, right), 0) + d
+                if (left, right) not in font.kerning and unicodedata.normalize("NFD", a) != a:
+                    changes[left, right] += font.kerning.get((groups.get(left), right), 0)  # on top of its group's
     font.lib[KEY] = {" ".join(p): font.kerning.get(p, "none") for p in sorted(changes)}
     for pair, d in changes.items():
         font.kerning[pair] = font.kerning.get(pair, 0) + d
-    return changes
+    marked = accented(font)
+    font.lib[KEY].update({" ".join(p): "none" for p in sorted(marked)})
+    font.kerning.update(marked)
+    return {**changes, **marked}
 
 
 def before(font):

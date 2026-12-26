@@ -148,6 +148,40 @@ SMALLCAP_KERNING = {
     },
 }
 
+# Pairs of small caps ("kt") and of a capital and a small cap ("Kt") outside the
+# references' range by both measures, italic_kerning's share and capsc_pairs' gap:
+# units on top of what the pair has from the tables above, to the range's nearer edge
+# by the smaller of the two, none opened past 90 (the designer, 2026-12-26,
+# proofs/2026-12/smallcap-accent-pairs-trial-2026-12-26.pdf).
+SMALLCAP_PAIRS = {
+    "Regular": {
+        "kt": -98, "ku": -57, "kv": -64, "ky": -68, "vj": 29, "xt": -57, "xu": -25, "Aw": -21, "Kt": -44,
+        "Ts": 51, "Vy": -22,
+    },
+    "Italic": {
+        "bb": 28, "bd": 27, "bi": 33, "by": 35, "bz": 35, "dy": 22, "oa": 21, "oy": 49, "pa": 40, "wa": 38,
+        "xs": -48, "xx": -56, "yc": 22, "zs": -24, "Bu": 24, "Cu": 21, "Cy": 39, "Eu": 27, "Ro": 41,
+        "Tc": 68, "To": 53,
+    },
+    "Bold": {
+        "aw": 40, "dg": 25, "dm": 37, "do": 25, "dw": 36, "dy": 21, "gh": 22, "gk": 21, "gr": 20,
+        "kt": -113, "kv": -23, "ky": -100, "nm": 32, "oc": 22, "wa": 42, "xt": -40, "Kt": -77, "Ky": -61,
+        "Nx": -24, "Va": -24, "Vy": -61, "Ya": -49,
+    },
+    "BoldItalic": {
+        "ac": 22, "bb": 23, "bd": 22, "bi": 28, "br": 27, "by": 50, "bz": 37, "cc": 22, "db": 35, "dc": 28,
+        "dd": 35, "de": 25, "df": 22, "dh": 22, "di": 35, "dk": 22, "dl": 24, "dp": 22, "dr": 38, "dv": 21,
+        "dy": 97, "dz": 20, "eg": 28, "ic": 24, "iy": 23, "jg": 24, "ky": 47, "ng": 32, "nq": 20, "ny": 28,
+        "oa": 28, "ob": 38, "oc": 25, "od": 37, "oe": 27, "of": 25, "oh": 25, "oi": 39, "ok": 25, "ol": 27,
+        "op": 25, "or": 42, "oy": 87, "oz": 23, "pa": 41, "py": 23, "pz": 27, "qe": 45, "qi": 39, "ql": 36,
+        "qr": 42, "qu": 20, "wa": 24, "wc": 25, "wo": 22, "wz": 28, "yc": 22, "yo": 23, "Be": 34, "Bh": 34,
+        "Bi": 27, "Bl": 33, "Br": 31, "Bu": 44, "Cu": 28, "Cy": 58, "Ec": 38, "Eq": 27, "Eu": 54, "Ey": 79,
+        "Gy": 33, "Hy": 36, "It": 34, "Lo": 20, "Lu": 50, "My": 25, "Ny": 40, "Ro": 90, "Ru": 8, "Su": 28,
+        "Sy": 41, "Sz": 31, "Tc": 90, "Tj": 50, "To": 90, "Ts": 27, "Tu": 20, "Ty": 49, "Uc": 30, "Zg": 29,
+        "Zu": 44,
+    },
+}
+
 # Set by configure() from the UFO's small-cap height.
 SC_HEIGHT = SCALE = TOP = TOPCAP = None
 
@@ -630,6 +664,35 @@ def build_signs(font, log):
         log.append(f"sign {name}.sc")
 
 
+def small_pairs(font, pairs):
+    """SMALLCAP_PAIRS of a style given to its kerning, by the letters' groups
+    (a letter in none brings its accented forms along); the entries written."""
+    from common_kerning import composed, side_groups
+
+    groups = side_groups(font)
+    names = {g.unicode: g.name for g in font if g.unicode is not None}
+    kerning, out = dict(font.kerning), {}
+
+    def keys(ch, side, small):
+        end = ".sc" if small else ""
+        name = names[ord(ch)] + end
+        if name in groups[side]:
+            return name, [groups[side][name]]
+        return name, [n + end for n in composed(font, ch) if n + end in font and n + end not in groups[side]]
+
+    for (a, b), d in pairs.items():
+        left, lefts = keys(a, 1, a.islower())
+        right, rights = keys(b, 2, True)
+        lg, rg = groups[1].get(left), groups[2].get(right)
+        base = next((kerning[p] for p in ((left, right), (left, rg), (lg, right), (lg, rg)) if p in kerning), 0)
+        for pair in ((x, y) for x in lefts for y in rights):
+            # letters of one group ask for one value: the least of the changes
+            if pair not in out or abs(d) < abs(out[pair][0]):
+                out[pair] = d, base + d
+    font.kerning.update({p: v for p, (_, v) in out.items()})
+    return out
+
+
 def scale_kerning(font, log):
     b = Builder(font)
     # Each small cap takes the kerning of its canonical capital only (the
@@ -689,6 +752,7 @@ def scale_kerning(font, log):
     local = SMALLCAP_KERNING.get(style, {})
     font.kerning.update(local)
     log.append(f"kerning: {len(local)} local small cap pairs")
+    log.append(f"kerning: {len(small_pairs(font, SMALLCAP_PAIRS.get(style, {})))} entries of the small caps' own pairs")
     kern_clear.clear(font, log)  # the small caps' pairs whose inks would meet
     # Typed Catalan l·l: kern the middle dot over the foot of l.sc, where
     # ŀ (ldot.sc) has it, and keep the total advance of ŀl.

@@ -1397,6 +1397,8 @@ ITALIC_CAPITAL_ROUNDS = {"O": (41, 41), "Q": (41, 41), "C": (41, 23), "G": (41, 
 ITALIC_BOLD_NARROWER = {"G": 0.96, "C": 0.95, "S": 0.97, "O": 0.96, "Q": 0.958, "uni04E8": 0.965, "uni0298": 0.965, "Oslash": 0.965}
 # the Bold Italic's own (from the Italic)
 ITALIC_SIDEBEARINGS = {
+                       # tight before every small cap (2026-12-26, sc_sides.py; smallcaps.SMALLCAP_PAIRS)
+                       "b.sc": (0, 45),  # (c.sc is drawn: its 42 are in its width)
                        # 𝼚 rebuilt (2026-12-20): its hook's right bearing 145 u
                        # from the recipe's width; to ᶖ's (32)
                        "u1DF1A": (0, -115),
@@ -1927,9 +1929,12 @@ BOLD_ITALIC_LOWER_SIDES = {
 # (common_kerning.py; the designer, 2026-12-26,
 # proofs/2026-12/common-pairs-trial-2026-12-26.pdf).
 BOLD_ITALIC_COMMON_PAIRS = {
-    "By": 87, "Cy": 90, "Di": 30, "Dj": 35, "EC": 22, "EO": 26, "EU": 24, "Ey": 24, "Fi": -56,
+    "By": 87, "Cy": 90, "EC": 22, "EO": 26, "EU": 24, "Ey": 24, "Fi": -56,
     "Ft": 31, "Fy": -24, "Gr": -38, "Gy": 90, "IZ": 29, "Ly": 90, "Py": -57, "RE": 36, "RH": 28,
     "RJ": 60, "RK": 30, "RM": 40, "RZ": 27, "Rz": 90, "SJ": 28, "TG": 44, "TO": 44, "Tf": 36,
     "Vj": -39, "Vz": -37, "ZG": 24, "Zg": 54, "Zj": -21, "Zo": 23, "df": 26, "dh": 35, "gf": -46,
     "lh": 20, "py": 27, "uh": 24, "uv": 27, "yf": 59, "yg": 24,
+    # judged again with the references' composites at their size, 2026-12-26
+    # (common-pairs-trial-2-2026-12-26.pdf); Ľ its own glyph alone
+    "gj": -61, "tj": -53, "jf": 30, "iq": 26, "iv": 26, "jv": 26, "ja": 24, "jg": 24, "uj": -20,
 }

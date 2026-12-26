@@ -647,7 +647,7 @@ def clear(font, log=None):
             record.setdefault(f"{left} {right}", "added" if was is None else was)
             if log is not None:
                 log.append(f"kern_clear: {left} {right} {kern} -> {v}")
-    by_guard = guard(font, record, log)
+    by_guard = guard(font, record, log, {(left, right) for left, right, _ in todo})
     # a guarded member was left out of its group's entry above (its accent
     # must not loosen the group) but takes the entry's value all the same,
     # or guard()'s exception: where that value leaves it touching, an
@@ -716,14 +716,16 @@ def guarded_all(font):
     return sorted([(*t, None) for t in full] + only, key=lambda t: t[1])
 
 
-def guard(font, record, log=None):
+def guard(font, record, log=None, inked=()):
     """Exceptions for the guarded letters where their group's pairs bring
     them nearer than GUARD (added to record, and returned).
 
     When the other side is a group, the group's exception is measured on its
     representative glyph alone (spacing.md point 1), so a single taller or
     wider member (e.g. ǟ ǡ in a's group) takes its own glyph-pair exception
-    instead of loosening the whole group.
+    instead of loosening the whole group. A guarded letter's own entry
+    against a group (common_kerning.accented: b's group before ï) is
+    measured on every member too (ồ ï), but for those of FAMILIES (inked).
     """
     from italic_kerning import representative
 
@@ -777,6 +779,19 @@ def guard(font, record, log=None):
                             added[own] = need
                             if log is not None:
                                 log.append(f"kern_clear: guard {own[0]} {own[1]} {base} -> {need}")
+        for (left, right), v in list(font.kerning.items()):
+            mine, other = (left, right) if s == 1 else (right, left)
+            if mine != name or other not in font.groups or against is not None and other not in against:
+                continue
+            for o in members(font, other):
+                own = (name, o) if s == 1 else (o, name)
+                if own in added or (left, right) in inked or entry(*own) != (left, right):
+                    continue
+                gap = prof.gap(*own, v)
+                if gap is not None and gap < GUARD:
+                    added[own] = v + math.ceil(GUARD - gap)
+                    if log is not None:
+                        log.append(f"kern_clear: guard {own[0]} {own[1]} {v} -> {added[own]}")
         # on the right side, (letter, group) would override the group's own
         # exceptions for single letters of that group: carried over as they are
         if s == 1:

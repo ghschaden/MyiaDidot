@@ -1877,13 +1877,16 @@ ITALIC_LOWER_SIDES = {
 ITALIC_COMMON_PAIRS = {
     "yg": 0,  # the Regular's, held at 0: the accented ǧ keeps clear of ỵ (kern_clear's guard)
     "BK": 33, "BR": 31, "By": 43, "CC": 73, "CI": 24, "CO": 59, "CR": 40, "Cy": 90, "DT": 74,
-    "Di": 58, "Dj": 50, "Dm": 50, "Dr": 42, "EC": 29, "ED": 29, "EO": 25, "ER": 37, "Eg": 45,
+    "Di": 28, "Dm": 50, "Dr": 42, "EC": 29, "ED": 29, "EO": 25, "ER": 37, "Eg": 45,
     "Fi": -33, "Gy": 90, "IZ": 37, "LG": 58, "LO": 29, "Ly": 90, "Om": 45, "On": 30, "Or": 35,
-    "PT": 82, "Qi": 55, "Qr": 35, "RB": 39, "RF": 49, "RH": 31, "RI": 35, "RJ": 53, "RK": 60,
+    "PT": 82, "Qr": 35, "RB": 39, "RF": 49, "RH": 31, "RI": 35, "RJ": 53, "RK": 60,
     "RM": 83, "RN": 54, "RR": 52, "RZ": 36, "Ra": 37, "Ry": 25, "Rz": 90, "SI": 25, "SJ": 52,
-    "Sy": 46, "TG": 45, "TO": 90, "Vj": -47, "Vs": -24, "Vz": -45, "Xi": -44, "Xj": -49, "ZG": 75,
+    "Sy": 46, "TG": 45, "TO": 90, "Vj": -47, "Vs": -24, "Vz": -45, "Xi": -44, "Xj": -74, "ZG": 75,
     "ZO": 28, "Zg": 45, "bn": 20, "dy": 32, "gy": -22, "ly": 33, "nd": 22, "nf": 23, "nq": 27,
     "pm": 32, "py": 39, "qi": 24,
+    # judged again with the references' composites at their size, 2026-12-26
+    # (common-pairs-trial-2-2026-12-26.pdf); Ľ its own glyph alone
+    "gj": -60, "Zj": -46, "Ej": -36, "tj": -32, "aj": -25, "ti": -23, "ĽT": 90,
 }
 # the right sides ITALIC_LOWER_SIDES opened with them: what was kerned after these stays
 ITALIC_COMMON_MOVED = {"R": 45, "B": 25}

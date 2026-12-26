@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 Common pairs of small caps and accented letters; the references' composites measured at their size
+  - Approved by the designer on proofs/2026-12/smallcap-accent-pairs-trial-2026-12-26.pdf and
+    proofs/2026-12/common-pairs-trial-2-2026-12-26.pdf. No outline changed.
+  - Small caps: pairs common in text, and a capital before a small cap, are kerned where two
+    measures both put them outside the references' range: Regular 11, Italic 21, Bold 22, Bold
+    Italic 91 (K before T V Y stood widest in the uprights). The Bold Italic's small b and c
+    stand 45 and 42 units further from what follows; no other width changes.
+  - Accented letters take the kern of a plain letter that was kerned by its own glyph: the Bold's
+    âg stood 56 units wider than ag.
+  - A fault in the measure: letters made of components were scaled twice in reference fonts of
+    another em than 2048 (EB Garamond's i, j and accented letters; scripts/italic_kerning.py).
+    Judged again, 14 of the kerns of the entry below fall away (D L T W Z before i j, the
+    Italic's Q i), the Italic's D i is halved, and 22 pairs are mended: the Italic's t i, g j,
+    the bolds' V j, P i, i v, 7 1 in the uprights.
+  - Ľ T in the Regular and the Italic and the Bold's Ľ before a closing quote opened: they stood
+    at some 50 units, nearer than in any reference.
+  - Letters with two accents before an accented i in the Bold Italic (ồ ï) stood too near and
+    were never measured; kern_clear.py's guard now measures them.
+  - Baselines: widths, kerning and shaping, every changed string checked against these kerns and
+    widths; the pair lists; the Bold Italic's small b and c accepted at their new widths.
+
 2026-12-26 Common pairs without a kern: judged, and the worst of them mended; B, N and R's right sides
   - Approved by the designer on proofs/2026-12/common-pairs-trial-2026-12-26.pdf, all but
     T O, O T, L O, L G, T G and D T in the uprights, which stay as they stood. No outline
@@ -12651,3 +12672,7 @@ D: Co-author of the Myia Didot extensions (generators, glyph tools,
   Planned as kerning (Bold te eg ge ga, Regular an am kt, Bold Italic vi ei wi pi);
   mostly one side of a letter again, so sides first and kerning for the rest. The
   Italic, not in the plan, taken along. See the ChangeLog, 2026-12-23.
+
+2026-12-26 Left of the common pairs: the small caps and the accented letters
+  Planned as an optional measure. A fault in the measure itself came up on the way, so
+  the common pairs of the same day were judged again. See the ChangeLog, 2026-12-26.

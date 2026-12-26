@@ -987,12 +987,15 @@ BOLD_LOWER_SIDES = {
 # proofs/2026-12/common-pairs-trial-2026-12-26.pdf). T O, O T, L O, L G, T G and D T stay as they
 # stood: by the measure too tight, by eye right
 BOLD_COMMON_PAIRS = {
-    "Aa": -30, "Aq": -32, "At": -39, "Au": -20, "Di": 28, "EX": -26, "EY": -43, "GY": -47,
-    "KT": -110, "KV": -72, "KY": -63, "Kt": -27, "Kv": -75, "Ky": -64, "Lj": 20, "Na": -24,
+    "Aa": -30, "Aq": -32, "At": -39, "Au": -20, "EX": -26, "EY": -43, "GY": -47,
+    "KT": -110, "KV": -72, "KY": -63, "Kt": -27, "Kv": -75, "Ky": -64, "Na": -24,
     "Oz": 28, "Tf": 36, "Tr": -84, "Ts": -87, "Tu": -61, "Tw": -62, "Ty": -57, "Us": -27, "VS": -48,
     "VZ": -25, "Vm": -23, "Vr": -23, "Vs": -132, "Vz": -105, "YS": -30, "Yf": -28, "Ys": -75,
     "Yt": -60, "ZT": -63, "ZV": -30, "ZY": -30, "tx": -50, "tz": -44, "xs": -33, "xx": -27,
     "yg": -55, "yt": -22, "zw": -33,
+    # judged again with the references' composites at their size, 2026-12-26
+    # (common-pairs-trial-2-2026-12-26.pdf); Ľ its own glyph alone
+    "Vj": -63, "71": 52, "Pi": -39, "Pj": -39, "Vi": -27, "Ľ’": 124,
 }
 # the right side BOLD_LOWER_SIDES closed with them: what was kerned after it stays
 BOLD_COMMON_MOVED = {"N": -22}
