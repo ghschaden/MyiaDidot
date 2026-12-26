@@ -112,7 +112,11 @@ Moved from CLAUDE.md (its ground rules apply).
 - IPA (languagesystem latn IPPH, BCP 47 und-fonipa): locl takes a to
   a.ipa (an alias of a; in the italics the roman's two-storey a, sloped:
   data_italic.py ROMAN_GLYPHS) and the accented a's apart onto it, so a stays
-  apart from ɑ, the italic's one-storey a. ɐ ᵃ æ θ are the roman's, sloped,
+  apart from ɑ. Without the tag ɑ is still another letter than the italic's
+  own a: the Regular's, sloped (KEPT_SLOPED, 2026-12-26). ɣ is v's arms with
+  an open loop, not γ (recipe_bands.latin_gamma), ɤ two horns with one
+  (rams_horn); Ɣ Ɤ and the small caps keep the loop open (derive.open_loop,
+  data_regular.OPEN_LOOPS; the small bold ones SOURCE_LOOPS). ɐ ᵃ æ θ are the roman's, sloped,
   in the italics (ROMAN_SIGNS).
 - Ц ц Щ щ (2026-12-16): a spur under the right stem after Old Standard's
   (`scripts/tse_spur.py`, run once); Theano's swash kept as NAME.hist and

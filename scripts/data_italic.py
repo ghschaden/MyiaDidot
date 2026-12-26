@@ -43,6 +43,7 @@ from recipe_bands import (
     palatal_tail,
     palatal_tail_stroke,
     q_tail,
+    rams_horn,
     retroflex_tail,
     retroflex_tail_stroke,
     ring_curl,
@@ -128,7 +129,7 @@ SLOPED_IN_ROMAN = {0x2113: 1, 0x1D459: 0.33}
 LETTERS = {"₨": "Rs"}  # signs that are letters side by side
 # ... closer by this much, joined: R's leg runs out into the ball of s
 LETTER_JOIN = {"₨": 240}
-NO_TRANSPLANT = {"ⱨ", "ⱪ", "ⱬ", "ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ", "ɺ", "ɰ",
+NO_TRANSPLANT = {"ɤ", "ⱨ", "ⱪ", "ⱬ", "ɞ", "ʝ", "ɕ", "ʂ", "ʑ", "ɚ", "ɝ", "ɮ", "Ɓ", "Ɗ", "Ƥ", "ɺ", "ɰ",
                  "Ƙ", "Ʋ", "Ƴ", "ƴ", "Ƭ", "Ɲ", "Ʈ", "ƥ", "ɓ", "ɖ", "ɗ", "ɭ", "Ɽ",
                  "ң", "ҷ", "қ", "җ", "Қ", "Җ", "ҳ", "ɧ", "ɱ", "ɲ", "ɳ", "ɽ", "ɻ", "Ƒ", "Ꞵ", "Ʝ", "ʄ", "ʋ", "ʈ", "Ɦ", "Ⱳ", "ⱳ.sc", "Ɠ", "ɠ.sc", "𐞔", "ƈ", "ƃ", "ƌ", "ƛ", "ɹ", "Ƈ", "ⱳ", "ʐ", "г.loclSRB",
                  "ɽ.sc", "ʈ.sc", "ƭ.sc", "ь.loclBGR", "ю.loclBGR", "ж.loclBGR", "ъ.loclBGR", "в.loclBGR",
@@ -705,7 +706,7 @@ CLICK_GAP = 120
 # italic v rounds its apex and reads as a (2026-11-01)
 # Old Standard has it, but derive.py's recipe matches the IPA small capitals
 # around it (Old Standard's ʀ stood lower and lighter); Ƀ ƀ on the italic B b (Old Standard's ƀ is 61 short of b's ascender, 40 narrower); Ð Ħ Ŧ ħ đ the Regular's bars on the italic letters (Old Standard's 70-78 thick, 2026-12-20)
-# ɑ is the italic's one-storey a (Old Standard's ɑ is its α), ɒ that turned;
+# ɑ is not Old Standard's (its α) but sloped, below; ɒ that turned;
 # ᵹ Ᵹ on the italic ʒ Ʒ as the Regular's on its own (Old Standard's loop a hairline;
 # the designer, 2026-12-21, proofs/2026-12/p11-insular-g-styles-2026-12-21.pdf)
 OWN_RECIPE = {"ʀ", "ɑ", "Ƀ", "ƀ", "Ð", "Ħ", "Ŧ", "ħ", "đ", "ᵹ", "Ᵹ", "Ȥ", "ȥ", "ȿ", "ɀ", "Ɋ", "ɋ", "Ȿ", "Ɀ", "Ɱ", "ƞ", "Ƞ", "ẜ", "ẝ", "ẚ", "ⱺ", "ⱴ",
@@ -717,7 +718,9 @@ OWN_RECIPE = {"ʀ", "ɑ", "Ƀ", "ƀ", "Ð", "Ħ", "Ŧ", "ħ", "đ", "ᵹ", "Ᵹ"
               *"꜀꜁꜂꜃꜄꜅꜆꜇ꜗꜘꜙꜚꜝꜞꜟ"}
 # Ȣ ȣ the Regular's sloped: built on the Italic's own 8s they looked odd (the designer, 2026-12-20)
 # Ƽ ƽ ƽ.sc the Regular's sloped: its recipe on the italic's swash 5 cut it to pieces (2026-12-21)
-KEPT_SLOPED = {"ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ", "ᶏ", "Ȣ", "ȣ", "Ƽ", "ƽ", "ƽ.sc"}
+# ɣ ɑ and ᶐ the Regular's sloped: v's arms with a loop, and an ɑ apart from the italic's
+# own a without the text being tagged as IPA (the designer, 2026-12-26, proofs/2026-12/ipa-forms-trial-2026-12-26.pdf)
+KEPT_SLOPED = {"ɣ", "ɑ", "ᶐ", "ʌ", "ɐ", "ᵃ", "a.ipa", "ʍ", "ʎ", "ᵷ", "ᶏ", "Ȣ", "ȣ", "Ƽ", "ƽ", "ƽ.sc"}
 # The currency signs' strokes (recipe_bands.Lines, family 8, 2026-12-01:
 # proofs/2026-12/currency-measured-2026-12-01.pdf), each placed on the edges
 # it reads. ₵ and ₲ share one offset (cent_line) right of the letter's middle
@@ -789,12 +792,19 @@ def bitcoin_stubs(r):
 
 # ₾: the Regular's (data_regular.lari) on the Italic's C and L
 # (NO_TRANSPLANT), the advance C's: its ink is C's (167-1505, C 166-1509)
-ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
+ITALIC_RECIPES = {# ɤ: the italic's own cursive horns, crossing into a loop (2026-12-26), upright here
+                  "ɤ": rams_horn([((280, 460), (267, 533), (249, 601)), ((228, 677), (186, 796), (152, 796)), ((93, 796), (72, 687), (71, 579)),
+                                    (-21, 595), ((-24, 694), (-38, 917), (139, 917)), ((267, 917), (306, 745), (332, 646)),
+                                    ((353, 565), (360, 501), (366, 415)), ((407, 472), (457, 574), (460, 642)), ((460, 665), (458, 691), (448, 728)),
+                                    ((433, 783), (419, 794), (410, 829)), ((398, 874), (408, 917), (480, 917)), ((557, 917), (588, 873), (596, 843)),
+                                    ((650, 644), (479, 433), (378, 327))],
+                                 (378, 327), (278, 330), (322, 255), (0.12, -0.35), 787, (424, 150), (285, -16), (160, 140), (94, 46, 46)),
+                  "₾": ("attach", "space", lari(64, 1435)),
                   # enlarged plainly: the Regular's bands say how its own were finished
                   "Ә": ("enlarge", "ǝ", ("o", "O")),
                   "ә.sc": ("enlarge", "ǝ", ("o", "o.sc")),
                   "Ɩ": ("enlarge", "ɩ", ("o", "O")),
-                  "Ɣ": ("enlarge", "ɣ", ("o", "O", -500, 1434)),
+                  "Ɣ": ("enlarge", "ɣ", ("o", "O", -500, 1434, {"top": 1434})),
                   "₮": ("lines", "T", Lines("T", ((600, 0, 0), (600, 0, 1)), tugrik_bars)),
                   "₸": ("lines", "T", Lines("T", ((1425, 0, 0), (1425, -1, 1)), tenge_line)),
                   "₵": ("lines", "C", Lines("C", ((700, 0, 0), (1380, -1, 1)), cent_line)),
@@ -827,7 +837,6 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   "ᵵ": ("midtilde", "t", ("x", None, None, 20, 20)),
                   "ᵶ": ("midtilde", "z", ("x", None, None, 60, 60)),
                   "ɡ": ("alias", "g", None), "ɥ": ("turn", "h", "x"),
-                  "ɑ": ("alias", "a", None),
                   # ⱳ.sc: w.sc (made of v.sc as W of V) with Ⱳ's curl at
                   # the small caps' 0.725, the cut between the middle serif
                   # and the right one (all of it); enlarged from that Ⱳ, its
@@ -1039,7 +1048,6 @@ ITALIC_RECIPES = {"₾": ("attach", "space", lari(64, 1435)),
                   # retroflex_didot_italic; ᶖ ᶙ attach to the right end of their
                   # curved foot; ᶕ exits ə's crossing stroke; ᶗ drops from ɔ's left;
                   # all tails use the smooth Didot teardrop polygon (y_bot=-402).
-                  "ᶐ": ("attach", "uni0251", Stroke("uni0251", 875, retroflex_tail_stroke("right", 875, 360, w_stem=92, rx_in=62, ry_in=64, y_bot=-402, hook_depth=255, sx=0.68), across=True, pick=0, frame="x")),
                   "ᶑ": ("attach", "uni0257", Stroke("uni0257", 260, partial(retroflex_didot_italic, y_cut=260, cut_l=-100, cut_r=130), pick=1, frame="x")),
                   "ᶒ": ("attach", "e", Stroke("e", 435, retroflex_tail_stroke("right", 435, 280, w_stem=92, rx_in=72, ry_in=68, y_bot=-402, hook_depth=255, sx=0.68), across=True, pick=0, frame="x")),
                   "ᶓ": ("attach", "uni025B", Stroke("uni025B", 505, retroflex_tail_stroke("right", 505, 280, w_stem=92, rx_in=72, ry_in=68, y_bot=-402, hook_depth=255, sx=0.68), across=True, pick=0, frame="x")),
@@ -1418,6 +1426,15 @@ E_BEFORE_S = {(e, s): -20
 # (docs/claude/spacing.md, "What stays a hand exception"): f, its top
 # hanging over, closer to the letters with a stem
 ITALIC_KERNING = {
+    # ɣ has v's straight arms, not the italic v's round ones it is grouped with: its own
+    # pairs, just inside the references' range (italic_kerning.outside, 2026-12-26)
+    ("uni0263", "public.kern2.c"): -50,
+    ("uni0263", "public.kern2.egrave"): -50,
+    ("uni0263", "public.kern2.a"): -33,
+    ("uni0263", "public.kern2.comma"): -58,
+    ("public.kern1.k", "uni0263"): 31,
+    ("public.kern1.A", "uni0263"): 8,
+    ("public.kern1.Y", "uni0263"): -93,
     # 4 5 (the designer, 2026-12-25, proofs/2026-12/oldstyle-four-five-2026-12-25.pdf): the
     # 4's bar all but touched the 5. No more than 70: from about 100 on a PDF reader takes the
     # gap for a space (14 50, tests/test_text_extraction.py); the rest is in the figures' sides
@@ -1653,7 +1670,7 @@ ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
                        "uni0266.sc": (-38, 0),
                        # Phase 11 retroflex hooks (2026-12-18): restore base
                        # advance widths (and uni0283/uni0257's own offsets)
-                       "uni1D90": (0, -140), "uni1D91": (0, -120),
+                       "uni1D91": (0, -120),
                        "uni1D92": (0, -30), "uni1D93": (0, -75),
                        "uni1D95": (0, -290), "uni1D96": (0, -80),
                        "uni1D98": (-215, -135), "uni1D99": (0, -140),

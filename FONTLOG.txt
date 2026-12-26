@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 Forms for phonetic text: ɣ apart from γ, ɤ with an open loop, the italics' ɑ apart from a
+  - Chosen by the designer on proofs/2026-12/ipa-forms-trial-2026-12-26.pdf (A for ɣ). As built,
+    before and after: proofs/2026-12/ipa-forms-2026-12-26.pdf.
+  - ɣ was the Greek γ in all four styles: now v's arms and serifs, crossing below the baseline
+    into an open loop, as wide and kerned as v. γ itself is unchanged.
+  - ɤ was a small γ, closed at the foot: now two horns crossing into an open loop on the
+    baseline; in the italics the cursive horns they had.
+  - The italics' ɑ was the same drawing as a, apart only in text tagged as IPA: now the
+    Regular's sloped, and ɒ ᶐ and the small caps and superiors from it.
+  - Made again from these: Ɣ Ɤ ˠ 𐞑 and the small caps. Ɣ's serifs stand at V's height (they
+    stood where γ's round horns had, 28 higher); ɣ.sc goes below the baseline as Ɣ does, its
+    loop had closed on the baseline in the bolds. Marks below hang under the loops.
+  - An enlarged letter's loop keeps the style's hairline and stays open (derive.open_loop).
+  - In the italics ɣ has its own pairs: the italic v it is grouped with is round, ɣc ɣè ɣa stood loose.
+  - No longer sorted with γ, ɣ has lost γ's kerning beside Greek letters.
+
 2026-12-26 Tests for what a page shows: spacing by kind, letters that differ, line height, features together
   - Seven test modules; no glyph changes.
     test_spacing_kinds.py: the median pair of each two kinds of character and the word space against the
@@ -9556,6 +9572,7 @@ TODO.md.
 
 From "1.000 release":
 
+- [x] (2026-12-26, see the ChangeLog) **Forms for phonetic text**: `ɣ` apart from Greek `γ`, `ɤ` with an open loop, the italics' `ɑ` apart from `a`, and the letters made from them.
 - [x] (2026-12-26, see the ChangeLog) **Tests still to write**: spacing by kind, letters that must differ, line height with stacked marks, plain text and the build step, features together, heights across the styles, hairlines at 9 pt.
 - [x] (2026-12-25, see the ChangeLog) **Left of the spacing audit**: the bolds' brackets and quotes; Greek beside the italics' slash found to be right.
 - [x] (2026-12-25, see the ChangeLog) **An accented narrow letter after a hook** (`ʃĩ ʃï fɪ̃ fɨ̃`, and `ɗ ʄ ɠ`), in all four styles.

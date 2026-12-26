@@ -3789,3 +3789,66 @@ def open_eight_recipes():
     """Ȣ ȣ in every style, each on that style's own 8 (OU)."""
     return {chr(int(n[3:], 16)): ("attach", OU[n][0], AttachBand(lambda up, n=n: open_eight_measure(up, n)))
             for n in OU}
+
+
+def _meet(p, q):
+    """Where two lines meet, each (a point, another point on it)."""
+    (x0, y0), (x1, y1) = p
+    (x2, y2), (x3, y3) = q
+    a, b = (x1 - x0) / (y1 - y0), (x3 - x2) / (y3 - y2)
+    y = (x2 - x0 + a * y0 - b * y2) / (a - b)
+    return x0 + a * (y - y0), y
+
+
+def _loop(right, left, top, lean, side, foot, back, thick):
+    """An open loop hanging from two strokes that cross: (its outside from
+    the crotch right of the crossing round to the one left of it, its counter).
+
+    right, left, top: the crotches right and left of the crossing and the
+    counter's upper end; lean: dx per unit down of the stroke that comes down
+    to the right, and of the one down to the left; side, foot, back: the
+    outside's extremes right, below and left; thick: the stroke there."""
+    (xr, yr), (xb, yb), (xl, yl) = side, foot, back
+    tr, tb, tl = thick
+    down, up = lean
+
+    def ring(start, end, r, b, l):
+        """From start round r, b, l to end; every extreme a node."""
+        (rx, ry), (bx, by), (lx, ly) = r, b, l
+        h, k = start[1] - ry, end[1] - ly
+        return [((start[0] + down * 0.36 * h, start[1] - 0.36 * h), (rx, ry + 0.36 * h), r),
+                ((rx, ry - 0.56 * (ry - by)), (bx + 0.54 * (rx - bx), by), b),
+                ((bx - 0.54 * (bx - lx), by), (lx, ly - 0.56 * (ly - by)), l),
+                ((lx, ly + 0.36 * k), (end[0] + up * 0.36 * k, end[1] - 0.36 * k), end)]
+
+    counter = ring(top, top, (xr - tr, yr), (xb - 0.12 * (tr - tl), yb + tb), (xl + tl, yl))
+    return ring(right, left, side, foot, back), [top, *counter]
+
+
+def latin_gamma(serifs, thick, thin, width, side, foot, back, strokes, dx=0):
+    """ɣ: v's arms and serifs, crossing below the baseline into an open loop
+    (the designer, 2026-12-26, proofs/2026-12/ipa-forms-trial-2026-12-26.pdf;
+    it was the Greek γ). thick, thin: the left and right edge of each of v's
+    strokes, as (upper end, lower end); dx: from v as saved to v as the recipes
+    meet it, before the cut of the spacing."""
+    (a, b), (c, d) = thick, thin
+    (x0, x1, y0, y1), (x2, x3, y2, y3) = serifs
+
+    def lean(line):
+        (p, q), (r, s) = line
+        return (r - p) / (q - s)
+
+    outside, counter = _loop(_meet(b, d), _meet(a, c), _meet(a, d), (lean(b), lean(c)), side, foot, back, strokes)
+    outline = [(x0, y0), (x0, y1), (x1, y1), (x1, y0), b[0], _meet(b, c), c[0], (x2, y2), (x2, y3), (x3, y3), (x3, y2),
+               d[0], _meet(b, d), *outside, a[0]]
+    return ("attach", "v", ("x", [(-BIG, -BIG, BIG, BIG)], [("poly", outline, (0, 0), (1, 1, dx, 0)),
+                                                            ("clear", counter, (0, 0), (1, 1, dx, 0))], width))
+
+
+def rams_horn(horns, right, left, top, lean, width, side, foot, back, strokes, dx=0):
+    """ɤ: two horns crossing into an open loop on the baseline (as ɣ, 2026-12-26;
+    it was a small γ). horns: the outline from the left crotch over the horns
+    to the right one."""
+    outside, counter = _loop(right, left, top, lean, side, foot, back, strokes)
+    return ("attach", "o", ("x", [(-BIG, -BIG, BIG, BIG)], [("poly", [left, *horns, right, *outside], (0, 0), (1, 1, dx, 0)),
+                                                            ("clear", counter, (0, 0), (1, 1, dx, 0))], width))

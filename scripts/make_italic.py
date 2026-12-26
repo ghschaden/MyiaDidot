@@ -1006,6 +1006,8 @@ def enlarged(font, up, ch, op, source, band, name):
     if w:
         construction_log.step("thicken", w)
         reweight(up, name, w)
+        if ch in derive.OPEN_LOOPS:
+            derive.open_loop(up[name], derive.strokes(up, band[1])[2])
     # derive.enlarge copies dst_ref's anchors (o.sc lacks Cedilla); if source
     # has Cedilla (C -> c.sc), place it at the enlarged glyph's Bottom anchor
     if (source in up and any(a.name == "Cedilla" for a in up[source].anchors)

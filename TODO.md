@@ -6,7 +6,6 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
-- [ ] **Forms for phonetic text** (the designer, 2026-12-26), from the trial `proofs/2026-12/ipa-forms-trial-2026-12-26.pdf`: `ɣ` apart from Greek `γ` in all four styles (A, `v` with a loop, or B, the horns with a loop), `ɤ` with an open loop, the italics' `ɑ` apart from `a`. Once chosen: clean nodes in the Regular and the Italic, the bolds from them; then `Ɣ Ɤ`, the small caps, the superiors and `ᶐ`, which are made from these; `OPEN` in `tests/test_letters_differ.py` emptied.
 - [ ] **Found by the tests of 2026-12-26**: the bolds' `÷`, its upper dot some 50 units further from the bar than the lower one (`CANDIDATE` in `tests/test_sign_heights.py`); the kinds spaced outside the references' range (`tests/data/spacing-kinds*.txt`), the Bold Italic's signs beside letters first.
 - [ ] **Spacing the tests do not see**, before 0.95: `test_latin_pairs` judges only pairs that are kerned (`{ɬ` stood tight unseen until it had a kern): the common pairs without a kern too. (Whole kinds: `tests/test_spacing_kinds.py`.)
 - [ ] **By hand, with 0.95**: print at the sizes the README names, text at 10–12 pt and footnotes at 9 pt (8 pt is warned against there: no test); the trial book set again with the new build.

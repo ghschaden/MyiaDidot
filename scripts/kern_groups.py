@@ -112,7 +112,7 @@ ALIKE = {
     "uni029D": (None, "j"),  # ʝ
     "uni01E4": (None, "G"),  # Ǥ
     "uni01E5": (None, "g"),  # ǥ
-    "uni0263": (None, "gamma"),  # ɣ
+    "uni0263": ("v", "v"),  # ɣ (2026-12-26: v's arms; it was the Greek γ)
     "uni019C": ("U", "U"),  # Ɯ
     "uni026F": (None, "u"),  # ɯ
     "uni1D6B": ("e", "u"),  # ᵫ (2026-12-20)

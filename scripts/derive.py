@@ -64,8 +64,10 @@ from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import construction_log
+import marks_below
 from data_regular import (
     BIG,
+    DRAWN_WHOLE,
     ENLARGE_LIKE,
     F_HOOK,  # noqa: F401  (read as derive.F_HOOK elsewhere)
     F_TOP,  # noqa: F401  (read as derive.F_TOP elsewhere)
@@ -73,10 +75,12 @@ from data_regular import (
     J_TAIL,  # noqa: F401  (read as derive.J_TAIL elsewhere)
     LOWER_SIDES,
     NARROW,
+    OPEN_LOOPS,
     RECIPES,
     ROUND_SMOOTHLY,
     SHEKEL_ARCH,  # noqa: F401  (re-exported)
     SMOOTH_CURVES,
+    SOURCE_LOOPS,  # noqa: F401  (read by make_bold.py; derive re-exports every data name)
     SPACING,
     lari,  # noqa: F401  (derive re-exports every data name)
 )
@@ -853,6 +857,44 @@ def strokes(font, name):
     s = stems_at(font, name, (b[1] + b[3]) / 2)[0]
     top = vertical_runs(font, name, (b[0] + b[2]) / 2)[-1]
     return b, s[1] - s[0], top[1] - top[0]
+
+
+def open_loop(glyph, hair=None, shape=None, share=0.42, slant=0):
+    """The loop at the foot of a letter made from ɣ or ɤ drawn as the style
+    draws loops: enlarging thins every stroke by one amount, so the hairline
+    side was lost in Ɤ, and the heavy one closed the counter of ɣ.sc to a slit.
+    The counter's left side and foot stand hair inside the outline (None: as
+    they are), its width at least share of the loop's; shape: a glyph whose
+    counter is taken instead, set in the same place. slant: the letter's, the
+    measures taken upright."""
+    def tall(c):
+        ys = [p.y for p in c.points if p.type]
+        return max(ys) - min(ys)
+
+    def box(points):
+        xs, ys = [p.x - slant * p.y for p in points], [p.y for p in points]
+        return min(xs), min(ys), max(xs), max(ys)
+
+    if len(glyph.contours) != 2 or (shape is not None and len(shape.contours) != 2):
+        return False
+    counter, outline = sorted(glyph.contours, key=tall)
+    x0, y0, x1, top = box([p for p in counter.points if p.type])
+    loop = [p for p in outline.points if p.type and p.y < top]
+    if len(loop) < 3:
+        return False
+    left, foot, right, _ = box(loop)
+    new0 = left + (x0 - left if hair is None else hair)
+    new1 = max(x1, new0 + share * (right - left))
+    newy = foot + (y0 - foot if hair is None else hair)
+    model = counter if shape is None else min(shape.contours, key=tall)
+    points = [(p.x - slant * p.y, p.y, p.type, p.smooth) for p in model.points]
+    m0, n0, m1, n1 = box([p for p in model.points if p.type])
+    counter.points.clear()
+    for x, y, kind, smooth in points:
+        y = round(newy + (y - n0) * (top - newy) / (n1 - n0))
+        x = new0 + (x - m0) * (new1 - new0) / (m1 - m0)
+        counter.points.append(ufoLib2.objects.Point(round(x + slant * y), y, kind, smooth))
+    return True
 
 
 def straight_stem(font, name):
@@ -3160,6 +3202,8 @@ def build(font, ch, op, source, band, name=None):
         else:
             g.width = max(w, round(out.bounds[2] + w - ink_bounds(font, source)[2]))
         anchors = [(a.name, a.x, a.y) for a in src.anchors]
+        if ch in DRAWN_WHOLE:  # the source's anchors, at this width
+            anchors = [(n, round(x * g.width / w), y) for n, x, y in anchors]
         if ch in NARROW:
             factor, above = NARROW[ch]
             x0 = stems_at(font, source, band_middle(font, _band))[-1][0]
@@ -3202,6 +3246,13 @@ def build(font, ch, op, source, band, name=None):
         for a in ref.anchors:
             g.appendAnchor({"name": a.name, "x": round(a.x * g.width / ref.width),
                             "y": a.y + (rise if a.y > 0 else 0)})
+        if ch in OPEN_LOOPS:
+            open_loop(g, strokes(font, dst_ref)[2])
+            # marks below hang under a loop that goes below the baseline
+            x0, y0, x1, _ = ink_bounds(font, g.name)
+            for a in g.anchors:
+                if a.name in marks_below.RAISE and y0 < marks_below.TAIL:
+                    a.x, a.y = round((x0 + x1) / 2), round(y0) + marks_below.RAISE[a.name]
     else:
         raise ValueError(op)
     if ch in SMOOTH_CURVES:

@@ -169,8 +169,6 @@ uni0183 kink 2                   # designed (judged with its family, FONTLOG 202
 uni018C extreme 1                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 362,1337 19 units past (the beak's curve (б.sc's))
 uni018D stroke 1                 # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): lc 172 against 261 (0.66, lighter) (δ turned, as its base)
 uni0193 smooth 1                 # designed T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 1153,1415 2.2 degrees
-uni0194 smooth 1                 # designed reviewed 2026-12-08 by the designer, as the Regular draws it: contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 1298,1425 2.4 degrees
-uni0194 stroke 1                 # designed reviewed 2026-12-07 by the designer, fine as it is (stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 191 against 306 (0.63, lighter)
 uni0196 kink 1                   # designed 2026-11-08 approved local drawing; fewer existing findings: 688,244 4.1 degrees
 uni0196 smooth 1                 # designed 2026-11-08 approved local drawing; fewer existing findings: 498,1299 2.5 degrees
 uni0196 stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 242 against 306 (0.79, lighter)
@@ -236,9 +234,9 @@ uni025D wobble 1                 # designed reviewed 2026-12-15 by the designer,
 uni0260 zone 1                   # designed (judged with its family, FONTLOG 2026-12-08) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: top -25 from 1496
 uni0262 step 1                   # designed reviewed 2026-12-07 by the designer, fine as it is: 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: 706,301 62 units aside
 uni0262 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-08) 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: 2 against 0: 792,839 95 degrees; 821,41 94 degrees
-uni0263.sc kink 3                # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 70,942 5.1 degrees; 820,893 4.4 degrees; 553,0 2.0 degrees
-uni0264.sc kink 1                # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 565,-20 1.6 degrees
-uni0264.sc smooth 1              # designed (judged with its family, FONTLOG 2026-12-08) joins the rounding to whole units broke kept smooth (make_bold.round_smoothly); bracket ends run on along their strokes: 943,1002 2.4 degrees
+uni0264 base 1                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 0% of o kept (attach)
+uni0264 stroke 1                 # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): lc 184 against 261 (0.70, lighter)
+uni0264.sc stroke 1              # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): sc 195 against 273 (0.72, lighter)
 uni0269.sc smooth 1              # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 554,177 2.0 degrees
 uni0269.sc stroke 1              # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 227 against 273 (0.83, lighter)
 uni026F.sc wobble 1              # designed (judged with its family, FONTLOG 2026-12-08) contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 1 against 0: 844,123 5 degrees
@@ -306,6 +304,7 @@ uni02C8 width 1                  # designed (judged with its family, FONTLOG 202
 uni02CC width 1                  # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.34 of the Regular's, usually 1.09
 uni02D0 width 1                  # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.26 of the Regular's, usually 1.09
 uni02D1 width 1                  # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.26 of the Regular's, usually 1.09
+uni02E0 step 2                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 349,1105 54 units aside; 101,1105 70 units aside
 uni02E1 width 1                  # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.29 of the Regular's, usually 1.09
 uni02E2 width 1                  # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1.2
 uni0359 kink 4                   # designed 2026-12-08 approved (the designer); 2026-10-16 known at the start (quality checks added): -510,-244 5.2 degrees; -370,-244 5.2 degrees; -370,-420 5.2 degrees; -510,-420 5.2 degrees

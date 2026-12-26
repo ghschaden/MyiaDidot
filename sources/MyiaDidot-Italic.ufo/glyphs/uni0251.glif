@@ -1,31 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni0251" format="2">
 	<unicode hex="0251"/>
-	<advance width="1079"/>
+	<advance width="1061"/>
 	<outline>
-		<component base="a"/>
+		<contour>
+			<point x="80" y="442" type="curve" smooth="yes"/>
+			<point x="133" y="637"/>
+			<point x="238" y="778"/>
+			<point x="366" y="850" type="curve" smooth="yes"/>
+			<point x="428" y="885"/>
+			<point x="489" y="900"/>
+			<point x="547" y="900" type="curve" smooth="yes"/>
+			<point x="672" y="900"/>
+			<point x="738" y="820"/>
+			<point x="766" y="720" type="curve"/>
+			<point x="779" y="722" type="line"/>
+			<point x="823" y="884" type="line"/>
+			<point x="987" y="884" type="line"/>
+			<point x="760" y="48" type="line"/>
+			<point x="902" y="48" type="line"/>
+			<point x="889" y="0" type="line"/>
+			<point x="583" y="0" type="line"/>
+			<point x="627" y="162" type="line"/>
+			<point x="614" y="164" type="line"/>
+			<point x="532" y="64"/>
+			<point x="424" y="-16"/>
+			<point x="299" y="-16" type="curve" smooth="yes"/>
+			<point x="241" y="-16"/>
+			<point x="187" y="-1"/>
+			<point x="144" y="34" type="curve" smooth="yes"/>
+			<point x="85" y="82"/>
+			<point x="53" y="159"/>
+			<point x="53" y="262" type="curve" smooth="yes"/>
+			<point x="53" y="316"/>
+			<point x="62" y="376"/>
+		</contour>
+		<contour>
+			<point x="251" y="442" type="curve" smooth="yes"/>
+			<point x="230" y="366"/>
+			<point x="218" y="295"/>
+			<point x="218" y="234" type="curve" smooth="yes"/>
+			<point x="218" y="120"/>
+			<point x="260" y="44"/>
+			<point x="366" y="44" type="curve" smooth="yes"/>
+			<point x="478" y="44"/>
+			<point x="637" y="198"/>
+			<point x="703" y="442" type="curve" smooth="yes"/>
+			<point x="720" y="505"/>
+			<point x="728" y="562"/>
+			<point x="728" y="612" type="curve" smooth="yes"/>
+			<point x="728" y="755"/>
+			<point x="665" y="840"/>
+			<point x="582" y="840" type="curve" smooth="yes"/>
+			<point x="420" y="840"/>
+			<point x="310" y="660"/>
+		</contour>
 	</outline>
-	<anchor name="DotBelow" x="444" y="-20"/>
-	<anchor name="Bottom" x="448" y="0"/>
+	<anchor name="Dotaccent" x="663" y="1020"/>
 	<anchor name="Grave" x="652" y="980"/>
 	<anchor name="Acute" x="652" y="980"/>
-	<anchor name="Dotaccent" x="663" y="1020"/>
 	<anchor name="Top" x="658" y="1000"/>
+	<anchor name="DotBelow" x="419" y="-20"/>
+	<anchor name="Bottom" x="425" y="0"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-01</string>
+				<string>2026-12-26</string>
 				<key>glyph</key>
-				<string>ce71bf684bfd</string>
+				<string>38d5c34e3b3b</string>
 				<key>review</key>
-				<string>proofs/2026-12/reweight-followers-2026-12-01.pdf</string>
+				<string>proofs/2026-12/ipa-forms-2026-12-26.pdf</string>
 			</dict>
-			<key>org.myiadidot.draft</key>
-			<true/>
 			<key>org.myiadidot.italicSource</key>
-			<string>derived</string>
+			<string>sloped roman</string>
 		</dict>
 	</lib>
 </glyph>

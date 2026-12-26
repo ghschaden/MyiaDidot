@@ -58,7 +58,7 @@ GSUB liga type4 x1: longs longs_longs
 GSUB liga type4 x1: f ff
 GSUB dlig type4 x1: Q T c s ...
 GSUB dlig type4 x1: f ff
-GSUB calt type6 x31: f
+GSUB calt type6 x32: f
 GSUB - type1 x1: f ff
 GSUB calt type6 x1: f ff
 GSUB - type1 x1: f ff
@@ -337,7 +337,7 @@ GPOS - type1 x1: uni02A7
 GPOS - type1 x1: uni02A7
 GPOS - type1 x1: uni02A7
 GPOS - type1 x1: uni02A7
-GPOS kern type2 x2: parenleft hyphen slash B ...
+GPOS kern type2 x2: parenleft hyphen slash A ...
 GPOS kern type2 x2: parenleft hyphen two five ...
 GPOS cpsp type1 x1: A B C D ...
 GPOS mark type4 x1: acutecomb

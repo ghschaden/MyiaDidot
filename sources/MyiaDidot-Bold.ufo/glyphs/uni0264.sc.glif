@@ -1,56 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni0264.sc" format="2">
-	<advance width="974"/>
+	<advance width="970"/>
 	<outline>
 		<contour>
-			<point x="70" y="948" type="curve" smooth="yes"/>
-			<point x="69" y="1025"/>
-			<point x="166" y="1083"/>
-			<point x="266" y="1083" type="curve" smooth="yes"/>
-			<point x="469" y="1082"/>
-			<point x="519" y="898"/>
-			<point x="564" y="719" type="curve"/>
-			<point x="613" y="887"/>
-			<point x="673" y="1082"/>
+			<point x="477" y="481" type="curve"/>
+			<point x="458" y="647"/>
+			<point x="441" y="719"/>
+			<point x="365" y="829" type="curve" smooth="yes"/>
+			<point x="324" y="889"/>
+			<point x="311" y="913"/>
+			<point x="262" y="913" type="curve" smooth="yes"/>
+			<point x="260" y="913"/>
+			<point x="244" y="906"/>
+			<point x="203" y="869" type="curve"/>
+			<point x="103" y="894"/>
+			<point x="70" y="899"/>
+			<point x="70" y="956" type="curve" smooth="yes"/>
+			<point x="70" y="1023"/>
+			<point x="163" y="1083"/>
+			<point x="267" y="1083" type="curve" smooth="yes"/>
+			<point x="468" y="1083"/>
+			<point x="513" y="930"/>
+			<point x="564" y="741" type="curve"/>
+			<point x="619" y="925"/>
+			<point x="672" y="1083"/>
 			<point x="799" y="1083" type="curve" smooth="yes"/>
-			<point x="853" y="1083"/>
-			<point x="941" y="1050"/>
-			<point x="943" y="1002" type="curve" smooth="yes"/>
-			<point x="943" y="951"/>
-			<point x="882" y="922"/>
-			<point x="838" y="898" type="curve" smooth="yes"/>
-			<point x="786" y="869"/>
-			<point x="666" y="728"/>
-			<point x="640" y="500" type="curve"/>
-			<point x="649" y="434"/>
-			<point x="678" y="364"/>
-			<point x="689" y="300" type="curve" smooth="yes"/>
-			<point x="703" y="219"/>
-			<point x="717" y="149"/>
-			<point x="717" y="105" type="curve" smooth="yes"/>
-			<point x="717" y="52"/>
-			<point x="674" y="-17"/>
-			<point x="565" y="-20" type="curve"/>
-			<point x="455" y="-20"/>
-			<point x="406" y="48"/>
-			<point x="406" y="102" type="curve" smooth="yes"/>
-			<point x="407" y="150"/>
-			<point x="419" y="215"/>
-			<point x="432" y="288" type="curve" smooth="yes"/>
-			<point x="445" y="359"/>
-			<point x="476" y="434"/>
-			<point x="482" y="506" type="curve"/>
-			<point x="464" y="645"/>
-			<point x="442" y="719"/>
-			<point x="367" y="826" type="curve" smooth="yes"/>
-			<point x="326" y="887"/>
-			<point x="311" y="909"/>
-			<point x="263" y="910" type="curve"/>
-			<point x="260" y="910"/>
-			<point x="246" y="908"/>
-			<point x="210" y="864" type="curve"/>
-			<point x="98" y="905"/>
-			<point x="70" y="900"/>
+			<point x="878" y="1083"/>
+			<point x="943" y="1043"/>
+			<point x="943" y="1004" type="curve" smooth="yes"/>
+			<point x="943" y="957"/>
+			<point x="888" y="926"/>
+			<point x="838" y="900" type="curve" smooth="yes"/>
+			<point x="786" y="873"/>
+			<point x="672" y="734"/>
+			<point x="646" y="481" type="curve"/>
+			<point x="670" y="374"/>
+			<point x="765" y="286"/>
+			<point x="765" y="182" type="curve" smooth="yes"/>
+			<point x="765" y="70"/>
+			<point x="649" y="-20"/>
+			<point x="563" y="-20" type="curve" smooth="yes"/>
+			<point x="470" y="-20"/>
+			<point x="390" y="70"/>
+			<point x="390" y="182" type="curve" smooth="yes"/>
+			<point x="390" y="287"/>
+			<point x="454" y="373"/>
+		</contour>
+		<contour>
+			<point x="550" y="385" type="curve"/>
+			<point x="535" y="302"/>
+			<point x="434" y="261"/>
+			<point x="434" y="184" type="curve" smooth="yes"/>
+			<point x="434" y="97"/>
+			<point x="485" y="30"/>
+			<point x="545" y="30" type="curve" smooth="yes"/>
+			<point x="585" y="30"/>
+			<point x="585" y="98"/>
+			<point x="585" y="184" type="curve" smooth="yes"/>
+			<point x="585" y="260"/>
+			<point x="566" y="299"/>
 		</contour>
 	</outline>
 	<anchor name="Top" x="502" y="1156"/>
@@ -66,14 +74,12 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-03</string>
+				<string>2026-12-26</string>
 				<key>glyph</key>
-				<string>98c6d99249d7</string>
+				<string>dcc44fdeb4ed</string>
 				<key>review</key>
-				<string>proofs/2026-12/cross-cleanup-2026-12-03.pdf</string>
+				<string>proofs/2026-12/ipa-forms-2026-12-26.pdf</string>
 			</dict>
-			<key>org.myiadidot.derived</key>
-			<true/>
 		</dict>
 	</lib>
 </glyph>

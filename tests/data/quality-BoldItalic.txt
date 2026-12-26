@@ -133,6 +133,7 @@ u10783 kink 1                    # candidate Phase 11 cap modifiers, extIPA, tur
 u10783 wobble 1                  # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 1 against 0: 551,1040 4 degrees
 u1078B kink 1                    # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 681,536 5.6 degrees
 u1078C kink 1                    # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 635,1224 4.1 degrees
+u10791 wobble 1                  # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 2 against 0: 397,785 5 degrees; 398,767 5 degrees
 u10792 step 1                    # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 549,637 52 units aside
 u10793 kink 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 503,802 4.5 degrees; 413,1028 6.0 degrees
 u10794 base 1                    # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 29% of u10792 kept (attach)
@@ -202,9 +203,6 @@ uni0187 wobble 1                 # designed G C2 and unified 14.9 deg beak/arm s
 uni0188 slant 1                  # designed 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 25.0 degrees, not 15.2
 uni018C smooth 1                 # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 291,103 2.7 degrees (the italic d's own)
 uni018D zone 1                   # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): top +9 from 884 (the figure 5's overshoot)
-uni0194 slant 1                  # designed 2026-11-12: Italic Greek and Cyrillic lowercase redrawn onto clean nodes (redraw.md), accepted by the designer on proofs/2026-11/bold-italic-cyrillic-followers-2026-11-12.pdf: 12.6 degrees, not 15.2
-uni0194 stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 170 against 307 (0.55, lighter)
-uni0194 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +10 from 1434
 uni0195.sc zone 1                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): top +4 from 1040
 uni0196 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0198 kink 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-12: the hooks of Ƙ Ƴ (version C) and Ʋ (version D), chosen on proofs/2026-11/bold-italic-hook-arms-2026-11-12.pdf: 1283,1111 3.8 degrees
@@ -291,6 +289,7 @@ uni024F zone 1                   # candidate candidate Phase 11 barred and strok
 uni0250 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0250.sc stroke 1              # designed (as its base uni2C6F) 2026-11-05 italic small caps at their capitals' weight (make_italic.as_capitals; Bold Italic rounds' side white, x.sc fillets): reviewed on the sheet: sc 257 against 300 (0.86, lighter)
 uni0250.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) italic small caps derived after the italic small caps, not from the Regular's (make_italic.py); derived checks: stem guard 25, no style test for twin: bottom -5 from 0
+uni0251 zone 1                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): top +16 from 884
 uni0251.sc stroke 1              # designed (judged with its family, FONTLOG 2026-12-10) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 338 against 282 (1.20, darker)
 uni0251.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +5 from 1040
 uni0252 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-15 zone check: the lowercase stands on the baseline, not on x's lowest point (the italics' exit hooks, -23): top +23 from 884
@@ -300,7 +299,11 @@ uni0253.sc smooth 1              # designed 3a batch B (2026-12-15): stems light
 uni025F stroke 1                 # designed (as the Italic's line) 2026-12-04 Bold Italic stale drawn audit (proofs/2026-12/bi-drawn-audit-2026-12-04.pdf): lc 242 against 269 (0.90, lighter)
 uni0260 smooth 6                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-bolds-2026-12-15.pdf): 2026-12-11 Italic & Bold Italic f / f-ligatures upper-stem alignment (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf): 73,-156 2.8 degrees; 611,267 2.3 degrees; 710,601 2.8 degrees; 423,660 2.0 deg
 uni0260 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 5 against 0: 181,-323 7 degrees; 174,-329 3 degrees; 159,-344 48 degrees; 145,-373 4 degrees; 506,-61
-uni0264.sc slant 1               # designed (judged with its family, FONTLOG 2026-12-10) BI small caps gain 0.8 (TODO 3a): 12.5 degrees, not 15.2
+uni0263.sc smooth 3              # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 365,-133 2.8 degrees; 362,-186 3.6 degrees; 550,-110 3.2 degrees
+uni0264 base 1                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 1% of o kept (attach)
+uni0264 stroke 1                 # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): lc 196 against 269 (0.73, lighter)
+uni0264 style 1                  # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): closer to the Regular's uni0264 (0.48) than to o (0.27)
+uni0264.sc stroke 1              # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): sc 217 against 258 (0.84, lighter)
 uni0265 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +23 from 884
 uni0266 kink 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0266 slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 17.6 degrees, not 15.2
@@ -397,6 +400,9 @@ uni02B8 smooth 1                 # designed (judged with its family, FONTLOG 202
 uni02B8 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) the Italic's b-z redrawn, f's hook, followers (2026-11-11): 6 against 0: 300,318 53 degrees; 295,295 3 degrees; 235,708 6 degrees; 332,935 6 degrees; 355,980 38 degrees; 365,1020 6 degrees
 uni02C1 kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 774,1352 3.4 degrees
 uni02C1 smooth 3                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 260,1283 2.1 degrees; 681,1360 2.6 degrees; 533,993 2.0 degrees
+uni02E0 smooth 1                 # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 301,445 7.6 degrees
+uni02E0 step 2                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 534,1122 67 units aside; 291,1122 56 units aside
+uni02E0 wobble 1                 # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 1 against 0: 254,440 3 degrees
 uni02E1 wobble 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 1 against 0: 321,705 23 degrees
 uni02E3 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 462,1068 2.2 degrees
 uni02E4 kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 774,1352 3.4 degrees
@@ -547,6 +553,8 @@ uni1D3F wobble 1                 # candidate Phase 11 cap modifiers, extIPA, tur
 uni1D41 kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 284,853 3.0 degrees
 uni1D42 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 387,1395 3.1 degrees
 uni1D44 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
+uni1D45 step 1                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 678,683 66 units aside
+uni1D45 wobble 1                 # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 1 against 0: 176,803 6 degrees
 uni1D46 wobble 1                 # candidate Phase 11 phonetic ext singles: 1 against 0: 340,805 7 degrees
 uni1D48 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a
 uni1D49 smooth 1                 # candidate ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 346,72
@@ -584,7 +592,7 @@ uni1D8C slant 1                  # candidate phase 11 palatal hooks (2026-12-18)
 uni1D8E stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 156 against 269 (0.58, lighter)
 uni1D8E.sc slant 1               # candidate phase 11 palatal hooks + U+A7C6 (2026-12-18): 19.0 degrees, not 15.2
 uni1D8F zone 1                   # candidate baseline: top +16 from 884
-uni1D90 smooth 1                 # candidate baseline: 1041,-265 2.5 degrees
+uni1D90 zone 1                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): top +16 from 884
 uni1D92 smooth 2                 # candidate ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 410,40
 uni1D93 smooth 1                 # candidate baseline: 460,47 2.5 degrees
 uni1D94 smooth 1                 # candidate baseline: 216,-268 2.5 degrees
@@ -601,6 +609,7 @@ uni1D9A slant 1                  # candidate baseline: 17.3 degrees, not 15.2
 uni1D9A smooth 1                 # candidate baseline: 209,-736 2.5 degrees
 uni1D9A stroke 1                 # candidate baseline: lc 88 against 269 (0.33, lighter)
 uni1D9A zone 1                   # candidate baseline: top +10 from 884
+uni1D9B step 1                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 318,1122 66 units aside
 uni1DA0 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
 uni1DA1 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 526,989 2.0 degrees
 uni1DA2 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a

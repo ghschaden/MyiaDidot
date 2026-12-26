@@ -30,6 +30,7 @@ from recipe_bands import (
     hwair_recipes,
     last_b_recipes,
     latin_ext_g_recipes,
+    latin_gamma,
     mark_recipes,
     modifier_tone_geometric,
     modifier_tone_mark_recipes,
@@ -38,6 +39,7 @@ from recipe_bands import (
     palatal_tail,
     palatal_tail_stroke,
     q_tail,
+    rams_horn,
     retroflex_tail,
     retroflex_tail_stroke,
     spacing_mod_geometric,
@@ -317,6 +319,15 @@ def spur_bold_c(l, r, t):
 # used as given, nothing scaled
 GAIN = 0.4
 BOLD_RECIPES = {
+    # ɣ on the Bold's v, ɤ with the Bold's horns, their loops at the Bold's weight (2026-12-26)
+    "ɣ": latin_gamma(((17, 530, 829, 883), (684, 1028, 829, 884)),
+                     (((131, 829), (485, -17)), ((409, 829), (629, 289))), (((833, 829), (629, 289)), ((889, 829), (568, -18))),
+                     1065, (786, -290), (575, -512), (368, -320), (168, 60, 58), dx=12),
+    "ɤ": rams_horn([((390, 547), (374, 607), (312, 697)), ((277, 748), (273, 764), (237, 764)), ((222, 764), (210, 744), (190, 727)),
+                    ((110, 737), (60, 762), (60, 802)), ((60, 862), (151, 919), (241, 919)), ((414, 919), (452, 779), (489, 642)),
+                    ((528, 775), (573, 919), (683, 919)), ((750, 919), (821, 881), (821, 840)), ((821, 804), (762, 776), (726, 755)),
+                    ((686, 732), (588, 617), (568, 415))],
+                   (568, 415), (405, 415), (490, 320), (0.2, -0.2), 918, (690, 162), (495, -16), (312, 162), (150, 54, 54), dx=19),
     # Ƽ (the designer, 2026-12-21: "a big step in the upper vertical stem"): the Regular's
     # construction on the Bold's 5, its flag cleared along the Bold's stroke (right edge
     # 245,820 - 308,1191, 3 clear of it; the Regular's line cut into it), Б's bar (60) from

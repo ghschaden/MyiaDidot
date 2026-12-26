@@ -30,12 +30,14 @@ from recipe_bands import (
     hooked_q,
     hwair_recipes,
     last_b_recipes,
+    latin_gamma,
     mark_recipes,
     modifier_tone_geometric,
     old_letter_recipes,
     open_eight_pieces,
     palatal_tail,
     q_tail,
+    rams_horn,
     retroflex_tail,
     spacing_mod_geometric,
     swash_cap_recipes,
@@ -104,7 +106,9 @@ RECIPES = [
     ("ɑ", "attach", "d", ("x", [(600, 884, BIG, BIG), (-BIG, 1000, BIG, BIG)], [])),
     # (ɛ drawn by hand 2026-12-06, scripts/regular_open_e_lc.py: on c, as Ɛ
     # on C; an alias of ε kept ε's horizontal stress)
-    ("ɣ", "alias", "gamma", None),
+    ("ɣ", *latin_gamma(((28, 464, 836, 884), (650, 932, 836, 884)),
+                       (((145, 836), (477, -18)), ((322, 836), (559, 226))), (((779, 836), (559, 226)), ((830, 836), (521, -18))),
+                       980, (676, -262), (506, -500), (348, -290), (110, 48, 48), dx=12)),
     # ɸ: not the open Greek φ of this font, but o with a stem through it
     # (as in Charis): the top serif of l, the foot of q's descender
     # 2026-12-08: the serifs the same on both sides of the stem: l's top flag
@@ -430,7 +434,7 @@ RECIPES = [
     ("ɠ", "hook", "ɡ", ("x", "up-right", "last", 800, 0, 200)),
     ("Ʊ", "turn", "Omega", "c"),
     ("ʊ", "enlarge", "Ʊ", ("O", "o")),
-    ("Ɣ", "enlarge", "ɣ", ("o", "O", -500, 1434, {"top": 1462})),  # the loop below the baseline, as in Charis
+    ("Ɣ", "enlarge", "ɣ", ("o", "O", -500, 1434, {"top": 1434})),  # the loop below the baseline, as in Charis
     ("ɰ", "twin", "u", (600, "uni0265")),  # u and ɥ: the last stem descends
     # modifier letters: the letters at the size of the superior figures
     ("ʰ", "superior", "h", None),
@@ -438,7 +442,7 @@ RECIPES = [
     ("ʷ", "superior", "w", None),
     ("ʸ", "superior", "y", None),
     ("ˡ", "superior", "l", None),
-    ("ˠ", "superior", "gamma", None),
+    ("ˠ", "superior", "ɣ", None),
     ("ᵃ", "superior", "a", None),
     ("ᵉ", "superior", "e", None),
     ("ᵒ", "superior", "o", None),
@@ -700,7 +704,11 @@ RECIPES = [
                            ("rect", (348, 852, 373, 900), (0, 0), (1, 1, 0, 0)),
                            ("rect", (348, -16, 361, 32), (0, 0), (1, 1, 0, 0))])),
     ("Ꞵ", "descend", "B", ("c", "p", "first")),
-    ("ɤ", "enlarge", "gamma", ("o", "o", -16, 900)),
+    ("ɤ", *rams_horn([((375, 550), (359, 609), (298, 702)), ((266, 752), (254, 771), (203, 771)), ((190, 771), (174, 758), (148, 734)),
+                      ((103, 746), (76, 768), (76, 810)), ((76, 868), (135, 919), (207, 919)), ((335, 919), (406, 787), (445, 636)),
+                      ((484, 775), (542, 919), (632, 919)), ((684, 919), (721, 885), (721, 850)), ((721, 810), (688, 781), (652, 761)),
+                      ((601, 733), (515, 626), (495, 410))],
+                     (495, 410), (390, 410), (443, 322), (0.2, -0.2), 837, (592, 158), (444, -16), (296, 158), (98, 46, 46), dx=20)),
     ("Ɤ", "enlarge", "ɤ", ("o", "O")),
     # spacing modifiers made of existing glyphs
     # ˮ: the two as near as before ʼ took more room (respace.sidebearings 50, 90)
@@ -967,7 +975,9 @@ RECIPES = [
     ("ʒ.sc", "enlarge", "Ʒ", ("O", "o.sc")),
     ("ƹ.sc", "mirror", "ʒ.sc", None),
     ("ʊ.sc", "enlarge", "Ʊ", ("O", "o.sc")),
-    ("ɣ.sc", "enlarge", "ɣ", ("o", "o.sc", 0, 1062)),
+    # a small Ɣ, its loop below the baseline as the capital's (as the italics' since 2026-12):
+    # the whole letter on the baseline closed the loop in the bolds (2026-12-26)
+    ("ɣ.sc", "enlarge", "Ɣ", ("O", "o.sc", -363, 1040, {"top": 1040})),
     # small caps of hand-placed hooks: the capital at small-cap size
     ("ʋ.sc", "enlarge", "Ʋ", ("O", "o.sc")),
     ("ⱳ.sc", "enlarge", "Ⱳ", ("O", "o.sc")),
@@ -1444,6 +1454,12 @@ ROUND_SMOOTHLY = {"₾", "ᵜ", "ʳ", "ʴ", "ʵ", "ᵟ", "ᵠ", "ᵡ", "ᶾ", "�
                   "ʾ", "ʿ", "˒", "˓", "ꜝ", "ꜞ", "ꜟ",
                   "ɀ",  # its ball's short handles in the italics (5 degrees off rounded, 2026-12-22)
                   "Ȣ", "ȣ", "ᴽ"}  # Ȣ ȣ ᴽ: the 8 stretched, the line into the ball 15 units (2.2 degrees off rounded)
+# drawn whole, nothing of their source kept but its anchors, scaled to their width
+DRAWN_WHOLE = {"ɣ", "ɤ"}
+# the letters enlarged with an open loop at the foot (derive.open_loop)
+OPEN_LOOPS = {"Ɣ", "Ɤ", "ɣ.sc", "ɤ.sc"}
+# and those whose counter the bolds' weighting flattened, drawn after their source's (make_bold)
+SOURCE_LOOPS = ("uni0263.sc", "uni02E0", "u10791")
 # an enlarged letter with a part beyond its body (ʛ's curl over ɢ's top):
 # scaled into the fit band as the plain letter would be, not by its own ink
 ENLARGE_LIKE = {"ʛ": "g.sc"}

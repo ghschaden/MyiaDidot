@@ -12,6 +12,8 @@
 			<string>mirror: not exactly its base so moved</string>
 			<key>uni0242</key>
 			<string>glottal: emboldened whole, made again from the Bold it misses (ɂ: the Italic's ʔ made small, kept whole as ʔ (its band's stem, 164, is the Italic's))</string>
+			<key>uni0264</key>
+			<string>attach: emboldened whole, made again from the Bold it misses (ɤ: the Italic's looped one emboldened whole: its recipe's numbers are the Italic's weight)</string>
 			<key>uni027F</key>
 			<string>attach: emboldened whole, made again from the Bold it strays</string>
 			<key>uni0294</key>
@@ -20,6 +22,8 @@
 			<string>attach: emboldened whole, made again from the Bold it strays</string>
 			<key>uni044E.loclBGR</key>
 			<string>attach: emboldened whole, made again from the Bold it misses (Bulgarian ю: a spur of ю's entry stroke left under the cut)</string>
+			<key>uni1D90</key>
+			<string>attach: emboldened whole, made again from the Bold it misses (ᶐ: the Italic's (the Regular's sloped) as it is: on its recipe the tail stood off the stem)</string>
 		</dict>
 		<key>org.myiadidot.italicMadeWith</key>
 		<dict>
@@ -3003,6 +3007,8 @@
 			<key>exclamdown uni0246</key>
 			<string>added</string>
 			<key>exclamdown uni025F</key>
+			<string>added</string>
+			<key>exclamdown uni0264</key>
 			<string>added</string>
 			<key>exclamdown uni026C</key>
 			<string>added</string>
@@ -9836,6 +9842,10 @@
 			<string>added</string>
 			<key>quotedblleft uni0257.sc</key>
 			<string>added</string>
+			<key>quotedblleft uni0263</key>
+			<string>added</string>
+			<key>quotedblleft uni0264</key>
+			<string>added</string>
 			<key>quotedblleft uni0265.sc</key>
 			<string>added</string>
 			<key>quotedblleft uni0266.sc</key>
@@ -10094,6 +10104,8 @@
 			<string>added</string>
 			<key>quoteleft uni0257.sc</key>
 			<string>added</string>
+			<key>quoteleft uni0264</key>
+			<string>added</string>
 			<key>quoteleft uni026C</key>
 			<string>added</string>
 			<key>quoteleft uni028A.sc</key>
@@ -10265,6 +10277,8 @@
 			<key>quoteleft ycircumflex.sc</key>
 			<string>added</string>
 			<key>quoteleft ydieresis.sc</key>
+			<string>added</string>
+			<key>r uni0264</key>
 			<string>added</string>
 			<key>r uni026C</key>
 			<string>added</string>
@@ -10817,12 +10831,6 @@
 			<key>uni0193 uni2C68</key>
 			<string>added</string>
 			<key>uni0193 uni2C6A</key>
-			<string>added</string>
-			<key>uni0194 hbar</key>
-			<string>added</string>
-			<key>uni0194 uni0180</key>
-			<string>added</string>
-			<key>uni0194 uni1D6C</key>
 			<string>added</string>
 			<key>uni0197 b</key>
 			<string>added</string>
@@ -12918,7 +12926,7 @@
 			<string>added</string>
 			<key>uni0250 uni0282</key>
 			<string>added</string>
-			<key>uni0251 uni026B</key>
+			<key>uni0252 uni0282</key>
 			<string>added</string>
 			<key>uni0253 uni0282</key>
 			<string>added</string>
@@ -13018,11 +13026,15 @@
 			<string>added</string>
 			<key>uni0259 uni0282</key>
 			<string>added</string>
+			<key>uni025A uni0264</key>
+			<string>added</string>
 			<key>uni025A uni026B</key>
 			<string>added</string>
 			<key>uni025A uni0282</key>
 			<string>added</string>
 			<key>uni025B uni0282</key>
+			<string>added</string>
+			<key>uni025D uni0264</key>
 			<string>added</string>
 			<key>uni025D uni0282</key>
 			<string>added</string>
@@ -13098,6 +13110,8 @@
 			<string>added</string>
 			<key>uni0260 uni0253</key>
 			<string>added</string>
+			<key>uni0260 uni0264</key>
+			<string>added</string>
 			<key>uni0260 uni0266</key>
 			<string>added</string>
 			<key>uni0260 uni0267</key>
@@ -13142,13 +13156,9 @@
 			<string>added</string>
 			<key>uni0260 zerosuperior</key>
 			<string>added</string>
+			<key>uni0263 uni0264</key>
+			<string>added</string>
 			<key>uni0263 uni026C</key>
-			<string>added</string>
-			<key>uni0263 uni0282</key>
-			<string>added</string>
-			<key>uni0264 uni026C</key>
-			<string>added</string>
-			<key>uni0264 uni0282</key>
 			<string>added</string>
 			<key>uni0265 f</key>
 			<string>added</string>
@@ -13262,6 +13272,8 @@
 			<string>added</string>
 			<key>uni0273 uni029D</key>
 			<string>added</string>
+			<key>uni0274 uni0264</key>
+			<string>added</string>
 			<key>uni0274 uni026C</key>
 			<string>added</string>
 			<key>uni0275 uni026B</key>
@@ -13322,6 +13334,8 @@
 			<string>added</string>
 			<key>uni027B uni02A7</key>
 			<string>added</string>
+			<key>uni027C uni0264</key>
+			<string>added</string>
 			<key>uni027C uni026C</key>
 			<string>added</string>
 			<key>uni027C uni0282</key>
@@ -13335,6 +13349,8 @@
 			<key>uni027D j</key>
 			<string>added</string>
 			<key>uni027D uni025F</key>
+			<string>added</string>
+			<key>uni027D uni0264</key>
 			<string>added</string>
 			<key>uni027D uni026C</key>
 			<string>added</string>
@@ -13355,6 +13371,8 @@
 			<key>uni027D uni02A7</key>
 			<string>added</string>
 			<key>uni027D uni02A8</key>
+			<string>added</string>
+			<key>uni027E uni0264</key>
 			<string>added</string>
 			<key>uni027E uni026C</key>
 			<string>added</string>
@@ -13381,6 +13399,8 @@
 			<key>uni027F uni0284</key>
 			<string>added</string>
 			<key>uni027F uni029D</key>
+			<string>added</string>
+			<key>uni0281 uni0264</key>
 			<string>added</string>
 			<key>uni0281 uni026C</key>
 			<string>added</string>
@@ -13572,6 +13592,8 @@
 			<string>added</string>
 			<key>uni0289 uni026B</key>
 			<string>added</string>
+			<key>uni028A uni0264</key>
+			<string>added</string>
 			<key>uni028A uni026C</key>
 			<string>added</string>
 			<key>uni028A uni0282</key>
@@ -13724,6 +13746,8 @@
 			<string>added</string>
 			<key>uni029D uni025F</key>
 			<string>added</string>
+			<key>uni029D uni0264</key>
+			<string>added</string>
 			<key>uni029D uni026B</key>
 			<string>added</string>
 			<key>uni029D uni026C</key>
@@ -13872,6 +13896,8 @@
 			<string>added</string>
 			<key>uni02A5 x</key>
 			<string>added</string>
+			<key>uni02A6 uni0264</key>
+			<string>added</string>
 			<key>uni02A6 uni026C</key>
 			<string>added</string>
 			<key>uni02A6 uni0282</key>
@@ -13939,6 +13965,8 @@
 			<key>uni02A8 uni025C</key>
 			<string>added</string>
 			<key>uni02A8 uni025D</key>
+			<string>added</string>
+			<key>uni02A8 uni0264</key>
 			<string>added</string>
 			<key>uni02A8 uni026C</key>
 			<string>added</string>
@@ -14179,6 +14207,8 @@
 			<key>uni1D8F parenright</key>
 			<string>added</string>
 			<key>uni1D8F semicolon</key>
+			<string>added</string>
+			<key>uni1D90 braceright</key>
 			<string>added</string>
 			<key>uni1D90 bracketright</key>
 			<string>added</string>
@@ -17530,6 +17560,8 @@
 			<string>added</string>
 			<key>uni2C6F uni2C6A</key>
 			<string>added</string>
+			<key>uni2C71 uni0264</key>
+			<string>added</string>
 			<key>uni2C71 uni026C</key>
 			<string>added</string>
 			<key>uni2C71 uni0282</key>
@@ -18561,6 +18593,7 @@
 			<string>uni025F DotBelow</string>
 			<string>uni0260 Bottom</string>
 			<string>uni0261 Bottom</string>
+			<string>uni0263 DotBelow</string>
 			<string>uni0270 Bottom</string>
 			<string>uni0270 DotBelow</string>
 			<string>uni027F Bottom</string>
@@ -19712,11 +19745,6 @@
 			<key>uni024F</key>
 			<array>
 				<integer>14</integer>
-				<integer>0</integer>
-			</array>
-			<key>uni0252</key>
-			<array>
-				<integer>8</integer>
 				<integer>0</integer>
 			</array>
 			<key>uni0253</key>

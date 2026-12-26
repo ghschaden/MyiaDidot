@@ -29,7 +29,7 @@ def test_gamma_matches_its_capitals_relative_stroke(referenced_gamma):
 def test_reference_still_finds_an_overweight_gamma(referenced_gamma):
     for contour in referenced_gamma["uni0263.sc"].contours:
         for point in contour.points:
-            point.x *= 2
+            point.x *= 1.5  # (doubled, the Bold Italic's is past what counts as a stroke)
     findings = strokes(referenced_gamma, {"uni0263.sc"})[0]
     assert any(name == "uni0263.sc" and "darker" in detail
                for name, _, _, detail in findings)

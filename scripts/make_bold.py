@@ -145,6 +145,7 @@ from data_italic import (
     SC_LEVEL_GAIN,
 )
 from data_italic import ITALIC_SIDEBEARINGS as SOURCE_SPACING
+from data_regular import SOURCE_LOOPS
 from derive import embolden, embolden_by_weight, embolden_simple, rezone, uncross
 from glyph_lint import fix
 from italic_geometry import XH, shear
@@ -2414,6 +2415,9 @@ def main():
                             skip=set(ITALIC_BOLD_UNJOINED if italic else ()) | set(kept))
     followed += attached_small(regular, font, style)
     followed += rederive(regular, font, style, whole, base_o_strokes=base_o_strokes)
+    for name in SOURCE_LOOPS:
+        if name in font and name in regular:
+            derive.open_loop(font[name], shape=regular[name], slant=style.slant)
     restore(kept, font, spaced=True)
     widen_aliases(font, regular, kept)
     if italic:

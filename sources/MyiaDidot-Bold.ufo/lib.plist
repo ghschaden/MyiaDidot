@@ -4986,6 +4986,8 @@
 			<string>added</string>
 			<key>uni0194 uni019B</key>
 			<string>added</string>
+			<key>uni0194 uni01D0</key>
+			<string>added</string>
 			<key>uni0194 uni0209</key>
 			<string>added</string>
 			<key>uni0195.sc sixsuperior</key>
@@ -6218,8 +6220,6 @@
 			<string>added</string>
 			<key>uni0251 uni028E</key>
 			<string>added</string>
-			<key>uni0255 uni0263</key>
-			<string>added</string>
 			<key>uni0255 uni026C</key>
 			<string>added</string>
 			<key>uni0255 uni0285</key>
@@ -6420,7 +6420,13 @@
 			<string>added</string>
 			<key>uni0263 uni026C</key>
 			<string>added</string>
+			<key>uni0263 uni0272</key>
+			<string>added</string>
 			<key>uni0263 uni027D</key>
+			<string>added</string>
+			<key>uni0263 uni029E</key>
+			<string>added</string>
+			<key>uni0263 y</key>
 			<string>added</string>
 			<key>uni0265 j</key>
 			<string>added</string>
@@ -7233,8 +7239,6 @@
 			<key>uni02A8 uni025C</key>
 			<string>added</string>
 			<key>uni02A8 uni025D</key>
-			<string>added</string>
-			<key>uni02A8 uni0263</key>
 			<string>added</string>
 			<key>uni02A8 uni026C</key>
 			<string>added</string>
@@ -9934,8 +9938,6 @@
 			<string>added</string>
 			<key>uni1F5F zeta</key>
 			<string>added</string>
-			<key>uni1FBC uni0263</key>
-			<string>added</string>
 			<key>uni1FBC uniAB53</key>
 			<string>added</string>
 			<key>uni1FBF Alphatonos</key>
@@ -10612,8 +10614,6 @@
 			<string>added</string>
 			<key>uni2C6E uni2C6A</key>
 			<string>added</string>
-			<key>uni2C71 uni0263</key>
-			<string>added</string>
 			<key>uni2C71 uni026C</key>
 			<string>added</string>
 			<key>uni2C71 uni027F</key>
@@ -11060,8 +11060,6 @@
 			<string>added</string>
 			<key>uniAB53 semicolon</key>
 			<string>added</string>
-			<key>uniAB53 uni0263</key>
-			<string>added</string>
 			<key>uogonek public.kern2.j</key>
 			<string>added</string>
 			<key>uogonek uni01F0</key>
@@ -11151,6 +11149,8 @@
 			<key>y uni0250</key>
 			<string>added</string>
 			<key>y uni0252</key>
+			<string>added</string>
+			<key>y uni0263</key>
 			<string>added</string>
 			<key>y uni0265</key>
 			<string>added</string>
@@ -11659,6 +11659,7 @@
 			<string>uni025F DotBelow</string>
 			<string>uni0260 Bottom</string>
 			<string>uni0261 Bottom</string>
+			<string>uni0263 DotBelow</string>
 			<string>uni0270 Bottom</string>
 			<string>uni0270 DotBelow</string>
 			<string>uni027F Bottom</string>
@@ -12975,6 +12976,11 @@
 			<key>uni0262</key>
 			<array>
 				<integer>20</integer>
+				<integer>0</integer>
+			</array>
+			<key>uni0263</key>
+			<array>
+				<integer>7</integer>
 				<integer>0</integer>
 			</array>
 			<key>uni0265</key>

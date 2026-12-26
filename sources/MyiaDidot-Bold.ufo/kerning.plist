@@ -7593,9 +7593,11 @@
 		<key>uni0194</key>
 		<dict>
 			<key>uni019B</key>
-			<integer>6</integer>
+			<integer>16</integer>
+			<key>uni01D0</key>
+			<integer>2</integer>
 			<key>uni0209</key>
-			<integer>84</integer>
+			<integer>96</integer>
 		</dict>
 		<key>uni0195.sc</key>
 		<dict>
@@ -9013,8 +9015,6 @@
 		</dict>
 		<key>uni0255</key>
 		<dict>
-			<key>uni0263</key>
-			<integer>2</integer>
 			<key>uni026C</key>
 			<integer>14</integer>
 			<key>uni0285</key>
@@ -9229,9 +9229,15 @@
 		<key>uni0263</key>
 		<dict>
 			<key>uni026C</key>
-			<integer>20</integer>
+			<integer>22</integer>
+			<key>uni0272</key>
+			<integer>12</integer>
 			<key>uni027D</key>
-			<integer>2</integer>
+			<integer>26</integer>
+			<key>uni029E</key>
+			<integer>12</integer>
+			<key>y</key>
+			<integer>4</integer>
 		</dict>
 		<key>uni0265</key>
 		<dict>
@@ -9844,7 +9850,7 @@
 			<key>uni0261</key>
 			<integer>192</integer>
 			<key>uni0263</key>
-			<integer>20</integer>
+			<integer>46</integer>
 			<key>uni0265</key>
 			<integer>44</integer>
 			<key>uni0266</key>
@@ -10174,8 +10180,6 @@
 			<integer>8</integer>
 			<key>uni025D</key>
 			<integer>8</integer>
-			<key>uni0263</key>
-			<integer>40</integer>
 			<key>uni026C</key>
 			<integer>52</integer>
 			<key>uni0274</key>
@@ -13337,8 +13341,6 @@
 		</dict>
 		<key>uni1FBC</key>
 		<dict>
-			<key>uni0263</key>
-			<integer>-54</integer>
 			<key>uniAB53</key>
 			<integer>-48</integer>
 		</dict>
@@ -14063,8 +14065,6 @@
 		</dict>
 		<key>uni2C71</key>
 		<dict>
-			<key>uni0263</key>
-			<integer>14</integer>
 			<key>uni026C</key>
 			<integer>40</integer>
 			<key>uni027F</key>
@@ -14541,8 +14541,6 @@
 			<integer>76</integer>
 			<key>semicolon</key>
 			<integer>62</integer>
-			<key>uni0263</key>
-			<integer>-115</integer>
 		</dict>
 		<key>uogonek</key>
 		<dict>
@@ -14668,6 +14666,8 @@
 			<integer>6</integer>
 			<key>uni0252</key>
 			<integer>2</integer>
+			<key>uni0263</key>
+			<integer>12</integer>
 			<key>uni0265</key>
 			<integer>10</integer>
 			<key>uni026C</key>

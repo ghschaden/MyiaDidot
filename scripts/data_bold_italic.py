@@ -1088,7 +1088,6 @@ ITALIC_BOLD_RECIPES = {
     # two-storey KEPT_SLOPED ᶏ; ᶐ ᶑ reuse retroflex_taper_bi; ᶖ ᶙ attach to
     # their curved foot; ᶕ exits ə's crossing stroke; ᶗ drops from ɔ's left;
     # all tails use the smooth Didot teardrop polygon (bold=True, y_bot=-402).
-    "ᶐ": ("attach", "uni0251", Stroke("uni0251", 970, retroflex_tail_stroke("right", 970, 360, w_stem=150, rx_in=90, ry_in=86, y_bot=-402, hook_depth=265, sx=0.72, bold=True), across=True, pick=0, frame="x")),
     "ᶑ": ("attach", "uni0257", Stroke("uni0257", 260, partial(retroflex_taper_bi, y_cut=260, cut_l=-127, cut_r=163), pick=1, frame="x")),
     "ᶒ": ("attach", "e", Stroke("e", 530, retroflex_tail_stroke("right", 530, 280, w_stem=150, rx_in=102, ry_in=90, y_bot=-402, hook_depth=260, sx=0.72, bold=True), across=True, pick=0, frame="x")),
     "ᶓ": ("attach", "uni025B", Stroke("uni025B", 560, retroflex_tail_stroke("right", 560, 280, w_stem=150, rx_in=102, ry_in=90, y_bot=-402, hook_depth=260, sx=0.72, bold=True), across=True, pick=0, frame="x")),
@@ -1283,6 +1282,8 @@ ITALIC_BOLD_RECIPES = {
     ], 550)),
 }
 ITALIC_BOLD_KEEP_WHOLE = {
+    "uni1D90": "ᶐ: the Italic's (the Regular's sloped) as it is: on its recipe the tail stood off the stem",
+    "uni0264": "ɤ: the Italic's looped one emboldened whole: its recipe's numbers are the Italic's weight",
     "uni0222": "Ȣ: the Italic's (the Regular's sloped) emboldened whole: on the Bold Italic's own 8 it looked odd (the designer, 2026-12-20)",
     "uni0223": "ȣ: as Ȣ",
     "uni0191": "Ƒ: the tail far lighter than the stem",
@@ -1419,7 +1420,7 @@ ITALIC_SIDEBEARINGS = {
                        "uni01A5": (-60, 0), "uni0497": (0, -50), "uni04B6": (0, -45),
                        "uni01B4": (22, 80), "uni01A6": (0, 100), "uni01B7": (-45, -60),
                        # Phase 11 retroflex hooks (2026-12-18): restore base advance widths
-                       "uni1D90": (0, -46), "uni1D91": (0, 105),
+                       "uni1D91": (0, 105),
                        "uni1D92": (0, -44), "uni1D93": (0, -74),
                        "uni1D95": (0, 49), "uni1D96": (0, -106),
                        "uni1D98": (215, 135), "uni1D99": (0, -47),
@@ -1495,6 +1496,14 @@ ITALIC_ANCHOR_NUDGE = {("u", "Horn"): 45, ("e", "Dotaccent"): 93, ("z", "Dotacce
 # Most pairs had no source pair adjustment. va overrides its inherited class
 # pair; fr is made 33 units looser relative to the references' range.
 ITALIC_BOLD_KERNING = {
+    # ɣ has v's straight arms, not the italic v's round ones it is grouped with: its own
+    # pairs, just inside the references' range (italic_kerning.outside, 2026-12-26)
+    ("uni0263", "public.kern2.c"): -57,
+    ("uni0263", "public.kern2.egrave"): -57,
+    ("uni0263", "public.kern2.a"): -20,
+    ("uni0263", "public.kern2.comma"): -23,
+    ("public.kern1.A", "uni0263"): 23,
+    ("public.kern1.Y", "uni0263"): -83,
     # 4 5 (the designer, 2026-12-25, proofs/2026-12/oldstyle-four-five-2026-12-25.pdf): the
     # 4's bar all but touched the 5. No more than 70: from about 100 on a PDF reader takes the
     # gap for a space (14 50, tests/test_text_extraction.py); the rest is in the figures' sides
