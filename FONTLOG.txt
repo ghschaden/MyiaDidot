@@ -26,6 +26,17 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 The last common pairs, and the Bold Italic's word space a little narrower
+  - Approved by the designer on proofs/2026-12/leftover-pairs-word-space-trial-2026-12-26.pdf.
+    No outline changed; no width but the Bold Italic's space.
+  - The Bold Italic's word space and no-break space: 535, halfway from the Italic's 554 to the
+    widest of the references (517). It has its own value in scripts/blank_spaces.py.
+  - Nearer: in small caps Italic R a, Bold J a, k u, k v, Bold Italic c a; beside signs the Bold's
+    6 before a hyphen and S after an apostrophe, the Bold Italic's i j after an apostrophe and
+    before a closing German quote.
+  - The other pairs of the sheet are kept, each listed in tests/data/common-signs-known*.txt.
+  - Baselines: kerning, shaping and lookups; every changed string checked against these.
+
 2026-12-26 Common pairs beside signs: judged, and the worst of them mended; the Bold Italic's slash
   - Approved by the designer on proofs/2026-12/sign-pairs-trial-2026-12-26.pdf and
     proofs/2026-12/slash-capitals-trial-2026-12-26.pdf. No outline or width changed.

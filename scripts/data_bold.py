@@ -1000,6 +1000,8 @@ BOLD_COMMON_PAIRS = {
     "K“": -98, "h”": -89, "„T": -90, "t”": -86, "R“": -62, "S“": -66, "k”": -64, "K”": -62, "’A": -58,
     "’d": -56, "9“": -55, "K)": -53, "i“": -51, "t“": -41, "j“": -47, "’G": -40, "0“": -45, "’3": -45,
     "X“": -44, "R?": -43, "„Y": -43, "8“": -40, "’O": -35, "0-": -28, "-s": -20, "ť”": 86,
+    # leftover-pairs-word-space-trial-2026-12-26.pdf
+    "6-": -32, "’S": -28,
 }
 # the right side BOLD_LOWER_SIDES closed with them: what was kerned after it stays
 BOLD_COMMON_MOVED = {"N": -22}

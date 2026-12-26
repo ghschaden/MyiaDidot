@@ -437,7 +437,7 @@
 "nineoldstyle": 1044,
 "nineoldstyle.tf": 1209,
 "ninesuperior": 804,
-"nonbreakingspace": 554,
+"nonbreakingspace": 535,
 "ntilde": 1235,
 "ntilde.sc": 1293,
 "nu": 1040,
@@ -558,7 +558,7 @@
 "sixoldstyle.tf": 1209,
 "sixsuperior": 808,
 "slash": 940,
-"space": 554,
+"space": 535,
 "sterling": 1572,
 "t": 709,
 "t.sc": 1083,
@@ -3612,9 +3612,13 @@
 "uni1FF8": 90
 },
 "c.sc": {
+"a.sc": -47,
 "ae.sc": -38,
+"aogonek.sc": -47,
 "c.sc": 22,
-"g.sc": 22
+"g.sc": 22,
+"uni1EAB.sc": -47,
+"uni1EB5.sc": -47
 },
 "chi": {
 "Alpha": -80,
@@ -4274,8 +4278,8 @@
 "i": {
 "f": 10,
 "q": 26,
-"quotedblleft": -46,
-"quoteleft": -46,
+"quotedblleft": -98,
+"quoteleft": -98,
 "uni0263": 26,
 "uni1E81": 26
 },
@@ -4314,8 +4318,8 @@
 "j": 60,
 "parenright": 12,
 "q": 26,
-"quotedblleft": -46,
-"quoteleft": -46,
+"quotedblleft": -98,
+"quoteleft": -98,
 "uni0237": 60,
 "uni0263": 26,
 "uni1E81": 26
@@ -5312,17 +5316,17 @@
 "X": -45,
 "Y": -81,
 "b": -44,
-"dotlessi": -60,
+"dotlessi": -93,
 "five": -53,
 "five.sc": -38,
 "h": -44,
-"i": -60,
-"icircumflex": -60,
-"idieresis": -60,
-"igrave": -60,
-"imacron": -60,
-"itilde": -60,
-"j": -60,
+"i": -93,
+"icircumflex": -93,
+"idieresis": -93,
+"igrave": -93,
+"imacron": -93,
+"itilde": -93,
+"j": -96,
 "k": -44,
 "kcommaaccent": -44,
 "l": -44,
@@ -5331,9 +5335,9 @@
 "seven.sc": -30,
 "three": -49,
 "three.sc": -36,
-"uni01D0": -60,
-"uni0237": -60,
-"uni0457": -60
+"uni01D0": -93,
+"uni0237": -96,
+"uni0457": -93
 },
 "r": {
 "comma": -108
@@ -6025,8 +6029,8 @@
 "uni0430.sc": 15
 },
 "uni0456": {
-"quotedblleft": -46,
-"quoteleft": -46,
+"quotedblleft": -98,
+"quoteleft": -98,
 "uni0432": -68
 },
 "uni0458": {

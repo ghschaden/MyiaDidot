@@ -628,7 +628,8 @@ in the bolds' and the Italic's LOWER_SIDES tables, as the stops have. `@ © ®` 
 The small-cap `&` follows through smallcaps.py. An asterisk set nearer meets the letters with
 a hook or a horn: kern_clear.py keeps those apart when the style is generated, so
 test_collisions fails on a trial UFO that has only the new sides. The word space of the Bold
-Italic stands in `spacing-kinds-BoldItalic.txt` for good: the Italic's (the designer, 2026-12-25).
+Italic stands in `spacing-kinds-BoldItalic.txt` for good: 535, halfway from the Italic's 554 to the
+references' widest (`blank_spaces.WORD_SPACE`; the designer, 2026-12-26).
 
 ## Greek, Cyrillic and phonetic letters by kind (2026-12-26)
 

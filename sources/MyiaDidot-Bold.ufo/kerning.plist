@@ -5826,6 +5826,8 @@
 			<integer>44</integer>
 			<key>public.kern2.A</key>
 			<integer>-52</integer>
+			<key>public.kern2.A.sc</key>
+			<integer>-51</integer>
 			<key>public.kern2.AE</key>
 			<integer>-161</integer>
 			<key>uni019B</key>
@@ -5911,8 +5913,10 @@
 			<integer>-99</integer>
 			<key>public.kern2.T.sc</key>
 			<integer>-113</integer>
+			<key>public.kern2.U.sc</key>
+			<integer>-33</integer>
 			<key>public.kern2.V.sc</key>
-			<integer>-23</integer>
+			<integer>-71</integer>
 			<key>public.kern2.Y.sc</key>
 			<integer>-100</integer>
 		</dict>
@@ -9657,6 +9661,18 @@
 		</dict>
 		<key>quoteright</key>
 		<dict>
+			<key>S</key>
+			<integer>-28</integer>
+			<key>Sacute</key>
+			<integer>-28</integer>
+			<key>Scaron</key>
+			<integer>-28</integer>
+			<key>Scedilla</key>
+			<integer>-28</integer>
+			<key>Scircumflex</key>
+			<integer>-28</integer>
+			<key>Scommaaccent</key>
+			<integer>-28</integer>
 			<key>public.kern2.A</key>
 			<integer>-58</integer>
 			<key>public.kern2.C</key>
@@ -9671,6 +9687,16 @@
 			<integer>-45</integer>
 			<key>three.sc</key>
 			<integer>-33</integer>
+			<key>uni1E60</key>
+			<integer>-28</integer>
+			<key>uni1E62</key>
+			<integer>-28</integer>
+			<key>uni1E64</key>
+			<integer>-28</integer>
+			<key>uni1E66</key>
+			<integer>-28</integer>
+			<key>uni1E68</key>
+			<integer>-28</integer>
 		</dict>
 		<key>seven</key>
 		<dict>
@@ -9689,6 +9715,16 @@
 			<integer>-53</integer>
 			<key>three.sc</key>
 			<integer>-30</integer>
+		</dict>
+		<key>six</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>-32</integer>
+		</dict>
+		<key>six.sc</key>
+		<dict>
+			<key>public.kern2.hyphen</key>
+			<integer>-23</integer>
 		</dict>
 		<key>t</key>
 		<dict>
