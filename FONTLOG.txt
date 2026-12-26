@@ -26,6 +26,24 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 The tilde and the bar through a letter: one height, and wider where they were lost
+  - Chosen by the designer on two trial sheets: A on proofs/2026-12/through-marks-trial-2026-12-26.pdf,
+    E on through-marks-lost-trial-2026-12-26.pdf. As built, before and after:
+    through-marks-2026-12-26.pdf.
+  - On tall lowercase letters (d̴ b̴ t̴ l̴ ʃ̴) both marks stood in the ascender, some 530 units over
+    those on n. Now all lowercase letters have them at one height, the middle of the
+    x-height, as in Charis SIL, Gentium and Libertinus. The drawn ᵭ ᵬ and đ ƀ ħ are as before.
+  - On a ɐ æ œ s ʂ z x χ ɛ ɜ ʒ the marks lay on the letter's own strokes (of the bar on the Bold's s
+    nothing showed). There they are wider now, 120 units past the letter's ink on both sides, less
+    where they would meet an n beside the letter (the Bold Italic's ʂ). Not on the
+    italics' a, where they show. ɶ ʐ ʑ ɝ ʓ follow their kind; they were not on the trial sheet.
+  - All at build time (mark_anchors.through, mark_forms.wide_through); no letter changes.
+    Small caps and accented letters keep the plain marks.
+  - An accent typed after the tilde or the bar (ɛ̴́ ə̴́ d̴́) stood on that mark, inside the letter,
+    some 430 units too low; it stands over the letter now.
+  - tests/test_mark_anchors.py holds the one height, and the wide marks clear of a neighbour.
+  - Baselines: lookup order (the wide marks' rule, last), shaping digests.
+
 2026-12-25 Windows clips no mark in use; the raised tie bar at its height
   - The clipping limits (usWinAscent, usWinDescent) are 2377 and 1132, from 2342 and
     987. scripts/set_win_metrics.py now measures the compiled fonts, every glyph and the
@@ -9507,6 +9525,7 @@ From "1.000 release":
 
 - [x] (2026-12-25, see the ChangeLog) **Left of the spacing audit**: the bolds' brackets and quotes; Greek beside the italics' slash found to be right.
 - [x] (2026-12-25, see the ChangeLog) **An accented narrow letter after a hook** (`ʃĩ ʃï fɪ̃ fɨ̃`, and `ɗ ʄ ɠ`), in all four styles.
+- [x] (2026-12-26, see the ChangeLog) **The tilde and the bar through a letter**: one height, wider where lost.
 - [x] (2026-12-25, see the ChangeLog) **Stacked marks and the Windows clipping limits**; the raised tie bar's height.
 - [x] (2026-12-25, see the ChangeLog) **Marks on every letter**: anchors, second accents, tie bars, lost dots, small caps.
 - [x] (2026-12-25, see the ChangeLog) **The Regular's old-style figures**, 4 5 in all styles, the marks on D and B.

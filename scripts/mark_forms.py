@@ -9,6 +9,8 @@ on the compiler's copy of the UFO:
                          (і and ј take i's and j's own dotless forms)
     uni035C.low .lower   the tie bars under a tail, under a mark below
     uni0361.high         the tie bar over an accent on a tall letter
+    uni0334.a uni0335.s  the tilde and the bar through a letter whose own
+                         strokes hid them (LOST), wider than its ink there
 
 with the rules that choose them, before the features' own dotless rule, and
 the small caps of the dotless forms (į́ too, which stayed a lowercase letter).
@@ -17,7 +19,10 @@ Nothing here is drawn: a changed letter changes its form with it.
 
 import re
 
+import pathops
 from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.transformPen import TransformPen
+from marks_below import path_of
 
 DOTLESS = ("uni0268", "uni029D", "uni0249", "uni1ECB", "uni1E2D")
 KNOWN = {"i": "dotlessi", "j": "uni0237", "uni0456": "dotlessi", "uni0458": "uni0237", "iogonek": "iogonek.dotless"}
@@ -25,6 +30,10 @@ NOT_ABOVE = {"uni0334", "uni0335", "uni0315"}  # through or beside the letter
 AT = "lookup ccmpDotlessVariants {"
 ROOM = 50
 LOFTY = 1800  # a letter with its accent from here up: its own anchor sets the tie bar at the high form's height
+
+LOST = "a\u0250\u00e6\u0153\u0276s\u0282z\u0290\u0291x\u03c7\u025b\u025c\u025d\u0292\u0293"  # aɐæœɶ sʂ zʐʑ xχ ɛɜɝ ʒʓ
+PAST = 120  # a wide mark's ends past the letter's ink at its height
+APART = 30  # and from an n beside the letter
 
 
 def contours(font, name):
@@ -118,6 +127,78 @@ def tie_forms(font, low, lower, high, foot):
             like(font, new, base, "mark")
         made[new] = base
     return made
+
+
+def wide_through(font, marks):
+    """[(letter, mark, its wide form)]: the marks through the letters of LOST
+    as wide as the letter's ink at their height and PAST on both sides, less
+    where they would meet the next letter. The italics' a shows them as they are."""
+    names = {g.unicode: g.name for g in font if g.unicode}
+    out = []
+    for c in LOST:
+        name = names.get(ord(c))
+        at = next((a for a in font[name].anchors if a.name == "Through"), None) if name else None
+        if at is None or "n" not in font or (c == "a" and font.info.italicAngle):
+            continue
+        ink = path_of(font, name)
+        before, after = path_of(font, "n", -font["n"].width), path_of(font, "n", font[name].width)
+        for mark in marks:
+            own = next((a for a in font[mark].anchors if a.name == "_Through"), None) if mark in font else None
+            if own is None:
+                continue
+            dx, dy = at.x - own.x, at.y - own.y
+            plain = path_of(font, mark, dx, dy).bounds
+            band = pathops.Path()
+            pen = band.getPen()
+            pen.moveTo((-2000, plain[1]))
+            for p in ((4000, plain[1]), (4000, plain[3]), (-2000, plain[3])):
+                pen.lineTo(p)
+            pen.closePath()
+            there = pathops.op(ink, band, pathops.PathOp.INTERSECTION).bounds
+            b = font[mark].getBounds(font)
+
+            def scaled(left, right, more=0, there=there, plain=plain, b=b, dx=dx):
+                """The scale and shift, in the mark's own place, with these ends past
+                the ink: (units, whether at least as far as the plain mark)."""
+                x0 = there[0] - left[0] if not left[1] else min(plain[0], there[0] - left[0])
+                x1 = there[2] + right[0] if not right[1] else max(plain[2], there[2] + right[0])
+                x0, x1 = x0 - more, x1 + more
+                k = (x1 - x0) / (b.xMax - b.xMin)
+                return k, 0, 0, 1, x0 - dx - b.xMin * k, 0
+
+            def meets(beside, t, mark=mark, dx=dx, dy=dy):
+                p = pathops.Path()
+                font[mark].draw(TransformPen(p.getPen(glyphSet=font), (*t[:4], t[4] + dx, dy)))
+                return abs(pathops.op(p, beside, pathops.PathOp.INTERSECTION).area) > 0
+
+            ends = [(v, full) for full in (True, False) for v in range(PAST, -1, -10)]
+            left = next((e for e in ends if not meets(before, scaled(e, (0, False), APART))), ends[-1])
+            right = next((e for e in ends if not meets(after, scaled((0, False), e, APART))), ends[-1])
+            new = f"{mark}.{name}"
+            g = font.newGlyph(new)
+            recorded = DecomposingRecordingPen(font)
+            font[mark].draw(recorded)
+            recorded.replay(TransformPen(g.getPen(), scaled(left, right)))
+            for contour in g.contours:
+                for p in contour.points:
+                    p.x, p.y = round(p.x), round(p.y)
+            for a in font[mark].anchors:
+                g.appendAnchor({"name": a.name, "x": a.x, "y": a.y})
+            like(font, new, mark, "mark")
+            out.append((name, mark, new))
+    return out
+
+
+def write_through(font, forms):
+    """The rule for the wide marks, after the small caps' (which keep the
+    plain ones), in a feature that programs do not switch off."""
+    text = font.features.text or ""
+    if not forms or "lookup ThroughWide" in text:
+        return
+    font.features.text = "\n".join([
+        text, "lookup ThroughWide {", "    lookupflag 0;",
+        *(f"    sub \\{letter} \\{mark}' by \\{new};" for letter, mark, new in forms),
+        "} ThroughWide;", "feature rlig {\n    lookup ThroughWide;\n} rlig;", ""])
 
 
 def cls(names):

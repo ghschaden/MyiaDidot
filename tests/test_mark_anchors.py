@@ -17,6 +17,7 @@ from conftest import DATA
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 from mark_anchors import TOUCH
+from mark_forms import LOST
 
 ONE = "\u0301\u0303\u0302\u0308\u0304\u0325\u0329\u0330\u0323\u0331\u0324\u032c\u032f"
 FIRST, SECOND = "\u0303\u0308\u0304\u0306\u0301\u0302\u030c", "\u0301\u0302\u0300\u030c\u0303\u0304"
@@ -113,6 +114,49 @@ def test_a_tie_bar_stands_near_its_letter(ttfont, shaper):
             if not 0 < box(tie[0])[1] + tie[1] - top <= (220 if text[-1] == "a" else 600):
                 far.append(text)
     assert not far, " ".join(far)
+
+
+def test_marks_through_letters_at_one_height(shaper):
+    """d̴ b̴ t̴ stood in the ascender, 530 units over n̴ (2026-12-26)."""
+    for mark in "\u0334\u0335":
+        at = {c: shaper.shape(c + mark)[1][3] for c in "nadbthklf\u0283\u026c\u03b2"}
+        assert set(at.values()) == {at["n"]}, at
+
+
+def test_an_accent_after_a_mark_through_the_letter(shaper):
+    """It stands on the letter, not on the tilde inside it (2026-12-26: ɛ̴́ 430 too low)."""
+    for c in "db\u025b\u0259mxf":
+        for accent in "\u0301\u0303\u0304":
+            if unicodedata.normalize("NFC", c + accent) == c + accent:
+                for mark in "\u0334\u0335":
+                    assert shaper.shape(c + mark + accent)[2][0::3] == shaper.shape(c + accent)[1][0::3], c + mark + accent
+
+
+def test_marks_through_letters_are_not_lost(ttfont, shaper):
+    """a̴ s̵ lay on the letter's own strokes: the ends stand out, clear of an
+    n on both sides; a small cap keeps the plain mark."""
+    glyphs = ttfont.getGlyphSet()
+
+    def ink(name, dx=0, dy=0):
+        out = pathops.Path()
+        glyphs[name].draw(TransformPen(out.getPen(glyphSet=glyphs), (1, 0, 0, 1, dx, dy)))
+        return out
+
+    n, wide = shaper.shape("n")[0], 0
+    for c in LOST:
+        for mark in "\u0334\u0335":
+            (letter, width, _, _), (name, _, dx, dy) = shaper.shape(c + mark)
+            if c == "a" and ttfont["post"].italicAngle:
+                assert "." not in name
+                continue
+            wide += 1
+            placed = ink(name, width + dx, dy)
+            plain = ink(shaper.cmap[ord(mark)]).bounds
+            assert placed.bounds[2] - placed.bounds[0] >= 0.8 * (plain[2] - plain[0]), name
+            for beside in (ink(n[0], -n[1]), ink(n[0], width)):
+                assert abs(pathops.op(placed, beside, pathops.PathOp.INTERSECTION).area) < TOUCH, name
+    assert wide >= 2 * len(LOST) - 2
+    assert "." not in shaper.shape("s\u0335", {"smcp": True})[1][0]
 
 
 def clashes(ttfont, shaper, text):

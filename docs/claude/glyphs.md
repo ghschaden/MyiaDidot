@@ -30,7 +30,7 @@ Moved from CLAUDE.md (its ground rules apply).
   `style_write.write` (the drawn glyphs too); `tests/test_marks_below.py`.
 - Marks on every letter: the anchors a letter lacks (a second accent, tie bars,
   `TopCap` of the small caps) and the forms beside a mark (`ɨ ʝ ɉ ị ḭ` without
-  their dot, the tie bars lower or higher) are made at build time only, on the
+  their dot, the tie bars lower or higher, the tilde and bar through a letter wider) are made at build time only, on the
   compiler's copy: `scripts/mark_anchors.py`, `scripts/mark_forms.py`, called by
   `font_builds.py` and `build_font.py`. Nothing of them is in the UFOs;
   compile through these, not with fontmake on `sources/`. An anchor in the UFO

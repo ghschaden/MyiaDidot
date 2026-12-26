@@ -19,7 +19,9 @@ letter and small cap gets what it lacks:
                           instead of Bottom: Bottom's place, but under the
                           tail or the serif where a wide mark would meet it
                           and the ring beside it does not (ɳ̰ ʐ̤ ɖ̬)
-    Through               for the tilde and the bar through a letter
+    Through               for the tilde and the bar through a letter: one height
+                          for all lowercase letters, the middle of the x-height
+                          (d̴ as n̴), as Charis, Gentium and Libertinus have it
     Double, DoubleBelow   for the tie bars, where the next letter begins:
                           above, one height over the ascenders whatever the
                           letters (as Charis and Libertinus have it); below,
@@ -64,7 +66,7 @@ WIDE = tuple(f"uni{u:04X}" for u in (0x324, 0x32C, 0x32D, 0x32E, 0x32F, 0x330, 0
 ABOVE = {"Acute": ("acutecomb",), "Grave": ("gravecomb",), "Dotaccent": ("uni0307",),
          "Top": ("circumflexcmb", "tildecomb", "macroncmb", "uni0308")}
 THROUGH = ("uni0334", "uni0335")  # the tilde and the bar through a letter: on Top as drawn,
-THROUGH_T = 1221  # but the italics' t (Top at 1351 and 1361 for its accents), as the upright t's
+THROUGH_AT = 1000  # but no higher than on a letter of the x-height: through its middle
 WHITE = 30  # between a mark above and the letter it was moved from
 FARTHEST, ASIDE = 150, 100  # that move, up and to a side
 
@@ -209,15 +211,18 @@ def wide_below(font, slope):
 
 def through(font, slope):
     """The marks through a letter on an anchor of their own, Through: Top's
-    place, which the accents' height no longer moves on t."""
+    place, but on a tall lowercase letter as low as on the others. No accent
+    stands on them, but on the letter (ɛ̴́ had its acute through the letter)."""
     set_ = [m for m in THROUGH if own_anchor(font, m, "Top")]
+    lower = {g.name for g, capital in letters(font) if not capital and ".sc" not in g.name}
     for g in font:
         at = next((a for a in g.anchors if a.name == "Top"), None)
         if at and set_:
-            y = THROUGH_T if THROUGH_T < at.y < TALL else at.y
+            y = min(at.y, THROUGH_AT) if g.name in lower else at.y
             g.appendAnchor({"name": "Through", "x": round(at.x + (y - at.y) * slope), "y": y})
     for m in set_:
         own_anchor(font, m, "Top").name = "_Through"
+        font[m].anchors = [a for a in font[m].anchors if a.name not in ("TopMark", "_TopMark")]
 
 
 def finish(font):
@@ -355,7 +360,10 @@ def finish(font):
     done += lower_turned(font, slope)
     through(font, slope)
     done += clear_above(font, slope)
+    through_forms = mark_forms.wide_through(font, THROUGH)
+    done += [f"{a} {b}" for a, _, b in through_forms]
     mark_forms.write(font, forms, [(g, b) for g, _ in letters(font) if (b := g.getBounds(font))])
+    mark_forms.write_through(font, through_forms)
     mark_kerning.finish(font)
     done += [f"{n} BottomWide" for n in wide_below(font, slope)]
     return done
