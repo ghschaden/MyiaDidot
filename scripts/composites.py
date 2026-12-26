@@ -49,6 +49,11 @@ FALLBACK = {
     "Cedilla": [("Bottom", 0)],
 }
 SOFT_DOTTED = {"i": "dotlessi", "j": "uni0237", "uni0456": "dotlessi", "uni0458": "uni0237"}
+# an upright letter with a mark built on another form of its base: ḟ on the
+# short f, whose hook clears i and l (the designer, 2026-12-26,
+# proofs/2026-12/dotted-f-trial-2026-12-26.pdf). The italics' f, which descends,
+# keeps its hook (their italicAngle is still 0 while they are built)
+UPRIGHT_BASE = {0x1E1F: "f.short"}
 # Vertical gap between the ink of two stacked top marks (font units).
 STACK_GAP_LC = 90
 STACK_GAP_UC = 60
@@ -200,6 +205,8 @@ class Builder:
         base = self.cmap.get(ord(nfd[0]))
         if base is None:
             raise ValueError(f"U+{cp:04X}: base {nfd[0]!r} missing")
+        if UPRIGHT_BASE.get(cp) in self.font and self.font[base].getControlBounds(self.font).yMin > -100:
+            base = UPRIGHT_BASE[cp]
         marks = []
         for m in nfd[1:]:
             if ord(m) not in self.cmap:

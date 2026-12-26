@@ -112,7 +112,7 @@ class Font:
         buf = hb.Buffer()
         buf.add_str(text)
         buf.guess_segment_properties()
-        ranges = {"kern": True, **OFF}
+        ranges = {"kern": True, **{f: v for f, v in OFF.items() if not any(f in fs for fs in features)}}
         for i, fs in enumerate(features):
             for f, v in fs.items():
                 ranges.setdefault(f, []).append((i, i + 1, v))

@@ -1875,6 +1875,7 @@ ITALIC_LOWER_SIDES = {
 # (common_kerning.py; the designer, 2026-12-26,
 # proofs/2026-12/common-pairs-trial-2026-12-26.pdf).
 ITALIC_COMMON_PAIRS = {
+    "ḟi": -32,  # 45 units from the dot, in place of f's -60 (proofs/2026-12/dotted-f-trial-2026-12-26.pdf)
     "yg": 0,  # the Regular's, held at 0: the accented ǧ keeps clear of ỵ (kern_clear's guard)
     "BK": 33, "BR": 31, "By": 43, "CC": 73, "CI": 24, "CO": 59, "CR": 40, "Cy": 90, "DT": 74,
     "Di": 28, "Dm": 50, "Dr": 42, "EC": 29, "ED": 29, "EO": 25, "ER": 37, "Eg": 45,

@@ -5,7 +5,8 @@
 test_latin_pairs and common_signs.py judge the white averaged over the letters'
 height, and collisions.py the signs: two serifs' tips may meet in a pair whose
 average is right (the Bold's T u stood 4 units apart, 2026-12-26). Here the
-nearest distance every way, kerning on, ligatures off, at 2048 to the em. Listed
+nearest distance every way, kerning on, ligatures off (but f's pairs as text sets
+them: fi a ligature, f before į the short one), at 2048 to the em. Listed
 is a pair nearer than FLOOR and more than BELOW nearer than the nearest of the
 references that set it (where fewer than two do: nearer than BARE):
 
@@ -31,6 +32,7 @@ from kern_clear import SAMPLE  # noqa: E402
 FLOOR, BELOW, BARE = 45, 10, 20
 COARSE = 6
 SC = {"smcp": True}
+TEXT = {"calt": True, "liga": True}  # f's pairs as text sets them: ligatures (not judged) and the short f
 OVERHANG = ("TVWYFPKLRAfrvwyk", "aeiouycs"), ("TKLRAYf", "aeiouvwyt")
 CYRILLIC = "абвгдежзийклмнопрстуфхцчшщъыьэюяіїєґ"
 GREEK = "αβγδεζηθικλμνξοπρσςτυφχψωάέήίόύώ"
@@ -88,6 +90,7 @@ def items(cmap):
                     out[a + b] = (a + b, plain)
                     if a.upper() != a and len(a.upper()) == 1:
                         out[a.upper() + b] = (a.upper() + b, plain)
+    out = {k: (p, (TEXT, TEXT)) if p[0] in "fḟ" and fs == plain else (p, fs) for k, (p, fs) in out.items()}
     return {k: v for k, v in out.items() if all(ord(c) in cmap for c in v[0])}
 
 
@@ -102,7 +105,7 @@ def findings(style, otf, floor=FLOOR):
         if mine is None:
             continue
         refs = refs or [audit.Font(p) for p in paths]
-        having = [f for f in refs if all(ord(c) in f.b.cmap for c in pair) and all(map(f.glyph, pair, features))]
+        having = [f for f in refs if all(ord(c) in f.b.cmap for c in pair) and gap(f, pair, features) is not None]
         if len(having) < 2:
             if mine < BARE:
                 out[key] = round(mine), None

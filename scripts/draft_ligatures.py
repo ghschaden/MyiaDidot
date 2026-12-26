@@ -41,10 +41,12 @@ import sys
 from pathlib import Path
 
 import ufoLib2
+from fontTools.misc.transform import Transform
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from composites import Builder
 from derive import BIG, draw_path, path_op, rect_path, stems_at, to_path
 from draft_symbols import KAPPA
 
@@ -577,6 +579,18 @@ def finish_f(font):
         dx = font["f"].getBounds(font).xMin - g.getBounds(font).xMin
         g.move((dx, 0))
         g.width = font["f"].width
+        # ḟ, composed before this: its width, dot and anchors after the
+        # short f's final ones
+        for on_it in font:
+            if any(c.baseGlyph == "f.short" for c in on_it.components):
+                on_it.width = g.width
+                offsets = {c.glyph: (c.dx, c.dy) for c in Builder(font).recipe(on_it.unicode).components}
+                for c in on_it.components:
+                    c.transformation = Transform(*c.transformation[:4], *offsets[c.baseGlyph])
+                at = {a.name: a for a in g.anchors}
+                for a in on_it.anchors:
+                    if a.name in ("Bottom", "DotBelow") and a.name in at:
+                        a.x, a.y = at[a.name].x, at[a.name].y
     if "ff.short" in font and "f.short" in font:
         put("ff.short", path_op(f, shifted(to_path(font, font["f.short"]), dff), "UNION"))
         font["ff.short"].width = font["ff"].width

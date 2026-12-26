@@ -26,6 +26,20 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 Dotted f on the short f; every glyph of the four styles audited
+  - U+1E1F, f with dot above (the older Irish spelling), is built on the short f in the Regular and
+    the Bold, as calt sets a plain f before such letters: its hook ran into i and l. In the Italic
+    it stands 45 units from i. The Bold Italic is unchanged. Approved by the designer on
+    proofs/2026-12/dotted-f-trial-2026-12-26.pdf. The clearances its long hook needed before
+    signs are gone with it (scripts/composites.py, UPRIGHT_BASE).
+  - scripts/quality/nearest.py judges f's pairs as text sets them, with ligatures and the short f;
+    its entries for f before i, j, and the accented letters were no findings.
+  - The audit, 2,927 glyphs: findings and questions in TODO.md, on
+    proofs/2026-12/glyph-audit-2026-12-26.pdf. A trial for quotes beside capitals, Greek and
+    Cyrillic: proofs/2026-12/quotes-capitals-greek-cyrillic-trial-2026-12-26.pdf. Neither has
+    changed a glyph yet.
+  - Baselines: kerning, shaping, lookups, nearest*.txt.
+
 2026-12-26 The last quotes beside letters and small caps
   - Approved by the designer on proofs/2026-12/quotes-small-caps-trial-2026-12-26.pdf: the pairs
     tests/test_quote_letters.py had listed as to be judged, each moved to the edge of the
@@ -12743,3 +12757,6 @@ D: Co-author of the Myia Didot extensions (generators, glyph tools,
 
 2026-12-26 Left of the quotes beside letters
   One sheet for the pairs the new quote test had found; all taken. See the ChangeLog, 2026-12-26.
+
+2026-12-26 The dotted f
+  The last of the f pairs that ran together. See the ChangeLog, 2026-12-26.

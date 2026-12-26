@@ -706,6 +706,8 @@ tests/test_common_signs.py holds them, the known ones in `common-signs-known*.tx
 - `scripts/quality/nearest.py` (tests/test_nearest.py, `nearest*.txt`): the smallest distance between two
   inks. The white averaged over the height says nothing of two serifs' tips: the Bold's T u was kerned to the
   right average and stood 4 units apart. Look at it before a pair is brought nearer.
+  f's pairs are judged as text sets them (fi the ligature, the short f before į ā ỡ). ḟ, which calt
+  cannot swap, is built on the short f in the uprights (`UPRIGHT_BASE` in composites.py).
 - `scripts/quality/quote_letters.py` (tests/test_quote_letters.py, `quote-letters*.txt`): every quote and
   bracket beside every letter, and the letters of one shape beside each other. The Declaration of Human
   Rights, which `common-signs.txt` was counted from, has hardly a quotation, so `“l` was never judged.
