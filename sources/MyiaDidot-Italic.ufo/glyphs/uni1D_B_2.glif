@@ -4,22 +4,18 @@
 	<advance width="555"/>
 	<outline>
 		<contour>
-			<point x="184" y="842" type="curve" smooth="yes"/>
-			<point x="184" y="968"/>
-			<point x="284" y="1140"/>
-			<point x="429" y="1163" type="curve"/>
 			<point x="492" y="1396" type="line"/>
-			<point x="507" y="1450" type="line"/>
-			<point x="508" y="1456"/>
-			<point x="514" y="1471"/>
-			<point x="514" y="1471" type="curve"/>
-			<point x="457" y="1471" type="line"/>
+			<point x="507" y="1450" type="line" smooth="yes"/>
+			<point x="510" y="1460"/>
+			<point x="504" y="1468"/>
+			<point x="493" y="1468" type="curve" smooth="yes"/>
+			<point x="454" y="1468" type="line"/>
 			<point x="466" y="1511" type="line"/>
 			<point x="690" y="1511" type="line"/>
-			<point x="680" y="1471" type="line"/>
-			<point x="623" y="1471" type="line"/>
-			<point x="623" y="1471"/>
-			<point x="619" y="1456"/>
+			<point x="680" y="1468" type="line"/>
+			<point x="623" y="1468" type="line"/>
+			<point x="622" y="1465"/>
+			<point x="619" y="1455"/>
 			<point x="618" y="1450" type="curve"/>
 			<point x="603" y="1396" type="line"/>
 			<point x="539" y="1159" type="line"/>
@@ -33,10 +29,10 @@
 			<point x="548" y="676"/>
 			<point x="402" y="654" type="curve"/>
 			<point x="328" y="382" type="line"/>
-			<point x="467" y="382" type="line"/>
-			<point x="452" y="344" type="line"/>
-			<point x="71" y="344" type="line"/>
-			<point x="77" y="382" type="line"/>
+			<point x="469" y="382" type="line"/>
+			<point x="453" y="344" type="line"/>
+			<point x="70" y="344" type="line"/>
+			<point x="75" y="382" type="line"/>
 			<point x="217" y="382" type="line"/>
 			<point x="292" y="658" type="line"/>
 			<point x="291" y="658"/>
@@ -44,6 +40,10 @@
 			<point x="271" y="664" type="curve"/>
 			<point x="222" y="691"/>
 			<point x="184" y="762"/>
+			<point x="184" y="842" type="curve" smooth="yes"/>
+			<point x="184" y="968"/>
+			<point x="284" y="1140"/>
+			<point x="429" y="1163" type="curve"/>
 		</contour>
 		<contour>
 			<point x="286" y="780" type="curve" smooth="yes"/>

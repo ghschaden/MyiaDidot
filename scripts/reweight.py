@@ -23,6 +23,7 @@ x-height's middle and slanted back):
     bowl    the Italic a's bowl left of its counter's middle AMOUNT heavier
             (make_italic.lighten_a's operation, the other way: lighten_a
             took 40 off on 2026-10-21, this gives 20 back)
+    hairlines()   the Italic's small letters: the thin strokes only (HAIRLINES)
 
 The Regular's letters are the master's (the Bold follows in make_bold);
 the Italic's are drawn letters (org.myiadidot.drawn), marked again after
@@ -45,6 +46,8 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from drawn import light_italic
+from light_italic import HAIR_KEY
 
 KEY = "org.myiadidot.reweighted"
 TABLE = {
@@ -297,6 +300,152 @@ def marks_follow(font, name, shift):
     return sorted(built - {name})
 
 
+# The Italic's small letters: hairlines and thin strokes heavier, the thick ones as they are (the
+# designer, 2026-12-26, proofs/2026-12/italic-hairlines-trial-2-2026-12-26.pdf). They stood at 40 to 45
+# units, the Regular's at 48; each letter gains what its thinnest stroke lacked to 51 (at most 11), so that
+# they are even. b f o ß α δ and others had it already. Units by glyph:
+HAIRLINES = {n: d for d, names in {
+    11: "a aogonek c dotlessi e eng iota m mugreek n nu omega sigmalunatesymbolgreek tau u uni03F5 uni0433 "
+        "uni0438 uni043F uni0442 uni0446 uni0447 uni0448 uni0449 uni0454 uni045A uni045F uni0463 uogonek v w x "
+        "xi",
+    7: "kappa kgreenlandic lslash oe pi pisymbolgreek r s uni01DD uni0254 uni0437 uni043A uni043B uni043C "
+        "uni043D uni044D uni044E uni044F uni0459 uni0473 uni2C73 y",
+    6: "d fi gamma h k l oslash p q tbar uni0237 uni028F uni029D uni0436 uni045B uni046B uni0475 uni0491 "
+        "uni2C71 upsilon z",
+    3: "epsilon ffi g psi uni0299 uni0432 uni0452 uni1D05",
+}.items() for n in names.split()}
+# as KEEP: where a thin stroke meets a stem and moved alone would step or notch the edge
+HAIR_KEEP = {
+    "n": [(540, 640, 60, 200)],  # the arch's root: its curve runs on down the stem, which the small caps are measured by
+    "u": [(718, 359, 70, 220)], "k": [(507, 465, 20, 120)], "m": [(557, 715, 25, 120)],
+    "uni0437": [(521, 464, 30, 130)], "uni0463": [(955, 701, 30, 130)],
+    "uni2C73": [(1460, 832, 30, 130)], "uni043B": [(496, 753, 30, 130)], "uni0459": [(496, 753, 30, 130)],
+    "tbar": [(49, 657, 30, 120), (548, 657, 30, 120)],
+}
+# a level bar between thick strokes, whose ends are the strokes' nodes: {glyph: {edge's height: moved by}}
+HAIR_BARS = {"uni043D": {465: 3, 419: -3}, "uni0473": {465: 3, 419: -3}}
+HAIR_THIN, HAIR_THICK = 70, 125  # units: all of the gain up to the first, none from the second
+
+
+def hair_shares(glyph):
+    """for each contour {node: 1 on a hairline ... 0 on a thick stroke}, by the ink's thickness across at
+    the node, on a long straight edge at its middle; at a junction the thicker stroke's; the
+    end of a short edge as the nodes beside it"""
+    from derive import stroke_gauge
+
+    across = stroke_gauge(glyph)
+
+    def area(c):
+        return sum(a.x * b.y - b.x * a.y for a, b in zip(c.points, c.points[1:] + c.points[:1]))
+
+    side = 1 if max((area(c) for c in glyph.contours), key=abs) > 0 else -1
+
+    def share(x, y, dx, dy):
+        length = math.hypot(dx, dy)
+        w = length > 1e-6 and across(x, y, -side * dy / length, side * dx / length)
+        if not w:
+            return []
+        t = min(1.0, max(0.0, (w - HAIR_THIN) / (HAIR_THICK - HAIR_THIN)))
+        return [1 - t * t * (3 - 2 * t)]
+
+    out = []
+    for c in glyph.contours:
+        P, n = c.points, len(c.points)
+        ons = [i for i, p in enumerate(P) if p.type]
+        found = {i: [] for i in ons}
+        for i, j in zip(ons, ons[1:] + ons[:1]):
+            a, b = P[i], P[j]
+            if b.type != "line":
+                a1, b1 = P[(i + 1) % n], P[(j - 1) % n]
+                found[i] += share(a.x, a.y, a1.x - a.x, a1.y - a.y)
+                found[j] += share(b.x, b.y, b.x - b1.x, b.y - b1.y)
+            elif math.dist((a.x, a.y), (b.x, b.y)) >= 60:
+                w = share((a.x + b.x) / 2, (a.y + b.y) / 2, b.x - a.x, b.y - a.y)
+                found[i] += w
+                found[j] += w
+        got = {i: min(v) if v else None for i, v in found.items()}
+        for k, i in enumerate(ons):
+            if got[i] is None:
+                got[i] = min((got[ons[(k + s) % len(ons)]] for s in (-1, 1)
+                              if got[ons[(k + s) % len(ons)]] is not None), default=0)
+        out.append(got)
+    return out
+
+
+def unbend(glyph):
+    """mend_bends, and where the rounding to whole units leaves a bend all the same, the handle at the
+    far end from it shortened by a few units more"""
+    import numpy as np
+    from redraw import wrong_turn
+
+    mend_bends(glyph)
+    for c in glyph.contours:
+        pts, n = c.points, len(c.points)
+        for i, p in enumerate(pts):
+            seg = [pts[(i - 3) % n], pts[(i - 2) % n], pts[(i - 1) % n], p]
+            if p.type != "curve" or seg[1].type or seg[2].type:
+                continue
+            ctrl = np.array([(q.x, q.y) for q in seg], float)
+            wrong = wrong_turn(ctrl)
+            if wrong is None:
+                continue
+            tries = []
+            for k, end in ((2, 3), (1, 0)) if wrong[0] == 0 else ((1, 0), (2, 3)):
+                way = ctrl[end] - ctrl[k]
+                for less in range(1, 13):
+                    new = ctrl.copy()
+                    new[k] = np.round(ctrl[k] + way / np.linalg.norm(way) * less)
+                    if wrong_turn(new) is None:
+                        tries.append((less, k, new[k]))
+                        break
+            if tries:
+                _, k, (x, y) = min(tries, key=lambda t: t[0])
+                seg[k].x, seg[k].y = int(x), int(y)
+
+
+def hairlines(glyph, amount, keep=(), bars=None, slope=0.0):
+    """glyph with its thin strokes amount heavier, as a new glyph: every node goes its hair_shares' part of the
+    way to where emboldening the whole letter would take it, a thick stroke's stays where it is"""
+    from derive import embolden, rezone
+
+    def whole(v):
+        return int(otRound(float(v)))
+
+    new = copy.deepcopy(glyph)
+    rec = RecordingPen()
+    for c in glyph.contours:
+        c.draw(rec)
+    bolder = rezone(embolden(rec, amount, amount), amount)
+    for old, bold, c, part in zip(glyph.contours, bolder.contours, new.contours, hair_shares(glyph), strict=True):
+        P, n = old.points, len(old.points)
+        if len(bold.points) != n:
+            raise ValueError("emboldened with other nodes")
+        # embolden may begin the contour at another node
+        at = min((k for k in range(n) if [p.type for p in bold.points[k:] + bold.points[:k]] == [p.type for p in P]),
+                 key=lambda k: sum(math.dist((a.x, a.y), (b.x, b.y))
+                                   for a, b in zip(P, bold.points[k:] + bold.points[:k])))
+        for i, (a, b, p) in enumerate(zip(P, bold.points[at:] + bold.points[:at], c.points)):
+            k = i if a.type else next(j % n for j in (i - 1, i + 1) if P[j % n].type)
+            p.x, p.y = whole(a.x + part[k] * (b.x - a.x)), whole(a.y + part[k] * (b.y - a.y))
+        realign(P, c.points)
+    mend_bends(new)
+    if keep:
+        faded(glyph, new, keep)
+        for c in new.contours:
+            for p in c.points:
+                p.x, p.y = whole(p.x), whole(p.y)
+    for old, c in zip(glyph.contours, new.contours, strict=True) if bars else ():
+        P, n = old.points, len(old.points)
+        level = [i for i, p in enumerate(P) if p.type and p.y in bars and any(
+            q.type and q.y == p.y for q in (P[i - 1], P[(i + 1) % n]))]
+        moved = {k % n: bars[P[i].y] for i in level
+                 for k in (i - 1, i, i + 1) if k % n == i or not P[k % n].type}
+        for k, dy in moved.items():
+            c.points[k].x, c.points[k].y = whole(c.points[k].x + slope * dy), c.points[k].y + dy
+    unbend(new)  # again: a kept spot or the rounding may have bent one back
+    return new
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("ufo")
@@ -329,6 +478,17 @@ def main():
         font[name].lib[KEY] = {"date": date.today().isoformat(), "op": op, "amount": amount}
         deltas[name] = (dl, dr)
         done[name] = amount
+    if light_italic(font):
+        slope = math.tan(math.radians(-font.info.italicAngle))
+        for name, amount in HAIRLINES.items():
+            if HAIR_KEY in font[name].lib:
+                continue
+            new = hairlines(font[name], amount, HAIR_KEEP.get(name, ()), HAIR_BARS.get(name), slope)
+            print(f"{name:8} hairlines {amount:+}")
+            if not args.dry_run:
+                font[name].contours[:] = new.contours
+                font[name].lib[HAIR_KEY] = {"date": date.today().isoformat(), "amount": amount}
+                done[name] = amount
     if args.dry_run:
         return
     moved = sidebearings(font, deltas)

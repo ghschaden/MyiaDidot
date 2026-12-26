@@ -270,6 +270,12 @@ def run_keys(font, source, limit=LIMIT):
     return keys
 
 
+def opened(source, path):
+    from light_italic import opened as as_read
+
+    return as_read(source, path)
+
+
 def source_of(path, source=None):
     """the source style's UFO for a generated style (sibling first, then sources/), or None"""
     from source_ufo import source_of as resolve
@@ -575,7 +581,7 @@ def main():
     font = ufoLib2.Font.open(path)
     style = path.stem.split("-")[-1]
     src_path = source_of(path, a.source)
-    source = ufoLib2.Font.open(src_path) if src_path else None
+    source = opened(src_path, path) if src_path else None
     found_runs, found_points = [], {}
     for g in font:
         if a.glyphs and g.name not in a.glyphs or not (g.contours or g.components):

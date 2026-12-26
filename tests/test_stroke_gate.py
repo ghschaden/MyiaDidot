@@ -11,6 +11,7 @@ their changes declared.
 import math
 import sys
 
+import light_italic
 import numpy as np
 import pytest
 import ufoLib2
@@ -218,7 +219,7 @@ def verdict(name):
     import make_bold as mb
     from stroke_bold import embolden_by_strokes
 
-    italic = ufoLib2.Font.open(SOURCES / "MyiaDidot-Italic.ufo")
+    italic = light_italic.opened(SOURCES / "MyiaDidot-Italic.ufo", "MyiaDidot-BoldItalic.ufo")
     slant = math.tan(math.radians(-italic.info.italicAngle))
     wide = RecordingPen()
     mb.contours_only(italic[name]).replay(TransformPen(TransformPen(wide, (mb.KX, 0, 0, 1, 0, 0)), (1, 0, -slant, 1, 0, 0)))

@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni1D7C" format="2">
+  <advance width="510"/>
+  <unicode hex="1D7C"/>
+  <anchor x="296" y="-20" name="DotBelow"/>
+  <anchor x="242" y="980" name="GreekTop"/>
+  <outline>
+    <contour>
+      <point x="86" y="120" type="curve" smooth="yes"/>
+      <point x="86" y="165"/>
+      <point x="103" y="245"/>
+      <point x="116" y="291" type="curve" smooth="yes"/>
+      <point x="150" y="414" type="line"/>
+      <point x="70" y="414" type="line"/>
+      <point x="86" y="470" type="line"/>
+      <point x="166" y="470" type="line"/>
+      <point x="275" y="861" type="line"/>
+      <point x="420" y="861" type="line"/>
+      <point x="312" y="470" type="line"/>
+      <point x="422" y="470" type="line"/>
+      <point x="406" y="414" type="line"/>
+      <point x="296" y="414" type="line"/>
+      <point x="236" y="196" type="line" smooth="yes"/>
+      <point x="228" y="167"/>
+      <point x="223" y="148"/>
+      <point x="223" y="120" type="curve" smooth="yes"/>
+      <point x="223" y="64"/>
+      <point x="244" y="47"/>
+      <point x="277" y="47" type="curve" smooth="yes"/>
+      <point x="362" y="47"/>
+      <point x="484" y="267"/>
+      <point x="525" y="341" type="curve"/>
+      <point x="554" y="324" type="line"/>
+      <point x="492" y="202"/>
+      <point x="379" y="-15"/>
+      <point x="224" y="-15" type="curve" smooth="yes"/>
+      <point x="152" y="-15"/>
+      <point x="86" y="31"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.myiadidot.sides</key>
+      <array>
+        <integer>0</integer>
+        <integer>0</integer>
+      </array>
+      <key>org.myiadidot.standsFor</key>
+      <string>612d0544c673</string>
+    </dict>
+  </lib>
+</glyph>

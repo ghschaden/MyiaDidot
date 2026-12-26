@@ -1,4 +1,4 @@
 # Known scripts/quality/hint_zones.py findings (interpreter glyph:zone sizes); fixing one = deleting its line.
 v35 uni01B2:top1434 2            # accepted current hints accepted 2026-10-26: curved hook rises ~0.6 px (v35), 1 px (v40) above H at 8/9 ppem
-v40 nu:bot-15 12                 # accepted 2026-11-19, phase 6 step C: overshoots set to the Regular's (lowercase -16, capitals -28/1462), ascenders 1495; sub-pixel (0.08-0.44 px) CFF rows and nu's tip accepted
+v40 nu:bot-15 10                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf)
 v40 uni01B2:top1434 2            # accepted current hints accepted 2026-10-26: curved hook rises ~0.6 px (v35), 1 px (v40) above H at 8/9 ppem

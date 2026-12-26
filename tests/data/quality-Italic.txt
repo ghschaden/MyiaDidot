@@ -44,6 +44,8 @@ four.sc zone 1                   # designed approved by the designer 2026-12-25:
 g.sc kink 2                      # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 gamma slant 1                    # designed 2026-11-12: Italic Greek and Cyrillic lowercase redrawn onto clean nodes (redraw.md), accepted by the designer on proofs/2026-11/bold-italic-cyrillic-followers-2026-11-12.pdf: 12.4 degrees, not 15.2
 gamma stroke 1                   # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 85 against 183 (0.46, lighter)
+h stroke 1                       # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 188 against 171 (1.10, darker)
+hbar stroke 1                    # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 188 against 171 (1.10, darker)
 hook kink 2                      # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 650,1313 4.7 degrees; 694,1274 2.0 degrees
 hook smooth 1                    # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 755,1311 2.0 degrees
 i accent 1                       # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): above dotaccent gap 350, usually 198
@@ -52,7 +54,6 @@ iota zone 1                      # designed reviewed 2026-12-15 by the designer,
 j accent 1                       # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): above dotaccent gap 350, usually 198
 j.sc zone 1                      # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +4 from 1040
 k weight 1                       # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): at 442 stem 162 against 195
-kappa stroke 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 131 against 183 (0.72, lighter)
 kgreenlandic stroke 1            # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 l weight 1                       # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): at 442 stem 149 against 195
 lambda.sc kink 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 229,119 4.9 degrees
@@ -109,11 +110,12 @@ u10793 smooth 1                  # candidate Phase 11 cap modifiers, extIPA, tur
 u10794 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 512,831 38 units aside; 679,831 54 units aside
 u10796 step 8                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 123,696 66 units aside; 307,1130 66 units aside; 482,1130 66 units aside; 588,1130 66 units aside; 763,1130 66 units as
 u1079E kink 1                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 570,1028 3.2 degrees
-u1079E smooth 1                  # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 504,1057 2.5 degrees
 u107A0 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 570,697 70 units aside; 214,697 66 units aside
-u107A2 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 593,1119 69 units aside; 239,692 61 units aside
+u107A2 step 1                    # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 593,1120 69 units aside
+u107A6 kink 1                    # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 416,1120 2.8 degrees
 u107A9 step 2                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 339,698 39 units aside; 190,698 38 units aside
 u107AA step 3                    # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 125,703 65 units aside; 306,1130 65 units aside; 299,703 66 units aside
+u107B2 smooth 1                  # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 580,1042 2.1 degrees
 u1D516 stroke 1                  # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 320 against 222 (1.44, darker)
 u1D52D stroke 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): 2026-10-21 Italic reweighted and tightened: lc 196 against 172 (1.14, darker)
 u1DF00 extreme 1                 # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1054,1375 5 units past
@@ -123,12 +125,12 @@ u1DF02 stem 1                    # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF02 step 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 384,580 67 units aside
 u1DF02 style 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): closer to the Regular's u1DF02 (1.00) than to uni0262 (0.69)
 u1DF02 zone 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): top +20 from 884
+u1DF03 kink 1                    # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 526,435 1.5 degrees
 u1DF04 style 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): closer to the Regular's u1DF04 (0.97) than to uni029F (0.78)
 u1DF05 kink 1                    # candidate hook joins (2026-12-23): 350,-415 1.0 degrees
 u1DF06 style 1                   # candidate Phase 11 Latin Extended-G completion (𝼆 𝼞, approved proofs/2026-12/p11-latin-ext-g-two-2026-12-20.pdf): closer to the Regular's u1DF06 (0.97) than to uni028E (0.77)
 u1DF09 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 811,1412 3.8 degrees
 u1DF09 style 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): closer to the Regular's u1DF09 (0.81) than to uni01AD (0.67)
-u1DF0C kink 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 171,116 2.2 degrees; 178,140 1.2 degrees
 u1DF0D zone 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): top +15 from 884
 u1DF0E smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 225,290 2.4 degrees
 u1DF0E zone 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): bottom -30 from 0
@@ -136,19 +138,20 @@ u1DF0F kink 3                    # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls 
 u1DF0F smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 269,470 2.6 degrees
 u1DF10 style 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): closer to the Regular's u1DF10 (1.00) than to uni1D0B (0.79)
 u1DF11 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 254,268 3.0 degrees
-u1DF12 kink 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 918,187 7.4 degrees; 1240,706 3.9 degrees
 u1DF12 smooth 1                  # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1794,-180 2.3 degrees
+u1DF13 smooth 2                  # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 327,-42 3.9 degrees; 322,-57 2.9 degrees
 u1DF14 smooth 1                  # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1083,-180 2.3 degrees
 u1DF16 smooth 1                  # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 312,-180 2.4 degrees
 u1DF16 step 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 90,50 67 units aside
-u1DF17 smooth 2                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 817,-180 2.3 degrees; 434,290 2.1 degrees
+u1DF17 kink 1                    # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 450,282 3.6 degrees
+u1DF17 smooth 1                  # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 835,-180 2.3 degrees
 u1DF18 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 480,706 3.9 degrees
 u1DF18 slant 1                   # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 17.2 degrees, not 15.2
 u1DF18 smooth 1                  # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 1034,-180 2.3 degrees
 u1DF18 stroke 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): lc 107 against 167 (0.64, lighter)
-u1DF19 kink 2                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 918,187 7.4 degrees; 1240,706 3.9 degrees
 u1DF19 smooth 2                  # candidate hook joins (2026-12-23): 856,-647 2.2 degrees; 792,-546 3.3 degrees
-u1DF1C smooth 1                  # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 434,290 2.1 degrees
+u1DF1A kink 1                    # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 330,45 6.8 degrees
+u1DF1C kink 1                    # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 450,282 3.6 degrees
 u1DF1E stroke 1                  # candidate Phase 11 Latin Extended-G completion (𝼆 𝼞, approved proofs/2026-12/p11-latin-ext-g-two-2026-12-20.pdf): lc 137 against 167 (0.82, lighter)
 uni0185 base 1                   # candidate 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 38% of uni044C kept (attach)
 uni0185 kink 1                   # candidate 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 438,569 4.0 degrees
@@ -156,6 +159,7 @@ uni0185 zone 1                   # candidate 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ
 uni0188 slant 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): derived hooks/curls rebuilt at Old Standard's stroke weights; Bold Italic ɳ ɱ ɧ from their recipes: 24.6 degrees, not 15.2
 uni018D zone 1                   # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): top +9 from 884 (the figure 5's overshoot)
 uni0194 smooth 1                 # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 694,-102 2.3 degrees
+uni0195 stroke 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 188 against 171 (1.10, darker)
 uni0195.sc kink 1                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 928,286 1.1 degrees
 uni0195.sc zone 1                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): top +4 from 1040
 uni0196 zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
@@ -199,7 +203,7 @@ uni01BD slant 1                  # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21
 uni01BD.sc slant 1               # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 20.3 degrees, not 15.2 (the Regular's 5 stroke sloped (KEPT_SLOPED))
 uni01BD.sc zone 2                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): bottom -12 from 0; top +3 from 1040 (the figure 5's overshoot)
 uni01BE zone 1                   # candidate 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): bottom -28 from 0
-uni01BF kink 1                   # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): 217,-300 2.4 degrees
+uni01BF kink 2                   # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 217,-300 2.4 degrees; 410,362 1.0 degrees
 uni01BF.sc kink 1                # candidate 2026-12-22 new letters (Ȝ ȝ Ƿ ƿ ⱷ ⱸ ⱹ): 440,704 1.0 degrees
 uni01C0 stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 122 against 183 (0.67, lighter)
 uni01C1 stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 122 against 183 (0.67, lighter)
@@ -226,6 +230,7 @@ uni0239 kink 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ
 uni0239 stroke 1                 # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): lc 208 against 171 (1.22, darker)
 uni023E step 1                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 248,0 54 units aside
 uni023F stroke 1                 # candidate Phase 11 Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22, proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf): lc 145 against 167 (0.87, lighter)
+uni0240 kink 1                   # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 243,168 2.6 degrees
 uni0240 stroke 1                 # candidate Phase 11 Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22, proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf): lc 75 against 167 (0.45, lighter)
 uni0240.sc slant 1               # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 18.5 degrees, not 15.2
 uni0240.sc stroke 1              # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): sc 195 against 173 (1.13, darker)
@@ -251,8 +256,11 @@ uni0264 base 1                   # candidate 2026-12-26 the forms for phonetic t
 uni0264 stroke 1                 # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): lc 114 against 167 (0.68, lighter)
 uni0264 style 1                  # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): closer to the Regular's uni0264 (0.48) than to o (0.18)
 uni0264.sc stroke 1              # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): sc 133 against 173 (0.77, lighter)
+uni0265 stroke 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 188 against 171 (1.10, darker)
 uni0265 zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +23 from 884
 uni0266 slant 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 17.5 degrees, not 15.2
+uni0266 stroke 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 188 against 171 (1.10, darker)
+uni0267 stroke 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 188 against 171 (1.10, darker)
 uni0269 zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top -24 from 884
 uni0269.sc zone 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Italic); a few units of extreme moved, neighbours kept: top -8 from 1040
 uni026D style 1                  # designed T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): closer to the Regular's uni026D (0.82) than to l (0.69)
@@ -270,17 +278,16 @@ uni0277 base 1                   # candidate p11-ipa-extensions: 53% of omega ke
 uni0277 kink 1                   # candidate p11-ipa-extensions: 1278,440 6.5 degrees
 uni0278 style 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-21 Italic reweighted and tightened: closer to the Regular's uni0278 (0.63) than to o (0.49)
 uni027B style 1                  # designed Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): closer to the Regular's uni027B (0.70) than to uni0279 (0.58)
-uni027C kink 4                   # candidate p11-ipa-extensions: 400,350 8.0 degrees; 286,-50 3.0 degrees; 111,-100 1.4 degrees; 235,355 2.1 degrees
+uni027C kink 3                   # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 286,-50 3.1 degrees; 111,-100 1.4 degrees; 235,355 2.1 degrees
 uni027E step 1                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 251,50 5
 uni027F base 1                   # candidate p11-ipa-extensions: 24% of p kept (attach)
 uni027F kink 2                   # candidate p11-ipa-extensions: 387,292 3.8 degrees; 401,376 5.0 degrees
 uni0280 extreme 1                # designed 3a (small caps lighter, 2026-12-14): findings of the redrafted small caps recorded to commit before their cleanup; the designer agreed 2026-12-14 (go for 1); TODO 3a 'Left of' lists them, entries to b
 uni0280.sc kink 2                # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 912,642 4.7 degrees; 613,-38 5.6 degrees
 uni0282 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): lc 123 against 183 (0.68, lighter)
-uni0283 kink 2                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 280,900 1.5 degrees; 286,920 1.6 degrees
+uni0284 smooth 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 54,-120 2.8 degrees
 uni0284 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): lc 157 against 183 (0.86, lighter)
 uni0285 base 1                   # candidate p11-ipa-extensions: 27% of uni0283 kept (attach)
-uni0286 kink 2                   # candidate p11-ipa-extensions: 171,116 2.2 degrees; 178,140 1.0 degrees
 uni0287 zone 2                   # candidate p11-ipa-extensions: bottom -29 from -461; top +15 from 884
 uni0288 style 1                  # designed Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): closer to the Regular's uni0288 (0.76) than to t (0.63)
 uni0289.sc zone 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +3 from 1040
@@ -309,18 +316,15 @@ uni029D.sc step 1                # designed approved by the designer 2026-12-15 
 uni029D.sc zone 1                # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): top +4 from 1040
 uni029E zone 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: top +15 from 884
 uni02A0 kink 2                   # candidate p11-ipa-extensions: 770,860 2.2 degrees; 815,1000 2.9 degrees
-uni02A3 kink 1                   # candidate p11-ipa-extensions: 1039,112 2.6 degrees
-uni02A4 kink 1                   # candidate p11-ipa-extensions: 1240,706 3.9 degrees
-uni02A5 kink 1                   # candidate Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 1039,112 2.6 degrees
 uni02A7 kink 1                   # candidate p11-ipa-extensions: 600,900 1.7 degrees
-uni02A7 smooth 1                 # candidate p11-ipa-extensions: 434,290 2.1 degrees
 uni02A9 kink 1                   # candidate p11-ipa-extensions: 628,860 7.8 degrees
-uni02AB kink 1                   # candidate p11-ipa-extensions: 505,112 2.6 degrees
 uni02AC base 1                   # candidate p11-ipa-extensions: 3% of w kept (attach)
 uni02AC stroke 1                 # candidate p11-ipa-extensions: lc 133 against 167 (0.79, lighter)
 uni02AD base 1                   # candidate p11-ipa-extensions: 3% of H kept (attach)
 uni02AD stroke 1                 # candidate p11-ipa-extensions: lc 110 against 167 (0.66, lighter)
 uni02AD style 1                  # candidate p11-ipa-extensions: closer to the Regular's uni02AD (0.82) than to H (0.20)
+uni02AE stroke 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 188 against 171 (1.10, darker)
+uni02AF stroke 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 188 against 171 (1.10, darker)
 uni02E0 step 3                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 628,1130 69 units aside; 735,1130 60 units aside; 278,1130 68 units aside
 uni0359 kink 2                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): -589,-247 4.8 degrees; -471,-417 1.3 degrees
 uni03D7 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 131 against 183 (0.72, lighter)
@@ -345,10 +349,12 @@ uni0433 stroke 1                 # designed reviewed 2026-12-15 by the designer,
 uni0434 zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni0436 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 151 against 183 (0.82, lighter)
 uni0436.sc zone 2                # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+uni0437 stroke 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 191 against 171 (1.12, darker)
 uni0437.sc stroke 1              # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 uni0438 slant 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 19.7 degrees, not 15.2
 uni043A stroke 1                 # designed 2026-11-12: Italic Greek and Cyrillic lowercase redrawn onto clean nodes (redraw.md), accepted by the designer on proofs/2026-11/bold-italic-cyrillic-followers-2026-11-12.pdf: lc 148 against 167 (0.88, lighte
 uni043A.sc zone 2                # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+uni043B smooth 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 473,812 2.2 degrees
 uni043B stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 157 against 183 (0.86, lighter)
 uni043B zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top -24 from 884
 uni043C stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 160 against 183 (0.87, lighter)
@@ -372,6 +378,7 @@ uni044F stroke 1                 # designed reviewed 2026-12-15 by the designer,
 uni044F.sc zone 1                # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 uni0458.sc zone 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +4 from 1040
 uni0459 slant 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-21 Italic reweighted and tightened: 17.2 degrees, not 15.2
+uni0459 smooth 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 473,812 2.2 degrees
 uni0459 zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top -24 from 884
 uni045B zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf, the stem's edges through the bar mended the same day (italic-zone-mends-2026-12-15.pdf)): 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
 uni045B.sc smooth 2              # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
@@ -436,6 +443,7 @@ uni1D27 zone 1                   # candidate Phase 11 Uralic small caps: top +17
 uni1D2A kink 7                   # candidate Phase 11 Uralic small caps: 191,768 2.1 degrees; 379,439 3.6 degrees; 930,411 4.0 degrees; 1145,716 3.7 degrees; 1079,747 3.6 degrees; 1124,511 2.5 degrees; 226,438 3.3 degrees
 uni1D2A smooth 2                 # candidate Phase 11 Uralic small caps: 507,798 2.1 degrees; 439,781 3.5 degrees
 uni1D2A zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
+uni1D4F smooth 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 374,904 2.0 degrees
 uni1D6B kink 1                   # candidate ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 706,26
 uni1D6B slant 1                  # candidate ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 23.8 d
 uni1D6B step 1                   # candidate ᵫ added (U+1D6B) and the italic e slanted 3 degrees more, approved by the designer 2026-12-20 (proofs/2026-12/p11-ue-ligature-2026-12-20.pdf, p11-italic-e-slant-trial-2026-12-20.pdf): 1015,8
@@ -449,8 +457,10 @@ uni1D79 slant 1                  # candidate ᵹ Ᵹ (insular g) added: 17.2 deg
 uni1D79 stroke 1                 # candidate ᵹ Ᵹ (insular g) added: lc 108 against 167 (0.64, lighter)
 uni1D79.sc kink 1                # candidate ᵹ Ᵹ ᵹ.sc (insular g) added: 496,900 5.0 degrees
 uni1D79.sc slant 1               # candidate ᵹ Ᵹ (insular g) added: 18.1 degrees, not 15.2
+uni1D7A stroke 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 189 against 171 (1.11, darker)
 uni1D7C stroke 1                 # candidate Phase 11 phonetic ext singles: lc 146 against 167 (0.87, lighter)
 uni1D7C zone 1                   # candidate Phase 11 phonetic ext singles: top -23 from 884
+uni1D7D stroke 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 190 against 171 (1.11, darker)
 uni1D7F smooth 1                 # candidate Phase 11 phonetic ext singles: 923,722 2.0 degrees
 uni1D7F zone 1                   # candidate Phase 11 phonetic ext singles: top -16 from 884
 uni1D81 smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 754,-180 2.4 degrees
@@ -467,7 +477,6 @@ uni1D88 stroke 1                 # candidate phase 11 palatal hooks (2026-12-18)
 uni1D89 smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 234,-180 2.3 degrees
 uni1D8A stroke 1                 # candidate phase 11 palatal hooks (2026-12-18): lc 145 against 167 (0.87, lighter)
 uni1D8B smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 449,-180 2.3 degrees
-uni1D8C kink 1                   # candidate phase 11 palatal hooks (2026-12-18): 342,29 3.4 degrees
 uni1D8C slant 1                  # candidate phase 11 palatal hooks (2026-12-18): 23.8 degrees, not 15.2
 uni1D8C smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 369,-180 2.5 degrees
 uni1D8D smooth 1                 # accepted the flag's node, the slant's rounding, half a unit (the designer, 2026-12-23): phase 11 palatal hooks (2026-12-18): 697,-180 2.3 degrees
@@ -477,12 +486,10 @@ uni1D8E.sc stroke 1              # candidate phase 11 palatal hooks + U+A7C6 (20
 uni1D8F zone 1                   # candidate baseline: top +16 from 884
 uni1D90 zone 1                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): top +16 from 884
 uni1D91 stroke 1                 # candidate baseline: lc 190 against 171 (1.11, darker)
-uni1D92 kink 2                   # candidate baseline: 303,-118 6.3 degrees; 313,-59 7.5 degrees
+uni1D92 kink 1                   # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 293,-118 6.0 degrees
 uni1D93 kink 1                   # candidate baseline: 363,-118 5.5 degrees
-uni1D94 smooth 1                 # candidate baseline: 82,-219 2.1 degrees
 uni1D96 kink 1                   # candidate baseline: 336,-112 7.6 degrees
 uni1D96 slant 1                  # candidate baseline: 23.8 degrees, not 15.2
-uni1D96 smooth 1                 # candidate baseline: 281,97 2.3 degrees
 uni1D97 kink 1                   # candidate baseline: 21,46 5.7 degrees
 uni1D99 kink 1                   # candidate baseline: 856,-112 7.1 degrees
 uni1D99 slant 1                  # candidate baseline: 19.7 degrees, not 15.2
@@ -493,9 +500,8 @@ uni1D9A stroke 1                 # candidate baseline: lc 108 against 167 (0.64,
 uni1D9E kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 636
 uni1DA6 step 4                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 123,696 66 units aside; 307,1130 66 units aside; 482,1130 66 units aside; 298,696 66 units aside
 uni1DA8 step 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 312
-uni1DAA smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 263,563 2.3 degrees
 uni1DAB step 3                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 123,696 66 units aside; 307,1130 66 units aside; 482,1130 66 units aside
-uni1DB2 step 2                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 514,1471 57 units aside; 680,1471 57 units aside
+uni1DB2 step 1                   # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 680,1468 57 units aside
 uni1DB5 smooth 1                 # candidate phase 11 palatal hooks (2026-12-18): 272,563 2.8 degrees
 uni1DB8 step 2                   # candidate Phase 11 Uralic small caps: 483,1129 66 units aside; 307,1129 66 units aside
 uni1DBA step 3                   # candidate Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 196,697 69 units aside; 89,697 60 units aside; 546,697 69 units aside
@@ -518,11 +524,14 @@ uni1EFF slant 1                  # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ
 uni1EFF.sc stroke 1              # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): sc 133 against 173 (0.77, lighter)
 uni1EFF.sc zone 1                # candidate 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): bottom -12 from 0
 uni1FC0.iota extreme 1           # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 1049,1354 5 units past
+uni2096 smooth 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 67,-224 2.0 degrees
+uni2098 smooth 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 602,-35 2.0 degrees
 uni20B9 step 1                   # designed 2026-12-15 judged fine (the designer): the middle bar runs past the bowl as in the references; ₹ redrawn (top bar, R leg): 1326,980 70 units aside
 uni20BF step 8                   # designed 2026-11-14 ₿ back to the Regular's, sloped (its own recipe withdrawn on the designer's review, proofs/2026-11/f7-open-reviews-2026-11-14.pdf): its steps as before 2026-11-12: 435,62 60 units aside; 515,120 60
 uni2135 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): lc 305 against 185 (1.65, darker)
 uni2136 stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 80 against 183 (0.44, lighter)
 uni2C66.sc step 3                # designed (as its base uni023E) 2026-10-27 step check added (checks.py step): a candidate to review: 129,62 66 units aside; 122,-48 58 units aside; 154,0 45 units aside
+uni2C68 stroke 1                 # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): lc 188 against 171 (1.10, darker)
 uni2C69 kink 1                   # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s
 uni2C6A kink 1                   # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s
 uni2C6A.sc kink 1                # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s

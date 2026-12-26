@@ -94,7 +94,7 @@ def test_curvature_runs(ufo, ufo_path):
     if source is None:
         pytest.skip("runs are read against a source style")
     listed = read_list(style_data("curvature.txt", ufo_path).name)
-    found = curvature.run_keys(ufo, ufoLib2.Font.open(source))
+    found = curvature.run_keys(ufo, curvature.opened(source, ufo_path))
     new = {k: v for k, v in found.items() if k not in listed}
     stale = sorted(set(listed) - set(found))
     assert not new, ("curvature runs (python scripts/quality/curvature.py UFO --sheet PDF; if intended: "
@@ -126,7 +126,7 @@ def test_curvature_extremes(ufo, ufo_path):
     if source is None:
         pytest.skip("extremes are read against a source style")
     listed = read_list(style_data("curvature-extremes.txt", ufo_path).name)
-    found = curvature.extreme_keys(ufo, ufoLib2.Font.open(source))
+    found = curvature.extreme_keys(ufo, curvature.opened(source, ufo_path))
     new = {k: v for k, v in found.items() if k not in listed}
     stale = sorted(set(listed) - set(found))
     assert not new, ("curvature jumps at extremes (python scripts/quality/curvature.py UFO GLYPH; if intended: "

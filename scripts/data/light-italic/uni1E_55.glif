@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni1E55" format="2">
+  <advance width="1077"/>
+  <unicode hex="1E55"/>
+  <anchor x="539" y="-20" name="DotBelow"/>
+  <anchor x="259" y="-401" name="Bottom"/>
+  <outline>
+    <component base="p"/>
+    <component base="acute" xOffset="-36"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.myiadidot.sides</key>
+      <array>
+        <integer>0</integer>
+        <integer>0</integer>
+      </array>
+      <key>org.myiadidot.standsFor</key>
+      <string>f69a3047888c</string>
+    </dict>
+  </lib>
+</glyph>

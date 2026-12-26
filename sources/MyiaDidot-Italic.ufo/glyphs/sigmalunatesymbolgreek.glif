@@ -6,29 +6,29 @@
 		<contour>
 			<point x="71" y="306" type="curve" smooth="yes"/>
 			<point x="71" y="603"/>
-			<point x="304" y="884"/>
+			<point x="300" y="884"/>
 			<point x="547" y="884" type="curve" smooth="yes"/>
-			<point x="748" y="884"/>
-			<point x="749" y="678"/>
-			<point x="749" y="601" type="curve"/>
-			<point x="706" y="601" type="line"/>
-			<point x="706" y="672"/>
-			<point x="699" y="837"/>
-			<point x="539" y="837" type="curve" smooth="yes"/>
-			<point x="333" y="837"/>
+			<point x="754" y="884"/>
+			<point x="755" y="678"/>
+			<point x="755" y="594" type="curve"/>
+			<point x="701" y="594" type="line"/>
+			<point x="701" y="674"/>
+			<point x="693" y="827"/>
+			<point x="539" y="827" type="curve" smooth="yes"/>
+			<point x="340" y="827"/>
 			<point x="224" y="381"/>
 			<point x="224" y="190" type="curve" smooth="yes"/>
 			<point x="224" y="66"/>
-			<point x="276" y="23"/>
-			<point x="351" y="23" type="curve" smooth="yes"/>
-			<point x="485" y="23"/>
-			<point x="574" y="138"/>
-			<point x="607" y="192" type="curve"/>
+			<point x="279" y="34"/>
+			<point x="351" y="34" type="curve" smooth="yes"/>
+			<point x="482" y="34"/>
+			<point x="568" y="142"/>
+			<point x="605" y="202" type="curve"/>
 			<point x="648" y="178" type="line"/>
 			<point x="551" y="21"/>
-			<point x="426" y="-15"/>
+			<point x="429" y="-15"/>
 			<point x="343" y="-15" type="curve" smooth="yes"/>
-			<point x="193" y="-15"/>
+			<point x="190" y="-15"/>
 			<point x="71" y="105"/>
 		</contour>
 	</outline>
@@ -43,6 +43,13 @@
 				<string>e8a051e6bdac</string>
 				<key>why</key>
 				<string>redrawn onto clean nodes, proofs/2026-11/italic-long-c-tail-2026-11-19.pdf</string>
+			</dict>
+			<key>org.myiadidot.hairlines</key>
+			<dict>
+				<key>amount</key>
+				<integer>11</integer>
+				<key>date</key>
+				<string>2026-12-26</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>

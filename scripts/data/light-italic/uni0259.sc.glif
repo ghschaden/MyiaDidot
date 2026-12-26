@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0259.sc" format="2">
+  <advance width="938"/>
+  <anchor x="647" y="1156" name="Top"/>
+  <anchor x="643" y="1136" name="Acute"/>
+  <anchor x="643" y="1136" name="Grave"/>
+  <anchor x="653" y="1176" name="Dotaccent"/>
+  <anchor x="655" y="1186" name="TopCap"/>
+  <anchor x="370" y="0" name="Bottom"/>
+  <anchor x="364" y="-20" name="DotBelow"/>
+  <anchor x="805" y="921" name="Horn"/>
+  <outline>
+    <component base="uni04D9.sc"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.myiadidot.sides</key>
+      <array>
+        <integer>0</integer>
+        <integer>0</integer>
+      </array>
+      <key>org.myiadidot.standsFor</key>
+      <string>f0aa08aa2a15</string>
+    </dict>
+  </lib>
+</glyph>

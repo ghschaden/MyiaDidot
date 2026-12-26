@@ -9,8 +9,8 @@ import math
 import subprocess
 import sys
 
+import light_italic
 import pytest
-import ufoLib2
 from conftest import ROOT, SOURCES
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
@@ -33,7 +33,7 @@ def test_diagnostics_keyword_only():
 def stroked_n():
     import make_bold as mb
 
-    italic = ufoLib2.Font.open(SOURCES / "MyiaDidot-Italic.ufo")
+    italic = light_italic.opened(SOURCES / "MyiaDidot-Italic.ufo", "MyiaDidot-BoldItalic.ufo")
     slant = math.tan(math.radians(-italic.info.italicAngle))
 
     def run(**kw):

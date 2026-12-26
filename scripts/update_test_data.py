@@ -228,10 +228,10 @@ def main():
             ap.error("--curvature: a generated style (Bold, BoldItalic)")
         lists.append(("curvature.txt", "scripts/quality/curvature.py runs",
                       lambda: curvature.run_keys(ufoLib2.Font.open(args.ufo),
-                                                 ufoLib2.Font.open(curvature.source_of(args.ufo)))))
+                                                 curvature.opened(curvature.source_of(args.ufo), args.ufo))))
         lists.append(("curvature-extremes.txt", "scripts/quality/curvature.py extremes",
                       lambda: curvature.extreme_keys(ufoLib2.Font.open(args.ufo),
-                                                     ufoLib2.Font.open(curvature.source_of(args.ufo)))))
+                                                     curvature.opened(curvature.source_of(args.ufo), args.ufo))))
     if args.stem_lines:
         import importlib.util
 

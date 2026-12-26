@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0440" format="2">
+  <advance width="1077"/>
+  <unicode hex="0440"/>
+  <anchor x="539" y="-20" name="DotBelow"/>
+  <anchor x="681" y="1020" name="Dotaccent"/>
+  <anchor x="670" y="980" name="Grave"/>
+  <anchor x="670" y="980" name="Acute"/>
+  <anchor x="675" y="1000" name="Top"/>
+  <anchor x="259" y="-401" name="Bottom"/>
+  <outline>
+    <component base="p"/>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.myiadidot.sides</key>
+      <array>
+        <integer>0</integer>
+        <integer>0</integer>
+      </array>
+      <key>org.myiadidot.standsFor</key>
+      <string>ab5dee98b852</string>
+    </dict>
+  </lib>
+</glyph>

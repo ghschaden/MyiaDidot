@@ -92,6 +92,7 @@ REACHES = {
     "cyrillic_signs.py": {"Italic", "BoldItalic"},
     "data_bold_italic.py": {"BoldItalic"},
     "italic_inside.py": {"BoldItalic"},
+    "light_italic.py": {"BoldItalic"},
     "stroke_bold.py": {"BoldItalic"},
     "stroke_cache.py": {"BoldItalic"},
     "fair_arcs.py": {"BoldItalic"},
@@ -110,7 +111,7 @@ NON_GENERATOR = frozenset({"only", "only_run", "scratch_out", "check_reproducibl
 STYLE_DATA = {
     "Italic": ("data/aleph/Italic.glif", "data/italic-i/I.glif", "data/oldstyle-italic/*.glif"),
     "Bold": ("data/aleph/BoldItalic.glif",),
-    "BoldItalic": ("data/aleph/BoldItalic.glif",),
+    "BoldItalic": ("data/aleph/BoldItalic.glif", "data/light-italic/*.glif"),
 }
 EXTRA_FILES = ("kerning.plist", "groups.plist", "features.fea")
 

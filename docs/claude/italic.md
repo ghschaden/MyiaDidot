@@ -667,3 +667,31 @@ moves with them: `make pairs` after B and C.
    order of work above ("The designer's round").
 
 - **Small caps' overshoot set to 20, 2026-11-20** (sheets `proofs/2026-11/smallcap-overshoot-{Regular,Italic,Bold,BoldItalic}-2026-11-20.pdf`, approved: "everything good"; each shows 21 glyphs, the re-accepted ones are 2, 72, 44 and 71). The capitals' 28 over 1434 scaled to the small-cap height is 20: the Regular's 46 base small caps (`scripts/sc_overshoot.py`, the extreme's own nodes and handles only, 15..30 over the zone; **not** scaling everything past the zone, which bent smooth nodes beside the extreme: the first method left about 100 new quality findings, this one about 40), the Bold follows in `make generate`, the Italic's drafts through `overshoot_scaled` (HEAD's scale, then the extreme alone to `SC_OVERSHOOT`), the drawn small caps of the three styles by `sc_overshoot.py --drawn-only` (the generators keep them as saved). Order matters: `make check-regular`, `make generate KEEP_DRAFTS=1`, then the drawn fix only if it is not in the UFOs yet, then `make reproduce`; a drawn fix made after a generate leaves what is built on it stale (`scripts/stale.py` lists it). Baselines taken with reasons: quality lists (8, 13, 13, 10 new against 13, 33, 18, 24 gone: the "only shrink" rule bent on net-smaller lists), hinting (the `oe.sc:top1060`-type, 1 or 2 per style), shaping (Italic 34254 and Bold Italic 28045 strings, 72 and 71 glyphs: IPA small capitals and the marks after them, at most 7 units; the Bold's 17 golden cases, s.sc 998 -> 997). Left: the new kinks in ɩ.sc and ꞷ.sc and the Italics' kinks in c.sc, ɔ.sc and ȼ.sc (about 40 findings listed in the quality files), for the designer's eye.
+
+## The hairlines of the small letters (2026-12-26)
+
+The Italic's a c e m n u v w x and their Greek and Cyrillic kind had
+hairlines of 40 units beside the Regular's 48 and their own o's 52.
+`reweight.HAIRLINES` gives each small letter (84, Latin, Greek and
+Cyrillic) what its thinnest stroke lacked, 3 to 11 units, on the thin
+strokes only: a node moves by its share (`hair_shares`: whole up to 70
+units of ink across, nothing from 125), so the stems stay. Emboldening the
+whole letter and taking the stems back bent the joins. Recorded per glyph
+(`org.myiadidot.hairlines`), so a second run changes nothing.
+
+- `HAIR_KEEP`: spots held, where a moved hairline would notch or step at a
+  stem. n's arch root is one: the small caps' stem is read from n's at 300
+  (`make_italic.smallcaps_stage`), and any change of it drafts every small
+  cap anew. n is therefore at 45, not 48.
+- `HAIR_BARS`: н ѳ, a level bar whose nodes sit on the thick strokes.
+- The Bold Italic stays as it was: `make_bold` reads the Italic's glyphs as
+  before the change from `scripts/data/light-italic/`
+  (`scripts/light_italic.py`), and so do the checks that compare the two
+  styles. Less gain on the heavier letters instead moved some ninety
+  accepted letters by a few units and kinked several. A stored form holds
+  only while the Italic's glyph is the one it was stored for; after an
+  edit the Bold Italic follows the Italic again
+  (`tests/test_light_italic.py` names it).
+- Letters recognised by shape changed kind: ŋ ƞ stand as n, į as i
+  (`respace.side_table`), up to 12 units aside.
+- Approved on proofs/2026-12/italic-hairlines-trial-2-2026-12-26.pdf.

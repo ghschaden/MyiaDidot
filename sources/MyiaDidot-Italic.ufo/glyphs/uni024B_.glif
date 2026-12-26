@@ -6,13 +6,13 @@
 		<contour>
 			<point x="62" y="242" type="curve" smooth="yes"/>
 			<point x="62" y="444"/>
-			<point x="221" y="884"/>
+			<point x="218" y="884"/>
 			<point x="552" y="884" type="curve" smooth="yes"/>
-			<point x="630" y="884"/>
-			<point x="727" y="860"/>
-			<point x="755" y="677" type="curve"/>
-			<point x="767" y="677" type="line"/>
-			<point x="898" y="861" type="line"/>
+			<point x="631" y="884"/>
+			<point x="730" y="857"/>
+			<point x="758" y="678" type="curve"/>
+			<point x="766" y="678" type="line"/>
+			<point x="897" y="861" type="line"/>
 			<point x="943" y="861" type="line"/>
 			<point x="723" y="80" type="line"/>
 			<point x="670" y="-114" type="line" smooth="yes"/>
@@ -52,23 +52,23 @@
 			<point x="572" y="90" type="line"/>
 			<point x="607" y="217" type="line"/>
 			<point x="509" y="18"/>
-			<point x="391" y="-15"/>
+			<point x="394" y="-15"/>
 			<point x="297" y="-15" type="curve" smooth="yes"/>
-			<point x="91" y="-15"/>
+			<point x="89" y="-15"/>
 			<point x="62" y="145"/>
 		</contour>
 		<contour>
 			<point x="199" y="165" type="curve" smooth="yes"/>
 			<point x="199" y="45"/>
-			<point x="255" y="23"/>
-			<point x="306" y="23" type="curve" smooth="yes"/>
-			<point x="563" y="23"/>
+			<point x="256" y="29"/>
+			<point x="306" y="29" type="curve" smooth="yes"/>
+			<point x="559" y="29"/>
 			<point x="692" y="520"/>
 			<point x="692" y="659" type="curve" smooth="yes"/>
 			<point x="692" y="757"/>
-			<point x="647" y="837"/>
-			<point x="540" y="837" type="curve" smooth="yes"/>
-			<point x="330" y="837"/>
+			<point x="645" y="831"/>
+			<point x="540" y="831" type="curve" smooth="yes"/>
+			<point x="334" y="831"/>
 			<point x="199" y="362"/>
 		</contour>
 	</outline>
@@ -76,7 +76,7 @@
 	<anchor name="Grave" x="638" y="980"/>
 	<anchor name="Acute" x="638" y="980"/>
 	<anchor name="Top" x="644" y="1000"/>
-	<anchor name="DotBelow" x="231" y="-20"/>
+	<anchor name="DotBelow" x="138" y="-362"/>
 	<anchor name="Bottom" x="352" y="-342"/>
 	<lib>
 		<dict>

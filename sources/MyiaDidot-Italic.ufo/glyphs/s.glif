@@ -12,12 +12,12 @@
 			<point x="247" y="301"/>
 			<point x="247" y="258" type="curve" smooth="yes"/>
 			<point x="247" y="185"/>
-			<point x="135" y="204"/>
-			<point x="135" y="130" type="curve" smooth="yes"/>
-			<point x="135" y="42"/>
-			<point x="271" y="23"/>
-			<point x="337" y="23" type="curve" smooth="yes"/>
-			<point x="442" y="23"/>
+			<point x="137" y="202"/>
+			<point x="137" y="132" type="curve" smooth="yes"/>
+			<point x="137" y="47"/>
+			<point x="270" y="30"/>
+			<point x="337" y="30" type="curve" smooth="yes"/>
+			<point x="441" y="30"/>
 			<point x="540" y="67"/>
 			<point x="540" y="186" type="curve" smooth="yes"/>
 			<point x="540" y="238"/>
@@ -28,9 +28,9 @@
 			<point x="223" y="536"/>
 			<point x="223" y="615" type="curve" smooth="yes"/>
 			<point x="223" y="797"/>
-			<point x="404" y="884"/>
+			<point x="403" y="884"/>
 			<point x="537" y="884" type="curve" smooth="yes"/>
-			<point x="701" y="884"/>
+			<point x="703" y="884"/>
 			<point x="805" y="745"/>
 			<point x="805" y="667" type="curve" smooth="yes"/>
 			<point x="805" y="618"/>
@@ -40,15 +40,15 @@
 			<point x="585" y="574"/>
 			<point x="585" y="628" type="curve" smooth="yes"/>
 			<point x="585" y="708"/>
-			<point x="680" y="690"/>
-			<point x="680" y="737" type="curve" smooth="yes"/>
-			<point x="680" y="775"/>
-			<point x="627" y="837"/>
-			<point x="525" y="837" type="curve" smooth="yes"/>
-			<point x="437" y="837"/>
-			<point x="332" y="792"/>
-			<point x="332" y="669" type="curve" smooth="yes"/>
-			<point x="332" y="606"/>
+			<point x="679" y="691"/>
+			<point x="679" y="736" type="curve" smooth="yes"/>
+			<point x="679" y="773"/>
+			<point x="626" y="830"/>
+			<point x="525" y="830" type="curve" smooth="yes"/>
+			<point x="438" y="830"/>
+			<point x="333" y="790"/>
+			<point x="333" y="668" type="curve" smooth="yes"/>
+			<point x="333" y="606"/>
 			<point x="368" y="579"/>
 			<point x="394" y="560" type="curve" smooth="yes"/>
 			<point x="578" y="425" type="line" smooth="yes"/>
@@ -56,9 +56,9 @@
 			<point x="681" y="336"/>
 			<point x="681" y="264" type="curve" smooth="yes"/>
 			<point x="681" y="93"/>
-			<point x="500" y="-15"/>
+			<point x="501" y="-15"/>
 			<point x="327" y="-15" type="curve" smooth="yes"/>
-			<point x="176" y="-15"/>
+			<point x="175" y="-15"/>
 			<point x="27" y="69"/>
 		</contour>
 	</outline>
@@ -79,6 +79,13 @@
 				<string>d3666293149d</string>
 				<key>why</key>
 				<string>reweighted (scripts/reweight.py, org.myiadidot.reweighted): s thick strokes +28, six -31, a's bowl +20 back of lighten_a's 40; to the references' range on text sheets proofs/2026-12/weight-trial-text-2026-12-01.pdf, italic-a-weight-2026-12-01.pdf, chosen by the designer</string>
+			</dict>
+			<key>org.myiadidot.hairlines</key>
+			<dict>
+				<key>amount</key>
+				<integer>7</integer>
+				<key>date</key>
+				<string>2026-12-26</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>

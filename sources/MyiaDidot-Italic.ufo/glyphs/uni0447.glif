@@ -15,9 +15,9 @@
 			<point x="384" y="493"/>
 			<point x="384" y="378" type="curve" smooth="yes"/>
 			<point x="384" y="314"/>
-			<point x="410" y="306"/>
-			<point x="433" y="306" type="curve" smooth="yes"/>
-			<point x="562" y="306"/>
+			<point x="413" y="313"/>
+			<point x="433" y="313" type="curve" smooth="yes"/>
+			<point x="557" y="313"/>
 			<point x="706" y="548"/>
 			<point x="738" y="659" type="curve" smooth="yes"/>
 			<point x="796" y="861" type="line"/>
@@ -27,11 +27,11 @@
 			<point x="736" y="148"/>
 			<point x="736" y="95" type="curve" smooth="yes"/>
 			<point x="736" y="58"/>
-			<point x="745" y="43"/>
-			<point x="770" y="43" type="curve" smooth="yes"/>
-			<point x="868" y="43"/>
-			<point x="956" y="272"/>
-			<point x="984" y="353" type="curve"/>
+			<point x="749" y="53"/>
+			<point x="770" y="53" type="curve" smooth="yes"/>
+			<point x="862" y="53"/>
+			<point x="949" y="270"/>
+			<point x="981" y="361" type="curve"/>
 			<point x="1024" y="341" type="line"/>
 			<point x="978" y="218"/>
 			<point x="890" y="-15"/>
@@ -43,22 +43,22 @@
 			<point x="616" y="225"/>
 			<point x="633" y="291" type="curve" smooth="yes"/>
 			<point x="675" y="452" type="line"/>
-			<point x="671" y="456" type="line"/>
-			<point x="614" y="363"/>
-			<point x="514" y="260"/>
-			<point x="398" y="260" type="curve" smooth="yes"/>
-			<point x="310" y="260"/>
+			<point x="672" y="447" type="line"/>
+			<point x="622" y="366"/>
+			<point x="516" y="257"/>
+			<point x="398" y="257" type="curve" smooth="yes"/>
+			<point x="307" y="257"/>
 			<point x="260" y="319"/>
 			<point x="260" y="405" type="curve" smooth="yes"/>
 			<point x="260" y="516"/>
 			<point x="344" y="640"/>
 			<point x="344" y="762" type="curve" smooth="yes"/>
 			<point x="344" y="801"/>
-			<point x="336" y="818"/>
-			<point x="309" y="818" type="curve" smooth="yes"/>
-			<point x="212" y="818"/>
-			<point x="122" y="587"/>
-			<point x="95" y="508" type="curve"/>
+			<point x="332" y="808"/>
+			<point x="309" y="808" type="curve" smooth="yes"/>
+			<point x="218" y="808"/>
+			<point x="129" y="589"/>
+			<point x="98" y="500" type="curve"/>
 		</contour>
 	</outline>
 	<lib>
@@ -71,6 +71,13 @@
 				<string>ef7428c9eb5d</string>
 				<key>why</key>
 				<string>redrawn onto clean nodes, proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+			</dict>
+			<key>org.myiadidot.hairlines</key>
+			<dict>
+				<key>amount</key>
+				<integer>11</integer>
+				<key>date</key>
+				<string>2026-12-26</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>

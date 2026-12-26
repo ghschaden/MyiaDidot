@@ -12,22 +12,22 @@
 			<point x="227" y="290"/>
 			<point x="227" y="227" type="curve" smooth="yes"/>
 			<point x="227" y="140"/>
-			<point x="139" y="131"/>
-			<point x="139" y="74" type="curve" smooth="yes"/>
-			<point x="139" y="25"/>
-			<point x="201" y="23"/>
-			<point x="224" y="23" type="curve" smooth="yes"/>
-			<point x="378" y="23"/>
+			<point x="140" y="131"/>
+			<point x="140" y="75" type="curve" smooth="yes"/>
+			<point x="140" y="29"/>
+			<point x="200" y="29"/>
+			<point x="224" y="29" type="curve" smooth="yes"/>
+			<point x="376" y="29"/>
 			<point x="388" y="112"/>
 			<point x="388" y="184" type="curve" smooth="yes"/>
 			<point x="388" y="367"/>
 			<point x="326" y="497"/>
 			<point x="326" y="630" type="curve" smooth="yes"/>
 			<point x="326" y="743"/>
-			<point x="371" y="861"/>
+			<point x="368" y="861"/>
 			<point x="503" y="861" type="curve" smooth="yes"/>
 			<point x="750" y="861" type="line" smooth="yes"/>
-			<point x="779" y="861"/>
+			<point x="778" y="861"/>
 			<point x="787" y="864"/>
 			<point x="787" y="905" type="curve" smooth="yes"/>
 			<point x="787" y="1069" type="line" smooth="yes"/>
@@ -38,17 +38,17 @@
 			<point x="911" y="1105"/>
 			<point x="911" y="1069" type="curve" smooth="yes"/>
 			<point x="911" y="814" type="line"/>
-			<point x="523" y="814" type="line" smooth="yes"/>
-			<point x="494" y="814"/>
+			<point x="523" y="809" type="line" smooth="yes"/>
+			<point x="495" y="809"/>
 			<point x="457" y="814"/>
 			<point x="457" y="723" type="curve" smooth="yes"/>
 			<point x="457" y="604"/>
 			<point x="520" y="411"/>
 			<point x="520" y="281" type="curve" smooth="yes"/>
 			<point x="520" y="107"/>
-			<point x="407" y="-15"/>
+			<point x="409" y="-15"/>
 			<point x="239" y="-15" type="curve" smooth="yes"/>
-			<point x="125" y="-15"/>
+			<point x="124" y="-15"/>
 			<point x="7" y="41"/>
 		</contour>
 	</outline>
@@ -68,6 +68,13 @@
 				<string>3acb62f787bd</string>
 				<key>why</key>
 				<string>redrawn onto clean nodes, proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+			</dict>
+			<key>org.myiadidot.hairlines</key>
+			<dict>
+				<key>amount</key>
+				<integer>6</integer>
+				<key>date</key>
+				<string>2026-12-26</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>

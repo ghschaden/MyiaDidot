@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 _spec = importlib.util.spec_from_file_location("_stem_lines_core", ROOT / "scripts" / "stem_lines.py")
 stem_lines = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(stem_lines)
+import light_italic  # noqa: E402
 from source_ufo import source_of  # noqa: E402
 
 OUT = ROOT / "build" / "quality"
@@ -45,7 +46,7 @@ def style_of(path):
 
 def source_font(path, source=None):
     src = source_of(path, source, styles=SOURCE)
-    return ufoLib2.Font.open(src) if src else None
+    return light_italic.opened(src, path) if src else None
 
 
 def found(font, source=None):

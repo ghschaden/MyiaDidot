@@ -3,6 +3,7 @@
 import math
 import sys
 
+import light_italic
 import numpy as np
 import pytest
 import ufoLib2
@@ -300,7 +301,7 @@ ONE_WAY = {"uni0436": 3.0, "W": 21.0, "Z": 1.0}
 
 @pytest.mark.parametrize("name", sorted(ONE_WAY))
 def test_stroked_the_same_either_way(name):
-    italic = ufoLib2.Font.open(SOURCES / "MyiaDidot-Italic.ufo")
+    italic = light_italic.opened(SOURCES / "MyiaDidot-Italic.ufo", "MyiaDidot-BoldItalic.ufo")
     g = italic[name]
     apart = farthest_apart(stroked_from_italic(italic, g), stroked_from_italic(italic, reversed_glyph(g)))
     assert apart <= ONE_WAY[name], f"{name}: {apart:.2f} units apart by direction"
@@ -372,7 +373,7 @@ def test_the_stroker_input_names_the_cuts_of_pathops():
     from respace import sides_off
     from stroke_bold import merged_input
 
-    italic = ufoLib2.Font.open(SOURCES / "MyiaDidot-Italic.ufo")
+    italic = light_italic.opened(SOURCES / "MyiaDidot-Italic.ufo", "MyiaDidot-BoldItalic.ufo")
     sides_off(italic)  # as make_bold reads it
     slant = math.tan(math.radians(-italic.info.italicAngle))
     rec = RecordingPen()
@@ -392,7 +393,7 @@ def test_a_cut_of_the_input_does_not_join_into_crossed_handles():
     it, a 20-degree wobble once rounded (2026-12-03): every handle of the
     stroked p's left side between two curves is 5
     units or longer"""
-    italic = ufoLib2.Font.open(SOURCES / "MyiaDidot-Italic.ufo")
+    italic = light_italic.opened(SOURCES / "MyiaDidot-Italic.ufo", "MyiaDidot-BoldItalic.ufo")
     g = stroked_from_italic(italic, italic["p"])
     short = []
     for c in g.contours:

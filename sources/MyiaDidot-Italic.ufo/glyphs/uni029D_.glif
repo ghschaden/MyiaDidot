@@ -10,11 +10,11 @@
 			<point x="411" y="718"/>
 			<point x="411" y="760" type="curve" smooth="yes"/>
 			<point x="411" y="800"/>
-			<point x="401" y="818"/>
-			<point x="372" y="818" type="curve" smooth="yes"/>
-			<point x="265" y="818"/>
-			<point x="164" y="576"/>
-			<point x="134" y="492" type="curve"/>
+			<point x="399" y="812"/>
+			<point x="372" y="812" type="curve" smooth="yes"/>
+			<point x="268" y="812"/>
+			<point x="168" y="577"/>
+			<point x="136" y="488" type="curve"/>
 			<point x="95" y="504" type="line"/>
 			<point x="139" y="633"/>
 			<point x="248" y="884"/>
@@ -33,13 +33,13 @@
 			<point x="196" y="-433"/>
 			<point x="95" y="-482"/>
 			<point x="-10" y="-482" type="curve" smooth="yes"/>
-			<point x="-140" y="-482"/>
+			<point x="-141" y="-482"/>
 			<point x="-225" y="-407"/>
 			<point x="-200" y="-315" type="curve" smooth="yes"/>
 			<point x="-175" y="-223"/>
-			<point x="-49" y="-148"/>
-			<point x="81" y="-148" type="curve" smooth="yes"/>
-			<point x="113" y="-148"/>
+			<point x="-50" y="-142"/>
+			<point x="81" y="-142" type="curve" smooth="yes"/>
+			<point x="112" y="-142"/>
 			<point x="142" y="-153"/>
 			<point x="168" y="-161" type="curve"/>
 		</contour>
@@ -63,18 +63,18 @@
 			<point x="132" y="-290"/>
 			<point x="132" y="-275" type="curve" smooth="yes"/>
 			<point x="132" y="-228"/>
-			<point x="108" y="-194"/>
+			<point x="106" y="-194"/>
 			<point x="68" y="-194" type="curve" smooth="yes"/>
-			<point x="18" y="-194"/>
+			<point x="20" y="-194"/>
 			<point x="-37" y="-248"/>
 			<point x="-56" y="-315" type="curve" smooth="yes"/>
 			<point x="-60" y="-329"/>
 			<point x="-61" y="-343"/>
 			<point x="-61" y="-356" type="curve" smooth="yes"/>
 			<point x="-61" y="-403"/>
-			<point x="-37" y="-436"/>
-			<point x="2" y="-436" type="curve" smooth="yes"/>
-			<point x="52" y="-436"/>
+			<point x="-35" y="-430"/>
+			<point x="2" y="-430" type="curve" smooth="yes"/>
+			<point x="50" y="-430"/>
 			<point x="108" y="-382"/>
 		</contour>
 	</outline>
@@ -85,11 +85,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-22</string>
+				<string>2026-12-26</string>
 				<key>glyph</key>
-				<string>c31227d7cc68</string>
+				<string>6c5f030e7c52</string>
 				<key>review</key>
-				<string>proofs/2026-12/marks-below-2026-12-22.pdf</string>
+				<string>proofs/2026-12/italic-hairlines-built-2026-12-26.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
@@ -101,6 +101,13 @@
 				<string>646523244cda</string>
 				<key>why</key>
 				<string>the counter's right wall: a 29-degree knee where the loop's inner edge meets the stem's leaning edge, made one smooth curve by hand</string>
+			</dict>
+			<key>org.myiadidot.hairlines</key>
+			<dict>
+				<key>amount</key>
+				<integer>6</integer>
+				<key>date</key>
+				<string>2026-12-26</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>

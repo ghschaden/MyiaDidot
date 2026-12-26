@@ -26,6 +26,27 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 The Italic's small letters: heavier hairlines
+  - Approved by the designer on proofs/2026-12/italic-hairlines-trial-2-2026-12-26.pdf, after a first
+    sheet (italic-hairlines-trial-2026-12-26.pdf, form A).
+  - The thin strokes of a c e m n u v w x and of the Greek and Cyrillic letters like them were 40
+    units, against the Regular's 48 and 52 in the Italic's own o. Each of 84 letters gets what its
+    thinnest stroke lacked, 3 to 11 units: e 48 now. b f o ß and others had it already. Stems,
+    capitals and figures are unchanged. н ѳ gain at their bar; n's arch root is held, since the small
+    caps are measured from n's stem (n is at 45).
+  - The letters built from these follow: the phonetic and other extended Latin letters, ligatures,
+    superiors, the Bulgarian and Serbian forms, the small caps of ə ɛ ɩ ɋ ꞷ.
+  - ŋ ƞ now have n's sides and į has i's, up to 12 units from where they stood: the generator knows them by
+    their shape, which is nearer now.
+  - The dot below p q (and what is made of them) hangs under the foot, as in the Bold Italic: beside the
+    descender it touched the foot's serif, now a little thicker (marks_below.py).
+  - The accepted letters that changed, before and after:
+    proofs/2026-12/italic-hairlines-built-2026-12-26.pdf.
+  - The Bold Italic is unchanged. It is made from the Italic's letters as they were before,
+    kept in scripts/data/light-italic (scripts/light_italic.py).
+  - Baselines, the Italic's only: outline, quality, stem, needle and hinting lists, widths and
+    kerning, lookup counts, the accepted letters, shaping.
+
 2026-12-26 Signs nearer to letters and figures (Bold, Bold Italic); the division sign; the italics' trade mark
   - Approved by the designer on proofs/2026-12/signs-sides-trial-2026-12-26.pdf (form A).
   - & * % ‰ § † ‡ ¶ and the degree sign, and # in the Bold Italic, stood further from their neighbours

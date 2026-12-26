@@ -68,6 +68,7 @@ from fontTools.pens.transformPen import TransformPen
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import light_italic
 from case_reference import reference_top
 from source_ufo import source_of
 
@@ -516,7 +517,7 @@ def check(font, path=None, kinds=KINDS, source=None):
         rest += accents(font, shapes)
     if "wobble" in kinds and path and Path(path).name.endswith(("-Bold.ufo", "-BoldItalic.ufo")):
         src_path = source_of(path, source)
-        rest += wobbles(font, ufoLib2.Font.open(src_path))
+        rest += wobbles(font, light_italic.opened(src_path, path))
     if "width" in kinds and path and Path(path).name.endswith("-Bold.ufo"):
         regular = ufoLib2.Font.open(source_of(path, source))
         rest += widths(font, regular)

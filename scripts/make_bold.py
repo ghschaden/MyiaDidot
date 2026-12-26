@@ -149,6 +149,7 @@ from data_regular import SOURCE_LOOPS
 from derive import embolden, embolden_by_weight, embolden_simple, rezone, uncross
 from glyph_lint import fix
 from italic_geometry import XH, shear
+from light_italic import lighten
 from make_italic import (
     SOURCE_KEY,
     _drop_collinear,
@@ -2069,6 +2070,11 @@ def main():
     kept = saved(args.bold, plain=True)
     regular = ufoLib2.Font.open(args.regular)
     font = ufoLib2.Font.open(args.regular)
+    if style_of(regular).italic:  # the letters as before the Italic's heavier hairlines
+        for f in (regular, font):
+            light, edited = lighten(f)
+        print(f"  {len(light)} letters read as before the Italic's heavier hairlines (light_italic.py)"
+              + (f"; edited since, read as they are: {' '.join(edited)}" if edited else ""))
     # each style has its own LOWER_SIDES, given at the end
     sides_off(regular)
     sides_off(font)

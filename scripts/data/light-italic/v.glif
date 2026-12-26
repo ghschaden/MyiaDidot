@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="v" format="2">
+  <advance width="955"/>
+  <unicode hex="0076"/>
+  <anchor x="617" y="1020" name="Dotaccent"/>
+  <anchor x="606" y="980" name="Grave"/>
+  <anchor x="606" y="980" name="Acute"/>
+  <anchor x="611" y="1000" name="Top"/>
+  <anchor x="364" y="0" name="Bottom"/>
+  <outline>
+    <contour>
+      <point x="75" y="520" type="line"/>
+      <point x="117" y="639"/>
+      <point x="220" y="884"/>
+      <point x="370" y="884" type="curve" smooth="yes"/>
+      <point x="468" y="884"/>
+      <point x="502" y="780"/>
+      <point x="502" y="698" type="curve" smooth="yes"/>
+      <point x="502" y="641"/>
+      <point x="485" y="552"/>
+      <point x="462" y="500" type="curve" smooth="yes"/>
+      <point x="335" y="211" type="line" smooth="yes"/>
+      <point x="312" y="159"/>
+      <point x="300" y="131"/>
+      <point x="300" y="97" type="curve" smooth="yes"/>
+      <point x="300" y="30"/>
+      <point x="345" y="23"/>
+      <point x="380" y="23" type="curve" smooth="yes"/>
+      <point x="632" y="23"/>
+      <point x="831" y="397"/>
+      <point x="831" y="601" type="curve" smooth="yes"/>
+      <point x="831" y="614"/>
+      <point x="829" y="620"/>
+      <point x="822" y="638" type="curve" smooth="yes"/>
+      <point x="811" y="666"/>
+      <point x="793" y="670"/>
+      <point x="767" y="675" type="curve" smooth="yes"/>
+      <point x="726" y="683"/>
+      <point x="656" y="704"/>
+      <point x="656" y="787" type="curve" smooth="yes"/>
+      <point x="656" y="863"/>
+      <point x="714" y="884"/>
+      <point x="758" y="884" type="curve" smooth="yes"/>
+      <point x="886" y="884"/>
+      <point x="902" y="708"/>
+      <point x="902" y="667" type="curve" smooth="yes"/>
+      <point x="902" y="550"/>
+      <point x="764" y="-15"/>
+      <point x="358" y="-15" type="curve" smooth="yes"/>
+      <point x="224" y="-15"/>
+      <point x="192" y="94"/>
+      <point x="192" y="163" type="curve" smooth="yes"/>
+      <point x="192" y="218"/>
+      <point x="212" y="318"/>
+      <point x="231" y="361" type="curve" smooth="yes"/>
+      <point x="358" y="649" type="line" smooth="yes"/>
+      <point x="385" y="710"/>
+      <point x="392" y="729"/>
+      <point x="392" y="764" type="curve" smooth="yes"/>
+      <point x="392" y="799"/>
+      <point x="385" y="826"/>
+      <point x="349" y="826" type="curve" smooth="yes"/>
+      <point x="242" y="826"/>
+      <point x="146" y="593"/>
+      <point x="115" y="508" type="curve"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>org.myiadidot.sides</key>
+      <array>
+        <integer>20</integer>
+        <integer>32</integer>
+      </array>
+      <key>org.myiadidot.standsFor</key>
+      <string>62a5ba91ac44</string>
+    </dict>
+  </lib>
+</glyph>

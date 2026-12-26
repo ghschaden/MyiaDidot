@@ -13,9 +13,9 @@
 			<point x="400" y="1429"/>
 			<point x="400" y="1431" type="curve" smooth="yes"/>
 			<point x="400" y="1442"/>
-			<point x="385" y="1443"/>
-			<point x="377" y="1443" type="curve" smooth="yes"/>
-			<point x="203" y="1443" type="line"/>
+			<point x="386" y="1437"/>
+			<point x="377" y="1437" type="curve" smooth="yes"/>
+			<point x="199" y="1437" type="line"/>
 			<point x="217" y="1495" type="line"/>
 			<point x="586" y="1495" type="line"/>
 			<point x="254" y="268" type="line" smooth="yes"/>
@@ -26,11 +26,11 @@
 			<point x="209" y="105"/>
 			<point x="209" y="95" type="curve" smooth="yes"/>
 			<point x="209" y="57"/>
-			<point x="219" y="43"/>
-			<point x="243" y="43" type="curve" smooth="yes"/>
-			<point x="342" y="43"/>
-			<point x="429" y="271"/>
-			<point x="457" y="353" type="curve"/>
+			<point x="221" y="49"/>
+			<point x="243" y="49" type="curve" smooth="yes"/>
+			<point x="339" y="49"/>
+			<point x="425" y="270"/>
+			<point x="455" y="357" type="curve"/>
 			<point x="497" y="341" type="line"/>
 			<point x="451" y="217"/>
 			<point x="364" y="-15"/>
@@ -55,6 +55,13 @@
 				<string>6a5792cebde0</string>
 				<key>why</key>
 				<string>redrawn onto clean nodes, proofs/2026-11/italic-long-c-2026-11-18.pdf</string>
+			</dict>
+			<key>org.myiadidot.hairlines</key>
+			<dict>
+				<key>amount</key>
+				<integer>6</integer>
+				<key>date</key>
+				<string>2026-12-26</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
