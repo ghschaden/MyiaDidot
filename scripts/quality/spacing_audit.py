@@ -231,6 +231,16 @@ def audit(style, path):
     return me, res, counts, widths, [r.name for r in refs]
 
 
+def kinds_outside(style, path):
+    """{"kind kind": units off} of the kinds whose median lies outside the
+    references' by more than TOLERANCE, and the word space; {} without them."""
+    me, res, _, widths, names = audit(style, path)
+    if not names:
+        raise FileNotFoundError("build/refs")
+    off = [(f"{a} {b}", d) for a, b, d, *_ in res["kinds"]] + [(w, d) for w, _, _, d in widths if w == "word space"]
+    return {k: round(d * me.xh / 100) for k, d in off if d and abs(d) > TOLERANCE}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("style")

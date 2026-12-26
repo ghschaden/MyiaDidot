@@ -216,6 +216,19 @@ Moved from CLAUDE.md (its ground rules apply).
   (winding.orient in style_write.write and smallcaps); a glyph drawn by
   hand or a script that writes a UFO directly must wind so too.
 
+## What a page shows (2026-12-26)
+
+- `test_spacing_kinds.py`: whole kinds of characters and the word space against the
+  references (`spacing_audit.kinds_outside`; lists `spacing-kinds*.txt`,
+  `update_test_data.py --kinds --ufo UFO`). Single pairs are not held.
+- `test_letters_differ.py`: letters drawn alike are in `SAME` with why; `OPEN` and
+  `OPEN_ITALIC` hold those still to be drawn apart.
+- `test_line_height.py`, `test_sign_heights.py` (`CANDIDATE`: found, not judged),
+  `test_hairlines.py`, `test_feature_pairs.py`.
+- `test_plain_text.py`: the build step of `mark_anchors.py` leaves text without loose
+  marks alone, by comparison with `font_builds`' variant `plain_otf`, compiled without
+  it. The shaping report cannot show this: both its sides have the present step.
+
 ## The layout metrics (2026-12-25)
 
 `tests/test_layout_metrics.py` holds what README ("Versions and layout

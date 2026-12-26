@@ -26,6 +26,21 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 Tests for what a page shows: spacing by kind, letters that differ, line height, features together
+  - Seven test modules; no glyph changes.
+    test_spacing_kinds.py: the median pair of each two kinds of character and the word space against the
+    references' range (spacing_audit.py; known ones in tests/data/spacing-kinds*.txt, 53 lines, all candidates).
+    test_letters_differ.py: no two letters of an alphabet drawn alike but the listed ones, and those most
+    often confused clearly apart. test_line_height.py: the common letters inside the line, stacked marks
+    clear of the next lines. test_plain_text.py: text without loose marks is set the same with and without
+    the build step for marks (a "plain_otf" build in font_builds.py). test_feature_pairs.py: two and three
+    features at once. test_sign_heights.py: dashes, signs and accents at matching heights in the four
+    styles. test_hairlines.py: the thinnest strokes at 9 pt, those of superiors at least a 600 dpi dot.
+  - Found by them, open in TODO.md: the bolds' division sign has its upper dot some 50 units further from
+    the bar than the lower one; the kinds of character spaced outside the references' range.
+  - The Latin gamma is the Greek one in all styles, and the italics' alpha their a (apart only in text tagged
+    as IPA): to be drawn apart (the designer). Trial: proofs/2026-12/ipa-forms-trial-2026-12-26.pdf.
+
 2026-12-26 Marks on small letters above and below the line, and on digits; the overline at one height
   - Approved by the designer on proofs/2026-12/marks-on-superscripts-trial-2026-12-26.pdf; as
     built, with the overline on tall letters: marks-on-superscripts-2026-12-26.pdf.
@@ -9541,6 +9556,7 @@ TODO.md.
 
 From "1.000 release":
 
+- [x] (2026-12-26, see the ChangeLog) **Tests still to write**: spacing by kind, letters that must differ, line height with stacked marks, plain text and the build step, features together, heights across the styles, hairlines at 9 pt.
 - [x] (2026-12-25, see the ChangeLog) **Left of the spacing audit**: the bolds' brackets and quotes; Greek beside the italics' slash found to be right.
 - [x] (2026-12-25, see the ChangeLog) **An accented narrow letter after a hook** (`ʃĩ ʃï fɪ̃ fɨ̃`, and `ɗ ʄ ɠ`), in all four styles.
 - [x] (2026-12-26, see the ChangeLog) **The tilde and the bar through a letter**: one height, wider where lost.

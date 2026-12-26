@@ -28,6 +28,7 @@ CACHE_DIR = None  # override in tests
 PRUNE_DAYS = 30
 OPTIONS = {
     "test_otf": ("otf", {"useProductionNames": False, "optimizeCFF": 0}),
+    "plain_otf": ("otf", {"useProductionNames": False, "optimizeCFF": 0}),  # without the build step
     "release_otf": ("otf", {}),
     "cff_otf": ("otf", {"removeOverlaps": True}),
     "hint_ttf": ("ttf", {"flattenComponents": True, "removeOverlaps": True}),
@@ -92,7 +93,8 @@ def compiled_variant(source, variant):
             if content_hash(copy) != digest:
                 raise RuntimeError("source changed during compilation snapshot; retry")
             font = ufoLib2.Font.open(copy)
-            mark_anchors.finish(font)
+            if variant != "plain_otf":
+                mark_anchors.finish(font)
             with atomic_output(path) as temporary:
                 compiler = ufo2ft.compileOTF if kind == "otf" else ufo2ft.compileTTF
                 compiler(font, **options).save(temporary)
