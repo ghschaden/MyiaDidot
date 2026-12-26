@@ -6,8 +6,6 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
-- [ ] **Left of the kinds of character spaced outside the references' range** (`tests/data/spacing-kinds*.txt`; the signs of the bolds are done, 2026-12-26): Greek, Cyrillic, the phonetic letters and modifiers, the Bold's brackets beside capitals, to judge or mend.
-- [ ] **`№` in the uprights**: a hole after it (its right margin 322 in the Regular, 338 in the Bold; most references set the next character about 300 nearer).
 - [ ] **Spacing the tests do not see**, before 0.95: `test_latin_pairs` judges only pairs that are kerned (`{ɬ` stood tight unseen until it had a kern): the common pairs without a kern too. (Whole kinds: `tests/test_spacing_kinds.py`.)
 - [ ] **By hand, with 0.95**: print at the sizes the README names, text at 10–12 pt and footnotes at 9 pt (8 pt is warned against there: no test); the trial book set again with the new build.
 - [ ] **Shapers not at hand**: the designer has no InDesign and no macOS. Core Text (macOS) and DirectWrite (Windows, Word) could be tried on GitHub's own runners with the page of `tests/test_latex_marks.py`; InDesign only by a tester of 0.95, and the release notes say it is untested.

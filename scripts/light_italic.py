@@ -10,7 +10,8 @@ less gain, its letters came out a few units off, with new kinks. So
 make_bold reads the letters as they were, from scripts/data/light-italic/:
 every glyph the change reached (those reweighted, those derived from them,
 composites whose parts moved), each with the fingerprint of the Italic's glyph
-it stands for. A glyph of the Italic edited since has another
+it stands for. Both without the letters' sides (respace.sides_on), so that a new
+spacing of the Italic leaves them in force. A glyph of the Italic edited since has another
 fingerprint: its stored form is left aside and named in the log, and the Bold
 Italic follows the Italic again (look at its hairlines then: they gain
 what the Italic's did). After an edit that is not meant for the Bold Italic:
@@ -29,7 +30,7 @@ from fontTools.ufoLib.glifLib import readGlyphFromString, writeGlyphToString
 from ufoLib2.objects import Glyph
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from respace import SIDES_KEY  # noqa: E402
+from respace import sides_again, sides_off  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "scripts/data/light-italic"
@@ -48,6 +49,8 @@ def fingerprint(g):
 
 def store(before, now=ROOT / "sources/MyiaDidot-Italic.ufo"):
     before, now = ufoLib2.Font.open(before), ufoLib2.Font.open(now)
+    for font in (before, now):
+        sides_off(font)
     shutil.rmtree(DATA, ignore_errors=True)
     DATA.mkdir(parents=True)
     used, count = set(), 0
@@ -56,7 +59,6 @@ def store(before, now=ROOT / "sources/MyiaDidot-Italic.ufo"):
             continue
         g.lib.clear()
         g.lib[FOR_KEY] = new
-        g.lib[SIDES_KEY] = list(before.lib.get(SIDES_KEY, {}).get(g.name, (0, 0)))
         name = userNameToFileName(g.name, existing=used, suffix=".glif")
         used.add(name.lower())
         (DATA / name).write_text(writeGlyphToString(g.name, g, g.drawPoints))
@@ -72,18 +74,15 @@ def lighten(font):
         text = path.read_text()
         g = found[re.search(r'<glyph name="([^"]+)"', text)[1]] = Glyph()
         readGlyphFromString(text, g, g.getPointPen())
+    sides = sides_off(font)
     same = {n for n, g in found.items() if n in font and fingerprint(font[n]) == g.lib[FOR_KEY]}
-    # the side space each stood with (respace.sides_on, which make_bold takes off again)
-    sides = {n: v for n, v in font.lib.get(SIDES_KEY, {}).items() if n not in same}
-    sides |= {n: v for n in same if any(v := found[n].lib[SIDES_KEY])}
-    if SIDES_KEY in font.lib:
-        font.lib[SIDES_KEY] = dict(sorted(sides.items()))
     for g in font:  # the Italic's record, not for the Bold Italic
         g.lib.pop(HAIR_KEY, None)
     for name in same:
         g, old = font[name], found[name]
         g.contours[:], g.components[:] = old.contours, old.components
         g.width, g.anchors = old.width, old.anchors
+    sides_again(font, sides)  # the Italic's as they are now
     return sorted(same), sorted(set(found) - same)
 
 

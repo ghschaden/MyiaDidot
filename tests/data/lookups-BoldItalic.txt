@@ -58,7 +58,7 @@ GSUB liga type4 x1: longs longs_longs
 GSUB liga type4 x1: f ff
 GSUB dlig type4 x1: Q T c s ...
 GSUB dlig type4 x1: f ff
-GSUB calt type6 x32: f
+GSUB calt type6 x31: f
 GSUB - type1 x1: f ff
 GSUB calt type6 x1: f ff
 GSUB - type1 x1: f ff
@@ -210,6 +210,10 @@ GPOS - type1 x1: uni0260
 GPOS - type1 x1: uni0260
 GPOS - type1 x1: uni0260
 GPOS - type1 x1: uni0260
+GPOS kern type8 x6: uni0281
+GPOS - type1 x1: uni0281
+GPOS - type1 x1: uni0281
+GPOS - type1 x1: uni0281
 GPOS kern type8 x1: uni0283
 GPOS - type1 x1: uni0283
 GPOS - type1 x1: uni0283
@@ -285,6 +289,13 @@ GPOS - type1 x1: uni0295
 GPOS - type1 x1: uni0295
 GPOS - type1 x1: uni0295
 GPOS - type1 x1: uni0295
+GPOS kern type8 x1: uni029B
+GPOS - type1 x1: uni029B
+GPOS - type1 x1: uni029B
+GPOS - type1 x1: uni029B
+GPOS - type1 x1: uni029B
+GPOS - type1 x1: uni029B
+GPOS - type1 x1: uni029B
 GPOS kern type8 x1: uni02A0
 GPOS - type1 x1: uni02A0
 GPOS - type1 x1: uni02A0
@@ -314,6 +325,9 @@ GPOS - type1 x1: uni02A1
 GPOS - type1 x1: uni02A1
 GPOS - type1 x1: uni02A1
 GPOS kern type8 x1: uni02A2
+GPOS - type1 x1: uni02A2
+GPOS - type1 x1: uni02A2
+GPOS - type1 x1: uni02A2
 GPOS - type1 x1: uni02A2
 GPOS - type1 x1: uni02A2
 GPOS - type1 x1: uni02A2

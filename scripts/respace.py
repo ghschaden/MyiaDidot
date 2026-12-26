@@ -205,6 +205,13 @@ def _sides_alike(font, sides, letters, top):
     out = {n: v for n, v in bases.items() if v != (0, 0)}
     out.update({n: sides[c] for n, c in named.items()
                 if c in sides and unicodedata.category(c) in cases})  # (æ œ, by hand)
+    given = {n for n, c in named.items() if c in sides and is_greek(c)}
+
+    def made_of(g):
+        """the glyphs g is composed on, theirs too"""
+        parts = {c.baseGlyph for c in g.components if c.baseGlyph in font}
+        return parts.union(*(made_of(font[n]) for n in parts))
+
     for g in font:
         stem, _, suffix = g.name.partition(".")
         first = named.get(g.name) or named.get(stem.split("_")[0]) or ""
@@ -212,7 +219,8 @@ def _sides_alike(font, sides, letters, top):
                 or unicodedata.category(first) not in cases or not g.width):
             continue
         if is_greek(first) and not upper:
-            out[g.name] = (0, 0)  # (ο made of o keeps its own)
+            if not made_of(g) & given:  # (έ follows an ε the table names)
+                out[g.name] = (0, 0)  # (ο made of o keeps its own)
             continue
         if not g.contours or not (upper or "LATIN" in unicodedata.name(first, "") or g.name in latin or suffix.startswith("locl")):
             continue

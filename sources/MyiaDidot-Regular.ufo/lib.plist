@@ -2403,7 +2403,15 @@
 			<string>added</string>
 			<key>quotedblleft uni1D6C</key>
 			<string>added</string>
+			<key>quotedblleft uni1F0A</key>
+			<string>added</string>
 			<key>quotedblleft uni1F0B</key>
+			<string>added</string>
+			<key>quotedblleft uni1F0D</key>
+			<string>added</string>
+			<key>quotedblleft uni1F0E</key>
+			<string>added</string>
+			<key>quotedblleft uni1F0F</key>
 			<string>added</string>
 			<key>quotedblleft uni1F1B</key>
 			<string>added</string>
@@ -2419,7 +2427,15 @@
 			<string>added</string>
 			<key>quotedblleft uni1F6B</key>
 			<string>added</string>
+			<key>quotedblleft uni1F8A</key>
+			<string>added</string>
 			<key>quotedblleft uni1F8B</key>
+			<string>added</string>
+			<key>quotedblleft uni1F8D</key>
+			<string>added</string>
+			<key>quotedblleft uni1F8E</key>
+			<string>added</string>
+			<key>quotedblleft uni1F8F</key>
 			<string>added</string>
 			<key>quotedblleft uni1F9B</key>
 			<string>added</string>
@@ -2443,7 +2459,15 @@
 			<string>added</string>
 			<key>quoteleft uni1D6C</key>
 			<string>added</string>
+			<key>quoteleft uni1F0A</key>
+			<string>added</string>
 			<key>quoteleft uni1F0B</key>
+			<string>added</string>
+			<key>quoteleft uni1F0D</key>
+			<string>added</string>
+			<key>quoteleft uni1F0E</key>
+			<string>added</string>
+			<key>quoteleft uni1F0F</key>
 			<string>added</string>
 			<key>quoteleft uni1F1B</key>
 			<string>added</string>
@@ -2459,7 +2483,15 @@
 			<string>added</string>
 			<key>quoteleft uni1F6B</key>
 			<string>added</string>
+			<key>quoteleft uni1F8A</key>
+			<string>added</string>
 			<key>quoteleft uni1F8B</key>
+			<string>added</string>
+			<key>quoteleft uni1F8D</key>
+			<string>added</string>
+			<key>quoteleft uni1F8E</key>
+			<string>added</string>
+			<key>quoteleft uni1F8F</key>
 			<string>added</string>
 			<key>quoteleft uni1F9B</key>
 			<string>added</string>
@@ -3185,6 +3217,8 @@
 			<string>added</string>
 			<key>uni0260 uni0296</key>
 			<string>added</string>
+			<key>uni0260 uni0298</key>
+			<string>added</string>
 			<key>uni0260 uni029D</key>
 			<string>added</string>
 			<key>uni0260 uni02A1</key>
@@ -3298,6 +3332,8 @@
 			<key>uni027F uni029D</key>
 			<string>added</string>
 			<key>uni0281 sixsuperior</key>
+			<string>added</string>
+			<key>uni0281 uni0281</key>
 			<string>added</string>
 			<key>uni0281 zerosuperior</key>
 			<string>added</string>
@@ -6632,6 +6668,16 @@
 				<integer>35</integer>
 				<integer>10</integer>
 			</array>
+			<key>emdash</key>
+			<array>
+				<integer>0</integer>
+				<integer>26</integer>
+			</array>
+			<key>endash</key>
+			<array>
+				<integer>0</integer>
+				<integer>26</integer>
+			</array>
 			<key>eng</key>
 			<array>
 				<integer>-9</integer>
@@ -7577,10 +7623,15 @@
 				<integer>8</integer>
 				<integer>24</integer>
 			</array>
+			<key>uni0264</key>
+			<array>
+				<integer>-31</integer>
+				<integer>0</integer>
+			</array>
 			<key>uni0265</key>
 			<array>
 				<integer>-9</integer>
-				<integer>0</integer>
+				<integer>-13</integer>
 			</array>
 			<key>uni0266</key>
 			<array>
@@ -7601,6 +7652,11 @@
 			<array>
 				<integer>-9</integer>
 				<integer>-11</integer>
+			</array>
+			<key>uni026C</key>
+			<array>
+				<integer>0</integer>
+				<integer>-55</integer>
 			</array>
 			<key>uni026D</key>
 			<array>
@@ -7654,7 +7710,7 @@
 			</array>
 			<key>uni0279</key>
 			<array>
-				<integer>42</integer>
+				<integer>10</integer>
 				<integer>-9</integer>
 			</array>
 			<key>uni027A</key>
@@ -7664,7 +7720,7 @@
 			</array>
 			<key>uni027B</key>
 			<array>
-				<integer>42</integer>
+				<integer>18</integer>
 				<integer>0</integer>
 			</array>
 			<key>uni027C</key>
@@ -7675,7 +7731,7 @@
 			<key>uni027D</key>
 			<array>
 				<integer>-9</integer>
-				<integer>42</integer>
+				<integer>27</integer>
 			</array>
 			<key>uni027F</key>
 			<array>
@@ -7685,12 +7741,12 @@
 			<key>uni0280</key>
 			<array>
 				<integer>-9</integer>
-				<integer>0</integer>
+				<integer>-50</integer>
 			</array>
 			<key>uni0281</key>
 			<array>
 				<integer>-9</integer>
-				<integer>0</integer>
+				<integer>-42</integer>
 			</array>
 			<key>uni0282</key>
 			<array>
@@ -7725,7 +7781,7 @@
 			<key>uni028B</key>
 			<array>
 				<integer>-9</integer>
-				<integer>0</integer>
+				<integer>-45</integer>
 			</array>
 			<key>uni028C</key>
 			<array>
@@ -7736,6 +7792,21 @@
 			<array>
 				<integer>12</integer>
 				<integer>5</integer>
+			</array>
+			<key>uni028F</key>
+			<array>
+				<integer>-33</integer>
+				<integer>-30</integer>
+			</array>
+			<key>uni0292</key>
+			<array>
+				<integer>-59</integer>
+				<integer>0</integer>
+			</array>
+			<key>uni0298</key>
+			<array>
+				<integer>-22</integer>
+				<integer>0</integer>
 			</array>
 			<key>uni0299</key>
 			<array>
@@ -7777,6 +7848,16 @@
 				<integer>20</integer>
 				<integer>0</integer>
 			</array>
+			<key>uni02A1</key>
+			<array>
+				<integer>-15</integer>
+				<integer>0</integer>
+			</array>
+			<key>uni02A2</key>
+			<array>
+				<integer>0</integer>
+				<integer>-35</integer>
+			</array>
 			<key>uni02A3</key>
 			<array>
 				<integer>20</integer>
@@ -7816,6 +7897,16 @@
 			<array>
 				<integer>-9</integer>
 				<integer>0</integer>
+			</array>
+			<key>uni02BC</key>
+			<array>
+				<integer>-45</integer>
+				<integer>-60</integer>
+			</array>
+			<key>uni02E4</key>
+			<array>
+				<integer>0</integer>
+				<integer>-22</integer>
 			</array>
 			<key>uni03CF</key>
 			<array>
@@ -7952,15 +8043,55 @@
 				<integer>0</integer>
 				<integer>-14</integer>
 			</array>
+			<key>uni0432</key>
+			<array>
+				<integer>-9</integer>
+				<integer>0</integer>
+			</array>
 			<key>uni0432.loclBGR</key>
 			<array>
 				<integer>-9</integer>
 				<integer>7</integer>
 			</array>
+			<key>uni0433</key>
+			<array>
+				<integer>-9</integer>
+				<integer>0</integer>
+			</array>
 			<key>uni0433.loclBGR</key>
 			<array>
 				<integer>10</integer>
 				<integer>12</integer>
+			</array>
+			<key>uni0438</key>
+			<array>
+				<integer>-9</integer>
+				<integer>-11</integer>
+			</array>
+			<key>uni043B</key>
+			<array>
+				<integer>0</integer>
+				<integer>-11</integer>
+			</array>
+			<key>uni043C</key>
+			<array>
+				<integer>-9</integer>
+				<integer>-11</integer>
+			</array>
+			<key>uni043D</key>
+			<array>
+				<integer>-9</integer>
+				<integer>-11</integer>
+			</array>
+			<key>uni043F</key>
+			<array>
+				<integer>-9</integer>
+				<integer>-11</integer>
+			</array>
+			<key>uni0446</key>
+			<array>
+				<integer>-9</integer>
+				<integer>0</integer>
 			</array>
 			<key>uni0446.loclBGR</key>
 			<array>
@@ -7972,6 +8103,21 @@
 				<integer>-9</integer>
 				<integer>-11</integer>
 			</array>
+			<key>uni0447</key>
+			<array>
+				<integer>0</integer>
+				<integer>-11</integer>
+			</array>
+			<key>uni0448</key>
+			<array>
+				<integer>-9</integer>
+				<integer>-11</integer>
+			</array>
+			<key>uni0449</key>
+			<array>
+				<integer>-9</integer>
+				<integer>0</integer>
+			</array>
 			<key>uni0449.loclBGR</key>
 			<array>
 				<integer>-9</integer>
@@ -7982,7 +8128,22 @@
 				<integer>-9</integer>
 				<integer>-11</integer>
 			</array>
+			<key>uni044B</key>
+			<array>
+				<integer>-9</integer>
+				<integer>-11</integer>
+			</array>
+			<key>uni044C</key>
+			<array>
+				<integer>-9</integer>
+				<integer>0</integer>
+			</array>
 			<key>uni044C.loclBGR</key>
+			<array>
+				<integer>-9</integer>
+				<integer>0</integer>
+			</array>
+			<key>uni044E</key>
 			<array>
 				<integer>-9</integer>
 				<integer>0</integer>
@@ -7992,14 +8153,39 @@
 				<integer>-9</integer>
 				<integer>7</integer>
 			</array>
+			<key>uni044F</key>
+			<array>
+				<integer>0</integer>
+				<integer>-11</integer>
+			</array>
+			<key>uni045A</key>
+			<array>
+				<integer>-9</integer>
+				<integer>0</integer>
+			</array>
+			<key>uni045F</key>
+			<array>
+				<integer>-9</integer>
+				<integer>-11</integer>
+			</array>
 			<key>uni0490</key>
 			<array>
 				<integer>-14</integer>
 				<integer>0</integer>
 			</array>
+			<key>uni0491</key>
+			<array>
+				<integer>-9</integer>
+				<integer>0</integer>
+			</array>
 			<key>uni0492</key>
 			<array>
 				<integer>-14</integer>
+				<integer>0</integer>
+			</array>
+			<key>uni0493</key>
+			<array>
+				<integer>-9</integer>
 				<integer>0</integer>
 			</array>
 			<key>uni049A</key>
@@ -8010,6 +8196,11 @@
 			<key>uni04A2</key>
 			<array>
 				<integer>-14</integer>
+				<integer>0</integer>
+			</array>
+			<key>uni04A3</key>
+			<array>
+				<integer>-9</integer>
 				<integer>0</integer>
 			</array>
 			<key>uni04BA</key>
@@ -8841,6 +9032,11 @@
 			<array>
 				<integer>0</integer>
 				<integer>0</integer>
+			</array>
+			<key>uni2116</key>
+			<array>
+				<integer>0</integer>
+				<integer>-260</integer>
 			</array>
 			<key>uni2C60</key>
 			<array>

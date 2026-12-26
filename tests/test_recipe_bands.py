@@ -48,6 +48,7 @@ import pytest
 import ufoLib2
 from italic_geometry import shear
 from recipe_bands import LEG_RISE, Graft, Run, Tail
+from respace import SIDES_KEY
 
 ROOT = Path(__file__).resolve().parent.parent
 TOL = 3
@@ -188,6 +189,10 @@ def test_graft_on_its_stem(italic, bold_italic, style, ch):
     up = ufoLib2.Font()
     for n in (name, band.base):
         up[n] = font[n].copy()
+        # without the sides each letter was given since (respace.sides_on): one stem, two places
+        side = font.lib.get(SIDES_KEY, {}).get(n, (0, 0))[0]
+        for p in (p for c in up[n].contours for p in c.points):
+            p.x -= side
         shear(up[n], -slant)
     own = (style == "BoldItalic" and ch in EMBOLDENED_GRAFTS) or (style, ch) in OWN_STEM
     x0, x1 = derive.stems_at(up, band.base, band.y)[band.pick]

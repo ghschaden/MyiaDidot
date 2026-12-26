@@ -629,3 +629,26 @@ The small-cap `&` follows through smallcaps.py. An asterisk set nearer meets the
 a hook or a horn: kern_clear.py keeps those apart when the style is generated, so
 test_collisions fails on a trial UFO that has only the new sides. The word space of the Bold
 Italic stands in `spacing-kinds-BoldItalic.txt` for good: the Italic's (the designer, 2026-12-25).
+
+## Greek, Cyrillic and phonetic letters by kind (2026-12-26)
+
+**One letterform, one distance** (`scripts/kern_twins.py`, tests/test_kern_twins.py): a
+Cyrillic or Greek letter with a Latin letter's outline on that side takes its kerning beside
+the signs. Never give such a letter a sign kern of its own: change the Latin letter's. The
+fault came from kerning back by reference range, script by script: six references have the
+Latin, two the Greek. A glyph made of another (the italics' `ɡ` `ɛ`) does not get sides of
+its own either.
+
+The uprights' Cyrillic with straight sides has n's sides, named in LOWER_SIDES, since
+side_table does not look at Cyrillic lowercase. The phonetic letters' sides bring each just
+inside the references' range; the Bold Italic has the Italic's, Charis alone being its
+reference. An entry in a table replaces what side_table would find by shape: it holds the sum.
+side_table pins the Greek small letters at (0, 0) except those a table names and what is
+composed on them: until 2026-12-26 the accented ones were pinned too, and έ typed whole and
+as ε with its accent came out at two widths (test_composites; a trial UFO made with
+sidebearings() does not show it).
+
+Fitting: solve all sides of a kind together over its pairs (each pair's distance outside the
+range, medians by letter, left and right in half steps); a side fitted alone takes its
+neighbours' looseness too. A kind of Greek or phonetic letters beside a sign with two or
+three references: compare first with our Latin beside that sign and all references' Latin.

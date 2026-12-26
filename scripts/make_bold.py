@@ -54,6 +54,7 @@ import construction_log
 import derive
 import italic_inside
 import kern_clear
+import kern_twins
 import stroke_cache
 from composites import ROMAN_NUMERALS, SPECIAL, Builder, rebuild_sequences, stack_anchors
 from data_bold import (
@@ -2554,6 +2555,7 @@ def main():
     sides_on(font, BOLD_ITALIC_LOWER_SIDES if italic else BOLD_LOWER_SIDES,
              only_ctx and only_ctx.target)  # (off again for write()'s finishing passes)
     if not only_ctx:  # (--only: the kerning stays the target's, said in the run's output)
+        kern_twins.apply(font)  # Cyrillic and Greek twins kerned beside signs as their Latin letter
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
     place_livonian(font, kept)

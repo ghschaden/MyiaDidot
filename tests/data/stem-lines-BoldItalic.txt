@@ -153,8 +153,8 @@ bend uni0244 216,461 # 11.1
 bend uni0244 493,409 # 11
 bend uni024E 477,1261 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 6.2
 bend uni024F 794,626 # candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf, p11-latin-barred-stemlines-2026-12-21.pdf): 7.4
-bend uni0250 159,338 # 11.9
-bend uni0250 255,692 # 5.1
+bend uni0250 140,338 # 11.9
+bend uni0250 236,692 # 5.1
 bend uni0256 788,-110 # T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 11.4
 bend uni0257 886,252 # C3 long-downstroke trim (proofs/2026-12/bi-longstems-trial-2026-12-11.pdf, proofs/2026-12/bi-longstems-followers-2026-12-11.pdf): 21.2
 bend uni0265 308,671 # 15.4
@@ -173,11 +173,11 @@ bend uni0271 299,598 # 2026-12-13, m's own (m 299,598): 11.4
 bend uni0271 814,598 # 2026-12-13, m's own (m 814,598): 4.4
 bend uni0272 297,600 # 11.8
 bend uni0273 297,600 # 2026-12-13, n's own (n 297,600): 10.9
-bend uni0279 603,284 # 11.9
+bend uni0279 543,284 # 11.9
 bend uni027A 593,284 # 11.1
 bend uni027B 496,-110 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 11.1
 bend uni027C 300,600 # p11-ipa-extensions: 18.6
-bend uni027D 300,600 # 11.9
+bend uni027D 286,600 # 11.9
 bend uni027D.sc 300,-99 # BI small caps gain 0.8 (TODO 3a): 10.6
 bend uni027F 671,319 # p11-ipa-extensions: 22.4
 bend uni0284 311,900 # 7.8
@@ -210,7 +210,7 @@ bend uni02AC 423,1271 # p11-ipa-extensions: 9.8
 bend uni02AC 499,978 # p11-ipa-extensions: 9.1
 bend uni02AC 613,156 # p11-ipa-extensions: 7.2
 bend uni02AC 837,978 # p11-ipa-extensions: 7
-bend uni02B2 371,1002 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.6
+bend uni02B2 329,1002 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.6
 bend uni02B3 328,994 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.4
 bend uni02B4 515,812 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.6
 bend uni02B5 523,623 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.4
@@ -229,9 +229,9 @@ bend uni0427 617,919 # 12.2
 bend uni0429.hist 2051,223 # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 6.6
 bend uni0438 922,262 # 11.6
 bend uni043A 297,592 # 12.4
-bend uni043B 817,270 # 13.2
-bend uni043C 1125,270 # 11.3
-bend uni043C 918,292 # 14.5
+bend uni043B 782,270 # 13.2
+bend uni043C 1090,270 # 11.3
+bend uni043C 883,292 # 11.9
 bend uni043D 298,592 # 11.9
 bend uni043D 915,269 # 11.2
 bend uni043F 300,600 # 10.9
@@ -309,7 +309,7 @@ bend uni1EFB 320,270 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 16.5
 bend uni1EFB 840,270 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 16.5
 bend uni1EFE 441,1261 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 5.7
 bend uni1EFF 319,607 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 9.5
-bend uni207F 336,994 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.8
+bend uni207F 285,994 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.8
 bend uni2090 392,-335 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.1
 bend uni2097 56,-324 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 9.2
 bend uni2098 26,-135 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.4
@@ -504,7 +504,7 @@ offset uni024C 199,323 # 2
 offset uni024C 485,323 # 2.3
 offset uni024D.sc 134,228 # BI small caps gain 0.8 (TODO 3a): 3.6
 offset uni024D.sc 384,228 # BI small caps gain 0.8 (TODO 3a): 7.2
-offset uni0250 439,374 # 6.3
+offset uni0250 420,374 # 6.3
 offset uni0250.sc 537,641 # BI small caps gain 0.8 (TODO 3a): 8.5
 offset uni0253.sc 460,494 # 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 11.9
 offset uni0266.sc 568,486 # BI small caps gain 0.8 (TODO 3a): 2.4
@@ -541,7 +541,7 @@ offset uni044E.loclBGR 480,415 # 5.1
 offset uni044E.loclBGR 523,569 # 3.2
 offset uni044E.sc 476,483 # BI small caps gain 0.8 (TODO 3a): 2.3
 offset uni0452.sc 632,375 # BI small caps gain 0.8 (TODO 3a): 4.1
-offset uni0459 841,383 # 4.4
+offset uni0459 806,383 # 4.4
 offset uni045A 936,383 # 3.7
 offset uni045A.sc 1089,496 # BI small caps gain 0.8 (TODO 3a): 4.8
 offset uni045B.sc 667,470 # BI small caps gain 0.8 (TODO 3a): 3.7

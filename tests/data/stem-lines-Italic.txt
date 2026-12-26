@@ -138,10 +138,10 @@ bend uni0271 302,599 # 14.7
 bend uni0271 797,599 # 6.6
 bend uni0272 302,601 # 14.7
 bend uni0273 302,601 # 14.6
-bend uni0279 492,283 # 14.6
+bend uni0279 432,283 # 14.6
 bend uni027A 492,283 # 14.7
 bend uni027B 384,-114 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 14.7
-bend uni027D 312,601 # 14.6
+bend uni027D 298,601 # 14.5
 bend uni027D.sc 224,-102 # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 13.1
 bend uni0284 71,-41 # 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 4.7
 bend uni0285 208,-80 # 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 9.8
@@ -160,7 +160,7 @@ bend uni02A9 727,601 # p11-ipa-extensions: 14.6
 bend uni02A9 77,-33 # p11-ipa-extensions: 6.9
 bend uni02AA 254,268 # p11-ipa-extensions: 4.4
 bend uni02AB 254,268 # p11-ipa-extensions: 4.4
-bend uni02B2 353,1011 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 7
+bend uni02B2 343,1011 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 7
 bend uni02B3 312,1003 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 6.9
 bend uni02B4 431,824 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 8.4
 bend uni02B5 434,615 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 9.2
@@ -247,7 +247,7 @@ bend uni1E9A 783,250 # Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/
 bend uni1E9D 286,946 # Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): 15.2
 bend uni1EFB 254,268 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 4.4
 bend uni1EFB 684,268 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 4.4
-bend uni207F 312,1003 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 6.9
+bend uni207F 288,1003 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 6.9
 bend uni2090 288,-323 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 7.6
 bend uni2098 7,-126 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 9.4
 bend uni2099 6,-125 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 7.1
@@ -311,7 +311,7 @@ knee uni0257.sc 287,99 # 14.9 ; moved, 3a batch B (2026-12-15): stems lighter (r
 knee uni0270 1093,-546 # 4.4
 knee uni027B 341,250 # 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 9.3
 knee uni0280.sc 273,80 # 14.9 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
-knee uni0299 302,78 # 2.5
+knee uni0299 276,78 # 2.5
 knee uni02A0 448,-364 # p11-ipa-extensions: 7.2
 knee uni02A3 934,1396 # 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 4.5
 knee uni02A3 935,1399 # 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 4.9
@@ -360,9 +360,9 @@ offset R 499,690 # 2
 offset Theta 550,589 # 5.1
 offset Theta 895,589 # 4.3
 offset Thorn 589,1019 # 3.2
-offset Xi 1006,589 # 4.3
-offset Xi 453,1189 # 4.1
-offset Xi 530,589 # 5.1
+offset Xi 401,1189 # 4.1
+offset Xi 478,589 # 5.1
+offset Xi 954,589 # 4.3
 offset ae.sc 844,490 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 5
 offset b.sc 397,504 # 8.4
 offset cent 709,837 # 2.1
@@ -488,17 +488,17 @@ offset uni0266.sc 935,489 # approved by the designer 2026-12-15 (TODO 3a, proofs
 offset uni026C.sc 253,648 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 offset uni0276 819,415 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 6.7
 offset uni027D.sc 386,495 # 6.2
-offset uni0280 386,424 # 5
+offset uni0280 369,424 # 5
 offset uni0280.sc 343,347 # 6.6 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
 offset uni0280.sc 459,787 # 6.8 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
-offset uni0281 390,490 # 6
+offset uni0281 364,490 # 6
 offset uni0287 167,23 # p11-ipa-extensions: 9.9
 offset uni0287 334,23 # p11-ipa-extensions: 9.9
 offset uni0288 239,806 # 9.9
 offset uni0288 406,806 # 9.9
-offset uni0299 396,427 # 7
-offset uni029C 383,415 # 2.8
-offset uni029C 733,415 # 1.6
+offset uni0299 370,427 # 7
+offset uni029C 364,415 # 2.8
+offset uni029C 714,415 # 1.6
 offset uni029E.sc 737,540 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 2.1
 offset uni02A6 247,806 # p11-ipa-extensions: 9.9
 offset uni02A6 414,806 # p11-ipa-extensions: 9.9

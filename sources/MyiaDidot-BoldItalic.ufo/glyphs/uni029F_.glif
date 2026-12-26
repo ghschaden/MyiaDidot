@@ -1,56 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="uni029F" format="2">
 	<unicode hex="029F"/>
-	<advance width="1035"/>
+	<advance width="1011"/>
 	<outline>
 		<contour>
-			<point x="-2" y="0" type="line"/>
-			<point x="12" y="56" type="line"/>
-			<point x="88" y="56" type="line" smooth="yes"/>
-			<point x="108" y="56"/>
-			<point x="112" y="71"/>
-			<point x="116" y="86" type="curve" smooth="yes"/>
-			<point x="304" y="793" type="line" smooth="yes"/>
-			<point x="308" y="810"/>
-			<point x="298" y="823"/>
-			<point x="281" y="823" type="curve" smooth="yes"/>
-			<point x="215" y="823" type="line"/>
-			<point x="229" y="884" type="line"/>
-			<point x="688" y="884" type="line"/>
-			<point x="665" y="823" type="line"/>
-			<point x="607" y="823" type="line" smooth="yes"/>
-			<point x="590" y="823"/>
-			<point x="572" y="810"/>
-			<point x="568" y="793" type="curve" smooth="yes"/>
-			<point x="379" y="82" type="line" smooth="yes"/>
-			<point x="375" y="68"/>
-			<point x="384" y="56"/>
-			<point x="399" y="56" type="curve" smooth="yes"/>
-			<point x="579" y="56" type="line" smooth="yes"/>
-			<point x="699" y="56"/>
-			<point x="805" y="235"/>
-			<point x="840" y="330" type="curve"/>
-			<point x="933" y="330" type="line"/>
-			<point x="823" y="0" type="line"/>
+			<point x="-26" y="0" type="line"/>
+			<point x="-12" y="56" type="line"/>
+			<point x="64" y="56" type="line" smooth="yes"/>
+			<point x="84" y="56"/>
+			<point x="88" y="71"/>
+			<point x="92" y="86" type="curve" smooth="yes"/>
+			<point x="280" y="793" type="line" smooth="yes"/>
+			<point x="284" y="810"/>
+			<point x="274" y="823"/>
+			<point x="257" y="823" type="curve" smooth="yes"/>
+			<point x="191" y="823" type="line"/>
+			<point x="205" y="884" type="line"/>
+			<point x="664" y="884" type="line"/>
+			<point x="641" y="823" type="line"/>
+			<point x="583" y="823" type="line" smooth="yes"/>
+			<point x="566" y="823"/>
+			<point x="548" y="810"/>
+			<point x="544" y="793" type="curve" smooth="yes"/>
+			<point x="355" y="82" type="line" smooth="yes"/>
+			<point x="351" y="68"/>
+			<point x="360" y="56"/>
+			<point x="375" y="56" type="curve" smooth="yes"/>
+			<point x="555" y="56" type="line" smooth="yes"/>
+			<point x="675" y="56"/>
+			<point x="781" y="235"/>
+			<point x="816" y="330" type="curve"/>
+			<point x="909" y="330" type="line"/>
+			<point x="799" y="0" type="line"/>
 		</contour>
 	</outline>
-	<anchor name="Top" x="681" y="1000"/>
-	<anchor name="Acute" x="675" y="980"/>
-	<anchor name="Grave" x="675" y="980"/>
-	<anchor name="Dotaccent" x="687" y="1020"/>
-	<anchor name="Bottom" x="446" y="0"/>
-	<anchor name="DotBelow" x="443" y="-20"/>
-	<anchor name="Horn" x="855" y="759"/>
+	<anchor name="Top" x="657" y="1000"/>
+	<anchor name="Acute" x="651" y="980"/>
+	<anchor name="Grave" x="651" y="980"/>
+	<anchor name="Dotaccent" x="663" y="1020"/>
+	<anchor name="Bottom" x="422" y="0"/>
+	<anchor name="DotBelow" x="419" y="-20"/>
+	<anchor name="Horn" x="831" y="759"/>
 	<lib>
 		<dict>
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-15</string>
+				<string>2026-12-26</string>
 				<key>glyph</key>
-				<string>1cef6164cdc5</string>
+				<string>28583e51dc79</string>
 				<key>review</key>
-				<string>the designer, 2026-12-15: Bold Italic small caps approved (proofs/2026-12/bi-sc-accept-2026-12-15.pdf)</string>
+				<string>proofs/2026-12/kinds-sides-trial-2026-12-26.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>

@@ -55,6 +55,7 @@ import case_forms
 import construction_log
 import derive
 import kern_clear
+import kern_twins
 from composites import ROMAN_NUMERALS, SPECIAL, Builder, rebuild_sequences, stack_anchors
 from data_italic import (
     ANCHOR_NUDGE,
@@ -2790,6 +2791,7 @@ def main():
             font.kerning.pop(pair, None)
     sides_on(font, ITALIC_LOWER_SIDES, only_ctx and only_ctx.target)  # (off again for write()'s finishing passes)
     if not only_ctx:
+        kern_twins.apply(font)  # Cyrillic and Greek twins kerned beside signs as their Latin letter
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
     blank_spaces.set_widths(font)  # last: recipes are built on the space

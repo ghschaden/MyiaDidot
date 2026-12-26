@@ -9,6 +9,7 @@ from fontTools.ufoLib.glifLib import readGlyphFromString
 from glyph_lint import lint
 from marks_below import MARKS
 from r_hook import finish, round_shoulder
+from respace import SIDES_KEY, sidebearings
 
 
 def restore(glyph, filename):
@@ -25,6 +26,9 @@ def restore(glyph, filename):
 @pytest.mark.parametrize("style", ["Italic", "BoldItalic"])
 def test_r_hook_matches_body_and_preserves_metadata(style):
     font = ufoLib2.Font.open(ROOT / f"sources/MyiaDidot-{style}.ufo")
+    # recorded, and finished by the generators, without the letter's sides (respace.sides_on)
+    left, right = font.lib[SIDES_KEY].get("uni027D", (0, 0))
+    sidebearings(font, {"uni027D": (-left, -right)})
     expected = deepcopy(font["uni027D"])
     glyph = font["uni027D"]
     restore(glyph, "r-hook-before-Italic.glif" if style == "Italic" else "r-hook-before.glif")

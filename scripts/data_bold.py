@@ -781,15 +781,10 @@ BOLD_KERNING = {
     ("public.kern1.Psi", "public.kern2.comma"): -141,
     ("public.kern1.chi", "public.kern2.comma"): -101,
     ("public.kern1.zeta", "colon"): -123, ("zeta", "colon"): -123,
-    ("public.kern1.uni0404", "public.kern2.comma"): 55,
-    ("public.kern1.uni0404", "colon"): 40,
-    ("public.kern1.uni0404", "semicolon"): 45,
     ("uni0452", "public.kern2.comma"): 50,
     ("public.kern1.Sigma", "public.kern2.comma"): 45,
     ("public.kern1.Sigma", "colon"): 65,
     ("public.kern1.Sigma", "semicolon"): 65,
-    ("public.kern1.Tau", "colon"): 65,
-    ("public.kern1.Tau", "semicolon"): 65,
     ("public.kern1.Gamma", "colon"): 65,
     ("public.kern1.Gamma", "semicolon"): 65,
     # after the capitals' new sides (2026-12-23): back inside the references' range, by the
@@ -863,7 +858,6 @@ BOLD_KERNING = {
     ("public.kern1.quoteleft", "m.sc"): 50,  # ‘m
     ("public.kern1.Upsilon", "public.kern2.quoteright"): 50,  # Υ”
     ("uni0268", "public.kern2.quoteright"): 64,  # ɨ”
-    ("public.kern1.Mu", "public.kern2.quoteright"): 50,  # Μ”
     ("public.kern1.quoteleft", "public.kern2.uni0437"): 50,  # ‘э
     ("public.kern1.Upsilon", "bracketright"): 20,  # Υ]
     ("public.kern1.delta", "parenright"): 45,  # δ)
@@ -872,11 +866,8 @@ BOLD_KERNING = {
     ("public.kern1.Deltagreek", "public.kern2.quoteright"): -149,  # Δ”
     ("public.kern1.quoteleft", "fiveoldstyle"): 45,  # ‘5
     ("public.kern1.quoteleft", "public.kern2.y"): 44,  # ‘y
-    ("public.kern1.quoteleft", "public.kern2.uni0443"): 44,  # ‘у
     ("public.kern1.Psi", "parenright"): 43,  # Ψ)
     ("quotedblbase", "threeoldstyle"): 30,  # „3
-    ("public.kern1.Alpha", "public.kern2.quoteright"): -150,  # Α”
-    ("public.kern1.uni0411", "public.kern2.quoteright"): 36,  # Б”
     ("quoteleft", "x.sc"): 44,  # ‘x
     ("public.kern1.quoteleft", "oneoldstyle"): 34,  # ‘1
     ("braceleft", "uni026C"): 80,  # {ɬ (stood tight before, unseen)
@@ -885,12 +876,16 @@ BOLD_KERNING = {
     ("quotedblleft", "x.sc"): 36,  # “x
     ("public.kern1.lambda", "public.kern2.quoteright"): 28,  # λ”
     ("public.kern1.quoteleft", "z.sc"): 26,  # ‘z
-    ("public.kern1.Mu", "parenright"): 22,  # Μ)
     ("public.kern1.Lambda", "public.kern2.quoteright"): -165,  # Λ”
     ("public.kern1.x", "public.kern2.quoteright"): 18,  # x”
     ("public.kern1.L", "public.kern2.quoteright"): -135, ("uni0245", "public.kern2.quoteright"): -124,  # L” Ʌ” (test_latin_pairs)
     ("public.kern1.F", "public.kern2.quoteright"): 16,  # F”
     ("public.kern1.quoteleft", "public.kern2.pi"): 16,  # ‘π
+    # the German closing quote after A and L stood wide in every style (the designer,
+    # 2026-12-26, proofs/2026-12/kinds-sides-trial-2026-12-26.pdf); А Α take A's (kern_twins.py)
+    ("public.kern1.A", "public.kern2.quoteleft"): -230, ("public.kern1.L", "public.kern2.quoteleft"): -210,
+    ("Lcaron", "public.kern2.quoteleft"): 0,  # its top reaches the quote
+    ("uni0245", "public.kern2.quoteleft"): -160,  # its top reaches the quote
 }
 
 # the horn on u a little left: where the Regular's sits, the Bold's heavier
@@ -959,4 +954,26 @@ BOLD_LOWER_SIDES = {
     "ampersand": (-40, 0), "asterisk": (-75, -65), "percent": (-60, -20), "perthousand": (-60, -20),
     "section": (-95, -85), "dagger": (-85, -75), "daggerdbl": (-85, -75), "paragraph": (-100, -50),
     "degree": (-60, -30),
+    # kinds of character that stood outside the references' range (the designer, 2026-12-26,
+    # proofs/2026-12/kinds-sides-trial-2026-12-26.pdf); each value holds what the letter's
+    # shape gave it before
+    # Cyrillic: the straight sides as n's
+    "и": (-9, -11), "н": (-9, -11), "п": (-9, -11), "ш": (-9, -11), "џ": (-9, -11), "м": (-9, -11),
+    "ы": (-9, -11), "в": (-9, 0), "г": (-9, 0), "ь": (-9, 0), "ю": (-9, 0), "ґ": (-9, 0), "ц": (-9, 0),
+    "щ": (-9, 0), "њ": (-9, 0), "л": (0, -11), "я": (0, -11), "ч": (0, -11), "ғ": (-9, 0), "ң": (-9, 0),
+    # Greek
+    "ε": (-19, 0), "η": (-9, 0), "κ": (-30, -9), "λ": (-30, 0), "ξ": (-30, 0), "ρ": (-24, -6),
+    "σ": (-23, 0), "ς": (-30, -24), "τ": (0, -12), "υ": (0, -15), "φ": (0, -9), "ψ": (-9, 0),
+    "Γ": (-28, -14), "Δ": (-29, 0), "Ξ": (-16, 0), "Σ": (-23, 0),
+    # phonetic letters and modifiers
+    "ɐ": (-29, 22), "ɕ": (6, 0), "ɖ": (20, -22), "ɘ": (12, -6), "ɞ": (20, -13), "ɤ": (-60, -26),
+    "ɬ": (0, -38), "ɳ": (-9, -30), "ɹ": (10, -9), "ɺ": (21, -9), "ɽ": (0, 21), "ʀ": (-9, -20),
+    "ʁ": (-21, 0), "ʃ": (0, -40), "ʄ": (-17, 0), "ʈ": (-9, -12), "ʏ": (-60, -59), "ʒ": (-60, 0),
+    "ʕ": (-21, -13), "ʝ": (0, -36), "ʢ": (-21, -13), "uni02E4": (0, -60), "uni02BC": (0, -52),
+    "uni02D0": (-38, -43),
+    # signs
+    "uni2116": (0, -270), "dollar": (-20, 0), "Euro": (-20, 0), "sterling": (-20, 0),
+    "zerosuperior": (-9, -9), "onesuperior": (-9, -9), "twosuperior": (-9, -9), "threesuperior": (-9, -9),
+    "foursuperior": (-9, -9), "fivesuperior": (-9, -9), "sixsuperior": (-9, -9), "sevensuperior": (-9, -9),
+    "eightsuperior": (-9, -9), "ninesuperior": (-9, -9),
 }

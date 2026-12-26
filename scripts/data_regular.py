@@ -1507,4 +1507,17 @@ LOWER_SIDES = {
     "zerooldstyle": (-10, -10), "oneoldstyle": (27, 40), "twooldstyle": (16, 6), "threeoldstyle": (76, -10),
     "fouroldstyle": (23, 80), "fiveoldstyle": (10, 53), "sixoldstyle": (-4, 42), "sevenoldstyle": (35, 30),
     "eightoldstyle": (35, 10), "nineoldstyle": (-10, -10), "zerooldstyle.zero": (-10, -10),
+    # kinds of character that stood outside the references' range (the designer, 2026-12-26,
+    # proofs/2026-12/kinds-sides-trial-2026-12-26.pdf); each value holds what the letter's
+    # shape gave it before
+    # Cyrillic: the straight sides as n's
+    "и": (-9, -11), "н": (-9, -11), "п": (-9, -11), "ш": (-9, -11), "џ": (-9, -11), "м": (-9, -11),
+    "ы": (-9, -11), "в": (-9, 0), "г": (-9, 0), "ь": (-9, 0), "ю": (-9, 0), "ґ": (-9, 0), "ц": (-9, 0),
+    "щ": (-9, 0), "њ": (-9, 0), "л": (0, -11), "я": (0, -11), "ч": (0, -11), "ғ": (-9, 0), "ң": (-9, 0),
+    # phonetic letters and modifiers
+    "ɤ": (-31, 0), "ɥ": (-9, -13), "ɬ": (0, -55), "ɹ": (10, -9), "ɻ": (18, 0), "ɽ": (-9, 27),
+    "ʀ": (-9, -50), "ʁ": (-9, -42), "ʋ": (-9, -45), "ʏ": (-33, -30), "ʒ": (-59, 0), "ʘ": (-22, 0),
+    "ʡ": (-15, 0), "ʢ": (0, -35), "uni02E4": (0, -22), "uni02BC": (-45, -60),
+    # signs
+    "uni2116": (0, -260), "endash": (0, 26), "emdash": (0, 26),
 }

@@ -686,7 +686,7 @@ whole letter and taking the stems back bent the joins. Recorded per glyph
 - `HAIR_BARS`: н ѳ, a level bar whose nodes sit on the thick strokes.
 - The Bold Italic stays as it was: `make_bold` reads the Italic's glyphs as
   before the change from `scripts/data/light-italic/`
-  (`scripts/light_italic.py`), and so do the checks that compare the two
+  (`scripts/light_italic.py`; kept and compared without their sides), and so do the checks that compare the two
   styles. Less gain on the heavier letters instead moved some ninety
   accepted letters by a few units and kinked several. A stored form holds
   only while the Italic's glyph is the one it was stored for; after an

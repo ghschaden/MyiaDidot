@@ -26,6 +26,31 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 Greek, Cyrillic and phonetic letters at the references' distances; the numero sign; one letterform, one distance
+  - Approved by the designer on proofs/2026-12/kinds-sides-trial-2026-12-26.pdf. Only sides and
+    kerning move; no outline changes.
+  - The numero sign: the hole after it closed, 260 units in the Regular and 270 in the Bold.
+  - Cyrillic and Greek letters drawn as Latin ones are kerned beside stops, quotes, brackets,
+    dashes and hyphens as the Latin ones are (scripts/kern_twins.py, tests/test_kern_twins.py). The
+    kerns had been fitted script by script, against other references, and the same outline stood at
+    two distances, up to 144 units apart.
+  - The uprights' Cyrillic with straight sides (и н п ш м ы and their kind) has the sides n has had
+    since 2026-12-23: 9 nearer on the left, 11 on the right. In the Bold it stood further apart
+    than in any reference. The Bold Italic's л м љ 35 nearer on the left.
+  - Greek: the Bold's small letters up to 30 nearer (κ λ ξ ς most); capitals of a shape Latin has
+    not, Γ Δ Ξ Σ in the Bold and the italics, Ω in the italics, Λ in the Bold Italic.
+  - Some 40 phonetic letters and modifiers up to 60 nearer in all four styles.
+  - The closing quote of German after A and L is kerned; it stood wide in every style. A and its
+    Cyrillic and Greek twins share one value; Ľ and Ʌ have their own.
+  - The Regular's en and em dash: 26 more before what follows (5–3 stood tight). The Bold's
+    $ € £ 20 nearer to what precedes, its superior figures 9 on each side.
+  - The Italic's letters stored for the Bold Italic (scripts/light_italic.py) are kept and
+    compared without their sides, so that a new spacing of the Italic does not set them aside.
+  - Differs from the sheet: A before the closing quote 31 (Regular) and 15 (Bold) looser, inside the
+    references' range; the italics' ɡ ɛ stay, being the g and ε.
+  - Baselines: widths, kerning, lookups and shaping of these letters and signs; the kinds in range
+    leave tests/data/spacing-kinds*.txt, the others are kept there with their reason.
+
 2026-12-26 The Italic's small letters: heavier hairlines
   - Approved by the designer on proofs/2026-12/italic-hairlines-trial-2-2026-12-26.pdf, after a first
     sheet (italic-hairlines-trial-2026-12-26.pdf, form A).
@@ -9611,6 +9636,7 @@ TODO.md.
 
 From "1.000 release":
 
+- [x] (2026-12-26, see the ChangeLog) **Kinds of character spaced outside the references' range**: Greek, Cyrillic, the phonetic letters and modifiers mended or judged; and **`№` in the uprights**.
 - [x] (2026-12-26, see the ChangeLog) **Forms for phonetic text**: `ɣ` apart from Greek `γ`, `ɤ` with an open loop, the italics' `ɑ` apart from `a`, and the letters made from them.
 - [x] (2026-12-26, see the ChangeLog) **Tests still to write**: spacing by kind, letters that must differ, line height with stacked marks, plain text and the build step, features together, heights across the styles, hairlines at 9 pt.
 - [x] (2026-12-25, see the ChangeLog) **Left of the spacing audit**: the bolds' brackets and quotes; Greek beside the italics' slash found to be right.

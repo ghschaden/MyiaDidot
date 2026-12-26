@@ -1441,24 +1441,14 @@ ITALIC_KERNING = {
     ("fouroldstyle", "fiveoldstyle"): 70,
     # beside the signs' new sides (2026-12-25, proofs/2026-12/signs-spacing-trial-2026-12-25.pdf):
     # the pairs the shift would set tighter than any reference (spacing_audit.py) keep their room
-    ("public.kern1.uni0404", "endash"): 60,
-    ("public.kern1.uni0404", "emdash"): 75,
     ("public.kern1.Sigma", "endash"): 60,
     ("public.kern1.Sigma", "emdash"): 75,
-    ("public.kern1.Zeta", "endash"): 60,
-    ("public.kern1.Zeta", "emdash"): 75,
-    ("public.kern1.Epsilon", "endash"): 60,
-    ("public.kern1.Epsilon", "emdash"): 75,
     ("public.kern1.kappa", "endash"): 60,
     ("public.kern1.kappa", "emdash"): 75,
     ("public.kern1.eta", "endash"): 60,
     ("public.kern1.eta", "emdash"): 75,
-    ("public.kern1.Kappa", "endash"): 60,
-    ("public.kern1.Kappa", "emdash"): 75,
     ("public.kern1.C", "endash"): 60,
     ("public.kern1.C", "emdash"): 75,
-    ("uni0415", "endash"): 60,
-    ("uni0415", "emdash"): 75,
     ("public.kern1.hyphen", "sevenoldstyle"): 80,
     ("quotedblleft", "sevenoldstyle"): 65,
     ("quoteleft", "sevenoldstyle"): 40,
@@ -1491,7 +1481,6 @@ ITALIC_KERNING = {
     # quotes and hyphens (2026-12-22): the median of the reference italics, the
     # Italic's and the Bold Italic's together; the rule sets A” plain by its sign
     ("public.kern1.quoteleft", "public.kern2.A"): -101, ("public.kern1.A", "public.kern2.quoteright"): -119,
-    ("public.kern1.quoteleft", "public.kern2.uni0410"): -101, ("public.kern1.uni0410", "public.kern2.quoteright"): -119,
     # (the flat hyphen, 2026-12-23: looser before T V W Y, its bar fills the width the wave only reached at its ends)
     ("public.kern1.T", "public.kern2.hyphen"): -126, ("public.kern1.V", "public.kern2.hyphen"): -112,
     ("public.kern1.W", "public.kern2.hyphen"): -70, ("public.kern1.Y", "public.kern2.hyphen"): -121,
@@ -1501,8 +1490,6 @@ ITALIC_KERNING = {
     # (Ъ, in Т's group, as before: its bar overhangs less; Ћ Ђ above)
     ("public.kern1.hyphen", "uni042A"): -45,
     # (Г Γ have none: into the references' range)
-    ("public.kern1.uni0422", "public.kern2.hyphen"): -126, ("public.kern1.Tau", "public.kern2.hyphen"): -126,
-    ("public.kern1.hyphen", "public.kern2.uni0402"): 30, ("public.kern1.hyphen", "public.kern2.Tau"): 30,
     ("public.kern1.uni0423", "public.kern2.hyphen"): -121, ("public.kern1.Upsilon", "public.kern2.hyphen"): -121,
     ("public.kern1.hyphen", "public.kern2.uni040E"): -87, ("public.kern1.hyphen", "public.kern2.Upsilon"): -36,
     ("public.kern1.uni0474", "public.kern2.hyphen"): -112, ("public.kern1.hyphen", "public.kern2.uni0474"): 0,
@@ -1596,25 +1583,22 @@ ITALIC_KERNING = {
     ("public.kern1.O", "public.kern2.hyphen"): -47,  # O-
     ("public.kern1.hyphen", "public.kern2.O"): -41,  # -O
     ("public.kern1.hyphen", "public.kern2.U"): -39,  # -U
-    ("public.kern1.uni0410", "public.kern2.hyphen"): -25,  # А-
     ("uni0414", "public.kern2.hyphen"): -53,  # Д-
     ("public.kern1.hyphen", "public.kern2.uni0417"): -35,  # -З
     ("public.kern1.hyphen", "public.kern2.uni0409"): -39,  # -Л
-    ("public.kern1.uni041E", "public.kern2.hyphen"): -47,  # О-
-    ("public.kern1.hyphen", "public.kern2.uni041E"): -41,  # -О
     ("public.kern1.hyphen", "public.kern2.uni0404"): -37,  # -С
     ("public.kern1.hyphen", "public.kern2.uni0424"): -45,  # -Ф
     ("public.kern1.uni042D", "public.kern2.hyphen"): -53,  # Э-
     ("public.kern1.uni0404", "public.kern2.hyphen"): -39,  # Є-
-    ("public.kern1.hyphen", "public.kern2.uni0408"): -27,  # -Ј
-    ("public.kern1.Alpha", "public.kern2.hyphen"): -25,  # Α-
     ("public.kern1.Theta", "public.kern2.hyphen"): -49,  # Θ-
     ("public.kern1.hyphen", "public.kern2.Theta"): -41,  # -Θ
     ("public.kern1.hyphen", "public.kern2.Lambda"): -31,  # -Λ
-    ("public.kern1.Omicron", "public.kern2.hyphen"): -47,  # Ο-
-    ("public.kern1.hyphen", "public.kern2.Omicron"): -41,  # -Ο
     ("public.kern1.hyphen", "public.kern2.Phi"): -45,  # -Φ
     ("public.kern1.hyphen", "public.kern2.Psi"): -51,  # -Ψ
+    # the German closing quote after A and L stood wide in every style (the designer,
+    # 2026-12-26, proofs/2026-12/kinds-sides-trial-2026-12-26.pdf); А Α take A's (kern_twins.py)
+    ("public.kern1.A", "public.kern2.quoteleft"): -236, ("public.kern1.L", "public.kern2.quoteleft"): -175,
+    ("Lcaron", "public.kern2.quoteleft"): 205,  # its top reaches the quote
 }
 # the Regular's pairs the Italic does without (the Latin ones the rule
 # drops itself): Cyrillic pairs made for upright forms, in range unkerned
@@ -1843,7 +1827,7 @@ ITALIC_LOWER_SIDES = {
     "f": (73, 0), "g": (0, 62), "y": (30, 12), "v": (20, 32), "w": (6, 26), "t": (18, -15),
     "h": (22, 0), "e": (0, 36), "d": (12, 0), "i": (12, 0), "k": (6, 14), "n": (-10, 8), "m": (-10, 8), "æ": (0, 36),
     "œ": (0, 36), "ę": (0, 36), "ŧ": (18, -15),
-    "ỽ": (20, 32), "ʈ": (10, 0), "𝼉": (10, 0),  # (on the left as h by chance)
+    "ỽ": (20, 32), "𝼉": (10, 0),  # (on the left as h by chance)
     # the capitals (the designer, 2026-12-23, form B of
     # proofs/2026-12/capitals-sides-italics-trial-2026-12-23.pdf): the straight ones stood
     # looser than in any reference; Y's arm all but met U and V
@@ -1869,4 +1853,17 @@ ITALIC_LOWER_SIDES = {
     # it stood far from the word before it and ran into what follows (the designer,
     # 2026-12-26, proofs/2026-12/signs-sides-trial-2026-12-26.pdf)
     "trademark": (-190, 170),
+    # kinds of character that stood outside the references' range (the designer, 2026-12-26,
+    # proofs/2026-12/kinds-sides-trial-2026-12-26.pdf); each value holds what the letter's
+    # shape gave it before
+    # Greek
+    "Γ": (-37, -21), "Δ": (0, -42), "Ξ": (-52, 0), "Σ": (-30, 0), "Ω": (-14, 0),
+    # phonetic letters and modifiers
+    "ɐ": (-19, 0), "ɑ": (0, -41), "ɒ": (-24, 0), "ɖ": (12, -60), "ɚ": (0, -60), "ɜ": (0, -31),
+    "ɞ": (0, -11), "ɤ": (0, -60), "ɥ": (0, 37), "ɪ": (-26, 0), "ɫ": (0, -17), "ɬ": (0, -60), "ɭ": (6, -60),
+    "ɳ": (-10, -52), "ɴ": (-39, 0), "ɹ": (-60, -10), "ɺ": (0, -36), "ɽ": (-14, 0), "ʀ": (-17, -31),
+    "ʁ": (-26, -10), "ʃ": (0, -11), "ʈ": (10, -44), "ʌ": (0, -49), "ʍ": (0, -42), "ʏ": (-60, -15),
+    "ʘ": (-16, -11), "ʙ": (-26, 0), "ʛ": (0, -60), "ʜ": (-19, -11), "ʟ": (-24, 0), "ʡ": (0, -18),
+    "ʢ": (0, -60), "uni02B2": (-10, 0), "uni02E0": (-21, 0), "uni207F": (-24, 0), "uni02BC": (0, -51),
+    "uni02D0": (-13, -15),
 }

@@ -1512,16 +1512,8 @@ ITALIC_BOLD_KERNING = {
     # the pairs the shift would set tighter than any reference (spacing_audit.py) keep their room
     # (the colon alone, not its group: the Greek raised dot in it has not moved)
     ("public.kern1.zeta", "colon"): 60,
-    ("public.kern1.Zeta", "endash"): 90,
-    ("public.kern1.Zeta", "emdash"): 90,
-    ("public.kern1.Epsilon", "endash"): 90,
-    ("public.kern1.Epsilon", "emdash"): 90,
     ("public.kern1.Sigma", "endash"): 90,
     ("public.kern1.Sigma", "emdash"): 90,
-    ("uni0415", "endash"): 90,
-    ("uni0415", "emdash"): 90,
-    ("public.kern1.uni0404", "endash"): 65,
-    ("public.kern1.uni0404", "emdash"): 65,
     ("public.kern1.kappa", "endash"): 60,
     ("public.kern1.kappa", "emdash"): 65,
     ("public.kern1.eta", "endash"): 55,
@@ -1535,21 +1527,16 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.zeta", "semicolon"): 60,
     ("public.kern1.Gamma", "colon"): 95,
     ("public.kern1.Gamma", "semicolon"): 95,
-    ("public.kern1.Tau", "colon"): 95,
-    ("public.kern1.Tau", "semicolon"): 95,
     ("public.kern1.kappa", "public.kern2.comma"): 60,
     ("nine", "public.kern2.comma"): 60,
     ("public.kern1.Phi", "public.kern2.comma"): -96,
     ("public.kern1.Upsilon", "public.kern2.comma"): -99,
-    ("public.kern1.uni0443", "public.kern2.comma"): 45,
     ("public.kern1.v", "public.kern2.comma"): 0,  # as computed; in BOLD_KERNING, so no longer computed here
     ("questiondown", "nineoldstyle"): 60,
     ("backslash", "fiveoldstyle"): 40,
     # the Italic's, not wanted here
     ("public.kern1.C", "endash"): 0,
     ("public.kern1.C", "emdash"): 0,
-    ("public.kern1.Kappa", "endash"): 0,
-    ("public.kern1.Kappa", "emdash"): 0,
     ("public.kern1.hyphen", "sevenoldstyle"): 0,
     ("questiondown", "sixoldstyle"): 0,
     # the slash all but touched the hook; no more than 90 (a PDF reader takes a kern from about 100 on for a space)
@@ -1596,16 +1583,13 @@ ITALIC_BOLD_KERNING = {
     # Cyrillic and Greek capitals beside a hyphen, as their Latin twins T Y V
     # (Ъ Ћ Ђ, in Т's group, as before: their bars overhang less)
     ("public.kern1.hyphen", "uni0402"): -43, ("public.kern1.hyphen", "uni040B"): -39, ("public.kern1.hyphen", "uni042A"): 0,
-    ("public.kern1.hyphen", "public.kern2.uni0402"): -46, ("public.kern1.hyphen", "public.kern2.Tau"): -46,
     ("public.kern1.hyphen", "public.kern2.uni040E"): -70, ("public.kern1.hyphen", "public.kern2.Upsilon"): -70,
     ("public.kern1.hyphen", "public.kern2.uni0474"): -36,
     # (before a hyphen its own T Y V's too: the Italic's scaled are tighter; Г Γ into the range)
-    ("public.kern1.uni0422", "public.kern2.hyphen"): -126, ("public.kern1.Tau", "public.kern2.hyphen"): -126,
     ("public.kern1.uni0423", "public.kern2.hyphen"): -73, ("public.kern1.Upsilon", "public.kern2.hyphen"): -73,
     ("public.kern1.uni0474", "public.kern2.hyphen"): -129, ("public.kern1.uni0413", "public.kern2.hyphen"): -56,
     ("public.kern1.Gamma", "public.kern2.hyphen"): -25,
     ("public.kern1.quoteleft", "public.kern2.A"): -104, ("public.kern1.A", "public.kern2.quoteright"): -123,
-    ("public.kern1.quoteleft", "public.kern2.uni0410"): -104, ("public.kern1.uni0410", "public.kern2.quoteright"): -123,
     # ƒ a/c/g/q/s: the Bold Italic's cursive ƒ keeps its hanging tail and needs
     # its own kerning after the upright ƒ was loosened for its new upright tail
     # (2026-12-08 / 2026-12-12)
@@ -1751,20 +1735,13 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.O", "public.kern2.hyphen"): -27,  # O-
     ("public.kern1.hyphen", "public.kern2.O"): -25,  # -O
     ("public.kern1.hyphen", "public.kern2.uni0409"): -49,  # -Л
-    ("public.kern1.uni041E", "public.kern2.hyphen"): -27,  # О-
-    ("public.kern1.hyphen", "public.kern2.uni041E"): -25,  # -О
-    ("public.kern1.hyphen", "public.kern2.uni0408"): -37,  # -Ј
-    ("public.kern1.Omicron", "public.kern2.hyphen"): -27,  # Ο-
-    ("public.kern1.hyphen", "public.kern2.Omicron"): -25,  # -Ο
     ("public.kern1.hyphen", "public.kern2.C"): None,  # -C
     ("public.kern1.hyphen", "public.kern2.U"): None,  # -U
-    ("public.kern1.uni0410", "public.kern2.hyphen"): None,  # А-
     ("uni0414", "public.kern2.hyphen"): None,  # Д-
     ("public.kern1.hyphen", "public.kern2.uni0417"): None,  # -З
     ("public.kern1.hyphen", "public.kern2.uni0404"): None,  # -С
     ("public.kern1.uni042D", "public.kern2.hyphen"): None,  # Э-
     ("public.kern1.uni0404", "public.kern2.hyphen"): None,  # Є-
-    ("public.kern1.Alpha", "public.kern2.hyphen"): None,  # Α-
     ("public.kern1.Theta", "public.kern2.hyphen"): None,  # Θ-
     ("public.kern1.hyphen", "public.kern2.Theta"): None,  # -Θ
     ("public.kern1.hyphen", "public.kern2.Lambda"): None,  # -Λ
@@ -1778,12 +1755,9 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.quoteleft", "public.kern2.omicron"): 55,  # “φ
     ("public.kern1.quoteleft", "oslash.sc"): 55,  # “ø
     ("public.kern1.Psi", "public.kern2.quoteright"): 40,  # Ψ”
-    ("public.kern1.Mu", "parenright"): 70,  # Μ)
     ("public.kern1.rho", "parenright"): 70,  # ρ)
     ("fiveoldstyle", "public.kern2.quoteright"): 40,  # 5’
     ("public.kern1.Psi", "parenright"): 69,  # Ψ)
-    ("public.kern1.Mu", "public.kern2.quoteright"): 40,  # Μ’
-    ("public.kern1.Nu", "parenright"): 68,  # Ν)
     ("public.kern1.quoteleft", "public.kern2.psi"): 55,  # “ψ
     ("public.kern1.quoteleft", "public.kern2.O.sc"): 55,  # “q
     ("public.kern1.Upsilon", "public.kern2.quoteright"): 40,  # Υ’
@@ -1793,7 +1767,6 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.quoteleft", "public.kern2.alphatonos"): 47,  # “α
     ("public.kern1.quoteleft", "public.kern2.zeta"): 47,  # “ζ
     ("quoteleft", "sevenoldstyle"): 46,  # ‘7
-    ("parenleft", "Mu"): 60,  # (Μ
     ("public.kern1.xi", "parenright"): 45,  # ξ)
     ("public.kern1.quoteleft", "q"): 45,  # “q
     ("quotedblbase", "public.kern2.nu"): 20,  # „ν
@@ -1802,25 +1775,18 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.quoteleft", "uni0276"): 42,  # “ɶ
     ("public.kern1.quoteleft", "public.kern2.C.sc"): 41,  # “g
     ("public.kern1.quoteleft", "public.kern2.Upsilon"): 40,  # ‘Υ
-    ("public.kern1.Kappa", "parenright"): 37,  # Κ)
     ("public.kern1.quoteleft", "s.sc"): 36,  # “s
-    ("public.kern1.Nu", "public.kern2.quoteright"): 34,  # Ν’
     ("quotedblbase", "uni0292"): 20,  # „ʒ
     ("quotedblbase", "public.kern2.iota"): 20,  # „ι
     ("quotedblleft", "fiveoldstyle"): 30,  # “5
-    ("public.kern1.Kappa", "public.kern2.quoteright"): 29,  # Κ’
     ("fouroldstyle", "parenright"): 28,  # 4)
     ("public.kern1.quoteleft", "public.kern2.a"): 27,  # “a
     ("public.kern1.quoteleft", "public.kern2.agrave"): 27,  # no nearer than a
-    ("public.kern1.quoteleft", "public.kern2.uni0430"): 27,  # “а
-    ("public.kern1.Iota", "parenright"): 25,  # Ι)
     ("public.kern1.quoteleft", "public.kern2.Phi"): 24,  # “Φ
     ("public.kern1.quoteleft", "public.kern2.uni0424"): 24,  # “Ф
     ("quotedblleft", "sevenoldstyle"): 22,  # “7
     ("public.kern1.quoteleft", "uni0266"): 21,  # “ɦ
     ("public.kern1.N", "public.kern2.quoteright"): 20,  # N’
-    ("quotedblbase", "public.kern2.uni0433"): 19,  # „ґ
-    ("parenleft", "Zeta"): 19,  # (Ζ
     ("public.kern1.quoteleft", "six"): 15,  # ‘6
     ("public.kern1.U", "parenright"): 14,  # U)
     ("public.kern1.quoteleft", "public.kern2.gamma"): 14,  # “γ
@@ -1835,10 +1801,7 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.Psi", "bracketright"): 0,  # Ψ]
     ("public.kern1.Deltagreek", "public.kern2.quoteright"): -196,  # Δ”
     ("public.kern1.quoteleft", "public.kern2.y"): 0,  # ‘y
-    ("public.kern1.quoteleft", "public.kern2.uni0443"): 0,  # ‘у
     ("quotedblbase", "threeoldstyle"): 0,  # „3
-    ("public.kern1.Alpha", "public.kern2.quoteright"): -187,  # Α”
-    ("public.kern1.uni0411", "public.kern2.quoteright"): 0,  # Б”
     ("quoteleft", "x.sc"): 0,  # ‘x
     ("public.kern1.quoteleft", "oneoldstyle"): 0,  # ‘1
     ("braceleft", "uni026C"): 0,  # {ɬ
@@ -1852,6 +1815,10 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.L", "public.kern2.quoteright"): -161, ("uni0245", "public.kern2.quoteright"): -123,  # L” Ʌ”
     ("public.kern1.F", "public.kern2.quoteright"): 0,  # F”
     ("public.kern1.quoteleft", "public.kern2.pi"): 0,  # ‘π
+    # the German closing quote after A and L stood wide in every style (the designer,
+    # 2026-12-26, proofs/2026-12/kinds-sides-trial-2026-12-26.pdf); А Α take A's (kern_twins.py)
+    ("public.kern1.A", "public.kern2.quoteleft"): -245, ("public.kern1.L", "public.kern2.quoteleft"): -260,
+    ("Lcaron", "public.kern2.quoteleft"): 0,  # its top reaches the quote
 }
 
 # the Bold Italic's closed rounds: the stroked counter ran nearly straight
@@ -1938,4 +1905,19 @@ BOLD_ITALIC_LOWER_SIDES = {
     "section": (-105, -155), "dagger": (-55, -110), "daggerdbl": (-25, -65), "paragraph": (-120, -65),
     "numbersign": (-70, -110), "degree": (-100, -210),
     "trademark": (-190, 170),  # it ran into what follows, as in the Italic
+    # kinds of character that stood outside the references' range (the designer, 2026-12-26,
+    # proofs/2026-12/kinds-sides-trial-2026-12-26.pdf); each value holds what the letter's
+    # shape gave it before
+    # Cyrillic
+    "л": (-35, 0), "м": (-35, 0), "љ": (-35, 0),
+    # Greek
+    "Γ": (-40, -25), "Δ": (0, -41), "Λ": (-9, -25), "Ξ": (-60, -17), "Σ": (-36, 0), "Ω": (-27, -22),
+    # phonetic letters and modifiers
+    "ɐ": (-19, 0), "ɑ": (0, -41), "ɒ": (-24, 0), "ɖ": (0, -60), "ɚ": (0, -60), "ɜ": (0, -31), "ɞ": (0, -11),
+    "ɤ": (0, -60), "ɥ": (0, -25), "ɪ": (-26, 0), "ɫ": (0, -17), "ɬ": (0, -60), "ɭ": (0, -60), "ɳ": (0, -52),
+    "ɴ": (-39, 0), "ɹ": (-60, 0), "ɺ": (0, -26), "ɽ": (-14, 0), "ʀ": (-17, -31), "ʁ": (-26, -10),
+    "ʃ": (0, -11), "ʈ": (32, -44), "ʌ": (0, -49), "ʍ": (0, -42), "ʏ": (-60, -15), "ʘ": (-16, -11),
+    "ʙ": (-26, 0), "ʛ": (0, -60), "ʜ": (-19, -11), "ʟ": (-24, 0), "ʡ": (0, -18), "ʢ": (0, -60),
+    "uni02B2": (-42, 0), "uni02E0": (-60, 0), "uni02E4": (0, -34), "uni207F": (-51, 0),
+    "uni02BC": (-25, -60), "uni02D0": (-60, -60),
 }
