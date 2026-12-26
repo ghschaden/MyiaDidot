@@ -13,8 +13,8 @@ moved: letters whose right side was changed after their pairs were chosen
 ({"R": 45}): what is already kerned after them, and after the Cyrillic and Greek
 letters drawn as they are, stays where it stood.
 
-An accented letter in a table ("ĽT") is itself alone, on top of what its
-group has.
+An accented letter in a table ("ĽT", "Fĩ") is itself alone, on top of what its
+group has, and so are the few of ITSELF.
 
 accented(): what is kerned by a plain letter's own glyph is given to the
 letters composed on it.
@@ -39,6 +39,7 @@ import kern_clear  # noqa: E402
 from kern_twins import TWINS  # noqa: E402
 
 KEY = "org.myiadidot.commonPairs"  # {"left right": the kerning before, or "none"}
+ITSELF = "\u00e6\u0404\u044d"  # æ Є э: in a group with a, С and з, whose shapes meet a neighbour otherwise
 FOLLOW = {"public.kern2.a": "public.kern2.agrave", "public.kern2.c": "public.kern2.egrave"}
 
 
@@ -53,13 +54,18 @@ def tables():
             "Bold": (BOLD_COMMON_PAIRS, BOLD_COMMON_MOVED), "BoldItalic": (BOLD_ITALIC_COMMON_PAIRS, {})}
 
 
+def itself(letter):
+    """Whether the letter named in a table is itself alone, not its group: an accented one (Ľ, ĩ), and ITSELF."""
+    return letter in ITSELF or unicodedata.normalize("NFD", letter) != letter
+
+
 def keys(font, letter, side):
     """The kerning keys the letter's pairs are written to."""
     groups = {m: g for g, members in font.groups.items() if g.startswith(f"public.kern{side}.") for m in members}
     names = {g.unicode: g.name for g in font if g.unicode is not None}
     name = names[ord(letter)]
-    if side == 1 and unicodedata.normalize("NFD", letter) != letter:
-        return [name]  # an accented letter named itself (Ľ): not its group
+    if itself(letter):
+        return [name]
     if name in groups:
         group = groups[name]
         return [group] + ([FOLLOW[group]] if FOLLOW.get(group) in font.groups else [])
@@ -118,13 +124,21 @@ def on(font, pairs, moved=None):
         for pair in font.kerning:
             if pair[0] in same:
                 changes[pair] = changes.get(pair, 0) - d
-    groups = side_groups(font)[1]
-    for (a, b), d in pairs.items():
+    groups = side_groups(font)
+    marked = [p for p in pairs if itself(p[0]) or itself(p[1])]
+    for a, b in pairs:
+        if (a + b) not in marked:
+            for left in keys(font, a, 1):
+                for right in keys(font, b, 2):
+                    changes[left, right] = changes.get((left, right), 0) + pairs[a + b]
+    plain = {p: font.kerning.get(p, 0) + d for p, d in changes.items()}
+    for a, b in marked:  # on top of what its group has, the plain letters' change with it
         for left in keys(font, a, 1):
             for right in keys(font, b, 2):
-                changes[left, right] = changes.get((left, right), 0) + d
-                if (left, right) not in font.kerning and unicodedata.normalize("NFD", a) != a:
-                    changes[left, right] += font.kerning.get((groups.get(left), right), 0)  # on top of its group's
+                lg, rg = groups[1].get(left, left), groups[2].get(right, right)
+                has = next((k[p] for p in ((left, right), (left, rg), (lg, right), (lg, rg))
+                            for k in (plain, font.kerning) if p in k), 0)
+                changes[left, right] = has - font.kerning.get((left, right), 0) + pairs[a + b]
     font.lib[KEY] = {" ".join(p): font.kerning.get(p, "none") for p in sorted(changes)}
     for pair, d in changes.items():
         font.kerning[pair] = font.kerning.get(pair, 0) + d

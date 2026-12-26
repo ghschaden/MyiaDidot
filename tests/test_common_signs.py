@@ -34,13 +34,14 @@ def test_common_signs_and_small_caps(otf_path, ufo_path):
     import common_signs
 
     try:
-        signs, small = common_signs.findings(Path(ufo_path).stem.split("-", 1)[-1], otf_path)
+        signs, small, unjudged = common_signs.findings(Path(ufo_path).stem.split("-", 1)[-1], otf_path)
     except FileNotFoundError:
         if os.environ.get("MYIA_REQUIRE_REFERENCES") == "1":
             pytest.fail("required references missing; provision pinned inputs first")
         pytest.skip("references missing (build/refs/, scripts/quality/fetch_refs.py)")
     found = signs | {f"sc {p}": off for p, off in small.items()}
     new, worse, fixed = judge(found, read_list(style_data("common-signs-known.txt", ufo_path).name))
+    assert not unjudged, f"neither measure can judge these: {unjudged}"
     assert not new, f"pairs outside the references' range, units: {new}"
     assert not worse, f"further off than listed (listed, now): {worse}"
     assert not fixed, f"now in range, remove from the list: {fixed}"

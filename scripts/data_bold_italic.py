@@ -1886,7 +1886,7 @@ BOLD_ITALIC_LOWER_SIDES = {
     # proofs/2026-12/signs-spacing-trial-2026-12-25.pdf): they stood further from the letter before than in any
     # reference. Here, not in the glyphs, so that no computed kerning takes it back
     "period": (-75, 0), "ellipsis": (-75, 0), "comma": (-60, 0),
-    "colon": (-100, 0), "semicolon": (-90, 0),
+    "colon": (-100, 0), "semicolon": (-90, 0), "uni037E": (-90, 0),
     "quotesinglbase": (-60, -20), "quotedblbase": (-60, -20),  # where the comma stands (ITALIC_STANDS_AS)
     "hyphen": (-35, 0), "hyphen.case": (-35, 0),
     "uni2010.case": (-35, 0), "uni2011.case": (-35, 0),
@@ -1946,4 +1946,13 @@ BOLD_ITALIC_COMMON_PAIRS = {
     # the slash before capitals (slash-capitals-trial-2026-12-26.pdf); W has V's
     "/B": -45, "/D": -45, "/E": -45, "/F": -45, "/H": -45, "/I": -45, "/K": -45, "/L": -45, "/M": -45,
     "/N": -45, "/P": -45, "/R": -45, "/T": -85, "/V": -85, "/X": -85, "/Y": -85, "/U": -32,
+    # all but touching (scripts/quality/nearest.py), quotes, accents, African letters, 2026-12-26
+    # (near-touches-, quotes-accents-, opening-quotes- and opening-quotes-bold-italic-trial-2026-12-26.pdf)
+    "Vø": -110, "a’": -45, "fɔ": -50, "g’": -65, "o»": 22, "o›": 22, "rɔ": -50, "tɔ": -50, "t’": -65,
+    "u’": -35, "ξλ": 25, "Чл": 57, "аґ": 13, "чґ": 12, "іґ": 30, "‘b": 80, "‘h": 80, "‘k": 80, "‘l": 80,
+    "’?": -38, "’m": -60, "’n": -36, "’r": -60, "’s": -55, "’u": -36, "’x": -55, "’y": -60, "”?": -38,
+    "Fỡ": 41, "Rè": 39, "Rê": 39, "Rë": 39, "Rē": 39, "Rě": 39, "Væ": -37, "Vǡ": 15, "Vȭ": 44, "Vȱ": 49,
+    "Wȭ": 26, "Wȱ": 31, "Yǒ": 23, "Yǡ": 51, "Yȭ": 107, "Yȱ": 107, "gà": 35, "gâ": 35, "gã": 35, "gä": 35,
+    "gå": 35, "gā": 35, "gă": 35, "và": 57, "vâ": 57, "vã": 57, "vä": 57, "vå": 57, "vā": 57, "vă": 57,
+    "Ĝr": 90, "Ğr": 90, "Ġr": 90, "ťa": -93, "ťe": -93, "ťá": -93,
 }

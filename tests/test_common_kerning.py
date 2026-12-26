@@ -71,3 +71,18 @@ def test_an_entry_against_the_accented_group_is_carried():
     font.kerning = {(t, "public.kern2.a"): 10, (t, "public.kern2.agrave"): 10}
     common_kerning.on(font, {})
     assert font.kerning[tcaron, "public.kern2.a"] == font.kerning[tcaron, "public.kern2.agrave"] == 10
+
+
+def test_an_accented_second_letter_moves_alone():
+    """F ĩ opened leaves F n, on top of what the group gets; Væ leaves Va."""
+    font = ufoLib2.Font()
+    for ch in "FinVa\u0129\u00e6":
+        font.newGlyph(f"uni{ord(ch):04X}").unicode = ord(ch)
+    F, i, n, V, a, itilde, ae = (f"uni{ord(ch):04X}" for ch in "FinVa\u0129\u00e6")
+    font.groups = {"public.kern2.i": [i, n, itilde], "public.kern2.a": [a, ae]}
+    font.kerning = {(V, "public.kern2.a"): -90}
+    common_kerning.on(font, {"F\u0129": 15, "Fi": 4, "V\u00e6": -80})
+    assert dict(font.kerning) == {(F, "public.kern2.i"): 4, (F, itilde): 19,
+                                  (V, "public.kern2.a"): -90, (V, ae): -170}
+    common_kerning.off(font)
+    assert dict(font.kerning) == {(V, "public.kern2.a"): -90}

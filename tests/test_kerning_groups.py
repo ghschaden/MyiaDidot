@@ -7,7 +7,8 @@
 2. No glyph-level member exception is tighter than its parent group pair,
    except documented hand-table entries (BOLD_KERNING, ITALIC_KERNING,
    ITALIC_BOLD_KERNING), these on accented letters at the plain letters'
-   value (common_kerning.accented: Š m as S m) and Catalan small-cap l·l (l.sc periodcentered).
+   value (common_kerning.accented: Š m as S m), the letters a common pairs' table
+   names themselves (Væ) and Catalan small-cap l·l (l.sc periodcentered).
 3. Unit tests for scripts/kern_set.py (key resolution, conflict refusal,
    accented-group delta + floor propagation, tighter-exception refusal).
 """
@@ -96,6 +97,10 @@ def test_no_tighter_member_exceptions(ufo_path):
 
     m1, m2 = kern_set.group_maps(clean)
     allowed = _allowed_tighter(style_of(ufo_path))
+    # the letters a common pairs' table names themselves, nearer than their group (Væ)
+    for (a, b), d in common_kerning.tables()[style_of(ufo_path)][0].items():
+        if d < 0 and (common_kerning.itself(a) or common_kerning.itself(b)):
+            allowed |= {(x, y) for x in common_kerning.keys(clean, a, 1) for y in common_kerning.keys(clean, b, 2)}
     bad = []
     plain = {}
     for ch in string.ascii_letters:

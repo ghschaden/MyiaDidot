@@ -2798,7 +2798,8 @@ def main():
         common_kerning.on(font, *common_kerning.tables()["Italic"])
         kern_twins.apply(font)  # Cyrillic and Greek twins kerned beside signs as their Latin letter
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
-    rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
+    # final widths and kerning (2026-12-18)
+    rebuild_sequences(font, ROMAN_NUMERALS, skip=kept, target=only_ctx.target if only_ctx else None)
     blank_spaces.set_widths(font)  # last: recipes are built on the space
     write(font, Path(args.italic), plain=ROUND_PLAIN)
     construction_log.write({g.name: origin(g) for g in font}, drawn=kept)

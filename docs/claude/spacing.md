@@ -700,3 +700,19 @@ tests/test_common_signs.py holds them, the known ones in `common-signs-known*.tx
   font has before choosing the units.
 - The Regular runs no kern_twins step: a sign pair in COMMON_PAIRS wants its Cyrillic and Greek twins
   named beside it (test_kern_twins tells which). The other styles' tables do not.
+
+**Letters that all but touch, quotes beside every letter** (2026-12-26):
+
+- `scripts/quality/nearest.py` (tests/test_nearest.py, `nearest*.txt`): the smallest distance between two
+  inks. The white averaged over the height says nothing of two serifs' tips: the Bold's T u was kerned to the
+  right average and stood 4 units apart. Look at it before a pair is brought nearer.
+- `scripts/quality/quote_letters.py` (tests/test_quote_letters.py, `quote-letters*.txt`): every quote and
+  bracket beside every letter, and the letters of one shape beside each other. The Declaration of Human
+  Rights, which `common-signs.txt` was counted from, has hardly a quotation, so `“l` was never judged.
+- `common_signs.py` judges by the distance alone where few rows face each other (`’s`), and names what
+  neither measure can judge.
+- A pair opened so its serifs clear is loose by the average white, and tests/test_latin_pairs.py says so:
+  both lists carry the reason.
+- A letter named in a table takes its whole group along: an accented one and those of `common_kerning.ITSELF`
+  (æ, Є, э) move alone. Written to the groups, `Fĩ` moved `Fn`, and `Væ` moved `Va`.
+- `SMALLCAP_PAIRS` takes a sign on either side (`"‘l"`, `"k’"`).

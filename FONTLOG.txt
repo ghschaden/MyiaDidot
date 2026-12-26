@@ -26,6 +26,28 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 Letters that all but touched opened; quotes and the apostrophe beside letters
+  - Approved by the designer on proofs/2026-12/near-touches-trial-, quotes-accents-trial-,
+    opening-quotes-trial- and opening-quotes-bold-italic-trial-2026-12-26.pdf. No outline changed;
+    no width but the Bold Italic's Greek question mark, now the semicolon's.
+  - Opened to the nearest reference's distance, 55 units at most: the Bold's T before r u v w y
+    (kerned too near the same day, by the average white alone), its small caps with u n y, its
+    Cyrillic e reversed, Ukrainian ie, ha and el beside serifs; the Regular's zhe; the italics'
+    small caps before y; the Italic's zeta and sigma before round letters.
+  - Nearer: the apostrophe before s m r v and the closing quotes after letters in the bolds, after
+    k z n m h x in the Regular, and after the bolds' small caps; V before o with stroke and ae;
+    t with caron before a e o in the Bold Italic; open o and F with hook, never kerned before.
+  - Opened: the opening quote before the letters with a straight stem, most in the Bold Italic, and
+    before small caps; the guillemet after round letters; the Bold Italic's accented a e o after
+    v w g R, which had stayed behind their plain letters.
+  - An accented letter in a common pairs' table moves alone, and so do ae, Ukrainian ie and
+    e reversed (scripts/common_kerning.py): they had taken their whole group along.
+  - New: scripts/quality/nearest.py and tests/test_nearest.py, the smallest distance between two
+    letters; scripts/quality/quote_letters.py and tests/test_quote_letters.py, every quote and
+    bracket beside every letter. common_signs.py names what it cannot judge.
+  - Baselines: kerning, shaping, lookups and the known lists; the changed strings checked against
+    the tables.
+
 2026-12-26 The last common pairs, and the Bold Italic's word space a little narrower
   - Approved by the designer on proofs/2026-12/leftover-pairs-word-space-trial-2026-12-26.pdf.
     No outline changed; no width but the Bold Italic's space.

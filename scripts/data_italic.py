@@ -1889,6 +1889,12 @@ ITALIC_COMMON_PAIRS = {
     "gj": -60, "Zj": -46, "Ej": -36, "tj": -32, "aj": -25, "ti": -23, "ĽT": 90,
     # letters beside signs, 2026-12-26 (sign-pairs-trial-2026-12-26.pdf)
     "-J": 68, "Z-": 52, "-g": 45, "g,": -23, "-l": 21, "’A": -79, "Ľ’": 238,
+    # all but touching (scripts/quality/nearest.py), quotes, accents, African letters, 2026-12-26
+    # (near-touches-, quotes-accents-, opening-quotes- and opening-quotes-bold-italic-trial-2026-12-26.pdf)
+    "fɔ": -60, "o»": 28, "o›": 28, "rɔ": -34, "Ƒo": -44, "ζγ": 195, "ζθ": 13, "ζν": 205, "ζο": 52, "ζψ": 62,
+    "ζω": 42, "ση": 40, "σκ": 30, "συ": 38, "‘b": 20, "‘h": 20, "‘k": 20, "‘l": 20, "‘t": 30, "Fỡ": 39,
+    "Pỡ": 49, "Tỡ": 25, "Vǟ": 27, "Vǡ": 39, "Yǒ": 45, "Yǟ": 67, "Yǡ": 79, "Yȫ": 124, "Yȭ": 134, "Yȱ": 139,
+    "Yḝ": 25,
 }
 # the right sides ITALIC_LOWER_SIDES opened with them: what was kerned after these stays
 ITALIC_COMMON_MOVED = {"R": 45, "B": 25}

@@ -379,10 +379,18 @@ class Builder:
         cats[r.name] = "base"
 
 
-def rebuild_sequences(font, cps, skip=()):
+def rebuild_sequences(font, cps, skip=(), target=None):
     """Rebuild compatibility-sequence composites (e.g. ROMAN_NUMERALS) from
     font's current widths and kerning, keeping each glyph's lib and order.
-    Skips code points absent from font (e.g. --only) or named in skip."""
+    Skips code points absent from font (e.g. --only) or named in skip.
+    target (--only): the finished font whose kerning is read, font's own being
+    still its source's (the Bold's x i, kerned by its own table)."""
+    if target is not None:
+        own, font.kerning = dict(font.kerning), dict(ufoLib2.Font.open(target).kerning)
+        try:
+            return rebuild_sequences(font, cps, skip)
+        finally:
+            font.kerning = own
     b = Builder(font)
     n = 0
     for cp in sorted(cps):

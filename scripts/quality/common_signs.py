@@ -11,6 +11,10 @@ Listed is a pair that two measures both put outside the range of the references
              of small caps capsc_pairs' gap over h h (H h), by GAP
 
 The second is taken only where the first finds something, so a run is short.
+Where the first cannot judge (the apostrophe above an s shares too few heights
+with it), a pair beside a sign is judged by the second alone, by ALONE units; one
+that neither can judge is reported, never passed over in silence. Every quote and
+bracket beside every letter: quote_letters.py.
 The pairs beside signs: tests/data/common-signs.txt; the small caps' are the
 letters' of tests/data/common-pairs.txt. Held by tests/test_common_signs.py.
 """
@@ -25,7 +29,7 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "scripts" / "quality")]
 import capsc_pairs  # noqa: E402
 import spacing_audit as audit  # noqa: E402
 
-MARGIN, INK, GAP = 20, 10, 0.15
+MARGIN, INK, ALONE, GAP = 20, 10, 40, 0.15
 SC = {"smcp": True}
 DATA = ROOT / "tests" / "data"
 
@@ -57,26 +61,32 @@ def gap(font, pair):
 
 
 def findings(style, otf):
-    """({pair beside a sign: units off}, {small caps' pair: units off}), + loose"""
+    """({pair beside a sign: units off}, {small caps' pair: units off}, [pairs beside signs not judged]), + loose"""
     paths = [p for n in audit.REFS for e in ("ttf", "otf") if (p := ROOT / f"build/refs/{n}-{style}.{e}").exists()]
     if len(paths) < 4:
         raise FileNotFoundError("references missing (scripts/quality/fetch_refs.py)")
     me, refs = audit.Font(otf), [audit.Font(p) for p in paths]
     rhythm = {f: f.white("n", {}, "n", {})[0] for f in (me, *refs)}
-    caps = {}
+    caps, unjudged = {}, []
 
     def cap_font(f):
         if f not in caps:
             caps[f] = capsc_pairs.Font(str(f.b.path))
         return caps[f]
 
-    def judged(pairs, features, least, second, margin):
+    def judged(pairs, features, least, second, margin, alone=None):
         out = {}
         for pair in pairs:
             fa, fb = features(pair)
             mine = me.white(pair[0], fa, pair[1], fb)
             theirs = [(w[0], rhythm[f]) for f in refs if (w := f.white(pair[0], fa, pair[1], fb)) and mine and w[1] == mine[1]]
             if len(theirs) < least:
+                if alone:
+                    m, got = second(me, pair), [x for f in refs if (x := second(f, pair)) is not None]
+                    if m is None or len(got) < least:
+                        unjudged.append(pair)
+                    elif abs(d := audit.outside(m, got)) >= alone:
+                        out[pair] = round(d)
                 continue
             off = audit.verdict(mine[0], rhythm[me], *zip(*theirs)) * me.xh / 100
             if abs(off) < MARGIN:
@@ -89,12 +99,12 @@ def findings(style, otf):
                 out[pair] = round(off)
         return out
 
-    signs = judged(read("common-signs.txt"), lambda p: ({}, {}), 4, ink, INK)
+    signs = judged(read("common-signs.txt"), lambda p: ({}, {}), 4, ink, INK, ALONE)
     small = [p for p in read("common-pairs.txt") if p[0].isalpha() and p[1].islower()]
     return signs, judged(small, lambda p: (SC if p[0].islower() else {}, SC), 3,
-                         lambda f, p: gap(cap_font(f), p), GAP)
+                         lambda f, p: gap(cap_font(f), p), GAP), unjudged
 
 
 if __name__ == "__main__":
-    for kind, found in zip(("beside signs", "small caps"), findings(*sys.argv[1:]), strict=True):
-        print(kind, found or "none outside the references' range")
+    for kind, found in zip(("beside signs", "small caps", "not judged"), findings(*sys.argv[1:]), strict=True):
+        print(kind, found or "none")

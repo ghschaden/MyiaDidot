@@ -2563,7 +2563,8 @@ def main():
         common_kerning.on(font, *common_kerning.tables()["BoldItalic" if italic else "Bold"])
         kern_twins.apply(font)  # Cyrillic and Greek twins kerned beside signs as their Latin letter
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
-    rebuild_sequences(font, ROMAN_NUMERALS, skip=kept)  # final widths and kerning (2026-12-18)
+    # final widths and kerning (2026-12-18)
+    rebuild_sequences(font, ROMAN_NUMERALS, skip=kept, target=only_ctx.target if only_ctx else None)
     place_livonian(font, kept)
     slashed_as_zero(font)  # the drawn zeros are back as saved
     blank_spaces.set_widths(font, regular)  # last: recipes are built on the space
