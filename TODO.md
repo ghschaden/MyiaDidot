@@ -8,7 +8,6 @@ What stays fixed from 1.000 on: README.md, "Versions and layout stability". New 
 
 - [ ] **By hand, with 0.95**: print at the sizes the README names, text at 10–12 pt and footnotes at 9 pt (8 pt is warned against there: no test); the trial book set again with the new build.
 - [ ] **Shapers not at hand**: the designer has no InDesign and no macOS. Core Text (macOS) and DirectWrite (Windows, Word) could be tried on GitHub's own runners with the page of `tests/test_latex_marks.py`; InDesign only by a tester of 0.95, and the release notes say it is untested.
-- [ ] **Left of the quotes beside letters**: the lines of `tests/data/quote-letters*.txt` marked "to be judged", mostly closing quotes after small caps still open in the Regular and the Bold, and low quotes before small caps; one sheet. Kerning, so before 1.000.
 - [ ] **0.95 release**, to be tried on real texts for some weeks; then only what that shows.
 - [ ] Run full QA (`make qa`, `make udhr`, `make reproduce`, `make precommit`).
 - [ ] Update `README.md`, `FONTLOG.txt`, and specimen/CTAN docs with final counts and coverage.

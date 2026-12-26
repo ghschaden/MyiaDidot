@@ -2086,6 +2086,8 @@
 			<string>none</string>
 			<key>public.kern1.k uni0254</key>
 			<string>none</string>
+			<key>public.kern1.r public.kern2.quoteright</key>
+			<string>none</string>
 			<key>public.kern1.r uni0254</key>
 			<string>none</string>
 			<key>public.kern1.uni0410 uni044D</key>
@@ -2123,6 +2125,8 @@
 			<key>public.kern1.uni0445 public.kern2.uni043B</key>
 			<string>none</string>
 			<key>public.kern1.uni0445 uni044D</key>
+			<string>none</string>
+			<key>public.kern1.v public.kern2.quoteright</key>
 			<string>none</string>
 			<key>public.kern1.v uni01D4</key>
 			<string>none</string>
@@ -2229,6 +2233,24 @@
 			<key>quotedblbase public.kern2.T</key>
 			<string>none</string>
 			<key>quotedblbase public.kern2.Y</key>
+			<string>none</string>
+			<key>quotedblbase public.kern2.a</key>
+			<string>none</string>
+			<key>quotedblbase public.kern2.agrave</key>
+			<string>none</string>
+			<key>quotedblbase uni1E91</key>
+			<string>none</string>
+			<key>quotedblbase uni1E93</key>
+			<string>none</string>
+			<key>quotedblbase uni1E95</key>
+			<string>none</string>
+			<key>quotedblbase z</key>
+			<string>none</string>
+			<key>quotedblbase zacute</key>
+			<string>none</string>
+			<key>quotedblbase zcaron</key>
+			<string>none</string>
+			<key>quotedblbase zdotaccent</key>
 			<string>none</string>
 			<key>quotedblright public.kern2.comma</key>
 			<string>none</string>
@@ -2381,6 +2403,24 @@
 			<key>quoteright zcaron</key>
 			<string>none</string>
 			<key>quoteright zdotaccent</key>
+			<string>none</string>
+			<key>quotesinglbase public.kern2.a</key>
+			<string>none</string>
+			<key>quotesinglbase public.kern2.agrave</key>
+			<string>none</string>
+			<key>quotesinglbase uni1E91</key>
+			<string>none</string>
+			<key>quotesinglbase uni1E93</key>
+			<string>none</string>
+			<key>quotesinglbase uni1E95</key>
+			<string>none</string>
+			<key>quotesinglbase z</key>
+			<string>none</string>
+			<key>quotesinglbase zacute</key>
+			<string>none</string>
+			<key>quotesinglbase zcaron</key>
+			<string>none</string>
+			<key>quotesinglbase zdotaccent</key>
 			<string>none</string>
 			<key>s public.kern2.quoteright</key>
 			<string>none</string>
@@ -15576,6 +15616,10 @@
 			<key>uni1EA9 quoteright</key>
 			<string>added</string>
 			<key>uni1EA9.sc parenright</key>
+			<string>added</string>
+			<key>uni1EA9.sc quotedblright</key>
+			<string>added</string>
+			<key>uni1EA9.sc quoteright</key>
 			<string>added</string>
 			<key>uni1EBF.sc braceright</key>
 			<string>added</string>

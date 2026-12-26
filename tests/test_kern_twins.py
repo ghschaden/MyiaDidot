@@ -29,3 +29,17 @@ def test_a_twin_kerned_apart_is_found(ufo):
     finally:
         ufo.kerning.clear()
         ufo.kerning.update(before)
+
+
+def test_a_descender_takes_the_low_quotes_kern_alone(ufo):
+    """„р as „p, and „и of р's group left where it stood"""
+    cmap, before = {u: g.name for g in ufo for u in g.unicodes}, dict(ufo.kerning)
+    er, i = cmap[ord("р")], cmap[ord("и")]
+    try:
+        was = kern_twins.value(ufo, "quotedblbase", i)
+        kern_twins.put(ufo, "quotedblbase", er, was + 55)
+        assert kern_twins.value(ufo, "quotedblbase", er) == was + 55
+        assert kern_twins.value(ufo, "quotedblbase", i) == was
+    finally:
+        ufo.kerning.clear()
+        ufo.kerning.update(before)

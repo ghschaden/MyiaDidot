@@ -29,6 +29,8 @@ AFTER = ("period", "comma", "ellipsis", "colon", "semicolon", "quoteright", "quo
          "quotedblleft", "parenright", "bracketright", "braceright", "endash", "emdash", "hyphen")
 BEFORE = ("quoteleft", "quotedblleft", "quotesinglbase", "quotedblbase", "parenleft", "bracketleft",
           "braceleft", "hyphen", "endash", "emdash")
+LOW = ("quotesinglbase", "quotedblbase")
+DESCENDS = -200  # p and р meet a low quote with their descender, the и н of р's group do not
 EXCEPT = {("uni0421", "hyphen")}  # Є stands in С's group and wants that value
 TOLERANCE = 4
 
@@ -48,8 +50,12 @@ def value(font, a, b):
 
 
 def put(font, a, b, v):
-    """v for a b, on their groups, the two letters' own exceptions gone"""
+    """v for a b, on their groups, the two letters' own exceptions gone; after a
+    low quote a letter with a descender has it alone"""
     ga, gb = group(font, a, 1), group(font, b, 2)
+    if a in LOW and (box := font[b].getBounds(font)) and box.yMin < DESCENDS:
+        font.kerning[a, b] = v
+        return
     for pair in ((a, b), (a, gb), (ga, b)):
         font.kerning.pop(pair, None)
     font.kerning[ga, gb] = v

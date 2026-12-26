@@ -56,11 +56,33 @@
 			<string>none</string>
 			<key>cdotaccent public.kern2.y</key>
 			<string>none</string>
+			<key>e public.kern2.quoteright</key>
+			<string>none</string>
+			<key>eacute public.kern2.quoteright</key>
+			<string>none</string>
+			<key>ebreve public.kern2.quoteright</key>
+			<string>none</string>
+			<key>ecaron public.kern2.quoteright</key>
+			<string>none</string>
+			<key>ecircumflex public.kern2.quoteright</key>
+			<string>none</string>
+			<key>edieresis public.kern2.quoteright</key>
+			<string>none</string>
+			<key>edotaccent public.kern2.quoteright</key>
+			<string>none</string>
+			<key>egrave public.kern2.quoteright</key>
+			<string>none</string>
+			<key>emacron public.kern2.quoteright</key>
+			<string>none</string>
+			<key>eogonek public.kern2.quoteright</key>
+			<string>none</string>
 			<key>g parenright</key>
 			<string>none</string>
 			<key>g public.kern2.comma</key>
 			<string>none</string>
 			<key>g public.kern2.g</key>
+			<string>none</string>
+			<key>g public.kern2.quoteright</key>
 			<string>none</string>
 			<key>g t</key>
 			<string>none</string>
@@ -86,6 +108,8 @@
 			<string>none</string>
 			<key>gbreve public.kern2.g</key>
 			<string>none</string>
+			<key>gbreve public.kern2.quoteright</key>
+			<string>none</string>
 			<key>gbreve t</key>
 			<string>none</string>
 			<key>gbreve tcaron</key>
@@ -109,6 +133,8 @@
 			<key>gcircumflex public.kern2.comma</key>
 			<string>none</string>
 			<key>gcircumflex public.kern2.g</key>
+			<string>none</string>
+			<key>gcircumflex public.kern2.quoteright</key>
 			<string>none</string>
 			<key>gcircumflex t</key>
 			<string>none</string>
@@ -134,6 +160,8 @@
 			<string>none</string>
 			<key>gcommaaccent public.kern2.g</key>
 			<string>none</string>
+			<key>gcommaaccent public.kern2.quoteright</key>
+			<string>none</string>
 			<key>gcommaaccent t</key>
 			<string>none</string>
 			<key>gcommaaccent tcaron</key>
@@ -157,6 +185,8 @@
 			<key>gdotaccent public.kern2.comma</key>
 			<string>none</string>
 			<key>gdotaccent public.kern2.g</key>
+			<string>none</string>
+			<key>gdotaccent public.kern2.quoteright</key>
 			<string>none</string>
 			<key>gdotaccent t</key>
 			<string>none</string>
@@ -358,6 +388,8 @@
 			<string>none</string>
 			<key>public.kern1.uni0445 uni044D</key>
 			<string>none</string>
+			<key>public.kern1.v public.kern2.quoteright</key>
+			<string>none</string>
 			<key>public.kern1.x public.kern2.a</key>
 			<string>none</string>
 			<key>public.kern1.x public.kern2.agrave</key>
@@ -482,6 +514,8 @@
 			<string>none</string>
 			<key>uni01E7 public.kern2.g</key>
 			<string>none</string>
+			<key>uni01E7 public.kern2.quoteright</key>
+			<string>none</string>
 			<key>uni01E7 t</key>
 			<string>none</string>
 			<key>uni01E7 tcaron</key>
@@ -506,6 +540,8 @@
 			<string>none</string>
 			<key>uni01F5 public.kern2.g</key>
 			<string>none</string>
+			<key>uni01F5 public.kern2.quoteright</key>
+			<string>none</string>
 			<key>uni01F5 t</key>
 			<string>none</string>
 			<key>uni01F5 tcaron</key>
@@ -525,6 +561,10 @@
 			<key>uni01F5 uni1E97</key>
 			<string>none</string>
 			<key>uni01F9 public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni0205 public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni0207 public.kern2.quoteright</key>
 			<string>none</string>
 			<key>uni0208 public.kern2.J</key>
 			<string>none</string>
@@ -562,6 +602,8 @@
 			<string>none</string>
 			<key>uni021F public.kern2.quoteright</key>
 			<string>none</string>
+			<key>uni0229 public.kern2.quoteright</key>
+			<string>none</string>
 			<key>uni0404 public.kern2.uni0434</key>
 			<string>none</string>
 			<key>uni0404 public.kern2.uni0436</key>
@@ -592,6 +634,8 @@
 			<string>none</string>
 			<key>uni0429 public.kern2.uni0443</key>
 			<string>none</string>
+			<key>uni0435 public.kern2.quoteright</key>
+			<string>none</string>
 			<key>uni0436 public.kern2.uni0436</key>
 			<string>none</string>
 			<key>uni0436 uni044D</key>
@@ -605,6 +649,10 @@
 			<key>uni0446 public.kern2.uni0436</key>
 			<string>none</string>
 			<key>uni0449 public.kern2.uni0436</key>
+			<string>none</string>
+			<key>uni0450 public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni0451 public.kern2.quoteright</key>
 			<string>none</string>
 			<key>uni0454 public.kern2.uni0436</key>
 			<string>none</string>
@@ -624,11 +672,23 @@
 			<string>none</string>
 			<key>uni1E09 public.kern2.y</key>
 			<string>none</string>
+			<key>uni1E15 public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1E17 public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1E19 public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1E1B public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1E1D public.kern2.quoteright</key>
+			<string>none</string>
 			<key>uni1E21 parenright</key>
 			<string>none</string>
 			<key>uni1E21 public.kern2.comma</key>
 			<string>none</string>
 			<key>uni1E21 public.kern2.g</key>
+			<string>none</string>
+			<key>uni1E21 public.kern2.quoteright</key>
 			<string>none</string>
 			<key>uni1E21 t</key>
 			<string>none</string>
@@ -833,6 +893,22 @@
 			<key>uni1E97 uni1E71</key>
 			<string>none</string>
 			<key>uni1E97 uni1E97</key>
+			<string>none</string>
+			<key>uni1EB9 public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1EBB public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1EBD public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1EBF public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1EC1 public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1EC3 public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1EC5 public.kern2.quoteright</key>
+			<string>none</string>
+			<key>uni1EC7 public.kern2.quoteright</key>
 			<string>none</string>
 			<key>uni1EC8 public.kern2.J</key>
 			<string>none</string>
@@ -5430,6 +5506,10 @@
 			<string>added</string>
 			<key>uni1EA9.sc bracketright</key>
 			<string>added</string>
+			<key>uni1EA9.sc quotedblright</key>
+			<string>added</string>
+			<key>uni1EA9.sc quoteright</key>
+			<string>added</string>
 			<key>uni1EA9.sc sevensuperior</key>
 			<string>added</string>
 			<key>uni1EA9.sc threesuperior</key>
@@ -5545,6 +5625,10 @@
 			<key>uni1EC3.sc fivesuperior</key>
 			<string>added</string>
 			<key>uni1EC3.sc parenright</key>
+			<string>added</string>
+			<key>uni1EC3.sc quotedblright</key>
+			<string>added</string>
+			<key>uni1EC3.sc quoteright</key>
 			<string>added</string>
 			<key>uni1EC3.sc sevensuperior</key>
 			<string>added</string>

@@ -26,6 +26,20 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-26 The last quotes beside letters and small caps
+  - Approved by the designer on proofs/2026-12/quotes-small-caps-trial-2026-12-26.pdf: the pairs
+    tests/test_quote_letters.py had listed as to be judged, each moved to the edge of the
+    references' range. No outline and no width changed.
+  - Nearer: the closing quotes after small caps in the Regular and the Bold, most after k s r a;
+    after e g k v in the Regular, r w x in the Bold, g in the Italic; the low quotes before small
+    caps in the Bold and before i m n r in the Bold Italic; the guillemet before small v w x.
+  - Opened: Italic q after an opening quote, p and small-cap y after a low one; the Bold Italic's
+    f before a closing quote; the Regular's small-cap d before a guillemet.
+  - scripts/kern_twins.py: after a low quote a Cyrillic letter with a descender is kerned alone, not
+    its whole group with it.
+  - Baselines: kerning, shaping, lookups and the known lists; the changed strings checked against
+    the tables.
+
 2026-12-26 Letters that all but touched opened; quotes and the apostrophe beside letters
   - Approved by the designer on proofs/2026-12/near-touches-trial-, quotes-accents-trial-,
     opening-quotes-trial- and opening-quotes-bold-italic-trial-2026-12-26.pdf. No outline changed;
@@ -12726,3 +12740,6 @@ D: Co-author of the Myia Didot extensions (generators, glyph tools,
 2026-12-26 Left of the common pairs: the small caps and the accented letters
   Planned as an optional measure. A fault in the measure itself came up on the way, so
   the common pairs of the same day were judged again. See the ChangeLog, 2026-12-26.
+
+2026-12-26 Left of the quotes beside letters
+  One sheet for the pairs the new quote test had found; all taken. See the ChangeLog, 2026-12-26.

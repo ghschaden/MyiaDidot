@@ -676,11 +676,15 @@
 			<string>none</string>
 			<key>g public.kern2.j</key>
 			<string>none</string>
+			<key>g public.kern2.quoteright</key>
+			<string>none</string>
 			<key>g public.kern2.y</key>
 			<string>none</string>
 			<key>gbreve public.kern2.comma</key>
 			<string>none</string>
 			<key>gbreve public.kern2.j</key>
+			<string>none</string>
+			<key>gbreve public.kern2.quoteright</key>
 			<string>none</string>
 			<key>gbreve public.kern2.y</key>
 			<string>none</string>
@@ -688,17 +692,23 @@
 			<string>none</string>
 			<key>gcircumflex public.kern2.j</key>
 			<string>none</string>
+			<key>gcircumflex public.kern2.quoteright</key>
+			<string>none</string>
 			<key>gcircumflex public.kern2.y</key>
 			<string>none</string>
 			<key>gcommaaccent public.kern2.comma</key>
 			<string>none</string>
 			<key>gcommaaccent public.kern2.j</key>
 			<string>none</string>
+			<key>gcommaaccent public.kern2.quoteright</key>
+			<string>none</string>
 			<key>gcommaaccent public.kern2.y</key>
 			<string>none</string>
 			<key>gdotaccent public.kern2.comma</key>
 			<string>none</string>
 			<key>gdotaccent public.kern2.j</key>
+			<string>none</string>
+			<key>gdotaccent public.kern2.quoteright</key>
 			<string>none</string>
 			<key>gdotaccent public.kern2.y</key>
 			<string>none</string>
@@ -1454,6 +1464,8 @@
 			<string>none</string>
 			<key>public.kern1.quoteleft lcommaaccent</key>
 			<string>none</string>
+			<key>public.kern1.quoteleft q</key>
+			<string>none</string>
 			<key>public.kern1.quoteleft t</key>
 			<string>none</string>
 			<key>public.kern1.quoteleft tcaron</key>
@@ -1532,7 +1544,19 @@
 			<integer>-337</integer>
 			<key>q public.kern2.i</key>
 			<string>none</string>
+			<key>quotedblbase p</key>
+			<string>none</string>
+			<key>quotedblbase uni1E55</key>
+			<string>none</string>
+			<key>quotedblbase uni1E57</key>
+			<string>none</string>
 			<key>quoteright public.kern2.A</key>
+			<string>none</string>
+			<key>quotesinglbase p</key>
+			<string>none</string>
+			<key>quotesinglbase uni1E55</key>
+			<string>none</string>
+			<key>quotesinglbase uni1E57</key>
 			<string>none</string>
 			<key>t public.kern2.i</key>
 			<string>none</string>
@@ -1938,6 +1962,8 @@
 			<string>none</string>
 			<key>uni01E7 public.kern2.j</key>
 			<string>none</string>
+			<key>uni01E7 public.kern2.quoteright</key>
+			<string>none</string>
 			<key>uni01E7 public.kern2.y</key>
 			<string>none</string>
 			<key>uni01F4 public.kern2.y</key>
@@ -1945,6 +1971,8 @@
 			<key>uni01F5 public.kern2.comma</key>
 			<string>none</string>
 			<key>uni01F5 public.kern2.j</key>
+			<string>none</string>
+			<key>uni01F5 public.kern2.quoteright</key>
 			<string>none</string>
 			<key>uni01F5 public.kern2.y</key>
 			<string>none</string>
@@ -2467,6 +2495,8 @@
 			<key>uni1E21 public.kern2.comma</key>
 			<string>none</string>
 			<key>uni1E21 public.kern2.j</key>
+			<string>none</string>
+			<key>uni1E21 public.kern2.quoteright</key>
 			<string>none</string>
 			<key>uni1E21 public.kern2.y</key>
 			<string>none</string>

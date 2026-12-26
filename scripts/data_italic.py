@@ -1895,6 +1895,8 @@ ITALIC_COMMON_PAIRS = {
     "ζω": 42, "ση": 40, "σκ": 30, "συ": 38, "‘b": 20, "‘h": 20, "‘k": 20, "‘l": 20, "‘t": 30, "Fỡ": 39,
     "Pỡ": 49, "Tỡ": 25, "Vǟ": 27, "Vǡ": 39, "Yǒ": 45, "Yǟ": 67, "Yǡ": 79, "Yȫ": 124, "Yȭ": 134, "Yȱ": 139,
     "Yḝ": 25,
+    # the last quotes beside letters, 2026-12-26 (quotes-small-caps-trial-2026-12-26.pdf)
+    "g’": -28, "‘q": 22, "‚p": 31, "„p": 31,
 }
 # the right sides ITALIC_LOWER_SIDES opened with them: what was kerned after these stays
 ITALIC_COMMON_MOVED = {"R": 45, "B": 25}
