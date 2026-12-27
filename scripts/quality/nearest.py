@@ -13,7 +13,7 @@ references that set it (where fewer than two do: nearer than BARE):
     letters     tests/data/common-pairs.txt, its capitals and small letters
     small caps  the same in smcp, a capital first as a capital
     accented    the letters composed on them, after and before what overhangs
-    Cyrillic, Greek   every two small letters, and a capital before one
+    Cyrillic, Greek   every two small letters, and a capital before one, in small caps too
 
 Held by tests/test_nearest.py.
 """
@@ -88,6 +88,10 @@ def items(cmap):
             for a in alphabet:
                 if a != "ς":
                     out[a + b] = (a + b, plain)
+                    if b != "ς":
+                        out[f"sc {a + b}"] = (a + b, (SC, SC))
+                        if a.upper() != a and len(a.upper()) == 1:
+                            out[f"sc {a.upper() + b}"] = (a.upper() + b, ({}, SC))
                     if a.upper() != a and len(a.upper()) == 1:
                         out[a.upper() + b] = (a.upper() + b, plain)
     out = {k: (p, (TEXT, TEXT)) if p[0] in "fḟ" and fs == plain else (p, fs) for k, (p, fs) in out.items()}

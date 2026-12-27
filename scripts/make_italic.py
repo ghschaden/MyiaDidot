@@ -2795,8 +2795,8 @@ def main():
             font.kerning.pop(pair, None)
     sides_on(font, ITALIC_LOWER_SIDES, only_ctx and only_ctx.target)  # (off again for write()'s finishing passes)
     if not only_ctx:
-        common_kerning.on(font, *common_kerning.tables()["Italic"])
-        kern_twins.apply(font)  # Cyrillic and Greek twins kerned beside signs as their Latin letter
+        # with the Cyrillic and Greek twins kerned beside signs as their Latin letter
+        common_kerning.on(font, *common_kerning.tables()["Italic"], twins=kern_twins.apply)
         kern_clear.clear(font)  # pairs whose inks would meet, loosened (on the final outlines)
     # final widths and kerning (2026-12-18)
     rebuild_sequences(font, ROMAN_NUMERALS, skip=kept, target=only_ctx.target if only_ctx else None)

@@ -26,6 +26,20 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-27 Quotes beside capitals, Greek and Cyrillic; their small caps; a narrow dieresis
+  - Approved by the designer on proofs/2026-12/quotes-capitals-greek-cyrillic-trial-2026-12-26.pdf:
+    quotes and guillemets beside Latin capitals and the Greek and Cyrillic letters, and the
+    Greek and Cyrillic small caps that all but touched. Letters drawn as a Latin one stay with it
+    until it is judged whether both move (TODO.md).
+  - The small-cap i with dieresis, Ukrainian yi and Greek iota with dialytika have the small
+    letters' narrow dieresis, level with the other small caps' dots (the designer): two side by
+    side ran into each other. Composed and decomposed text alike.
+  - common_kerning.py and smallcaps.py: an entry with "=" after it is for one letter's shape
+    alone, not its kerning group, whose letters may meet a sign otherwise.
+  - quote_letters.py judges capitals, Cyrillic and Greek too; nearest.py their small caps.
+  - Trials to be judged: brackets-yi-latin-twins-trial- and glyph-mends-trial-2026-12-27.pdf.
+  - Baselines: kerning, shaping, lookups and the known lists.
+
 2026-12-26 Dotted f on the short f; every glyph of the four styles audited
   - U+1E1F, f with dot above (the older Irish spelling), is built on the short f in the Regular and
     the Bold, as calt sets a plain f before such letters: its hook ran into i and l. In the Italic
@@ -12760,3 +12774,7 @@ D: Co-author of the Myia Didot extensions (generators, glyph tools,
 
 2026-12-26 The dotted f
   The last of the f pairs that ran together. See the ChangeLog, 2026-12-26.
+
+2026-12-27 Signs beside capitals, Greek and Cyrillic
+  The approved sheet carried out; brackets and the letters drawn as Latin ones left to judge.
+  See the ChangeLog, 2026-12-27.

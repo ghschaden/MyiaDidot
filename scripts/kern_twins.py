@@ -61,14 +61,21 @@ def put(font, a, b, v):
     font.kerning[ga, gb] = v
 
 
+def one_edge(font, prof, a, b, right):
+    """Whether two letters have one outline on that side, sidebearing included."""
+    def edge(name):
+        left, end, *_ = prof[name]
+        return font[name].width - end if right else left
+
+    x, y = edge(a), edge(b)
+    both = np.isfinite(x) & np.isfinite(y)
+    return bool((np.isfinite(x) != np.isfinite(y)).sum() <= 3 and both.any() and np.abs(x[both] - y[both]).max() <= TOLERANCE)
+
+
 def alike(font):
     """[(twin, latin, right side?)] of the letters with one outline on that side"""
     cmap = {u: g.name for g in font for u in g.unicodes}
     prof = Profiles(font)
-
-    def edge(name, right):
-        left, end, *_ = prof[name]
-        return font[name].width - end if right else left
 
     out = []
     for theirs, latin in TWINS:
@@ -76,11 +83,7 @@ def alike(font):
             t, m = cmap.get(ord(t)), cmap.get(ord(m))
             if not t or not m:
                 continue
-            for right in (True, False):
-                x, y = edge(t, right), edge(m, right)
-                both = np.isfinite(x) & np.isfinite(y)
-                if (np.isfinite(x) != np.isfinite(y)).sum() <= 3 and np.abs(x[both] - y[both]).max() <= TOLERANCE:
-                    out.append((t, m, right))
+            out += [(t, m, right) for right in (True, False) if one_edge(font, prof, t, m, right)]
     return out
 
 

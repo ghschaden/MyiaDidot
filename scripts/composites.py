@@ -35,6 +35,10 @@ from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+# the small capital i's dieresis, the small letters' narrow one: two of the wide
+# ones side by side (Ukrainian її) ran into each other (the designer, 2026-12-27)
+NARROW_SC = {("uni0308", base) for base in ("i.sc", "iota.sc", "uni0456.sc")}
+
 TOP_MARK_ANCHORS = ("_Acute", "_Grave", "_Dotaccent", "_Top", "_TopCap")
 BOTTOM_MARK_ANCHORS = ("_DotBelow", "_Bottom")
 SIDE_MARK_ANCHORS = ("_Cedilla", "_Ogonek", "_Horn")
@@ -144,6 +148,8 @@ class Builder:
         candidates = []
         sc = self.script(base)
         if upper if upper is not None else self.is_upper(base):
+            if (mark, base) in NARROW_SC and not stacked:
+                candidates.append(mark + ".i")
             if sc == "cyrl":
                 candidates.append(mark + ".cyrcap")
             candidates.append(mark + ".cap")
@@ -279,6 +285,8 @@ class Builder:
                     "bottom": BOTTOM_MARK_ANCHORS,
                     "side": SIDE_MARK_ANCHORS,
                 }[side]
+                if upper and side == "top":  # a mark with both (uni0308.i): at the height of the capital forms
+                    order = ("_TopCap", *(an for an in order if an != "_TopCap"))
                 for an in order:
                     if an not in manchors:
                         continue
@@ -531,7 +539,8 @@ def stack_anchors(font, log, gap_lc=STACK_GAP_LC, gap_uc=STACK_GAP_UC):
         bounds = ink_bounds(font, g.name)
         if bounds is None:
             continue
-        gap = gap_uc if "_TopCap" in a else gap_lc
+        # (the narrow dieresis sits on small letters and, by _TopCap, on small caps: a small letter's gap)
+        gap = gap_uc if "_TopCap" in a and "_Top" not in a else gap_lc
         x = a.get("_TopMark", ref)[0]
         for anchor in list(g.anchors):
             if anchor.name in ("TopMark", "_TopMark"):

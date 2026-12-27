@@ -86,3 +86,23 @@ def test_an_accented_second_letter_moves_alone():
                                   (V, "public.kern2.a"): -90, (V, ae): -170}
     common_kerning.off(font)
     assert dict(font.kerning) == {(V, "public.kern2.a"): -90}
+
+
+def test_an_entry_for_one_shape_leaves_the_rest_of_the_group():
+    """„Ъ= moves Ъ and a letter with its outline, not Т, which shares the group."""
+    font = ufoLib2.Font()
+    for ch, box in (("\u201e", (0, 200)), ("\u042a", (0, 700)), ("\u0422", (100, 700)), ("\u0402", (0, 700))):
+        g = font.newGlyph(f"uni{ord(ch):04X}")
+        g.unicode, g.width = ord(ch), 800
+        pen = g.getPen()
+        pen.moveTo((box[0], 0))
+        for at in ((box[1], 0), (box[1], 700), (box[0], 700)):
+            pen.lineTo(at)
+        pen.closePath()
+    low, hard, te, dje = (f"uni{ord(ch):04X}" for ch in "\u201e\u042a\u0422\u0402")
+    font.groups = {"public.kern2.x": [hard, te, dje]}
+    font.kerning = {(low, "public.kern2.x"): -10}
+    common_kerning.on(font, {"\u201e\u042a=": -200})
+    assert dict(font.kerning) == {(low, "public.kern2.x"): -10, (low, hard): -210, (low, dje): -210}
+    common_kerning.off(font)
+    assert dict(font.kerning) == {(low, "public.kern2.x"): -10}

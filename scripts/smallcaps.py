@@ -40,7 +40,7 @@ from fontTools.pens.transformPen import TransformPen
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arithmetic  # noqa: F401  (first: AVX2 at most, before numpy loads)
 from accepted import acceptances, carry
-from composites import SPECIAL, Builder
+from composites import NARROW_SC, SPECIAL, Builder
 
 CAP_HEIGHT = 1434
 X_HEIGHT = 884
@@ -163,6 +163,12 @@ SMALLCAP_PAIRS = {
         # the last quotes beside small caps, 2026-12-26 (quotes-small-caps-trial-2026-12-26.pdf)
         "a’": -48, "c’": -57, "e’": -65, "f’": -26, "k’": -113, "m’": -43, "r’": -95, "s’": -106, "t’": -76,
         "x’": -74, "z’": -65, "‚t": -38, "‚v": -35, "„t": -38, "„v": -35,
+        # Cyrillic and Greek, a letter's shape alone, 2026-12-27 (the same sheet; beside ї with its narrow dieresis)
+        "«л=": 22, "‹л=": 22, "«љ=": 22, "‹љ=": 22, "а”=": -44, "а’=": -44, "α”=": -44, "α’=": -44, "λ”=": -50,
+        "λ’=": -50, "жа=": 40, "жэ=": 40, "жя=": 40, "ка=": 32, "кэ=": 40, "кя=": 24, "Єа=": 40, "єд=": 40,
+        "Єд=": 32, "єж=": 40, "єэ=": 56, "Єэ=": 48, "єя=": 48, "Єя=": 40, "αλ=": 32, "αχ=": 16, "κλ=": 24,
+        "κχ=": 16, "λα=": 24, "λλ=": 32, "λχ=": 16, "υχ=": 8, "υψ=": 16, "χα=": 24, "χλ=": 32, "χχ=": 16,
+        "Уї=": 24, "її=": 56,
     },
     "Italic": {
         "bb": 28, "bd": 27, "bi": 33, "by": 35, "bz": 35, "dy": 22, "oa": 21, "oy": 49, "pa": 40, "wa": 38,
@@ -175,6 +181,12 @@ SMALLCAP_PAIRS = {
         "yy": 45, "‘g": 18, "‘q": 18,
         # the last quotes beside small caps, 2026-12-26 (quotes-small-caps-trial-2026-12-26.pdf)
         "z’": -29, "«v": -34, "«x": -29, "‚y": 44, "„y": 44, "‹v": -34, "‹x": -29,
+        # Cyrillic and Greek, a letter's shape alone, 2026-12-27 (the same sheet; beside ї with its narrow dieresis)
+        "„ч=": -25, "‚ч=": -25, "«δ=": 20, "‹δ=": 20, "δ”=": -39, "δ’=": -39, "λ”=": -23, "λ’=": -23,
+        "аа=": 40, "Аа=": 32, "аб=": 40, "ад=": 24, "уд=": 88, "Ха=": 32, "Ча=": 48, "ґд=": 104, "ћа=": 32,
+        "αα=": 56, "Αα=": 48, "αδ=": 64, "Αδ=": 64, "αλ=": 64, "Αλ=": 56, "κα=": 40, "κδ=": 48, "Κδ=": 40,
+        "κλ=": 48, "Κλ=": 32, "νψ=": 48, "υψ=": 48, "φυ=": 64, "Χα=": 48, "Χδ=": 56, "Χλ=": 56, "ψψ=": 56,
+        "Уї=": 16, "її=": 48,
     },
     "Bold": {
         "aw": 40, "dg": 25, "dm": 37, "do": 25, "dw": 36, "dy": 21, "gh": 22, "gk": 21, "gr": 20,
@@ -192,6 +204,22 @@ SMALLCAP_PAIRS = {
         "‚c": -39, "‚e": -29, "‚j": -26, "‚l": -31, "‚o": -43, "‚t": -72, "‚v": -42, "‚x": -24, "‚y": -29,
         "„c": -39, "„e": -29, "„j": -26, "„l": -31, "„o": -43, "„t": -72, "„v": -42, "„x": -24, "„y": -29,
         "‹v": -25, "‹y": -24,
+        # Cyrillic and Greek, a letter's shape alone, 2026-12-27 (the same sheet; beside ї with its narrow dieresis)
+        "«л=": 30, "‹л=": 30, "«љ=": 30, "‹љ=": 30, "а”=": -83, "а’=": -83, "ґ”=": 32, "ґ’=": 32, "α”=": -83,
+        "α’=": -83, "λ”=": -88, "λ’=": -88, "ал=": 48, "Ал=": 24, "аэ=": 72, "Аэ=": 72, "ая=": 24, "Ая=": 24,
+        "аљ=": 48, "Аљ=": 24, "дэ=": 48, "Дэ=": 72, "жэ=": 64, "Жэ=": 56, "иэ=": 40, "Иэ=": 56, "йэ=": 40,
+        "Йэ=": 56, "Ка=": 32, "Кд=": 32, "Кж=": 40, "Км=": 40, "Кх=": 32, "кэ=": 72, "Кэ=": 88, "кя=": 32,
+        "Кя=": 48, "лэ=": 40, "Лэ=": 56, "Мэ=": 48, "нэ=": 40, "Нэ=": 56, "пэ=": 56, "Пэ=": 48, "хл=": 40,
+        "Хл=": 24, "хэ=": 80, "Хэ=": 72, "хя=": 32, "Хя=": 24, "хљ=": 40, "Хљ=": 24, "чэ=": 40, "Чэ=": 56,
+        "шэ=": 56, "Шэ=": 48, "ыэ=": 40, "Ыэ=": 56, "яэ=": 40, "Яэ=": 48, "іэ=": 40, "Іэ=": 56, "єа=": 64,
+        "Єа=": 72, "єб=": 48, "Єб=": 40, "єв=": 40, "Єв=": 40, "єг=": 48, "Єг=": 40, "єд=": 72, "Єд=": 64,
+        "єж=": 64, "Єж=": 64, "єи=": 40, "Єи=": 40, "єй=": 40, "Єй=": 40, "єк=": 40, "Єк=": 40, "єл=": 56,
+        "Єл=": 56, "єм=": 64, "Єм=": 64, "єн=": 40, "Єн=": 40, "єп=": 48, "Єп=": 40, "єр=": 40, "Єр=": 40,
+        "єх=": 64, "Єх=": 64, "єш=": 40, "Єш=": 40, "єы=": 40, "Єы=": 40, "єь=": 40, "Єь=": 40, "єэ=": 128,
+        "Єэ=": 120, "єю=": 40, "Єю=": 40, "єя=": 80, "Єя=": 80, "єі=": 40, "Єі=": 40, "єґ=": 40, "Єґ=": 40,
+        "єљ=": 56, "Єљ=": 56, "єњ=": 40, "Єњ=": 40, "єџ=": 40, "Єџ=": 40, "ћэ=": 72, "Ћэ=": 64, "ћя=": 32,
+        "џэ=": 56, "Џэ=": 48, "κα=": 40, "Κα=": 24, "κλ=": 40, "Κλ=": 24, "υχ=": 40, "χλ=": 32, "їэ=": 32,
+        "єї=": 32, "Єї=": 32,
     },
     "BoldItalic": {
         "ac": 22, "ca": -47, "bb": 23, "bd": 22, "bi": 28, "br": 27, "by": 50, "bz": 37, "cc": 22, "db": 35, "dc": 28,
@@ -210,6 +238,10 @@ SMALLCAP_PAIRS = {
         "‘n": 12, "‘o": 50, "‘p": 50, "‘r": 50, "‘s": 42, "‘u": 50, "‘z": 18, "’a": -60, "’w": -50,
         # the last quotes beside small caps, 2026-12-26 (quotes-small-caps-trial-2026-12-26.pdf)
         "«u": -38, "«v": -109, "«x": -24, "‚s": -28, "„s": -28, "‹u": -38, "‹v": -109, "‹x": -24,
+        # Cyrillic and Greek, a letter's shape alone, 2026-12-27 (the same sheet; beside ї with its narrow dieresis)
+        "„ч=": -39, "‚ч=": -39, "«у=": -46, "‹у=": -46, "ґ”=": 56, "ґ’=": 56, "«δ=": 46, "‹δ=": 46, "«λ=": 32,
+        "‹λ=": 32, "δ”=": -48, "δ’=": -48, "λ”=": -40, "λ’=": -40, "ψ”=": 24, "ψ’=": 24, "уд=": 72, "ґд=": 88,
+        "αδ=": 56, "Αδ=": 56, "κδ=": 40, "κψ=": 40, "νψ=": 40, "υψ=": 88, "φυ=": 56, "Χδ=": 56, "ψψ=": 96,
     },
 }
 
@@ -697,8 +729,9 @@ def build_signs(font, log):
 
 def small_pairs(font, pairs):
     """SMALLCAP_PAIRS of a style given to its kerning, by the letters' groups
-    (a letter in none brings its accented forms along); the entries written."""
-    from common_kerning import composed, side_groups
+    (a letter in none brings its accented forms along), with "=" after it the
+    letter's shape alone (common_kerning.py); the entries written."""
+    from common_kerning import alone, composed, side_groups
 
     groups = side_groups(font)
     names = {g.unicode: g.name for g in font if g.unicode is not None}
@@ -713,15 +746,22 @@ def small_pairs(font, pairs):
             return name, [name]
         return name, [n + end for n in composed(font, ch) if n + end in font and n + end not in groups[side]]
 
-    for (a, b), d in pairs.items():
+    def value(left, right):
+        lg, rg = groups[1].get(left), groups[2].get(right)
+        return next((kerning[p] for p in ((left, right), (left, rg), (lg, right), (lg, rg)) if p in kerning), 0)
+
+    for (a, b), d in ((p, d) for p, d in pairs.items() if not p.endswith("=")):
         left, lefts = keys(a, 1, a.islower())
         right, rights = keys(b, 2, b.isalpha())  # or a sign
-        lg, rg = groups[1].get(left), groups[2].get(right)
-        base = next((kerning[p] for p in ((left, right), (left, rg), (lg, right), (lg, rg)) if p in kerning), 0)
+        base = value(left, right)
         for pair in ((x, y) for x in lefts for y in rights):
             # letters of one group ask for one value: the least of the changes
             if pair not in out or abs(d) < abs(out[pair][0]):
                 out[pair] = d, base + d
+    font.kerning.update({p: v for p, (_, v) in out.items()})
+    kerning = dict(font.kerning)
+    for pair, d in alone(font, pairs, lambda ch, side: ".sc" if side == 2 or ch.islower() else "").items():
+        out[pair] = d, value(*pair) + d
     font.kerning.update({p: v for p, (_, v) in out.items()})
     return out
 
@@ -929,6 +969,15 @@ def features_block(font):
     lines.append("lookup SmallCapMarkForms {")
     lines.append("    # combining accents take their capital form after a small cap")
     lines.append("    lookupflag 0;")
+    # but the small capital i keeps the narrow dieresis, an accent over it (ḯ) the capital form
+    narrow = [n for m, n in sorted(NARROW_SC) if m == "uni0308" and n in font]
+    if narrow and "uni0308.i" in font:
+        base_cls = "[" + " ".join(f"\\{n}" for n in narrow) + "]"
+        lines.append(f"    sub {base_cls} [\\uni0308 \\uni0308.cap]' by \\uni0308.i;")
+        lines.append(f"    ignore sub {base_cls} \\uni0308.i';")
+        for m, base in marks_fix:
+            if not m.startswith("uni0308"):
+                lines.append(f"    sub {base_cls} \\uni0308.i [\\{m}]' by \\{base};")
     for m, base in marks_fix:
         lines.append(f"    sub @SmallCaps [\\{m}]' by \\{base};")
     # past a mark below (ậ), and the second accent of a stack follows the

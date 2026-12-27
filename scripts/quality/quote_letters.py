@@ -11,6 +11,10 @@ and nothing said so (2026-12-26). Here the nearest distance of the two inks
     kin     by APART from the median of the letters of one shape on that side
             (KIN), where the references' own letters of the shape stand together
 
+So too capitals, and Cyrillic and Greek letters, small, capital and in small caps
+(OTHERS): where fewer than three references set one, the range is that of our own
+Latin letters on that side.
+
 Of each pair of signs with one inner side (' and ", the guillemets) the double one.
 Held by tests/test_quote_letters.py.
 """
@@ -31,6 +35,33 @@ OPENING, CLOSING = "\u201c\u201e\u00ab([", "\u201d\u00bb)]"
 # (no descenders: they reach under a low quote or into a bracket)
 KIN = {(False, False): ("bhl", "mnr", "ceo"), (False, True): ("hmn", "bo"),
        (True, False): ("bdefhiklpr", "cgo"), (True, True): ("do",)}
+
+CYRILLIC, GREEK = "абвгдежзийклмнопрстуфхцчшщъыьэюяіїєґђљњџјѕ", "αβγδεζηθικλμνξοπρσςτυφχψω"
+OTHERS = ((ascii_lowercase.upper(), False, 4),
+          *((x, False, 3) for a in (CYRILLIC, GREEK) for x in (a, a.replace("ς", "").upper())),
+          (CYRILLIC, True, 3), (GREEK.replace("ς", ""), True, 3))
+
+
+def others(me, refs):
+    """{key: units off the range} of the letters that are no Latin small ones"""
+    out = {}
+    for letters, small, need in OTHERS:
+        f = SC if small else {}
+        latin = ascii_lowercase if small or letters.islower() else ascii_lowercase.upper()
+        for sign, after in [(s, False) for s in OPENING] + [(s, True) for s in CLOSING]:
+            def distance(font, letter, sign=sign, after=after, f=f):
+                if ord(letter) not in font.b.cmap:
+                    return None
+                return gap(font, letter + sign if after else sign + letter, (f, {}) if after else ({}, f))
+
+            own = [d for c in latin if (d := distance(me, c)) is not None]
+            for c in letters:
+                if (m := distance(me, c)) is None:
+                    continue
+                got = [d for x in refs if (d := distance(x, c)) is not None]
+                if abs(d := audit.outside(m, got if len(got) >= need else own)) >= OUT:
+                    out[("sc " if small else "") + (c + sign if after else sign + c)] = round(d)
+    return out
 
 
 def findings(style, otf):
@@ -59,7 +90,7 @@ def findings(style, otf):
                     d = mine[c] - middle
                     if abs(d) >= APART and own and abs(audit.outside(d, own)) >= OUT / 2:
                         kin[("sc " if small else "") + (c + sign if after else sign + c)] = round(d)
-    return ranged, kin
+    return ranged | others(me, refs), kin
 
 
 if __name__ == "__main__":

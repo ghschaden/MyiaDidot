@@ -163,6 +163,7 @@ lookup ccmpComposeAsDrawn {
     sub eta acutecomb uni0345 by uni1FC4;
     sub f uni0307 by uni1E1F;
     sub h uni0327 by uni1E29;
+    sub i uni0308 by idieresis;
     sub i uni0308 acutecomb by uni1E2F;
     sub i uni030F by uni0209;
     sub i uni0311 by uni020B;
@@ -4845,6 +4846,32 @@ lookup SmallCapSharpSAsSS {
 lookup SmallCapMarkForms {
     # combining accents take their capital form after a small cap
     lookupflag 0;
+    sub [\i.sc \iota.sc \uni0456.sc] [\uni0308 \uni0308.cap]' by \uni0308.i;
+    ignore sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i';
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\acutecomb]' by \acutecomb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\brevecmb]' by \brevecmb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\brevecmb.i]' by \brevecmb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\brevecmb.cyrl]' by \brevecmb.cyrcap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\circumflexcmb]' by \circumflexcmb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\circumflexcmb.i]' by \circumflexcmb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\circumflexcmb_acutecomb]' by \circumflexcmb_acutecomb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\circumflexcmb_gravecomb]' by \circumflexcmb_gravecomb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\circumflexcmb_hookcomb]' by \circumflexcmb_hookcomb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\gravecomb]' by \gravecomb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\hookcomb]' by \hookcomb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\horncomb]' by \horncomb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\macroncmb]' by \macroncmb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\macroncmb.i]' by \macroncmb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\tildecomb]' by \tildecomb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\tildecomb.i]' by \tildecomb.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\uni0307]' by \uni0307.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\uni030A]' by \uni030A.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\uni030B]' by \uni030B.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\uni030C]' by \uni030C.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\uni030F]' by \uni030F.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\uni0311]' by \uni0311.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\uni0327]' by \uni0327.cap;
+    sub [\i.sc \iota.sc \uni0456.sc] \uni0308.i [\uni0328]' by \uni0328.cap;
     sub @SmallCaps [\acutecomb]' by \acutecomb.cap;
     sub @SmallCaps [\brevecmb]' by \brevecmb.cap;
     sub @SmallCaps [\brevecmb.i]' by \brevecmb.cap;

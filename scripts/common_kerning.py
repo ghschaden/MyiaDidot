@@ -16,6 +16,10 @@ letters drawn as they are, stays where it stood.
 An accented letter in a table ("ĽT", "Fĩ") is itself alone, on top of what its
 group has, and so are the few of ITSELF.
 
+With "=" after it ("„Ъ=": -244) the pair is its letter's alone, with the letters
+composed on it and those of its group with one outline on that side: the Cyrillic
+and Greek groups hold letters that meet a sign otherwise (Ъ with Т and Ђ).
+
 accented(): what is kerned by a plain letter's own glyph is given to the
 letters composed on it.
 
@@ -74,6 +78,46 @@ def keys(font, letter, side):
     return [name, *accented]
 
 
+def shaped(font, letter, side, end=""):
+    """The letter's glyph (end=".sc": its small cap), first, and those of its
+    group with one outline on that side (no Roman numerals: made after this), a
+    Latin letter's Cyrillic and Greek twins, and the letters composed on any."""
+    from italic_kerning import Profiles
+    from kern_twins import one_edge
+
+    names = {g.unicode: g.name for g in font if g.unicode is not None}
+    chars = {n + end: chr(u) for u, n in names.items() if n + end in font}
+    name = names[ord(letter)] + end
+    if not letter.isalpha():
+        return [name]  # a sign: its own glyph, before what its group has
+    prof = Profiles(font)
+    group = next((m for g, m in font.groups.items() if g.startswith(f"public.kern{side}.") and name in m), ())
+    twins = [names[ord(t)] + end for theirs, latin in TWINS for t, m in zip(theirs, latin, strict=True)
+             if m == letter and ord(t) in names]
+    alike = [name, *(m for m in dict.fromkeys((*group, *twins)) if m != name and m in font
+                     and chars.get(m, "a").isalpha() and one_edge(font, prof, m, name, side == 1))]
+    bases = {chars[n] for n in alike if n in chars}
+    return alike + [n for n, c in sorted(chars.items())
+                    if n not in alike and unicodedata.normalize("NFD", c)[0] in bases]
+
+
+def alone(font, pairs, end=lambda ch, side: ""):
+    """{(left, right): units} of the entries with "=" (end: a side's suffix): a
+    letter's own entry before one it takes from a letter alike."""
+    entries, sides, out = [p for p in pairs if p.endswith("=")], {}, {}
+    for a, b, _ in entries:
+        for ch, side in ((a, 1), (b, 2)):
+            if (ch, side) not in sides:
+                sides[ch, side] = shaped(font, ch, side, end(ch, side) if ch.isalpha() else "")
+    for own in (False, True):
+        for entry in entries:
+            lefts, rights = sides[entry[0], 1], sides[entry[1], 2]
+            for pair in [(lefts[0], rights[0])] if own else ((x, y) for x in lefts for y in rights):
+                if own or pair not in out or abs(pairs[entry]) < abs(out[pair]):
+                    out[pair] = pairs[entry]
+    return out
+
+
 def side_groups(font):
     """{side: {glyph: its kerning group}}"""
     return {s: {m: g for g, members in font.groups.items() if g.startswith(f"public.kern{s}.") for m in members}
@@ -112,8 +156,11 @@ def accented(font):
     return out
 
 
-def on(font, pairs, moved=None):
-    """The table given to the font, recorded in its lib; the pairs changed."""
+def on(font, pairs, moved=None, twins=None):
+    """The table given to the font, recorded in its lib; the pairs changed.
+    twins: kern_twins.apply, for the styles that run it: after the groups' entries
+    and before those for one shape alone, which come on top of what it gives."""
+    start = dict(font.kerning)
     changes = {}
     for letter, d in (moved or {}).items():
         same = set()
@@ -125,23 +172,35 @@ def on(font, pairs, moved=None):
             if pair[0] in same:
                 changes[pair] = changes.get(pair, 0) - d
     groups = side_groups(font)
-    marked = [p for p in pairs if itself(p[0]) or itself(p[1])]
-    for a, b in pairs:
+    grouped = [p for p in pairs if not p.endswith("=")]
+    marked = [p for p in grouped if itself(p[0]) or itself(p[1])]
+    for a, b in grouped:
         if (a + b) not in marked:
             for left in keys(font, a, 1):
                 for right in keys(font, b, 2):
                     changes[left, right] = changes.get((left, right), 0) + pairs[a + b]
     plain = {p: font.kerning.get(p, 0) + d for p, d in changes.items()}
-    for a, b in marked:  # on top of what its group has, the plain letters' change with it
+
+    def on_top(left, right, *tables):  # what the pair has from its group
+        lg, rg = groups[1].get(left, left), groups[2].get(right, right)
+        return next((k[p] for p in ((left, right), (left, rg), (lg, right), (lg, rg)) for k in tables if p in k), 0)
+
+    own = set()
+    for a, b in marked:  # the plain letters' change with it
         for left in keys(font, a, 1):
             for right in keys(font, b, 2):
-                lg, rg = groups[1].get(left, left), groups[2].get(right, right)
-                has = next((k[p] for p in ((left, right), (left, rg), (lg, right), (lg, rg))
-                            for k in (plain, font.kerning) if p in k), 0)
-                changes[left, right] = has - font.kerning.get((left, right), 0) + pairs[a + b]
-    font.lib[KEY] = {" ".join(p): font.kerning.get(p, "none") for p in sorted(changes)}
+                own.add((left, right))
+                changes[left, right] = (on_top(left, right, plain, font.kerning) - font.kerning.get((left, right), 0)
+                                        + pairs[a + b])
     for pair, d in changes.items():
         font.kerning[pair] = font.kerning.get(pair, 0) + d
+    if twins:
+        twins(font)
+    shapes = {(x, y): on_top(x, y, font.kerning) + d for (x, y), d in alone(font, pairs).items()
+              if not own & {(x, y), (x, groups[2].get(y, y)), (groups[1].get(x, x), y)}}
+    font.kerning.update(shapes)
+    changes.update({p: v - start.get(p, 0) for p, v in shapes.items()})
+    font.lib[KEY] = {" ".join(p): start.get(p, "none") for p in sorted(changes)}
     marked = accented(font)
     font.lib[KEY].update({" ".join(p): "none" for p in sorted(marked)})
     font.kerning.update(marked)

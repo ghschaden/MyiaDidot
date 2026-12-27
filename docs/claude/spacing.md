@@ -717,4 +717,7 @@ tests/test_common_signs.py holds them, the known ones in `common-signs-known*.tx
   both lists carry the reason.
 - A letter named in a table takes its whole group along: an accented one and those of `common_kerning.ITSELF`
   (æ, Є, э) move alone. Written to the groups, `Fĩ` moved `Fn`, and `Væ` moved `Va`.
+- `"„Ъ="` in a table is Ъ's shape alone: its glyph, those of its group with the same outline on that side,
+  and the letters composed on them (`common_kerning.alone`, for `smallcaps.SMALLCAP_PAIRS` too). For the Cyrillic
+  and Greek beside signs: as a group entry `„Ъ` took `„Т „Ћ` along by 244 units, and small-cap `кэ` took `кз`.
 - `SMALLCAP_PAIRS` takes a sign on either side (`"‘l"`, `"k’"`).

@@ -8,7 +8,7 @@
    except documented hand-table entries (BOLD_KERNING, ITALIC_KERNING,
    ITALIC_BOLD_KERNING), these on accented letters at the plain letters'
    value (common_kerning.accented: Š m as S m), the letters a common pairs' table
-   names themselves (Væ) and Catalan small-cap l·l (l.sc periodcentered).
+   names themselves (Væ) or for one shape alone ("„Ъ=") and Catalan small-cap l·l (l.sc periodcentered).
 3. Unit tests for scripts/kern_set.py (key resolution, conflict refusal,
    accented-group delta + floor propagation, tighter-exception refusal).
 """
@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import common_kerning
 import kern_clear
 import kern_set
+from smallcaps import SMALLCAP_PAIRS
 
 
 def read_accent_list(path):
@@ -98,7 +99,12 @@ def test_no_tighter_member_exceptions(ufo_path):
     m1, m2 = kern_set.group_maps(clean)
     allowed = _allowed_tighter(style_of(ufo_path))
     # the letters a common pairs' table names themselves, nearer than their group (Væ)
-    for (a, b), d in common_kerning.tables()[style_of(ufo_path)][0].items():
+    table = common_kerning.tables()[style_of(ufo_path)][0]
+    allowed |= {p for p, d in common_kerning.alone(clean, table).items() if d < 0}
+    small = SMALLCAP_PAIRS.get(style_of(ufo_path), {})
+    allowed |= {p for p, d in common_kerning.alone(
+        clean, small, lambda ch, side: ".sc" if side == 2 or ch.islower() else "").items() if d < 0}
+    for (a, b), d in ((p, d) for p, d in table.items() if not p.endswith("=")):
         if d < 0 and (common_kerning.itself(a) or common_kerning.itself(b)):
             allowed |= {(x, y) for x in common_kerning.keys(clean, a, 1) for y in common_kerning.keys(clean, b, 2)}
     bad = []
