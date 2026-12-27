@@ -15,7 +15,6 @@ from fontTools.pens.roundingPen import RoundingPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ufoLib.glifLib import readGlyphFromString
 from ufoLib2.objects import Glyph
-from ufoLib2.objects.component import Component
 
 DATA = Path(__file__).parent / "data" / "aleph"
 NAME = "uni2135"
@@ -101,7 +100,7 @@ def fair_joins(glyph):
                 handle.x, handle.y = target
 
 
-def drawing(bold=False, italic=False, tall=False, width=1380):
+def drawing(bold=False, tall=False, width=1380):
     source = Glyph()
     readGlyphFromString((DATA / ("BoldItalic.glif" if bold else "Italic.glif")).read_text(),
                        glyphObject=source, pointPen=source.getPointPen())
@@ -112,38 +111,29 @@ def drawing(bold=False, italic=False, tall=False, width=1380):
     dy = -y0 * sy if tall else 0
     dx = (width - (x1 - x0)) / 2 - x0
     out = Glyph()
-    if italic:
-        # The retained small italic is its original, already reviewed drawing.
-        source.draw(out.getPen())
-    else:
-        upright.draw(TransformPen(RoundingPen(out.getPen()), (1, 0, 0, sy, dx, dy)))
-        add_extrema(out)
-        fair_joins(out)
+    upright.draw(TransformPen(RoundingPen(out.getPen()), (1, 0, 0, sy, dx, dy)))
+    add_extrema(out)
+    fair_joins(out)
     out.width = width
     return out
 
 
 def install(font):
-    """Install roman full-size ink and the retained small alternate per style."""
+    """Install the full-size ink and the small alternate, upright in every style."""
     if NAME not in font:
         return
     style = (font.info.styleName or "Regular").replace(" ", "")
-    italic, bold = "Italic" in style, "Bold" in style
+    # the italics' too, 2026-12-27 (the designer): theirs had the small one's height
+    bold = "Bold" in style
     base = font[NAME]
-    if not italic:
-        # Preserve the accepted roman spacing across the generic boldener's
-        # newly measured outline width (which otherwise rounds up one unit).
-        base.width = 1477 if bold else 1380
-        out = drawing(bold=bold, tall=True, width=base.width)
-        base.clearContours()
-        base.clearComponents()
-        out.draw(base.getPen())
-    small = drawing(bold=bold, italic=italic, width=base.width)
-    if italic:
-        small.clearContours()
-        # The inherited mathematical symbol descends 23 units. Its small-cap
-        # alternate sits on the baseline, like the surrounding small caps.
-        small.components.append(Component(NAME, (1, 0, 0, 1, 6, 23)))
+    # Preserve the accepted roman spacing across the generic boldener's
+    # newly measured outline width (which otherwise rounds up one unit).
+    base.width = 1477 if bold else 1380
+    out = drawing(bold=bold, tall=True, width=base.width)
+    base.clearContours()
+    base.clearComponents()
+    out.draw(base.getPen())
+    small = drawing(bold=bold, width=base.width)
     font.layers.defaultLayer.insertGlyph(small, name=SMALL, overwrite=True)
     order = [name for name in font.glyphOrder if name != SMALL]
     order.insert(order.index(NAME) + 1, SMALL)

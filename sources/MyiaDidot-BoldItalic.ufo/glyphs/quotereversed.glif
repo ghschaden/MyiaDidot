@@ -4,34 +4,37 @@
 	<advance width="656"/>
 	<outline>
 		<contour>
-			<point x="346" y="1116" type="curve" smooth="yes"/>
-			<point x="346" y="1200"/>
-			<point x="335" y="1346"/>
-			<point x="387" y="1402" type="curve" smooth="yes"/>
-			<point x="445" y="1464"/>
-			<point x="515" y="1474"/>
-			<point x="576" y="1474" type="curve" smooth="yes"/>
-			<point x="653" y="1474"/>
-			<point x="741" y="1427"/>
-			<point x="741" y="1349" type="curve" smooth="yes"/>
-			<point x="741" y="1259"/>
-			<point x="624" y="1211"/>
-			<point x="553" y="1211" type="curve" smooth="yes"/>
-			<point x="542" y="1211"/>
-			<point x="495" y="1210"/>
-			<point x="493" y="1207" type="curve" smooth="yes"/>
-			<point x="485" y="1190"/>
-			<point x="475" y="1179"/>
-			<point x="466" y="1167" type="curve" smooth="yes"/>
-			<point x="448" y="1143"/>
-			<point x="431" y="1124"/>
-			<point x="431" y="1069" type="curve" smooth="yes"/>
-			<point x="431" y="982"/>
-			<point x="473" y="897"/>
-			<point x="529" y="846" type="curve"/>
-			<point x="483" y="808" type="line"/>
-			<point x="410" y="876"/>
-			<point x="346" y="1006"/>
+			<point x="506" y="846" type="curve"/>
+			<point x="465" y="809" type="line"/>
+			<point x="368" y="856"/>
+			<point x="317" y="972"/>
+			<point x="317" y="1096" type="curve" smooth="yes"/>
+			<point x="317" y="1169"/>
+			<point x="336" y="1246"/>
+			<point x="371" y="1311" type="curve" smooth="yes"/>
+			<point x="432" y="1424"/>
+			<point x="533" y="1475"/>
+			<point x="638" y="1475" type="curve" smooth="yes"/>
+			<point x="686" y="1475"/>
+			<point x="769" y="1464"/>
+			<point x="769" y="1400" type="curve" smooth="yes"/>
+			<point x="769" y="1384"/>
+			<point x="764" y="1365"/>
+			<point x="750" y="1339" type="curve" smooth="yes"/>
+			<point x="711" y="1267"/>
+			<point x="624" y="1192"/>
+			<point x="519" y="1197" type="curve" smooth="yes"/>
+			<point x="498" y="1198"/>
+			<point x="493" y="1198"/>
+			<point x="480" y="1190" type="curve" smooth="yes"/>
+			<point x="451" y="1172"/>
+			<point x="431" y="1144"/>
+			<point x="417" y="1119" type="curve" smooth="yes"/>
+			<point x="399" y="1087"/>
+			<point x="392" y="1056"/>
+			<point x="392" y="1028" type="curve" smooth="yes"/>
+			<point x="392" y="947"/>
+			<point x="453" y="884"/>
 		</contour>
 	</outline>
 	<lib>
@@ -39,11 +42,11 @@
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-08</string>
+				<string>2026-12-27</string>
 				<key>source</key>
 				<string>1fc6ecc86fcf</string>
 				<key>why</key>
-				<string>Bold Italic letter family judged: wobbles, extremes and edges mended by hand (Xi bar brackets, symmetric cross, split stripes, section from the Italic outline offset)</string>
+				<string>in the Bold Italic, the glyph audit, approved 2026-12-27 (glyph-mends-trial-2026-12-27.pdf): the comma's mirror image</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>Old Standard</string>

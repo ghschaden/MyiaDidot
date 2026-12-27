@@ -17,7 +17,7 @@ def test_italic_p_hook_rises_at_full_weight_and_thins_steadily():
     assert abs(high[0] - low[0]) < 4
     # thinning steadily into the turn, the ball beside it
     widths = []
-    for y in (1000, 1100, 1150, 1200, 1250):
+    for y in (1203, 1303, 1353, 1403, 1453):
         runs = stems_at(font, "uni01A5", y)
         assert len(runs) == 2, y
         widths.append(runs[0][1] - runs[0][0])

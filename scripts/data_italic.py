@@ -1898,6 +1898,13 @@ ITALIC_COMMON_PAIRS = {
     "Yḝ": 25,
     # the last quotes beside letters, 2026-12-26 (quotes-small-caps-trial-2026-12-26.pdf)
     "g’": -28, "‘q": 22, "‚p": 31, "„p": 31,
+    # brackets beside Cyrillic and Greek, the small yi beside itself, quotes beside the Latin letters
+    # Cyrillic and Greek ones are drawn as, with those, 2026-12-27 (brackets-yi-latin-twins-trial-2026-12-27.pdf)
+    "ц)=": 30, "щ)=": 30, "(Б=": 34, "(β=": -77, "(θ=": 43, "(μ=": -33, "(ρ=": -152, "(χ=": -105, "[β=": -76,
+    "[θ=": 52, "[ι=": -35, "[μ=": -29, "[ρ=": -124, "[φ=": 37, "[χ=": -69, "γ)=": -73, "ν)=": -41, "ρ)=": 112,
+    "σ)=": -36, "ρ]=": 148, "σ]=": -32, "Ξ)=": 35, "Φ)=": -37, "Ψ)=": 68, "Ψ]=": 36, "“a=": 22, "‘a=": 22,
+    "o»=": 31, "o›=": 31, "p»=": 33, "p›=": 33, "„B=": 38, "‚B=": 38, "H”=": 22, "H’=": 22, "“B=": -20,
+    "‘B=": -20,
     # quotes beside capitals, Cyrillic and Greek, "=" a letter's shape alone, 2026-12-27
     # (quotes-capitals-greek-cyrillic-trial-2026-12-26.pdf)
     "б»=": 48, "б›=": 48, "в»=": 20, "в›=": 20, "з»=": 27, "з›=": 27, "ф»=": 24, "ф›=": 24, "э»=": 35,

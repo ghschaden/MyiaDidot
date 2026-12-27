@@ -110,6 +110,8 @@ sterling extreme 1               # designed (judged with its family, FONTLOG 202
 tbar stroke 1                    # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-21 Italic reweighted and tightened: lc 237 against 267 (0.89, lighter)
 tbar.sc step 1                   # designed approved by the designer 2026-12-25 (proofs/2026-12/common-candidates-closeups-2026-12-25.pdf): 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 491,969 13 units aside
 theta zone 1                     # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: bottom +7 from -23
+theta.sc slant 1                 # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 12.8 degrees, not 15.2
+theta.sc stroke 1                # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: sc 334 against 277 (1.20, darker)
 three stroke 1                   # designed (judged with its family, FONTLOG 2026-12-10) the Italic's redraw of 2026-11-16 (phase 5's batches, family 2); new lines in the Bold Italic are the stroker's on the new nodes, for phase 8: uc 355 against 310 (1.15, darker)
 three.sc zone 1                  # designed approved by the designer 2026-12-25: small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): top -19 from 1040
 threesuperior wobble 1           # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 1 against 0: 290,675 18 degrees
@@ -201,7 +203,8 @@ u1DF1E stroke 1                  # candidate Phase 11 Latin Extended-G completio
 uni0185 zone 1                   # candidate 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): bottom -23 from 0
 uni0187 wobble 1                 # designed G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 2 against 0: 1450,1325 48 degrees; 1470,1313 14 degrees
 uni0188 slant 1                  # designed 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 25.0 degrees, not 15.2
-uni018C smooth 1                 # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 291,103 2.7 degrees (the italic d's own)
+uni018C kink 1                   # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 888,1210 1.3 degrees
+uni018C wobble 1                 # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 1 against 0: 865,180 5 degrees
 uni018D zone 1                   # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): top +9 from 884 (the figure 5's overshoot)
 uni0195.sc zone 1                # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): top +4 from 1040
 uni0196 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
@@ -329,6 +332,7 @@ uni027E step 2                   # designed (as the Italic's line) 2026-12-09: �
 uni027F base 1                   # candidate p11-ipa-extensions: 26% of p kept (attach)
 uni027F kink 1                   # candidate p11-ipa-extensions: 386,279 4.4 degrees
 uni027F stem 1                   # candidate p11-ipa-extensions: at -126 274 against p's 257
+uni0281 base 1                   # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 9% of r.sc kept (flip)
 uni0282 stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 184 against 279 (0.66, lighter)
 uni0283 kink 2                   # designed (as the Italic's line) derive.unsplit everywhere (2026-12-02, proofs/2026-12/unsplit-everywhere-2026-12-02.pdf): 257,895 1.4 degrees; 263,915 2.2 degrees
 uni0285 base 1                   # candidate p11-ipa-extensions: 27% of uni0283 kept (attach)
@@ -393,8 +397,7 @@ uni02B0 smooth 2                 # candidate Phase 11 cap modifiers, extIPA, tur
 uni02B0 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) the Italic's b-z redrawn, f's hook, followers (2026-11-11): 4 against 0: 473,707 7 degrees; 583,968 10 degrees; 590,987 29 degrees; 595,1028 8 degrees
 uni02B1 kink 1                   # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 287
 uni02B1 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 3 a
-uni02B5 step 2                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 722,1122 63 units aside; 482,1122 61 units aside
-uni02B6 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 588,884 2.1 degrees
+uni02B6 smooth 1                 # candidate the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 557,957 2.0 degrees
 uni02B6 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a
 uni02B8 smooth 1                 # designed (judged with its family, FONTLOG 2026-12-10) the Italic's b-z redrawn, f's hook, followers (2026-11-11): 513,516 2.5 degrees
 uni02B8 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) the Italic's b-z redrawn, f's hook, followers (2026-11-11): 6 against 0: 300,318 53 degrees; 295,295 3 degrees; 235,708 6 degrees; 332,935 6 degrees; 355,980 38 degrees; 365,1020 6 degrees
@@ -413,6 +416,8 @@ uni0359 smooth 1                 # designed (judged with its family, FONTLOG 202
 uni0359 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 4 against 1: -477,-331 160 degrees; -515,-435 3 degrees; -515,-439 6 degrees; -583,-333 160 degrees
 uni03D7 stroke 1                 # designed (judged with its family, FONTLOG 2026-12-10) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 239 against 279 (0.86, lighter)
 uni03D7 zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
+uni03D7.sc kink 1                # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 894,404 2.7 degrees
+uni03D7.sc wobble 1              # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 2 against 0: 755,-228 33 degrees; 763,-255 30 degrees
 uni03DA extreme 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-21 Italic reweighted and tightened: 531,442 18 units past
 uni03DA smooth 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-12-04 checks.construction collapses coincident points: 1309,1405 7.7 degrees
 uni03DB stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 146 against 279 (0.52, lighter)
@@ -491,6 +496,11 @@ uni0496 zone 1                   # designed (judged with its family, FONTLOG 202
 uni0497 stroke 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-21 Italic reweighted and tightened: lc 237 against 267 (0.89, lighter)
 uni049A zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +26 from 1434
 uni049B stroke 1                 # designed 2026-11-07: explicitly approved lighter 049B leg (235 vs 269), including its straight inner edge; docs/2026-11/bold-italic-smallcaps-completion-2026-11-07.md: lc 235 against 269 (0.87, lighter)
+uni049B.sc base 1                # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 58% of k.sc kept (tail)
+uni049B.sc stem 1                # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: at 780 264 against k.sc's 249
+uni049B.sc step 1                # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 654,-1 69 units aside
+uni049B.sc wobble 1              # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 4 against 0: 610,188 14 degrees; 832,105 22 degrees; 987,921 69 degrees; 1009,948 20
+uni049B.sc zone 1                # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: top +12 from 1040
 uni04A3 stroke 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-21 Italic reweighted and tightened: lc 238 against 273 (0.87, lighter)
 uni04AF slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 19.7 degrees, not 15.2; 21.2 since ү's descender split -130..-30 (2026-11-22)
 uni04AF smooth 1                 # designed 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 421,-355 2.9 degrees
@@ -509,7 +519,6 @@ uni1D07 smooth 1                 # candidate Phase 11 Uralic small caps: 274,791
 uni1D08 zone 1                   # candidate Phase 11 phonetic ext singles: top +15 from 884
 uni1D09 slant 1                  # candidate Phase 11 phonetic ext singles: 24.1 degrees, not 15.2
 uni1D09 zone 1                   # candidate Phase 11 phonetic ext singles: top +15 from 884
-uni1D0D smooth 1                 # candidate Phase 11 Uralic small caps: 1198,84 2.0 degrees
 uni1D0D zone 1                   # candidate Phase 11 Uralic small caps: bottom -7 from 0
 uni1D0F zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
 uni1D10 wobble 1                 # candidate Phase 11 Uralic small caps: 1 against 0: 89,204 4 degrees
@@ -629,7 +638,6 @@ uni1DB2 step 2                   # candidate phase 11 modifier letters (59, 2026
 uni1DB6 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 500,973 5.4 degrees
 uni1DB7 step 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 332,1065 67 units aside
 uni1DB9 smooth 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 581
-uni1DB9 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a
 uni1DBA step 2                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 387,683 67 units aside; 629,683 56 units aside
 uni1DBE kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 233,492 3.7 degrees
 uni1DBE wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 3 a
@@ -664,7 +672,10 @@ uni20B9 step 2                   # designed (as the Italic's line) 2026-11-03: c
 uni2116 extreme 3                # designed (judged with its family, FONTLOG 2026-12-10) G2 refit in stroke_bold (curvature-continuous joins, curves move up to 3 units): 190,90 13 units past; 1995,972 5 units past; 2020,1273 11 units past
 uni2116 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 5 against 0: 191,72 12 degrees; 1995,1231 44 degrees; 2022,1294 10 degrees; 1549,419 4 degrees; 2005,
 uni2135 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 3 against 1: 718,-9 4 degrees; 721,0 7 degrees; 14,136 15 degrees
+uni2135.sc stroke 1              # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: sc 314 against 277 (1.13, darker)
+uni2135.sc wobble 1              # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 4 against 1: 236,136 15 degrees; 975,590 133 degrees; 980,-9 10 degrees; 980,3 10 de
 uni2136 stroke 1                 # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 173 against 289 (0.60, lighter)
+uni24D0 smooth 1                 # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 778,845 2.3 degrees
 uni2C69 kink 1                   # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s
 uni2C6A.sc kink 1                # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s
 uni2C6B kink 2                   # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s
@@ -711,8 +722,6 @@ uniA7B7.sc stroke 1              # designed approved by the designer 2026-12-15 
 uniA7C6 slant 1                  # candidate phase 11 palatal hooks + U+A7C6 (2026-12-18): 19.1 degrees, not 15.2
 uniA7F4 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 761,610 2.1 degrees
 uniA7F4 wobble 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 1 against 0: 421,752 4 degrees
-uniA7FA smooth 1                 # candidate Phase 11 Uralic small caps: 265,800 2.0 degrees
-uniA7FA zone 1                   # candidate Phase 11 Uralic small caps: top +7 from 884
 uniAB65 zone 1                   # candidate Phase 11 Uralic small caps: top +17 from 884
 uniAB69 step 4                   # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 697,683 68 units aside; 609,683 55 units aside; 365,683 68 units aside; 940,683 56 units aside
 uogonek slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 20.0 degrees, not 15.2

@@ -4,12 +4,6 @@
 	<advance width="630"/>
 	<outline>
 		<contour>
-			<point x="132" y="1259" type="curve" smooth="yes"/>
-			<point x="132" y="1341"/>
-			<point x="174" y="1452"/>
-			<point x="337" y="1452" type="curve" smooth="yes"/>
-			<point x="419" y="1452"/>
-			<point x="511" y="1405"/>
 			<point x="511" y="1328" type="curve" smooth="yes"/>
 			<point x="511" y="1243"/>
 			<point x="429" y="1221"/>
@@ -29,6 +23,25 @@
 			<point x="342" y="912" type="line"/>
 			<point x="190" y="1055"/>
 			<point x="132" y="1128"/>
+			<point x="132" y="1259" type="curve" smooth="yes"/>
+			<point x="132" y="1341"/>
+			<point x="174" y="1452"/>
+			<point x="337" y="1452" type="curve" smooth="yes"/>
+			<point x="418" y="1452"/>
+			<point x="511" y="1405"/>
 		</contour>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>6cd0efe0cf4b</string>
+				<key>why</key>
+				<string>the glyph audit, approved 2026-12-27 (glyph-mends-trial-2026-12-27.pdf): the comma's mirror image</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

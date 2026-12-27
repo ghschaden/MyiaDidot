@@ -24,8 +24,8 @@
 			<point x="985" y="842" type="line"/>
 			<point x="663" y="-6" type="line"/>
 			<point x="601" y="-6" type="line"/>
-			<point x="255" y="841" type="line"/>
-			<point x="293" y="48" type="line"/>
+			<point x="274" y="841" type="line"/>
+			<point x="274" y="48" type="line"/>
 			<point x="414" y="51" type="line"/>
 			<point x="414" y="0" type="line"/>
 		</contour>
@@ -42,11 +42,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-03</string>
+				<string>2026-12-27</string>
 				<key>glyph</key>
-				<string>4c66a844e800</string>
+				<string>3c18a34b3538</string>
 				<key>review</key>
-				<string>proofs/2026-12/bold-uncross-2026-12-03.pdf</string>
+				<string>proofs/2026-12/glyph-mends-trial-2026-12-27.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>ea1a7889503c</string>
+				<key>why</key>
+				<string>the glyph audit, approved 2026-12-27 (glyph-mends-trial-2026-12-27.pdf): its stems straight</string>
 			</dict>
 		</dict>
 	</lib>

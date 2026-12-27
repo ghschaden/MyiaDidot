@@ -77,6 +77,7 @@ bend n 297,600 # 10.9
 bend ordfeminine 683,1006 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.6
 bend pi 651,294 # 14.6
 bend pi 877,213 # 4.9
+bend quotesingle 573,1283 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 14.8
 bend r 300,600 # 11.9
 bend s_t 1174,211 # 14.9
 bend t 354,211 # 15.5
@@ -97,7 +98,7 @@ bend u.sc.horn 133,329 # BI small caps gain 0.8 (TODO 3a): 8
 bend u1078B 626,585 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.4
 bend u1078C 683,794 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 12.1
 bend u10797 463,1233 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 11.7
-bend u10798 572,1167 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5
+bend u10798 495,1167 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 5
 bend u107A8 328,993 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.9
 bend u107AF 294,585 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.8
 bend u1D513 1097,914 # 14.2
@@ -127,7 +128,6 @@ bend u1DF19 886,252 # Phase 11 Ext-G follow-ups (approved proofs/2026-12/p11-ext
 bend u1DF1C 321,214 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 12.9
 bend uni0185 205,330 # 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 8.7
 bend uni0187 1558,1305 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 5.2
-bend uni018C 898,252 # 20.5
 bend uni0193 1528,1320 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 9.2
 bend uni0195 809,214 # 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 15.1
 bend uni0196 102,477 # 27.5
@@ -213,9 +213,10 @@ bend uni02AC 837,978 # p11-ipa-extensions: 7
 bend uni02B2 329,1002 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.6
 bend uni02B3 328,994 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.4
 bend uni02B4 515,812 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.6
-bend uni02B5 523,623 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.4
+bend uni02B5 492,583 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 7.1
 bend uni02B7 696,770 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.5
 bend uni02E1 357,804 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 8.7
+bend uni03CF 1033,-76 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 18.2
 bend uni03DE 1198,801 # 22.3
 bend uni03DE 275,576 # 60.5
 bend uni03DF.sc 146,420 # BI small caps gain 0.8 (TODO 3a): 50.2
@@ -370,6 +371,8 @@ knee uni024F.sc 485,936 # candidate Phase 11 barred and stroked letters (approve
 knee uni0280.sc 349,87 # BI small caps gain 0.8 (TODO 3a): 11 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A: 5.9
 knee uni02A0 712,-355 # p11-ipa-extensions: 4.8
 knee uni02A3 937,1388 # p11-ipa-extensions: 2.8
+knee uni02B6 227,700 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 2.9
+knee uni02B6 340,1106 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 2.9
 knee uni0436.sc 861,923 # BI small caps gain 0.8 (TODO 3a): 6.5
 knee uni0436.sc 865,946 # BI small caps gain 0.8 (TODO 3a): 3.4
 knee uni0436.sc 917,105 # BI small caps gain 0.8 (TODO 3a): 10.8
@@ -380,12 +383,12 @@ knee uni0497 942,320 # 8.1
 knee uni0497.sc 861,923 # BI small caps gain 0.8 (TODO 3a): 6.5
 knee uni0497.sc 865,946 # BI small caps gain 0.8 (TODO 3a): 3.4
 knee uni0497.sc 917,105 # BI small caps gain 0.8 (TODO 3a): 10.8
+knee uni049B.sc 342,98 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 3.2
 knee uni04B1.sc 485,936 # BI small caps gain 0.8 (TODO 3a): 4.6
 knee uni04B2 813,1248 # 2
 knee uni1D07 274,791 # Phase 11 Uralic small caps: 2.1
 knee uni1D0B 582,76 # Phase 11 Uralic small caps: 4.2
 knee uni1D0B 583,106 # Phase 11 Uralic small caps: 5.3
-knee uni1D0D 1198,84 # Phase 11 Uralic small caps: 2
 knee uni1D18 270,791 # Phase 11 Uralic small caps: 2.2
 knee uni1D20 539,769 # Phase 11 Uralic small caps: 2.4
 knee uni1D21 505,768 # Phase 11 Uralic small caps: 2.3
@@ -413,7 +416,6 @@ knee uni2C69 901,158 # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (pr
 knee uni2C69 907,126 # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, stroke, stu
 knee uni2C7B 724,93 # Phase 11 phonetic ext singles: 2.1
 knee uniA730 274,791 # Phase 11 Uralic small caps: 2.1
-knee uniA7FA 265,800 # Phase 11 Uralic small caps: 2
 knee x.sc 744,128 # BI small caps gain 0.8 (TODO 3a): 3.2
 knee y.sc 485,917 # BI small caps gain 0.8 (TODO 3a): 12.3
 knee y.sc 485,936 # BI small caps gain 0.8 (TODO 3a): 4.6
@@ -421,8 +423,6 @@ offset A 928,468 # 11.9
 offset Aogonek 928,468 # 11.9
 offset Aringacute 928,468 # 11.9
 offset K 569,614 # 10
-offset Lslash 262,544 # 4.5
-offset Lslash 585,690 # 5.7
 offset Phi 1167,1126 # 8.4
 offset Phi 641,220 # 7.9
 offset Phi 878,1127 # 5.4
@@ -433,6 +433,9 @@ offset Thorn 499,371 # 3.2
 offset Thorn 675,1011 # 6.3
 offset W 1036,953 # 4.2
 offset X 858,555 # 5
+offset Xi 1150,137 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 8.8
+offset Xi 1370,1099 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 7.1
+offset Xi 544,632 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 7.8
 offset a.ipa 599,457 # 7.2
 offset a.sc 669,337 # BI small caps gain 0.8 (TODO 3a): 9.7
 offset ae 628,447 # 7.3
@@ -467,14 +470,15 @@ offset registered 798,687 # 3.7
 offset t_h 229,799 # 11.2
 offset tbar 198,595 # 10.8
 offset tbar 435,595 # 10.8
+offset theta.sc 527,406 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 8.7
 offset thorn.sc 393,268 # BI small caps gain 0.8 (TODO 3a): 8.4
 offset thorn.sc 521,722 # BI small caps gain 0.8 (TODO 3a): 6
 offset u10783 517,901 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.3
 offset u10784 429,890 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 6.6
 offset u10796 423,883 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.5
 offset u10796 568,883 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.2
-offset u10798 338,882 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.5
-offset u10798 497,884 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 4.9
+offset u10798 261,882 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 5.5
+offset u10798 420,884 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 4.9
 offset u1079B 260,983 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.3
 offset u1079E 338,756 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.4
 offset u1079E 389,944 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2
@@ -517,9 +521,9 @@ offset uni028D 750,213 # 8.7
 offset uni029E.sc 755,502 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.9
 offset uni02A6 205,799 # p11-ipa-extensions: 11.5
 offset uni02A7 369,7 # p11-ipa-extensions: 11.4
-offset uni02B6 453,926 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.4
-offset uni03CF 574,613 # 10.6
-offset uni03D7.sc 457,462 # BI small caps gain 0.8 (TODO 3a): 6.5
+offset uni03CF 569,614 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 10
+offset uni03D7.sc 451,462 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 6.9
+offset uni03D7.sc 894,404 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 8.1
 offset uni03DD 284,213 # 6.1
 offset uni03DD.sc 468,527 # BI small caps gain 0.8 (TODO 3a): 6.1
 offset uni0402 879,566 # 2.8
@@ -548,7 +552,6 @@ offset uni045B.sc 667,470 # BI small caps gain 0.8 (TODO 3a): 3.7
 offset uni0463.sc 635,499 # BI small caps gain 0.8 (TODO 3a): 8.5
 offset uni0496 1425,170 # 3.6
 offset uni0497 926,415 # 5.9
-offset uni049B.sc 451,462 # BI small caps gain 0.8 (TODO 3a): 7.1
 offset uni04A3 670,250 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 offset uni04A3 712,415 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 offset uni04B0 565,323 # 4.8
@@ -586,6 +589,8 @@ offset uni1D8B 284,0 # phase 11 palatal hooks (2026-12-18): 2.1
 offset uni1D8F 603,457 # 7.2
 offset uni1DA7 284,925 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.2
 offset uni1DB5 435,1105 # phase 11 palatal hooks (2026-12-18): 7.2
+offset uni207A 306,900 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 2.3
+offset uni207A 444,900 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 2.3
 offset uni207C 706,885 # 2
 offset uni20A6 1035,834 # 9.2
 offset uni20A6 105,596 # 4.4
@@ -630,10 +635,8 @@ offset uniA7B0 1091,683 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic s
 offset uniA7F8 546,1034 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 4.5
 offset uniA7F8 836,1034 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 5.4
 offset uniAB5E 224,890 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.1
-offset xi.sc 427,404 # BI small caps gain 0.8 (TODO 3a): 9.6
-offset xi.sc 746,404 # BI small caps gain 0.8 (TODO 3a): 8.7
-offset xi.sc 77,-48 # BI small caps gain 0.8 (TODO 3a): 4.5
-offset xi.sc 852,-48 # BI small caps gain 0.8 (TODO 3a): 6.8
+offset xi.sc 441,456 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 9.4
+offset xi.sc 892,99 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 7.5
 offset yen 1016,466 # 7
 offset yen 222,466 # 8.4
 offset yen 741,394 # 6.9

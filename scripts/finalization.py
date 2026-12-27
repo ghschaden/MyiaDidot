@@ -31,6 +31,8 @@ PASSES = (
     Pass("symbol_joins", "finish", ("Bold",), ("weighted symbols",), ("uni2116",)),
     Pass("glottal_modifier", "finish", ("Bold",), ("final uni0294", "final uni02C1"), ("uni02C0",)),
     Pass("bold_signs", "finish", ("Bold",), ("weighted exclam exclamdown",), ("exclam", "exclamdown")),
+    # the designer, 2026-12-27: upright signs upright, discs and squares even
+    Pass("sign_shapes", "finish", BOLD, ("weighted signs",), ("upright signs", "discs, rings and squares")),
     Pass("phi_drawing", "finish", BI, ("final o", "final l"), ("uni0278",)),
     Pass("oldstyle_figures", "finish", ALL,
          ("final lining figures", "reviewed oldstyle GLIFs"), ("oldstyle figures", "zerooldstyle.zero")),

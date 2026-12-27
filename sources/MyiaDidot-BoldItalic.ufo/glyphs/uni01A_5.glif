@@ -12,36 +12,36 @@
 			<point x="-33" y="-360" type="curve" smooth="yes"/>
 			<point x="242" y="640" type="line"/>
 			<point x="301" y="861" type="line" smooth="yes"/>
-			<point x="377" y="1143"/>
-			<point x="585" y="1309"/>
-			<point x="828" y="1309" type="curve" smooth="yes"/>
-			<point x="927" y="1309"/>
-			<point x="1002" y="1249"/>
-			<point x="1002" y="1152" type="curve" smooth="yes"/>
-			<point x="1002" y="1134"/>
-			<point x="1000" y="1115"/>
-			<point x="994" y="1094" type="curve" smooth="yes"/>
-			<point x="971" y="1010"/>
-			<point x="914" y="973"/>
-			<point x="862" y="973" type="curve" smooth="yes"/>
-			<point x="819" y="973"/>
-			<point x="792" y="995"/>
-			<point x="806" y="1045" type="curve" smooth="yes"/>
-			<point x="810" y="1060"/>
-			<point x="821" y="1086"/>
-			<point x="831" y="1106" type="curve" smooth="yes"/>
-			<point x="842" y="1128"/>
-			<point x="856" y="1158"/>
-			<point x="860" y="1174" type="curve" smooth="yes"/>
-			<point x="863" y="1186"/>
-			<point x="865" y="1198"/>
-			<point x="865" y="1208" type="curve" smooth="yes"/>
-			<point x="865" y="1242"/>
-			<point x="846" y="1265"/>
-			<point x="799" y="1265" type="curve" smooth="yes"/>
-			<point x="709" y="1265"/>
-			<point x="661" y="1164"/>
-			<point x="622" y="1021" type="curve" smooth="yes"/>
+			<point x="430" y="1344"/>
+			<point x="640" y="1512"/>
+			<point x="883" y="1512" type="curve" smooth="yes"/>
+			<point x="982" y="1512"/>
+			<point x="1057" y="1452"/>
+			<point x="1057" y="1355" type="curve" smooth="yes"/>
+			<point x="1057" y="1337"/>
+			<point x="1055" y="1319"/>
+			<point x="1049" y="1297" type="curve" smooth="yes"/>
+			<point x="1026" y="1213"/>
+			<point x="969" y="1176"/>
+			<point x="917" y="1176" type="curve" smooth="yes"/>
+			<point x="874" y="1176"/>
+			<point x="848" y="1199"/>
+			<point x="861" y="1248" type="curve" smooth="yes"/>
+			<point x="865" y="1263"/>
+			<point x="876" y="1289"/>
+			<point x="886" y="1309" type="curve" smooth="yes"/>
+			<point x="897" y="1331"/>
+			<point x="911" y="1361"/>
+			<point x="915" y="1377" type="curve" smooth="yes"/>
+			<point x="918" y="1389"/>
+			<point x="920" y="1401"/>
+			<point x="920" y="1411" type="curve" smooth="yes"/>
+			<point x="920" y="1445"/>
+			<point x="901" y="1468"/>
+			<point x="854" y="1468" type="curve" smooth="yes"/>
+			<point x="764" y="1468"/>
+			<point x="716" y="1368"/>
+			<point x="677" y="1224" type="curve" smooth="yes"/>
 			<point x="561" y="795" type="line"/>
 			<point x="620" y="852"/>
 			<point x="689" y="884"/>
@@ -74,7 +74,7 @@
 			<point x="798" y="829"/>
 			<point x="766" y="829" type="curve" smooth="yes"/>
 			<point x="682" y="829"/>
-			<point x="619" y="776"/>
+			<point x="618" y="775"/>
 			<point x="601" y="757" type="curve" smooth="yes"/>
 			<point x="516" y="667"/>
 			<point x="402" y="251"/>
@@ -91,14 +91,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-22</string>
+				<string>2026-12-27</string>
 				<key>glyph</key>
-				<string>574c6589c63d</string>
+				<string>bd99dd8196d2</string>
 				<key>review</key>
-				<string>proofs/2026-12/marks-below-2026-12-22.pdf</string>
+				<string>proofs/2026-12/glyph-mends-trial-2026-12-27.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>99c2aff19092</string>
+				<key>why</key>
+				<string>in the Bold Italic, the glyph audit, approved 2026-12-27 (glyph-mends-trial-2026-12-27.pdf): its hook as high as ɓ's</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>

@@ -332,9 +332,7 @@ uni02AE extremes 2               # p11-ipa-extensions: 2.7x at 195,856 r 56|151 
 uni02AF extremes 3               # p11-ipa-extensions: 3.0x at 225,855 r 40|121 ; 1.7x at 1195,-561 r 57|95 ; 1.7x at 210,900 r 154|255
 uni02B4 extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 4.1x at 229,7
 uni02B5 extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 4.1x at 228,7
-uni02B6 extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1.7x at 612,7
 uni02B8 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 16.5x at 300,637 r 768|47
-uni02BD extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 16.2x at 186,1289 r 17|271
 uni02E0 extremes 1               # 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 24.3x at 358,414 r 35|1
 uni02E2 extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 4.5x at 383,7
 uni02F7 extremes 2               # Phase 11: add remaining 36 Spacing Modifier Letters (U+02B0-02FF): 3.7x at 551,-176 r 174|47 ; 3.7x at 209,-200 r 174|47
@@ -367,7 +365,7 @@ uni0431.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extr
 uni0432 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.6x at 1008,243 r 129|202
 uni0433.loclBGR extremes 1       # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 765,658 r 222|444
 uni0436 extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.0x at 1321,831 r 48|10 ; 4.8x at 250,831 r 9|42
-uni0436.loclBGR extremes 2       # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 5.0x at 1321,831 r 48|10 ; 4.8x at 250,831 r 9|42
+uni0436.loclBGR extremes 3       # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 5.0x at 1321,831 r 48|10 ; 4.8x at 250,831 r 9|42 ; 3.7x at 1435,44 r 253|68
 uni0436.sc extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 358,886 r 29|53 ; 1.8x at 1309,886 r 52|29
 uni0437 extremes 4               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.5x at 607,684 r 1220|5512 ; 4.4x at 463,444 r 430|98 ; 3.3x at 220,121 r 11|38 ; 1.8x at 367,247 r 47|84
 uni0437.sc extremes 3            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.9x at 262,1005 r 25|121 ; 2.0x at 653,790 r 888|1801 ; 1.9x at 493,1010 r 414|213
@@ -396,6 +394,7 @@ uni0496 extremes 1               # 2026-12-16 ц щ spur, Theano's swash as .his
 uni0497 extremes 2               # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 5.0x at 1321,831 r 48|10 ; 4.8x at 250,831 r 9|42
 uni0497.sc extremes 2            # designed (as its base uni0436.sc, accepted 2026-12-10) 2026-12-17 Bold җ.sc on the Bold's ж.sc (derive.tail_path): 1.8x at 358,886 r 29|53 ; 1.8x at 1309,886 r 52|29
 uni049B extremes 1               # 2026-12-16 ц щ spur, Theano's swash as .hist (tse_spur.py): 4.2x at 900,831 r 34|8
+uni049B.sc extremes 2            # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 41.1x at 924,998 r 4|179 ; 5.9x at 1088,35 r 215|1262
 uni1D04 extremes 2               # Phase 11 Uralic small caps: 1.8x at 567,-17 r 774|435 ; 1.7x at 567,901 r 421|722
 uni1D08 extremes 1               # Phase 11 phonetic ext singles: 1.6x at 824,206 r 82|129
 uni1D0A extremes 1               # Phase 11 Uralic small caps: 1.7x at 203,220 r 124|215

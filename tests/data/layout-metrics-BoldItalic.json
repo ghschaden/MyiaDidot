@@ -186,7 +186,7 @@
 "aring": 1177,
 "aring.sc": 1171,
 "asciicircum": 1152,
-"asciitilde": 1448,
+"asciitilde": 1280,
 "asterisk": 1074,
 "at": 1748,
 "at.case": 1748,
@@ -569,7 +569,7 @@
 "tcaron": 873,
 "tcaron.sc": 1083,
 "theta": 906,
-"theta.sc": 1157,
+"theta.sc": 1237,
 "thorn": 1147,
 "thorn.sc": 1062,
 "three": 1179,
@@ -1282,7 +1282,7 @@
 },
 "left": {
 "A": "A Aacute Abreve Acircumflex Adieresis Agrave Amacron Aogonek Aring Atilde uni01CD uni1EA0 uni1EA2 uni1EA4 uni1EA6 uni1EA8 uni1EAA uni1EAC uni1EAE uni1EB0 uni1EB2 uni1EB4 uni1EB6",
-"AE": "AE Euro OE Omegagreek Omegatonos Oslash Q_u T_h Thorn U.horn a.ipa acute ae ae.sc ampersand ampersand.sc anoteleia asciicircum asciitilde asterisk at at.case bar braceright braceright.case braceright.sc bracketright bracketright.case bracketright.sc breve breve.grek breve.i bullet c c_t cacute caron ccaron ccedilla cdotaccent cedilla cent circumflex circumflex.i circumflex_acute circumflex_grave colon comma copyright dcroat degree dieresis dieresis.i dieresistonos divide dollar dotaccent dotlessi dotlessi.sc eight eight.dnom eight.sc eight.tf eightinferior eightoldstyle eightoldstyle.tf eightsuperior ellipsis emdash emdash.case endash endash.case eng epsilon.sc equal eta.sc eth exclam exclam.sc f_f_h f_f_j f_f_t f_h f_j f_t ffi ffl fi five five.dnom five.sc five.tf fiveinferior fiveoldstyle.tf fivesuperior fl florin.sc four four.dnom four.sc four.tf fourinferior fouroldstyle.tf foursuperior g.sc gbreve.sc gcommaaccent.sc gdotaccent.sc germandbls germandbls.sc grave greater guillemotleft.case guillemotright guillemotright.case guilsinglleft.case guilsinglright guilsinglright.case h hbar hbar.sc hungarumlaut iota.sc iotadieresis.sc less longs_t lslash m macron macron.grek macron.i minus mugreek.sc multiply n nacute ncaron ncommaaccent nine.dnom nine.tf nineinferior nineoldstyle nineoldstyle.tf ninesuperior nonbreakingspace ntilde numbersign oe oe.sc ogonek omega.sc one one.dnom one.sc one.tf oneinferior oneoldstyle.tf onesuperior ordfeminine ordmasculine oslash oslash.sc paragraph parenright parenright.case parenright.sc percent period periodcentered.case phi pi pi.sc plus psi question question.sc quotedbl quotesingle racute.sc rcaron.sc registered ring s s_p s_s.sc s_t sacute scaron scedilla scommaaccent section semicolon seven seven.dnom seven.sc seven.tf seveninferior sevenoldstyle sevenoldstyle.tf sevensuperior sigma.sc sigma1 six six.dnom six.sc six.tf sixinferior sixoldstyle sixoldstyle.tf sixsuperior space sterling t_h t_t theta thorn thorn.sc three three.dnom three.sc three.tf threeinferior threeoldstyle threeoldstyle.tf threesuperior tilde tilde.i trademark two.dnom two.tf twoinferior twooldstyle twooldstyle.tf twosuperior u.sc.horn underscore uni0190 uni0194 uni01F9 uni0237 uni0237.sc uni0253 uni025B uni025B.sc uni0263.sc uni0272 uni0272.sc uni02BC uni0374 uni0375 uni037A uni037E uni03D7 uni03D7.sc uni0401 uni040B uni0414 uni0415 uni0418 uni041C uni041D uni041F uni0426 uni0426.hist uni0428 uni0429 uni0429.hist uni042B uni042F uni0431 uni0433.loclBGR uni0434 uni0434.loclBGR uni0434.loclSRB uni0434.sc uni0435 uni0435.sc uni0436.loclBGR uni0438.loclBGR uni0438.sc uni0439.sc uni043B.loclBGR uni043B.sc uni043C.sc uni043D.sc uni043F uni043F.loclBGR uni043F.loclSRB uni043F.sc uni0441 uni0442.loclBGR uni0446.hist uni0446.loclBGR uni0446.loclBGR.hist uni0446.sc uni0446.sc.hist uni0447.sc uni0448.loclBGR uni0448.sc uni0449.hist uni0449.loclBGR uni0449.loclBGR.hist uni0449.sc uni0449.sc.hist uni044B.sc uni044F.sc uni0451 uni0451.sc uni0452 uni0454 uni0455 uni0456.sc uni0457.sc uni045B uni045B.sc uni045F uni045F.sc uni1E3F uni1E45 uni1E63 uni1F68 uni1F69 uni1F6A uni1F6B uni1F6C uni1F6D uni1F6E uni1F6F uni1FA8 uni1FA9 uni1FAA uni1FAB uni1FAC uni1FAD uni1FAE uni1FAF uni1FBD uni1FBE uni1FC0 uni1FC0.iota uni1FC1 uni1FED uni1FFA uni1FFC uni2000 uni2001 uni2002 uni2003 uni2004 uni2005 uni2006 uni2007 uni2008 uni2009 uni200A uni202F x xi.sc yen z zacute zcaron zdotaccent zero zero.dnom zero.sc zero.tf zero.zero zero.zero.sc zero.zero.tf zeroinferior zerooldstyle zerooldstyle.tf zerooldstyle.zero zerooldstyle.zero.tf zerosuperior zeta.sc",
+"AE": "AE Euro OE Omegagreek Omegatonos Oslash Q_u T_h Thorn U.horn a.ipa acute ae ae.sc ampersand ampersand.sc anoteleia asciicircum asciitilde asterisk at at.case bar braceright braceright.case braceright.sc bracketright bracketright.case bracketright.sc breve breve.grek breve.i bullet c_t caron cedilla cent circumflex circumflex.i circumflex_acute circumflex_grave colon comma copyright dcroat degree dieresis dieresis.i dieresistonos divide dollar dotaccent dotlessi dotlessi.sc eight eight.dnom eight.sc eight.tf eightinferior eightoldstyle eightoldstyle.tf eightsuperior ellipsis emdash emdash.case endash endash.case eng epsilon.sc equal eta.sc eth exclam exclam.sc f_f_h f_f_j f_f_t f_h f_j f_t ffi ffl fi five five.dnom five.sc five.tf fiveinferior fiveoldstyle.tf fivesuperior fl florin.sc four four.dnom four.sc four.tf fourinferior fouroldstyle.tf foursuperior g.sc gbreve.sc gcommaaccent.sc gdotaccent.sc germandbls germandbls.sc grave greater guillemotleft.case guillemotright guillemotright.case guilsinglleft.case guilsinglright guilsinglright.case h hbar hbar.sc hungarumlaut iota.sc iotadieresis.sc less longs_t lslash macron macron.grek macron.i minus mugreek.sc multiply n nacute ncaron ncommaaccent nine.dnom nine.tf nineinferior nineoldstyle nineoldstyle.tf ninesuperior nonbreakingspace ntilde numbersign oe oe.sc ogonek omega.sc one one.dnom one.sc one.tf oneinferior oneoldstyle.tf onesuperior ordfeminine ordmasculine oslash oslash.sc paragraph parenright parenright.case parenright.sc percent period periodcentered.case phi pi pi.sc plus psi question question.sc quotedbl quotesingle racute.sc rcaron.sc registered ring s_p s_s.sc s_t section semicolon seven seven.dnom seven.sc seven.tf seveninferior sevenoldstyle sevenoldstyle.tf sevensuperior sigma.sc sigma1 six six.dnom six.sc six.tf sixinferior sixoldstyle sixoldstyle.tf sixsuperior space sterling t_h t_t thorn thorn.sc three three.dnom three.sc three.tf threeinferior threeoldstyle threeoldstyle.tf threesuperior tilde tilde.i trademark two.dnom two.tf twoinferior twooldstyle twooldstyle.tf twosuperior u.sc.horn underscore uni0190 uni0194 uni01F9 uni0237 uni0237.sc uni0253 uni025B uni025B.sc uni0263.sc uni0272 uni0272.sc uni02BC uni0374 uni0375 uni037A uni037E uni03D7 uni03D7.sc uni0401 uni040B uni0415 uni0418 uni041C uni041F uni0426.hist uni0428 uni0429.hist uni042B uni042F uni0431 uni0433.loclBGR uni0434 uni0434.loclBGR uni0434.loclSRB uni0435.sc uni0436.loclBGR uni0438.loclBGR uni0438.sc uni0439.sc uni043B.loclBGR uni043B.sc uni043C.sc uni043D.sc uni043F uni043F.loclBGR uni043F.loclSRB uni043F.sc uni0442.loclBGR uni0446.hist uni0446.loclBGR uni0446.loclBGR.hist uni0446.sc.hist uni0447.sc uni0448.loclBGR uni0448.sc uni0449.hist uni0449.loclBGR uni0449.loclBGR.hist uni0449.sc.hist uni044B.sc uni044F.sc uni0451.sc uni0452 uni0454 uni0456.sc uni045B uni045B.sc uni045F uni045F.sc uni1E45 uni1F68 uni1F69 uni1F6A uni1F6B uni1F6C uni1F6D uni1F6E uni1F6F uni1FA8 uni1FA9 uni1FAA uni1FAB uni1FAC uni1FAD uni1FAE uni1FAF uni1FBD uni1FBE uni1FC0 uni1FC0.iota uni1FC1 uni1FED uni1FFA uni1FFC uni2000 uni2001 uni2002 uni2003 uni2004 uni2005 uni2006 uni2007 uni2008 uni2009 uni200A uni202F xi.sc yen z zacute zcaron zdotaccent zero zero.dnom zero.sc zero.tf zero.zero zero.zero.sc zero.zero.tf zeroinferior zerooldstyle zerooldstyle.tf zerooldstyle.zero zerooldstyle.zero.tf zerosuperior zeta.sc",
 "Alpha": "Alpha Alphatonos uni1F08 uni1F09 uni1F0A uni1F0B uni1F0C uni1F0D uni1F0E uni1F0F uni1F88 uni1F89 uni1F8A uni1F8B uni1F8C uni1F8D uni1F8E uni1F8F uni1FB8 uni1FB9 uni1FBA uni1FBC",
 "B": "B",
 "Beta": "Beta",
@@ -1340,13 +1340,13 @@
 "Y": "Y Yacute Ycircumflex Ydieresis uni1EF2 uni1EF4 uni1EF6 uni1EF8",
 "Z": "Z Zacute Zcaron Zdotaccent",
 "Zeta": "Zeta",
-"a": "a aacute abreve acircumflex adieresis agrave amacron aring atilde uni01CE uni1EA1 uni1EA3 uni1EA5 uni1EA7 uni1EA9 uni1EAB uni1EAD uni1EAF uni1EB1 uni1EB3 uni1EB5 uni1EB7",
+"a": "a aacute abreve acircumflex adieresis agrave amacron aring atilde uni01CE uni1EA1 uni1EA3 uni1EA5 uni1EA7 uni1EAB uni1EAD uni1EAF uni1EB1 uni1EB3 uni1EB5 uni1EB7",
 "a.sc": "a.sc",
 "aacute.sc": "aacute.sc abreve.sc acircumflex.sc adieresis.sc agrave.sc amacron.sc aogonek.sc aring.sc atilde.sc uni01CE.sc uni1EA1.sc uni1EA3.sc uni1EAB.sc uni1EAD.sc uni1EAF.sc uni1EB1.sc uni1EB3.sc uni1EB5.sc uni1EB7.sc",
 "alpha": "alpha alphatonos uni1F00 uni1F01 uni1F02 uni1F03 uni1F04 uni1F05 uni1F06 uni1F07 uni1F70 uni1F80 uni1F81 uni1F82 uni1F83 uni1F84 uni1F85 uni1F86 uni1F87 uni1FB0 uni1FB1 uni1FB2 uni1FB3 uni1FB4 uni1FB6 uni1FB7",
 "alpha.sc": "alpha.sc",
 "aogonek": "aogonek",
-"b": "b f_b f_f_b o oacute ocircumflex odieresis ograve ohungarumlaut otilde p uni01D2 uni0254 uni0259 uni0432.loclBGR uni1ECD uni1ECF uni1ED1 uni1ED7 uni1ED9",
+"b": "b f_b f_f_b uni0254 uni0259 uni0432.loclBGR",
 "b.sc": "b.sc uni0253.sc",
 "backslash": "backslash",
 "beta": "beta",
@@ -1357,6 +1357,7 @@
 "bracketleft": "bracketleft",
 "bracketleft.case": "bracketleft.case",
 "bracketleft.sc": "bracketleft.sc",
+"c": "c cacute ccaron ccedilla cdotaccent uni0441",
 "c.sc": "c.sc cacute.sc ccaron.sc ccedilla.sc cdotaccent.sc",
 "chi": "chi",
 "chi.sc": "chi.sc",
@@ -1409,16 +1410,19 @@
 "lambda": "lambda",
 "lambda.sc": "lambda.sc",
 "lcaron.sc": "lcaron.sc",
+"m": "m uni1E3F",
 "m.sc": "m.sc",
 "mugreek": "mugreek",
 "nine": "nine",
 "nine.sc": "nine.sc",
 "nu": "nu",
 "nu.sc": "nu.sc",
+"o": "o oacute ocircumflex odieresis ograve ohungarumlaut otilde uni01D2 uni1ECD uni1ECF uni1ED1 uni1ED7 uni1ED9",
 "o.sc": "o.sc oacute.sc ocircumflex.sc odieresis.sc ograve.sc ohungarumlaut.sc otilde.sc uni01A1.sc uni01D2.sc uni0254.sc uni1ECD.sc uni1ECF.sc uni1ED7.sc uni1ED9.sc uni1EDB.sc uni1EDD.sc uni1EDF.sc uni1EE1.sc uni1EE3.sc",
 "omega": "omega omegatonos uni1F60 uni1F61 uni1F62 uni1F63 uni1F64 uni1F65 uni1F66 uni1F67 uni1F7C uni1FA0 uni1FA1 uni1FA2 uni1FA3 uni1FA4 uni1FA5 uni1FA6 uni1FA7 uni1FF2 uni1FF3 uni1FF4 uni1FF6 uni1FF7",
 "omicron": "omicron omicrontonos uni1F40 uni1F41 uni1F42 uni1F43 uni1F44 uni1F45 uni1F78",
 "omicron.sc": "omicron.sc",
+"p": "p",
 "p.sc": "p.sc",
 "parenleft": "parenleft",
 "parenleft.case": "parenleft.case",
@@ -1441,6 +1445,7 @@
 "r.sc": "r.sc",
 "rho": "rho uni1FE4 uni1FE5",
 "rho.sc": "rho.sc",
+"s": "s sacute scaron scedilla scommaaccent uni0437 uni0455 uni1E63",
 "s.sc": "s.sc sacute.sc scaron.sc scedilla.sc scommaaccent.sc uni0455.sc uni1E63.sc",
 "sigma": "sigma",
 "slash": "slash",
@@ -1449,6 +1454,7 @@
 "tau": "tau",
 "tau.sc": "tau.sc",
 "tcaron": "tcaron",
+"theta": "theta",
 "theta.sc": "theta.sc",
 "tonos": "tonos",
 "two": "two",
@@ -1487,38 +1493,45 @@
 "uni0410": "uni0410",
 "uni0411": "uni0411",
 "uni0412": "uni0412",
+"uni0414": "uni0414",
 "uni0417": "uni0417",
 "uni0419": "uni0419",
 "uni041B": "uni041B",
+"uni041D": "uni041D",
 "uni041E": "uni041E",
 "uni0420": "uni0420",
 "uni0421": "uni0421",
 "uni0422": "uni0422",
 "uni0424": "uni0424",
 "uni0425": "uni0425",
+"uni0426": "uni0426 uni0446.sc",
 "uni0427": "uni0427",
+"uni0429": "uni0429",
 "uni042A": "uni042A",
 "uni042C": "uni042C",
 "uni042D": "uni042D",
 "uni042E": "uni042E",
 "uni0430": "uni0430",
 "uni0430.sc": "uni0430.sc",
-"uni0431.loclSRB": "uni0431.loclSRB uni043E uni0440 uni044E.loclBGR",
+"uni0431.loclSRB": "uni0431.loclSRB uni044E.loclBGR",
 "uni0431.sc": "uni0431.sc uni0432.sc uni0437.sc",
 "uni0432": "uni0432",
 "uni0433": "uni0433 uni0453",
 "uni0433.loclSRB": "uni0433.loclSRB",
 "uni0433.sc": "uni0433.sc uni0453.sc",
+"uni0434.sc": "uni0434.sc",
+"uni0435": "uni0435 uni0451",
 "uni0436": "uni0436",
 "uni0436.sc": "uni0436.sc uni043A.sc uni045C.sc",
-"uni0437": "uni0437",
 "uni0438": "uni0438",
 "uni0439": "uni0439",
 "uni043A": "uni043A",
 "uni043B": "uni043B",
 "uni043C": "uni043C",
 "uni043D": "uni043D",
+"uni043E": "uni043E",
 "uni043E.sc": "uni043E.sc uni044E.sc",
+"uni0440": "uni0440",
 "uni0440.sc": "uni0440.sc",
 "uni0441.sc": "uni0441.sc",
 "uni0442": "uni0442 uni0442.loclSRB",
@@ -1533,6 +1546,7 @@
 "uni0447": "uni0447",
 "uni0448": "uni0448",
 "uni0449": "uni0449",
+"uni0449.sc": "uni0449.sc",
 "uni044A": "uni044A uni044A.loclBGR uni044C uni044C.loclBGR",
 "uni044A.sc": "uni044A.sc uni044C.sc uni0459.sc uni045A.sc",
 "uni044B": "uni044B",
@@ -1544,6 +1558,7 @@
 "uni0454.sc": "uni0454.sc",
 "uni0456": "uni0456",
 "uni0457": "uni0457",
+"uni0457.sc": "uni0457.sc",
 "uni0458": "uni0458",
 "uni0458.sc": "uni0458.sc",
 "uni0459": "uni0459",
@@ -1558,6 +1573,7 @@
 "uni1E9E": "uni1E9E",
 "uni1EA5.sc": "uni1EA5.sc",
 "uni1EA7.sc": "uni1EA7.sc",
+"uni1EA9": "uni1EA9",
 "uni1EA9.sc": "uni1EA9.sc",
 "uni1EBF": "uni1EBF",
 "uni1EC1": "uni1EC1",
@@ -1584,6 +1600,7 @@
 "upsilon.sc": "upsilon.sc upsilondieresis.sc",
 "v": "v",
 "v.sc": "v.sc",
+"x": "x",
 "x.sc": "x.sc",
 "xi": "xi",
 "z.sc": "z.sc",
@@ -1607,7 +1624,7 @@
 "Epsilon": "Epsilon Gamma Pi uni0401 uni0403 uni0413 uni0415 uni041F",
 "Epsilontonos": "Epsilontonos Etatonos Iotatonos",
 "Eta": "Eta Kappa uni040A uni0418 uni041D",
-"Euro": "Euro Oslash a.ipa acute ampersand ampersand.sc asciicircum asciitilde at at.case backslash bar beta beta.sc braceleft braceleft.case braceleft.sc braceright.case braceright.sc bracketleft bracketleft.case bracketleft.sc bracketright.case breve breve.grek breve.i bullet c_t caron cedilla cent circumflex circumflex.i circumflex_acute circumflex_grave copyright degree dieresis dieresis.i dieresistonos divide dollar dotaccent dotlessi.sc eight.dnom eight.tf eightinferior eightoldstyle eightoldstyle.tf emdash.case endash.case eng equal eta.sc eth exclamdown exclamdown.case exclamdown.sc five.dnom fiveinferior fiveoldstyle.tf four.dnom fourinferior fouroldstyle fouroldstyle.tf gamma.sc germandbls grave greater guillemotleft guillemotleft.case guillemotright.case guilsinglleft guilsinglleft.case guilsinglright.case hungarumlaut iogonek.dotless iota.sc iotadieresis.sc kappa.sc less longs_t macron macron.grek macron.i minus multiply nine nine.dnom nine.sc nine.tf nineinferior nineoldstyle.tf nonbreakingspace nu.sc numbersign ogonek one one.dnom one.sc one.tf oneinferior oneoldstyle oneoldstyle.tf paragraph parenleft parenleft.case parenleft.sc parenright.case percent periodcentered.case pi.sc plus questiondown questiondown.case questiondown.sc quotedbl quotedblbase quotesinglbase quotesingle registered rho.sc ring s_p s_t section seven.dnom seven.tf seveninferior sevenoldstyle.tf six.dnom six.tf sixinferior sixoldstyle sixoldstyle.tf slash space sterling thorn thorn.sc three.dnom threeinferior threeoldstyle threeoldstyle.tf tilde tilde.i tonos trademark two two.dnom two.tf twoinferior twooldstyle twooldstyle.tf u.sc.horn underscore uni018F uni0194 uni0199 uni0199.sc uni0256 uni0257 uni0259 uni025B uni0263.sc uni02BC uni0375 uni037A uni037E uni03D7 uni03D7.sc uni0426.hist uni0429.hist uni0432.loclBGR uni0432.sc uni0433.loclBGR uni0433.sc uni0438.sc uni0439.sc uni043D.sc uni043F.sc uni0440.sc uni0442.loclBGR uni0446.sc uni0446.sc.hist uni0448.sc uni0449.sc.hist uni044A uni044A.loclBGR uni044B.sc uni044C.loclBGR uni044C.sc uni044E.loclBGR uni0453.sc uni0455 uni0456.sc uni0457.sc uni045A.sc uni045F.sc uni0491.sc uni1FBF uni1FC0 uni1FC0.iota uni1FC1 uni1FCD uni1FCE uni1FCF uni1FDD uni1FDE uni1FDF uni1FED uni1FEF uni1FFE uni2000 uni2001 uni2002 uni2003 uni2004 uni2005 uni2006 uni2007 uni2008 uni2009 uni200A uni202F yen zero zero.dnom zero.tf zero.zero zero.zero.tf zeroinferior zerooldstyle zerooldstyle.tf zerooldstyle.zero zerooldstyle.zero.tf",
+"Euro": "Euro Oslash a.ipa acute ampersand ampersand.sc asciicircum asciitilde at at.case backslash bar beta.sc braceleft braceleft.case braceleft.sc braceright.case braceright.sc bracketleft bracketleft.case bracketleft.sc bracketright.case breve breve.grek breve.i bullet c_t caron cedilla cent circumflex circumflex.i circumflex_acute circumflex_grave copyright degree dieresis dieresis.i dieresistonos divide dollar dotaccent dotlessi.sc eight.dnom eight.tf eightinferior eightoldstyle eightoldstyle.tf emdash.case endash.case eng equal eta.sc eth exclamdown exclamdown.case exclamdown.sc five.dnom fiveinferior fiveoldstyle.tf four.dnom fourinferior fouroldstyle fouroldstyle.tf gamma.sc germandbls grave greater guillemotleft guillemotleft.case guillemotright.case guilsinglleft guilsinglleft.case guilsinglright.case hungarumlaut iogonek.dotless iota.sc iotadieresis.sc kappa.sc less longs_t macron macron.grek macron.i minus multiply nine nine.dnom nine.sc nine.tf nineinferior nineoldstyle.tf nonbreakingspace nu.sc numbersign ogonek one one.dnom one.sc one.tf oneinferior oneoldstyle oneoldstyle.tf paragraph parenleft parenleft.case parenleft.sc parenright.case percent periodcentered.case pi.sc plus questiondown questiondown.case questiondown.sc quotedbl quotedblbase quotesinglbase quotesingle registered rho.sc ring s_p s_t section seven.dnom seven.tf seveninferior sevenoldstyle.tf six.dnom six.tf sixinferior sixoldstyle sixoldstyle.tf slash space sterling thorn thorn.sc three.dnom threeinferior threeoldstyle threeoldstyle.tf tilde tilde.i tonos trademark two two.dnom two.tf twoinferior twooldstyle twooldstyle.tf u.sc.horn underscore uni018F uni0194 uni0199 uni0199.sc uni0256 uni0257 uni0259 uni025B uni0263.sc uni02BC uni0375 uni037A uni037E uni03D7 uni03D7.sc uni0426.hist uni0429.hist uni0432.loclBGR uni0432.sc uni0433.loclBGR uni0433.sc uni0438.sc uni0439.sc uni043D.sc uni043F.sc uni0440.sc uni0442.loclBGR uni0446.sc uni0446.sc.hist uni0448.sc uni0449.sc.hist uni044A.loclBGR uni044B.sc uni044C.loclBGR uni044C.sc uni044E.loclBGR uni0453.sc uni0455 uni0456.sc uni0457.sc uni045A.sc uni045F.sc uni0491.sc uni1FBF uni1FC0 uni1FC0.iota uni1FC1 uni1FCD uni1FCE uni1FCF uni1FDD uni1FDE uni1FDF uni1FED uni1FEF uni1FFE uni2000 uni2001 uni2002 uni2003 uni2004 uni2005 uni2006 uni2007 uni2008 uni2009 uni200A uni202F yen zero zero.dnom zero.tf zero.zero zero.zero.tf zeroinferior zerooldstyle zerooldstyle.tf zerooldstyle.zero zerooldstyle.zero.tf",
 "F": "F",
 "G": "G Gbreve Gcommaaccent Gdotaccent",
 "H": "H",
@@ -1619,7 +1636,7 @@
 "K": "K Kcommaaccent",
 "L": "L Lacute Lcaron Lcommaaccent",
 "Lambda": "Lambda",
-"Lslash": "Lslash",
+"Lslash": "Lslash Thorn uni0198 uni03CF uni0490",
 "M": "M uni1E3E",
 "Mu": "Mu uni041C",
 "N": "N Nacute Ncaron Ncommaaccent Ntilde uni01F8 uni1E44",
@@ -1642,7 +1659,6 @@
 "T_h": "T_h",
 "Tau": "Tau",
 "Theta": "Theta",
-"Thorn": "Thorn uni0198 uni0490",
 "U": "U Uacute Ucircumflex Udieresis Ugrave Uhungarumlaut Umacron Uogonek Uring Utilde uni01AF uni01B2 uni1EE4 uni1EE6 uni1EE8 uni1EEA uni1EEC uni1EEE uni1EF0",
 "U.horn": "U.horn",
 "Upsilon": "Upsilon Upsilondieresis",
@@ -1666,16 +1682,18 @@
 "asterisk": "asterisk",
 "b": "b",
 "b.sc": "b.sc",
+"beta": "beta",
 "braceright": "braceright",
 "bracketright": "bracketright",
 "bracketright.sc": "bracketright.sc",
-"c": "c ccedilla d dcaron dcroat o oacute oe uni01A1 uni1ECD uni1ECF uni1ED1 uni1ED3 uni1ED5 uni1ED7 uni1ED9 uni1EDB uni1EDD uni1EDF uni1EE3",
+"c": "c ccedilla",
 "c.sc": "c.sc cacute.sc ccaron.sc ccedilla.sc cdotaccent.sc",
-"cacute": "cacute ccaron cdotaccent ocircumflex odieresis ograve ohungarumlaut otilde",
+"cacute": "cacute ccaron cdotaccent",
 "chi": "chi",
 "chi.sc": "chi.sc",
 "colon": "colon",
 "comma": "comma ellipsis period",
+"d": "d dcaron dcroat o oacute oe uni01A1 uni1ECD uni1ECF uni1ED1 uni1ED3 uni1ED5 uni1ED7 uni1ED9 uni1EDB uni1EDD uni1EDF uni1EE3",
 "d.sc": "d.sc dcaron.sc",
 "dcroat.sc": "dcroat.sc eth.sc uni0256.sc",
 "delta": "delta",
@@ -1686,7 +1704,7 @@
 "ecaron": "ecaron ecircumflex edieresis egrave emacron",
 "edotaccent": "edotaccent",
 "eight": "eight",
-"eight.sc": "eight.sc",
+"eight.sc": "eight.sc xi.sc",
 "eightsuperior": "eightsuperior",
 "emdash": "emdash",
 "endash": "endash",
@@ -1765,6 +1783,7 @@
 "ninesuperior": "ninesuperior",
 "nu": "nu",
 "o.sc": "o.sc oacute.sc ocircumflex.sc odieresis.sc ograve.sc ohungarumlaut.sc otilde.sc q.sc uni01A1.sc uni1ECD.sc uni1ECF.sc uni1ED1.sc uni1ED3.sc uni1ED5.sc uni1ED9.sc uni1EDB.sc uni1EDD.sc uni1EDF.sc uni1EE3.sc",
+"ocircumflex": "ocircumflex odieresis ograve ohungarumlaut otilde",
 "oe.sc": "oe.sc",
 "omega": "omega omegatonos uni1F60 uni1F61 uni1F62 uni1F63 uni1F64 uni1F65 uni1F66 uni1F67 uni1F7C uni1FA0 uni1FA1 uni1FA2 uni1FA3 uni1FA4 uni1FA5 uni1FA6 uni1FA7 uni1FF2 uni1FF3 uni1FF4 uni1FF6 uni1FF7",
 "omega.sc": "omega.sc",
@@ -1830,7 +1849,7 @@
 "uni0190": "uni0190",
 "uni0191": "uni0191",
 "uni019D": "uni019D",
-"uni01B4": "uni01B4 uni1EF3 uni1EF5 uni1EF7 uni1EF9 y yacute ycircumflex ydieresis",
+"uni01B4": "uni01B4",
 "uni01B4.sc": "uni01B4.sc",
 "uni01D0": "uni01D0",
 "uni01D0.sc": "uni01D0.sc",
@@ -1850,7 +1869,6 @@
 "uni0272.sc": "uni0272.sc",
 "uni028B.sc": "uni028B.sc",
 "uni0374": "uni0374 uni1FBD",
-"uni03CF": "uni03CF",
 "uni0402": "uni0402",
 "uni0404": "uni0404",
 "uni0405": "uni0405",
@@ -1888,12 +1906,12 @@
 "uni0431.sc": "uni0431.sc",
 "uni0432": "uni0432",
 "uni0433": "uni0433 uni0453",
-"uni0433.loclSRB": "uni0433.loclSRB uni043C uni043F uni043F.loclSRB uni0440 uni0446.hist uni0449.hist uni0453.loclSRB uni045A uni045F",
+"uni0433.loclSRB": "uni0433.loclSRB uni043F uni043F.loclSRB uni0440 uni0446.hist uni0449.hist uni0453.loclSRB uni045A uni045F",
 "uni0434": "uni0434",
 "uni0434.loclBGR": "uni0434.loclBGR",
 "uni0434.loclSRB": "uni0434.loclSRB",
 "uni0434.sc": "uni0434.sc",
-"uni0435": "uni0435 uni043E uni0441 uni0454",
+"uni0435": "uni0435 uni043E uni0454",
 "uni0436": "uni0436",
 "uni0436.loclBGR": "uni0436.loclBGR",
 "uni0436.sc": "uni0436.sc",
@@ -1906,8 +1924,10 @@
 "uni043B": "uni043B",
 "uni043B.loclBGR": "uni043B.loclBGR",
 "uni043B.sc": "uni043B.sc uni0459.sc",
+"uni043C": "uni043C",
 "uni043D": "uni043D",
 "uni043E.sc": "uni043E.sc",
+"uni0441": "uni0441",
 "uni0441.sc": "uni0441.sc",
 "uni0442": "uni0442 uni0442.loclSRB",
 "uni0442.sc": "uni0442.sc",
@@ -1922,6 +1942,7 @@
 "uni0447.sc": "uni0447.sc",
 "uni0449": "uni0449",
 "uni0449.sc": "uni0449.sc",
+"uni044A": "uni044A",
 "uni044A.sc": "uni044A.sc",
 "uni044B": "uni044B uni044C",
 "uni044D": "uni044D",
@@ -1946,6 +1967,7 @@
 "uni1ED7.sc": "uni1ED7.sc",
 "uni1EE1": "uni1EE1",
 "uni1EE1.sc": "uni1EE1.sc",
+"uni1EF3": "uni1EF3 uni1EF5 uni1EF7 uni1EF9 y yacute ycircumflex ydieresis",
 "uni1EF3.sc": "uni1EF3.sc uni1EF5.sc uni1EF7.sc uni1EF9.sc y.sc yacute.sc ycircumflex.sc ydieresis.sc",
 "uni1F08": "uni1F08",
 "uni1F09": "uni1F09",
@@ -2038,7 +2060,6 @@
 "x": "x",
 "x.sc": "x.sc",
 "xi": "xi",
-"xi.sc": "xi.sc",
 "z": "z zacute zcaron zdotaccent",
 "z.sc": "z.sc zacute.sc zcaron.sc zdotaccent.sc",
 "zero.sc": "zero.sc zero.zero.sc",
@@ -2057,6 +2078,7 @@
 "W": -130,
 "Y": -108,
 "c": -14,
+"d": -14,
 "e": -14,
 "eogonek": -14,
 "quotedblleft": -245,
@@ -2130,6 +2152,7 @@
 "uni01D0.sc": 27,
 "uni028B.sc": 44,
 "uni1E81.sc": 67,
+"uni1EF3": 87,
 "uni1EF3.sc": 109,
 "uogonek.sc": 44,
 "v.sc": 67
@@ -2171,10 +2194,12 @@
 "C": {
 "AE": -53,
 "ae.sc": -52,
+"guillemotright": -28,
 "u.sc": 28,
 "uni01B4": 90,
 "uni01B4.sc": 58,
 "uni028B.sc": 28,
+"uni1EF3": 90,
 "uni1EF3.sc": 58,
 "uogonek.sc": 28
 },
@@ -2247,6 +2272,7 @@
 "uni028B.sc": 54,
 "uni1ED7.sc": 27,
 "uni1EE1.sc": 27,
+"uni1EF3": 24,
 "uni1EF3.sc": 79,
 "uogonek.sc": 54
 },
@@ -2280,6 +2306,7 @@
 "uni1F33": 6
 },
 "Eta": {
+"quotedblright": 32,
 "uni1F32": 88,
 "uni1F33": 74,
 "uni1F36": 44,
@@ -2297,6 +2324,7 @@
 "c": -120,
 "cacute": -53,
 "comma": -205,
+"d": -120,
 "dotlessi": -56,
 "e": -120,
 "ecaron": -53,
@@ -2313,6 +2341,7 @@
 "itilde": -56,
 "j": -45,
 "lslash": 4,
+"ocircumflex": -53,
 "t": 31,
 "uni01B4": -24,
 "uni01D0": -56,
@@ -2320,13 +2349,15 @@
 "uni0237": -45,
 "uni0457": -56,
 "uni1EB5": -116,
-"uni1EE1": -79
+"uni1EE1": -79,
+"uni1EF3": -24
 },
 "G": {
 "r": 52,
 "racute": -38,
 "uni01B4": 90,
 "uni01B4.sc": 33,
+"uni1EF3": 90,
 "uni1EF3.sc": 33
 },
 "Gamma": {
@@ -2380,6 +2411,7 @@
 "racute": 52,
 "uni01B4": 90,
 "uni01B4.sc": 33,
+"uni1EF3": 90,
 "uni1EF3.sc": 33
 },
 "Gcommaaccent": {
@@ -2387,6 +2419,7 @@
 "racute": -38,
 "uni01B4": 90,
 "uni01B4.sc": 33,
+"uni1EF3": 90,
 "uni1EF3.sc": 33
 },
 "H": {
@@ -2398,6 +2431,7 @@
 "l": 46,
 "lacute": 46,
 "lslash": 50,
+"quotedblright": 32,
 "uni01B4.sc": 36,
 "uni1EF3.sc": 36
 },
@@ -2481,7 +2515,8 @@
 "l": 34,
 "lacute": 34,
 "lslash": 38,
-"uni01B4": -31
+"uni01B4": -31,
+"uni1EF3": -31
 },
 "Kappa": {
 "Omicron": -137,
@@ -2516,6 +2551,7 @@
 "uni028B.sc": 50,
 "uni1ED7.sc": 20,
 "uni1EE1.sc": 20,
+"uni1EF3": 90,
 "uogonek.sc": 50
 },
 "Lambda": {
@@ -2570,6 +2606,7 @@
 "uni028B.sc": 50,
 "uni1ED7.sc": 20,
 "uni1EE1.sc": 55,
+"uni1EF3": 90,
 "uogonek.sc": 50,
 "zerosuperior": 4
 },
@@ -2587,6 +2624,7 @@
 "uni028B.sc": 50,
 "uni1ED7.sc": 20,
 "uni1EE1.sc": 20,
+"uni1EF3": 90,
 "uogonek.sc": 50
 },
 "M": {
@@ -2706,18 +2744,22 @@
 "c": -92,
 "cacute": -78,
 "comma": -133,
+"d": -92,
 "e": -92,
 "ecaron": -78,
 "edotaccent": -78,
 "eogonek": -92,
 "g": -94,
 "gbreve": -94,
+"guillemotright": -45,
+"ocircumflex": -78,
 "quotedblright": -67,
 "uni01B4": -57,
 "uni01B4.sc": 53,
 "uni01D2": -92,
 "uni1EB5": -75,
 "uni1EE1": -92,
+"uni1EF3": -57,
 "uni1EF3.sc": 53
 },
 "Phi": {
@@ -2731,6 +2773,7 @@
 "Upsilontonos": -171,
 "comma": -96,
 "hyphen": -31,
+"parenright": -37,
 "uni1F08": -105,
 "uni1F09": -127,
 "uni1F0A": 39,
@@ -2770,6 +2813,7 @@
 "Alphatonos": 183,
 "Lambda": -241,
 "alpha": -127,
+"bracketright": 123,
 "comma": -206,
 "epsilon": -162,
 "hyphen": 101,
@@ -2779,7 +2823,7 @@
 "omega": -141,
 "omicron": -137,
 "ordfeminine": 8,
-"parenright": 69,
+"parenright": 99,
 "phi": -137,
 "quotedblright": 95,
 "uni1F08": 140,
@@ -2853,6 +2897,7 @@
 "Sigma": -50,
 "alpha": -92,
 "comma": -133,
+"guillemotright": -45,
 "iotadieresistonos": 6,
 "omicron": -69,
 "phi": -69,
@@ -2914,6 +2959,7 @@
 "c.sc": 90,
 "cacute": -36,
 "comma": -162,
+"d": -36,
 "e": -36,
 "ecaron": -36,
 "edotaccent": -36,
@@ -2931,6 +2977,7 @@
 "lacute": 26,
 "lslash": 32,
 "o.sc": 90,
+"ocircumflex": -36,
 "oe.sc": 90,
 "s.sc": 27,
 "u.sc": 20,
@@ -3000,6 +3047,7 @@
 "Upsilon": -67,
 "Upsilontonos": -67,
 "guillemotright": 24,
+"parenright": -26,
 "uni1F08": -40,
 "uni1F09": -75,
 "uni1F0A": 96,
@@ -3038,6 +3086,7 @@
 "b": 90,
 "c": -19,
 "c.sc": -21,
+"d": -19,
 "e": -19,
 "eogonek": -19,
 "g": -10,
@@ -3074,6 +3123,7 @@
 "b": 90,
 "c": -19,
 "c.sc": -21,
+"d": -19,
 "e": -19,
 "eogonek": -19,
 "g": -10,
@@ -3247,6 +3297,7 @@
 "c": -168,
 "cacute": -148,
 "comma": -187,
+"d": -168,
 "dotlessi": -28,
 "e": -168,
 "ecaron": -148,
@@ -3270,6 +3321,7 @@
 "l": 74,
 "lacute": 74,
 "lslash": 78,
+"ocircumflex": -148,
 "oslash": -110,
 "u": -82,
 "uni01B4": -52,
@@ -3281,6 +3333,7 @@
 "uni1EB5": -139,
 "uni1EB5.sc": -84,
 "uni1EE1": -168,
+"uni1EF3": -52,
 "z": -37
 },
 "W": {
@@ -3301,6 +3354,7 @@
 "c": -146,
 "cacute": -37,
 "comma": -178,
+"d": -146,
 "e": -177,
 "ecaron": -69,
 "edotaccent": -69,
@@ -3316,13 +3370,15 @@
 "l": 78,
 "lacute": 78,
 "lslash": 82,
+"ocircumflex": -37,
 "u": -33,
 "uni01B4": -63,
 "uni01D2": -146,
 "uni1EAB.sc": -84,
 "uni1EB5": -83,
 "uni1EB5.sc": -84,
-"uni1EE1": -146
+"uni1EE1": -146,
+"uni1EF3": -63
 },
 "X": {
 "C": -116,
@@ -3331,14 +3387,15 @@
 "OE": -116,
 "Q": -116,
 "c": -26,
+"d": -26,
 "e": -26,
 "eogonek": -26,
 "uni01D2": -26,
 "uni1EE1": -26
 },
 "Xi": {
-"uni1F32": 10,
-"uni1F33": 16
+"uni1F32": 8,
+"uni1F33": 14
 },
 "Y": {
 "A": -208,
@@ -3356,6 +3413,7 @@
 "c": -212,
 "cacute": -175,
 "comma": -212,
+"d": -212,
 "e": -243,
 "ecaron": -206,
 "edotaccent": -206,
@@ -3372,13 +3430,15 @@
 "l": 88,
 "lacute": 88,
 "lslash": 92,
+"ocircumflex": -175,
 "u": -154,
 "uni01B4": -71,
 "uni01D2": -189,
 "uni0263": -83,
 "uni1E81": -61,
 "uni1EB5": -125,
-"uni1EE1": -212
+"uni1EE1": -212,
+"uni1EF3": -71
 },
 "Z": {
 "C": 24,
@@ -3386,6 +3446,7 @@
 "c": 23,
 "c.sc": 29,
 "cacute": 23,
+"d": 23,
 "e": 23,
 "ecaron": 23,
 "edotaccent": 23,
@@ -3395,6 +3456,7 @@
 "gbreve": 54,
 "hyphen": -49,
 "j": -21,
+"ocircumflex": 23,
 "quotedblleft": -79,
 "quotedblright": -23,
 "quoteleft": -79,
@@ -3413,7 +3475,7 @@
 },
 "a": {
 "f": 10,
-"quotedblright": -45
+"quotedblright": -106
 },
 "a.sc": {
 "c.sc": -21,
@@ -3468,7 +3530,7 @@
 "aogonek": {
 "f": 10,
 "j": 46,
-"quotedblright": -45,
+"quotedblright": -106,
 "uni0237": 46
 },
 "b": {
@@ -3480,7 +3542,8 @@
 "imacron": 22,
 "itilde": 22,
 "uni01B4": 27,
-"uni01D0": 22
+"uni01D0": 22,
+"uni1EF3": 27
 },
 "b.sc": {
 "ae.sc": -25,
@@ -3652,6 +3715,7 @@
 "Omicrontonos": 36,
 "Psi": 18,
 "Y": 6,
+"chi": -76,
 "f": 132,
 "f.short": 138,
 "f_b": 150,
@@ -3663,11 +3727,19 @@
 "igrave.sc": 2,
 "imacron.sc": 6,
 "j": 62,
+"rho": -152,
+"theta": 31,
 "uni0181": 94,
 "uni018A": 94,
 "uni01D0.sc": 10,
 "uni0237": 62,
 "uni0272": 54,
+"uni0404": 30,
+"uni0409": -49,
+"uni041B": -46,
+"uni042A": -35,
+"uni0434": -39,
+"uni0447": -26,
 "uni1F08": 148,
 "uni1F09": 122,
 "uni1F0A": 338,
@@ -3806,6 +3878,9 @@
 "uni1FC8": 138,
 "uni1FEC": 196,
 "uni1FF8": 90
+},
+"c": {
+"quotedblright": -77
 },
 "c.sc": {
 "a.sc": -47,
@@ -3973,6 +4048,7 @@
 "theta.sc": -67
 },
 "e": {
+"quotedblright": -81,
 "s": -20,
 "sacute": -20
 },
@@ -3999,6 +4075,7 @@
 },
 "eogonek": {
 "j": 10,
+"quotedblright": -81,
 "s": -20,
 "sacute": -20,
 "uni0237": 10
@@ -4120,7 +4197,7 @@
 "K": 28,
 "L": 28,
 "Lambda": 80,
-"Lslash": 30,
+"Lslash": 28,
 "M": 54,
 "Mu": 54,
 "N": 40,
@@ -4131,7 +4208,6 @@
 "R": 28,
 "Rho": 28,
 "Sigma": 16,
-"Thorn": 28,
 "Upsilon": 4,
 "Upsilontonos": 4,
 "Z": 12,
@@ -4170,7 +4246,6 @@
 "uni0257.sc": 202,
 "uni025B.sc": 4,
 "uni0272.sc": 80,
-"uni03CF": 22,
 "uni0407": 22,
 "uni0408": 40,
 "uni0409": 44,
@@ -4337,6 +4412,7 @@
 "a": -229,
 "ae": -229,
 "c": -229,
+"d": -229,
 "e": -229,
 "eogonek": -229,
 "g": -208,
@@ -4373,8 +4449,14 @@
 "lambda.sc": -96
 },
 "guillemotleft": {
+"C": -36,
+"Chi": -46,
+"O": -39,
+"Omicron": -39,
+"Omicrontonos": -39,
 "V": -121,
 "W": -28,
+"X": -46,
 "Y": -86,
 "Z": -23,
 "Zeta": -23,
@@ -4388,12 +4470,24 @@
 "uni0409": -31,
 "uni040E": -106,
 "uni041B": -31,
+"uni041E": -39,
+"uni0421": -36,
+"uni0425": -46,
 "uni0427": -116,
 "uni042D": -38,
+"uni0443": -26,
 "uni0443.sc": -46,
 "uni0452": 45,
 "uni0459": 27,
 "uni1E81.sc": -109,
+"uni1EF3": -26,
+"uni1F48": -39,
+"uni1F49": -39,
+"uni1F4A": -39,
+"uni1F4B": -39,
+"uni1F4C": -39,
+"uni1F4D": -39,
+"uni1FF8": -39,
 "uogonek.sc": -38,
 "v.sc": -109,
 "x.sc": -24,
@@ -4532,6 +4626,7 @@
 "f": 10,
 "q": 26,
 "quotedblleft": -98,
+"quotedblright": -35,
 "quoteleft": -98,
 "uni0263": 26,
 "uni1E81": 26
@@ -4572,6 +4667,7 @@
 "parenright": 12,
 "q": 26,
 "quotedblleft": -98,
+"quotedblright": -35,
 "quoteleft": -98,
 "uni0237": 60,
 "uni0263": 26,
@@ -4703,6 +4799,9 @@
 "v.sc": 39,
 "zerosuperior": 130
 },
+"m": {
+"quotedblright": -88
+},
 "m.sc": {
 "florin.sc": 56,
 "uni01B4.sc": 15,
@@ -4710,6 +4809,7 @@
 },
 "mugreek": {
 "alpha": 50,
+"parenright": -32,
 "pi": -100,
 "quotedblright": -56
 },
@@ -4730,6 +4830,19 @@
 "omicron.sc": -50,
 "psi.sc": 40,
 "theta.sc": -50
+},
+"o": {
+"guillemotright": 22,
+"i": 22,
+"icircumflex": 22,
+"idieresis": 22,
+"igrave": 22,
+"imacron": 22,
+"itilde": 22,
+"quotedblright": -63,
+"uni01B4": 27,
+"uni01D0": 22,
+"uni1EF3": 27
 },
 "o.sc": {
 "a.sc": -52,
@@ -4777,6 +4890,19 @@
 "lambda.sc": -106,
 "sigma.sc": -137
 },
+"p": {
+"guillemotright": 22,
+"i": 22,
+"icircumflex": 22,
+"idieresis": 22,
+"igrave": 22,
+"imacron": 22,
+"itilde": 22,
+"quotedblright": -44,
+"uni01B4": 27,
+"uni01D0": 22,
+"uni1EF3": 27
+},
 "p.sc": {
 "a.sc": -92,
 "ae.sc": -200,
@@ -4808,6 +4934,8 @@
 "X": 18,
 "Y": 40,
 "b": 70,
+"beta": -70,
+"chi": -59,
 "f": 166,
 "f.short": 172,
 "f_b": 184,
@@ -4828,6 +4956,10 @@
 "l": 70,
 "lacute": 70,
 "lslash": 76,
+"mugreek": -40,
+"pi": -27,
+"rho": -113,
+"theta": 31,
 "uni0181": 90,
 "uni018A": 90,
 "uni0191": 18,
@@ -4836,13 +4968,28 @@
 "uni01D0.sc": 28,
 "uni0237": 62,
 "uni0272": 78,
+"uni0409": -103,
 "uni040C": 14,
+"uni040E": -19,
 "uni0411": 32,
 "uni0414": 30,
+"uni041B": -103,
 "uni0425": 18,
 "uni0427": 28,
-"uni0434.sc": 16,
+"uni0433": -121,
+"uni0434": -38,
+"uni0434.sc": 32,
+"uni0436": -43,
+"uni0437": -104,
 "uni043A.loclBGR": 74,
+"uni043B": -121,
+"uni043C": -98,
+"uni0446": -92,
+"uni0447": -102,
+"uni0449": -94,
+"uni044A": -65,
+"uni044D": -96,
+"uni044F": -121,
 "uni1F08": 168,
 "uni1F09": 116,
 "uni1F0A": 338,
@@ -5050,7 +5197,6 @@
 "uogonek.sc": 20
 },
 "questiondown": {
-"Xi": 30,
 "f": 262,
 "f.short": 268,
 "f_b": 280,
@@ -5071,8 +5217,7 @@
 "uni0414": 114,
 "uni0434.loclBGR": 6,
 "uni0434.loclSRB": 6,
-"uni0434.sc": 116,
-"xi.sc": 18
+"uni0434.sc": 116
 },
 "questiondown.case": {
 "Alphatonos": 110,
@@ -5154,7 +5299,7 @@
 "K": 8,
 "L": 8,
 "Lambda": 60,
-"Lslash": 16,
+"Lslash": 8,
 "M": 36,
 "Mu": 36,
 "N": 22,
@@ -5167,8 +5312,7 @@
 "Rho": 8,
 "S": 48,
 "Sigma": 12,
-"Thorn": 8,
-"Xi": 88,
+"Xi": 90,
 "a.sc": 8,
 "ae.sc": 26,
 "alpha.sc": 8,
@@ -5202,7 +5346,7 @@
 "six.sc": 50,
 "t.sc": 10,
 "tau.sc": 10,
-"theta.sc": 80,
+"theta.sc": 48,
 "three.sc": 74,
 "two.sc": 24,
 "u.sc": 18,
@@ -5217,7 +5361,6 @@
 "uni0259.sc": 4,
 "uni025B.sc": 114,
 "uni0272.sc": 112,
-"uni03CF": 2,
 "uni0405": 48,
 "uni0407": 2,
 "uni0408": 148,
@@ -5279,7 +5422,6 @@
 "uni1FBA": 42,
 "uogonek.sc": 18,
 "upsilon.sc": 24,
-"xi.sc": 76,
 "z.sc": 24,
 "zero.sc": 30
 },
@@ -5310,7 +5452,7 @@
 "K": 12,
 "L": 12,
 "Lambda": 54,
-"Lslash": 14,
+"Lslash": 12,
 "M": 36,
 "Mu": 36,
 "N": 22,
@@ -5323,7 +5465,6 @@
 "R": 12,
 "Rho": 12,
 "Sigma": 6,
-"Thorn": 12,
 "X": -22,
 "a.sc": 34,
 "ae.sc": 50,
@@ -5364,8 +5505,8 @@
 "mugreek.sc": 24,
 "nu": -22,
 "psi": -41,
-"r": -51,
-"racute": -51,
+"r": -106,
+"racute": -106,
 "s.sc": -28,
 "sigma.sc": 12,
 "tau": -109,
@@ -5377,7 +5518,6 @@
 "uni0237": 44,
 "uni0272": 154,
 "uni0272.sc": 52,
-"uni03CF": 8,
 "uni0407": 6,
 "uni040C": 32,
 "uni040E": -65,
@@ -5491,13 +5631,15 @@
 "V": -31,
 "W": -27,
 "Xi": -50,
-"a": 27,
-"abreve": 27,
+"a": 87,
+"abreve": 87,
 "ae": 27,
 "alpha": 80,
 "b": 80,
 "b.sc": 50,
+"c": 22,
 "c.sc": 50,
+"cacute": 22,
 "chi": 21,
 "chi.sc": 2,
 "d.sc": 49,
@@ -5569,10 +5711,11 @@
 "uni0428": -36,
 "uni0429": -38,
 "uni042B": -43,
-"uni0430": 27,
+"uni0430": 87,
 "uni0431": 31,
 "uni0432": 63,
 "uni0436": 70,
+"uni0441": 22,
 "uni0445.sc": 2,
 "uni0447.sc": 22,
 "uni044A.sc": 8,
@@ -5581,7 +5724,7 @@
 "uni0457": -39,
 "uni0459": -33,
 "uni0491": -44,
-"uni1EB5": 27,
+"uni1EB5": 87,
 "uni1ED7.sc": 50,
 "uni1EE1.sc": 50,
 "uni1EF3.sc": 56,
@@ -5686,13 +5829,15 @@
 "V": -31,
 "W": -27,
 "Xi": -50,
-"a": 27,
-"abreve": 27,
+"a": 87,
+"abreve": 87,
 "ae": 27,
 "alpha": 80,
 "b": 80,
 "b.sc": 50,
+"c": 22,
 "c.sc": 50,
+"cacute": 22,
 "chi": 21,
 "d.sc": 49,
 "delta": 50,
@@ -5759,16 +5904,17 @@
 "uni0428": -36,
 "uni0429": -38,
 "uni042B": -43,
-"uni0430": 27,
+"uni0430": 87,
 "uni0431": 31,
 "uni0432": 63,
 "uni0436": 70,
+"uni0441": 22,
 "uni044F": 27,
 "uni0452": 12,
 "uni0457": -39,
 "uni0459": -33,
 "uni0491": -44,
-"uni1EB5": 27,
+"uni1EB5": 87,
 "uni1ED7.sc": 50,
 "uni1EE1.sc": 50,
 "uni1EF3.sc": 30,
@@ -5890,6 +6036,7 @@
 "uni1E81.sc": -50,
 "uni1EAB.sc": -60,
 "uni1EB5.sc": -60,
+"uni1EF3": -60,
 "v.sc": -50,
 "x": -55
 },
@@ -5913,8 +6060,8 @@
 "m": -54,
 "nu": -42,
 "psi": -41,
-"r": -51,
-"racute": -51,
+"r": -106,
+"racute": -106,
 "s.sc": -28,
 "tau": -109,
 "uni01D0": -65,
@@ -5955,10 +6102,11 @@
 "florin.sc": 56
 },
 "rho": {
+"bracketright": 109,
 "eta": 60,
 "gamma": 33,
 "omega": 50,
-"parenright": 70,
+"parenright": 144,
 "uni1F50": 56
 },
 "rho.sc": {
@@ -5966,6 +6114,9 @@
 "delta.sc": -63,
 "lambda.sc": -133,
 "sigma.sc": -36
+},
+"s": {
+"quotedblright": -66
 },
 "s.sc": {
 "a.sc": -13,
@@ -5981,6 +6132,7 @@
 "kappa": -105,
 "mugreek": -23,
 "omega": 66,
+"parenright": -34,
 "phi": 60,
 "quotedblright": -185,
 "uni1F50": -75
@@ -6067,6 +6219,7 @@
 "ae": -93,
 "c": -93,
 "cacute": -93,
+"d": -93,
 "e": -93,
 "ecaron": -93,
 "edotaccent": -93,
@@ -6079,6 +6232,7 @@
 "imacron": -12,
 "itilde": -12,
 "j": -53,
+"ocircumflex": -93,
 "quotedblright": -65,
 "t": -10,
 "uni01D0": -12,
@@ -6087,6 +6241,9 @@
 "uni0254": -50,
 "uni1EB5": -93,
 "uni1EE1": -93
+},
+"theta": {
+"parenright": 27
 },
 "theta.sc": {
 "alpha.sc": -106,
@@ -6197,6 +6354,7 @@
 "uni01D0.sc": 27,
 "uni028B.sc": 44,
 "uni1E81.sc": 67,
+"uni1EF3": 87,
 "uni1EF3.sc": 109,
 "uogonek.sc": 44,
 "v.sc": 67
@@ -6268,8 +6426,10 @@
 "igrave": 22,
 "imacron": 22,
 "itilde": 22,
+"quotedblright": -63,
 "uni01B4": 27,
 "uni01D0": 22,
+"uni1EF3": 27,
 "zerosuperior": 2
 },
 "uni01B0.sc": {
@@ -6306,10 +6466,12 @@
 "ae": -125,
 "c": -125,
 "cacute": -125,
+"d": -125,
 "e": -125,
 "ecaron": -125,
 "edotaccent": -125,
 "eogonek": -125,
+"ocircumflex": -125,
 "uni01D2": -125,
 "uni1EB5": -125,
 "uni1EE1": -125
@@ -6359,10 +6521,12 @@
 "c": -57,
 "cacute": -57,
 "comma": -23,
+"d": -57,
 "e": -57,
 "ecaron": -57,
 "edotaccent": -57,
 "eogonek": -57,
+"ocircumflex": -57,
 "uni01D2": -57,
 "uni1EB5": -20,
 "uni1EE1": -57
@@ -6371,11 +6535,11 @@
 "quotedblright": -45
 },
 "uni03CF": {
-"uni1F32": 72,
-"uni1F33": 58,
-"uni1F36": 30,
-"uni1FD0": 34,
-"uni1FD7": 36
+"uni1F32": 68,
+"uni1F33": 54,
+"uni1F36": 26,
+"uni1FD0": 30,
+"uni1FD7": 32
 },
 "uni0402": {
 "hyphen": -83,
@@ -6398,6 +6562,7 @@
 "uni0434.loclSRB": -100,
 "uni0435": -162,
 "uni043B": -229,
+"uni0441": -162,
 "uni0444": 68,
 "uni044F": -144,
 "uni0459": -229
@@ -6468,7 +6633,9 @@
 "uni0438": -220,
 "uni043A": -220,
 "uni043B": -345,
+"uni043C": -220,
 "uni043D": -220,
+"uni0441": -277,
 "uni0442": -141,
 "uni0444": -154,
 "uni0446": -220,
@@ -6481,6 +6648,7 @@
 "uni0491": -220
 },
 "uni040F": {
+"parenright": 34,
 "quotedblright": 20
 },
 "uni0410": {
@@ -6505,6 +6673,7 @@
 "uni0411": {
 "guillemotright": 52,
 "hyphen": 5,
+"parenright": 26,
 "uni040E": -75,
 "uni0410": -58,
 "uni0414": -92
@@ -6514,6 +6683,9 @@
 "uni040E": -75,
 "uni0410": -58,
 "uni0414": -92
+},
+"uni0414": {
+"parenright": 38
 },
 "uni0417": {
 "quotedblright": -38,
@@ -6526,6 +6698,9 @@
 },
 "uni041B": {
 "quotedblright": 22
+},
+"uni041D": {
+"quotedblright": 32
 },
 "uni041E": {
 "hyphen": -27,
@@ -6544,6 +6719,7 @@
 },
 "uni0420": {
 "comma": -133,
+"guillemotright": -45,
 "quotedblright": -67,
 "uni0408": -133,
 "uni0409": -92,
@@ -6557,9 +6733,11 @@
 "uni0431.loclSRB": -92,
 "uni0434": -98,
 "uni0434.loclSRB": -98,
-"uni0435": -92
+"uni0435": -92,
+"uni0441": -92
 },
 "uni0421": {
+"guillemotright": -28,
 "uni0410": -54
 },
 "uni0422": {
@@ -6578,12 +6756,14 @@
 "uni0434.loclSRB": -71,
 "uni0435": -112,
 "uni043B": -185,
+"uni0441": -112,
 "uni0444": 34,
 "uni0459": -185
 },
 "uni0424": {
 "comma": -50,
 "hyphen": -35,
+"parenright": -45,
 "quotedblright": -51,
 "uni0409": -23,
 "uni040E": -100,
@@ -6598,12 +6778,19 @@
 "uni0421": -116,
 "uni0424": -116,
 "uni0431.loclSRB": -67,
-"uni0435": -67
+"uni0435": -67,
+"uni0441": -67
+},
+"uni0426": {
+"parenright": 43
 },
 "uni0427": {
 "quotedblright": 25,
 "uni043B": -53,
 "uni0459": -53
+},
+"uni0429": {
+"parenright": 37
 },
 "uni042A": {
 "quotedblright": -45,
@@ -6649,7 +6836,7 @@
 "uni0459": -71
 },
 "uni0430": {
-"quotedblright": -45,
+"quotedblright": -106,
 "uni0431": -29,
 "uni0431.loclSRB": -44,
 "uni0432": -43,
@@ -6660,7 +6847,9 @@
 "uni0438": -43,
 "uni043A": -43,
 "uni043B": -55,
+"uni043C": -43,
 "uni043D": -43,
+"uni0441": -44,
 "uni0442": -71,
 "uni0444": -29,
 "uni0446": -43,
@@ -6709,6 +6898,7 @@
 "uni0436": -27,
 "uni0436.loclBGR": -27,
 "uni043B": -75,
+"uni0441": -12,
 "uni044F": -64,
 "uni0459": -75
 },
@@ -6720,6 +6910,7 @@
 "uni0436": -27,
 "uni0436.loclBGR": -27,
 "uni043B": -22,
+"uni0441": -12,
 "uni044F": -64,
 "uni0459": -20
 },
@@ -6730,6 +6921,12 @@
 "uni044F.sc": -94,
 "uni0458.sc": -102
 },
+"uni0434.sc": {
+"parenright": 50
+},
+"uni0435": {
+"quotedblright": -81
+},
 "uni0436": {
 "quotedblright": -47
 },
@@ -6739,9 +6936,6 @@
 "uni0443.sc": -39,
 "uni0454.sc": -42
 },
-"uni0437": {
-"quotedblright": -66
-},
 "uni0438": {
 "quotedblright": -86,
 "uni0432": -20,
@@ -6749,6 +6943,7 @@
 "uni0433.loclSRB": -20,
 "uni0438": -20,
 "uni043A": -20,
+"uni043C": -20,
 "uni043D": -20,
 "uni0446": -20,
 "uni0449": -20,
@@ -6771,6 +6966,7 @@
 "uni0433.loclSRB": -20,
 "uni0438": -20,
 "uni043A": -20,
+"uni043C": -20,
 "uni043D": -20,
 "uni0446": -20,
 "uni0449": -20,
@@ -6784,6 +6980,14 @@
 "uni043D": {
 "quotedblright": -92
 },
+"uni043E": {
+"quotedblright": -63,
+"uni0434": -71,
+"uni0434.loclSRB": -71,
+"uni043B": -27,
+"uni0445": -58,
+"uni0459": -27
+},
 "uni043E.sc": {
 "uni0430.sc": -106,
 "uni0434.sc": -109,
@@ -6791,6 +6995,14 @@
 "uni043B.sc": -81,
 "uni0445.sc": -99,
 "uni0447.sc": -73
+},
+"uni0440": {
+"quotedblright": -44,
+"uni0434": -71,
+"uni0434.loclSRB": -71,
+"uni043B": -27,
+"uni0445": -58,
+"uni0459": -27
 },
 "uni0440.sc": {
 "uni0430.sc": -133,
@@ -6820,6 +7032,7 @@
 "uni0458.sc": -102
 },
 "uni0443": {
+"quotedblright": -24,
 "uni0430": -33,
 "uni0436": -33,
 "uni0436.loclBGR": -33,
@@ -6851,9 +7064,11 @@
 "uni0445.sc": -36
 },
 "uni0445": {
+"quotedblright": -79,
 "uni0431": -8,
 "uni0431.loclSRB": -54,
 "uni0435": -54,
+"uni0441": -54,
 "uni0444": -8
 },
 "uni0445.sc": {
@@ -6872,6 +7087,7 @@
 "uni0433.loclSRB": -38,
 "uni0438": -38,
 "uni043A": -38,
+"uni043C": -38,
 "uni043D": -38,
 "uni0446": -38,
 "uni0449": -38,
@@ -6884,7 +7100,12 @@
 "uni0442": -69
 },
 "uni0449": {
+"bracketright": 30,
+"parenright": 50,
 "quotedblright": -72
+},
+"uni0449.sc": {
+"parenright": 47
 },
 "uni044A": {
 "uni0447": -75
@@ -6932,6 +7153,7 @@
 "uni0436": -27,
 "uni0436.loclBGR": -27,
 "uni043B": -28,
+"uni0441": -12,
 "uni044F": -64,
 "uni0459": -26
 },
@@ -6940,12 +7162,14 @@
 },
 "uni0456": {
 "quotedblleft": -98,
+"quotedblright": -35,
 "quoteleft": -98,
 "uni0432": -38,
 "uni0433": -38,
 "uni0433.loclSRB": -38,
 "uni0438": -38,
 "uni043A": -38,
+"uni043C": -38,
 "uni043D": -38,
 "uni0446": -38,
 "uni0449": -38,
@@ -6954,17 +7178,22 @@
 "uni0491": -38
 },
 "uni0457": {
+"quotedblright": -35,
 "uni0432": 30,
 "uni0433": 30,
 "uni0433.loclSRB": 30,
 "uni0438": 30,
 "uni043A": 30,
+"uni043C": 30,
 "uni043D": 30,
 "uni0446": 30,
 "uni0449": 30,
 "uni044B": 30,
 "uni044E": 30,
 "uni0491": 30
+},
+"uni0457.sc": {
+"parenright": 19
 },
 "uni0458": {
 "quotedblleft": -57,
@@ -7005,7 +7234,9 @@
 "uni0438": -272,
 "uni043A": -272,
 "uni043B": -324,
+"uni043C": -272,
 "uni043D": -272,
+"uni0441": -318,
 "uni0443": -175,
 "uni0444": -58,
 "uni0446": -272,
@@ -7024,6 +7255,7 @@
 "uni0435": -71,
 "uni0437": -37,
 "uni043B": -144,
+"uni0441": -71,
 "uni044D": -37,
 "uni044F": -129,
 "uni0459": -144
@@ -7122,6 +7354,10 @@
 "v.sc": -94,
 "zerosuperior": 178
 },
+"uni1EA9": {
+"f": 10,
+"quotedblright": -68
+},
 "uni1EA9.sc": {
 "bracketright": 64,
 "c.sc": -21,
@@ -7145,7 +7381,7 @@
 "uni1EBF": {
 "bracketright": 26,
 "parenright": 50,
-"quotedblright": 18,
+"quotedblright": 17,
 "s": -20,
 "sacute": -20
 },
@@ -7160,7 +7396,7 @@
 "parenright": 102,
 "question": 46,
 "quotedblleft": 4,
-"quotedblright": 102,
+"quotedblright": 101,
 "s": -20,
 "sacute": -20,
 "sevensuperior": 72,
@@ -7198,7 +7434,7 @@
 "ordmasculine": 82,
 "parenright": 202,
 "question": 24,
-"quotedblright": 176,
+"quotedblright": 177,
 "s": -20,
 "sacute": -20,
 "sevensuperior": 112,
@@ -7252,8 +7488,10 @@
 "imacron": 22,
 "itilde": 22,
 "ordfeminine": 20,
+"quotedblright": -21,
 "uni01B4": 27,
 "uni01D0": 22,
+"uni1EF3": 27,
 "zerosuperior": 8
 },
 "uni1ED3.sc": {
@@ -7311,10 +7549,11 @@
 "ninesuperior": 4,
 "ordfeminine": 24,
 "parenright": 78,
-"quotedblright": 54,
+"quotedblright": 53,
 "twosuperior": 8,
 "uni01B4": 27,
 "uni01D0": 89,
+"uni1EF3": 27,
 "zerosuperior": 8
 },
 "uni1ED5.sc": {
@@ -7351,7 +7590,8 @@
 "uni1EF3": {
 "f": 59,
 "g": 24,
-"gbreve": 24
+"gbreve": 24,
+"quotedblright": -24
 },
 "uni1EF3.sc": {
 "a.sc": -151,
@@ -7377,6 +7617,7 @@
 "g": 24,
 "gbreve": 24,
 "parenright": 168,
+"quotedblright": -24,
 "semicolon": 22
 },
 "uni1F34": {
@@ -7721,6 +7962,9 @@
 "uni1EE1.sc": -92,
 "uni1EF3.sc": 50,
 "zerosuperior": 8
+},
+"x": {
+"quotedblright": -79
 },
 "x.sc": {
 "c.sc": -84,

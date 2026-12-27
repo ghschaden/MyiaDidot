@@ -225,3 +225,8 @@ Moved from CLAUDE.md (its ground rules apply).
   `drafts-review-Italic.pdf`, `smallcaps-review-Italic.pdf` (and
   `-BoldItalic`), listing the drafts not yet accepted. A style's own
   fontbakery allowances: `tests/data/fontbakery-allow-Italic.txt`.
+
+**Signs keep their lighter style's shape in the bolds** (`scripts/sign_shapes.py`, a finishing pass,
+2026-12-27): the bolds' widening made ellipses of discs and rings, and the Bold Italic's making
+leaned upright signs back 0.7 degrees. `UPRIGHT` and `EVEN` name the signs set right; a new round,
+square or upright sign goes into them.

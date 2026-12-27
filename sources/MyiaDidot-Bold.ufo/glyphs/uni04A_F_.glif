@@ -16,14 +16,14 @@
 			<point x="977" y="884" type="line"/>
 			<point x="977" y="829" type="line"/>
 			<point x="837" y="829" type="line"/>
-			<point x="605" y="206" type="line"/>
-			<point x="622" y="-556" type="line"/>
+			<point x="614" y="206" type="line"/>
+			<point x="614" y="-556" type="line"/>
 			<point x="829" y="-557" type="line"/>
 			<point x="829" y="-611" type="line"/>
 			<point x="220" y="-611" type="line"/>
 			<point x="220" y="-557" type="line"/>
-			<point x="361" y="-556" type="line"/>
-			<point x="365" y="119" type="line"/>
+			<point x="363" y="-556" type="line"/>
+			<point x="363" y="119" type="line"/>
 			<point x="79" y="829" type="line"/>
 		</contour>
 	</outline>
@@ -31,4 +31,17 @@
 	<anchor name="Grave" x="523" y="980"/>
 	<anchor name="Acute" x="523" y="980"/>
 	<anchor name="Top" x="523" y="1000"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>b40ac0c855da</string>
+				<key>why</key>
+				<string>the glyph audit, approved 2026-12-27 (glyph-mends-trial-2026-12-27.pdf): its stems straight</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

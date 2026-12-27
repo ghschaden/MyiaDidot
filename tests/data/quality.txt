@@ -107,8 +107,6 @@ u1DF0F stroke 1                  # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF11 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 366,500 6.3 degrees
 u1DF19 kink 1                    # candidate hook joins (2026-12-23): 900,160 2.5 degrees
 u1DF1B kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 100,48 4.3 degrees
-uni0183 extreme 1                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 694,1440 14 units past (the beak's curve (б.sc's))
-uni018C extreme 1                # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): 309,1343 14 units past (the beak's curve (б.sc's))
 uni018D stroke 1                 # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): lc 134 against 164 (0.82, lighter) (δ turned, as its base)
 uni0196 kink 2                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 294,166 3.7 degrees; 609,242 3.8 degrees
 uni0196 smooth 2                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 426,1303 2.5 degrees; 171,273 2.5 degrees
@@ -165,6 +163,8 @@ uni027B smooth 1                 # designed Retroflex hook family unification ap
 uni027D.sc kink 2                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 207,48 5.1 degrees; 588,-132 3.5 degrees
 uni027E base 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): reviewed 2026-11-04: ɾ a fishhook (r's stem and slab under f's hook, the stem above cut away; Italic stem made as heavy as r's), ᵳ from it: 54% of r kept (attach)
 uni027F base 1                   # candidate p11-ipa-extensions: 34% of p kept (attach)
+uni0281 base 1                   # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 6% of r.sc kept (flip)
+uni0281 stem 1                   # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: at 527 164 against r.sc's 176
 uni0285 base 1                   # candidate p11-ipa-extensions: 28% of uni0283 kept (attach)
 uni0288.sc kink 2                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-11-27: shown once the zero segment that hid it was mended (degenerate.py); for the glyph's own pass: 881,-132 3.5 degrees; 500,48 5.1 degrees
 uni028A kink 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 158,730 5.0 degrees
@@ -183,6 +183,7 @@ uni02AE kink 1                   # candidate p11-ipa-extensions: 446,560 3.2 deg
 uni02AF kink 1                   # candidate p11-ipa-extensions: 446,560 3.2 degrees
 uni02AF smooth 2                 # candidate p11-ipa-extensions: 1197,-414 2.1 degrees; 862,-210 2.3 degrees
 uni02B5 smooth 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 273
+uni02B6 step 3                   # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 297,1107 65 units aside; 53,686 64 units aside; 117,1107 64 units aside
 uni02B7 step 4                   # designed reviewed 2026-12-15 by the designer, fine as it is (serif overhangs; the Bold's fused tops parted the same day): 2026-10-27 step check added (checks.py step): a candidate to review: 397,1113 69 units aside; 719,1113 67 units aside; 833,1113 60 units aside; 91,1113 69 units aside
 uni02B8 step 2                   # designed reviewed 2026-12-15 by the designer, fine as it is (serif overhangs; the Bold's fused tops parted the same day): 2026-10-27 step check added (checks.py step): a candidate to review: 91,1113 69 units aside; 438,1113 63 units aside
 uni02E0 step 3                   # candidate 2026-12-26 the forms for phonetic text (ipa-forms-2026-12-26.pdf): two thin-crossing horns, no o; the superior's serifs as v's: 432,1113 66 units aside; 547,1113 60 units aside; 91,1113 69 u
@@ -209,6 +210,7 @@ uni0454 stroke 1                 # designed approved by the designer 2026-12-15 
 uni0454.sc stroke 1              # designed (as its base uni0454) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 222 against 196 (1.13, darker)
 uni0473.sc smooth 1              # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 293,377 2.0 degrees
 uni0497.sc smooth 2              # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 248,944 2.8 degrees; 1307,944 2.8 degrees
+uni049B.sc base 1                # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 57% of k.sc kept (tail)
 uni04B3.sc stroke 1              # designed (as its base x.sc) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 155 against 176 (0.88, lighter)
 uni04D8 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): uc 258 against 231 (1.11, darker)
 uni1D01 smooth 2                 # candidate Phase 11 Uralic small caps: 1273,775 2.0 degrees; 1125,549 2.2 degrees
@@ -265,6 +267,7 @@ uni20BF step 5                   # designed reviewed 2026-12-15 by the designer,
 uni2135 stroke 1                 # accepted 2026-10-25 upright italic aleph and retained smaller alternate; optical weight approved in height proof; lc 303 against 182 (1.66)
 uni2135.sc stroke 1              # accepted 2026-10-25 upright italic aleph and retained smaller alternate; optical weight approved in height proof; sc 279 against 196 (1.42)
 uni2136 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): lc 80 against 164 (0.49, lighter)
+uni2205 base 1                   # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 3% of zero kept (slash)
 uni2C65.sc step 2                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-27 step check added (checks.py step): a candidate to review: 330,44 50 units aside; 202,-43 50 units aside
 uni2C6B kink 1                   # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s
 uni2C6C kink 1                   # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ Ⱬ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): kinks and stem offsets where the tail meets the letter (as Ң қ's), or the base's own (slant, s

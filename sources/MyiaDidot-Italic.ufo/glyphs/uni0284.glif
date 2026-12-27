@@ -18,9 +18,9 @@
 			<point x="-185" y="-428"/>
 			<point x="-160" y="-428" type="curve" smooth="yes"/>
 			<point x="-11" y="-428"/>
-			<point x="25" y="-253"/>
+			<point x="27" y="-255"/>
 			<point x="54" y="-120" type="curve" smooth="yes"/>
-			<point x="59" y="-90"/>
+			<point x="60" y="-90"/>
 			<point x="65" y="-63"/>
 			<point x="71" y="-41" type="curve" smooth="yes"/>
 			<point x="197" y="414" type="line"/>
@@ -28,37 +28,37 @@
 			<point x="35" y="470" type="line"/>
 			<point x="213" y="470" type="line"/>
 			<point x="234" y="550" type="line"/>
-			<point x="397" y="1150" type="line" smooth="yes"/>
-			<point x="421" y="1238"/>
-			<point x="540" y="1309"/>
-			<point x="663" y="1309" type="curve" smooth="yes"/>
-			<point x="771" y="1309"/>
-			<point x="845" y="1254"/>
-			<point x="845" y="1181" type="curve" smooth="yes"/>
-			<point x="845" y="1171"/>
-			<point x="844" y="1161"/>
-			<point x="841" y="1150" type="curve" smooth="yes"/>
-			<point x="834" y="1124"/>
-			<point x="819" y="1099"/>
-			<point x="797" y="1077" type="curve" smooth="yes"/>
-			<point x="775" y="1055"/>
-			<point x="744" y="1038"/>
-			<point x="714" y="1038" type="curve" smooth="yes"/>
-			<point x="674" y="1038"/>
-			<point x="648" y="1065"/>
-			<point x="648" y="1102" type="curve" smooth="yes"/>
-			<point x="648" y="1109"/>
-			<point x="649" y="1117"/>
-			<point x="651" y="1125" type="curve" smooth="yes"/>
-			<point x="658" y="1153"/>
-			<point x="678" y="1177"/>
-			<point x="702" y="1193" type="curve"/>
-			<point x="699" y="1228"/>
-			<point x="678" y="1251"/>
-			<point x="647" y="1251" type="curve" smooth="yes"/>
-			<point x="604" y="1251"/>
-			<point x="557" y="1206"/>
-			<point x="541" y="1150" type="curve" smooth="yes"/>
+			<point x="452" y="1353" type="line" smooth="yes"/>
+			<point x="476" y="1441"/>
+			<point x="595" y="1512"/>
+			<point x="718" y="1512" type="curve" smooth="yes"/>
+			<point x="826" y="1512"/>
+			<point x="900" y="1457"/>
+			<point x="900" y="1384" type="curve" smooth="yes"/>
+			<point x="900" y="1374"/>
+			<point x="899" y="1364"/>
+			<point x="896" y="1353" type="curve" smooth="yes"/>
+			<point x="889" y="1327"/>
+			<point x="874" y="1302"/>
+			<point x="852" y="1280" type="curve" smooth="yes"/>
+			<point x="830" y="1258"/>
+			<point x="799" y="1241"/>
+			<point x="769" y="1241" type="curve" smooth="yes"/>
+			<point x="729" y="1241"/>
+			<point x="703" y="1268"/>
+			<point x="703" y="1305" type="curve" smooth="yes"/>
+			<point x="703" y="1312"/>
+			<point x="704" y="1320"/>
+			<point x="706" y="1328" type="curve" smooth="yes"/>
+			<point x="713" y="1356"/>
+			<point x="733" y="1380"/>
+			<point x="757" y="1396" type="curve"/>
+			<point x="754" y="1431"/>
+			<point x="733" y="1454"/>
+			<point x="702" y="1454" type="curve" smooth="yes"/>
+			<point x="659" y="1454"/>
+			<point x="611" y="1408"/>
+			<point x="596" y="1353" type="curve" smooth="yes"/>
 			<point x="392" y="600" type="line"/>
 			<point x="392" y="598"/>
 			<point x="392" y="595"/>
@@ -68,7 +68,7 @@
 			<point x="519" y="414" type="line"/>
 			<point x="341" y="414" type="line"/>
 			<point x="201" y="-89" type="line" smooth="yes"/>
-			<point x="155" y="-253"/>
+			<point x="155" y="-254"/>
 			<point x="15" y="-481"/>
 			<point x="-172" y="-481" type="curve" smooth="yes"/>
 			<point x="-288" y="-481"/>
@@ -86,16 +86,25 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-26</string>
+				<string>2026-12-27</string>
 				<key>glyph</key>
-				<string>7cebbf72ec94</string>
+				<string>c608189dc022</string>
 				<key>review</key>
-				<string>proofs/2026-12/italic-hairlines-built-2026-12-26.pdf</string>
+				<string>proofs/2026-12/glyph-mends-trial-2026-12-27.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>610a80d8d8de</string>
+				<key>why</key>
+				<string>the glyph audit, approved 2026-12-27 (glyph-mends-trial-2026-12-27.pdf): its hook as high as ɓ's</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
-			<string>derived</string>
+			<string>drawn</string>
 		</dict>
 	</lib>
 </glyph>

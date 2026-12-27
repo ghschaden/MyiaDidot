@@ -9,3 +9,6 @@ angular 3, open 4 and curled ball-terminal 9 are retained.
 They are fixed design inputs for `scripts/oldstyle_figures.py`:
 `space_figures.py` retains this reviewed fit when rebuilding the Regular
 figure family, and Bold inherits it through the normal generator.
+
+The 4 has a foot serif, as the lining 4 and the Italic's, since 2026-12-27 (chosen
+by the designer on `proofs/2026-12/forms-to-choose-2026-12-27.pdf`).

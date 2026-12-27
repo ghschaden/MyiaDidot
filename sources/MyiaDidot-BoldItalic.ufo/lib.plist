@@ -12,6 +12,30 @@
 			<string>none</string>
 			<key>Beta quoteright</key>
 			<string>none</string>
+			<key>C guillemotright</key>
+			<string>none</string>
+			<key>C guilsinglright</key>
+			<string>none</string>
+			<key>Cacute guillemotright</key>
+			<string>none</string>
+			<key>Cacute guilsinglright</key>
+			<string>none</string>
+			<key>Ccaron guillemotright</key>
+			<string>none</string>
+			<key>Ccaron guilsinglright</key>
+			<string>none</string>
+			<key>Ccedilla guillemotright</key>
+			<string>none</string>
+			<key>Ccedilla guilsinglright</key>
+			<string>none</string>
+			<key>Ccircumflex guillemotright</key>
+			<string>none</string>
+			<key>Ccircumflex guilsinglright</key>
+			<string>none</string>
+			<key>Cdotaccent guillemotright</key>
+			<string>none</string>
+			<key>Cdotaccent guilsinglright</key>
+			<string>none</string>
 			<key>D quotedblright</key>
 			<string>none</string>
 			<key>D quoteright</key>
@@ -99,6 +123,14 @@
 			<key>Eogonek public.kern2.U</key>
 			<string>none</string>
 			<key>Eogonek public.kern2.y</key>
+			<string>none</string>
+			<key>Eta quotedblright</key>
+			<string>none</string>
+			<key>Eta quoteright</key>
+			<string>none</string>
+			<key>Etatonos quotedblright</key>
+			<string>none</string>
+			<key>Etatonos quoteright</key>
 			<string>none</string>
 			<key>G public.kern2.y</key>
 			<string>none</string>
@@ -209,6 +241,14 @@
 			<key>Gdotaccent uni1E5D</key>
 			<string>none</string>
 			<key>Gdotaccent uni1E5F</key>
+			<string>none</string>
+			<key>H quotedblright</key>
+			<string>none</string>
+			<key>H quoteright</key>
+			<string>none</string>
+			<key>Hcircumflex quotedblright</key>
+			<string>none</string>
+			<key>Hcircumflex quoteright</key>
 			<string>none</string>
 			<key>I Z</key>
 			<string>none</string>
@@ -474,13 +514,23 @@
 			<string>none</string>
 			<key>Otilde quoteright</key>
 			<string>none</string>
+			<key>P guillemotright</key>
+			<string>none</string>
+			<key>P guilsinglright</key>
+			<string>none</string>
 			<key>P quotedblright</key>
 			<string>none</string>
 			<key>P quoteright</key>
 			<string>none</string>
+			<key>Phi parenright</key>
+			<string>none</string>
 			<key>Pi quotedblright</key>
 			<string>none</string>
 			<key>Pi quoteright</key>
+			<string>none</string>
+			<key>Psi bracketright</key>
+			<string>none</string>
+			<key>Psi parenright</key>
 			<string>none</string>
 			<key>Psi quotedblright</key>
 			<string>none</string>
@@ -656,6 +706,10 @@
 			<string>none</string>
 			<key>Rcommaaccent uni1EC7</key>
 			<string>none</string>
+			<key>Rho guillemotright</key>
+			<string>none</string>
+			<key>Rho guilsinglright</key>
+			<string>none</string>
 			<key>Rho quotedblright</key>
 			<string>none</string>
 			<key>Rho quoteright</key>
@@ -663,6 +717,8 @@
 			<key>Theta guillemotright</key>
 			<string>none</string>
 			<key>Theta guilsinglright</key>
+			<string>none</string>
+			<key>Theta parenright</key>
 			<string>none</string>
 			<key>V guillemotright</key>
 			<string>none</string>
@@ -760,25 +816,49 @@
 			<string>none</string>
 			<key>Zeta quoteright</key>
 			<string>none</string>
+			<key>a quotedblright</key>
+			<string>none</string>
+			<key>a quoteright</key>
+			<string>none</string>
 			<key>a uni1E1F</key>
 			<string>none</string>
 			<key>aacute f</key>
+			<string>none</string>
+			<key>aacute quotedblright</key>
+			<string>none</string>
+			<key>aacute quoteright</key>
 			<string>none</string>
 			<key>aacute uni1E1F</key>
 			<string>none</string>
 			<key>abreve f</key>
 			<string>none</string>
+			<key>abreve quotedblright</key>
+			<string>none</string>
+			<key>abreve quoteright</key>
+			<string>none</string>
 			<key>abreve uni1E1F</key>
 			<string>none</string>
 			<key>acircumflex f</key>
+			<string>none</string>
+			<key>acircumflex quotedblright</key>
+			<string>none</string>
+			<key>acircumflex quoteright</key>
 			<string>none</string>
 			<key>acircumflex uni1E1F</key>
 			<string>none</string>
 			<key>adieresis f</key>
 			<string>none</string>
+			<key>adieresis quotedblright</key>
+			<string>none</string>
+			<key>adieresis quoteright</key>
+			<string>none</string>
 			<key>adieresis uni1E1F</key>
 			<string>none</string>
 			<key>agrave f</key>
+			<string>none</string>
+			<key>agrave quotedblright</key>
+			<string>none</string>
+			<key>agrave quoteright</key>
 			<string>none</string>
 			<key>agrave uni1E1F</key>
 			<string>none</string>
@@ -792,27 +872,93 @@
 			<string>none</string>
 			<key>amacron f</key>
 			<string>none</string>
+			<key>amacron quotedblright</key>
+			<string>none</string>
+			<key>amacron quoteright</key>
+			<string>none</string>
 			<key>amacron uni1E1F</key>
 			<string>none</string>
 			<key>aogonek f</key>
+			<string>none</string>
+			<key>aogonek quotedblright</key>
+			<string>none</string>
+			<key>aogonek quoteright</key>
 			<string>none</string>
 			<key>aogonek uni1E1F</key>
 			<string>none</string>
 			<key>aring f</key>
 			<string>none</string>
+			<key>aring quotedblright</key>
+			<string>none</string>
+			<key>aring quoteright</key>
+			<string>none</string>
 			<key>aring uni1E1F</key>
 			<string>none</string>
 			<key>aringacute f</key>
 			<string>none</string>
+			<key>aringacute quotedblright</key>
+			<string>none</string>
+			<key>aringacute quoteright</key>
+			<string>none</string>
 			<key>aringacute uni1E1F</key>
 			<string>none</string>
 			<key>atilde f</key>
+			<string>none</string>
+			<key>atilde quotedblright</key>
+			<string>none</string>
+			<key>atilde quoteright</key>
 			<string>none</string>
 			<key>atilde uni1E1F</key>
 			<string>none</string>
 			<key>beta guillemotright</key>
 			<string>none</string>
 			<key>beta guilsinglright</key>
+			<string>none</string>
+			<key>bracketleft chi</key>
+			<string>none</string>
+			<key>bracketleft rho</key>
+			<string>none</string>
+			<key>bracketleft theta</key>
+			<string>none</string>
+			<key>bracketleft uni0404</key>
+			<string>none</string>
+			<key>bracketleft uni0409</key>
+			<string>none</string>
+			<key>bracketleft uni041B</key>
+			<string>none</string>
+			<key>bracketleft uni042A</key>
+			<string>none</string>
+			<key>bracketleft uni0434</key>
+			<string>none</string>
+			<key>bracketleft uni0447</key>
+			<string>none</string>
+			<key>bracketleft uni1FE4</key>
+			<string>none</string>
+			<key>bracketleft uni1FE5</key>
+			<string>none</string>
+			<key>c quotedblright</key>
+			<string>none</string>
+			<key>c quoteright</key>
+			<string>none</string>
+			<key>cacute quotedblright</key>
+			<string>none</string>
+			<key>cacute quoteright</key>
+			<string>none</string>
+			<key>ccaron quotedblright</key>
+			<string>none</string>
+			<key>ccaron quoteright</key>
+			<string>none</string>
+			<key>ccedilla quotedblright</key>
+			<string>none</string>
+			<key>ccedilla quoteright</key>
+			<string>none</string>
+			<key>ccircumflex quotedblright</key>
+			<string>none</string>
+			<key>ccircumflex quoteright</key>
+			<string>none</string>
+			<key>cdotaccent quotedblright</key>
+			<string>none</string>
+			<key>cdotaccent quoteright</key>
 			<string>none</string>
 			<key>chi quotedblright</key>
 			<string>none</string>
@@ -861,6 +1007,46 @@
 			<key>dcaron uni1E2B</key>
 			<string>none</string>
 			<key>dcaron uni1E96</key>
+			<string>none</string>
+			<key>e quotedblright</key>
+			<string>none</string>
+			<key>e quoteright</key>
+			<string>none</string>
+			<key>eacute quotedblright</key>
+			<string>none</string>
+			<key>eacute quoteright</key>
+			<string>none</string>
+			<key>ebreve quotedblright</key>
+			<string>none</string>
+			<key>ebreve quoteright</key>
+			<string>none</string>
+			<key>ecaron quotedblright</key>
+			<string>none</string>
+			<key>ecaron quoteright</key>
+			<string>none</string>
+			<key>ecircumflex quotedblright</key>
+			<string>none</string>
+			<key>ecircumflex quoteright</key>
+			<string>none</string>
+			<key>edieresis quotedblright</key>
+			<string>none</string>
+			<key>edieresis quoteright</key>
+			<string>none</string>
+			<key>edotaccent quotedblright</key>
+			<string>none</string>
+			<key>edotaccent quoteright</key>
+			<string>none</string>
+			<key>egrave quotedblright</key>
+			<string>none</string>
+			<key>egrave quoteright</key>
+			<string>none</string>
+			<key>emacron quotedblright</key>
+			<string>none</string>
+			<key>emacron quoteright</key>
+			<string>none</string>
+			<key>eogonek quotedblright</key>
+			<string>none</string>
+			<key>eogonek quoteright</key>
 			<string>none</string>
 			<key>f public.kern2.quoteright</key>
 			<string>none</string>
@@ -1360,11 +1546,51 @@
 			<string>none</string>
 			<key>gdotaccent uni1EB7</key>
 			<string>none</string>
+			<key>guillemotleft C</key>
+			<string>none</string>
+			<key>guillemotleft Cacute</key>
+			<string>none</string>
+			<key>guillemotleft Ccaron</key>
+			<string>none</string>
+			<key>guillemotleft Ccedilla</key>
+			<string>none</string>
+			<key>guillemotleft Ccircumflex</key>
+			<string>none</string>
+			<key>guillemotleft Cdotaccent</key>
+			<string>none</string>
+			<key>guillemotleft Chi</key>
+			<string>none</string>
+			<key>guillemotleft O</key>
+			<string>none</string>
+			<key>guillemotleft Oacute</key>
+			<string>none</string>
+			<key>guillemotleft Obreve</key>
+			<string>none</string>
+			<key>guillemotleft Ocircumflex</key>
+			<string>none</string>
+			<key>guillemotleft Odieresis</key>
+			<string>none</string>
+			<key>guillemotleft Ograve</key>
+			<string>none</string>
+			<key>guillemotleft Ohungarumlaut</key>
+			<string>none</string>
+			<key>guillemotleft Omacron</key>
+			<string>none</string>
+			<key>guillemotleft Omicron</key>
+			<string>none</string>
+			<key>guillemotleft Omicrontonos</key>
+			<string>none</string>
+			<key>guillemotleft Oogonek</key>
+			<string>none</string>
+			<key>guillemotleft Otilde</key>
+			<string>none</string>
 			<key>guillemotleft V</key>
 			<string>none</string>
 			<key>guillemotleft W</key>
 			<string>none</string>
 			<key>guillemotleft Wcircumflex</key>
+			<string>none</string>
+			<key>guillemotleft X</key>
 			<string>none</string>
 			<key>guillemotleft Y</key>
 			<string>none</string>
@@ -1390,9 +1616,29 @@
 			<string>none</string>
 			<key>guillemotleft tau</key>
 			<string>none</string>
+			<key>guillemotleft uni01A0</key>
+			<string>none</string>
 			<key>guillemotleft uni01B3</key>
 			<string>none</string>
+			<key>guillemotleft uni01D1</key>
+			<string>none</string>
+			<key>guillemotleft uni01EC</key>
+			<string>none</string>
+			<key>guillemotleft uni020C</key>
+			<string>none</string>
+			<key>guillemotleft uni020E</key>
+			<string>none</string>
+			<key>guillemotleft uni022A</key>
+			<string>none</string>
+			<key>guillemotleft uni022C</key>
+			<string>none</string>
+			<key>guillemotleft uni022E</key>
+			<string>none</string>
+			<key>guillemotleft uni0230</key>
+			<string>none</string>
 			<key>guillemotleft uni0232</key>
+			<string>none</string>
+			<key>guillemotleft uni0233</key>
 			<string>none</string>
 			<key>guillemotleft uni0409</key>
 			<string>none</string>
@@ -1400,11 +1646,19 @@
 			<string>none</string>
 			<key>guillemotleft uni041B</key>
 			<string>none</string>
+			<key>guillemotleft uni041E</key>
+			<string>none</string>
+			<key>guillemotleft uni0421</key>
+			<string>none</string>
 			<key>guillemotleft uni0423</key>
+			<string>none</string>
+			<key>guillemotleft uni0425</key>
 			<string>none</string>
 			<key>guillemotleft uni0427</key>
 			<string>none</string>
 			<key>guillemotleft uni042D</key>
+			<string>none</string>
+			<key>guillemotleft uni0443</key>
 			<string>none</string>
 			<key>guillemotleft uni0452</key>
 			<string>none</string>
@@ -1412,9 +1666,23 @@
 			<string>none</string>
 			<key>guillemotleft uni045B</key>
 			<string>none</string>
+			<key>guillemotleft uni045E</key>
+			<string>none</string>
 			<key>guillemotleft uni04AE</key>
 			<string>none</string>
 			<key>guillemotleft uni04EE</key>
+			<string>none</string>
+			<key>guillemotleft uni04EF</key>
+			<string>none</string>
+			<key>guillemotleft uni1E08</key>
+			<string>none</string>
+			<key>guillemotleft uni1E4C</key>
+			<string>none</string>
+			<key>guillemotleft uni1E4E</key>
+			<string>none</string>
+			<key>guillemotleft uni1E50</key>
+			<string>none</string>
+			<key>guillemotleft uni1E52</key>
 			<string>none</string>
 			<key>guillemotleft uni1E7C</key>
 			<string>none</string>
@@ -1430,7 +1698,13 @@
 			<string>none</string>
 			<key>guillemotleft uni1E88</key>
 			<string>none</string>
+			<key>guillemotleft uni1E8A</key>
+			<string>none</string>
+			<key>guillemotleft uni1E8C</key>
+			<string>none</string>
 			<key>guillemotleft uni1E8E</key>
+			<string>none</string>
+			<key>guillemotleft uni1E8F</key>
 			<string>none</string>
 			<key>guillemotleft uni1E90</key>
 			<string>none</string>
@@ -1438,25 +1712,121 @@
 			<string>none</string>
 			<key>guillemotleft uni1E94</key>
 			<string>none</string>
+			<key>guillemotleft uni1E99</key>
+			<string>none</string>
+			<key>guillemotleft uni1ECC</key>
+			<string>none</string>
+			<key>guillemotleft uni1ECE</key>
+			<string>none</string>
+			<key>guillemotleft uni1ED0</key>
+			<string>none</string>
+			<key>guillemotleft uni1ED2</key>
+			<string>none</string>
+			<key>guillemotleft uni1ED4</key>
+			<string>none</string>
+			<key>guillemotleft uni1ED6</key>
+			<string>none</string>
+			<key>guillemotleft uni1ED8</key>
+			<string>none</string>
+			<key>guillemotleft uni1EDA</key>
+			<string>none</string>
+			<key>guillemotleft uni1EDC</key>
+			<string>none</string>
+			<key>guillemotleft uni1EDE</key>
+			<string>none</string>
+			<key>guillemotleft uni1EE0</key>
+			<string>none</string>
+			<key>guillemotleft uni1EE2</key>
+			<string>none</string>
 			<key>guillemotleft uni1EF2</key>
+			<string>none</string>
+			<key>guillemotleft uni1EF3</key>
 			<string>none</string>
 			<key>guillemotleft uni1EF4</key>
 			<string>none</string>
+			<key>guillemotleft uni1EF5</key>
+			<string>none</string>
 			<key>guillemotleft uni1EF6</key>
 			<string>none</string>
+			<key>guillemotleft uni1EF7</key>
+			<string>none</string>
 			<key>guillemotleft uni1EF8</key>
+			<string>none</string>
+			<key>guillemotleft uni1EF9</key>
+			<string>none</string>
+			<key>guillemotleft uni1F48</key>
+			<string>none</string>
+			<key>guillemotleft uni1F49</key>
+			<string>none</string>
+			<key>guillemotleft uni1F4A</key>
+			<string>none</string>
+			<key>guillemotleft uni1F4B</key>
+			<string>none</string>
+			<key>guillemotleft uni1F4C</key>
+			<string>none</string>
+			<key>guillemotleft uni1F4D</key>
+			<string>none</string>
+			<key>guillemotleft uni1FF8</key>
 			<string>none</string>
 			<key>guillemotleft uni2C72</key>
 			<string>none</string>
 			<key>guillemotleft uniA78D</key>
 			<string>none</string>
+			<key>guillemotleft y</key>
+			<string>none</string>
+			<key>guillemotleft yacute</key>
+			<string>none</string>
+			<key>guillemotleft ycircumflex</key>
+			<string>none</string>
+			<key>guillemotleft ydieresis</key>
+			<string>none</string>
 			<key>guillemotleft zeta</key>
+			<string>none</string>
+			<key>guilsinglleft C</key>
+			<string>none</string>
+			<key>guilsinglleft Cacute</key>
+			<string>none</string>
+			<key>guilsinglleft Ccaron</key>
+			<string>none</string>
+			<key>guilsinglleft Ccedilla</key>
+			<string>none</string>
+			<key>guilsinglleft Ccircumflex</key>
+			<string>none</string>
+			<key>guilsinglleft Cdotaccent</key>
+			<string>none</string>
+			<key>guilsinglleft Chi</key>
+			<string>none</string>
+			<key>guilsinglleft O</key>
+			<string>none</string>
+			<key>guilsinglleft Oacute</key>
+			<string>none</string>
+			<key>guilsinglleft Obreve</key>
+			<string>none</string>
+			<key>guilsinglleft Ocircumflex</key>
+			<string>none</string>
+			<key>guilsinglleft Odieresis</key>
+			<string>none</string>
+			<key>guilsinglleft Ograve</key>
+			<string>none</string>
+			<key>guilsinglleft Ohungarumlaut</key>
+			<string>none</string>
+			<key>guilsinglleft Omacron</key>
+			<string>none</string>
+			<key>guilsinglleft Omicron</key>
+			<string>none</string>
+			<key>guilsinglleft Omicrontonos</key>
+			<string>none</string>
+			<key>guilsinglleft Oogonek</key>
+			<string>none</string>
+			<key>guilsinglleft Otilde</key>
 			<string>none</string>
 			<key>guilsinglleft V</key>
 			<string>none</string>
 			<key>guilsinglleft W</key>
 			<string>none</string>
 			<key>guilsinglleft Wcircumflex</key>
+			<string>none</string>
+			<key>guilsinglleft X</key>
 			<string>none</string>
 			<key>guilsinglleft Y</key>
 			<string>none</string>
@@ -1482,9 +1852,29 @@
 			<string>none</string>
 			<key>guilsinglleft tau</key>
 			<string>none</string>
+			<key>guilsinglleft uni01A0</key>
+			<string>none</string>
 			<key>guilsinglleft uni01B3</key>
 			<string>none</string>
+			<key>guilsinglleft uni01D1</key>
+			<string>none</string>
+			<key>guilsinglleft uni01EC</key>
+			<string>none</string>
+			<key>guilsinglleft uni020C</key>
+			<string>none</string>
+			<key>guilsinglleft uni020E</key>
+			<string>none</string>
+			<key>guilsinglleft uni022A</key>
+			<string>none</string>
+			<key>guilsinglleft uni022C</key>
+			<string>none</string>
+			<key>guilsinglleft uni022E</key>
+			<string>none</string>
+			<key>guilsinglleft uni0230</key>
+			<string>none</string>
 			<key>guilsinglleft uni0232</key>
+			<string>none</string>
+			<key>guilsinglleft uni0233</key>
 			<string>none</string>
 			<key>guilsinglleft uni0409</key>
 			<string>none</string>
@@ -1492,11 +1882,19 @@
 			<string>none</string>
 			<key>guilsinglleft uni041B</key>
 			<string>none</string>
+			<key>guilsinglleft uni041E</key>
+			<string>none</string>
+			<key>guilsinglleft uni0421</key>
+			<string>none</string>
 			<key>guilsinglleft uni0423</key>
+			<string>none</string>
+			<key>guilsinglleft uni0425</key>
 			<string>none</string>
 			<key>guilsinglleft uni0427</key>
 			<string>none</string>
 			<key>guilsinglleft uni042D</key>
+			<string>none</string>
+			<key>guilsinglleft uni0443</key>
 			<string>none</string>
 			<key>guilsinglleft uni0452</key>
 			<string>none</string>
@@ -1504,9 +1902,23 @@
 			<string>none</string>
 			<key>guilsinglleft uni045B</key>
 			<string>none</string>
+			<key>guilsinglleft uni045E</key>
+			<string>none</string>
 			<key>guilsinglleft uni04AE</key>
 			<string>none</string>
 			<key>guilsinglleft uni04EE</key>
+			<string>none</string>
+			<key>guilsinglleft uni04EF</key>
+			<string>none</string>
+			<key>guilsinglleft uni1E08</key>
+			<string>none</string>
+			<key>guilsinglleft uni1E4C</key>
+			<string>none</string>
+			<key>guilsinglleft uni1E4E</key>
+			<string>none</string>
+			<key>guilsinglleft uni1E50</key>
+			<string>none</string>
+			<key>guilsinglleft uni1E52</key>
 			<string>none</string>
 			<key>guilsinglleft uni1E7C</key>
 			<string>none</string>
@@ -1522,7 +1934,13 @@
 			<string>none</string>
 			<key>guilsinglleft uni1E88</key>
 			<string>none</string>
+			<key>guilsinglleft uni1E8A</key>
+			<string>none</string>
+			<key>guilsinglleft uni1E8C</key>
+			<string>none</string>
 			<key>guilsinglleft uni1E8E</key>
+			<string>none</string>
+			<key>guilsinglleft uni1E8F</key>
 			<string>none</string>
 			<key>guilsinglleft uni1E90</key>
 			<string>none</string>
@@ -1530,17 +1948,73 @@
 			<string>none</string>
 			<key>guilsinglleft uni1E94</key>
 			<string>none</string>
+			<key>guilsinglleft uni1E99</key>
+			<string>none</string>
+			<key>guilsinglleft uni1ECC</key>
+			<string>none</string>
+			<key>guilsinglleft uni1ECE</key>
+			<string>none</string>
+			<key>guilsinglleft uni1ED0</key>
+			<string>none</string>
+			<key>guilsinglleft uni1ED2</key>
+			<string>none</string>
+			<key>guilsinglleft uni1ED4</key>
+			<string>none</string>
+			<key>guilsinglleft uni1ED6</key>
+			<string>none</string>
+			<key>guilsinglleft uni1ED8</key>
+			<string>none</string>
+			<key>guilsinglleft uni1EDA</key>
+			<string>none</string>
+			<key>guilsinglleft uni1EDC</key>
+			<string>none</string>
+			<key>guilsinglleft uni1EDE</key>
+			<string>none</string>
+			<key>guilsinglleft uni1EE0</key>
+			<string>none</string>
+			<key>guilsinglleft uni1EE2</key>
+			<string>none</string>
 			<key>guilsinglleft uni1EF2</key>
+			<string>none</string>
+			<key>guilsinglleft uni1EF3</key>
 			<string>none</string>
 			<key>guilsinglleft uni1EF4</key>
 			<string>none</string>
+			<key>guilsinglleft uni1EF5</key>
+			<string>none</string>
 			<key>guilsinglleft uni1EF6</key>
 			<string>none</string>
+			<key>guilsinglleft uni1EF7</key>
+			<string>none</string>
 			<key>guilsinglleft uni1EF8</key>
+			<string>none</string>
+			<key>guilsinglleft uni1EF9</key>
+			<string>none</string>
+			<key>guilsinglleft uni1F48</key>
+			<string>none</string>
+			<key>guilsinglleft uni1F49</key>
+			<string>none</string>
+			<key>guilsinglleft uni1F4A</key>
+			<string>none</string>
+			<key>guilsinglleft uni1F4B</key>
+			<string>none</string>
+			<key>guilsinglleft uni1F4C</key>
+			<string>none</string>
+			<key>guilsinglleft uni1F4D</key>
+			<string>none</string>
+			<key>guilsinglleft uni1FF8</key>
 			<string>none</string>
 			<key>guilsinglleft uni2C72</key>
 			<string>none</string>
 			<key>guilsinglleft uniA78D</key>
+			<string>none</string>
+			<key>guilsinglleft y</key>
+			<string>none</string>
+			<key>guilsinglleft yacute</key>
+			<string>none</string>
+			<key>guilsinglleft ycircumflex</key>
+			<string>none</string>
+			<key>guilsinglleft ydieresis</key>
 			<string>none</string>
 			<key>guilsinglleft zeta</key>
 			<string>none</string>
@@ -1549,6 +2023,10 @@
 			<key>i public.kern2.v</key>
 			<string>none</string>
 			<key>i q</key>
+			<string>none</string>
+			<key>i quotedblright</key>
+			<string>none</string>
+			<key>i quoteright</key>
 			<string>none</string>
 			<key>i uni1E1F</key>
 			<string>none</string>
@@ -1560,6 +2038,10 @@
 			<string>none</string>
 			<key>iacute q</key>
 			<string>none</string>
+			<key>iacute quotedblright</key>
+			<string>none</string>
+			<key>iacute quoteright</key>
+			<string>none</string>
 			<key>iacute uni1E1F</key>
 			<string>none</string>
 			<key>ibreve f</key>
@@ -1569,6 +2051,10 @@
 			<key>ibreve public.kern2.v</key>
 			<string>none</string>
 			<key>ibreve q</key>
+			<string>none</string>
+			<key>ibreve quotedblright</key>
+			<string>none</string>
+			<key>ibreve quoteright</key>
 			<string>none</string>
 			<key>ibreve uni1E1F</key>
 			<string>none</string>
@@ -1580,6 +2066,10 @@
 			<string>none</string>
 			<key>icircumflex q</key>
 			<string>none</string>
+			<key>icircumflex quotedblright</key>
+			<string>none</string>
+			<key>icircumflex quoteright</key>
+			<string>none</string>
 			<key>icircumflex uni1E1F</key>
 			<string>none</string>
 			<key>idieresis f</key>
@@ -1589,6 +2079,10 @@
 			<key>idieresis public.kern2.v</key>
 			<string>none</string>
 			<key>idieresis q</key>
+			<string>none</string>
+			<key>idieresis quotedblright</key>
+			<string>none</string>
+			<key>idieresis quoteright</key>
 			<string>none</string>
 			<key>idieresis uni1E1F</key>
 			<string>none</string>
@@ -1600,6 +2094,10 @@
 			<string>none</string>
 			<key>igrave q</key>
 			<string>none</string>
+			<key>igrave quotedblright</key>
+			<string>none</string>
+			<key>igrave quoteright</key>
+			<string>none</string>
 			<key>igrave uni1E1F</key>
 			<string>none</string>
 			<key>imacron f</key>
@@ -1609,6 +2107,10 @@
 			<key>imacron public.kern2.v</key>
 			<string>none</string>
 			<key>imacron q</key>
+			<string>none</string>
+			<key>imacron quotedblright</key>
+			<string>none</string>
+			<key>imacron quoteright</key>
 			<string>none</string>
 			<key>imacron uni1E1F</key>
 			<string>none</string>
@@ -1620,6 +2122,10 @@
 			<string>none</string>
 			<key>iogonek q</key>
 			<string>none</string>
+			<key>iogonek quotedblright</key>
+			<string>none</string>
+			<key>iogonek quoteright</key>
+			<string>none</string>
 			<key>iogonek uni1E1F</key>
 			<string>none</string>
 			<key>itilde f</key>
@@ -1629,6 +2135,10 @@
 			<key>itilde public.kern2.v</key>
 			<string>none</string>
 			<key>itilde q</key>
+			<string>none</string>
+			<key>itilde quotedblright</key>
+			<string>none</string>
+			<key>itilde quoteright</key>
 			<string>none</string>
 			<key>itilde uni1E1F</key>
 			<string>none</string>
@@ -1822,9 +2332,47 @@
 			<string>none</string>
 			<key>lcommaaccent uni1E96</key>
 			<string>none</string>
+			<key>m quotedblright</key>
+			<string>none</string>
+			<key>m quoteright</key>
+			<string>none</string>
+			<key>mugreek parenright</key>
+			<string>none</string>
 			<key>mugreek quotedblright</key>
 			<string>none</string>
 			<key>mugreek quoteright</key>
+			<string>none</string>
+			<key>o quotedblright</key>
+			<string>none</string>
+			<key>o quoteright</key>
+			<string>none</string>
+			<key>oacute quotedblright</key>
+			<string>none</string>
+			<key>oacute quoteright</key>
+			<string>none</string>
+			<key>obreve quotedblright</key>
+			<string>none</string>
+			<key>obreve quoteright</key>
+			<string>none</string>
+			<key>ocircumflex quotedblright</key>
+			<string>none</string>
+			<key>ocircumflex quoteright</key>
+			<string>none</string>
+			<key>odieresis quotedblright</key>
+			<string>none</string>
+			<key>odieresis quoteright</key>
+			<string>none</string>
+			<key>ograve quotedblright</key>
+			<string>none</string>
+			<key>ograve quoteright</key>
+			<string>none</string>
+			<key>ohungarumlaut quotedblright</key>
+			<string>none</string>
+			<key>ohungarumlaut quoteright</key>
+			<string>none</string>
+			<key>omacron quotedblright</key>
+			<string>none</string>
+			<key>omacron quoteright</key>
 			<string>none</string>
 			<key>omega guillemotright</key>
 			<string>none</string>
@@ -1833,6 +2381,70 @@
 			<key>omegatonos guillemotright</key>
 			<string>none</string>
 			<key>omegatonos guilsinglright</key>
+			<string>none</string>
+			<key>oogonek quotedblright</key>
+			<string>none</string>
+			<key>oogonek quoteright</key>
+			<string>none</string>
+			<key>otilde quotedblright</key>
+			<string>none</string>
+			<key>otilde quoteright</key>
+			<string>none</string>
+			<key>p quotedblright</key>
+			<string>none</string>
+			<key>p quoteright</key>
+			<string>none</string>
+			<key>parenleft beta</key>
+			<string>none</string>
+			<key>parenleft chi</key>
+			<string>none</string>
+			<key>parenleft mugreek</key>
+			<string>none</string>
+			<key>parenleft pi</key>
+			<string>none</string>
+			<key>parenleft rho</key>
+			<string>none</string>
+			<key>parenleft theta</key>
+			<string>none</string>
+			<key>parenleft uni0409</key>
+			<string>none</string>
+			<key>parenleft uni040E</key>
+			<string>none</string>
+			<key>parenleft uni041B</key>
+			<string>none</string>
+			<key>parenleft uni0423</key>
+			<string>none</string>
+			<key>parenleft uni0433</key>
+			<string>none</string>
+			<key>parenleft uni0434</key>
+			<string>none</string>
+			<key>parenleft uni0436</key>
+			<string>none</string>
+			<key>parenleft uni0437</key>
+			<string>none</string>
+			<key>parenleft uni043B</key>
+			<string>none</string>
+			<key>parenleft uni043C</key>
+			<string>none</string>
+			<key>parenleft uni0446</key>
+			<string>none</string>
+			<key>parenleft uni0447</key>
+			<string>none</string>
+			<key>parenleft uni0449</key>
+			<string>none</string>
+			<key>parenleft uni044A</key>
+			<string>none</string>
+			<key>parenleft uni044D</key>
+			<string>none</string>
+			<key>parenleft uni044F</key>
+			<string>none</string>
+			<key>parenleft uni0453</key>
+			<string>none</string>
+			<key>parenleft uni04EE</key>
+			<string>none</string>
+			<key>parenleft uni1FE4</key>
+			<string>none</string>
+			<key>parenleft uni1FE5</key>
 			<string>none</string>
 			<key>public.kern1.B public.kern2.y</key>
 			<string>none</string>
@@ -2534,9 +3146,43 @@
 			<string>none</string>
 			<key>quotedblleft Xi</key>
 			<string>none</string>
+			<key>quotedblleft a</key>
+			<string>none</string>
+			<key>quotedblleft aacute</key>
+			<string>none</string>
+			<key>quotedblleft abreve</key>
+			<string>none</string>
+			<key>quotedblleft acircumflex</key>
+			<string>none</string>
+			<key>quotedblleft adieresis</key>
+			<string>none</string>
+			<key>quotedblleft agrave</key>
+			<string>none</string>
 			<key>quotedblleft alpha</key>
 			<string>none</string>
 			<key>quotedblleft alphatonos</key>
+			<string>none</string>
+			<key>quotedblleft amacron</key>
+			<string>none</string>
+			<key>quotedblleft aogonek</key>
+			<string>none</string>
+			<key>quotedblleft aring</key>
+			<string>none</string>
+			<key>quotedblleft aringacute</key>
+			<string>none</string>
+			<key>quotedblleft atilde</key>
+			<string>none</string>
+			<key>quotedblleft c</key>
+			<string>none</string>
+			<key>quotedblleft cacute</key>
+			<string>none</string>
+			<key>quotedblleft ccaron</key>
+			<string>none</string>
+			<key>quotedblleft ccedilla</key>
+			<string>none</string>
+			<key>quotedblleft ccircumflex</key>
+			<string>none</string>
+			<key>quotedblleft cdotaccent</key>
 			<string>none</string>
 			<key>quotedblleft chi</key>
 			<string>none</string>
@@ -2560,6 +3206,8 @@
 			<string>none</string>
 			<key>quotedblleft uni01B2</key>
 			<string>none</string>
+			<key>quotedblleft uni01CE</key>
+			<string>none</string>
 			<key>quotedblleft uni01CF</key>
 			<string>none</string>
 			<key>quotedblleft uni01D3</key>
@@ -2572,9 +3220,17 @@
 			<string>none</string>
 			<key>quotedblleft uni01DB</key>
 			<string>none</string>
+			<key>quotedblleft uni01DF</key>
+			<string>none</string>
+			<key>quotedblleft uni01E1</key>
+			<string>none</string>
 			<key>quotedblleft uni01E8</key>
 			<string>none</string>
 			<key>quotedblleft uni01F8</key>
+			<string>none</string>
+			<key>quotedblleft uni0201</key>
+			<string>none</string>
+			<key>quotedblleft uni0203</key>
 			<string>none</string>
 			<key>quotedblleft uni0204</key>
 			<string>none</string>
@@ -2593,6 +3249,8 @@
 			<key>quotedblleft uni0216</key>
 			<string>none</string>
 			<key>quotedblleft uni021E</key>
+			<string>none</string>
+			<key>quotedblleft uni0227</key>
 			<string>none</string>
 			<key>quotedblleft uni0228</key>
 			<string>none</string>
@@ -2656,11 +3314,15 @@
 			<string>none</string>
 			<key>quotedblleft uni042E</key>
 			<string>none</string>
+			<key>quotedblleft uni0430</key>
+			<string>none</string>
 			<key>quotedblleft uni0431</key>
 			<string>none</string>
 			<key>quotedblleft uni0432</key>
 			<string>none</string>
 			<key>quotedblleft uni0436</key>
+			<string>none</string>
+			<key>quotedblleft uni0441</key>
 			<string>none</string>
 			<key>quotedblleft uni044F</key>
 			<string>none</string>
@@ -2674,11 +3336,15 @@
 			<string>none</string>
 			<key>quotedblleft uni04EE</key>
 			<string>none</string>
+			<key>quotedblleft uni1E01</key>
+			<string>none</string>
 			<key>quotedblleft uni1E02</key>
 			<string>none</string>
 			<key>quotedblleft uni1E04</key>
 			<string>none</string>
 			<key>quotedblleft uni1E06</key>
+			<string>none</string>
+			<key>quotedblleft uni1E09</key>
 			<string>none</string>
 			<key>quotedblleft uni1E0A</key>
 			<string>none</string>
@@ -2773,6 +3439,30 @@
 			<key>quotedblleft uni1E86</key>
 			<string>none</string>
 			<key>quotedblleft uni1E88</key>
+			<string>none</string>
+			<key>quotedblleft uni1EA1</key>
+			<string>none</string>
+			<key>quotedblleft uni1EA3</key>
+			<string>none</string>
+			<key>quotedblleft uni1EA5</key>
+			<string>none</string>
+			<key>quotedblleft uni1EA7</key>
+			<string>none</string>
+			<key>quotedblleft uni1EA9</key>
+			<string>none</string>
+			<key>quotedblleft uni1EAB</key>
+			<string>none</string>
+			<key>quotedblleft uni1EAD</key>
+			<string>none</string>
+			<key>quotedblleft uni1EAF</key>
+			<string>none</string>
+			<key>quotedblleft uni1EB1</key>
+			<string>none</string>
+			<key>quotedblleft uni1EB3</key>
+			<string>none</string>
+			<key>quotedblleft uni1EB5</key>
+			<string>none</string>
+			<key>quotedblleft uni1EB7</key>
 			<string>none</string>
 			<key>quotedblleft uni1EB8</key>
 			<string>none</string>
@@ -3128,9 +3818,43 @@
 			<string>none</string>
 			<key>quoteleft Xi</key>
 			<string>none</string>
+			<key>quoteleft a</key>
+			<string>none</string>
+			<key>quoteleft aacute</key>
+			<string>none</string>
+			<key>quoteleft abreve</key>
+			<string>none</string>
+			<key>quoteleft acircumflex</key>
+			<string>none</string>
+			<key>quoteleft adieresis</key>
+			<string>none</string>
+			<key>quoteleft agrave</key>
+			<string>none</string>
 			<key>quoteleft alpha</key>
 			<string>none</string>
 			<key>quoteleft alphatonos</key>
+			<string>none</string>
+			<key>quoteleft amacron</key>
+			<string>none</string>
+			<key>quoteleft aogonek</key>
+			<string>none</string>
+			<key>quoteleft aring</key>
+			<string>none</string>
+			<key>quoteleft aringacute</key>
+			<string>none</string>
+			<key>quoteleft atilde</key>
+			<string>none</string>
+			<key>quoteleft c</key>
+			<string>none</string>
+			<key>quoteleft cacute</key>
+			<string>none</string>
+			<key>quoteleft ccaron</key>
+			<string>none</string>
+			<key>quoteleft ccedilla</key>
+			<string>none</string>
+			<key>quoteleft ccircumflex</key>
+			<string>none</string>
+			<key>quoteleft cdotaccent</key>
 			<string>none</string>
 			<key>quoteleft chi</key>
 			<string>none</string>
@@ -3154,6 +3878,8 @@
 			<string>none</string>
 			<key>quoteleft uni01B2</key>
 			<string>none</string>
+			<key>quoteleft uni01CE</key>
+			<string>none</string>
 			<key>quoteleft uni01CF</key>
 			<string>none</string>
 			<key>quoteleft uni01D3</key>
@@ -3166,9 +3892,17 @@
 			<string>none</string>
 			<key>quoteleft uni01DB</key>
 			<string>none</string>
+			<key>quoteleft uni01DF</key>
+			<string>none</string>
+			<key>quoteleft uni01E1</key>
+			<string>none</string>
 			<key>quoteleft uni01E8</key>
 			<string>none</string>
 			<key>quoteleft uni01F8</key>
+			<string>none</string>
+			<key>quoteleft uni0201</key>
+			<string>none</string>
+			<key>quoteleft uni0203</key>
 			<string>none</string>
 			<key>quoteleft uni0204</key>
 			<string>none</string>
@@ -3187,6 +3921,8 @@
 			<key>quoteleft uni0216</key>
 			<string>none</string>
 			<key>quoteleft uni021E</key>
+			<string>none</string>
+			<key>quoteleft uni0227</key>
 			<string>none</string>
 			<key>quoteleft uni0228</key>
 			<string>none</string>
@@ -3250,11 +3986,15 @@
 			<string>none</string>
 			<key>quoteleft uni042E</key>
 			<string>none</string>
+			<key>quoteleft uni0430</key>
+			<string>none</string>
 			<key>quoteleft uni0431</key>
 			<string>none</string>
 			<key>quoteleft uni0432</key>
 			<string>none</string>
 			<key>quoteleft uni0436</key>
+			<string>none</string>
+			<key>quoteleft uni0441</key>
 			<string>none</string>
 			<key>quoteleft uni044F</key>
 			<string>none</string>
@@ -3268,11 +4008,15 @@
 			<string>none</string>
 			<key>quoteleft uni04EE</key>
 			<string>none</string>
+			<key>quoteleft uni1E01</key>
+			<string>none</string>
 			<key>quoteleft uni1E02</key>
 			<string>none</string>
 			<key>quoteleft uni1E04</key>
 			<string>none</string>
 			<key>quoteleft uni1E06</key>
+			<string>none</string>
+			<key>quoteleft uni1E09</key>
 			<string>none</string>
 			<key>quoteleft uni1E0A</key>
 			<string>none</string>
@@ -3367,6 +4111,30 @@
 			<key>quoteleft uni1E86</key>
 			<string>none</string>
 			<key>quoteleft uni1E88</key>
+			<string>none</string>
+			<key>quoteleft uni1EA1</key>
+			<string>none</string>
+			<key>quoteleft uni1EA3</key>
+			<string>none</string>
+			<key>quoteleft uni1EA5</key>
+			<string>none</string>
+			<key>quoteleft uni1EA7</key>
+			<string>none</string>
+			<key>quoteleft uni1EA9</key>
+			<string>none</string>
+			<key>quoteleft uni1EAB</key>
+			<string>none</string>
+			<key>quoteleft uni1EAD</key>
+			<string>none</string>
+			<key>quoteleft uni1EAF</key>
+			<string>none</string>
+			<key>quoteleft uni1EB1</key>
+			<string>none</string>
+			<key>quoteleft uni1EB3</key>
+			<string>none</string>
+			<key>quoteleft uni1EB5</key>
+			<string>none</string>
+			<key>quoteleft uni1EB7</key>
 			<string>none</string>
 			<key>quoteleft uni1EB8</key>
 			<string>none</string>
@@ -4166,6 +4934,36 @@
 			<string>none</string>
 			<key>quotesinglbase uniA78D</key>
 			<string>none</string>
+			<key>rho bracketright</key>
+			<string>none</string>
+			<key>rho parenright</key>
+			<string>none</string>
+			<key>s quotedblright</key>
+			<string>none</string>
+			<key>s quoteright</key>
+			<string>none</string>
+			<key>sacute quotedblright</key>
+			<string>none</string>
+			<key>sacute quoteright</key>
+			<string>none</string>
+			<key>scaron quotedblright</key>
+			<string>none</string>
+			<key>scaron quoteright</key>
+			<string>none</string>
+			<key>scedilla quotedblright</key>
+			<string>none</string>
+			<key>scedilla quoteright</key>
+			<string>none</string>
+			<key>scircumflex quotedblright</key>
+			<string>none</string>
+			<key>scircumflex quoteright</key>
+			<string>none</string>
+			<key>scommaaccent quotedblright</key>
+			<string>none</string>
+			<key>scommaaccent quoteright</key>
+			<string>none</string>
+			<key>sigma parenright</key>
+			<string>none</string>
 			<key>sigma quotedblright</key>
 			<string>none</string>
 			<key>sigma quoteright</key>
@@ -4574,6 +5372,8 @@
 			<string>none</string>
 			<key>tcommaaccent uni1ECB</key>
 			<string>none</string>
+			<key>theta parenright</key>
+			<string>none</string>
 			<key>u h</key>
 			<string>none</string>
 			<key>u hcircumflex</key>
@@ -4942,9 +5742,15 @@
 			<string>none</string>
 			<key>uni0182 guilsinglright</key>
 			<string>none</string>
+			<key>uni0182 parenright</key>
+			<string>none</string>
 			<key>uni01A0 quotedblright</key>
 			<string>none</string>
 			<key>uni01A0 quoteright</key>
+			<string>none</string>
+			<key>uni01A1 quotedblright</key>
+			<string>none</string>
+			<key>uni01A1 quoteright</key>
 			<string>none</string>
 			<key>uni01B0 f</key>
 			<string>none</string>
@@ -4994,6 +5800,10 @@
 			<string>none</string>
 			<key>uni01CE f</key>
 			<string>none</string>
+			<key>uni01CE quotedblright</key>
+			<string>none</string>
+			<key>uni01CE quoteright</key>
+			<string>none</string>
 			<key>uni01CE uni1E1F</key>
 			<string>none</string>
 			<key>uni01CF Z</key>
@@ -5022,11 +5832,19 @@
 			<string>none</string>
 			<key>uni01D0 q</key>
 			<string>none</string>
+			<key>uni01D0 quotedblright</key>
+			<string>none</string>
+			<key>uni01D0 quoteright</key>
+			<string>none</string>
 			<key>uni01D0 uni1E1F</key>
 			<string>none</string>
 			<key>uni01D1 quotedblright</key>
 			<string>none</string>
 			<key>uni01D1 quoteright</key>
+			<string>none</string>
+			<key>uni01D2 quotedblright</key>
+			<string>none</string>
+			<key>uni01D2 quoteright</key>
 			<string>none</string>
 			<key>uni01D4 f</key>
 			<string>none</string>
@@ -5260,9 +6078,17 @@
 			<string>none</string>
 			<key>uni01DF f</key>
 			<string>none</string>
+			<key>uni01DF quotedblright</key>
+			<string>none</string>
+			<key>uni01DF quoteright</key>
+			<string>none</string>
 			<key>uni01DF uni1E1F</key>
 			<string>none</string>
 			<key>uni01E1 f</key>
+			<string>none</string>
+			<key>uni01E1 quotedblright</key>
+			<string>none</string>
+			<key>uni01E1 quoteright</key>
 			<string>none</string>
 			<key>uni01E1 uni1E1F</key>
 			<string>none</string>
@@ -5381,6 +6207,10 @@
 			<key>uni01EC quotedblright</key>
 			<string>none</string>
 			<key>uni01EC quoteright</key>
+			<string>none</string>
+			<key>uni01ED quotedblright</key>
+			<string>none</string>
+			<key>uni01ED quoteright</key>
 			<string>none</string>
 			<key>uni01F0 f</key>
 			<string>none</string>
@@ -5510,9 +6340,17 @@
 			<string>none</string>
 			<key>uni0201 f</key>
 			<string>none</string>
+			<key>uni0201 quotedblright</key>
+			<string>none</string>
+			<key>uni0201 quoteright</key>
+			<string>none</string>
 			<key>uni0201 uni1E1F</key>
 			<string>none</string>
 			<key>uni0203 f</key>
+			<string>none</string>
+			<key>uni0203 quotedblright</key>
+			<string>none</string>
+			<key>uni0203 quoteright</key>
 			<string>none</string>
 			<key>uni0203 uni1E1F</key>
 			<string>none</string>
@@ -5524,6 +6362,10 @@
 			<string>none</string>
 			<key>uni0204 public.kern2.y</key>
 			<string>none</string>
+			<key>uni0205 quotedblright</key>
+			<string>none</string>
+			<key>uni0205 quoteright</key>
+			<string>none</string>
 			<key>uni0206 public.kern2.C</key>
 			<string>none</string>
 			<key>uni0206 public.kern2.O</key>
@@ -5531,6 +6373,10 @@
 			<key>uni0206 public.kern2.U</key>
 			<string>none</string>
 			<key>uni0206 public.kern2.y</key>
+			<string>none</string>
+			<key>uni0207 quotedblright</key>
+			<string>none</string>
+			<key>uni0207 quoteright</key>
 			<string>none</string>
 			<key>uni0208 Z</key>
 			<string>none</string>
@@ -5557,6 +6403,10 @@
 			<key>uni0209 public.kern2.v</key>
 			<string>none</string>
 			<key>uni0209 q</key>
+			<string>none</string>
+			<key>uni0209 quotedblright</key>
+			<string>none</string>
+			<key>uni0209 quoteright</key>
 			<string>none</string>
 			<key>uni0209 uni1E1F</key>
 			<string>none</string>
@@ -5586,15 +6436,27 @@
 			<string>none</string>
 			<key>uni020B q</key>
 			<string>none</string>
+			<key>uni020B quotedblright</key>
+			<string>none</string>
+			<key>uni020B quoteright</key>
+			<string>none</string>
 			<key>uni020B uni1E1F</key>
 			<string>none</string>
 			<key>uni020C quotedblright</key>
 			<string>none</string>
 			<key>uni020C quoteright</key>
 			<string>none</string>
+			<key>uni020D quotedblright</key>
+			<string>none</string>
+			<key>uni020D quoteright</key>
+			<string>none</string>
 			<key>uni020E quotedblright</key>
 			<string>none</string>
 			<key>uni020E quoteright</key>
+			<string>none</string>
+			<key>uni020F quotedblright</key>
+			<string>none</string>
+			<key>uni020F quoteright</key>
 			<string>none</string>
 			<key>uni0210 e</key>
 			<string>none</string>
@@ -5832,7 +6694,15 @@
 			<string>none</string>
 			<key>uni021B uni1ECB</key>
 			<string>none</string>
+			<key>uni021E quotedblright</key>
+			<string>none</string>
+			<key>uni021E quoteright</key>
+			<string>none</string>
 			<key>uni0227 f</key>
+			<string>none</string>
+			<key>uni0227 quotedblright</key>
+			<string>none</string>
+			<key>uni0227 quoteright</key>
 			<string>none</string>
 			<key>uni0227 uni1E1F</key>
 			<string>none</string>
@@ -5844,25 +6714,53 @@
 			<string>none</string>
 			<key>uni0228 public.kern2.y</key>
 			<string>none</string>
+			<key>uni0229 quotedblright</key>
+			<string>none</string>
+			<key>uni0229 quoteright</key>
+			<string>none</string>
 			<key>uni022A quotedblright</key>
 			<string>none</string>
 			<key>uni022A quoteright</key>
+			<string>none</string>
+			<key>uni022B quotedblright</key>
+			<string>none</string>
+			<key>uni022B quoteright</key>
 			<string>none</string>
 			<key>uni022C quotedblright</key>
 			<string>none</string>
 			<key>uni022C quoteright</key>
 			<string>none</string>
+			<key>uni022D quotedblright</key>
+			<string>none</string>
+			<key>uni022D quoteright</key>
+			<string>none</string>
 			<key>uni022E quotedblright</key>
 			<string>none</string>
 			<key>uni022E quoteright</key>
+			<string>none</string>
+			<key>uni022F quotedblright</key>
+			<string>none</string>
+			<key>uni022F quoteright</key>
 			<string>none</string>
 			<key>uni0230 quotedblright</key>
 			<string>none</string>
 			<key>uni0230 quoteright</key>
 			<string>none</string>
+			<key>uni0231 quotedblright</key>
+			<string>none</string>
+			<key>uni0231 quoteright</key>
+			<string>none</string>
 			<key>uni0232 guillemotright</key>
 			<string>none</string>
 			<key>uni0232 guilsinglright</key>
+			<string>none</string>
+			<key>uni0233 quotedblright</key>
+			<string>none</string>
+			<key>uni0233 quoteright</key>
+			<string>none</string>
+			<key>uni0275 quotedblright</key>
+			<string>none</string>
+			<key>uni0275 quoteright</key>
 			<string>none</string>
 			<key>uni037F quotedblright</key>
 			<string>none</string>
@@ -5871,6 +6769,8 @@
 			<key>uni03F4 guillemotright</key>
 			<string>none</string>
 			<key>uni03F4 guilsinglright</key>
+			<string>none</string>
+			<key>uni03F4 parenright</key>
 			<string>none</string>
 			<key>uni0406 quotedblright</key>
 			<string>none</string>
@@ -5892,6 +6792,8 @@
 			<string>none</string>
 			<key>uni040A quoteright</key>
 			<string>none</string>
+			<key>uni040F parenright</key>
+			<string>none</string>
 			<key>uni040F quotedblright</key>
 			<string>none</string>
 			<key>uni040F quoteright</key>
@@ -5900,9 +6802,13 @@
 			<string>none</string>
 			<key>uni0411 guilsinglright</key>
 			<string>none</string>
+			<key>uni0411 parenright</key>
+			<string>none</string>
 			<key>uni0412 quotedblright</key>
 			<string>none</string>
 			<key>uni0412 quoteright</key>
+			<string>none</string>
+			<key>uni0414 parenright</key>
 			<string>none</string>
 			<key>uni0417 quotedblright</key>
 			<string>none</string>
@@ -5916,23 +6822,41 @@
 			<string>none</string>
 			<key>uni041B quoteright</key>
 			<string>none</string>
+			<key>uni041D quotedblright</key>
+			<string>none</string>
+			<key>uni041D quoteright</key>
+			<string>none</string>
 			<key>uni041E quotedblright</key>
 			<string>none</string>
 			<key>uni041E quoteright</key>
+			<string>none</string>
+			<key>uni0420 guillemotright</key>
+			<string>none</string>
+			<key>uni0420 guilsinglright</key>
 			<string>none</string>
 			<key>uni0420 quotedblright</key>
 			<string>none</string>
 			<key>uni0420 quoteright</key>
 			<string>none</string>
+			<key>uni0421 guillemotright</key>
+			<string>none</string>
+			<key>uni0421 guilsinglright</key>
+			<string>none</string>
+			<key>uni0424 parenright</key>
+			<string>none</string>
 			<key>uni0424 quotedblright</key>
 			<string>none</string>
 			<key>uni0424 quoteright</key>
+			<string>none</string>
+			<key>uni0426 parenright</key>
 			<string>none</string>
 			<key>uni0427 public.kern2.uni043B</key>
 			<integer>-110</integer>
 			<key>uni0427 quotedblright</key>
 			<string>none</string>
 			<key>uni0427 quoteright</key>
+			<string>none</string>
+			<key>uni0429 parenright</key>
 			<string>none</string>
 			<key>uni042A quotedblright</key>
 			<string>none</string>
@@ -5950,6 +6874,10 @@
 			<string>none</string>
 			<key>uni042E quoteright</key>
 			<string>none</string>
+			<key>uni0430 quotedblright</key>
+			<string>none</string>
+			<key>uni0430 quoteright</key>
+			<string>none</string>
 			<key>uni0432 quotedblright</key>
 			<string>none</string>
 			<key>uni0432 quoteright</key>
@@ -5957,6 +6885,10 @@
 			<key>uni0433 quotedblright</key>
 			<string>none</string>
 			<key>uni0433 quoteright</key>
+			<string>none</string>
+			<key>uni0435 quotedblright</key>
+			<string>none</string>
+			<key>uni0435 quoteright</key>
 			<string>none</string>
 			<key>uni0436 quotedblright</key>
 			<string>none</string>
@@ -5990,9 +6922,29 @@
 			<string>none</string>
 			<key>uni043D quoteright</key>
 			<string>none</string>
+			<key>uni043E quotedblright</key>
+			<string>none</string>
+			<key>uni043E quoteright</key>
+			<string>none</string>
+			<key>uni0440 quotedblright</key>
+			<string>none</string>
+			<key>uni0440 quoteright</key>
+			<string>none</string>
+			<key>uni0441 quotedblright</key>
+			<string>none</string>
+			<key>uni0441 quoteright</key>
+			<string>none</string>
+			<key>uni0443 quotedblright</key>
+			<string>none</string>
+			<key>uni0443 quoteright</key>
+			<string>none</string>
 			<key>uni0444 quotedblright</key>
 			<string>none</string>
 			<key>uni0444 quoteright</key>
+			<string>none</string>
+			<key>uni0445 quotedblright</key>
+			<string>none</string>
+			<key>uni0445 quoteright</key>
 			<string>none</string>
 			<key>uni0446 quotedblright</key>
 			<string>none</string>
@@ -6007,6 +6959,10 @@
 			<key>uni0448 quotedblright</key>
 			<string>none</string>
 			<key>uni0448 quoteright</key>
+			<string>none</string>
+			<key>uni0449 bracketright</key>
+			<string>none</string>
+			<key>uni0449 parenright</key>
 			<string>none</string>
 			<key>uni0449 quotedblright</key>
 			<string>none</string>
@@ -6032,13 +6988,33 @@
 			<string>none</string>
 			<key>uni044F quoteright</key>
 			<string>none</string>
+			<key>uni0450 quotedblright</key>
+			<string>none</string>
+			<key>uni0450 quoteright</key>
+			<string>none</string>
+			<key>uni0451 quotedblright</key>
+			<string>none</string>
+			<key>uni0451 quoteright</key>
+			<string>none</string>
 			<key>uni0453 quotedblright</key>
 			<string>none</string>
 			<key>uni0453 quoteright</key>
 			<string>none</string>
+			<key>uni0455 quotedblright</key>
+			<string>none</string>
+			<key>uni0455 quoteright</key>
+			<string>none</string>
 			<key>uni0456 public.kern2.uni0433</key>
 			<integer>-68</integer>
+			<key>uni0456 quotedblright</key>
+			<string>none</string>
+			<key>uni0456 quoteright</key>
+			<string>none</string>
 			<key>uni0457 public.kern2.uni0433</key>
+			<string>none</string>
+			<key>uni0457 quotedblright</key>
+			<string>none</string>
+			<key>uni0457 quoteright</key>
 			<string>none</string>
 			<key>uni0459 quotedblright</key>
 			<string>none</string>
@@ -6056,6 +7032,10 @@
 			<string>none</string>
 			<key>uni045D quoteright</key>
 			<string>none</string>
+			<key>uni045E quotedblright</key>
+			<string>none</string>
+			<key>uni045E quoteright</key>
+			<string>none</string>
 			<key>uni0472 quotedblright</key>
 			<string>none</string>
 			<key>uni0472 quoteright</key>
@@ -6072,7 +7052,15 @@
 			<string>none</string>
 			<key>uni04E3 quoteright</key>
 			<string>none</string>
+			<key>uni04EF quotedblright</key>
+			<string>none</string>
+			<key>uni04EF quoteright</key>
+			<string>none</string>
 			<key>uni1E01 f</key>
+			<string>none</string>
+			<key>uni1E01 quotedblright</key>
+			<string>none</string>
+			<key>uni1E01 quoteright</key>
 			<string>none</string>
 			<key>uni1E01 uni1E1F</key>
 			<string>none</string>
@@ -6087,6 +7075,14 @@
 			<key>uni1E06 quotedblright</key>
 			<string>none</string>
 			<key>uni1E06 quoteright</key>
+			<string>none</string>
+			<key>uni1E08 guillemotright</key>
+			<string>none</string>
+			<key>uni1E08 guilsinglright</key>
+			<string>none</string>
+			<key>uni1E09 quotedblright</key>
+			<string>none</string>
+			<key>uni1E09 quoteright</key>
 			<string>none</string>
 			<key>uni1E0A quotedblright</key>
 			<string>none</string>
@@ -6226,6 +7222,10 @@
 			<string>none</string>
 			<key>uni1E14 public.kern2.y</key>
 			<string>none</string>
+			<key>uni1E15 quotedblright</key>
+			<string>none</string>
+			<key>uni1E15 quoteright</key>
+			<string>none</string>
 			<key>uni1E16 public.kern2.C</key>
 			<string>none</string>
 			<key>uni1E16 public.kern2.O</key>
@@ -6233,6 +7233,10 @@
 			<key>uni1E16 public.kern2.U</key>
 			<string>none</string>
 			<key>uni1E16 public.kern2.y</key>
+			<string>none</string>
+			<key>uni1E17 quotedblright</key>
+			<string>none</string>
+			<key>uni1E17 quoteright</key>
 			<string>none</string>
 			<key>uni1E18 public.kern2.C</key>
 			<string>none</string>
@@ -6242,6 +7246,10 @@
 			<string>none</string>
 			<key>uni1E18 public.kern2.y</key>
 			<string>none</string>
+			<key>uni1E19 quotedblright</key>
+			<string>none</string>
+			<key>uni1E19 quoteright</key>
+			<string>none</string>
 			<key>uni1E1A public.kern2.C</key>
 			<string>none</string>
 			<key>uni1E1A public.kern2.O</key>
@@ -6250,6 +7258,10 @@
 			<string>none</string>
 			<key>uni1E1A public.kern2.y</key>
 			<string>none</string>
+			<key>uni1E1B quotedblright</key>
+			<string>none</string>
+			<key>uni1E1B quoteright</key>
+			<string>none</string>
 			<key>uni1E1C public.kern2.C</key>
 			<string>none</string>
 			<key>uni1E1C public.kern2.O</key>
@@ -6257,6 +7269,10 @@
 			<key>uni1E1C public.kern2.U</key>
 			<string>none</string>
 			<key>uni1E1C public.kern2.y</key>
+			<string>none</string>
+			<key>uni1E1D quotedblright</key>
+			<string>none</string>
+			<key>uni1E1D quoteright</key>
 			<string>none</string>
 			<key>uni1E1F m</key>
 			<string>none</string>
@@ -6430,6 +7446,26 @@
 			<string>none</string>
 			<key>uni1E21 uni1EB7</key>
 			<string>none</string>
+			<key>uni1E22 quotedblright</key>
+			<string>none</string>
+			<key>uni1E22 quoteright</key>
+			<string>none</string>
+			<key>uni1E24 quotedblright</key>
+			<string>none</string>
+			<key>uni1E24 quoteright</key>
+			<string>none</string>
+			<key>uni1E26 quotedblright</key>
+			<string>none</string>
+			<key>uni1E26 quoteright</key>
+			<string>none</string>
+			<key>uni1E28 quotedblright</key>
+			<string>none</string>
+			<key>uni1E28 quoteright</key>
+			<string>none</string>
+			<key>uni1E2A quotedblright</key>
+			<string>none</string>
+			<key>uni1E2A quoteright</key>
+			<string>none</string>
 			<key>uni1E2C Z</key>
 			<string>none</string>
 			<key>uni1E2C Zacute</key>
@@ -6455,6 +7491,10 @@
 			<key>uni1E2D public.kern2.v</key>
 			<string>none</string>
 			<key>uni1E2D q</key>
+			<string>none</string>
+			<key>uni1E2D quotedblright</key>
+			<string>none</string>
+			<key>uni1E2D quoteright</key>
 			<string>none</string>
 			<key>uni1E2D uni1E1F</key>
 			<string>none</string>
@@ -6483,6 +7523,10 @@
 			<key>uni1E2F public.kern2.v</key>
 			<string>none</string>
 			<key>uni1E2F q</key>
+			<string>none</string>
+			<key>uni1E2F quotedblright</key>
+			<string>none</string>
+			<key>uni1E2F quoteright</key>
 			<string>none</string>
 			<key>uni1E2F uni1E1F</key>
 			<string>none</string>
@@ -6662,29 +7706,73 @@
 			<string>none</string>
 			<key>uni1E3D uni1E96</key>
 			<string>none</string>
+			<key>uni1E3F quotedblright</key>
+			<string>none</string>
+			<key>uni1E3F quoteright</key>
+			<string>none</string>
+			<key>uni1E41 quotedblright</key>
+			<string>none</string>
+			<key>uni1E41 quoteright</key>
+			<string>none</string>
+			<key>uni1E43 quotedblright</key>
+			<string>none</string>
+			<key>uni1E43 quoteright</key>
+			<string>none</string>
 			<key>uni1E4C quotedblright</key>
 			<string>none</string>
 			<key>uni1E4C quoteright</key>
+			<string>none</string>
+			<key>uni1E4D quotedblright</key>
+			<string>none</string>
+			<key>uni1E4D quoteright</key>
 			<string>none</string>
 			<key>uni1E4E quotedblright</key>
 			<string>none</string>
 			<key>uni1E4E quoteright</key>
 			<string>none</string>
+			<key>uni1E4F quotedblright</key>
+			<string>none</string>
+			<key>uni1E4F quoteright</key>
+			<string>none</string>
 			<key>uni1E50 quotedblright</key>
 			<string>none</string>
 			<key>uni1E50 quoteright</key>
+			<string>none</string>
+			<key>uni1E51 quotedblright</key>
+			<string>none</string>
+			<key>uni1E51 quoteright</key>
 			<string>none</string>
 			<key>uni1E52 quotedblright</key>
 			<string>none</string>
 			<key>uni1E52 quoteright</key>
 			<string>none</string>
+			<key>uni1E53 quotedblright</key>
+			<string>none</string>
+			<key>uni1E53 quoteright</key>
+			<string>none</string>
+			<key>uni1E54 guillemotright</key>
+			<string>none</string>
+			<key>uni1E54 guilsinglright</key>
+			<string>none</string>
 			<key>uni1E54 quotedblright</key>
 			<string>none</string>
 			<key>uni1E54 quoteright</key>
 			<string>none</string>
+			<key>uni1E55 quotedblright</key>
+			<string>none</string>
+			<key>uni1E55 quoteright</key>
+			<string>none</string>
+			<key>uni1E56 guillemotright</key>
+			<string>none</string>
+			<key>uni1E56 guilsinglright</key>
+			<string>none</string>
 			<key>uni1E56 quotedblright</key>
 			<string>none</string>
 			<key>uni1E56 quoteright</key>
+			<string>none</string>
+			<key>uni1E57 quotedblright</key>
+			<string>none</string>
+			<key>uni1E57 quoteright</key>
 			<string>none</string>
 			<key>uni1E58 e</key>
 			<string>none</string>
@@ -6853,6 +7941,26 @@
 			<key>uni1E5E uni1EC5</key>
 			<string>none</string>
 			<key>uni1E5E uni1EC7</key>
+			<string>none</string>
+			<key>uni1E61 quotedblright</key>
+			<string>none</string>
+			<key>uni1E61 quoteright</key>
+			<string>none</string>
+			<key>uni1E63 quotedblright</key>
+			<string>none</string>
+			<key>uni1E63 quoteright</key>
+			<string>none</string>
+			<key>uni1E65 quotedblright</key>
+			<string>none</string>
+			<key>uni1E65 quoteright</key>
+			<string>none</string>
+			<key>uni1E67 quotedblright</key>
+			<string>none</string>
+			<key>uni1E67 quoteright</key>
+			<string>none</string>
+			<key>uni1E69 quotedblright</key>
+			<string>none</string>
+			<key>uni1E69 quoteright</key>
 			<string>none</string>
 			<key>uni1E6B f</key>
 			<string>none</string>
@@ -7674,9 +8782,21 @@
 			<string>none</string>
 			<key>uni1E89 uni1EB7</key>
 			<string>none</string>
+			<key>uni1E8B quotedblright</key>
+			<string>none</string>
+			<key>uni1E8B quoteright</key>
+			<string>none</string>
+			<key>uni1E8D quotedblright</key>
+			<string>none</string>
+			<key>uni1E8D quoteright</key>
+			<string>none</string>
 			<key>uni1E8E guillemotright</key>
 			<string>none</string>
 			<key>uni1E8E guilsinglright</key>
+			<string>none</string>
+			<key>uni1E8F quotedblright</key>
+			<string>none</string>
+			<key>uni1E8F quoteright</key>
 			<string>none</string>
 			<key>uni1E90 public.kern2.C</key>
 			<string>none</string>
@@ -7832,51 +8952,103 @@
 			<string>none</string>
 			<key>uni1E98 uni1EB7</key>
 			<string>none</string>
+			<key>uni1E99 quotedblright</key>
+			<string>none</string>
+			<key>uni1E99 quoteright</key>
+			<string>none</string>
 			<key>uni1EA1 f</key>
+			<string>none</string>
+			<key>uni1EA1 quotedblright</key>
+			<string>none</string>
+			<key>uni1EA1 quoteright</key>
 			<string>none</string>
 			<key>uni1EA1 uni1E1F</key>
 			<string>none</string>
 			<key>uni1EA3 f</key>
 			<string>none</string>
+			<key>uni1EA3 quotedblright</key>
+			<string>none</string>
+			<key>uni1EA3 quoteright</key>
+			<string>none</string>
 			<key>uni1EA3 uni1E1F</key>
 			<string>none</string>
 			<key>uni1EA5 f</key>
+			<string>none</string>
+			<key>uni1EA5 quotedblright</key>
+			<string>none</string>
+			<key>uni1EA5 quoteright</key>
 			<string>none</string>
 			<key>uni1EA5 uni1E1F</key>
 			<string>none</string>
 			<key>uni1EA7 f</key>
 			<string>none</string>
+			<key>uni1EA7 quotedblright</key>
+			<string>none</string>
+			<key>uni1EA7 quoteright</key>
+			<string>none</string>
 			<key>uni1EA7 uni1E1F</key>
 			<string>none</string>
 			<key>uni1EA9 f</key>
+			<string>none</string>
+			<key>uni1EA9 quotedblright</key>
+			<string>none</string>
+			<key>uni1EA9 quoteright</key>
 			<string>none</string>
 			<key>uni1EA9 uni1E1F</key>
 			<string>none</string>
 			<key>uni1EAB f</key>
 			<string>none</string>
+			<key>uni1EAB quotedblright</key>
+			<string>none</string>
+			<key>uni1EAB quoteright</key>
+			<string>none</string>
 			<key>uni1EAB uni1E1F</key>
 			<string>none</string>
 			<key>uni1EAD f</key>
+			<string>none</string>
+			<key>uni1EAD quotedblright</key>
+			<string>none</string>
+			<key>uni1EAD quoteright</key>
 			<string>none</string>
 			<key>uni1EAD uni1E1F</key>
 			<string>none</string>
 			<key>uni1EAF f</key>
 			<string>none</string>
+			<key>uni1EAF quotedblright</key>
+			<string>none</string>
+			<key>uni1EAF quoteright</key>
+			<string>none</string>
 			<key>uni1EAF uni1E1F</key>
 			<string>none</string>
 			<key>uni1EB1 f</key>
+			<string>none</string>
+			<key>uni1EB1 quotedblright</key>
+			<string>none</string>
+			<key>uni1EB1 quoteright</key>
 			<string>none</string>
 			<key>uni1EB1 uni1E1F</key>
 			<string>none</string>
 			<key>uni1EB3 f</key>
 			<string>none</string>
+			<key>uni1EB3 quotedblright</key>
+			<string>none</string>
+			<key>uni1EB3 quoteright</key>
+			<string>none</string>
 			<key>uni1EB3 uni1E1F</key>
 			<string>none</string>
 			<key>uni1EB5 f</key>
 			<string>none</string>
+			<key>uni1EB5 quotedblright</key>
+			<string>none</string>
+			<key>uni1EB5 quoteright</key>
+			<string>none</string>
 			<key>uni1EB5 uni1E1F</key>
 			<string>none</string>
 			<key>uni1EB7 f</key>
+			<string>none</string>
+			<key>uni1EB7 quotedblright</key>
+			<string>none</string>
+			<key>uni1EB7 quoteright</key>
 			<string>none</string>
 			<key>uni1EB7 uni1E1F</key>
 			<string>none</string>
@@ -7888,6 +9060,10 @@
 			<string>none</string>
 			<key>uni1EB8 public.kern2.y</key>
 			<string>none</string>
+			<key>uni1EB9 quotedblright</key>
+			<string>none</string>
+			<key>uni1EB9 quoteright</key>
+			<string>none</string>
 			<key>uni1EBA public.kern2.C</key>
 			<string>none</string>
 			<key>uni1EBA public.kern2.O</key>
@@ -7895,6 +9071,10 @@
 			<key>uni1EBA public.kern2.U</key>
 			<string>none</string>
 			<key>uni1EBA public.kern2.y</key>
+			<string>none</string>
+			<key>uni1EBB quotedblright</key>
+			<string>none</string>
+			<key>uni1EBB quoteright</key>
 			<string>none</string>
 			<key>uni1EBC public.kern2.C</key>
 			<string>none</string>
@@ -7904,6 +9084,10 @@
 			<string>none</string>
 			<key>uni1EBC public.kern2.y</key>
 			<string>none</string>
+			<key>uni1EBD quotedblright</key>
+			<string>none</string>
+			<key>uni1EBD quoteright</key>
+			<string>none</string>
 			<key>uni1EBE public.kern2.C</key>
 			<string>none</string>
 			<key>uni1EBE public.kern2.O</key>
@@ -7911,6 +9095,10 @@
 			<key>uni1EBE public.kern2.U</key>
 			<string>none</string>
 			<key>uni1EBE public.kern2.y</key>
+			<string>none</string>
+			<key>uni1EBF quotedblright</key>
+			<string>none</string>
+			<key>uni1EBF quoteright</key>
 			<string>none</string>
 			<key>uni1EC0 public.kern2.C</key>
 			<string>none</string>
@@ -7920,6 +9108,10 @@
 			<string>none</string>
 			<key>uni1EC0 public.kern2.y</key>
 			<string>none</string>
+			<key>uni1EC1 quotedblright</key>
+			<string>none</string>
+			<key>uni1EC1 quoteright</key>
+			<string>none</string>
 			<key>uni1EC2 public.kern2.C</key>
 			<string>none</string>
 			<key>uni1EC2 public.kern2.O</key>
@@ -7927,6 +9119,10 @@
 			<key>uni1EC2 public.kern2.U</key>
 			<string>none</string>
 			<key>uni1EC2 public.kern2.y</key>
+			<string>none</string>
+			<key>uni1EC3 quotedblright</key>
+			<string>none</string>
+			<key>uni1EC3 quoteright</key>
 			<string>none</string>
 			<key>uni1EC4 public.kern2.C</key>
 			<string>none</string>
@@ -7936,6 +9132,10 @@
 			<string>none</string>
 			<key>uni1EC4 public.kern2.y</key>
 			<string>none</string>
+			<key>uni1EC5 quotedblright</key>
+			<string>none</string>
+			<key>uni1EC5 quoteright</key>
+			<string>none</string>
 			<key>uni1EC6 public.kern2.C</key>
 			<string>none</string>
 			<key>uni1EC6 public.kern2.O</key>
@@ -7943,6 +9143,10 @@
 			<key>uni1EC6 public.kern2.U</key>
 			<string>none</string>
 			<key>uni1EC6 public.kern2.y</key>
+			<string>none</string>
+			<key>uni1EC7 quotedblright</key>
+			<string>none</string>
+			<key>uni1EC7 quoteright</key>
 			<string>none</string>
 			<key>uni1EC8 Z</key>
 			<string>none</string>
@@ -7969,6 +9173,10 @@
 			<key>uni1EC9 public.kern2.v</key>
 			<string>none</string>
 			<key>uni1EC9 q</key>
+			<string>none</string>
+			<key>uni1EC9 quotedblright</key>
+			<string>none</string>
+			<key>uni1EC9 quoteright</key>
 			<string>none</string>
 			<key>uni1EC9 uni1E1F</key>
 			<string>none</string>
@@ -7998,55 +9206,107 @@
 			<string>none</string>
 			<key>uni1ECB q</key>
 			<string>none</string>
+			<key>uni1ECB quotedblright</key>
+			<string>none</string>
+			<key>uni1ECB quoteright</key>
+			<string>none</string>
 			<key>uni1ECB uni1E1F</key>
 			<string>none</string>
 			<key>uni1ECC quotedblright</key>
 			<string>none</string>
 			<key>uni1ECC quoteright</key>
 			<string>none</string>
+			<key>uni1ECD quotedblright</key>
+			<string>none</string>
+			<key>uni1ECD quoteright</key>
+			<string>none</string>
 			<key>uni1ECE quotedblright</key>
 			<string>none</string>
 			<key>uni1ECE quoteright</key>
+			<string>none</string>
+			<key>uni1ECF quotedblright</key>
+			<string>none</string>
+			<key>uni1ECF quoteright</key>
 			<string>none</string>
 			<key>uni1ED0 quotedblright</key>
 			<string>none</string>
 			<key>uni1ED0 quoteright</key>
 			<string>none</string>
+			<key>uni1ED1 quotedblright</key>
+			<string>none</string>
+			<key>uni1ED1 quoteright</key>
+			<string>none</string>
 			<key>uni1ED2 quotedblright</key>
 			<string>none</string>
 			<key>uni1ED2 quoteright</key>
+			<string>none</string>
+			<key>uni1ED3 quotedblright</key>
+			<string>none</string>
+			<key>uni1ED3 quoteright</key>
 			<string>none</string>
 			<key>uni1ED4 quotedblright</key>
 			<string>none</string>
 			<key>uni1ED4 quoteright</key>
 			<string>none</string>
+			<key>uni1ED5 quotedblright</key>
+			<string>none</string>
+			<key>uni1ED5 quoteright</key>
+			<string>none</string>
 			<key>uni1ED6 quotedblright</key>
 			<string>none</string>
 			<key>uni1ED6 quoteright</key>
+			<string>none</string>
+			<key>uni1ED7 quotedblright</key>
+			<string>none</string>
+			<key>uni1ED7 quoteright</key>
 			<string>none</string>
 			<key>uni1ED8 quotedblright</key>
 			<string>none</string>
 			<key>uni1ED8 quoteright</key>
 			<string>none</string>
+			<key>uni1ED9 quotedblright</key>
+			<string>none</string>
+			<key>uni1ED9 quoteright</key>
+			<string>none</string>
 			<key>uni1EDA quotedblright</key>
 			<string>none</string>
 			<key>uni1EDA quoteright</key>
+			<string>none</string>
+			<key>uni1EDB quotedblright</key>
+			<string>none</string>
+			<key>uni1EDB quoteright</key>
 			<string>none</string>
 			<key>uni1EDC quotedblright</key>
 			<string>none</string>
 			<key>uni1EDC quoteright</key>
 			<string>none</string>
+			<key>uni1EDD quotedblright</key>
+			<string>none</string>
+			<key>uni1EDD quoteright</key>
+			<string>none</string>
 			<key>uni1EDE quotedblright</key>
 			<string>none</string>
 			<key>uni1EDE quoteright</key>
+			<string>none</string>
+			<key>uni1EDF quotedblright</key>
+			<string>none</string>
+			<key>uni1EDF quoteright</key>
 			<string>none</string>
 			<key>uni1EE0 quotedblright</key>
 			<string>none</string>
 			<key>uni1EE0 quoteright</key>
 			<string>none</string>
+			<key>uni1EE1 quotedblright</key>
+			<string>none</string>
+			<key>uni1EE1 quoteright</key>
+			<string>none</string>
 			<key>uni1EE2 quotedblright</key>
 			<string>none</string>
 			<key>uni1EE2 quoteright</key>
+			<string>none</string>
+			<key>uni1EE3 quotedblright</key>
+			<string>none</string>
+			<key>uni1EE3 quoteright</key>
 			<string>none</string>
 			<key>uni1EE5 f</key>
 			<string>none</string>
@@ -8374,17 +9634,33 @@
 			<string>none</string>
 			<key>uni1EF2 guilsinglright</key>
 			<string>none</string>
+			<key>uni1EF3 quotedblright</key>
+			<string>none</string>
+			<key>uni1EF3 quoteright</key>
+			<string>none</string>
 			<key>uni1EF4 guillemotright</key>
 			<string>none</string>
 			<key>uni1EF4 guilsinglright</key>
+			<string>none</string>
+			<key>uni1EF5 quotedblright</key>
+			<string>none</string>
+			<key>uni1EF5 quoteright</key>
 			<string>none</string>
 			<key>uni1EF6 guillemotright</key>
 			<string>none</string>
 			<key>uni1EF6 guilsinglright</key>
 			<string>none</string>
+			<key>uni1EF7 quotedblright</key>
+			<string>none</string>
+			<key>uni1EF7 quoteright</key>
+			<string>none</string>
 			<key>uni1EF8 guillemotright</key>
 			<string>none</string>
 			<key>uni1EF8 guilsinglright</key>
+			<string>none</string>
+			<key>uni1EF9 quotedblright</key>
+			<string>none</string>
+			<key>uni1EF9 quoteright</key>
 			<string>none</string>
 			<key>uni1EFA quotedblright</key>
 			<string>none</string>
@@ -8421,6 +9697,38 @@
 			<key>uni1F07 quotedblright</key>
 			<string>none</string>
 			<key>uni1F07 quoteright</key>
+			<string>none</string>
+			<key>uni1F28 quotedblright</key>
+			<string>none</string>
+			<key>uni1F28 quoteright</key>
+			<string>none</string>
+			<key>uni1F29 quotedblright</key>
+			<string>none</string>
+			<key>uni1F29 quoteright</key>
+			<string>none</string>
+			<key>uni1F2A quotedblright</key>
+			<string>none</string>
+			<key>uni1F2A quoteright</key>
+			<string>none</string>
+			<key>uni1F2B quotedblright</key>
+			<string>none</string>
+			<key>uni1F2B quoteright</key>
+			<string>none</string>
+			<key>uni1F2C quotedblright</key>
+			<string>none</string>
+			<key>uni1F2C quoteright</key>
+			<string>none</string>
+			<key>uni1F2D quotedblright</key>
+			<string>none</string>
+			<key>uni1F2D quoteright</key>
+			<string>none</string>
+			<key>uni1F2E quotedblright</key>
+			<string>none</string>
+			<key>uni1F2E quoteright</key>
+			<string>none</string>
+			<key>uni1F2F quotedblright</key>
+			<string>none</string>
+			<key>uni1F2F quoteright</key>
 			<string>none</string>
 			<key>uni1F38 quotedblright</key>
 			<string>none</string>
@@ -8550,6 +9858,38 @@
 			<string>none</string>
 			<key>uni1F87 quoteright</key>
 			<string>none</string>
+			<key>uni1F98 quotedblright</key>
+			<string>none</string>
+			<key>uni1F98 quoteright</key>
+			<string>none</string>
+			<key>uni1F99 quotedblright</key>
+			<string>none</string>
+			<key>uni1F99 quoteright</key>
+			<string>none</string>
+			<key>uni1F9A quotedblright</key>
+			<string>none</string>
+			<key>uni1F9A quoteright</key>
+			<string>none</string>
+			<key>uni1F9B quotedblright</key>
+			<string>none</string>
+			<key>uni1F9B quoteright</key>
+			<string>none</string>
+			<key>uni1F9C quotedblright</key>
+			<string>none</string>
+			<key>uni1F9C quoteright</key>
+			<string>none</string>
+			<key>uni1F9D quotedblright</key>
+			<string>none</string>
+			<key>uni1F9D quoteright</key>
+			<string>none</string>
+			<key>uni1F9E quotedblright</key>
+			<string>none</string>
+			<key>uni1F9E quoteright</key>
+			<string>none</string>
+			<key>uni1F9F quotedblright</key>
+			<string>none</string>
+			<key>uni1F9F quoteright</key>
+			<string>none</string>
 			<key>uni1FA0 guillemotright</key>
 			<string>none</string>
 			<key>uni1FA0 guilsinglright</key>
@@ -8610,6 +9950,14 @@
 			<string>none</string>
 			<key>uni1FB7 quoteright</key>
 			<string>none</string>
+			<key>uni1FCA quotedblright</key>
+			<string>none</string>
+			<key>uni1FCA quoteright</key>
+			<string>none</string>
+			<key>uni1FCC quotedblright</key>
+			<string>none</string>
+			<key>uni1FCC quoteright</key>
+			<string>none</string>
 			<key>uni1FD8 quotedblright</key>
 			<string>none</string>
 			<key>uni1FD8 quoteright</key>
@@ -8621,6 +9969,18 @@
 			<key>uni1FDA quotedblright</key>
 			<string>none</string>
 			<key>uni1FDA quoteright</key>
+			<string>none</string>
+			<key>uni1FE4 bracketright</key>
+			<string>none</string>
+			<key>uni1FE4 parenright</key>
+			<string>none</string>
+			<key>uni1FE5 bracketright</key>
+			<string>none</string>
+			<key>uni1FE5 parenright</key>
+			<string>none</string>
+			<key>uni1FEC guillemotright</key>
+			<string>none</string>
+			<key>uni1FEC guilsinglright</key>
 			<string>none</string>
 			<key>uni1FEC quotedblright</key>
 			<string>none</string>
@@ -8649,6 +10009,10 @@
 			<key>uni1FF8 quotedblright</key>
 			<string>none</string>
 			<key>uni1FF8 quoteright</key>
+			<string>none</string>
+			<key>uni2C7A quotedblright</key>
+			<string>none</string>
+			<key>uni2C7A quoteright</key>
 			<string>none</string>
 			<key>uogonek f</key>
 			<string>none</string>
@@ -8922,9 +10286,29 @@
 			<string>none</string>
 			<key>wcircumflex uni1EB7</key>
 			<string>none</string>
+			<key>x quotedblright</key>
+			<string>none</string>
+			<key>x quoteright</key>
+			<string>none</string>
 			<key>xi guillemotright</key>
 			<string>none</string>
 			<key>xi guilsinglright</key>
+			<string>none</string>
+			<key>y quotedblright</key>
+			<string>none</string>
+			<key>y quoteright</key>
+			<string>none</string>
+			<key>yacute quotedblright</key>
+			<string>none</string>
+			<key>yacute quoteright</key>
+			<string>none</string>
+			<key>ycircumflex quotedblright</key>
+			<string>none</string>
+			<key>ycircumflex quoteright</key>
+			<string>none</string>
+			<key>ydieresis quotedblright</key>
+			<string>none</string>
+			<key>ydieresis quoteright</key>
 			<string>none</string>
 			<key>zeta guillemotright</key>
 			<string>none</string>
@@ -13187,8 +14571,6 @@
 			<string>added</string>
 			<key>exclamdown.sc uni1FE9</key>
 			<string>added</string>
-			<key>exclamdown.sc uni2135.sc</key>
-			<string>added</string>
 			<key>exclamdown.sc uni2C60</key>
 			<string>added</string>
 			<key>exclamdown.sc uni2C61.sc</key>
@@ -13885,6 +15267,8 @@
 			<string>added</string>
 			<key>parenleft uni040C</key>
 			<string>added</string>
+			<key>parenleft uni040E</key>
+			<integer>-43</integer>
 			<key>parenleft uni0411</key>
 			<string>added</string>
 			<key>parenleft uni0414</key>
@@ -13893,11 +15277,11 @@
 			<string>added</string>
 			<key>parenleft uni041C</key>
 			<string>added</string>
+			<key>parenleft uni0423</key>
+			<integer>-43</integer>
 			<key>parenleft uni0425</key>
 			<string>added</string>
 			<key>parenleft uni0427</key>
-			<string>added</string>
-			<key>parenleft uni0434.sc</key>
 			<string>added</string>
 			<key>parenleft uni043A.loclBGR</key>
 			<string>added</string>
@@ -13917,6 +15301,8 @@
 			<string>added</string>
 			<key>parenleft uni04BB</key>
 			<string>added</string>
+			<key>parenleft uni04EE</key>
+			<integer>-43</integer>
 			<key>parenleft uni1D6C</key>
 			<string>added</string>
 			<key>parenleft uni1D6E</key>
@@ -16345,8 +17731,6 @@
 			<string>added</string>
 			<key>q uni029D</key>
 			<string>added</string>
-			<key>questiondown Xi</key>
-			<string>added</string>
 			<key>questiondown f</key>
 			<string>added</string>
 			<key>questiondown f.short</key>
@@ -16494,8 +17878,6 @@
 			<key>questiondown uni1E9D</key>
 			<string>added</string>
 			<key>questiondown uni2C66</key>
-			<string>added</string>
-			<key>questiondown xi.sc</key>
 			<string>added</string>
 			<key>questiondown.case Alphatonos</key>
 			<string>added</string>
@@ -17469,6 +18851,8 @@
 			<string>added</string>
 			<key>questiondown.sc uni049A</key>
 			<string>added</string>
+			<key>questiondown.sc uni049B.sc</key>
+			<string>added</string>
 			<key>questiondown.sc uni04A2</key>
 			<string>added</string>
 			<key>questiondown.sc uni04AF.sc</key>
@@ -17854,8 +19238,6 @@
 			<key>questiondown.sc uni1FD8</key>
 			<string>added</string>
 			<key>questiondown.sc uni1FD9</key>
-			<string>added</string>
-			<key>questiondown.sc uni2135.sc</key>
 			<string>added</string>
 			<key>questiondown.sc uni2C60</key>
 			<string>added</string>
@@ -18353,8 +19735,6 @@
 			<string>added</string>
 			<key>quotedblbase uni0280.sc</key>
 			<string>added</string>
-			<key>quotedblbase uni0281</key>
-			<string>added</string>
 			<key>quotedblbase uni0282</key>
 			<string>added</string>
 			<key>quotedblbase uni0283</key>
@@ -18472,6 +19852,8 @@
 			<key>quotedblbase uni0492</key>
 			<string>added</string>
 			<key>quotedblbase uni049A</key>
+			<string>added</string>
+			<key>quotedblbase uni049B.sc</key>
 			<string>added</string>
 			<key>quotedblbase uni04A2</key>
 			<string>added</string>
@@ -18599,6 +19981,8 @@
 			<string>added</string>
 			<key>quotedblbase uni1E5E</key>
 			<string>added</string>
+			<key>quotedblbase uni1E5F</key>
+			<integer>-106</integer>
 			<key>quotedblbase uni1E9E</key>
 			<string>added</string>
 			<key>quotedblbase uni1EA0</key>
@@ -20613,6 +21997,8 @@
 			<string>added</string>
 			<key>uni01C7 uni0185</key>
 			<string>added</string>
+			<key>uni01C7 uni018C</key>
+			<string>added</string>
 			<key>uni01C7 uni0195</key>
 			<string>added</string>
 			<key>uni01C7 uni019A</key>
@@ -22389,8 +23775,6 @@
 			<string>added</string>
 			<key>uni026E uni0279</key>
 			<string>added</string>
-			<key>uni026E uni0281</key>
-			<string>added</string>
 			<key>uni026E uni0282</key>
 			<string>added</string>
 			<key>uni026E uni0283</key>
@@ -22599,12 +23983,6 @@
 			<string>added</string>
 			<key>uni0281 uni0282</key>
 			<string>added</string>
-			<key>uni0281 uni02A6</key>
-			<string>added</string>
-			<key>uni0281 uni02A7</key>
-			<string>added</string>
-			<key>uni0281 uni02A8</key>
-			<string>added</string>
 			<key>uni0282 uni026C</key>
 			<string>added</string>
 			<key>uni0282 uni0282</key>
@@ -22677,29 +24055,39 @@
 			<string>added</string>
 			<key>uni0283 zerosuperior</key>
 			<string>added</string>
-			<key>uni0284 asterisk</key>
+			<key>uni0284 b</key>
+			<string>added</string>
+			<key>uni0284 bracketright</key>
+			<string>added</string>
+			<key>uni0284 eightsuperior</key>
+			<string>added</string>
+			<key>uni0284 h</key>
 			<string>added</string>
 			<key>uni0284 hbar</key>
+			<string>added</string>
+			<key>uni0284 k</key>
+			<string>added</string>
+			<key>uni0284 l</key>
 			<string>added</string>
 			<key>uni0284 ninesuperior</key>
 			<string>added</string>
 			<key>uni0284 ordfeminine</key>
 			<string>added</string>
-			<key>uni0284 ordmasculine</key>
+			<key>uni0284 parenright</key>
 			<string>added</string>
-			<key>uni0284 question</key>
+			<key>uni0284 quotedblright</key>
 			<string>added</string>
-			<key>uni0284 sixsuperior</key>
+			<key>uni0284 quoteright</key>
 			<string>added</string>
-			<key>uni0284 theta</key>
+			<key>uni0284 twosuperior</key>
 			<string>added</string>
-			<key>uni0284 uni0294</key>
+			<key>uni0284 uni026B</key>
 			<string>added</string>
-			<key>uni0284 uni0295</key>
+			<key>uni0284 uni026C</key>
 			<string>added</string>
-			<key>uni0284 uni02A1</key>
+			<key>uni0284 uni026D</key>
 			<string>added</string>
-			<key>uni0284 uni02A2</key>
+			<key>uni0284 uni026E</key>
 			<string>added</string>
 			<key>uni0284 zerosuperior</key>
 			<string>added</string>
@@ -23119,8 +24507,6 @@
 			<string>added</string>
 			<key>uni02A5 uni027B</key>
 			<string>added</string>
-			<key>uni02A5 uni0281</key>
-			<string>added</string>
 			<key>uni02A5 uni0283</key>
 			<string>added</string>
 			<key>uni02A5 uni028C</key>
@@ -23222,8 +24608,6 @@
 			<key>uni02AF bracketright</key>
 			<string>added</string>
 			<key>uni02AF parenright</key>
-			<string>added</string>
-			<key>uni03CF uni03DF</key>
 			<string>added</string>
 			<key>uni03CF uni03E1</key>
 			<string>added</string>
@@ -24853,6 +26237,10 @@
 			<string>added</string>
 			<key>uni1EA8 uni1E39</key>
 			<string>added</string>
+			<key>uni1EA9 quotedblright</key>
+			<integer>-106</integer>
+			<key>uni1EA9 quoteright</key>
+			<integer>-106</integer>
 			<key>uni1EA9.sc bracketright</key>
 			<string>added</string>
 			<key>uni1EA9.sc parenright</key>
@@ -24884,9 +26272,9 @@
 			<key>uni1EBF parenright</key>
 			<string>added</string>
 			<key>uni1EBF quotedblright</key>
-			<string>added</string>
+			<integer>-81</integer>
 			<key>uni1EBF quoteright</key>
-			<string>added</string>
+			<integer>-81</integer>
 			<key>uni1EC0 uni1D6C</key>
 			<string>added</string>
 			<key>uni1EC0 uni1E39</key>
@@ -24912,9 +26300,9 @@
 			<key>uni1EC1 quotedblleft</key>
 			<string>added</string>
 			<key>uni1EC1 quotedblright</key>
-			<string>added</string>
+			<integer>-81</integer>
 			<key>uni1EC1 quoteright</key>
-			<string>added</string>
+			<integer>-81</integer>
 			<key>uni1EC1 sevensuperior</key>
 			<string>added</string>
 			<key>uni1EC1 sixsuperior</key>
@@ -24978,9 +26366,9 @@
 			<key>uni1EC3 question</key>
 			<string>added</string>
 			<key>uni1EC3 quotedblright</key>
-			<string>added</string>
+			<integer>-81</integer>
 			<key>uni1EC3 quoteright</key>
-			<string>added</string>
+			<integer>-81</integer>
 			<key>uni1EC3 sevensuperior</key>
 			<string>added</string>
 			<key>uni1EC3 sixsuperior</key>
@@ -25219,6 +26607,10 @@
 			<string>added</string>
 			<key>uni1ED3 ordfeminine</key>
 			<string>added</string>
+			<key>uni1ED3 quotedblright</key>
+			<integer>-63</integer>
+			<key>uni1ED3 quoteright</key>
+			<integer>-63</integer>
 			<key>uni1ED3 uni0209</key>
 			<string>added</string>
 			<key>uni1ED3 uni1E2F</key>
@@ -25262,9 +26654,9 @@
 			<key>uni1ED5 parenright</key>
 			<string>added</string>
 			<key>uni1ED5 quotedblright</key>
-			<string>added</string>
+			<integer>-63</integer>
 			<key>uni1ED5 quoteright</key>
-			<string>added</string>
+			<integer>-63</integer>
 			<key>uni1ED5 twosuperior</key>
 			<string>added</string>
 			<key>uni1ED5 uni01D0</key>

@@ -7,10 +7,10 @@
 			<point x="-57" y="62" type="line"/>
 			<point x="23" y="62" type="line" smooth="yes"/>
 			<point x="57" y="62"/>
-			<point x="131" y="130"/>
-			<point x="139" y="160" type="curve" smooth="yes"/>
-			<point x="343" y="934" type="line" smooth="yes"/>
-			<point x="348" y="953"/>
+			<point x="128" y="131"/>
+			<point x="136" y="160" type="curve" smooth="yes"/>
+			<point x="346" y="934" type="line" smooth="yes"/>
+			<point x="351" y="952"/>
 			<point x="346" y="971"/>
 			<point x="323" y="971" type="curve" smooth="yes"/>
 			<point x="173" y="971" type="line"/>
@@ -22,10 +22,10 @@
 			<point x="1491" y="971" type="line"/>
 			<point x="1396" y="971" type="line" smooth="yes"/>
 			<point x="1365" y="971"/>
-			<point x="1359" y="957"/>
-			<point x="1352" y="930" type="curve" smooth="yes"/>
-			<point x="1131" y="99" type="line" smooth="yes"/>
-			<point x="1124" y="73"/>
+			<point x="1361" y="956"/>
+			<point x="1354" y="930" type="curve" smooth="yes"/>
+			<point x="1129" y="99" type="line" smooth="yes"/>
+			<point x="1122" y="73"/>
 			<point x="1131" y="62"/>
 			<point x="1158" y="62" type="curve" smooth="yes"/>
 			<point x="1241" y="62" type="line"/>
@@ -34,14 +34,14 @@
 			<point x="738" y="62" type="line"/>
 			<point x="835" y="62" type="line" smooth="yes"/>
 			<point x="862" y="62"/>
-			<point x="877" y="72"/>
-			<point x="884" y="99" type="curve" smooth="yes"/>
-			<point x="1102" y="933" type="line"/>
+			<point x="873" y="73"/>
+			<point x="880" y="99" type="curve" smooth="yes"/>
+			<point x="1106" y="933" type="line"/>
 			<point x="564" y="-6" type="line"/>
 			<point x="474" y="-6" type="line"/>
-			<point x="431" y="918" type="line"/>
-			<point x="229" y="160" type="line" smooth="yes"/>
-			<point x="220" y="128"/>
+			<point x="433" y="918" type="line"/>
+			<point x="227" y="160" type="line" smooth="yes"/>
+			<point x="218" y="127"/>
 			<point x="269" y="62"/>
 			<point x="304" y="62" type="curve" smooth="yes"/>
 			<point x="392" y="62" type="line"/>
@@ -60,11 +60,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-15</string>
+				<string>2026-12-27</string>
 				<key>glyph</key>
-				<string>71bc086bd99a</string>
+				<string>48111bc5b31c</string>
 				<key>review</key>
-				<string>the designer, 2026-12-15: Bold Italic small caps approved (proofs/2026-12/bi-sc-accept-2026-12-15.pdf)</string>
+				<string>proofs/2026-12/glyph-mends-trial-2026-12-27.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>821f3cec30ce</string>
+				<key>why</key>
+				<string>in the Bold Italic, the glyph audit, approved 2026-12-27 (glyph-mends-trial-2026-12-27.pdf): its stems straight</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>

@@ -7,10 +7,10 @@
 			<point x="-49" y="55" type="line"/>
 			<point x="20" y="55" type="line" smooth="yes"/>
 			<point x="72" y="55"/>
-			<point x="135" y="127"/>
-			<point x="143" y="157" type="curve" smooth="yes"/>
-			<point x="349" y="938" type="line" smooth="yes"/>
-			<point x="356" y="964"/>
+			<point x="132" y="128"/>
+			<point x="140" y="157" type="curve" smooth="yes"/>
+			<point x="352" y="938" type="line" smooth="yes"/>
+			<point x="359" y="964"/>
 			<point x="350" y="979"/>
 			<point x="322" y="979" type="curve" smooth="yes"/>
 			<point x="192" y="979" type="line"/>
@@ -22,10 +22,10 @@
 			<point x="1430" y="979" type="line"/>
 			<point x="1316" y="979" type="line" smooth="yes"/>
 			<point x="1285" y="979"/>
-			<point x="1280" y="965"/>
-			<point x="1273" y="938" type="curve" smooth="yes"/>
-			<point x="1048" y="92" type="line" smooth="yes"/>
-			<point x="1041" y="66"/>
+			<point x="1282" y="964"/>
+			<point x="1275" y="938" type="curve" smooth="yes"/>
+			<point x="1046" y="92" type="line" smooth="yes"/>
+			<point x="1039" y="66"/>
 			<point x="1046" y="55"/>
 			<point x="1073" y="55" type="curve" smooth="yes"/>
 			<point x="1182" y="55" type="line"/>
@@ -34,16 +34,16 @@
 			<point x="713" y="55" type="line"/>
 			<point x="832" y="55" type="line" smooth="yes"/>
 			<point x="859" y="55"/>
-			<point x="872" y="65"/>
-			<point x="879" y="92" type="curve" smooth="yes"/>
-			<point x="1112" y="979" type="line"/>
+			<point x="868" y="66"/>
+			<point x="875" y="92" type="curve" smooth="yes"/>
+			<point x="1116" y="979" type="line"/>
 			<point x="1082" y="979" type="line"/>
 			<point x="531" y="-8" type="line"/>
 			<point x="482" y="-8" type="line"/>
 			<point x="451" y="979" type="line"/>
-			<point x="430" y="979" type="line"/>
-			<point x="211" y="157" type="line" smooth="yes"/>
-			<point x="203" y="128"/>
+			<point x="432" y="979" type="line"/>
+			<point x="209" y="157" type="line" smooth="yes"/>
+			<point x="201" y="128"/>
 			<point x="231" y="55"/>
 			<point x="290" y="55" type="curve" smooth="yes"/>
 			<point x="365" y="55" type="line"/>
@@ -62,14 +62,23 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-14</string>
+				<string>2026-12-27</string>
 				<key>glyph</key>
-				<string>b0a6a0f1f77b</string>
+				<string>e6c4c94a638d</string>
 				<key>review</key>
-				<string>the designer, 2026-12-14: Italic small caps approved (proofs/2026-12/sc-mixed-text-2026-12-14.pdf)</string>
+				<string>proofs/2026-12/glyph-mends-trial-2026-12-27.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>ea1a7889503c</string>
+				<key>why</key>
+				<string>the glyph audit, approved 2026-12-27 (glyph-mends-trial-2026-12-27.pdf): its stems straight</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
-			<string>small cap draft</string>
+			<string>drawn</string>
 			<key>org.myiadidot.smallcapDraft</key>
 			<true/>
 		</dict>

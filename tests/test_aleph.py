@@ -18,14 +18,12 @@ def test_upright_aleph_height_spacing_and_smallcap_features():
         assert glyph.width == before.width
         assert glyph.anchors == before.anchors
         assert glyph.unicodes == before.unicodes
-        if 'Italic' in style:
-            assert glyph == before
-        else:
-            bounds = glyph.getBounds(None)
-            assert abs(bounds[1]) < 1
-            assert abs(bounds[3] - 1434) < 1
-            expected = drawing(bold=style == 'Bold', tall=True, width=glyph.width)
-            assert glyph.contours == expected.contours
+        # one upright drawing, at the capitals' height, in the four styles
+        bounds = glyph.getBounds(None)
+        assert abs(bounds[1]) < 1
+        assert abs(bounds[3] - 1434) < 1
+        expected = drawing(bold='Bold' in style, tall=True, width=glyph.width)
+        assert glyph.contours == expected.contours
         small = font['uni2135.sc']
         assert small.unicodes == []
         assert small.width == glyph.width

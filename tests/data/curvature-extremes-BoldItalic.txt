@@ -13,7 +13,6 @@ Theta extremes 2                 # 2026-12-10: accepted, not seen (sheet bi-extr
 Thorn extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.7x at 1100,853 r 386|665
 a.ipa extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 591,900 r 368|756
 alpha extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.3x at 394,77 r 50|113
-asciitilde extremes 2            # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.0x at 1069,303 r 337|664 ; 1.9x at 417,708 r 350|648
 asterisk extremes 4              # 2026-12-11 Bold Italic pre-spacing Batch A (proofs/2026-12/bi-prespacing-batchA-2026-12-11.pdf) and italic vertical composites Option B (proofs/2026-12/italic-vertical-composites-2026-12-11.pdf): 4.0x
 b extremes 1                     # 2026-12-13 b's bottom-left corner rounded (proofs/2026-12/italic-b-p-hooks-2026-12-13.pdf): 2.0x where the new curve leaves the bowl's extreme at 98,272, as the accepted Bold Italic extremes: 2.0x at
 b.sc extremes 1                  # BI small caps gain 0.8 (TODO 3a): 1.8x at 865,795 r 547|998
@@ -97,6 +96,7 @@ seven.sc extremes 1              # small-cap signs scaled from the full-size one
 sevensuperior extremes 1         # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 1.9x at 428,636 r 377|195
 t_h extremes 1                   # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.9x at 1345,820 r 39|191
 theta extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 10.8x at 797,1200 r 388|36
+theta.sc extremes 1              # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 17.4x at 936,734 r 1544|26948
 thetasymbolgreek extremes 1      # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 750,1392 r 293|165
 thorn.sc extremes 1              # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 three extremes 1                 # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 1195,1035 r 469|223
@@ -246,11 +246,13 @@ uni02AB extremes 1               # p11-ipa-extensions: 3.3x at 931,629 r 609|185
 uni02AE extremes 2               # p11-ipa-extensions: 2.5x at 339,837 r 54|137 ; 2.1x at 337,884 r 140|288
 uni02AF extremes 3               # hook joins (2026-12-23): 2.7x at 409,831 r 43|118 ; 2.6x at 853,-561 r 61|159 ; 2.1x at 417,884 r 123|255
 uni02B4 extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2.6x at 347,6
+uni02B5 extremes 1               # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 3.4x at 491,446 r 34|114
 uni02B8 extremes 2               # 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 3.1x at 372,579 r 52|162 ; 2.8x at 295,293 r 45|127
 uni02C0 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.1x at 285,1217 r 63|132
 uni02E2 extremes 1               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2.9x at 396,9
 uni02E3 extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.8x at 718,1123 r 18|69
 uni02F7 extremes 2               # Phase 11: add remaining 36 Spacing Modifier Letters (U+02B0-02FF): 3.7x at 383,-176 r 174|47 ; 3.7x at 35,-200 r 174|47
+uni03CF extremes 1               # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 2.0x at 1242,1315 r 81|39
 uni03D7 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.5x at 208,-23 r 266|77
 uni03DA extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.8x at 780,1459 r 1173|656
 uni03DB extremes 3               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.8x at 78,243 r 337|1264 ; 2.2x at 729,72 r 215|482 ; 1.9x at 325,-302 r 581|306
@@ -395,7 +397,6 @@ uni1DB5 extremes 1               # phase 11 palatal hooks (2026-12-18): 6.5x at 
 uni1DB6 extremes 2               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.0x at 379,1103 r 123|25 ; 3.5x at 717,696 r 19|5
 uni1DB7 extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 35.2x at 576,918 r 164|5766
 uni1DBB extremes 1               # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 2.3x at 434,633 r 281|124
-uni1DBC extremes 2               # phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 4.0x at 561,2
 uni1DBD extremes 1               # Phase 11 ȡ ȴ ȵ ȶ and the curls redrawn (2026-12-22, proofs/2026-12/p11-latin-curl-2026-12-22.pdf): 5.7x at 257,723 r 9|54
 uni1DBF extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 12.1x at 641,1273 r 219|18 ; 1.8x at 601,1389 r 2|3
 uni1EFD.sc extremes 1            # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 1.7x at 413,42 r 80|136
@@ -417,8 +418,8 @@ uni20AD extremes 1               # 2026-12-11 Bold Italic capitals redrawn onto 
 uni20AE extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 1.9x at 756,1352 r 110|203
 uni20B4 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 4.6x at 665,1330 r 9|40
 uni20BC extremes 2               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.7x at 1186,1141 r 4160|1568 ; 2.0x at 1455,970 r 757|1521
-uni2135 extremes 1               # 2026-12-12 Phase 5 remaining Italic glyphs (Euro Option B, dollar, zero, trademark, uni2135) + Bold Italic uni2135 & uni0474 (proofs/2026-12/phase5-italic-remaining-2026-12-12.pdf): 7.6x at 190,783 r
-uni2205 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 2.4x at 799,1311 r 691|1634
+uni2135 extremes 6               # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 64.7x at 235,1081 r 42|2750 ; 23.8x at 983,105 r 1343|56 ; 13.0x at 1024,804 r 9|122 ; 2.8x at 1017,0 r 117|32
+uni2135.sc extremes 6            # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 63.8x at 235,823 r 26|1680 ; 24.0x at 983,59 r 827|34 ; 13.2x at 1024,606 r 12|159 ; 2.7x at 1017,-23 r 149|40
 uni24D0 extremes 1               # 2026-12-10: accepted, not seen (sheet bi-extremes-g2-trial): 3.5x at 867,997 r 156|552
 uni2C64 extremes 1               # Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): 2.6x at 412,-350 r 76|198
 uni2C69 extremes 1               # 2026-12-21 Phase 11 Ⱪ ⱪ ⱬ (proofs/2026-12/p11-latin-descenders-2026-12-21.pdf): their bases' own (K k z): 2.4x at 1282,1315 r 82|35

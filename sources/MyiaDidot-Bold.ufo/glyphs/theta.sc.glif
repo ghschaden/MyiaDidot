@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="theta.sc" format="2">
-	<advance width="1262"/>
+	<advance width="1282"/>
 	<outline>
 		<contour>
 			<point x="66" y="515" type="curve" smooth="yes"/>
@@ -17,22 +17,32 @@
 			<point x="66" y="176"/>
 		</contour>
 		<contour>
-			<point x="362" y="517" type="line"/>
-			<point x="362" y="166"/>
-			<point x="447" y="29"/>
+			<point x="362" y="515" type="curve" smooth="yes"/>
+			<point x="362" y="188"/>
+			<point x="434" y="29"/>
 			<point x="660" y="29" type="curve" smooth="yes"/>
-			<point x="872" y="29"/>
-			<point x="958" y="166"/>
-			<point x="958" y="517" type="curve"/>
+			<point x="885" y="29"/>
+			<point x="958" y="188"/>
+			<point x="958" y="515" type="curve" smooth="yes"/>
+			<point x="958" y="843"/>
+			<point x="885" y="1010"/>
+			<point x="660" y="1010" type="curve" smooth="yes"/>
+			<point x="434" y="1010"/>
+			<point x="362" y="843"/>
 		</contour>
 		<contour>
-			<point x="348" y="570" type="curve"/>
-			<point x="973" y="570" type="line"/>
-			<point x="960" y="856"/>
-			<point x="872" y="1010"/>
-			<point x="660" y="1010" type="curve" smooth="yes"/>
-			<point x="447" y="1010"/>
-			<point x="360" y="856"/>
+			<point x="439" y="397" type="line"/>
+			<point x="439" y="705" type="line"/>
+			<point x="512" y="705" type="line"/>
+			<point x="512" y="612" type="line"/>
+			<point x="808" y="612" type="line"/>
+			<point x="808" y="705" type="line"/>
+			<point x="881" y="705" type="line"/>
+			<point x="881" y="397" type="line"/>
+			<point x="808" y="397" type="line"/>
+			<point x="808" y="489" type="line"/>
+			<point x="512" y="489" type="line"/>
+			<point x="512" y="397" type="line"/>
 		</contour>
 	</outline>
 	<lib>
@@ -40,11 +50,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-20</string>
+				<string>2026-12-27</string>
 				<key>glyph</key>
-				<string>c2c33b7d49f4</string>
+				<string>66a600ad8a34</string>
 				<key>review</key>
-				<string>proofs/2026-11/smallcap-overshoot-Bold-2026-11-20.pdf</string>
+				<string>proofs/2026-12/glyph-mends-trial-2026-12-27.pdf</string>
+			</dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>27d84c1ef850</string>
+				<key>why</key>
+				<string>the glyph audit, approved 2026-12-27 (glyph-mends-trial-2026-12-27.pdf): the serifed bar of Θ</string>
 			</dict>
 		</dict>
 	</lib>

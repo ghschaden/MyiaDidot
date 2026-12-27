@@ -73,7 +73,7 @@ bend n 302,601 # 14.6
 bend ordfeminine 620,1010 # 6.9
 bend pi 655,291 # 14.1
 bend pi 776,196 # 6.1
-bend quotesingle 512,1346 # 6.5
+bend quotesingle 496,1286 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 6.9
 bend r 312,601 # 14.6
 bend t_h 1360,500 # 4.6
 bend tau 321,291 # 13.7
@@ -163,7 +163,7 @@ bend uni02AB 254,268 # p11-ipa-extensions: 4.4
 bend uni02B2 343,1011 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 7
 bend uni02B3 312,1003 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 6.9
 bend uni02B4 431,824 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 8.4
-bend uni02B5 434,615 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 9.2
+bend uni02B5 424,595 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 8.6
 bend uni03DE 1107,805 # 19.7
 bend uni03DE 255,576 # 60.6
 bend uni03DF.sc 814,582 # 23
@@ -243,6 +243,7 @@ bend uni1DA9 238,600 # Phase 11 cap modifiers, extIPA, turned k; Italic superior
 bend uni1DAC 312,1002 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 7.2
 bend uni1DAD 753,667 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 7
 bend uni1DAF 312,1003 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 7.1
+bend uni1DB9 618,808 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 8
 bend uni1E9A 783,250 # Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): 13.6
 bend uni1E9D 286,946 # Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): 15.2
 bend uni1EFB 254,268 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 4.4
@@ -311,6 +312,8 @@ knee uni0257.sc 287,99 # 14.9 ; moved, 3a batch B (2026-12-15): stems lighter (r
 knee uni0270 1093,-546 # 4.4
 knee uni027B 341,250 # 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 9.3
 knee uni0280.sc 273,80 # 14.9 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
+knee uni0281 103,64 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 7.9
+knee uni0281 307,797 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 3.1
 knee uni0299 276,78 # 2.5
 knee uni02A0 448,-364 # p11-ipa-extensions: 7.2
 knee uni02A3 934,1396 # 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 4.5
@@ -318,6 +321,7 @@ knee uni02A3 935,1399 # 2026-12-26 heavier hairlines (proofs/2026-12/italic-hair
 knee uni02E1 357,1450 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 5.6
 knee uni043A.sc 314,938 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 knee uni044F.sc 824,92 # 5.5
+knee uni049B.sc 314,938 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 3.5
 knee uni04AF 177,-381 # 5
 knee uni04B3.sc 531,903 # 3.9
 knee uni1D03 302,78 # Phase 11 Uralic small caps: 2.5
@@ -360,9 +364,10 @@ offset R 499,690 # 2
 offset Theta 550,589 # 5.1
 offset Theta 895,589 # 4.3
 offset Thorn 589,1019 # 3.2
-offset Xi 401,1189 # 4.1
-offset Xi 478,589 # 5.1
-offset Xi 954,589 # 4.3
+offset Xi 1334,1130 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 3
+offset Xi 385,1130 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 4.4
+offset Xi 496,656 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 4.3
+offset Xi 972,656 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 3.7
 offset ae.sc 844,490 # G C2 and unified 14.9 deg beak/arm serifs approved 2026-12-12 (proofs/2026-12/g-and-serifs-review-2026-12-12.pdf): 5
 offset b.sc 397,504 # 8.4
 offset cent 709,837 # 2.1
@@ -442,12 +447,14 @@ offset tbar 346,601 # 10.3
 offset tbar 404,806 # 4
 offset tbar.sc 421,511 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 2
 offset tbar.sc 591,511 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 1.8
+offset theta.sc 446,427 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 3.8
+offset theta.sc 702,427 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 4.3
 offset thorn.sc 322,270 # 4.4; 2026-12-23: the letter as approved 2026-12-14, counted since the Regular's þ.sc stands on the line
 offset thorn.sc 448,731 # 4
 offset u10784 375,900 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 3.8
 offset u10795 270,736 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 8.8
 offset u10797 270,736 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 9.1
-offset u10798 417,892 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 1.8
+offset u10798 344,892 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 1.8
 offset u107AF 264,1113 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 5.5
 offset u107AF 375,1113 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 5.5
 offset u1DF09 406,806 # Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 8.9
@@ -491,7 +498,7 @@ offset uni027D.sc 386,495 # 6.2
 offset uni0280 369,424 # 5
 offset uni0280.sc 343,347 # 6.6 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
 offset uni0280.sc 459,787 # 6.8 ; moved, 3a batch B (2026-12-15): stems lighter (reweight.py), the designer's option A
-offset uni0281 364,490 # 6
+offset uni0281 370,412 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 5.1
 offset uni0287 167,23 # p11-ipa-extensions: 9.9
 offset uni0287 334,23 # p11-ipa-extensions: 9.9
 offset uni0288 239,806 # 9.9
@@ -508,8 +515,10 @@ offset uni02A8 247,806 # p11-ipa-extensions: 9.9
 offset uni02A8 414,806 # p11-ipa-extensions: 9.9
 offset uni02B0 270,736 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 6.6
 offset uni02B1 270,736 # Phase 11 cap modifiers, extIPA, turned k; Italic superiors harmonized: 9.1
+offset uni02B6 375,891 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 2.9
 offset uni03CF 476,595 # 1.6
 offset uni03D7.sc 368,433 # 2
+offset uni03D7.sc 796,388 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 6.7
 offset uni03DC 515,737 # 1.6
 offset uni03DD 274,244 # 2.9
 offset uni03DD.sc 396,532 # 3.8
@@ -559,7 +568,7 @@ offset uni0497 828,419 # 4.2
 offset uni0497.sc 664,498 # 7.2
 offset uni0497.sc 848,498 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
 offset uni049B 404,438 # 3.7
-offset uni049B.sc 368,433 # 2
+offset uni049B.sc 377,498 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 5.6
 offset uni04A3 403,416 # 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 2.2
 offset uni04A3 664,250 # 2.3
 offset uni04A3 707,416 # 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 3.2
@@ -645,10 +654,8 @@ offset uniA7B4 503,702 # 2.1
 offset uniA7B5.sc 396,504 # 9.4
 offset uniA7F8 454,1043 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 5.1
 offset uniA7F8 781,1043 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 4.2
-offset xi.sc 1016,842 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
-offset xi.sc 301,842 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
-offset xi.sc 375,422 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
-offset xi.sc 719,422 # approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+offset xi.sc 388,470 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 6.3
+offset xi.sc 732,470 # the redrawn letters of 2026-12-27, looked at enlarged (glyph-mends-trial-2026-12-27.pdf): 6.4
 offset yen 181,461 # 10.1
 offset yen 437,399 # 6
 offset yen 622,399 # 4.5

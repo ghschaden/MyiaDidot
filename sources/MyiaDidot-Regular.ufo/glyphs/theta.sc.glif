@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="theta.sc" format="2">
-	<advance width="1171"/>
+	<advance width="1190"/>
 	<outline>
 		<contour>
 			<point x="86" y="516" type="curve" smooth="yes"/>
@@ -17,22 +17,32 @@
 			<point x="86" y="176"/>
 		</contour>
 		<contour>
-			<point x="284" y="522" type="line"/>
-			<point x="284" y="159"/>
-			<point x="418" y="21"/>
+			<point x="284" y="516" type="curve" smooth="yes"/>
+			<point x="284" y="185"/>
+			<point x="405" y="21"/>
 			<point x="613" y="21" type="curve" smooth="yes"/>
-			<point x="808" y="21"/>
-			<point x="943" y="159"/>
-			<point x="943" y="522" type="curve"/>
+			<point x="821" y="21"/>
+			<point x="943" y="185"/>
+			<point x="943" y="516" type="curve" smooth="yes"/>
+			<point x="943" y="847"/>
+			<point x="821" y="1018"/>
+			<point x="613" y="1018" type="curve" smooth="yes"/>
+			<point x="405" y="1018"/>
+			<point x="284" y="847"/>
 		</contour>
 		<contour>
-			<point x="285" y="567" type="curve"/>
-			<point x="942" y="567" type="line"/>
-			<point x="930" y="864"/>
-			<point x="810" y="1018"/>
-			<point x="613" y="1018" type="curve" smooth="yes"/>
-			<point x="416" y="1018"/>
-			<point x="297" y="864"/>
+			<point x="426" y="400" type="line"/>
+			<point x="426" y="705" type="line"/>
+			<point x="466" y="705" type="line"/>
+			<point x="466" y="612" type="line"/>
+			<point x="761" y="612" type="line"/>
+			<point x="761" y="705" type="line"/>
+			<point x="801" y="705" type="line"/>
+			<point x="801" y="400" type="line"/>
+			<point x="761" y="400" type="line"/>
+			<point x="761" y="493" type="line"/>
+			<point x="466" y="493" type="line"/>
+			<point x="466" y="400" type="line"/>
 		</contour>
 	</outline>
 </glyph>
