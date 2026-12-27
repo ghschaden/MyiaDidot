@@ -7,14 +7,9 @@
 			<point x="1457" y="1434" type="line"/>
 			<point x="1457" y="1023" type="line"/>
 			<point x="1343" y="1023" type="line"/>
-			<point x="1343" y="1046"/>
-			<point x="1349" y="1074"/>
-			<point x="1354" y="1102" type="curve" smooth="yes"/>
-			<point x="1361" y="1141"/>
-			<point x="1368" y="1177"/>
-			<point x="1360" y="1196" type="curve" smooth="yes"/>
-			<point x="1338" y="1246"/>
-			<point x="1303" y="1252"/>
+			<point x="1343" y="1144" type="line" smooth="yes"/>
+			<point x="1343" y="1220"/>
+			<point x="1315" y="1252"/>
 			<point x="1249" y="1252" type="curve" smooth="yes"/>
 			<point x="974" y="1252" type="line"/>
 			<point x="974" y="1248" type="line"/>
@@ -32,15 +27,10 @@
 			<point x="576" y="1248" type="curve"/>
 			<point x="576" y="1252" type="line"/>
 			<point x="301" y="1252" type="line" smooth="yes"/>
-			<point x="247" y="1252"/>
-			<point x="212" y="1246"/>
-			<point x="190" y="1196" type="curve" smooth="yes"/>
-			<point x="182" y="1177"/>
-			<point x="189" y="1140"/>
-			<point x="196" y="1102" type="curve" smooth="yes"/>
-			<point x="201" y="1074"/>
-			<point x="206" y="1046"/>
-			<point x="206" y="1023" type="curve"/>
+			<point x="235" y="1252"/>
+			<point x="206" y="1220"/>
+			<point x="206" y="1144" type="curve" smooth="yes"/>
+			<point x="206" y="1023" type="line"/>
 			<point x="93" y="1023" type="line"/>
 			<point x="93" y="1434" type="line"/>
 			<point x="715" y="1434" type="line"/>
@@ -77,11 +67,11 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-11-07</string>
+				<string>2026-12-27</string>
 				<key>glyph</key>
-				<string>ffd9962b702e</string>
+				<string>dc1973fcdc38</string>
 				<key>review</key>
-				<string>docs/2026-11/bold-greek-smallcaps-review-2026-11-07.md</string>
+				<string>proofs/2026-12/audit-last-mends-trial-2026-12-27.pdf</string>
 			</dict>
 		</dict>
 	</lib>

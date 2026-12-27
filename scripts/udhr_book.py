@@ -14,6 +14,7 @@ page is in-quarto, 245 x 320 mm, with margins after the Van de Graaf canon;
 """
 
 import argparse
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -79,7 +80,8 @@ PREAMBLE = r"""% One quarto page per language: the UDHR (UDHR in Unicode project
 
 
 def tex(s):
-    return "".join(SPECIALS.get(c, c) for c in " ".join(s.split()))
+    """s for TeX, its white space evened out (not the no-break spaces)"""
+    return "".join(SPECIALS.get(c, c) for c in re.sub(r"[ \t\r\n]+", " ", s).strip(" "))
 
 
 def fetch(code, cache):

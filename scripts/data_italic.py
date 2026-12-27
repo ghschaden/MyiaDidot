@@ -1701,7 +1701,8 @@ ITALIC_STANDS_AS = {"quotesinglbase": "comma", "quotedblbase": "comma"}
 #   max_dy*SLANT*w_factor;
 # - ("lower", factor): lowered superior figures (inferiors, .dnom) shifted left
 #   by dy*SLANT*factor (0.72 centers H₂O / x₁₂ cleanly);
-# - ("place", base, offset, ...): that base's components at these offsets.
+# - ("place", base, offset, ...): that base's components at these offsets;
+# - ("tone", x, tone_x): a circumflex and the tone mark beside it, at these x.
 # Bold Italic follows automatically via make_bold.tx_offset (divide is
 # drawn there); divide & plusminus stay upright (0.0 deg) to match upright plus & minus.
 ITALIC_SLANT_COMPOSITES = {
@@ -1721,6 +1722,14 @@ ITALIC_SLANT_COMPOSITES = {
     # lifted by +720 without slant shear.
     "ldot": ("shift", "dotaccent", -258),
     "Ldot": ("shift", "period", 68),
+    # the Vietnamese tone beside its circumflex (2026-12-27, the slant had
+    # carried it far right, ể nearly on a following b h l): 50 from it; the
+    # small letters' pair 70 to the left, halfway to where it stood clear of
+    # them, the capitals' and small caps' circumflex in the letter's middle
+    # (proofs/2026-12/vietnamese-centring-trial-2026-12-27.pdf, the designer)
+    "circumflex_acute": ("tone", -70, 314), "circumflex_grave": ("tone", -70, 204),
+    "circumflex_hook": ("tone", -70, 315), "Circumflex_Acute": ("tone", 0, 466),
+    "Circumflex_Grave": ("tone", 0, 418), "Circumflex_Hook": ("tone", 0, 416),
     # both dots over the bar's middle, 139 from it (2026-12-26, proofs/2026-12/signs-sides-trial-2026-12-26.pdf)
     "divide": ("place", "period", (334, 724), (334, 110)),
 }

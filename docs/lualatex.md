@@ -121,7 +121,8 @@ All features can be set for the whole font (in the brackets of
 | Long s (ſ, with its ligatures ſt ſſ …) | `Style = Historic` | `hist` |
 | Romanian ș ț without the language | `StylisticSet = 1` | `ss01` |
 | SS for ß in small caps | `StylisticSet = 2` | `ss02` |
-| Greek initial and medial theta | `StylisticSet = 11` | `ss11` |
+| Greek curled theta (ϑ) at the start of words | `StylisticSet = 11` | `ss11` |
+| Greek curled beta (ϐ) inside words | `StylisticSet = 12` | `ss12` |
 
 The standard ligatures (fi ff fl …), kerning and the case-sensitive forms
 are on by default. Note that long s is `Style = Historic`, not

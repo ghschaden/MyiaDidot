@@ -84,7 +84,8 @@ each feature.
 | `locl` | Localized forms. The language tag must be set in the application. |
 | `ss01` | Romanian comma-below Ș ș Ț ț in place of the cedilla forms |
 | `ss02` | SS in small caps for ß and ẞ |
-| `ss11`, `calt` | Greek contextual forms (initial and medial theta) |
+| `ss11` | Greek curled theta (ϑ) at the start of words |
+| `ss12` | Greek curled beta (ϐ) inside words; plain β everywhere is the default |
 | `salt` | Stylistic alternates |
 
 These localized forms are available:

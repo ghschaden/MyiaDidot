@@ -279,7 +279,6 @@ uni023F.sc stroke 1              # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (202
 uni0240 stroke 1                 # candidate Phase 11 Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22, proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf): lc 164 against 269 (0.61, lighter)
 uni0240.sc slant 1               # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 18.7 degrees, not 15.2
 uni0240.sc stroke 1              # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): sc 284 against 258 (1.10, darker)
-uni0242.sc stroke 1              # designed (judged with its family, FONTLOG 2026-12-10) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 204 against 273 (0.75, lighter)
 uni0245 stroke 1                 # designed (as its base V) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: uc 261 against 292 (0.89, lighter)
 uni0247.sc kink 1                # candidate candidate Phase 11 barred and stroked letters (approved proofs/2026-12/p11-latin-barred-2026-12-21.pdf): 946,899 2.6 degrees
 uni0249 stroke 1                 # designed (as the Italic's line) 2026-11-09 ɉ rebuilt on the Bold Italic's j (inherits ȷ's stroke weight): lc 242 against 269 (0.90, lighter)
@@ -301,6 +300,7 @@ uni0253.sc smooth 1              # designed 3a batch B (2026-12-15): stems light
 uni025F stroke 1                 # designed (as the Italic's line) 2026-12-04 Bold Italic stale drawn audit (proofs/2026-12/bi-drawn-audit-2026-12-04.pdf): lc 242 against 269 (0.90, lighter)
 uni0260 smooth 6                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-bolds-2026-12-15.pdf): 2026-12-11 Italic & Bold Italic f / f-ligatures upper-stem alignment (proofs/2026-12/italic-f-stem-align-2026-12-11.pdf): 73,-156 2.8 degrees; 611,267 2.3 degrees; 710,601 2.8 degrees; 423,660 2.0 deg
 uni0260 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 5 against 0: 181,-323 7 degrees; 174,-329 3 degrees; 159,-344 48 degrees; 145,-373 4 degrees; 506,-61
+uni0260.sc kink 2                # candidate the redrawn letters of 2026-12-27, approved on audit-last-mends-trial-2026-12-27.pdf: 1111,945 5.2 degrees; 1183,1011 6.5 degrees
 uni0263.sc smooth 3              # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 365,-133 2.8 degrees; 362,-186 3.6 degrees; 550,-110 3.2 degrees
 uni0264 base 1                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 1% of o kept (attach)
 uni0264 stroke 1                 # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): lc 196 against 269 (0.73, lighter)
@@ -323,7 +323,7 @@ uni0272 slant 1                  # designed (judged with its family, FONTLOG 202
 uni0272.sc stroke 1              # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 143 against 282 (0.51, lighter)
 uni0274 stroke 1                 # designed (as the Italic's line) 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: lc 144 against 269 (0.53, lighter)
 uni0276 zone 1                   # accepted 2026-11-09 ɶ ᴅ at the x-height from oe.sc d.sc (derive enlarge), accepted with the letters: docs/2026-11/ipa-oe-d-smallcaps-review-2026-11-09.md: top +20 from 884
-uni0277 kink 2                   # candidate p11-ipa-extensions: 1400,440 6.5 degrees; 331,440 6.6 degrees
+uni0277 base 1                   # candidate the redrawn letters of 2026-12-27, approved on audit-last-mends-trial-2026-12-27.pdf: 56% of omega kept (attach)
 uni0278 base 1                   # designed approved 2026-10-25: bowl 5% wider with equal inner/outer expansion, smoothed counters; 45% exact/covered overlap with unexpanded o
 uni0278 style 1                  # designed approved 2026-10-25: o plus lighter through-stem and wider counters; whole silhouette closer to roman phi (0.72) than o (0.46)
 uni027C kink 4                   # candidate p11-ipa-extensions: 481,350 6.3 degrees; 368,-50 2.8 degrees; 98,-100 1.6 degrees; 222,355 2.4 degrees
@@ -379,9 +379,7 @@ uni02A7 stem 1                   # candidate p11-ipa-extensions: at 332 271 agai
 uni02A7 wobble 1                 # candidate p11-ipa-extensions: 3 against 0: 70,259 5 degrees; 304,168 9 degrees; 310,181 5 degrees
 uni02A9 smooth 1                 # candidate p11-ipa-extensions: 1113,849 2.1 degrees
 uni02A9 wobble 1                 # candidate p11-ipa-extensions: 1 against 0: 695,711 23 degrees
-uni02AA kink 1                   # candidate p11-ipa-extensions: 101,63 3.8 degrees
 uni02AA stem 1                   # candidate p11-ipa-extensions: at 740 274 against l's 252
-uni02AA wobble 1                 # candidate p11-ipa-extensions: 1 against 0: 74,286 3 degrees
 uni02AB smooth 1                 # candidate p11-ipa-extensions: 93,80 2.7 degrees
 uni02AB stem 1                   # candidate p11-ipa-extensions: at 740 271 against l's 252
 uni02AB wobble 1                 # candidate p11-ipa-extensions: 7 against 1: 70,196 6 degrees; 290,135 4 degrees; 404,207 18 degrees; 497,368 15 degrees; 498,136 139 degrees; 505,372 12 degrees; 542,390 10 degrees
@@ -616,6 +614,7 @@ uni1D9A smooth 1                 # candidate baseline: 209,-736 2.5 degrees
 uni1D9A stroke 1                 # candidate baseline: lc 88 against 269 (0.33, lighter)
 uni1D9A zone 1                   # candidate baseline: top +10 from 884
 uni1D9B step 1                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 318,1122 66 units aside
+uni1D9E wobble 1                 # candidate the redrawn letters of 2026-12-27, approved on audit-last-mends-trial-2026-12-27.pdf: 1 against 0: 558,1264 22 degrees
 uni1DA0 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 2 a
 uni1DA1 smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 526,989 2.0 degrees
 uni1DA2 wobble 1                 # candidate phase 11 modifier letters (59, 2026-12-17): approved by the designer as drawn (proofs/2026-12/p11-modifiers-2026-12-17.pdf, p11-modifier-candidates-2026-12-17.pdf; ᵠ ᵡ ᶹ ᶷ ᶽ ᶼ ᶲ mended): 1 a
@@ -728,6 +727,7 @@ v slant 1                        # designed (judged with its family, FONTLOG 202
 v.sc stroke 1                    # designed (as its base V) 2026-11-05 italic small caps at their capitals' weight (make_italic.as_capitals; Bold Italic rounds' side white, x.sc fillets): reviewed on the sheet: sc 264 against 300 (0.88, lighter)
 v.sc zone 1                      # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040
 w slant 1                        # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 19.9 degrees, not 15.2
+w.sc smooth 1                    # candidate the redrawn letters of 2026-12-27, approved on audit-last-mends-trial-2026-12-27.pdf: 1383,905 2.5 degrees
 w.sc zone 1                      # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top +4 from 1040
 x.sc stroke 1                    # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 233 against 273 (0.86, lighter)
 xi stroke 1                      # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 135 against 279 (0.48, lighter)

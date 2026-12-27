@@ -2025,3 +2025,10 @@ BOLD_ITALIC_COMMON_PAIRS = {
     "04": 55, "11": 40, "24": 15, "34": 45, "40": 50, "41": 40, "43": 70, "44": 70, "45": 70, "46": 70,
     "48": 70, "54": 45, "64": 45, "71": 15, "84": 10, "94": 45,
 }
+# the Vietnamese tone beside its circumflex, as the Italic's
+# (data_italic.ITALIC_SLANT_COMPOSITES), 50 from this style's heavier one
+ITALIC_BOLD_TONES = {
+    "circumflex_acute": ("tone", -70, 318), "circumflex_grave": ("tone", -70, 228),
+    "circumflex_hook": ("tone", -70, 351), "Circumflex_Acute": ("tone", 0, 502),
+    "Circumflex_Grave": ("tone", 0, 442), "Circumflex_Hook": ("tone", 0, 456),
+}

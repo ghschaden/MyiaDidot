@@ -23,21 +23,7 @@ Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly 
 
 A width is frozen from 1.000 on, a rare letter's too; a small fault of the outline can wait.
 
-- [ ] **Vietnamese `ế ề ể ấ ầ ẩ ố ồ ổ` in the italics**: the slant carries the tone far right, `ể b` 126 thousandths apart where the references have 188 to 352. Mend in the three marks `circumflex_acute`, `_grave`, `_hook`: the tone nearer the circumflex, both 130 units left (trial C); capitals, small caps and the combining forms to be checked with them. No width changes. On the last sheet.
 - [ ] **A reader of Greek and one of Russian or Ukrainian** for a printed page of 0.95.
-
-## Glyph audit of 2026-12-26
-
-All 2,927 glyphs, outlined and composed, looked at in the four styles beside each other, the doubtful ones enlarged and measured. Sheet with the same numbers: `proofs/2026-12/glyph-audit-2026-12-26.pdf`. A1 to A7, A9 and A10 mended 2026-12-27 as approved, but for what is listed.
-
-**A. To mend** (a fault in the drawing, the mend is plain):
-
-- [ ] **Left of A3 to A7, each by hand**: Regular and Bold `Ꞵ`: the stem steps in at the baseline; Bold `ẝ`: the bar's left end grown into the stem; `ɷ`; `Ɠ.sc`'s hook far over the small caps in the italics; Bold `ϱ` has a Latin o for its bowl, the Regular's is `ρ`'s; the Bold Italic's bar on `ð` twice as heavy as the Italic's.
-- [ ] **A8 — joins and balls**: `ʪ` (Regular, Bold) and `ʦ` (both bolds): a spur or blob where s meets the first letter; Bold `ʛ`: ball flat and run into the letter, `Ɠ.sc`'s is round; Bold `Ɲ.sc`: ball tiny; Bold `ⱳ.sc ᴪ`: ball flat; Bold `ʝ`: loop heavy, tail blunt; `ɂ.sc` in the italics: a ledge where the hook meets the stem; `ɬ.sc`: the belt a hairline in the Regular and the Italic, heavy in the bolds.
-- [ ] **Left of A9**: Bold `₵ ₲`: the ends of the stroke bend away from it; the Bold Italic's `'` and `ꞌ` with a dent; `Ŀ ŀ.sc` in the italics have a round dot, `ŀ` a slanted one.
-- [ ] **Left of A10**: Bold `Ω`: the feet's inner corners flare; Bold Italic `ῼ`: the iota all but touches; `ґ` in the italics is not built on their `г`, its upturn a blunt block; the small caps' figures and `w.sc`'s hairlines (the sheet).
-
-**B. Answered by the designer 2026-12-27**: what is to be done stands above; `°` keeps its o; `Ѳ ѳ є ϟ Ɩ ɩ ρ ϱ` and `ɔ.sc` stay in two traditions. The dot of `ɨ ɉ ʝ ᶖ` was found level with `i`'s, nothing to do.
 
 ## Verification & proofing follow-ups
 
@@ -49,6 +35,7 @@ All 2,927 glyphs, outlined and composed, looked at in the four styles beside eac
 ## Optional glyph & recipe follow-ups
 
 - [ ] **Left of the unjudged findings** (the common letters' 140 judged 2026-12-25): 1,046 lines in `tests/data/quality*.txt` still marked `candidate` (Regular 122, Italic 273, Bold 281, Bold Italic 370), on phonetic, modifier, medievalist and tone signs and `⁵ ⁶`; sort with `scripts/quality/families.py`. Not before 1.000.
+- [ ] **Italic `Ꞵ ꞵ.sc`**: the stem bends slightly where it runs on below the baseline (the outline only, no width).
 - [ ] **Curl/ball/flag polish**: Regular `Ƙ ƴ ⱳ ƴ.sc` curl balls (normal-aligned) and `ʋ`'s ball (designer review first); Bold `Ƙ Ⱳ ⱳ` / `ʝ.sc` joins and `Ƴ` inner curl join (`2.8°`); Bold `æ.sc`/`œ.sc` counter check after `bold_flags`; Bold `2`'s ball (not matched by `bold_balls`); Bold `₡` kink/stub and `S` top-flag bracket.
 - [ ] **`derive.tail_path` foot mode**: switch from reading `italicAngle` (`0` in `make_italic`'s upright frame) to `derive.italic()` when adding Italic's own `Ҳ` recipe; fix Bold Italic generator's `Ҳ` if ever released from `drawn`.
 - [ ] **Bold `ц.loclBGR.hist` / `щ.loclBGR.hist`**: `2.6°` smooth at tail top (optional; in `derive`'s shared union).

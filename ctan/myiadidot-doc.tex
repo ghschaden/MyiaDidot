@@ -552,7 +552,9 @@ letters (also reachable without changing the language via
 \opt{StylisticSet=1}); Catalan \textit{ŀl}; Dutch accented \textit{ÍJ}; and a
 two-storey IPA \textit{a} in italics for text tagged \texttt{und-fonipa}
 (OpenType language \texttt{IPPH}), keeping it distinct from \textit{ɑ}.
-\opt{StylisticSet=11} (\feat{ss11}) toggles Greek contextual theta forms.
+\opt{StylisticSet=11} (\feat{ss11}) sets the curled Greek theta at the start of
+words, \opt{StylisticSet=12} (\feat{ss12}) the curled beta inside them; by
+default beta is plain everywhere.
 
 Each row below shows the default form first, followed by the localized or
 stylistic-set form:
@@ -730,7 +732,9 @@ hist & Style=Historic & Long~s (ſ) before a letter; Theano Didot's swash tail u
 locl & \normalfont via \pkg{babel} / \pkg{polyglossia} & Bulgarian, Serbian/Macedonian, Romanian/Moldovan, Catalan, Dutch, and IPA forms. \\
 ss01 & StylisticSet=1 & Romanian comma-below Ș ș Ț ț without switching language. \\
 ss02 & StylisticSet=2 & \textsc{ss} in small capitals for ß and ẞ. \\
-ss11, calt & StylisticSet=11 & Greek contextual theta forms; short-f contextual forms (\feat{calt}). \\
+ss11 & StylisticSet=11 & Greek curled theta at the start of words. \\
+ss12 & StylisticSet=12 & Greek curled beta inside words. \\
+calt & & Short-f contextual forms. \\
 salt & \normalfont RawFeature=+salt & Stylistic alternates. \\
 \end{longtable}
 \endgroup

@@ -11,7 +11,7 @@ import itertools
 import pytest
 
 FEATURES = ("c2sc", "case", "dnom", "frac", "hist", "lnum", "numr", "onum", "pnum", "salt", "sinf", "smcp", "ss01",
-            "ss02", "ss11", "subs", "sups", "tnum", "zero")
+            "ss02", "ss11", "ss12", "subs", "sups", "tnum", "zero")
 CANCEL = {frozenset(("lnum", "onum"))}  # opposites: lining is the default and wins
 BOTH = {
     ("onum tnum", "7"): "sevenoldstyle.tf", ("onum zero", "0"): "zerooldstyle.zero",

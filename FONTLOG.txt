@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-27 The glyph audit's last mends; Vietnamese tones in the italics; plain beta by default
+  - Approved by the designer on proofs/2026-12/audit-last-mends-trial-2026-12-27.pdf: Ꞵ on one stem
+    and the belt of ɬ.sc (uprights); ʪ and ʦ joined without a spur; ɷ in all four styles; the Bold's
+    ₵ ₲ (a straight stroke in the letter's middle), ẝ, Ω's feet, the balls of ʛ ᴪ ⱳ.sc ɲ.sc, ʝ and ϱ
+    (on ρ's bowl); in the italics ŀ's round dot, w.sc's hairlines, ɂ.sc built as ɂ, ɠ.sc's hook
+    lower; in the Bold Italic ð's lighter bar, ' and ꞌ without a dent, ῼ's iota further off, ʪ's l
+    with the foot of the style's l. ґ in the italics stays: references draw it apart from г too.
+  - Vietnamese circumflex with acute, grave or hook in the italics: the slant had carried the tone far
+    to the right, ể nearly on a following b h l. The tone stands 50 units from the circumflex; the
+    circumflex in the middle over capitals and small caps, 70 to the left over small letters
+    (proofs/2026-12/vietnamese-centring-trial-2026-12-27.pdf). No width changes.
+  - Greek: β is plain everywhere by default. The curled ϐ inside words, which calt set before, is the
+    new stylistic set ss12; ss11 (ϑ at the start of words) is as it was.
+  - The proof of the sizes (scripts/text_sizes.py): no line of the French begins with a sign, the
+    Greek has even spaces after a full stop and breaks no single letter off a word.
+
 2026-12-27 Э э Є є without their flourish; the Latin iota on an even stem; the italics' small-cap ɲ
   - Approved by the designer on proofs/2026-12/ie-iota-trial-3-2026-12-27.pdf: in the Regular and
     the Bold Є and Э are C and its turned form with the old waved bar; the flourish at the foot,
@@ -12835,3 +12851,9 @@ D: Co-author of the Myia Didot extensions (generators, glyph tools,
 2026-12-27 Letters that needed another width (Ɩ, ɩ.sc, ɲ.sc, Э Є э є)
   Drawn and approved; ᴕ, ꜱ, the Bold Italic's Cyrillic capitals and the italics' Greek ones looked at
   beside the references and left. See the ChangeLog, 2026-12-27.
+
+2026-12-27 Glyph audit of 2026-12-26 (A1 to A10, B)
+  All mended or judged; the last sheet approved. See the ChangeLog, 2026-12-26 and 2026-12-27.
+
+2026-12-27 Vietnamese ế ề ể ấ ầ ẩ ố ồ ổ in the italics
+  Capitals and small caps centred, small letters halfway. See the ChangeLog, 2026-12-27.

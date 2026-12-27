@@ -129,6 +129,7 @@ from data_bold_italic import (
     ITALIC_BOLD_SMOOTH_COUNTER,
     ITALIC_BOLD_SMOOTH_CURVES,
     ITALIC_BOLD_SPLIT,
+    ITALIC_BOLD_TONES,
     ITALIC_BOLD_UNJOINED,
     ITALIC_CAPITAL_ROUNDS,
     ITALIC_FIT_CORRECTIONS,
@@ -165,6 +166,7 @@ from make_italic import (
     round_corner,
     serbian_bars,
     serbian_gje,
+    slant_composites,
     straighten_run,
     uncrossed,
 )
@@ -2521,6 +2523,7 @@ def main():
                          "greekLower": round(done["greekLower"] * KX) + greek_cut}
     case_forms.make(font)  # punctuation raised onto the capitals (case), on the final widths
     if italic:
+        slant_composites(font, ITALIC_BOLD_TONES)
         from cyrillic_signs import redraw as redraw_cyrillic_signs
         from italic_contours import finish as finish_contours
 

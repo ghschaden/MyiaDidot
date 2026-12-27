@@ -84,6 +84,7 @@ questiondown.sc zone 1           # designed approved by the designer 2026-12-25:
 quotereversed width 1            # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
 quotesingle width 1              # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 1.21 of the Regular's, usually 1.09
 rho stroke 1                     # designed (judged with its family, FONTLOG 2026-12-08) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 215 against 261 (0.82, lighter)
+rhosymbolgreek stroke 1          # candidate the redrawn letters of 2026-12-27, approved on audit-last-mends-trial-2026-12-27.pdf: lc 223 against 261 (0.86, lighter)
 s stroke 1                       # designed (judged with its family, FONTLOG 2026-12-08) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 214 against 261 (0.82, lighter)
 s.sc stroke 1                    # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 223 against 273 (0.82, lighter)
 s.sc wobble 1                    # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 702,1015 123 degrees
@@ -234,9 +235,7 @@ uni0264.sc stroke 1              # candidate 2026-12-26 the forms for phonetic t
 uni026C width 1                  # designed (2026-12-26): its sides nearer (proofs/2026-12/kinds-sides-trial-2026-12-26.pdf), the outline unchanged: 1.19 of the Regular's, usually 1.08
 uni026F.sc wobble 1              # designed (judged with its family, FONTLOG 2026-12-08) contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 1 against 0: 844,123 5 degrees
 uni0271.sc step 1                # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 1318,988 60 units aside
-uni0272.sc width 1               # designed T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 0.96 of the Regular's, usually 1.08
 uni0277 base 1                   # candidate p11-ipa-extensions: 23% of omega kept (attach)
-uni0277 wobble 1                 # candidate p11-ipa-extensions: 2 against 0: 313,415 17 degrees; 1040,422 19 degrees
 uni027E base 1                   # designed (judged with its family, FONTLOG 2026-12-08) reviewed 2026-11-04: ɾ a fishhook (r's stem and slab under f's hook, the stem above cut away; Italic stem made as heavy as r's), ᵳ from it: 52% of r kept (attach)
 uni027F base 1                   # candidate p11-ipa-extensions: 1% of p kept (attach)
 uni0281 base 1                   # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 8% of r.sc kept (flip)
@@ -255,12 +254,10 @@ uni029A base 1                   # candidate p11-ipa-extensions: 46% of uni025E 
 uni029B step 1                   # designed reviewed 2026-12-07 by the designer, fine as it is: 2026-11-08 ʛ at the x-height, made from ɠ.sc as ɢ from g.sc: ɢ's own findings (G's spur, curl slant): 708,301 62 units aside
 uni029D width 1                  # designed ʝ's width 1.33 of the Regular's: the Bold's crossing stroke leaves 325 right of the stem as Ʝ's (Regular's 206), designed: 1.33 of the Regular's, usually 1.08
 uni02A4 wobble 1                 # candidate p11-ipa-extensions: 1 against 0: 870,-67 7 degrees
-uni02A6 smooth 1                 # candidate p11-ipa-extensions: 1022,869 2.5 degrees
-uni02A6 step 2                   # candidate p11-ipa-extensions: 704,277 35 units aside; 614,-16 37 units aside
 uni02A7 smooth 1                 # candidate p11-ipa-extensions: 607,-325 2.4 degrees
 uni02A7 wobble 1                 # candidate p11-ipa-extensions: 2 against 0: 1075,1369 18 degrees; 1078,1392 16 degrees
 uni02A9 wobble 1                 # candidate p11-ipa-extensions: 2 against 0: 663,1369 18 degrees; 666,1392 16 degrees
-uni02AA kink 1                   # candidate p11-ipa-extensions: 449,-6 5.9 degrees
+uni02AA step 1                   # candidate the redrawn letters of 2026-12-27, approved on audit-last-mends-trial-2026-12-27.pdf: 500,-16 16 units aside
 uni02AB kink 1                   # candidate p11-ipa-extensions: 83,0 1.6 degrees
 uni02AC base 1                   # candidate p11-ipa-extensions: 7% of w kept (attach)
 uni02AC step 4                   # candidate p11-ipa-extensions: 420,560 57 units aside; 805,560 63 units aside; 420,1382 57 units aside; 805,1382 63 units aside
@@ -355,7 +352,6 @@ uni1D23 smooth 1                 # candidate Phase 11 Uralic small caps: 99,80 2
 uni1D24 width 1                  # candidate Phase 11 ᴤ: approved candidates (proofs/2026-12/p11-s-laryngeal-2026-12-20.pdf); curvature inherited from ʔ: 1.22 of the Regular's, usually 1.08
 uni1D26 smooth 1                 # candidate Phase 11 Uralic small caps: 724,732 2.3 degrees
 uni1D29 smooth 1                 # candidate Phase 11 Uralic small caps: 598,811 2.5 degrees
-uni1D2A extreme 1                # candidate Phase 11 Uralic small caps: 209,692 6 units past
 uni1D2D smooth 1                 # candidate Phase 11 cap modifiers, extIPA, turned k: 1003,986 2.0 degrees
 uni1D31 kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 519,986 3.1 degrees
 uni1D33 kink 1                   # candidate Phase 11 cap modifiers, extIPA, turned k: 660,1435 3.7 degrees
@@ -492,7 +488,6 @@ uni2C6C.sc stroke 1              # candidate 2026-12-21 Phase 11 Ⱨ ⱨ Ⱪ ⱪ
 uni2C6D step 1                   # designed reviewed 2026-12-07 by the designer, fine as it is: 2026-10-27 step check added (checks.py step): a candidate to review: 1066,1 45 units aside
 uni2C70 step 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 544,1433 45 units aside
 uni2C72 smooth 1                 # designed reviewed 2026-12-08 by the designer, as the Regular draws it: 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 1943,1120 2.8 degrees
-uni2C73.sc smooth 1              # designed 2026-11-30 family 5 (recipe_bands.Stroke), hooks approved on proofs/2026-11/hooks-measured-2026-11-30.pdf: 1894,937 2.2 degrees
 uni2C74 base 1                   # candidate Phase 11 ẜ ẝ ẚ ⱺ ⱴ (2026-12-22, proofs/2026-12/p11-latin-marks-2026-12-22.pdf): 58% of v kept (attach)
 uni2C75 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 47% of H kept (attach)
 uni2C76 base 1                   # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ Ⱶ ⱶ Ɒ): 45% of uni043D kept (attach)

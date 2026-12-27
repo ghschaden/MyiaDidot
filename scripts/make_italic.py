@@ -2349,6 +2349,10 @@ def slant_composites(font, table=ITALIC_SLANT_COMPOSITES):
             _, target, *offsets = spec
             for c, at in zip([c for c in g.components if c.baseGlyph == target], offsets, strict=True):
                 c.transformation = (*c.transformation[:4], *at)
+        elif kind == "tone":
+            for c, x in zip(sorted(g.components, key=lambda c: c.baseGlyph.lower() != "circumflex"), spec[1:],
+                            strict=True):
+                c.transformation = (*c.transformation[:4], x, c.transformation[5])
         moved.append(name)
     return moved
 

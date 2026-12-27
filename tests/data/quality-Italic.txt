@@ -235,7 +235,6 @@ uni0240 kink 1                   # candidate 2026-12-26 heavier hairlines (proof
 uni0240 stroke 1                 # candidate Phase 11 Ȥ ȥ ȿ ɀ Ɋ ɋ (2026-12-22, proofs/2026-12/p11-latin-hook-swash-2026-12-22.pdf): lc 75 against 167 (0.45, lighter)
 uni0240.sc slant 1               # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 18.5 degrees, not 15.2
 uni0240.sc stroke 1              # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): sc 195 against 173 (1.13, darker)
-uni0242.sc stroke 1              # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 109 against 178 (0.61, lighter)
 uni0248 stroke 1                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-stroke-2026-12-15.pdf): stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 255 against 222 (1.15, darker)
 uni0249 stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): lc 157 against 183 (0.86, lighter)
 uni0249.sc zone 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): italic small caps derived after the italic small caps, not from the Regular's (make_italic.py); derived checks: stem guard 25, no style test for twin: top +4 from 1040
@@ -252,7 +251,8 @@ uni0252.sc stroke 1              # candidate 2026-12-22 new letters (ȸ ȹ ƕ Ƕ
 uni0253.sc kink 2                # designed 2026-11-10: Italic n a e o s g redrawn onto clean nodes and what follows them; stems run straight into their serifs (stem_joins); bowls redone as two curves (bowl_counters); approved on the sheets of
 uni0256 stroke 1                 # designed T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): lc 199 against 171 (1.16, darker)
 uni025F stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): lc 157 against 183 (0.86, lighter)
-uni0260.sc kink 2                # designed approved by the designer 2026-12-15 (TODO 3a, proofs/2026-12/3a-list-entries-triage-2026-12-15.pdf)
+uni0260.sc kink 1                # candidate the redrawn letters of 2026-12-27, approved on audit-last-mends-trial-2026-12-27.pdf: 1106,1032 5.7 degrees
+uni0260.sc smooth 2              # candidate the redrawn letters of 2026-12-27, approved on audit-last-mends-trial-2026-12-27.pdf: 983,967 2.1 degrees; 807,82 3.0 degrees
 uni0264 base 1                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 2% of o kept (attach)
 uni0264 stroke 1                 # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): lc 114 against 167 (0.68, lighter)
 uni0264 style 1                  # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): closer to the Regular's uni0264 (0.48) than to o (0.18)
@@ -275,8 +275,6 @@ uni0272 slant 1                  # designed reviewed 2026-12-15 by the designer,
 uni0272.sc stroke 1              # designed (as its base uni019D) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 121 against 178 (0.68, lighter)
 uni0274 stroke 1                 # designed (as its base n.sc) 2026-11-01 IPA small capitals redrawn at the x-height from the small caps, closed theta in the italics: inherited serifs and joins, reviewed: lc 96 against 167 (0.57, lighter)
 uni0276 zone 1                   # accepted 2026-11-09 ɶ ᴅ at the x-height from oe.sc d.sc (derive enlarge), accepted with the letters: docs/2026-11/ipa-oe-d-smallcaps-review-2026-11-09.md: top +20 from 884
-uni0277 base 1                   # candidate p11-ipa-extensions: 53% of omega kept (attach)
-uni0277 kink 1                   # candidate p11-ipa-extensions: 1278,440 6.5 degrees
 uni0278 style 1                  # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-21 Italic reweighted and tightened: closer to the Regular's uni0278 (0.63) than to o (0.49)
 uni027B style 1                  # designed Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-trial-2026-12-12.pdf): closer to the Regular's uni027B (0.70) than to uni0279 (0.58)
 uni027C kink 3                   # candidate 2026-12-26 heavier hairlines (proofs/2026-12/italic-hairlines-built-2026-12-26.pdf): 286,-50 3.1 degrees; 111,-100 1.4 degrees; 235,355 2.1 degrees
@@ -309,7 +307,7 @@ uni0297 base 1                   # candidate p11-ipa-extensions: 48% of c kept (
 uni0297 kink 3                   # candidate p11-ipa-extensions: -25,20 7.6 degrees; 99,474 3.1 degrees; 148,25 4.2 degrees
 uni0297 smooth 1                 # candidate p11-ipa-extensions: 269,470 2.6 degrees
 uni0298 zone 1                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-11-19, phase 6 step C: the Italic's overshoots, ascenders and long stems set to the Regular's; known open: the Bold Italic's drawn letters keep the old -23 bottoms (step D) and the small caps' ov
-uni029B kink 1                   # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 938,872 7.6 degrees; 927,778 1.3 degrees
+uni029B kink 2                   # candidate the redrawn letters of 2026-12-27, approved on audit-last-mends-trial-2026-12-27.pdf: 930,859 6.6 degrees; 1036,850 4.7 degrees
 uni029B smooth 1                 # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 737,63 3.7 degrees
 uni029D stroke 1                 # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): lc 155 against 183 (0.85, lighter)
 uni029D.sc step 1                # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/italic-own-lines-2026-12-15.pdf): 571,7 66 units aside
@@ -594,6 +592,7 @@ upsilon.sc smooth 1              # designed approved by the designer 2026-12-15 
 v slant 1                        # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 23.5 degrees, not 15.2
 v.sc zone 1                      # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +4 from 1040
 w slant 1                        # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-slant-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 19.7 degrees, not 15.2
+w.sc kink 1                      # candidate the redrawn letters of 2026-12-27, approved on audit-last-mends-trial-2026-12-27.pdf: 1238,844 2.5 degrees
 w.sc zone 1                      # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-italic-zone-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): top +4 from 1040
 x.sc stroke 1                    # designed approved by the designer 2026-12-15 (TODO 4, the cross-style weight outliers): sc 141 against 178 (0.79, lighter)
 xi stroke 1                      # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: lc 49 against 183 (0.27, lighter)

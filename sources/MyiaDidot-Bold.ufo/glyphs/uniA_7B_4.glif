@@ -4,16 +4,12 @@
 	<advance width="1373"/>
 	<outline>
 		<contour>
-			<point x="102" y="0" type="line"/>
 			<point x="63" y="0" type="line"/>
 			<point x="63" y="59" type="line"/>
-			<point x="102" y="59" type="line"/>
-			<point x="257" y="59" type="line"/>
-			<point x="257" y="1374" type="line"/>
-			<point x="61" y="1374" type="line"/>
-			<point x="61" y="1434" type="line"/>
+			<point x="259" y="59" type="line"/>
+			<point x="259" y="1374" type="line"/>
+			<point x="63" y="1374" type="line"/>
 			<point x="63" y="1434" type="line"/>
-			<point x="755" y="1434" type="line"/>
 			<point x="757" y="1434" type="line" smooth="yes"/>
 			<point x="1101" y="1434"/>
 			<point x="1273" y="1295"/>
@@ -28,39 +24,50 @@
 			<point x="1339" y="146"/>
 			<point x="1102" y="0"/>
 			<point x="766" y="0" type="curve" smooth="yes"/>
-			<point x="764" y="0" type="line"/>
-			<point x="540" y="0" type="line"/>
-			<point x="540" y="-556" type="line"/>
-			<point x="748" y="-557" type="line"/>
-			<point x="748" y="-611" type="line"/>
-			<point x="139" y="-611" type="line"/>
-			<point x="139" y="-557" type="line"/>
-			<point x="280" y="-556" type="line"/>
-			<point x="280" y="0" type="line"/>
+			<point x="565" y="0" type="line"/>
+			<point x="565" y="-556" type="line"/>
+			<point x="717" y="-556" type="line"/>
+			<point x="717" y="-611" type="line"/>
+			<point x="107" y="-611" type="line"/>
+			<point x="107" y="-556" type="line"/>
+			<point x="259" y="-556" type="line"/>
+			<point x="259" y="0" type="line"/>
 		</contour>
 		<contour>
 			<point x="565" y="59" type="line"/>
-			<point x="743" y="59" type="line" smooth="yes"/>
-			<point x="953" y="59"/>
-			<point x="1003" y="166"/>
-			<point x="1003" y="404" type="curve" smooth="yes"/>
-			<point x="1003" y="606"/>
-			<point x="982" y="741"/>
-			<point x="788" y="741" type="curve" smooth="yes"/>
+			<point x="745" y="59" type="line" smooth="yes"/>
+			<point x="955" y="59"/>
+			<point x="1005" y="166"/>
+			<point x="1005" y="404" type="curve" smooth="yes"/>
+			<point x="1005" y="606"/>
+			<point x="984" y="741"/>
+			<point x="790" y="741" type="curve" smooth="yes"/>
 			<point x="565" y="741" type="line"/>
 		</contour>
 		<contour>
 			<point x="565" y="801" type="line"/>
-			<point x="788" y="801" type="line" smooth="yes"/>
-			<point x="952" y="801"/>
-			<point x="965" y="919"/>
-			<point x="965" y="1072" type="curve" smooth="yes"/>
-			<point x="965" y="1074" type="line" smooth="yes"/>
-			<point x="965" y="1222"/>
-			<point x="965" y="1374"/>
-			<point x="739" y="1374" type="curve" smooth="yes"/>
+			<point x="790" y="801" type="line" smooth="yes"/>
+			<point x="954" y="801"/>
+			<point x="967" y="919"/>
+			<point x="967" y="1072" type="curve" smooth="yes"/>
+			<point x="967" y="1220"/>
+			<point x="967" y="1374"/>
+			<point x="741" y="1374" type="curve" smooth="yes"/>
 			<point x="565" y="1374" type="line"/>
 		</contour>
 	</outline>
 	<anchor name="TopCap" x="587" y="1580"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>d005cc0c1285</string>
+				<key>why</key>
+				<string>one stem, not stepping in at the baseline (audit-last-mends-trial-2026-12-27.pdf, the designer)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

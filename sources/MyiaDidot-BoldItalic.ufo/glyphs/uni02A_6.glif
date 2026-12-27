@@ -43,18 +43,11 @@
 			<point x="329" y="61"/>
 			<point x="363" y="103"/>
 			<point x="391" y="155" type="curve"/>
-			<point x="387" y="176"/>
-			<point x="382" y="198"/>
-			<point x="382" y="218" type="curve" smooth="yes"/>
-			<point x="382" y="272"/>
-			<point x="417" y="307"/>
-			<point x="460" y="327" type="curve"/>
-			<point x="464" y="340"/>
-			<point x="467" y="351"/>
-			<point x="470" y="360" type="curve"/>
-			<point x="522" y="346" type="line"/>
-			<point x="536" y="348"/>
-			<point x="549" y="349"/>
+			<point x="384" y="176"/>
+			<point x="376" y="198"/>
+			<point x="376" y="220" type="curve" smooth="yes"/>
+			<point x="376" y="322"/>
+			<point x="500" y="349"/>
 			<point x="562" y="349" type="curve" smooth="yes"/>
 			<point x="647" y="349"/>
 			<point x="698" y="298"/>
@@ -139,6 +132,15 @@
 		<dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>f40006999336</string>
+				<key>why</key>
+				<string>in the Bold Italic, the s joined to the t cleanly (audit-last-mends-trial-2026-12-27.pdf, the designer)</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>derived</string>
 		</dict>

@@ -3,7 +3,22 @@
 	<unicode hex="0140"/>
 	<advance width="886"/>
 	<outline>
-		<component base="dotaccent" xOffset="-33" yOffset="-490"/>
+		<component base="period" xOffset="493" yOffset="619"/>
 		<component base="l"/>
 	</outline>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>3f6524c26bb7</string>
+				<key>why</key>
+				<string>a round dot (audit-last-mends-trial-2026-12-27.pdf, the designer)</string>
+			</dict>
+			<key>org.myiadidot.italicSource</key>
+			<string>drawn</string>
+		</dict>
+	</lib>
 </glyph>

@@ -13,9 +13,9 @@
 			<point x="467" y="-162"/>
 			<point x="467" y="-169"/>
 			<point x="467" y="-176" type="curve" smooth="yes"/>
-			<point x="467" y="-355" type="line"/>
-			<point x="662" y="-532" type="line"/>
-			<point x="606" y="-610" type="line"/>
+			<point x="467" y="-375" type="line"/>
+			<point x="634" y="-556" type="line"/>
+			<point x="584" y="-612" type="line"/>
 			<point x="437" y="-511" type="line"/>
 			<point x="384" y="-580"/>
 			<point x="266" y="-628"/>
@@ -31,8 +31,8 @@
 			<point x="207" y="-235" type="curve"/>
 		</contour>
 		<contour>
-			<point x="129" y="-568" type="curve" smooth="yes"/>
-			<point x="172" y="-568"/>
+			<point x="110" y="-568" type="curve" smooth="yes"/>
+			<point x="160" y="-568"/>
 			<point x="207" y="-506"/>
 			<point x="207" y="-429" type="curve" smooth="yes"/>
 			<point x="207" y="-403" type="line"/>
@@ -40,13 +40,13 @@
 			<point x="204" y="-393"/>
 			<point x="203" y="-388" type="curve" smooth="yes"/>
 			<point x="194" y="-331"/>
-			<point x="164" y="-290"/>
-			<point x="129" y="-290" type="curve" smooth="yes"/>
-			<point x="86" y="-290"/>
-			<point x="51" y="-352"/>
-			<point x="51" y="-429" type="curve" smooth="yes"/>
-			<point x="51" y="-506"/>
-			<point x="86" y="-568"/>
+			<point x="160" y="-290"/>
+			<point x="110" y="-290" type="curve" smooth="yes"/>
+			<point x="52" y="-290"/>
+			<point x="8" y="-352"/>
+			<point x="8" y="-429" type="curve" smooth="yes"/>
+			<point x="8" y="-506"/>
+			<point x="52" y="-568"/>
 		</contour>
 		<contour>
 			<point x="192" y="1353" type="curve" smooth="yes"/>
@@ -63,6 +63,19 @@
 			<point x="192" y="1277"/>
 		</contour>
 	</outline>
-	<anchor name="Bottom" x="226" y="-568"/>
-	<anchor name="DotBelow" x="226" y="-588"/>
+	<anchor name="Bottom" x="212" y="-568"/>
+	<anchor name="DotBelow" x="212" y="-588"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>d8adcf0cc9f3</string>
+				<key>why</key>
+				<string>its loop and tail (audit-last-mends-trial-2026-12-27.pdf, the designer)</string>
+			</dict>
+		</dict>
+	</lib>
 </glyph>

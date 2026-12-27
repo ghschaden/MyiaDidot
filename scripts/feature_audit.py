@@ -17,7 +17,7 @@ REQUIRED = {
     "GSUB": {
         "aalt", "c2sc", "calt", "case", "ccmp", "dlig", "dnom", "frac", "hist",
         "liga", "lnum", "locl", "numr", "onum", "ordn", "pnum", "rlig",
-        "salt", "sinf", "smcp", "ss01", "ss02", "ss11", "subs", "sups",
+        "salt", "sinf", "smcp", "ss01", "ss02", "ss11", "ss12", "subs", "sups",
         "tnum", "zero",
     },
     "GPOS": {"cpsp", "kern", "mark", "mkmk"},

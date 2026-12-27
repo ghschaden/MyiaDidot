@@ -11,8 +11,8 @@
 			<point x="604" y="971"/>
 			<point x="573" y="946"/>
 			<point x="570" y="904" type="curve" smooth="yes"/>
-			<point x="533" y="288" type="line"/>
-			<point x="838" y="787" type="line"/>
+			<point x="534" y="307" type="line"/>
+			<point x="838" y="780" type="line"/>
 			<point x="842" y="918" type="line" smooth="yes"/>
 			<point x="843" y="943"/>
 			<point x="807" y="970"/>
@@ -25,7 +25,7 @@
 			<point x="1101" y="971"/>
 			<point x="1069" y="949"/>
 			<point x="1067" y="903" type="curve" smooth="yes"/>
-			<point x="1035" y="277" type="line"/>
+			<point x="1037" y="316" type="line"/>
 			<point x="1383" y="905" type="line" smooth="yes"/>
 			<point x="1392" y="922"/>
 			<point x="1363" y="971"/>
@@ -61,20 +61,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-15</string>
+				<string>2026-12-27</string>
 				<key>glyph</key>
-				<string>93ce64583a97</string>
+				<string>6d08ce30ac14</string>
 				<key>review</key>
-				<string>the designer, 2026-12-15: Bold Italic small caps approved (proofs/2026-12/bi-sc-accept-2026-12-15.pdf)</string>
+				<string>proofs/2026-12/audit-last-mends-trial-2026-12-27.pdf</string>
 			</dict>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-14</string>
+				<string>2026-12-27</string>
 				<key>source</key>
-				<string>4ab20ba2a9b6</string>
+				<string>11205555f144</string>
 				<key>why</key>
-				<string>3a, ITALIC_BOLD_SC_GAIN 0.8: the drawn form kept (released, the stroke lost its mends: psi.sc's serif clearance and stem joins stepped in 18 units, w.sc's offset at 766,671 came back; tests), thick strokes 21 lighter across (weight_thick), tangents realigned</string>
+				<string>in the Bold Italic, hairlines (audit-last-mends-trial-2026-12-27.pdf, the designer)</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>small cap draft</string>
