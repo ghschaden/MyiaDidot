@@ -37,7 +37,7 @@
 			<point x="909" y="53"/>
 			<point x="935" y="53" type="curve" smooth="yes"/>
 			<point x="1041" y="53"/>
-			<point x="1249" y="617"/>
+			<point x="1249" y="616"/>
 			<point x="1286" y="731" type="curve" smooth="yes"/>
 			<point x="1328" y="861" type="line"/>
 			<point x="1571" y="861" type="line"/>
@@ -53,20 +53,20 @@
 			<point x="1575" y="360" type="curve"/>
 			<point x="1627" y="345" type="line"/>
 			<point x="1522" y="52"/>
-			<point x="1458" y="81"/>
+			<point x="1461" y="83"/>
 			<point x="1458" y="-23" type="curve" smooth="yes"/>
-			<point x="1458" y="-81"/>
-			<point x="1451" y="-210"/>
-			<point x="1451" y="-250" type="curve" smooth="yes"/>
-			<point x="1451" y="-385"/>
-			<point x="1301" y="-430"/>
-			<point x="1171" y="-430" type="curve"/>
-			<point x="1179" y="-378" type="line"/>
-			<point x="1239" y="-378"/>
-			<point x="1264" y="-305"/>
-			<point x="1264" y="-260" type="curve" smooth="yes"/>
-			<point x="1264" y="-170"/>
-			<point x="1281" y="-120"/>
+			<point x="1456" y="-94"/>
+			<point x="1447" y="-225"/>
+			<point x="1447" y="-265" type="curve" smooth="yes"/>
+			<point x="1447" y="-400"/>
+			<point x="1297" y="-445"/>
+			<point x="1167" y="-445" type="curve"/>
+			<point x="1175" y="-393" type="line"/>
+			<point x="1235" y="-393"/>
+			<point x="1260" y="-320"/>
+			<point x="1260" y="-275" type="curve" smooth="yes"/>
+			<point x="1260" y="-185"/>
+			<point x="1277" y="-135"/>
 			<point x="1346" y="-21" type="curve"/>
 			<point x="1235" y="-33"/>
 			<point x="1162" y="36"/>
@@ -112,20 +112,20 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-17</string>
+				<string>2026-12-27</string>
 				<key>glyph</key>
-				<string>509a1025c87e</string>
+				<string>2dae9a15e554</string>
 				<key>review</key>
-				<string>the designer, 2026-12-17: tail drawn again, right edge eased upright, foot higher and shorter; щ's middle stroke edge one curve; faired for curvature at the extremes (proofs/2026-12/bi-tse-tail-2026-12-17.pdf)</string>
+				<string>proofs/2026-12/answers-drawn-trial-2026-12-27.pdf</string>
 			</dict>
 			<key>org.myiadidot.drawn</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-17</string>
+				<string>2026-12-27</string>
 				<key>source</key>
-				<string>41ddfd551ab4</string>
+				<string>27fbb9fb87b8</string>
 				<key>why</key>
-				<string>tail drawn again (scripts/bi_tse_tail.py): right edge eased upright from the exit stroke, foot higher and shorter; щ's middle stroke edge one curve (the designer's review 2026-12-17)</string>
+				<string>in the Bold Italic, the designer's answers of 2026-12-27 (answers-drawn-trial-2026-12-27.pdf): its tail as deep as its kind's</string>
 			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>

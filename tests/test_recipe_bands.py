@@ -60,9 +60,11 @@ MERGED = 0.15  # a row this much wider than at the top: the stem met a bowl or s
 ONE_EDGE = {"ɖ": "right"}  # (d's bowl runs into the stem's left edge from 300 down to 0)
 # stems that are not straight in their base either, with why
 # the Italic's, with why (both its tests)
-ITALIC_NOT_STRAIGHT = {}
+ONE_CURVE = ("the stem goes over into the tail in one curve below the leg, drawn by hand in both italics (the "
+        "designer, 2026-12-27, proofs/2026-12/answers-drawn-trial-2026-12-27.pdf)")
+ITALIC_NOT_STRAIGHT = dict.fromkeys("ҖҚ", ONE_CURVE)
 NOT_STRAIGHT = {"ɳ": "n's leg tapers in the italics, and the faired tail goes on with it (1006 -> 981 at the right "
-                     "edge from 300 to -30, the same before and after the band read it, 2026-11-27)"}
+                     "edge from 300 to -30, the same before and after the band read it, 2026-11-27)", **ITALIC_NOT_STRAIGHT}
 
 
 def tails(style="BoldItalic"):

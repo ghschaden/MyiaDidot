@@ -1,49 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <glyph name="n.sc" format="2">
-	<advance width="1293"/>
+	<advance width="1285"/>
 	<outline>
 		<contour>
-			<point x="-21" y="0" type="line"/>
-			<point x="-8" y="62" type="line"/>
-			<point x="105" y="62" type="line" smooth="yes"/>
-			<point x="128" y="62"/>
-			<point x="171" y="124"/>
-			<point x="178" y="151" type="curve" smooth="yes"/>
-			<point x="386" y="935" type="line" smooth="yes"/>
-			<point x="392" y="958"/>
-			<point x="392" y="972"/>
-			<point x="364" y="972" type="curve" smooth="yes"/>
-			<point x="242" y="972" type="line"/>
-			<point x="247" y="1040" type="line"/>
-			<point x="642" y="1040" type="line"/>
-			<point x="848" y="256" type="line"/>
-			<point x="989" y="876" type="line" smooth="yes"/>
-			<point x="990" y="879"/>
-			<point x="990" y="882"/>
-			<point x="992" y="886" type="curve" smooth="yes"/>
-			<point x="996" y="903"/>
-			<point x="1004" y="927"/>
-			<point x="1004" y="946" type="curve" smooth="yes"/>
-			<point x="1004" y="960"/>
-			<point x="999" y="971"/>
-			<point x="985" y="971" type="curve" smooth="yes"/>
-			<point x="847" y="971" type="line"/>
-			<point x="855" y="1040" type="line"/>
-			<point x="1386" y="1040" type="line"/>
-			<point x="1378" y="971" type="line"/>
-			<point x="1261" y="971" type="line" smooth="yes"/>
-			<point x="1240" y="971"/>
-			<point x="1203" y="916"/>
-			<point x="1197" y="894" type="curve" smooth="yes"/>
-			<point x="950" y="-20" type="line"/>
-			<point x="757" y="-20" type="line"/>
-			<point x="530" y="801" type="line"/>
-			<point x="379" y="150" type="line" smooth="yes"/>
-			<point x="372" y="124"/>
-			<point x="383" y="61"/>
-			<point x="410" y="61" type="curve" smooth="yes"/>
-			<point x="520" y="61" type="line"/>
-			<point x="508" y="0" type="line"/>
+			<point x="-63" y="0" type="line"/>
+			<point x="-50" y="51" type="line"/>
+			<point x="45" y="51" type="line" smooth="yes"/>
+			<point x="96" y="51"/>
+			<point x="156" y="117"/>
+			<point x="164" y="147" type="curve" smooth="yes"/>
+			<point x="374" y="941" type="line" smooth="yes"/>
+			<point x="381" y="967"/>
+			<point x="372" y="983"/>
+			<point x="342" y="983" type="curve" smooth="yes"/>
+			<point x="199" y="983" type="line"/>
+			<point x="211" y="1040" type="line"/>
+			<point x="556" y="1040" type="line"/>
+			<point x="911" y="243" type="line"/>
+			<point x="1083" y="881" type="line" smooth="yes"/>
+			<point x="1091" y="911"/>
+			<point x="1063" y="982"/>
+			<point x="1004" y="982" type="curve" smooth="yes"/>
+			<point x="909" y="982" type="line"/>
+			<point x="922" y="1040" type="line"/>
+			<point x="1400" y="1040" type="line"/>
+			<point x="1388" y="982" type="line"/>
+			<point x="1291" y="982" type="line" smooth="yes"/>
+			<point x="1244" y="982"/>
+			<point x="1190" y="926"/>
+			<point x="1183" y="900" type="curve" smooth="yes"/>
+			<point x="934" y="-20" type="line"/>
+			<point x="820" y="-20" type="line"/>
+			<point x="439" y="817" type="line"/>
+			<point x="257" y="146" type="line" smooth="yes"/>
+			<point x="249" y="116"/>
+			<point x="276" y="51"/>
+			<point x="331" y="51" type="curve" smooth="yes"/>
+			<point x="427" y="51" type="line"/>
+			<point x="414" y="0" type="line"/>
 		</contour>
 	</outline>
 	<anchor name="Top" x="818" y="1156"/>
@@ -58,16 +52,25 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-15</string>
+				<string>2026-12-27</string>
 				<key>glyph</key>
-				<string>6804f1d629e5</string>
+				<string>a50e313f5953</string>
 				<key>review</key>
-				<string>the designer, 2026-12-15: Bold Italic small caps approved (proofs/2026-12/bi-sc-accept-2026-12-15.pdf)</string>
+				<string>proofs/2026-12/answers-drawn-trial-2026-12-27.pdf</string>
 			</dict>
 			<key>org.myiadidot.derived</key>
 			<true/>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>e162df8107d9</string>
+				<key>why</key>
+				<string>in the Bold Italic, the designer's answers of 2026-12-27 (answers-drawn-trial-2026-12-27.pdf): from the N, the contrast the capital's</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
 			<string>drawn</string>
 			<key>org.myiadidot.smallcapDraft</key>

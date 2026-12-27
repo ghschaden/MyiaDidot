@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-27 Figures side by side; the italics' Cyrillic tails; the iota beside its capital
+  - Approved by the designer on proofs/2026-12/figure-pairs-trial-2026-12-27.pdf: pairs of figures
+    that stood too close (34, 43, 44 and others) opened, old-style and lining, by 70 units at most.
+    Tabular figures as they were.
+  - Approved on proofs/2026-12/answers-drawn-trial-2026-12-27.pdf, but for d with curl, which stays:
+    in the italics Zhe and Ka with descender with a straight tail, capital and small cap, the leg
+    going over into it in one curve; the small letters' tails of one depth; the small capital N of
+    phonetics with thin uprights, and the Bold Italic's small-cap N. The bolds' plus with a lighter
+    upright.
+  - The iota stands beside Alpha, Eta and Omega with a breathing too, as it did without one. These
+    27 letters are kerned on the right as an iota: Alpha with iota had Alpha's kerning, and drew a nu
+    184 units nearer, towards the iota.
+  - The commit's checks fail without the reference fonts and the texts of the Declaration of Human
+    Rights: the Greek and Cyrillic pair tests had been skipped for want of them. Run again, they
+    found nine Cyrillic pairs, spaced as the Latin an and in are, and listed so.
+
 2026-12-27 The glyph audit's mends; one form of a sign in the four styles; brackets
   - Approved by the designer on proofs/2026-12/glyph-mends-trial-2026-12-27.pdf: the Bold Italic's
     upright signs upright, the bolds' discs, rings and squares even (sign_shapes.py, a finishing
@@ -12797,3 +12813,6 @@ D: Co-author of the Myia Didot extensions (generators, glyph tools,
 2026-12-27 The glyph audit, groups A1 to A7, A9 and A10
   Carried out as approved, but for the letters TODO.md lists; the forms to choose from chosen.
   See the ChangeLog, 2026-12-27.
+
+2026-12-27 The designer's answers (B1 to B6) and the figures
+  Carried out as approved; d with curl kept as it was. See the ChangeLog, 2026-12-27.

@@ -47,7 +47,9 @@ checks() {
     fi
     prog step commit 1 "tests"
     # the slowest tests, in the log: where the time goes (2026-12-25)
-    if ! .venv/bin/pytest -q -n "${MYIA_JOBS:-6}" -p no:cacheprovider --durations=30 "$@"; then
+    # a missing reference font or UDHR text fails here: the Greek and Cyrillic pair
+    # tests had passed over themselves unseen (2026-12-27; scripts/quality/fetch_refs.py, make udhr)
+    if ! MYIA_REQUIRE_REFERENCES=1 .venv/bin/pytest -q -n "${MYIA_JOBS:-6}" -p no:cacheprovider --durations=30 "$@"; then
         echo
         echo "pre-commit: tests failed; commit aborted."
         echo "  Fix the cause, or if the change is intended, update the baselines:"

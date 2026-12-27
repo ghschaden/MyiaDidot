@@ -82,7 +82,6 @@ mu zone 1                        # designed (judged with its family, FONTLOG 202
 mugreek zone 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): top -24 from 884
 mugreek.sc zone 1                # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): bottom -17 from 0
 n slant 1                        # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 19.9 degrees, not 15.2
-n.sc smooth 1                    # designed (judged with its family, FONTLOG 2026-12-10) BI small caps gain 0.8 (TODO 3a): 379,150 2.0 degrees
 n.sc stroke 1                    # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 142 against 282 (0.50, lighter)
 nine stroke 1                    # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-21 Italic reweighted and tightened: uc 342 against 300 (1.14, darker)
 nine.sc zone 1                   # designed approved by the designer 2026-12-25: small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): top -19 from 1040
@@ -498,14 +497,12 @@ uni049A zone 1                   # designed (judged with its family, FONTLOG 202
 uni049B stroke 1                 # designed 2026-11-07: explicitly approved lighter 049B leg (235 vs 269), including its straight inner edge; docs/2026-11/bold-italic-smallcaps-completion-2026-11-07.md: lc 235 against 269 (0.87, lighter)
 uni049B.sc base 1                # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 58% of k.sc kept (tail)
 uni049B.sc stem 1                # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: at 780 264 against k.sc's 249
-uni049B.sc step 1                # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 654,-1 69 units aside
 uni049B.sc wobble 1              # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: 4 against 0: 610,188 14 degrees; 832,105 22 degrees; 987,921 69 degrees; 1009,948 20
 uni049B.sc zone 1                # candidate candidate left of the mends of 2026-12-27 (glyph-mends-trial-2026-12-27.pdf), small at the letter's size: top +12 from 1040
 uni04A3 stroke 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-21 Italic reweighted and tightened: lc 238 against 273 (0.87, lighter)
 uni04AF slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 19.7 degrees, not 15.2; 21.2 since ү's descender split -130..-30 (2026-11-22)
 uni04AF smooth 1                 # designed 2026-12-10 Bold Italic lowercase redrawn onto clean nodes (proofs/2026-12/bi-core-lc1-followers-2026-12-10.pdf, approved by the designer): 421,-355 2.9 degrees
 uni04B1 slant 1                  # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-16 Bold Italic: first generated (make_bold.py from the Italic): 23.8 degrees, not 15.2
-uni04B3 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 3 against 0: 397,-282 4 degrees; 375,-273 40
 uni04B3.sc stroke 1              # designed (as the Italic's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 233 against 273 (0.86, lighter)
 uni04B6 kink 1                   # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-28: Bold Italic emboldened by strokes (stroke_bold.py); reviewed on OLD|NEW sheets, taken as is: 1196,300 1.2 degrees
 uni04B7 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-10) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 9 against 0: 525,781 3 degrees; 511,542 18 degrees; 498,501 24 degrees; 460,412 24 degrees; 452,367 6

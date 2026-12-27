@@ -771,6 +771,20 @@ BOLD_KERNING = {
     # 4's bar all but touched the 5. No more than 70: from about 100 on a PDF reader takes the
     # gap for a space (14 50, tests/test_text_extraction.py); the rest is in the figures' sides
     ("fouroldstyle", "fiveoldstyle"): 70,
+    # old-style figures side by side (the designer, 2026-12-27, proofs/2026-12/figure-pairs-trial-2026-12-27.pdf)
+    ("zerooldstyle", "oneoldstyle"): 55, ("zerooldstyle", "sevenoldstyle"): 25,
+    ("zerooldstyle", "nineoldstyle"): 10, ("oneoldstyle", "oneoldstyle"): 35,
+    ("oneoldstyle", "twooldstyle"): 65, ("oneoldstyle", "threeoldstyle"): 15,
+    ("twooldstyle", "oneoldstyle"): 15, ("threeoldstyle", "oneoldstyle"): 60,
+    ("threeoldstyle", "twooldstyle"): 70, ("threeoldstyle", "threeoldstyle"): 45,
+    ("threeoldstyle", "fouroldstyle"): 30, ("threeoldstyle", "fiveoldstyle"): 65,
+    ("threeoldstyle", "nineoldstyle"): 15, ("fouroldstyle", "threeoldstyle"): 15,
+    ("fiveoldstyle", "oneoldstyle"): 30, ("fiveoldstyle", "twooldstyle"): 60,
+    ("fiveoldstyle", "threeoldstyle"): 20, ("fiveoldstyle", "fiveoldstyle"): 40,
+    ("sixoldstyle", "oneoldstyle"): 20, ("eightoldstyle", "oneoldstyle"): 25,
+    ("eightoldstyle", "nineoldstyle"): 15, ("nineoldstyle", "oneoldstyle"): 25,
+    # the Regular's own, not needed here
+    ("fouroldstyle", "fouroldstyle"): 0, ("fouroldstyle", "nineoldstyle"): 0,
     # beside the signs' new sides (2026-12-25, proofs/2026-12/signs-spacing-trial-2026-12-25.pdf):
     # the pairs the shift would set tighter than any reference (spacing_audit.py) keep their room
     # (the colon alone, not its group: the Greek raised dot in it has not moved)
@@ -1062,6 +1076,9 @@ BOLD_COMMON_PAIRS = {
     "I”=": 42, "I’=": 42, "M”=": 48, "M’=": 48, "N”=": 47, "N’=": 47, "U”=": 56, "U’=": 56, "“Б=": -42,
     "‘Б=": -42, "“Г=": -42, "‘Г=": -42, "“П=": -42, "‘П=": -42, "И”=": 48, "И’=": 48, "Ч”=": 48, "Ч’=": 48,
     "Ы”=": 48, "Ы’=": 48, "Я”=": 48, "Я’=": 48,
+    # figures side by side, 2026-12-27 (figure-pairs-trial-2026-12-27.pdf)
+    "00": 30, "04": 20, "12": 30, "34": 30, "40": 15, "42": 20, "44": 70, "50": 30, "54": 55, "64": 25,
+    "77": 40, "84": 35, "85": 20, "88": 15, "90": 10,
 }
 # the right side BOLD_LOWER_SIDES closed with them: what was kerned after it stays
 BOLD_COMMON_MOVED = {"N": -22}

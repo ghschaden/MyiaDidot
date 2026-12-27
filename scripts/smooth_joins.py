@@ -63,10 +63,6 @@ JOINS = {
     # ɯ (turned m): shifted +37 / +72 with widened m (adv 1745, 2026-12-04; were 900,286 and 1354,194)
     # (its one-way foot, 1426,194, gone with m redrawn onto clean nodes, 2026-12-10)
     "uni026F": [(937, 286)],
-    # Җ: the ball's joins with the ring 17 right since its descender reads
-    # Ж's leg (2026-11-29; were 1016,-314 and 926,-237); 1774,285 -> 1774,297
-    # with Ж (uni0416) redrawn onto clean nodes (2026-12-11)
-    "uni0496": [(1033, -314), (944, -237), (1774, 297), (1447, 268)],
     "u1D510": [(1838, 92)],
     "ordfeminine": [(659, 903)],  # was 649,865: ª without its line, raised 38 (2026-12-23)
     "uni044F.sc": [(428, 168)],  # was 465,195: the Italic's lighter small-cap stem (2026-12-14)

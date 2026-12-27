@@ -19,16 +19,14 @@ Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly 
 
 - [ ] **Left of the small-cap signs** (optional): tabular small-cap figures (`tnum` in small caps gives the full-height ones); the Bold Italic slashed zero's nick of a few units where the slash meets the bowl.
 
-## Approved 2026-12-27, still to be carried out
+## Letters that would need another width, before 1.000
 
-Before 1.000: most change widths or kerning. Drawn as trials: `proofs/2026-12/answers-drawn-trial-2026-12-27.pdf`, **to be judged**.
+A width is frozen from 1.000 on, a rare letter's too; a small fault of the outline can wait.
 
-- [ ] **Cyrillic descenders in the italics** (B1, B2): straight in capitals and small caps, curled in small letters, one depth in both styles (now 270 to 461 units on the small letters, `Қ Җ` 294 to 405).
-- [ ] **The iota beside `ᾈ ᾘ ᾨ` and their kind** (B4), as beside `ᾼ ῌ ῼ`: 24 letters a style, their widths change.
-- [ ] **The bolds' `+` with a lighter upright** (B4: 176 against its level line's 120), and `±` with it.
-- [ ] **`ɴ`'s thin stems in the italics lighter** (B5); **no sliver of d's foot on `ȡ`** (B6), every style.
-- [ ] **The Bold Italic's small-cap `N`** has thick uprights and a thinner diagonal, the capital's contrast reversed (on the same sheet, part 3).
-- [ ] **Old-style figures `34 43` too close** (the designer): unkerned, `34` 109 to 149 units apart where the middle pair has 155 to 206; the Bold's `32 35 12 52` (35 to 62) and the italics' `44` too, there in the lining figures as well (Bold Italic 19). The uprights' `4` has a foot serif since. Trial of all pairs, both sorts of figures: `proofs/2026-12/figure-pairs-trial-2026-12-27.pdf`, **to be judged**.
+- [ ] **`Ɩ` in the Regular and the Bold** (the designer: it stands out dark): the iota's club enlarged, 337 units thick against `I`'s 208. **Form B approved 2026-12-27** (`proofs/2026-12/capital-iota-trial-2026-12-27.pdf`): an even stem with a serif at the top left and a thin curl, 722 to about 1,048 wide. Its small cap has the same fault.
+- [ ] **`ɲ.sc` in the italics**: both uprights 105 to 168 units thick where `n.sc` has 62 to 96; build it on `n.sc`.
+- [ ] **To look at**: `ᴕ` (every style) and `ꜱ` (the bolds) light; `Э Є` in the uprights 240 to 290 units wider than any reference; the right sides of `Б Г Ж З К С Э Є` in the Bold Italic and of some Greek capitals in the italics tight. On the last sheet, beside the references.
+- [ ] **A reader of Greek and one of Russian or Ukrainian** for a printed page of 0.95.
 
 ## Glyph audit of 2026-12-26
 

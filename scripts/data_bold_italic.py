@@ -1509,7 +1509,21 @@ ITALIC_BOLD_KERNING = {
     # 4 5 (the designer, 2026-12-25, proofs/2026-12/oldstyle-four-five-2026-12-25.pdf): the
     # 4's bar all but touched the 5. No more than 70: from about 100 on a PDF reader takes the
     # gap for a space (14 50, tests/test_text_extraction.py); the rest is in the figures' sides
-    ("fouroldstyle", "fiveoldstyle"): 70,
+    ("fouroldstyle", "fiveoldstyle"): 85,
+    # old-style figures side by side (the designer, 2026-12-27, proofs/2026-12/figure-pairs-trial-2026-12-27.pdf)
+    ("zerooldstyle", "zerooldstyle"): 25, ("zerooldstyle", "nineoldstyle"): 25,
+    ("oneoldstyle", "fouroldstyle"): 20, ("oneoldstyle", "fiveoldstyle"): 35,
+    ("twooldstyle", "nineoldstyle"): 15, ("threeoldstyle", "threeoldstyle"): 10,
+    ("threeoldstyle", "fouroldstyle"): 35, ("threeoldstyle", "fiveoldstyle"): 60,
+    ("fouroldstyle", "threeoldstyle"): 55, ("fouroldstyle", "fouroldstyle"): 70,
+    ("fiveoldstyle", "threeoldstyle"): 30, ("fiveoldstyle", "fouroldstyle"): 50,
+    ("fiveoldstyle", "fiveoldstyle"): 70, ("nineoldstyle", "fouroldstyle"): 20,
+    ("nineoldstyle", "fiveoldstyle"): 25,
+    # the Regular's own, not needed here
+    ("fouroldstyle", "nineoldstyle"): 0, ("nineoldstyle", "oneoldstyle"): 0,
+    ("oneoldstyle", "oneoldstyle"): 0, ("oneoldstyle", "twooldstyle"): 0,
+    ("threeoldstyle", "oneoldstyle"): 0, ("threeoldstyle", "twooldstyle"): 0,
+    ("zerooldstyle", "oneoldstyle"): 0,
     # beside the signs' new sides (2026-12-25, proofs/2026-12/signs-spacing-trial-2026-12-25.pdf):
     # the pairs the shift would set tighter than any reference (spacing_audit.py) keep their room
     # (the colon alone, not its group: the Greek raised dot in it has not moved)
@@ -2007,4 +2021,7 @@ BOLD_ITALIC_COMMON_PAIRS = {
     "Q”=": -61, "Q’=": -61, "R”=": -57, "R’=": -57, "Z”=": -23, "Z’=": -23, "V»=": -158, "V›=": -158,
     "W»=": -91, "W›=": -91, "Y»=": -207, "Y›=": -207, "“Г=": -61, "‘Г=": -61, "“И=": -35, "‘И=": -35,
     "“П=": -61, "‘П=": -61, "“Њ=": -35, "‘Њ=": -35, "“Γ=": -61, "‘Γ=": -61, "“Π=": -61, "‘Π=": -61,
+    # figures side by side, 2026-12-27 (figure-pairs-trial-2026-12-27.pdf)
+    "04": 55, "11": 40, "24": 15, "34": 45, "40": 50, "41": 40, "43": 70, "44": 70, "45": 70, "46": 70,
+    "48": 70, "54": 45, "64": 45, "71": 15, "84": 10, "94": 45,
 }

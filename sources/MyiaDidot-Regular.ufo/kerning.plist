@@ -1731,6 +1731,16 @@
 			<key>public.kern2.quoteright</key>
 			<integer>-65</integer>
 		</dict>
+		<key>eight</key>
+		<dict>
+			<key>four</key>
+			<integer>15</integer>
+		</dict>
+		<key>eight.sc</key>
+		<dict>
+			<key>four.sc</key>
+			<integer>11</integer>
+		</dict>
 		<key>emacron</key>
 		<dict>
 			<key>public.kern2.quoteright</key>
@@ -1993,6 +2003,8 @@
 		</dict>
 		<key>five</key>
 		<dict>
+			<key>four</key>
+			<integer>35</integer>
 			<key>one</key>
 			<integer>-65</integer>
 			<key>seven</key>
@@ -2002,6 +2014,8 @@
 		</dict>
 		<key>five.sc</key>
 		<dict>
+			<key>four.sc</key>
+			<integer>25</integer>
 			<key>one.sc</key>
 			<integer>-47</integer>
 			<key>seven.sc</key>
@@ -2064,10 +2078,42 @@
 			<key>zerosuperior</key>
 			<integer>70</integer>
 		</dict>
+		<key>four</key>
+		<dict>
+			<key>eight</key>
+			<integer>25</integer>
+			<key>four</key>
+			<integer>70</integer>
+			<key>six</key>
+			<integer>10</integer>
+			<key>three</key>
+			<integer>30</integer>
+			<key>zero</key>
+			<integer>30</integer>
+		</dict>
+		<key>four.sc</key>
+		<dict>
+			<key>eight.sc</key>
+			<integer>18</integer>
+			<key>four.sc</key>
+			<integer>51</integer>
+			<key>six.sc</key>
+			<integer>7</integer>
+			<key>three.sc</key>
+			<integer>22</integer>
+			<key>zero.sc</key>
+			<integer>22</integer>
+		</dict>
 		<key>fouroldstyle</key>
 		<dict>
 			<key>fiveoldstyle</key>
 			<integer>70</integer>
+			<key>fouroldstyle</key>
+			<integer>40</integer>
+			<key>nineoldstyle</key>
+			<integer>30</integer>
+			<key>threeoldstyle</key>
+			<integer>35</integer>
 		</dict>
 		<key>g</key>
 		<dict>
@@ -2946,6 +2992,11 @@
 			<key>public.kern2.quoteright</key>
 			<integer>-30</integer>
 		</dict>
+		<key>nineoldstyle</key>
+		<dict>
+			<key>oneoldstyle</key>
+			<integer>10</integer>
+		</dict>
 		<key>ntilde</key>
 		<dict>
 			<key>public.kern2.quoteright</key>
@@ -3055,6 +3106,13 @@
 			<integer>-71</integer>
 			<key>quoteright</key>
 			<integer>-71</integer>
+		</dict>
+		<key>oneoldstyle</key>
+		<dict>
+			<key>oneoldstyle</key>
+			<integer>50</integer>
+			<key>twooldstyle</key>
+			<integer>40</integer>
 		</dict>
 		<key>oogonek</key>
 		<dict>
@@ -7398,6 +7456,8 @@
 			<integer>0</integer>
 			<key>public.kern2.comma</key>
 			<integer>-70</integer>
+			<key>seven</key>
+			<integer>30</integer>
 			<key>three</key>
 			<integer>-40</integer>
 		</dict>
@@ -7407,6 +7467,8 @@
 			<integer>0</integer>
 			<key>public.kern2.comma</key>
 			<integer>-51</integer>
+			<key>seven.sc</key>
+			<integer>22</integer>
 			<key>three.sc</key>
 			<integer>-29</integer>
 		</dict>
@@ -7538,6 +7600,27 @@
 			<integer>-51</integer>
 			<key>quoteright</key>
 			<integer>-51</integer>
+		</dict>
+		<key>three</key>
+		<dict>
+			<key>four</key>
+			<integer>20</integer>
+		</dict>
+		<key>three.sc</key>
+		<dict>
+			<key>four.sc</key>
+			<integer>15</integer>
+		</dict>
+		<key>threeoldstyle</key>
+		<dict>
+			<key>fiveoldstyle</key>
+			<integer>20</integer>
+			<key>fouroldstyle</key>
+			<integer>15</integer>
+			<key>oneoldstyle</key>
+			<integer>35</integer>
+			<key>twooldstyle</key>
+			<integer>30</integer>
 		</dict>
 		<key>two</key>
 		<dict>
@@ -13944,94 +14027,6 @@
 			<key>quoteright</key>
 			<integer>-66</integer>
 		</dict>
-		<key>uni1F98</key>
-		<dict>
-			<key>guillemotright</key>
-			<integer>50</integer>
-			<key>guilsinglright</key>
-			<integer>50</integer>
-			<key>quotedblright</key>
-			<integer>38</integer>
-			<key>quoteright</key>
-			<integer>38</integer>
-		</dict>
-		<key>uni1F99</key>
-		<dict>
-			<key>guillemotright</key>
-			<integer>50</integer>
-			<key>guilsinglright</key>
-			<integer>50</integer>
-			<key>quotedblright</key>
-			<integer>38</integer>
-			<key>quoteright</key>
-			<integer>38</integer>
-		</dict>
-		<key>uni1F9A</key>
-		<dict>
-			<key>guillemotright</key>
-			<integer>50</integer>
-			<key>guilsinglright</key>
-			<integer>50</integer>
-			<key>quotedblright</key>
-			<integer>38</integer>
-			<key>quoteright</key>
-			<integer>38</integer>
-		</dict>
-		<key>uni1F9B</key>
-		<dict>
-			<key>guillemotright</key>
-			<integer>50</integer>
-			<key>guilsinglright</key>
-			<integer>50</integer>
-			<key>quotedblright</key>
-			<integer>38</integer>
-			<key>quoteright</key>
-			<integer>38</integer>
-		</dict>
-		<key>uni1F9C</key>
-		<dict>
-			<key>guillemotright</key>
-			<integer>50</integer>
-			<key>guilsinglright</key>
-			<integer>50</integer>
-			<key>quotedblright</key>
-			<integer>38</integer>
-			<key>quoteright</key>
-			<integer>38</integer>
-		</dict>
-		<key>uni1F9D</key>
-		<dict>
-			<key>guillemotright</key>
-			<integer>50</integer>
-			<key>guilsinglright</key>
-			<integer>50</integer>
-			<key>quotedblright</key>
-			<integer>38</integer>
-			<key>quoteright</key>
-			<integer>38</integer>
-		</dict>
-		<key>uni1F9E</key>
-		<dict>
-			<key>guillemotright</key>
-			<integer>50</integer>
-			<key>guilsinglright</key>
-			<integer>50</integer>
-			<key>quotedblright</key>
-			<integer>38</integer>
-			<key>quoteright</key>
-			<integer>38</integer>
-		</dict>
-		<key>uni1F9F</key>
-		<dict>
-			<key>guillemotright</key>
-			<integer>50</integer>
-			<key>guilsinglright</key>
-			<integer>50</integer>
-			<key>quotedblright</key>
-			<integer>38</integer>
-			<key>quoteright</key>
-			<integer>38</integer>
-		</dict>
 		<key>uni1FA0</key>
 		<dict>
 			<key>bracketright</key>
@@ -14103,78 +14098,6 @@
 			<integer>-57</integer>
 			<key>quoteright</key>
 			<integer>-57</integer>
-		</dict>
-		<key>uni1FA8</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>-30</integer>
-			<key>quotedblright</key>
-			<integer>-41</integer>
-			<key>quoteright</key>
-			<integer>-41</integer>
-		</dict>
-		<key>uni1FA9</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>-30</integer>
-			<key>quotedblright</key>
-			<integer>-41</integer>
-			<key>quoteright</key>
-			<integer>-41</integer>
-		</dict>
-		<key>uni1FAA</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>-30</integer>
-			<key>quotedblright</key>
-			<integer>-41</integer>
-			<key>quoteright</key>
-			<integer>-41</integer>
-		</dict>
-		<key>uni1FAB</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>-30</integer>
-			<key>quotedblright</key>
-			<integer>-41</integer>
-			<key>quoteright</key>
-			<integer>-41</integer>
-		</dict>
-		<key>uni1FAC</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>-30</integer>
-			<key>quotedblright</key>
-			<integer>-41</integer>
-			<key>quoteright</key>
-			<integer>-41</integer>
-		</dict>
-		<key>uni1FAD</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>-30</integer>
-			<key>quotedblright</key>
-			<integer>-41</integer>
-			<key>quoteright</key>
-			<integer>-41</integer>
-		</dict>
-		<key>uni1FAE</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>-30</integer>
-			<key>quotedblright</key>
-			<integer>-41</integer>
-			<key>quoteright</key>
-			<integer>-41</integer>
-		</dict>
-		<key>uni1FAF</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>-30</integer>
-			<key>quotedblright</key>
-			<integer>-41</integer>
-			<key>quoteright</key>
-			<integer>-41</integer>
 		</dict>
 		<key>uni1FB0</key>
 		<dict>
@@ -14366,17 +14289,6 @@
 			<integer>42</integer>
 		</dict>
 		<key>uni1FCA</key>
-		<dict>
-			<key>guillemotright</key>
-			<integer>50</integer>
-			<key>guilsinglright</key>
-			<integer>50</integer>
-			<key>quotedblright</key>
-			<integer>38</integer>
-			<key>quoteright</key>
-			<integer>38</integer>
-		</dict>
-		<key>uni1FCC</key>
 		<dict>
 			<key>guillemotright</key>
 			<integer>50</integer>
@@ -15005,15 +14917,6 @@
 			<key>quoteright</key>
 			<integer>-41</integer>
 		</dict>
-		<key>uni1FFC</key>
-		<dict>
-			<key>bracketright</key>
-			<integer>-30</integer>
-			<key>quotedblright</key>
-			<integer>-41</integer>
-			<key>quoteright</key>
-			<integer>-41</integer>
-		</dict>
 		<key>uni1FFE</key>
 		<dict>
 			<key>Alphatonos</key>
@@ -15411,6 +15314,11 @@
 		<dict>
 			<key>public.kern2.hyphen</key>
 			<integer>-33</integer>
+		</dict>
+		<key>zerooldstyle</key>
+		<dict>
+			<key>oneoldstyle</key>
+			<integer>30</integer>
 		</dict>
 		<key>zeta</key>
 		<dict>

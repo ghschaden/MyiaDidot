@@ -1439,6 +1439,20 @@ ITALIC_KERNING = {
     # 4's bar all but touched the 5. No more than 70: from about 100 on a PDF reader takes the
     # gap for a space (14 50, tests/test_text_extraction.py); the rest is in the figures' sides
     ("fouroldstyle", "fiveoldstyle"): 70,
+    # old-style figures side by side (the designer, 2026-12-27, proofs/2026-12/figure-pairs-trial-2026-12-27.pdf)
+    ("oneoldstyle", "fouroldstyle"): 60, ("oneoldstyle", "fiveoldstyle"): 20,
+    ("twooldstyle", "fouroldstyle"): 25, ("threeoldstyle", "fouroldstyle"): 65,
+    ("threeoldstyle", "fiveoldstyle"): 25, ("fouroldstyle", "oneoldstyle"): 20,
+    ("fouroldstyle", "twooldstyle"): 10, ("fouroldstyle", "threeoldstyle"): 30,
+    ("fouroldstyle", "fouroldstyle"): 70, ("fiveoldstyle", "fouroldstyle"): 50,
+    ("fiveoldstyle", "fiveoldstyle"): 20, ("sixoldstyle", "zerooldstyle"): 20,
+    ("sixoldstyle", "fouroldstyle"): 10, ("sixoldstyle", "eightoldstyle"): 10,
+    ("nineoldstyle", "fouroldstyle"): 40,
+    # the Regular's own, not needed here
+    ("fouroldstyle", "nineoldstyle"): 0, ("nineoldstyle", "oneoldstyle"): 0,
+    ("oneoldstyle", "oneoldstyle"): 0, ("oneoldstyle", "twooldstyle"): 0,
+    ("threeoldstyle", "oneoldstyle"): 0, ("threeoldstyle", "twooldstyle"): 0,
+    ("zerooldstyle", "oneoldstyle"): 0,
     # beside the signs' new sides (2026-12-25, proofs/2026-12/signs-spacing-trial-2026-12-25.pdf):
     # the pairs the shift would set tighter than any reference (spacing_audit.py) keep their room
     ("public.kern1.Sigma", "endash"): 60,
@@ -1918,6 +1932,9 @@ ITALIC_COMMON_PAIRS = {
     "ξ›=": 38, "φ»=": 23, "φ›=": 23, "ω»=": 39, "ω›=": 39, "“Λ=": -72, "‘Λ=": -72, "“Ξ=": -49, "‘Ξ=": -49,
     "“Υ=": 22, "‘Υ=": 22, "«Δ=": 37, "‹Δ=": 37, "Θ”=": -30, "Θ’=": -30, "Ψ”=": 40, "Ψ’=": 40, "L”=": 21,
     "L’=": 21, "S»=": 23, "S›=": 23,
+    # figures side by side, 2026-12-27 (figure-pairs-trial-2026-12-27.pdf)
+    "04": 40, "24": 10, "34": 35, "40": 60, "41": 20, "42": 15, "43": 70, "44": 70, "45": 60, "46": 70,
+    "48": 70, "64": 20, "94": 20,
 }
 # the right sides ITALIC_LOWER_SIDES opened with them: what was kerned after these stays
 ITALIC_COMMON_MOVED = {"R": 45, "B": 25}

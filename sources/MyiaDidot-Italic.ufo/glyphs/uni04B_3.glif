@@ -41,9 +41,9 @@
 			<point x="787" y="884"/>
 			<point x="913" y="884" type="curve" smooth="yes"/>
 			<point x="1005" y="884"/>
-			<point x="1066" y="829"/>
+			<point x="1067" y="827"/>
 			<point x="1066" y="746" type="curve" smooth="yes"/>
-			<point x="1065" y="667"/>
+			<point x="1065" y="665"/>
 			<point x="1011" y="593"/>
 			<point x="934" y="593" type="curve" smooth="yes"/>
 			<point x="887" y="593"/>
@@ -56,7 +56,7 @@
 			<point x="933" y="827"/>
 			<point x="911" y="827" type="curve" smooth="yes"/>
 			<point x="762" y="827"/>
-			<point x="666" y="592"/>
+			<point x="666" y="593"/>
 			<point x="632" y="469" type="curve" smooth="yes"/>
 			<point x="583" y="291" type="line" smooth="yes"/>
 			<point x="572" y="251"/>
@@ -65,40 +65,40 @@
 			<point x="567" y="160"/>
 			<point x="567" y="155"/>
 			<point x="566" y="150" type="curve"/>
-			<point x="667" y="-136" type="line"/>
-			<point x="675" y="-153"/>
-			<point x="678" y="-172"/>
-			<point x="672" y="-194" type="curve" smooth="yes"/>
-			<point x="657" y="-250"/>
-			<point x="589" y="-295"/>
-			<point x="519" y="-295" type="curve" smooth="yes"/>
-			<point x="485" y="-295"/>
-			<point x="456" y="-285"/>
-			<point x="439" y="-268" type="curve" smooth="yes"/>
-			<point x="436" y="-265"/>
-			<point x="434" y="-263"/>
-			<point x="432" y="-260" type="curve"/>
-			<point x="429" y="-253"/>
-			<point x="428" y="-244"/>
-			<point x="431" y="-234" type="curve" smooth="yes"/>
-			<point x="438" y="-211"/>
-			<point x="462" y="-191"/>
-			<point x="485" y="-191" type="curve" smooth="yes"/>
-			<point x="508" y="-191"/>
-			<point x="522" y="-210"/>
-			<point x="515" y="-234" type="curve" smooth="yes"/>
-			<point x="514" y="-238"/>
+			<point x="666" y="-141" type="line" smooth="yes"/>
+			<point x="672" y="-158"/>
+			<point x="677" y="-177"/>
+			<point x="671" y="-199" type="curve" smooth="yes"/>
+			<point x="656" y="-254"/>
+			<point x="588" y="-300"/>
+			<point x="518" y="-300" type="curve" smooth="yes"/>
+			<point x="484" y="-300"/>
+			<point x="455" y="-290"/>
+			<point x="438" y="-273" type="curve" smooth="yes"/>
+			<point x="435" y="-270"/>
+			<point x="433" y="-268"/>
+			<point x="431" y="-265" type="curve"/>
+			<point x="428" y="-258"/>
+			<point x="427" y="-249"/>
+			<point x="430" y="-239" type="curve" smooth="yes"/>
+			<point x="437" y="-216"/>
+			<point x="461" y="-196"/>
+			<point x="484" y="-196" type="curve" smooth="yes"/>
+			<point x="507" y="-196"/>
+			<point x="521" y="-215"/>
+			<point x="514" y="-239" type="curve" smooth="yes"/>
 			<point x="513" y="-243"/>
-			<point x="510" y="-247" type="curve"/>
-			<point x="516" y="-250"/>
-			<point x="522" y="-252"/>
-			<point x="530" y="-252" type="curve" smooth="yes"/>
-			<point x="559" y="-252"/>
-			<point x="591" y="-226"/>
-			<point x="599" y="-194" type="curve" smooth="yes"/>
-			<point x="601" y="-186"/>
-			<point x="602" y="-178"/>
-			<point x="600" y="-173" type="curve" smooth="yes"/>
+			<point x="512" y="-248"/>
+			<point x="509" y="-252" type="curve"/>
+			<point x="515" y="-255"/>
+			<point x="521" y="-257"/>
+			<point x="529" y="-257" type="curve" smooth="yes"/>
+			<point x="558" y="-257"/>
+			<point x="590" y="-231"/>
+			<point x="598" y="-199" type="curve" smooth="yes"/>
+			<point x="600" y="-191"/>
+			<point x="601" y="-183"/>
+			<point x="599" y="-178" type="curve" smooth="yes"/>
 			<point x="483" y="146" type="line"/>
 			<point x="470" y="157"/>
 			<point x="468" y="163"/>
@@ -115,16 +115,25 @@
 			<key>org.myiadidot.accepted</key>
 			<dict>
 				<key>date</key>
-				<string>2026-12-26</string>
+				<string>2026-12-27</string>
 				<key>glyph</key>
-				<string>6acc4322a304</string>
+				<string>d70c3e6ea2ab</string>
 				<key>review</key>
-				<string>proofs/2026-12/italic-hairlines-built-2026-12-26.pdf</string>
+				<string>proofs/2026-12/answers-drawn-trial-2026-12-27.pdf</string>
 			</dict>
 			<key>org.myiadidot.draft</key>
 			<true/>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-27</string>
+				<key>source</key>
+				<string>4e71b3b59c41</string>
+				<key>why</key>
+				<string>the designer's answers of 2026-12-27 (answers-drawn-trial-2026-12-27.pdf): its tail as deep as its kind's</string>
+			</dict>
 			<key>org.myiadidot.italicSource</key>
-			<string>derived</string>
+			<string>drawn</string>
 		</dict>
 	</lib>
 </glyph>

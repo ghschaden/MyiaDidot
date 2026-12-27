@@ -63,6 +63,11 @@ def itself(letter):
     return letter in ITSELF or unicodedata.normalize("NFD", letter) != letter
 
 
+def ends_in_iota(ch):
+    """A Greek capital with its iota beside it (ᾼ ᾈ): its right side is the iota's, not its letter's."""
+    return unicodedata.category(ch) == "Lt" and "\u0345" in unicodedata.normalize("NFD", ch)
+
+
 def keys(font, letter, side):
     """The kerning keys the letter's pairs are written to."""
     groups = {m: g for g, members in font.groups.items() if g.startswith(f"public.kern{side}.") for m in members}
@@ -74,7 +79,8 @@ def keys(font, letter, side):
         group = groups[name]
         return [group] + ([FOLLOW[group]] if FOLLOW.get(group) in font.groups else [])
     accented = [n for u, n in sorted(names.items())
-                if n != name and n not in groups and unicodedata.normalize("NFD", chr(u))[0] == letter]
+                if n != name and n not in groups and unicodedata.normalize("NFD", chr(u))[0] == letter
+                and not (side == 1 and ends_in_iota(chr(u)))]
     return [name, *accented]
 
 
@@ -98,7 +104,8 @@ def shaped(font, letter, side, end=""):
                      and chars.get(m, "a").isalpha() and one_edge(font, prof, m, name, side == 1))]
     bases = {chars[n] for n in alike if n in chars}
     return alike + [n for n, c in sorted(chars.items())
-                    if n not in alike and unicodedata.normalize("NFD", c)[0] in bases]
+                    if n not in alike and unicodedata.normalize("NFD", c)[0] in bases
+                    and not (side == 1 and ends_in_iota(c))]
 
 
 def alone(font, pairs, end=lambda ch, side: ""):

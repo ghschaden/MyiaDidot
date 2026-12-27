@@ -257,8 +257,6 @@ bend uni045F 199,363 # 4.1
 bend uni045F 405,212 # 15.4
 bend uni045F 922,261 # 10.9
 bend uni0463 297,600 # 11.9
-bend uni0496 1741,170 # 13.4
-bend uni049A 1086,200 # 15.5
 bend uni049B 797,200 # 7.5
 bend uni04A3 298,592 # 11.9
 bend uni04B6 617,919 # 12.2
@@ -346,9 +344,6 @@ knee aogonek.sc 657,94 # BI small caps gain 0.8 (TODO 3a): 3.1
 knee eth.sc 90,96 # 2026-12-20 bars unified (proofs/2026-12/p11-bars-2026-12-20.pdf, approved): inherited from the base letter or re-measured on the new bar: 2.7
 knee four.sc 535,82 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 17.1
 knee four.sc 536,87 # small-cap signs scaled from the full-size ones 2026-12-23 (proofs/2026-12/smallcap-signs-2-2026-12-23.pdf): 14.6
-knee n.sc 379,150 # BI small caps gain 0.8 (TODO 3a): 2
-knee n.sc 989,876 # BI small caps gain 0.8 (TODO 3a): 5.6
-knee n.sc 992,886 # BI small caps gain 0.8 (TODO 3a): 13.3
 knee oneoldstyle 173,86 # the figure moved 80 left in its width (2026-12-25), the outline as accepted before: 2.7
 knee thorn 492,1388 # 3.4
 knee u10784 221,695 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 5.8
@@ -404,10 +399,10 @@ knee uni1DA6 319,1104 # Phase 11: add 63 cap/extIPA/turned-k glyphs; harmonize B
 knee uni1DA6 480,1104 # Phase 11: add 63 cap/extIPA/turned-k glyphs; harmonize BoldItalic superiors/inferiors/modifiers to Regular band 642..1462; remake uni1DA6 in slanted frame: 2.4
 knee uni1DAB 378,692 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.5
 knee uni1DAB 487,1105 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 14.8
-knee uni1DB0 356,1106 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 3.6
-knee uni1DB0 397,720 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 7.3
-knee uni1DB0 653,1077 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 10.9
-knee uni1DB0 654,1082 # Phase 11 cap modifiers, extIPA, turned k; BoldItalic superiors harmonized: 12.5
+knee uni1DB0 359,1106 # the redrawn letters of 2026-12-27, looked at enlarged (answers-drawn-trial-2026-12-27.pdf): 3.6
+knee uni1DB0 400,720 # the redrawn letters of 2026-12-27, looked at enlarged (answers-drawn-trial-2026-12-27.pdf): 7.3
+knee uni1DB0 656,1077 # the redrawn letters of 2026-12-27, looked at enlarged (answers-drawn-trial-2026-12-27.pdf): 10.9
+knee uni1DB0 657,1082 # the redrawn letters of 2026-12-27, looked at enlarged (answers-drawn-trial-2026-12-27.pdf): 12.5
 knee uni1EFB.sc 464,92 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 3.4
 knee uni1EFF.sc 485,917 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 12.3
 knee uni1EFF.sc 485,936 # 2026-12-22 new letters (Ỻ ỻ Ỽ ỽ Ỿ ỿ): 4.6
@@ -550,7 +545,6 @@ offset uni045A 936,383 # 3.7
 offset uni045A.sc 1089,496 # BI small caps gain 0.8 (TODO 3a): 4.8
 offset uni045B.sc 667,470 # BI small caps gain 0.8 (TODO 3a): 3.7
 offset uni0463.sc 635,499 # BI small caps gain 0.8 (TODO 3a): 8.5
-offset uni0496 1425,170 # 3.6
 offset uni0497 926,415 # 5.9
 offset uni04A3 670,250 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
 offset uni04A3 712,415 # 2026-12-11 Bold Italic Greek and Cyrillic redrawn onto clean nodes; phi loop opened, uni0447 right stem straightened (proofs/2026-12/bi-core-greek-2026-12-11.pdf, -cyrillic-, -gk-cyr-smoother-, -phi-c
