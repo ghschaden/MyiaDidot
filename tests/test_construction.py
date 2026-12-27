@@ -72,9 +72,10 @@ def test_derived_checks_the_recipes_as_used(made):
 
 def test_the_mended_recipes_give_the_saved_letters():
     """ɓ ɗ ɦ ƙ: the hook on the stem, not on the bowl's top beside it;
-    ₹ ₪ ɮ Ɩ Ә Ɣ ә.sc: as they were redrawn or finished since."""
+    ₹ ₪ ɮ Ә Ɣ ә.sc: as they were redrawn or finished since. Not Ɩ, drawn
+    2026-12-27 on an even stem."""
     mended = {"uni0253", "uni0257", "uni0266", "uni0199",
-              "uni20B9", "uni20AA", "uni026E", "uni0196", "uni04D8", "uni0194", "uni04D9.sc"}
+              "uni20B9", "uni20AA", "uni026E", "uni04D8", "uni0194", "uni04D9.sc"}
     entries = construction.replay(ufoLib2.Font.open(REGULAR), mended)
     assert set(entries) == mended
     assert {n: e["agrees"] for n, e in entries.items() if (e["agrees"] or 0) < 0.98} == {}

@@ -55,7 +55,7 @@ TABLE = {
         # batch 1 (2026-12-01, weight-trial-text-2026-12-01.pdf)
         "alpha": ("thick", 22), "rho": ("thick", 45), "phi": ("thick", 48), "psi": ("thick", 28),
         # batch 2 (2026-12-01, weight-trial-batch2-2026-12-01.pdf and its text sheet): heavier
-        "Sigma": ("thick", 31), "uni0196": ("thick", 37),
+        "Sigma": ("thick", 31),
         "uni03DF": ("thick", 20), "uni03DE": ("thick", 53),
         # lighter
         "G": ("thick", -17), "uni0193": ("thick", -20), "omega": ("thick", -25),

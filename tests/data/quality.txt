@@ -108,9 +108,6 @@ u1DF11 kink 1                    # candidate Phase 11 Latin Extended-G (29 glyph
 u1DF19 kink 1                    # candidate hook joins (2026-12-23): 900,160 2.5 degrees
 u1DF1B kink 1                    # candidate Phase 11 Latin Extended-G (29 glyphs, approved proofs/2026-12/p11-latin-ext-g-2026-12-19.pdf): 100,48 4.3 degrees
 uni018D stroke 1                 # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): lc 134 against 164 (0.82, lighter) (δ turned, as its base)
-uni0196 kink 2                   # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 294,166 3.7 degrees; 609,242 3.8 degrees
-uni0196 smooth 2                 # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 426,1303 2.5 degrees; 171,273 2.5 degrees
-uni0196 stroke 1                 # designed (as its base iota) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 149 against 208 (0.71, lighter)
 uni019E.sc base 1                # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 41% of h.sc kept (attach)
 uni01A2 step 1                   # candidate 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 1040,0 47 units aside
 uni01A3.sc step 2                # candidate 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 749,986 54 units aside; 749,0 33 units aside
@@ -154,9 +151,6 @@ uni0262 step 1                   # designed reviewed 2026-12-15 by the designer,
 uni0264 base 1                   # candidate 2026-12-26 the forms for phonetic text (ipa-forms-2026-12-26.pdf): two thin-crossing horns, no o; the superior's serifs as v's: 2% of o kept (attach)
 uni0264 stroke 1                 # candidate 2026-12-26 the forms for phonetic text (ipa-forms-2026-12-26.pdf): two thin-crossing horns, no o; the superior's serifs as v's: lc 126 against 164 (0.76, lighter)
 uni0264.sc stroke 1              # designed approved by the designer 2026-12-15 (TODO 4, proofs/2026-12/regular-verdict-clusters-2026-12-15.pdf): sc 155 against 176 (0.88, lighter)
-uni0269.sc kink 1                # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): small caps' overshoot 20 over the zone (2026-11-20, sheet smallcap-overshoot-Regular); a few units of extreme moved, neighbours kept: 222,124 2.9 degrees
-uni0269.sc smooth 1              # designed reviewed 2026-12-15 by the designer, fine as it is (proofs/2026-12/review-candidates-regular-2026-12-15.pdf): 2026-10-16 known at the start (quality checks added): 464,175 2.5 degrees
-uni0269.sc stroke 1              # designed (as its base iota,uni0196) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 135 against 176 (0.77, lighter)
 uni0276 smooth 1                 # accepted 2026-11-09 ɶ ᴅ at the x-height from oe.sc d.sc (derive enlarge), accepted with the letters: docs/2026-11/ipa-oe-d-smallcaps-review-2026-11-09.md: 623,-7 2.3 degrees
 uni0277 base 1                   # candidate p11-ipa-extensions: 28% of omega kept (attach)
 uni027B smooth 1                 # designed Retroflex hook family unification approved 2026-12-12 (proofs/2026-12/retroflex-family-r2-2026-12-12.pdf): 474,48 2.3 degrees

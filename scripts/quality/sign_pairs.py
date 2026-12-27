@@ -29,6 +29,7 @@ PAIRS = ("T-", "V-", "W-", "Y-", "-T", "-V", "-W", "-Y", "“A", "‘A", "A”",
 TWINS = {"Т": "T", "Τ": "T", "У": "Y", "Υ": "Y", "Ѵ": "V"}
 PAIRS += tuple(p for c in (*TWINS, "Г", "Γ") for p in (f"{c}-", f"-{c}"))
 TWINS |= dict(zip("АВЕКМНОРСХЅІЈΑΒΕΖΗΙΚΜΝΟΡΧ", "ABEKMHOPCXSIJABEZHIKMNOPX"))
+TWINS["Є"] = "C"  # the uprights' is C with a bar (2026-12-27)
 MARGIN = 5  # thousandths of the em past the range
 # the other capitals beside a hyphen, held less closely. Not measured: Ў, У's
 # with its breve the outermost ink
@@ -37,7 +38,7 @@ MORE = tuple(p for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZАБВГДЕЖЗИЙКЛМН�
 MORE_MARGIN = 10
 # tight only by a tail or foot below the hyphen, the white at its height being
 # plain (no fault: the designer's sheet of 2026-12-23)
-LOW = ("Є-", "-Э", "-Д", "-Δ")
+LOW = ("-Д", "-Δ")
 # loose only by the letters' extremes: at the hyphen's height J's stem and Z's foot are at the
 # references' near edge (approved with proofs/2026-12/sign-pairs-trial-2026-12-26.pdf); up to this far
 OPENED = {"Italic": ("-J", "-Ј", "Z-", "Ζ-"), "BoldItalic": ("-J", "-Ј")}

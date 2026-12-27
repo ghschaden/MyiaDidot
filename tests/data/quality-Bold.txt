@@ -169,10 +169,6 @@ u1DF1E stroke 1                  # candidate Phase 11 Latin Extended-G completio
 uni0183 kink 2                   # designed (judged with its family, FONTLOG 2026-12-08) contrast-aware Bold (emboldened by stroke weight), G jaw, horns, modifier letters rebuilt: 85,1496 1.5 degrees; 85,1440 1.5 degrees
 uni018D stroke 1                 # candidate Phase 11 Ƌ ƌ ƍ Ƽ ƽ (2026-12-21, proofs/2026-12/p11-latin-topbar-tone-2026-12-21.pdf): lc 172 against 261 (0.66, lighter) (δ turned, as its base)
 uni0193 smooth 1                 # designed T12 reference-sides mends approved 2026-12-12 (proofs/2026-12/t12-mends-*.pdf): 1153,1415 2.2 degrees
-uni0196 kink 1                   # designed 2026-11-08 approved local drawing; fewer existing findings: 688,244 4.1 degrees
-uni0196 smooth 1                 # designed 2026-11-08 approved local drawing; fewer existing findings: 498,1299 2.5 degrees
-uni0196 stroke 1                 # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: uc 242 against 306 (0.79, lighter)
-uni0196 wobble 1                 # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-27 wobble check added (checks.py wobble, against the source style): a candidate to review: 1 against 0: 688,248 3 degrees
 uni0199.sc extreme 1             # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-27 hook balls sized from the case's stem (derive.ball_for), redrafted: 922,895 11 units past
 uni019E.sc base 1                # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 42% of h.sc kept (attach)
 uni01A2 step 1                   # candidate 2026-12-22 new letters (Ƅ ƅ Ƣ ƣ ƪ ƺ ƾ): 1059,0 45 units aside
@@ -235,8 +231,6 @@ uni0262 wobble 1                 # designed (judged with its family, FONTLOG 202
 uni0264 base 1                   # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): 0% of o kept (attach)
 uni0264 stroke 1                 # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): lc 184 against 261 (0.70, lighter)
 uni0264.sc stroke 1              # candidate 2026-12-26 the forms for phonetic text (proofs/2026-12/ipa-forms-2026-12-26.pdf): sc 195 against 273 (0.72, lighter)
-uni0269.sc smooth 1              # designed (judged with its family, FONTLOG 2026-12-08) 2026-10-16 known at the start (quality checks added): 554,177 2.0 degrees
-uni0269.sc stroke 1              # designed (as the Regular's line) stroke weights against the kind's (scripts/quality/strokes.py) known at the start: sc 227 against 273 (0.83, lighter)
 uni026C width 1                  # designed (2026-12-26): its sides nearer (proofs/2026-12/kinds-sides-trial-2026-12-26.pdf), the outline unchanged: 1.19 of the Regular's, usually 1.08
 uni026F.sc wobble 1              # designed (judged with its family, FONTLOG 2026-12-08) contour direction: the wobble check reads each contour in its direction; turned contours shift its findings (Bold: direction only), Bold Italic restroked: 1 against 0: 844,123 5 degrees
 uni0271.sc step 1                # candidate Phase 11 Ȿ Ɀ Ɱ ƞ Ƞ ẟ (2026-12-22, proofs/2026-12/p11-latin-swash-caps-long-leg-2026-12-22.pdf): 1318,988 60 units aside

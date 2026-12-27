@@ -23,9 +23,7 @@ Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly 
 
 A width is frozen from 1.000 on, a rare letter's too; a small fault of the outline can wait.
 
-- [ ] **`Ɩ` in the Regular and the Bold** (the designer: it stands out dark): the iota's club enlarged, 337 units thick against `I`'s 208. **Form B approved 2026-12-27** (`proofs/2026-12/capital-iota-trial-2026-12-27.pdf`): an even stem with a serif at the top left and a thin curl, 722 to about 1,048 wide. Its small cap has the same fault.
-- [ ] **`ɲ.sc` in the italics**: both uprights 105 to 168 units thick where `n.sc` has 62 to 96; build it on `n.sc`.
-- [ ] **To look at**: `ᴕ` (every style) and `ꜱ` (the bolds) light; `Э Є` in the uprights 240 to 290 units wider than any reference; the right sides of `Б Г Ж З К С Э Є` in the Bold Italic and of some Greek capitals in the italics tight. On the last sheet, beside the references.
+- [ ] **Vietnamese `ế ề ể ấ ầ ẩ ố ồ ổ` in the italics**: the slant carries the tone far right, `ể b` 126 thousandths apart where the references have 188 to 352. Mend in the three marks `circumflex_acute`, `_grave`, `_hook`: the tone nearer the circumflex, both 130 units left (trial C); capitals, small caps and the combining forms to be checked with them. No width changes. On the last sheet.
 - [ ] **A reader of Greek and one of Russian or Ukrainian** for a printed page of 0.95.
 
 ## Glyph audit of 2026-12-26

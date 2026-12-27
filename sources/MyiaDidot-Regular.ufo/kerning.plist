@@ -1160,8 +1160,6 @@
 			<integer>150</integer>
 			<key>uni03DD</key>
 			<integer>22</integer>
-			<key>uni042D</key>
-			<integer>-55</integer>
 			<key>uni0434</key>
 			<integer>-79</integer>
 			<key>uni0434.loclSRB</key>
@@ -3197,8 +3195,6 @@
 			<integer>-38</integer>
 			<key>uni0427</key>
 			<integer>-44</integer>
-			<key>uni042D</key>
-			<integer>-29</integer>
 			<key>uni0434</key>
 			<integer>-48</integer>
 			<key>uni0434.loclSRB</key>
@@ -5943,8 +5939,6 @@
 			<integer>12</integer>
 			<key>public.kern2.uni0474</key>
 			<integer>-284</integer>
-			<key>uni044D</key>
-			<integer>27</integer>
 		</dict>
 		<key>public.kern1.uni0410.sc</key>
 		<dict>
@@ -6045,8 +6039,6 @@
 			<integer>25</integer>
 			<key>public.kern2.uni0474</key>
 			<integer>-28</integer>
-			<key>uni044D</key>
-			<integer>32</integer>
 		</dict>
 		<key>public.kern1.uni041A.sc</key>
 		<dict>
@@ -6291,8 +6283,6 @@
 			<integer>-64</integer>
 			<key>public.kern2.uni0436</key>
 			<integer>27</integer>
-			<key>uni044D</key>
-			<integer>27</integer>
 		</dict>
 		<key>public.kern1.uni0425.sc</key>
 		<dict>
@@ -6359,8 +6349,6 @@
 			<integer>-40</integer>
 			<key>public.kern2.uni0475</key>
 			<integer>-124</integer>
-			<key>uni044D</key>
-			<integer>35</integer>
 		</dict>
 		<key>public.kern1.uni0433</key>
 		<dict>
@@ -6421,8 +6409,6 @@
 			<key>public.kern2.uni0435</key>
 			<integer>-52</integer>
 			<key>public.kern2.uni0436</key>
-			<integer>37</integer>
-			<key>uni044D</key>
 			<integer>37</integer>
 		</dict>
 		<key>public.kern1.uni044A</key>
@@ -6970,8 +6956,6 @@
 			<integer>-78</integer>
 			<key>uni0427</key>
 			<integer>-30</integer>
-			<key>uni042D</key>
-			<integer>-61</integer>
 			<key>uni0434</key>
 			<integer>-155</integer>
 			<key>uni0434.loclSRB</key>
@@ -7223,8 +7207,6 @@
 			<integer>-78</integer>
 			<key>uni0427</key>
 			<integer>-30</integer>
-			<key>uni042D</key>
-			<integer>-61</integer>
 			<key>uni0434</key>
 			<integer>-155</integer>
 			<key>uni0434.loclSRB</key>
@@ -9766,34 +9748,8 @@
 		</dict>
 		<key>uni0404</key>
 		<dict>
-			<key>bracketright</key>
-			<integer>-56</integer>
-			<key>public.kern2.uni0434</key>
-			<integer>20</integer>
-			<key>public.kern2.uni0436</key>
-			<integer>62</integer>
-			<key>public.kern2.uni043B</key>
-			<integer>15</integer>
-			<key>public.kern2.uni0445</key>
-			<integer>27</integer>
-			<key>public.kern2.uni046B</key>
-			<integer>52</integer>
-			<key>quotedblright</key>
-			<integer>-73</integer>
-			<key>quoteright</key>
-			<integer>-73</integer>
 			<key>uni0410</key>
 			<integer>19</integer>
-			<key>uni0430.sc</key>
-			<integer>40</integer>
-			<key>uni0434.sc</key>
-			<integer>32</integer>
-			<key>uni044D</key>
-			<integer>52</integer>
-			<key>uni044D.sc</key>
-			<integer>48</integer>
-			<key>uni044F.sc</key>
-			<integer>40</integer>
 		</dict>
 		<key>uni040E</key>
 		<dict>
@@ -9824,8 +9780,6 @@
 			<integer>-100</integer>
 			<key>quoteright</key>
 			<integer>-100</integer>
-			<key>uni044D</key>
-			<integer>17</integer>
 		</dict>
 		<key>uni0415</key>
 		<dict>
@@ -9923,6 +9877,19 @@
 			<key>public.kern2.uni0443</key>
 			<integer>42</integer>
 		</dict>
+		<key>uni042D</key>
+		<dict>
+			<key>bracketright</key>
+			<integer>-39</integer>
+			<key>parenright</key>
+			<integer>-26</integer>
+			<key>public.kern2.hyphen</key>
+			<integer>-45</integer>
+			<key>quotedblright</key>
+			<integer>-66</integer>
+			<key>quoteright</key>
+			<integer>-66</integer>
+		</dict>
 		<key>uni0430.sc</key>
 		<dict>
 			<key>quotedblright</key>
@@ -9977,14 +9944,10 @@
 		<dict>
 			<key>public.kern2.uni0436</key>
 			<integer>37</integer>
-			<key>uni044D</key>
-			<integer>37</integer>
 		</dict>
 		<key>uni0436.sc</key>
 		<dict>
 			<key>uni0430.sc</key>
-			<integer>40</integer>
-			<key>uni044D.sc</key>
 			<integer>40</integer>
 			<key>uni044F.sc</key>
 			<integer>40</integer>
@@ -10014,15 +9977,11 @@
 			<integer>-20</integer>
 			<key>quoteright</key>
 			<integer>-20</integer>
-			<key>uni044D</key>
-			<integer>37</integer>
 		</dict>
 		<key>uni043A.sc</key>
 		<dict>
 			<key>uni0430.sc</key>
 			<integer>32</integer>
-			<key>uni044D.sc</key>
-			<integer>40</integer>
 			<key>uni044F.sc</key>
 			<integer>24</integer>
 		</dict>
@@ -10121,6 +10080,13 @@
 			<key>quoteright</key>
 			<integer>-49</integer>
 		</dict>
+		<key>uni044D.sc</key>
+		<dict>
+			<key>bracketright</key>
+			<integer>-26</integer>
+			<key>parenright</key>
+			<integer>-34</integer>
+		</dict>
 		<key>uni044E</key>
 		<dict>
 			<key>quotedblright</key>
@@ -10151,31 +10117,10 @@
 			<key>quoteright</key>
 			<integer>-58</integer>
 		</dict>
-		<key>uni0454</key>
-		<dict>
-			<key>public.kern2.uni0436</key>
-			<integer>37</integer>
-			<key>public.kern2.uni046B</key>
-			<integer>27</integer>
-			<key>quotedblright</key>
-			<integer>-60</integer>
-			<key>quoteright</key>
-			<integer>-60</integer>
-			<key>uni044D</key>
-			<integer>23</integer>
-		</dict>
 		<key>uni0454.sc</key>
 		<dict>
 			<key>uni0430.sc</key>
 			<integer>14</integer>
-			<key>uni0434.sc</key>
-			<integer>40</integer>
-			<key>uni0436.sc</key>
-			<integer>40</integer>
-			<key>uni044D.sc</key>
-			<integer>56</integer>
-			<key>uni044F.sc</key>
-			<integer>48</integer>
 		</dict>
 		<key>uni0456</key>
 		<dict>
@@ -10208,15 +10153,11 @@
 			<integer>-20</integer>
 			<key>quoteright</key>
 			<integer>-20</integer>
-			<key>uni044D</key>
-			<integer>37</integer>
 		</dict>
 		<key>uni045C.sc</key>
 		<dict>
 			<key>uni0430.sc</key>
 			<integer>32</integer>
-			<key>uni044D.sc</key>
-			<integer>40</integer>
 			<key>uni044F.sc</key>
 			<integer>24</integer>
 		</dict>

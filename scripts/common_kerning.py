@@ -43,7 +43,7 @@ import kern_clear  # noqa: E402
 from kern_twins import TWINS  # noqa: E402
 
 KEY = "org.myiadidot.commonPairs"  # {"left right": the kerning before, or "none"}
-ITSELF = "\u00e6\u0404\u044d"  # æ Є э: in a group with a, С and з, whose shapes meet a neighbour otherwise
+ITSELF = "\u00e6\u0404\u042d\u044d"  # æ Є Э э: in a group with a, С, Ə and з, whose shapes meet a neighbour otherwise
 FOLLOW = {"public.kern2.a": "public.kern2.agrave", "public.kern2.c": "public.kern2.egrave"}
 
 

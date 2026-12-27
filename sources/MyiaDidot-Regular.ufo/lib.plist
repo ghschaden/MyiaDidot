@@ -418,8 +418,6 @@
 			<string>none</string>
 			<key>bracketleft uni01A9</key>
 			<string>none</string>
-			<key>bracketleft uni042D</key>
-			<string>none</string>
 			<key>bracketleft uni0434</key>
 			<string>none</string>
 			<key>bracketleft uni0434.loclSRB</key>
@@ -1350,8 +1348,6 @@
 			<string>none</string>
 			<key>parenleft uni0427</key>
 			<string>none</string>
-			<key>parenleft uni042D</key>
-			<string>none</string>
 			<key>parenleft uni0434</key>
 			<string>none</string>
 			<key>parenleft uni0434.loclSRB</key>
@@ -1638,25 +1634,15 @@
 			<string>none</string>
 			<key>public.kern1.uni0410 public.kern2.uni0436</key>
 			<string>none</string>
-			<key>public.kern1.uni0410 uni044D</key>
-			<string>none</string>
 			<key>public.kern1.uni041A public.kern2.uni0436</key>
-			<string>none</string>
-			<key>public.kern1.uni041A uni044D</key>
 			<string>none</string>
 			<key>public.kern1.uni0425 public.kern2.uni0436</key>
 			<string>none</string>
-			<key>public.kern1.uni0425 uni044D</key>
-			<string>none</string>
 			<key>public.kern1.uni0430 public.kern2.uni0436</key>
-			<string>none</string>
-			<key>public.kern1.uni0430 uni044D</key>
 			<string>none</string>
 			<key>public.kern1.uni0445 public.kern2.quoteright</key>
 			<string>none</string>
 			<key>public.kern1.uni0445 public.kern2.uni0436</key>
-			<string>none</string>
-			<key>public.kern1.uni0445 uni044D</key>
 			<string>none</string>
 			<key>public.kern1.v public.kern2.quoteright</key>
 			<string>none</string>
@@ -1849,8 +1835,6 @@
 			<key>quotedblleft uni0425</key>
 			<string>none</string>
 			<key>quotedblleft uni0427</key>
-			<string>none</string>
-			<key>quotedblleft uni042D</key>
 			<string>none</string>
 			<key>quotedblleft uni0434</key>
 			<string>none</string>
@@ -2065,8 +2049,6 @@
 			<key>quoteleft uni0425</key>
 			<string>none</string>
 			<key>quoteleft uni0427</key>
-			<string>none</string>
-			<key>quoteleft uni042D</key>
 			<string>none</string>
 			<key>quoteleft uni0434</key>
 			<string>none</string>
@@ -2672,24 +2654,6 @@
 			<string>none</string>
 			<key>uni0402 quoteright</key>
 			<string>none</string>
-			<key>uni0404 bracketright</key>
-			<string>none</string>
-			<key>uni0404 public.kern2.uni0434</key>
-			<string>none</string>
-			<key>uni0404 public.kern2.uni0436</key>
-			<string>none</string>
-			<key>uni0404 public.kern2.uni043B</key>
-			<string>none</string>
-			<key>uni0404 public.kern2.uni0445</key>
-			<string>none</string>
-			<key>uni0404 public.kern2.uni046B</key>
-			<string>none</string>
-			<key>uni0404 quotedblright</key>
-			<string>none</string>
-			<key>uni0404 quoteright</key>
-			<string>none</string>
-			<key>uni0404 uni044D</key>
-			<string>none</string>
 			<key>uni0412 guillemotright</key>
 			<string>none</string>
 			<key>uni0412 guilsinglright</key>
@@ -2703,8 +2667,6 @@
 			<key>uni0414 quotedblright</key>
 			<string>none</string>
 			<key>uni0414 quoteright</key>
-			<string>none</string>
-			<key>uni0414 uni044D</key>
 			<string>none</string>
 			<key>uni0415 guillemotright</key>
 			<string>none</string>
@@ -2764,6 +2726,16 @@
 			<string>none</string>
 			<key>uni0429 public.kern2.uni0443</key>
 			<string>none</string>
+			<key>uni042D bracketright</key>
+			<string>none</string>
+			<key>uni042D parenright</key>
+			<string>none</string>
+			<key>uni042D public.kern2.hyphen</key>
+			<string>none</string>
+			<key>uni042D quotedblright</key>
+			<string>none</string>
+			<key>uni042D quoteright</key>
+			<string>none</string>
 			<key>uni0431 quotedblright</key>
 			<string>none</string>
 			<key>uni0431 quoteright</key>
@@ -2788,8 +2760,6 @@
 			<string>none</string>
 			<key>uni0436 public.kern2.uni0436</key>
 			<string>none</string>
-			<key>uni0436 uni044D</key>
-			<string>none</string>
 			<key>uni0437 quotedblright</key>
 			<string>none</string>
 			<key>uni0437 quoteright</key>
@@ -2803,8 +2773,6 @@
 			<key>uni043A quotedblright</key>
 			<string>none</string>
 			<key>uni043A quoteright</key>
-			<string>none</string>
-			<key>uni043A uni044D</key>
 			<string>none</string>
 			<key>uni043B bracketright</key>
 			<string>none</string>
@@ -2870,16 +2838,6 @@
 			<string>none</string>
 			<key>uni0451 quoteright</key>
 			<string>none</string>
-			<key>uni0454 public.kern2.uni0436</key>
-			<string>none</string>
-			<key>uni0454 public.kern2.uni046B</key>
-			<string>none</string>
-			<key>uni0454 quotedblright</key>
-			<string>none</string>
-			<key>uni0454 quoteright</key>
-			<string>none</string>
-			<key>uni0454 uni044D</key>
-			<string>none</string>
 			<key>uni0456 public.kern2.uni0436</key>
 			<string>none</string>
 			<key>uni0457 idieresis</key>
@@ -2893,8 +2851,6 @@
 			<key>uni045C quotedblright</key>
 			<string>none</string>
 			<key>uni045C quoteright</key>
-			<string>none</string>
-			<key>uni045C uni044D</key>
 			<string>none</string>
 			<key>uni045D bracketright</key>
 			<string>none</string>

@@ -26,6 +26,21 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-27 Э э Є є without their flourish; the Latin iota on an even stem; the italics' small-cap ɲ
+  - Approved by the designer on proofs/2026-12/ie-iota-trial-3-2026-12-27.pdf: in the Regular and
+    the Bold Є and Э are C and its turned form with the old waved bar; the flourish at the foot,
+    which no reference has and which made them wider than any, is gone. є э end in a small serif.
+    Their small caps the same, on c.sc. Widths: Є Э as С, є э as с.
+  - Ɩ and ɩ.sc in the Regular and the Bold: an even stem with a serif at the top left and a short
+    curl, for the small iota's club enlarged, which stood out dark (the italics had theirs).
+  - ɲ.sc in the italics from Ɲ, its uprights as thin as n.sc's (widths-trial-2026-12-27.pdf).
+  - Kerning: the openings made for the flourish taken out (some 190 pairs in the two uprights);
+    no two letters all but touch without them. Beside quotes, brackets and the hyphen Э and э by the
+    references' range, Є as С; Э is kerned by itself (common_kerning.ITSELF), Ə of its group
+    stays. sign_pairs.py: the two exceptions for the flourish gone, Є judged as C.
+  - f in the italics stays: its tail reaches as far as the references', below the baseline; so does
+    the upright's final f (measured against five to eight references, the designer agreed).
+
 2026-12-27 Figures side by side; the italics' Cyrillic tails; the iota beside its capital
   - Approved by the designer on proofs/2026-12/figure-pairs-trial-2026-12-27.pdf: pairs of figures
     that stood too close (34, 43, 44 and others) opened, old-style and lining, by 70 units at most.
@@ -12816,3 +12831,7 @@ D: Co-author of the Myia Didot extensions (generators, glyph tools,
 
 2026-12-27 The designer's answers (B1 to B6) and the figures
   Carried out as approved; d with curl kept as it was. See the ChangeLog, 2026-12-27.
+
+2026-12-27 Letters that needed another width (Ɩ, ɩ.sc, ɲ.sc, Э Є э є)
+  Drawn and approved; ᴕ, ꜱ, the Bold Italic's Cyrillic capitals and the italics' Greek ones looked at
+  beside the references and left. See the ChangeLog, 2026-12-27.
