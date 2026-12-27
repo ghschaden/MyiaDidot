@@ -900,6 +900,31 @@ BOLD_KERNING = {
     ("public.kern1.A", "public.kern2.quoteleft"): -230, ("public.kern1.L", "public.kern2.quoteleft"): -210,
     ("Lcaron", "public.kern2.quoteleft"): 0,  # its top reaches the quote
     ("uni0245", "public.kern2.quoteleft"): -160,  # its top reaches the quote
+    # Greek after χ and ζ: every kern stood tighter than the references set it, ζ's round and straight
+    # neighbours alike (the designer, 2026-12-27, proofs/2026-12/reading-pairs-trial-2026-12-27.pdf)
+    ("public.kern1.chi", "public.kern2.alphatonos"): -102, ("public.kern1.chi", "public.kern2.delta"): -105,
+    ("public.kern1.chi", "public.kern2.epsilontonos"): -149, ("public.kern1.chi", "public.kern2.gamma"): -135,
+    ("public.kern1.chi", "public.kern2.lambda"): -126, ("public.kern1.chi", "public.kern2.nu"): -84,
+    ("public.kern1.chi", "public.kern2.omega"): -112, ("public.kern1.chi", "public.kern2.omicron"): -123,
+    ("public.kern1.chi", "public.kern2.psi"): -127, ("public.kern1.zeta", "public.kern2.alphatonos"): -110,
+    ("public.kern1.zeta", "public.kern2.chi"): -148, ("public.kern1.zeta", "public.kern2.delta"): -147,
+    ("public.kern1.zeta", "public.kern2.etatonos"): -112, ("public.kern1.zeta", "public.kern2.gamma"): -173,
+    ("public.kern1.zeta", "public.kern2.nu"): -116, ("public.kern1.zeta", "public.kern2.omega"): -127,
+    ("public.kern1.zeta", "public.kern2.omicron"): -126, ("public.kern1.zeta", "public.kern2.psi"): -79,
+    # Bulgarian л, whose serifs met or all but met the letter before it (Кл хл overlapped in the Bold)
+    ("uni0430", "uni043B.loclBGR"): 32, ("uni0438.loclBGR", "uni043B.loclBGR"): 28,
+    ("uni043A.loclBGR", "uni043B.loclBGR"): 52, ("uni043B.loclBGR", "uni043B.loclBGR"): 38,
+    ("uni043C", "uni043B.loclBGR"): 12, ("uni043D", "uni043B.loclBGR"): 12,
+    ("uni043F.loclBGR", "uni043B.loclBGR"): 38, ("uni0442.loclBGR", "uni043B.loclBGR"): 36,
+    ("uni0445", "uni043B.loclBGR"): 76, ("uni0446.loclBGR", "uni043B.loclBGR"): 14,
+    ("uni0447", "uni043B.loclBGR"): 12, ("uni0448.loclBGR", "uni043B.loclBGR"): 28,
+    ("uni0449.loclBGR", "uni043B.loclBGR"): 14, ("uni044F", "uni043B.loclBGR"): 12,
+    ("uni0410", "uni043B.loclBGR"): 56, ("uni0414", "uni043B.loclBGR"): 52, ("uni0416", "uni043B.loclBGR"): 44,
+    ("uni0418", "uni043B.loclBGR"): 34, ("uni0419", "uni043B.loclBGR"): 34, ("uni041A", "uni043B.loclBGR"): 78,
+    ("uni041B", "uni043B.loclBGR"): 34, ("uni041C", "uni043B.loclBGR"): 34, ("uni041D", "uni043B.loclBGR"): 34,
+    ("uni041F", "uni043B.loclBGR"): 28, ("uni0425", "uni043B.loclBGR"): 58, ("uni0426", "uni043B.loclBGR"): 12,
+    ("uni0427", "uni043B.loclBGR"): 34, ("uni0428", "uni043B.loclBGR"): 26, ("uni0429", "uni043B.loclBGR"): 12,
+    ("uni042F", "uni043B.loclBGR"): 34,
 }
 
 # the horn on u a little left: where the Regular's sits, the Bold's heavier

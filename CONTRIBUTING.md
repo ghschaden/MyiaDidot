@@ -93,6 +93,12 @@ n/o for weight context.” The same workflow can also be requested in plain
 language. A newly added skill may require a new session before it appears
 in the agent's skill list.
 
+The `optical-review` skill ([`skills/optical-review/SKILL.md`](skills/optical-review/SKILL.md))
+is kept the same way. It reviews spacing and kerning in finished PDFs:
+`pdf_pairs.py` reads every pair of glyphs as set and measures it against the
+reference fonts, `word_sheet.py` sets words in several fonts for the eye. It
+needs `qpdf` and the reference fonts (`scripts/quality/fetch_refs.py`).
+
 ## Claude Code plugin
 
 `tools/claude-plugin/myia-didot` adds a status line (glyphs, characters

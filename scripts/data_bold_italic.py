@@ -1662,14 +1662,6 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.zeta", "public.kern2.Lambda"): 190,
     ("public.kern1.zeta", "public.kern2.Sigma"): 110,
     ("public.kern1.zeta", "public.kern2.Omegagreek"): 60,
-    ("public.kern1.zeta", "public.kern2.nu"): -80,
-    ("public.kern1.zeta", "public.kern2.gamma"): -130,
-    ("public.kern1.zeta", "public.kern2.psi"): -150,
-    ("public.kern1.zeta", "public.kern2.omicron"): -55,
-    ("public.kern1.zeta", "public.kern2.omega"): -55,
-    ("public.kern1.zeta", "public.kern2.delta"): 0,
-    ("public.kern1.zeta", "public.kern2.etatonos"): 0,
-    ("public.kern1.zeta", "public.kern2.alphatonos"): -15,
     ("public.kern1.zeta", "public.kern2.colon"): 0,
     ("zeta", "colon"): None,
     # Greek χ cleared of all overlaps after redrawn curl (Phase 8 step 4, 2026-12-12)
@@ -1682,7 +1674,6 @@ ITALIC_BOLD_KERNING = {
     ("public.kern1.chi", "public.kern2.Lambda"): -80,
     ("public.kern1.chi", "public.kern2.Chi"): -90,
     ("public.kern1.chi", "public.kern2.Deltagreek"): -70,
-    ("public.kern1.chi", "public.kern2.delta"): -20,
     ("public.kern1.chi", "public.kern2.comma"): -50,  # (-125 before the comma came nearer, 2026-12-25)
     # tight against the references after the spacing of 2026-10-20
     ("public.kern1.delta", "public.kern2.etatonos"): 62,  # δη
@@ -1835,6 +1826,20 @@ ITALIC_BOLD_KERNING = {
     # 2026-12-26, proofs/2026-12/kinds-sides-trial-2026-12-26.pdf); А Α take A's (kern_twins.py)
     ("public.kern1.A", "public.kern2.quoteleft"): -245, ("public.kern1.L", "public.kern2.quoteleft"): -260,
     ("Lcaron", "public.kern2.quoteleft"): 0,  # its top reaches the quote
+    # Greek after χ and ζ: every kern stood tighter than the references set it, ζ's round and straight
+    # neighbours alike (the designer, 2026-12-27, proofs/2026-12/reading-pairs-trial-2026-12-27.pdf)
+    ("public.kern1.chi", "public.kern2.alphatonos"): 0, ("public.kern1.chi", "public.kern2.delta"): -20,
+    ("public.kern1.chi", "public.kern2.epsilontonos"): -28, ("public.kern1.chi", "public.kern2.gamma"): -16,
+    ("public.kern1.chi", "public.kern2.lambda"): 0, ("public.kern1.chi", "public.kern2.nu"): -32,
+    ("public.kern1.chi", "public.kern2.omega"): 0, ("public.kern1.chi", "public.kern2.omicron"): -5,
+    ("public.kern1.chi", "public.kern2.psi"): -64, ("public.kern1.zeta", "public.kern2.alphatonos"): -15,
+    ("public.kern1.zeta", "public.kern2.chi"): 0, ("public.kern1.zeta", "public.kern2.delta"): 0,
+    ("public.kern1.zeta", "public.kern2.etatonos"): 0, ("public.kern1.zeta", "public.kern2.gamma"): 0,
+    ("public.kern1.zeta", "public.kern2.nu"): 0, ("public.kern1.zeta", "public.kern2.omega"): 0,
+    ("public.kern1.zeta", "public.kern2.omicron"): 0, ("public.kern1.zeta", "public.kern2.psi"): 0,
+    # Bulgarian л, whose serifs met or all but met the letter before it (Кл хл overlapped in the Bold)
+    ("uni043B.loclBGR", "uni043B.loclBGR"): None, ("uni0410", "uni043B.loclBGR"): 8,
+    ("uni0425", "uni043B.loclBGR"): 8, ("uni0427", "uni043B.loclBGR"): 8,
 }
 
 # the Bold Italic's closed rounds: the stroked counter ran nearly straight
@@ -2024,6 +2029,8 @@ BOLD_ITALIC_COMMON_PAIRS = {
     # figures side by side, 2026-12-27 (figure-pairs-trial-2026-12-27.pdf)
     "04": 55, "11": 40, "24": 15, "34": 45, "40": 50, "41": 40, "43": 70, "44": 70, "45": 70, "46": 70,
     "48": 70, "54": 45, "64": 45, "71": 15, "84": 10, "94": 45,
+    # the háček all but touched the ascender after it (2026-12-27)
+    "ěb": 28, "ěk": 10, "ěl": 30, "čb": 24, "čl": 24,
 }
 # the Vietnamese tone beside its circumflex, as the Italic's
 # (data_italic.ITALIC_SLANT_COMPOSITES), 50 from this style's heavier one

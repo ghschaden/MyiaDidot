@@ -1553,7 +1553,6 @@ ITALIC_KERNING = {
     **{(o, "public.kern2.j"): 60 for o in ("parenleft", "bracketleft", "braceleft")},
     # Greek (Old Standard's letters) against Greek references, as the
     # Italic's Latin sets them (scripts/quality/greek_pairs.py)
-    ("public.kern1.chi", "public.kern2.epsilontonos"): -47,  # χε (the Regular's -158)
     ("public.kern1.eta", "public.kern2.nu"): 86,  # ην
     ("public.kern1.eta", "public.kern2.rho"): 82,  # ηρ
     ("public.kern1.theta", "public.kern2.nu"): 71,  # θν
@@ -1613,6 +1612,20 @@ ITALIC_KERNING = {
     # 2026-12-26, proofs/2026-12/kinds-sides-trial-2026-12-26.pdf); А Α take A's (kern_twins.py)
     ("public.kern1.A", "public.kern2.quoteleft"): -236, ("public.kern1.L", "public.kern2.quoteleft"): -175,
     ("Lcaron", "public.kern2.quoteleft"): 205,  # its top reaches the quote
+    # Greek after χ and ζ: every kern stood tighter than the references set it, ζ's round and straight
+    # neighbours alike (the designer, 2026-12-27, proofs/2026-12/reading-pairs-trial-2026-12-27.pdf)
+    ("public.kern1.chi", "public.kern2.alphatonos"): -16, ("public.kern1.chi", "public.kern2.delta"): 0,
+    ("public.kern1.chi", "public.kern2.epsilontonos"): -29, ("public.kern1.chi", "public.kern2.gamma"): -120,
+    ("public.kern1.chi", "public.kern2.lambda"): -21, ("public.kern1.chi", "public.kern2.nu"): -59,
+    ("public.kern1.chi", "public.kern2.omega"): -23, ("public.kern1.chi", "public.kern2.omicron"): -31,
+    ("public.kern1.chi", "public.kern2.psi"): -37, ("public.kern1.zeta", "public.kern2.alphatonos"): -10,
+    ("public.kern1.zeta", "public.kern2.chi"): -42, ("public.kern1.zeta", "public.kern2.delta"): 0,
+    ("public.kern1.zeta", "public.kern2.etatonos"): 0, ("public.kern1.zeta", "public.kern2.gamma"): -16,
+    ("public.kern1.zeta", "public.kern2.nu"): 0, ("public.kern1.zeta", "public.kern2.omega"): -6,
+    ("public.kern1.zeta", "public.kern2.omicron"): 0, ("public.kern1.zeta", "public.kern2.psi"): 0,
+    # Bulgarian л, whose serifs met or all but met the letter before it (Кл хл overlapped in the Bold)
+    ("uni043B.loclBGR", "uni043B.loclBGR"): 52, ("uni0410", "uni043B.loclBGR"): 22,
+    ("uni0425", "uni043B.loclBGR"): 20, ("uni0427", "uni043B.loclBGR"): 22,
 }
 # the Regular's pairs the Italic does without (the Latin ones the rule
 # drops itself): Cyrillic pairs made for upright forms, in range unkerned
@@ -1621,6 +1634,9 @@ ITALIC_UNKERNED = {("uni0434", "public.kern2.uni0443"), ("public.kern1.uni0443",
                    ("public.kern1.uni0443", "public.kern2.uni0435"), ("public.kern1.uni0443", "public.kern2.uni043B"),
                    ("public.kern1.uni0443", "public.kern2.uni046B"), ("public.kern1.uni044A", "public.kern2.uni0443"),
                    ("public.kern1.uni046B", "public.kern2.uni0431"), ("public.kern1.uni043E", "public.kern2.uni0475"),
+                   # од юд рд, гл, тл: 29-57 tighter than any reference (2026-12-27)
+                   ("public.kern1.uni043E", "public.kern2.uni0434"), ("public.kern1.uni0433", "public.kern2.uni043B"),
+                   ("public.kern1.uni0442", "public.kern2.uni043B"),
                    # ΔΥ ΟΥ (and their small caps, copied from them): the
                    # Regular's -206 and -148 made for the upright Δ's open
                    # upper right; the italic Δ's right side is a sloped
@@ -1915,8 +1931,8 @@ ITALIC_COMMON_PAIRS = {
     "-J": 68, "Z-": 52, "-g": 45, "g,": -23, "-l": 21, "’A": -79, "Ľ’": 238,
     # all but touching (scripts/quality/nearest.py), quotes, accents, African letters, 2026-12-26
     # (near-touches-, quotes-accents-, opening-quotes- and opening-quotes-bold-italic-trial-2026-12-26.pdf)
-    "fɔ": -60, "o»": 28, "o›": 28, "rɔ": -34, "Ƒo": -44, "ζγ": 195, "ζθ": 13, "ζν": 205, "ζο": 52, "ζψ": 62,
-    "ζω": 42, "ση": 40, "σκ": 30, "συ": 38, "‘b": 20, "‘h": 20, "‘k": 20, "‘l": 20, "‘t": 30, "Fỡ": 39,
+    "fɔ": -60, "o»": 28, "o›": 28, "rɔ": -34, "Ƒo": -44,
+    "ση": 40, "σκ": 30, "συ": 38, "‘b": 20, "‘h": 20, "‘k": 20, "‘l": 20, "‘t": 30, "Fỡ": 39,
     "Pỡ": 49, "Tỡ": 25, "Vǟ": 27, "Vǡ": 39, "Yǒ": 45, "Yǟ": 67, "Yǡ": 79, "Yȫ": 124, "Yȭ": 134, "Yȱ": 139,
     "Yḝ": 25,
     # the last quotes beside letters, 2026-12-26 (quotes-small-caps-trial-2026-12-26.pdf)
@@ -1944,6 +1960,8 @@ ITALIC_COMMON_PAIRS = {
     # figures side by side, 2026-12-27 (figure-pairs-trial-2026-12-27.pdf)
     "04": 40, "24": 10, "34": 35, "40": 60, "41": 20, "42": 15, "43": 70, "44": 70, "45": 60, "46": 70,
     "48": 70, "64": 20, "94": 20,
+    # the háček all but touched the ascender after it (2026-12-27)
+    "ěb": 64, "ěh": 48, "ěk": 64, "ěl": 70, "čb": 46, "čh": 30, "čk": 46, "čl": 52,
 }
 # the right sides ITALIC_LOWER_SIDES opened with them: what was kerned after these stays
 ITALIC_COMMON_MOVED = {"R": 45, "B": 25}

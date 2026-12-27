@@ -1,6 +1,6 @@
 """Phase 9's print proof of colour between the styles: the same UDHR text
-in French, German, Greek, Russian and Vietnamese at 8, 9, 10, 11 and 12 pt,
-one A4 page per language and size, filled and cut at its last line, four paragraphs on each: roman (with a
+in French, German, Greek, Russian, Ukrainian, Bulgarian and Vietnamese
+at 8, 9, 10, 11 and 12 pt, one A4 page per language and size, filled and cut at its last line, four paragraphs on each: roman (with a
 bold run-in, an italic sentence and small caps), italic (bold italic
 run-in), bold, bold italic.
 
@@ -20,6 +20,7 @@ from udhr_book import NS, OPENTYPE, fetch, tex
 
 LANGS = [("fra", "french", "Français"), ("deu_1996", "ngerman", "Deutsch"),
          ("ell_monotonic", "greek", "Ελληνικά"), ("rus", "russian", "Русский"),
+         ("ukr", "ukrainian", "Українська"), ("bul", "bulgarian", "Български"),
          ("vie", "vietnamese", "Tiếng Việt")]
 SIZES = [8, 9, 10, 11, 12]
 MAX_12 = 1250  # chars per paragraph at 12 pt, a little over an A4 page's four; the rest is cut
@@ -79,11 +80,14 @@ def mended(code, arts):
     return [(mend(title), mend(text)) for title, text in arts]
 
 
-def paragraphs(arts, most, n=4):
-    """n (title, text) blocks of about `most` chars, from the articles after the preamble."""
+def paragraphs(arts, size, n=4):
+    """n (title, text) blocks from the articles after the preamble: the last one the longer,
+    so that the page's cut falls in it and every page shows all n, in the wide languages too."""
+    usual = int(MAX_12 * (12 / size) ** 1.5)
     out, arts = [], arts[1:] or arts
     i = 0
     while len(out) < n and i < len(arts):
+        most = int(usual * (1.6 if len(out) == n - 1 else 0.8))
         title, text = arts[i]
         i += 1
         while len(text) < 0.8 * most and i < len(arts):
@@ -140,7 +144,7 @@ def main():
     for code, babel, name in LANGS:
         arts = mended(code, articles(fetch(code, Path(args.cache))))
         for size in SIZES:
-            blocks = paragraphs(arts, int(MAX_12 * (12 / size) ** 1.5))
+            blocks = paragraphs(arts, size)
             assert len(blocks) == 4, f"{code}: only {len(blocks)} paragraphs"
             pages.append(page(blocks, babel, name, size))
     provide = "\n".join(

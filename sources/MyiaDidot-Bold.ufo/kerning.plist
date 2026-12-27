@@ -9418,7 +9418,7 @@
 			<key>public.kern2.Upsilon</key>
 			<integer>-591</integer>
 			<key>public.kern2.alphatonos</key>
-			<integer>-168</integer>
+			<integer>-102</integer>
 			<key>public.kern2.beta</key>
 			<integer>51</integer>
 			<key>public.kern2.chi</key>
@@ -9430,19 +9430,19 @@
 			<key>public.kern2.delta</key>
 			<integer>-105</integer>
 			<key>public.kern2.epsilontonos</key>
-			<integer>-164</integer>
+			<integer>-149</integer>
 			<key>public.kern2.gamma</key>
 			<integer>-135</integer>
 			<key>public.kern2.lambda</key>
-			<integer>-179</integer>
+			<integer>-126</integer>
 			<key>public.kern2.mugreek</key>
 			<integer>37</integer>
 			<key>public.kern2.nu</key>
 			<integer>-84</integer>
 			<key>public.kern2.omega</key>
-			<integer>-156</integer>
+			<integer>-112</integer>
 			<key>public.kern2.omicron</key>
-			<integer>-148</integer>
+			<integer>-123</integer>
 			<key>public.kern2.psi</key>
 			<integer>-127</integer>
 			<key>public.kern2.quoteright</key>
@@ -10837,9 +10837,9 @@
 			<key>public.kern2.Upsilon</key>
 			<integer>-37</integer>
 			<key>public.kern2.alphatonos</key>
-			<integer>-121</integer>
+			<integer>-110</integer>
 			<key>public.kern2.chi</key>
-			<integer>-156</integer>
+			<integer>-148</integer>
 			<key>public.kern2.colon</key>
 			<integer>-190</integer>
 			<key>public.kern2.comma</key>
@@ -10851,17 +10851,17 @@
 			<key>public.kern2.etatonos</key>
 			<integer>-112</integer>
 			<key>public.kern2.gamma</key>
-			<integer>-426</integer>
+			<integer>-173</integer>
 			<key>public.kern2.lambda</key>
 			<integer>209</integer>
 			<key>public.kern2.nu</key>
-			<integer>-372</integer>
+			<integer>-116</integer>
 			<key>public.kern2.omega</key>
-			<integer>-198</integer>
+			<integer>-127</integer>
 			<key>public.kern2.omicron</key>
-			<integer>-203</integer>
+			<integer>-126</integer>
 			<key>public.kern2.psi</key>
-			<integer>-350</integer>
+			<integer>-79</integer>
 			<key>public.kern2.quoteright</key>
 			<integer>93</integer>
 			<key>public.kern2.uni0374</key>
@@ -17793,6 +17793,8 @@
 			<integer>-158</integer>
 			<key>uni042D</key>
 			<integer>3</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>56</integer>
 			<key>uni043B.sc</key>
 			<integer>24</integer>
 			<key>uni044F.sc</key>
@@ -17821,11 +17823,15 @@
 			<integer>-62</integer>
 			<key>quoteright</key>
 			<integer>-62</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>52</integer>
 		</dict>
 		<key>uni0416</key>
 		<dict>
 			<key>parenright</key>
 			<integer>-25</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>44</integer>
 		</dict>
 		<key>uni0417</key>
 		<dict>
@@ -17848,6 +17854,8 @@
 			<integer>48</integer>
 			<key>quoteright</key>
 			<integer>48</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>34</integer>
 			<key>uni04BB</key>
 			<integer>2</integer>
 		</dict>
@@ -17861,6 +17869,8 @@
 			<integer>40</integer>
 			<key>quoteright</key>
 			<integer>40</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>34</integer>
 			<key>uni04BB</key>
 			<integer>2</integer>
 		</dict>
@@ -17874,6 +17884,8 @@
 			<integer>32</integer>
 			<key>uni0436.sc</key>
 			<integer>40</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>78</integer>
 			<key>uni043C.sc</key>
 			<integer>40</integer>
 			<key>uni0445.sc</key>
@@ -17891,6 +17903,8 @@
 			<integer>-68</integer>
 			<key>quoteright</key>
 			<integer>-68</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>34</integer>
 		</dict>
 		<key>uni041C</key>
 		<dict>
@@ -17900,6 +17914,8 @@
 			<integer>48</integer>
 			<key>quoteright</key>
 			<integer>48</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>34</integer>
 			<key>uni04BB</key>
 			<integer>2</integer>
 		</dict>
@@ -17913,6 +17929,8 @@
 			<integer>48</integer>
 			<key>quoteright</key>
 			<integer>48</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>34</integer>
 			<key>uni04BB</key>
 			<integer>2</integer>
 		</dict>
@@ -17927,6 +17945,8 @@
 		<dict>
 			<key>public.kern2.uni043B</key>
 			<integer>22</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>28</integer>
 		</dict>
 		<key>uni0423</key>
 		<dict>
@@ -17944,6 +17964,8 @@
 		</dict>
 		<key>uni0425</key>
 		<dict>
+			<key>uni043B.loclBGR</key>
+			<integer>58</integer>
 			<key>uni043B.sc</key>
 			<integer>24</integer>
 			<key>uni044F.sc</key>
@@ -17955,6 +17977,8 @@
 		<dict>
 			<key>public.kern2.uni0443</key>
 			<integer>52</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>12</integer>
 		</dict>
 		<key>uni0427</key>
 		<dict>
@@ -17966,6 +17990,8 @@
 			<integer>48</integer>
 			<key>quoteright</key>
 			<integer>48</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>34</integer>
 			<key>uni04BB</key>
 			<integer>2</integer>
 		</dict>
@@ -17977,6 +18003,8 @@
 			<integer>35</integer>
 			<key>quoteright</key>
 			<integer>35</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>26</integer>
 		</dict>
 		<key>uni0429</key>
 		<dict>
@@ -17986,6 +18014,8 @@
 			<integer>28</integer>
 			<key>quoteright</key>
 			<integer>28</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>12</integer>
 		</dict>
 		<key>uni042A</key>
 		<dict>
@@ -18044,6 +18074,8 @@
 			<integer>48</integer>
 			<key>quoteright</key>
 			<integer>48</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>34</integer>
 			<key>uni04BB</key>
 			<integer>2</integer>
 		</dict>
@@ -18053,6 +18085,8 @@
 			<integer>-122</integer>
 			<key>quoteright</key>
 			<integer>-122</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>32</integer>
 		</dict>
 		<key>uni0430.sc</key>
 		<dict>
@@ -18146,6 +18180,11 @@
 			<key>uni043C</key>
 			<integer>10</integer>
 		</dict>
+		<key>uni0438.loclBGR</key>
+		<dict>
+			<key>uni043B.loclBGR</key>
+			<integer>28</integer>
+		</dict>
 		<key>uni0439</key>
 		<dict>
 			<key>quotedblright</key>
@@ -18160,6 +18199,11 @@
 			<key>quoteright</key>
 			<integer>-103</integer>
 		</dict>
+		<key>uni043A.loclBGR</key>
+		<dict>
+			<key>uni043B.loclBGR</key>
+			<integer>52</integer>
+		</dict>
 		<key>uni043A.sc</key>
 		<dict>
 			<key>uni044F.sc</key>
@@ -18172,12 +18216,19 @@
 			<key>quoteright</key>
 			<integer>-165</integer>
 		</dict>
+		<key>uni043B.loclBGR</key>
+		<dict>
+			<key>uni043B.loclBGR</key>
+			<integer>38</integer>
+		</dict>
 		<key>uni043C</key>
 		<dict>
 			<key>quotedblright</key>
 			<integer>-27</integer>
 			<key>quoteright</key>
 			<integer>-27</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>12</integer>
 		</dict>
 		<key>uni043D</key>
 		<dict>
@@ -18185,6 +18236,8 @@
 			<integer>-28</integer>
 			<key>quoteright</key>
 			<integer>-28</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>12</integer>
 		</dict>
 		<key>uni043E</key>
 		<dict>
@@ -18199,6 +18252,11 @@
 			<integer>-61</integer>
 			<key>quoteright</key>
 			<integer>-61</integer>
+		</dict>
+		<key>uni043F.loclBGR</key>
+		<dict>
+			<key>uni043B.loclBGR</key>
+			<integer>38</integer>
 		</dict>
 		<key>uni0440</key>
 		<dict>
@@ -18222,6 +18280,11 @@
 			<integer>-73</integer>
 			<key>quoteright</key>
 			<integer>-73</integer>
+		</dict>
+		<key>uni0442.loclBGR</key>
+		<dict>
+			<key>uni043B.loclBGR</key>
+			<integer>36</integer>
 		</dict>
 		<key>uni0442.loclSRB</key>
 		<dict>
@@ -18253,6 +18316,11 @@
 			<key>quoteright</key>
 			<integer>-140</integer>
 		</dict>
+		<key>uni0445</key>
+		<dict>
+			<key>uni043B.loclBGR</key>
+			<integer>76</integer>
+		</dict>
 		<key>uni0445.sc</key>
 		<dict>
 			<key>uni043B.sc</key>
@@ -18267,12 +18335,19 @@
 			<key>parenright</key>
 			<integer>-38</integer>
 		</dict>
+		<key>uni0446.loclBGR</key>
+		<dict>
+			<key>uni043B.loclBGR</key>
+			<integer>14</integer>
+		</dict>
 		<key>uni0447</key>
 		<dict>
 			<key>quotedblright</key>
 			<integer>-27</integer>
 			<key>quoteright</key>
 			<integer>-27</integer>
+			<key>uni043B.loclBGR</key>
+			<integer>12</integer>
 		</dict>
 		<key>uni0448</key>
 		<dict>
@@ -18281,10 +18356,20 @@
 			<key>quoteright</key>
 			<integer>-28</integer>
 		</dict>
+		<key>uni0448.loclBGR</key>
+		<dict>
+			<key>uni043B.loclBGR</key>
+			<integer>28</integer>
+		</dict>
 		<key>uni0449</key>
 		<dict>
 			<key>parenright</key>
 			<integer>-38</integer>
+		</dict>
+		<key>uni0449.loclBGR</key>
+		<dict>
+			<key>uni043B.loclBGR</key>
+			<integer>14</integer>
 		</dict>
 		<key>uni044A</key>
 		<dict>
@@ -18325,6 +18410,11 @@
 			<integer>-139</integer>
 			<key>quoteright</key>
 			<integer>-139</integer>
+		</dict>
+		<key>uni044F</key>
+		<dict>
+			<key>uni043B.loclBGR</key>
+			<integer>12</integer>
 		</dict>
 		<key>uni0450</key>
 		<dict>
