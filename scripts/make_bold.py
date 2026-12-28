@@ -57,12 +57,13 @@ import italic_inside
 import kern_clear
 import kern_twins
 import stroke_cache
-from composites import ROMAN_NUMERALS, SPECIAL, Builder, rebuild_sequences, stack_anchors
+from composites import ROMAN_NUMERALS, SPECIAL, Builder, place_carons, rebuild_sequences, stack_anchors
 from data_bold import (
     ANCHOR_NUDGE,
     AX,
     AY,
     BOLD_BY_WEIGHT,
+    BOLD_CARON_CLEAR,
     BOLD_COMMON_MOVED,  # noqa: F401
     BOLD_COMMON_PAIRS,  # noqa: F401
     BOLD_CUT,
@@ -97,6 +98,7 @@ from data_bold import (
 from data_bold_italic import (
     BI_DESC,  # noqa: F401  (the descenders' Tail bands, read through ITALIC_BOLD_RECIPES)
     BI_J_LOOP,  # noqa: F401  (ʝ's loop radii, read through ITALIC_BOLD_RECIPES)
+    BOLD_ITALIC_CARON_CLEAR,
     BOLD_ITALIC_COMMON_PAIRS,  # noqa: F401
     BOLD_ITALIC_CUT,
     BOLD_ITALIC_CUT_GREEK,
@@ -2564,6 +2566,7 @@ def main():
                     font.kerning[pair] = value
     sides_on(font, BOLD_ITALIC_LOWER_SIDES if italic else BOLD_LOWER_SIDES,
              only_ctx and only_ctx.target)  # (off again for write()'s finishing passes)
+    place_carons(font, BOLD_ITALIC_CARON_CLEAR if italic else BOLD_CARON_CLEAR)
     if not only_ctx:  # (--only: the kerning stays the target's, said in the run's output)
         # with the Cyrillic and Greek twins kerned beside signs as their Latin letter
         common_kerning.on(font, *common_kerning.tables()["BoldItalic" if italic else "Bold"], twins=kern_twins.apply)

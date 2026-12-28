@@ -952,6 +952,10 @@ OVALS = {"o", "O", "zero"}
 # the ring is the round's own, the slash emboldened apart (slashed)
 SLASHED = {"Oslash": "O", "oslash": "o", "oslash.sc": "o.sc"}
 
+# the caron of ť ľ had run into the stem: its offset from the right edge of the letter's
+# ink, the width kept (composites.place_carons) (A, the designer, 2026-12-28, loose-trial-2026-12-28.pdf)
+BOLD_CARON_CLEAR = {"tcaron": ("t", -271), "lcaron": ("l", -128)}
+
 # The lowercase's sides, (left, right) in units added by letter (the designer,
 # 2026-12-23, form B of proofs/2026-12/lowercase-sides-trial-2026-12-23.pdf): the straight
 # letters stood loose on the left, the rounds and the open right sides tight, against the five
@@ -1031,6 +1035,14 @@ BOLD_LOWER_SIDES = {
 # proofs/2026-12/common-pairs-trial-2026-12-26.pdf). T O, O T, L O, L G, T G and D T stay as they
 # stood: by the measure too tight, by eye right
 BOLD_COMMON_PAIRS = {
+    # ɔ ə ɛ after x k: further than in any reference (A, the designer, 2026-12-28, loose-trial-2026-12-28.pdf)
+    "xɔ=": -108, "kə": -26, "xɛ=": -55, "kɛ": -50,
+    # room after the caron of ť ľ, moved clear of its stem (BOLD_CARON_CLEAR)
+    "ťb": 75, "ťh": 75, "ťk": 75, "ťl": 75, "ťħ=": 75, "ťł=": 80, "ťþ=": 75, "ť)=": 20, "ť}=": 20, "ť*=": 45,
+    "ťì=": 30, "ťï=": 115, "ťī=": 95, "ťĩ=": 80, "ťĭ=": 130,
+    "ľb": 115, "ľh": 115, "ľk": 115, "ľl": 115, "ľħ=": 110, "ľł=": 115, "ľþ=": 115, "ľš=": 20, "ľ”": 100,
+    "ľ)=": 60, "ľ]=": 35, "ľ}=": 60, "ľ*=": 80, "ľ!=": 10, "ľ'=": 35,
+    "ľì=": 70, "ľî=": 45, "ľï=": 150, "ľī=": 130, "ľĩ=": 120, "ľĭ=": 165,
     "Aa": -30, "Aq": -32, "At": -39, "Au": -20, "EX": -26, "EY": -43, "GY": -47,
     "KT": -110, "KV": -72, "KY": -63, "Kt": -27, "Kv": -75, "Ky": -64, "Na": -24,
     "Oz": 28, "Tf": 36, "Tr": -17, "Ts": -87, "Tu": 7, "Tw": -62, "Ty": 15, "Us": -27, "VS": -48,
@@ -1043,13 +1055,13 @@ BOLD_COMMON_PAIRS = {
     # letters beside signs, 2026-12-26 (sign-pairs-trial-2026-12-26.pdf)
     "K“": -98, "h”": -89, "„T": -90, "t”": -86, "R“": -62, "S“": -66, "k”": -64, "K”": -62, "’A": -58,
     "’d": -56, "9“": -55, "K)": -53, "i“": -51, "t“": -41, "j“": -47, "’G": -40, "0“": -45, "’3": -45,
-    "X“": -44, "R?": -43, "„Y": -43, "8“": -40, "’O": -35, "0-": -28, "-s": -20, "ť”": 86,
+    "X“": -44, "R?": -43, "„Y": -43, "8“": -40, "’O": -35, "0-": -28, "-s": -20, "ť”": 156,
     # leftover-pairs-word-space-trial-2026-12-26.pdf
     "6-": -32, "’S": -28,
     # all but touching (scripts/quality/nearest.py), quotes, accents, African letters, 2026-12-26
     # (near-touches-, quotes-accents-, opening-quotes- and opening-quotes-bold-italic-trial-2026-12-26.pdf)
     ")’": -70, "Ab": 18, "NM": 22, "Tv": 72, "UM": 28, "Vø": -45, "a’": -60, "c’": -45, "e’": -35, "fɔ": -50,
-    "g’": -60, "ky": -42, "kɔ": -50, "m’": -60, "n’": -60, "o’": -60, "rɔ": -50, "s’": -35, "tɔ": -50,
+    "g’": -60, "ky": -42, "kɔ": -100, "m’": -60, "n’": -60, "o’": -60, "rɔ": -50, "s’": -35, "tɔ": -50,
     "u’": -35, "vɔ": -50, "xi": 28, "x’": -87, "yɔ": -50, "z’": -45, "Ƒo": -50, "δζ": 20, "δλ": 70, "ζζ": 17,
     "ζξ": 52, "χβ": 51, "χμ": 37, "χρ": 90, "Іл": 27, "Ім": 12, "Гм": 15, "Гу": 25, "Дг": 32, "Дл": 45,
     "Ду": 77, "Дх": 15, "Ил": 27, "Им": 13, "Кв": 20, "Лл": 27, "Лм": 13, "Мл": 27, "Нл": 27, "Нм": 12,

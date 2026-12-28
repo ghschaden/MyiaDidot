@@ -2404,6 +2404,8 @@
 			<string>none</string>
 			<key>public.kern1.V zdotaccent</key>
 			<string>none</string>
+			<key>public.kern1.W public.kern2.comma</key>
+			<integer>-180</integer>
 			<key>public.kern1.X public.kern2.i</key>
 			<string>none</string>
 			<key>public.kern1.X public.kern2.j</key>
@@ -3262,9 +3264,53 @@
 			<string>none</string>
 			<key>tcaron f</key>
 			<string>none</string>
+			<key>tcaron m</key>
+			<string>none</string>
+			<key>tcaron public.kern2.a</key>
+			<string>none</string>
+			<key>tcaron public.kern2.agrave</key>
+			<string>none</string>
+			<key>tcaron public.kern2.c</key>
+			<string>none</string>
+			<key>tcaron public.kern2.colon</key>
+			<string>none</string>
+			<key>tcaron public.kern2.comma</key>
+			<string>none</string>
+			<key>tcaron public.kern2.egrave</key>
+			<string>none</string>
+			<key>tcaron public.kern2.g</key>
+			<string>none</string>
+			<key>tcaron public.kern2.hyphen</key>
+			<string>none</string>
 			<key>tcaron public.kern2.i</key>
 			<string>none</string>
 			<key>tcaron public.kern2.j</key>
+			<string>none</string>
+			<key>tcaron public.kern2.u</key>
+			<string>none</string>
+			<key>tcaron q</key>
+			<string>none</string>
+			<key>tcaron r</key>
+			<string>none</string>
+			<key>tcaron racute</key>
+			<string>none</string>
+			<key>tcaron rcaron</key>
+			<string>none</string>
+			<key>tcaron rcommaaccent</key>
+			<string>none</string>
+			<key>tcaron s</key>
+			<string>none</string>
+			<key>tcaron sacute</key>
+			<string>none</string>
+			<key>tcaron scaron</key>
+			<string>none</string>
+			<key>tcaron scedilla</key>
+			<string>none</string>
+			<key>tcaron scircumflex</key>
+			<string>none</string>
+			<key>tcaron scommaaccent</key>
+			<string>none</string>
+			<key>tcaron semicolon</key>
 			<string>none</string>
 			<key>tcaron t</key>
 			<string>none</string>
@@ -3272,9 +3318,39 @@
 			<string>none</string>
 			<key>tcaron tcommaaccent</key>
 			<string>none</string>
+			<key>tcaron uni0211</key>
+			<string>none</string>
+			<key>tcaron uni0213</key>
+			<string>none</string>
 			<key>tcaron uni021B</key>
 			<string>none</string>
+			<key>tcaron uni037E</key>
+			<string>none</string>
 			<key>tcaron uni1E1F</key>
+			<string>none</string>
+			<key>tcaron uni1E3F</key>
+			<string>none</string>
+			<key>tcaron uni1E41</key>
+			<string>none</string>
+			<key>tcaron uni1E43</key>
+			<string>none</string>
+			<key>tcaron uni1E59</key>
+			<string>none</string>
+			<key>tcaron uni1E5B</key>
+			<string>none</string>
+			<key>tcaron uni1E5D</key>
+			<string>none</string>
+			<key>tcaron uni1E5F</key>
+			<string>none</string>
+			<key>tcaron uni1E61</key>
+			<string>none</string>
+			<key>tcaron uni1E63</key>
+			<string>none</string>
+			<key>tcaron uni1E65</key>
+			<string>none</string>
+			<key>tcaron uni1E67</key>
+			<string>none</string>
+			<key>tcaron uni1E69</key>
 			<string>none</string>
 			<key>tcaron uni1E6B</key>
 			<string>none</string>
@@ -4077,6 +4153,32 @@
 			<key>uni0231 guillemotright</key>
 			<string>none</string>
 			<key>uni0231 guilsinglright</key>
+			<string>none</string>
+			<key>uni0256 bracketright</key>
+			<string>none</string>
+			<key>uni0256 g</key>
+			<string>none</string>
+			<key>uni0256 gbreve</key>
+			<string>none</string>
+			<key>uni0256 gcircumflex</key>
+			<string>none</string>
+			<key>uni0256 gcommaaccent</key>
+			<string>none</string>
+			<key>uni0256 gdotaccent</key>
+			<string>none</string>
+			<key>uni0256 germandbls</key>
+			<string>none</string>
+			<key>uni0256 parenright</key>
+			<string>none</string>
+			<key>uni0256 tcommaaccent</key>
+			<string>none</string>
+			<key>uni0256 uni01E7</key>
+			<string>none</string>
+			<key>uni0256 uni01F5</key>
+			<string>none</string>
+			<key>uni0256 uni1D83</key>
+			<string>none</string>
+			<key>uni0256 uni1E21</key>
 			<string>none</string>
 			<key>uni0275 guillemotright</key>
 			<string>none</string>
@@ -16893,7 +16995,21 @@
 			<string>added</string>
 			<key>t uni0285</key>
 			<string>added</string>
+			<key>tcaron ibreve</key>
+			<string>added</string>
+			<key>tcaron idieresis</key>
+			<string>added</string>
+			<key>tcaron imacron</key>
+			<string>added</string>
+			<key>tcaron itilde</key>
+			<string>added</string>
 			<key>tcaron uni0209</key>
+			<string>added</string>
+			<key>tcaron uni020B</key>
+			<string>added</string>
+			<key>tcaron uni0457</key>
+			<string>added</string>
+			<key>tcaron uni1E2F</key>
 			<string>added</string>
 			<key>tcommaaccent uni01F0</key>
 			<string>added</string>
@@ -16909,7 +17025,11 @@
 			<string>added</string>
 			<key>u uni0279</key>
 			<string>added</string>
+			<key>u1D459 colon</key>
+			<string>added</string>
 			<key>u1D459 exclam</key>
+			<string>added</string>
+			<key>u1D459 semicolon</key>
 			<string>added</string>
 			<key>u1DF06 bracketright</key>
 			<string>added</string>
@@ -17760,6 +17880,8 @@
 			<key>uni0198 H</key>
 			<string>added</string>
 			<key>uni0198 bracketright.sc</key>
+			<string>added</string>
+			<key>uni0198 colon</key>
 			<string>added</string>
 			<key>uni0198 exclam.sc</key>
 			<string>added</string>
@@ -19870,12 +19992,16 @@
 			<key>uni0255 uni0285</key>
 			<string>added</string>
 			<key>uni0256 bracketright</key>
-			<string>added</string>
+			<integer>40</integer>
 			<key>uni0256 f</key>
 			<string>added</string>
 			<key>uni0256 j</key>
 			<string>added</string>
 			<key>uni0256 uni025F</key>
+			<string>added</string>
+			<key>uni0256 uni0260</key>
+			<string>added</string>
+			<key>uni0256 uni0261</key>
 			<string>added</string>
 			<key>uni0256 uni0272</key>
 			<string>added</string>
@@ -19886,6 +20012,10 @@
 			<key>uni0256 uni0284</key>
 			<string>added</string>
 			<key>uni0256 uni0286</key>
+			<string>added</string>
+			<key>uni0256 uni0292</key>
+			<string>added</string>
+			<key>uni0256 uni0297</key>
 			<string>added</string>
 			<key>uni0256 uni029D</key>
 			<string>added</string>
@@ -26180,6 +26310,16 @@
 				<integer>0</integer>
 				<integer>0</integer>
 			</array>
+			<key>colon</key>
+			<array>
+				<integer>-30</integer>
+				<integer>0</integer>
+			</array>
+			<key>comma</key>
+			<array>
+				<integer>-60</integer>
+				<integer>0</integer>
+			</array>
 			<key>d</key>
 			<array>
 				<integer>12</integer>
@@ -26209,6 +26349,11 @@
 			<array>
 				<integer>-40</integer>
 				<integer>136</integer>
+			</array>
+			<key>ellipsis</key>
+			<array>
+				<integer>-60</integer>
+				<integer>0</integer>
 			</array>
 			<key>emdash</key>
 			<array>
@@ -26495,6 +26640,11 @@
 				<integer>24</integer>
 				<integer>166</integer>
 			</array>
+			<key>period</key>
+			<array>
+				<integer>-60</integer>
+				<integer>0</integer>
+			</array>
 			<key>phi</key>
 			<array>
 				<integer>0</integer>
@@ -26520,6 +26670,16 @@
 				<integer>0</integer>
 				<integer>0</integer>
 			</array>
+			<key>quotedblbase</key>
+			<array>
+				<integer>-60</integer>
+				<integer>0</integer>
+			</array>
+			<key>quotesinglbase</key>
+			<array>
+				<integer>-60</integer>
+				<integer>0</integer>
+			</array>
 			<key>rho</key>
 			<array>
 				<integer>0</integer>
@@ -26528,6 +26688,11 @@
 			<key>rhosymbolgreek</key>
 			<array>
 				<integer>0</integer>
+				<integer>0</integer>
+			</array>
+			<key>semicolon</key>
+			<array>
+				<integer>-30</integer>
 				<integer>0</integer>
 			</array>
 			<key>sevenoldstyle</key>
@@ -26888,7 +27053,7 @@
 			<key>uni0256</key>
 			<array>
 				<integer>12</integer>
-				<integer>-60</integer>
+				<integer>-130</integer>
 			</array>
 			<key>uni0257</key>
 			<array>
@@ -27138,6 +27303,11 @@
 			<key>uni02E0</key>
 			<array>
 				<integer>-21</integer>
+				<integer>0</integer>
+			</array>
+			<key>uni037E</key>
+			<array>
+				<integer>-30</integer>
 				<integer>0</integer>
 			</array>
 			<key>uni03CF</key>

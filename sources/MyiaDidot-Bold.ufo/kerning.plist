@@ -5609,14 +5609,112 @@
 		</dict>
 		<key>lcaron</key>
 		<dict>
+			<key>asterisk</key>
+			<integer>80</integer>
+			<key>b</key>
+			<integer>115</integer>
+			<key>braceright</key>
+			<integer>60</integer>
+			<key>bracketright</key>
+			<integer>35</integer>
+			<key>eightsuperior</key>
+			<integer>72</integer>
+			<key>exclam</key>
+			<integer>10</integer>
+			<key>h</key>
+			<integer>115</integer>
+			<key>hbar</key>
+			<integer>110</integer>
+			<key>hcircumflex</key>
+			<integer>115</integer>
+			<key>ibreve</key>
+			<integer>165</integer>
+			<key>icircumflex</key>
+			<integer>45</integer>
+			<key>idieresis</key>
+			<integer>150</integer>
+			<key>igrave</key>
+			<integer>70</integer>
+			<key>imacron</key>
+			<integer>130</integer>
+			<key>itilde</key>
+			<integer>120</integer>
+			<key>k</key>
+			<integer>115</integer>
+			<key>kcommaaccent</key>
+			<integer>115</integer>
+			<key>l</key>
+			<integer>115</integer>
+			<key>lacute</key>
+			<integer>115</integer>
+			<key>lcaron</key>
+			<integer>115</integer>
+			<key>lcommaaccent</key>
+			<integer>115</integer>
+			<key>lslash</key>
+			<integer>115</integer>
 			<key>ninesuperior</key>
-			<integer>6</integer>
-			<key>quotedblright</key>
+			<integer>82</integer>
+			<key>ordmasculine</key>
 			<integer>8</integer>
-			<key>quoteright</key>
-			<integer>8</integer>
+			<key>parenright</key>
+			<integer>60</integer>
+			<key>public.kern2.quoteright</key>
+			<integer>100</integer>
+			<key>quotesingle</key>
+			<integer>35</integer>
+			<key>scaron</key>
+			<integer>20</integer>
+			<key>sevensuperior</key>
+			<integer>48</integer>
+			<key>sixsuperior</key>
+			<integer>26</integer>
+			<key>thorn</key>
+			<integer>115</integer>
+			<key>threesuperior</key>
+			<integer>64</integer>
 			<key>twosuperior</key>
-			<integer>2</integer>
+			<integer>76</integer>
+			<key>uni01E9</key>
+			<integer>115</integer>
+			<key>uni021F</key>
+			<integer>115</integer>
+			<key>uni0457</key>
+			<integer>150</integer>
+			<key>uni1E03</key>
+			<integer>115</integer>
+			<key>uni1E05</key>
+			<integer>115</integer>
+			<key>uni1E07</key>
+			<integer>115</integer>
+			<key>uni1E23</key>
+			<integer>115</integer>
+			<key>uni1E25</key>
+			<integer>115</integer>
+			<key>uni1E27</key>
+			<integer>115</integer>
+			<key>uni1E29</key>
+			<integer>115</integer>
+			<key>uni1E2B</key>
+			<integer>115</integer>
+			<key>uni1E31</key>
+			<integer>115</integer>
+			<key>uni1E33</key>
+			<integer>115</integer>
+			<key>uni1E35</key>
+			<integer>115</integer>
+			<key>uni1E37</key>
+			<integer>115</integer>
+			<key>uni1E39</key>
+			<integer>115</integer>
+			<key>uni1E3B</key>
+			<integer>115</integer>
+			<key>uni1E3D</key>
+			<integer>115</integer>
+			<key>uni1E96</key>
+			<integer>115</integer>
+			<key>zerosuperior</key>
+			<integer>66</integer>
 		</dict>
 		<key>lcaron.sc</key>
 		<dict>
@@ -9816,6 +9914,10 @@
 			<key>public.kern2.y</key>
 			<integer>-42</integer>
 			<key>uni0254</key>
+			<integer>-100</integer>
+			<key>uni0259</key>
+			<integer>-26</integer>
+			<key>uni025B</key>
 			<integer>-50</integer>
 			<key>uni2C77</key>
 			<integer>-89</integer>
@@ -12850,8 +12952,50 @@
 		</dict>
 		<key>tcaron</key>
 		<dict>
+			<key>asterisk</key>
+			<integer>45</integer>
+			<key>b</key>
+			<integer>75</integer>
+			<key>braceright</key>
+			<integer>20</integer>
+			<key>eightsuperior</key>
+			<integer>34</integer>
 			<key>f</key>
 			<integer>-47</integer>
+			<key>h</key>
+			<integer>75</integer>
+			<key>hbar</key>
+			<integer>75</integer>
+			<key>hcircumflex</key>
+			<integer>75</integer>
+			<key>ibreve</key>
+			<integer>130</integer>
+			<key>idieresis</key>
+			<integer>115</integer>
+			<key>igrave</key>
+			<integer>30</integer>
+			<key>imacron</key>
+			<integer>95</integer>
+			<key>itilde</key>
+			<integer>80</integer>
+			<key>k</key>
+			<integer>75</integer>
+			<key>kcommaaccent</key>
+			<integer>75</integer>
+			<key>l</key>
+			<integer>75</integer>
+			<key>lacute</key>
+			<integer>75</integer>
+			<key>lcaron</key>
+			<integer>75</integer>
+			<key>lcommaaccent</key>
+			<integer>75</integer>
+			<key>lslash</key>
+			<integer>80</integer>
+			<key>ninesuperior</key>
+			<integer>44</integer>
+			<key>parenright</key>
+			<integer>20</integer>
 			<key>public.kern2.a</key>
 			<integer>10</integer>
 			<key>public.kern2.agrave</key>
@@ -12863,7 +13007,7 @@
 			<key>public.kern2.quoteleft</key>
 			<integer>-41</integer>
 			<key>public.kern2.quoteright</key>
-			<integer>0</integer>
+			<integer>70</integer>
 			<key>public.kern2.x</key>
 			<integer>-50</integer>
 			<key>r</key>
@@ -12874,22 +13018,68 @@
 			<integer>-40</integer>
 			<key>rcommaaccent</key>
 			<integer>-40</integer>
+			<key>sevensuperior</key>
+			<integer>10</integer>
 			<key>t</key>
 			<integer>-34</integer>
 			<key>tcaron</key>
 			<integer>-34</integer>
 			<key>tcommaaccent</key>
 			<integer>-34</integer>
+			<key>thorn</key>
+			<integer>75</integer>
+			<key>threesuperior</key>
+			<integer>26</integer>
+			<key>twosuperior</key>
+			<integer>38</integer>
+			<key>uni01E9</key>
+			<integer>75</integer>
+			<key>uni0201</key>
+			<integer>34</integer>
 			<key>uni0211</key>
 			<integer>-40</integer>
 			<key>uni0213</key>
 			<integer>-40</integer>
 			<key>uni021B</key>
 			<integer>-34</integer>
+			<key>uni021F</key>
+			<integer>75</integer>
 			<key>uni0254</key>
 			<integer>-50</integer>
+			<key>uni0457</key>
+			<integer>115</integer>
+			<key>uni1E03</key>
+			<integer>75</integer>
+			<key>uni1E05</key>
+			<integer>75</integer>
+			<key>uni1E07</key>
+			<integer>75</integer>
 			<key>uni1E1F</key>
 			<integer>-47</integer>
+			<key>uni1E23</key>
+			<integer>75</integer>
+			<key>uni1E25</key>
+			<integer>75</integer>
+			<key>uni1E27</key>
+			<integer>75</integer>
+			<key>uni1E29</key>
+			<integer>75</integer>
+			<key>uni1E2B</key>
+			<integer>75</integer>
+			<key>uni1E31</key>
+			<integer>75</integer>
+			<key>uni1E33</key>
+			<integer>75</integer>
+			<key>uni1E35</key>
+			<integer>75</integer>
+			<key>uni1E37</key>
+			<integer>75</integer>
+			<key>uni1E39</key>
+			<integer>75</integer>
+			<key>uni1E3B</key>
+			<integer>75</integer>
+			<key>uni1E3D</key>
+			<integer>75</integer>
 			<key>uni1E59</key>
 			<integer>-40</integer>
 			<key>uni1E5B</key>
@@ -12912,6 +13102,8 @@
 			<integer>-44</integer>
 			<key>uni1E95</key>
 			<integer>-44</integer>
+			<key>uni1E96</key>
+			<integer>75</integer>
 			<key>uni1E97</key>
 			<integer>-34</integer>
 			<key>z</key>
@@ -12922,6 +13114,8 @@
 			<integer>-44</integer>
 			<key>zdotaccent</key>
 			<integer>-44</integer>
+			<key>zerosuperior</key>
+			<integer>28</integer>
 		</dict>
 		<key>tcommaaccent</key>
 		<dict>
@@ -18763,6 +18957,10 @@
 		</dict>
 		<key>uni0445</key>
 		<dict>
+			<key>uni0254</key>
+			<integer>-108</integer>
+			<key>uni025B</key>
+			<integer>-55</integer>
 			<key>uni043B.loclBGR</key>
 			<integer>76</integer>
 		</dict>
@@ -21821,6 +22019,10 @@
 			<integer>-77</integer>
 			<key>uni021B</key>
 			<integer>-77</integer>
+			<key>uni0254</key>
+			<integer>-108</integer>
+			<key>uni025B</key>
+			<integer>-55</integer>
 			<key>uni1E6B</key>
 			<integer>-77</integer>
 			<key>uni1E6D</key>
@@ -21842,6 +22044,10 @@
 			<integer>-77</integer>
 			<key>uni021B</key>
 			<integer>-77</integer>
+			<key>uni0254</key>
+			<integer>-108</integer>
+			<key>uni025B</key>
+			<integer>-55</integer>
 			<key>uni1E6B</key>
 			<integer>-77</integer>
 			<key>uni1E6D</key>
@@ -27487,6 +27693,10 @@
 			<integer>-77</integer>
 			<key>uni0253</key>
 			<integer>4</integer>
+			<key>uni0254</key>
+			<integer>-108</integer>
+			<key>uni025B</key>
+			<integer>-55</integer>
 			<key>uni0266</key>
 			<integer>4</integer>
 			<key>uni0267</key>

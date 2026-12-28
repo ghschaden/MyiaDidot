@@ -8692,12 +8692,40 @@
 		</dict>
 		<key>lcaron</key>
 		<dict>
+			<key>asterisk</key>
+			<integer>20</integer>
+			<key>b</key>
+			<integer>70</integer>
 			<key>h</key>
-			<integer>20</integer>
+			<integer>50</integer>
 			<key>hbar</key>
-			<integer>20</integer>
+			<integer>90</integer>
 			<key>hcircumflex</key>
+			<integer>50</integer>
+			<key>ibreve</key>
 			<integer>20</integer>
+			<key>idieresis</key>
+			<integer>35</integer>
+			<key>imacron</key>
+			<integer>15</integer>
+			<key>itilde</key>
+			<integer>20</integer>
+			<key>k</key>
+			<integer>55</integer>
+			<key>kcommaaccent</key>
+			<integer>55</integer>
+			<key>l</key>
+			<integer>75</integer>
+			<key>lacute</key>
+			<integer>75</integer>
+			<key>lcaron</key>
+			<integer>75</integer>
+			<key>lcommaaccent</key>
+			<integer>75</integer>
+			<key>lslash</key>
+			<integer>80</integer>
+			<key>ordfeminine</key>
+			<integer>10</integer>
 			<key>s</key>
 			<integer>28</integer>
 			<key>sacute</key>
@@ -8710,18 +8738,42 @@
 			<integer>28</integer>
 			<key>scommaaccent</key>
 			<integer>28</integer>
+			<key>uni01E9</key>
+			<integer>55</integer>
 			<key>uni021F</key>
-			<integer>20</integer>
+			<integer>50</integer>
+			<key>uni0457</key>
+			<integer>35</integer>
+			<key>uni1E03</key>
+			<integer>70</integer>
+			<key>uni1E05</key>
+			<integer>70</integer>
+			<key>uni1E07</key>
+			<integer>70</integer>
 			<key>uni1E23</key>
-			<integer>20</integer>
+			<integer>50</integer>
 			<key>uni1E25</key>
-			<integer>20</integer>
+			<integer>50</integer>
 			<key>uni1E27</key>
-			<integer>20</integer>
+			<integer>50</integer>
 			<key>uni1E29</key>
-			<integer>20</integer>
+			<integer>50</integer>
 			<key>uni1E2B</key>
-			<integer>20</integer>
+			<integer>50</integer>
+			<key>uni1E31</key>
+			<integer>55</integer>
+			<key>uni1E33</key>
+			<integer>55</integer>
+			<key>uni1E35</key>
+			<integer>55</integer>
+			<key>uni1E37</key>
+			<integer>75</integer>
+			<key>uni1E39</key>
+			<integer>75</integer>
+			<key>uni1E3B</key>
+			<integer>75</integer>
+			<key>uni1E3D</key>
+			<integer>75</integer>
 			<key>uni1E61</key>
 			<integer>28</integer>
 			<key>uni1E63</key>
@@ -8733,7 +8785,9 @@
 			<key>uni1E69</key>
 			<integer>28</integer>
 			<key>uni1E96</key>
-			<integer>20</integer>
+			<integer>50</integer>
+			<key>zerosuperior</key>
+			<integer>6</integer>
 		</dict>
 		<key>lcaron.sc</key>
 		<dict>
@@ -22267,8 +22321,12 @@
 		<dict>
 			<key>aacute</key>
 			<integer>-93</integer>
+			<key>b</key>
+			<integer>10</integer>
 			<key>f</key>
 			<integer>-47</integer>
+			<key>hbar</key>
+			<integer>30</integer>
 			<key>i</key>
 			<integer>-12</integer>
 			<key>iacute</key>
@@ -22287,6 +22345,16 @@
 			<integer>-12</integer>
 			<key>itilde</key>
 			<integer>-12</integer>
+			<key>l</key>
+			<integer>10</integer>
+			<key>lacute</key>
+			<integer>10</integer>
+			<key>lcaron</key>
+			<integer>10</integer>
+			<key>lcommaaccent</key>
+			<integer>10</integer>
+			<key>lslash</key>
+			<integer>15</integer>
 			<key>public.kern2.a</key>
 			<integer>-93</integer>
 			<key>public.kern2.agrave</key>
@@ -22298,7 +22366,7 @@
 			<key>public.kern2.j</key>
 			<integer>-53</integer>
 			<key>public.kern2.quoteright</key>
-			<integer>-65</integer>
+			<integer>-55</integer>
 			<key>t</key>
 			<integer>-10</integer>
 			<key>tcaron</key>
@@ -22308,19 +22376,33 @@
 			<key>uni01D0</key>
 			<integer>-12</integer>
 			<key>uni0209</key>
-			<integer>-12</integer>
+			<integer>60</integer>
 			<key>uni020B</key>
 			<integer>-12</integer>
 			<key>uni021B</key>
 			<integer>-10</integer>
 			<key>uni0254</key>
 			<integer>-50</integer>
+			<key>uni1E03</key>
+			<integer>10</integer>
+			<key>uni1E05</key>
+			<integer>10</integer>
+			<key>uni1E07</key>
+			<integer>10</integer>
 			<key>uni1E1F</key>
 			<integer>-47</integer>
 			<key>uni1E2D</key>
 			<integer>-12</integer>
 			<key>uni1E2F</key>
 			<integer>-12</integer>
+			<key>uni1E37</key>
+			<integer>10</integer>
+			<key>uni1E39</key>
+			<integer>10</integer>
+			<key>uni1E3B</key>
+			<integer>10</integer>
+			<key>uni1E3D</key>
+			<integer>10</integer>
 			<key>uni1E6B</key>
 			<integer>-10</integer>
 			<key>uni1E6D</key>

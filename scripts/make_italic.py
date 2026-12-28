@@ -57,7 +57,7 @@ import construction_log
 import derive
 import kern_clear
 import kern_twins
-from composites import ROMAN_NUMERALS, SPECIAL, Builder, rebuild_sequences, stack_anchors
+from composites import ROMAN_NUMERALS, SPECIAL, Builder, place_carons, rebuild_sequences, stack_anchors
 from data_italic import (
     ANCHOR_NUDGE,
     ANCHOR_SOURCES,
@@ -72,6 +72,7 @@ from data_italic import (
     GREEK_CAP_SAMPLES,
     HORN_NUDGE,
     ITALIC_ALIASES,
+    ITALIC_CARON_CLEAR,
     ITALIC_COMMON_MOVED,  # noqa: F401
     ITALIC_COMMON_PAIRS,  # noqa: F401
     ITALIC_CORNERS,
@@ -2798,6 +2799,7 @@ def main():
         for pair in ITALIC_UNKERNED:
             font.kerning.pop(pair, None)
     sides_on(font, ITALIC_LOWER_SIDES, only_ctx and only_ctx.target)  # (off again for write()'s finishing passes)
+    place_carons(font, ITALIC_CARON_CLEAR)
     if not only_ctx:
         # with the Cyrillic and Greek twins kerned beside signs as their Latin letter
         common_kerning.on(font, *common_kerning.tables()["Italic"], twins=kern_twins.apply)

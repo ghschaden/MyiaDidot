@@ -1538,6 +1538,8 @@ LOWER_SIDES = {
 # proofs/2026-12/common-pairs-trial-2026-12-26.pdf). T O, O T, L O, L G, T G and D T stay as they
 # stood: by the measure too tight, by eye right
 COMMON_PAIRS = {
+    # ɔ ə after x k: further than in any reference (A, the designer, 2026-12-28, loose-trial-2026-12-28.pdf)
+    "xɔ=": -55, "kɔ=": -33, "kə=": -33,
     # ɔ after a round or r, and after ŋ: nearer than in any reference (A, the designer, 2026-12-28, audit-trial-2026-12-28.pdf)
     "pɔ=": 42, "bɔ=": 42, "rɔ=": 42, "ŋɔ=": 28,
     "DZ": 26, "FU": 37, "HJ": 34, "IJ": 33, "KT": -73,

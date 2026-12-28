@@ -563,6 +563,22 @@ SPECIAL = {
 }
 
 
+def place_carons(font, table):
+    """The vertical caron of ť ľ clear of its letter: table is {composite: (letter,
+    the caron's offset from the right edge of the letter's ink)}. The width stays: the
+    caron moves into the room after the letter. Called on the final sides (sides_on)."""
+    for name, (letter, offset) in table.items():
+        if name not in font or letter not in font:  # (--only: what is not read)
+            continue
+        g = font[name]
+        base = next(c for c in g.components if c.baseGlyph == letter)
+        edge = font[letter].getBounds(font).xMax + base.transformation[4]
+        for c in g.components:
+            if c is not base:
+                x = c.transformation
+                c.transformation = (*x[:4], round(edge + offset), x[5])
+
+
 def single_mark_deltas(font, b):
     """(base, anchor) -> set of (dx, dy) by which upstream composites differ."""
     deltas = {}

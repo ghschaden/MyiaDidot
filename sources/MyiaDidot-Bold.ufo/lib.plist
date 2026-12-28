@@ -2074,6 +2074,96 @@
 			<string>none</string>
 			<key>lambda quoteright</key>
 			<string>none</string>
+			<key>lcaron asterisk</key>
+			<string>none</string>
+			<key>lcaron b</key>
+			<string>none</string>
+			<key>lcaron braceright</key>
+			<string>none</string>
+			<key>lcaron bracketright</key>
+			<string>none</string>
+			<key>lcaron exclam</key>
+			<string>none</string>
+			<key>lcaron h</key>
+			<string>none</string>
+			<key>lcaron hbar</key>
+			<string>none</string>
+			<key>lcaron hcircumflex</key>
+			<string>none</string>
+			<key>lcaron ibreve</key>
+			<string>none</string>
+			<key>lcaron icircumflex</key>
+			<string>none</string>
+			<key>lcaron idieresis</key>
+			<string>none</string>
+			<key>lcaron igrave</key>
+			<string>none</string>
+			<key>lcaron imacron</key>
+			<string>none</string>
+			<key>lcaron itilde</key>
+			<string>none</string>
+			<key>lcaron k</key>
+			<string>none</string>
+			<key>lcaron kcommaaccent</key>
+			<string>none</string>
+			<key>lcaron l</key>
+			<string>none</string>
+			<key>lcaron lacute</key>
+			<string>none</string>
+			<key>lcaron lcaron</key>
+			<string>none</string>
+			<key>lcaron lcommaaccent</key>
+			<string>none</string>
+			<key>lcaron lslash</key>
+			<string>none</string>
+			<key>lcaron parenright</key>
+			<string>none</string>
+			<key>lcaron public.kern2.quoteright</key>
+			<string>none</string>
+			<key>lcaron quotesingle</key>
+			<string>none</string>
+			<key>lcaron scaron</key>
+			<string>none</string>
+			<key>lcaron thorn</key>
+			<string>none</string>
+			<key>lcaron uni01E9</key>
+			<string>none</string>
+			<key>lcaron uni021F</key>
+			<string>none</string>
+			<key>lcaron uni0457</key>
+			<string>none</string>
+			<key>lcaron uni1E03</key>
+			<string>none</string>
+			<key>lcaron uni1E05</key>
+			<string>none</string>
+			<key>lcaron uni1E07</key>
+			<string>none</string>
+			<key>lcaron uni1E23</key>
+			<string>none</string>
+			<key>lcaron uni1E25</key>
+			<string>none</string>
+			<key>lcaron uni1E27</key>
+			<string>none</string>
+			<key>lcaron uni1E29</key>
+			<string>none</string>
+			<key>lcaron uni1E2B</key>
+			<string>none</string>
+			<key>lcaron uni1E31</key>
+			<string>none</string>
+			<key>lcaron uni1E33</key>
+			<string>none</string>
+			<key>lcaron uni1E35</key>
+			<string>none</string>
+			<key>lcaron uni1E37</key>
+			<string>none</string>
+			<key>lcaron uni1E39</key>
+			<string>none</string>
+			<key>lcaron uni1E3B</key>
+			<string>none</string>
+			<key>lcaron uni1E3D</key>
+			<string>none</string>
+			<key>lcaron uni1E96</key>
+			<string>none</string>
 			<key>lslash p</key>
 			<string>none</string>
 			<key>lslash public.kern2.i</key>
@@ -2715,6 +2805,10 @@
 			<key>public.kern1.k public.kern2.y</key>
 			<string>none</string>
 			<key>public.kern1.k uni0254</key>
+			<string>none</string>
+			<key>public.kern1.k uni0259</key>
+			<string>none</string>
+			<key>public.kern1.k uni025B</key>
 			<string>none</string>
 			<key>public.kern1.r public.kern2.quoteright</key>
 			<string>none</string>
@@ -4054,7 +4148,45 @@
 			<string>none</string>
 			<key>t zdotaccent</key>
 			<string>none</string>
+			<key>tcaron asterisk</key>
+			<string>none</string>
+			<key>tcaron b</key>
+			<string>none</string>
+			<key>tcaron braceright</key>
+			<string>none</string>
 			<key>tcaron f</key>
+			<string>none</string>
+			<key>tcaron h</key>
+			<string>none</string>
+			<key>tcaron hbar</key>
+			<string>none</string>
+			<key>tcaron hcircumflex</key>
+			<string>none</string>
+			<key>tcaron ibreve</key>
+			<string>none</string>
+			<key>tcaron idieresis</key>
+			<string>none</string>
+			<key>tcaron igrave</key>
+			<string>none</string>
+			<key>tcaron imacron</key>
+			<string>none</string>
+			<key>tcaron itilde</key>
+			<string>none</string>
+			<key>tcaron k</key>
+			<string>none</string>
+			<key>tcaron kcommaaccent</key>
+			<string>none</string>
+			<key>tcaron l</key>
+			<string>none</string>
+			<key>tcaron lacute</key>
+			<string>none</string>
+			<key>tcaron lcaron</key>
+			<string>none</string>
+			<key>tcaron lcommaaccent</key>
+			<string>none</string>
+			<key>tcaron lslash</key>
+			<string>none</string>
+			<key>tcaron parenright</key>
 			<string>none</string>
 			<key>tcaron public.kern2.a</key>
 			<string>none</string>
@@ -4084,15 +4216,53 @@
 			<string>none</string>
 			<key>tcaron tcommaaccent</key>
 			<string>none</string>
+			<key>tcaron thorn</key>
+			<string>none</string>
+			<key>tcaron uni01E9</key>
+			<string>none</string>
 			<key>tcaron uni0211</key>
 			<string>none</string>
 			<key>tcaron uni0213</key>
 			<string>none</string>
 			<key>tcaron uni021B</key>
 			<string>none</string>
+			<key>tcaron uni021F</key>
+			<string>none</string>
 			<key>tcaron uni0254</key>
 			<string>none</string>
+			<key>tcaron uni0457</key>
+			<string>none</string>
+			<key>tcaron uni1E03</key>
+			<string>none</string>
+			<key>tcaron uni1E05</key>
+			<string>none</string>
+			<key>tcaron uni1E07</key>
+			<string>none</string>
 			<key>tcaron uni1E1F</key>
+			<string>none</string>
+			<key>tcaron uni1E23</key>
+			<string>none</string>
+			<key>tcaron uni1E25</key>
+			<string>none</string>
+			<key>tcaron uni1E27</key>
+			<string>none</string>
+			<key>tcaron uni1E29</key>
+			<string>none</string>
+			<key>tcaron uni1E2B</key>
+			<string>none</string>
+			<key>tcaron uni1E31</key>
+			<string>none</string>
+			<key>tcaron uni1E33</key>
+			<string>none</string>
+			<key>tcaron uni1E35</key>
+			<string>none</string>
+			<key>tcaron uni1E37</key>
+			<string>none</string>
+			<key>tcaron uni1E39</key>
+			<string>none</string>
+			<key>tcaron uni1E3B</key>
+			<string>none</string>
+			<key>tcaron uni1E3D</key>
 			<string>none</string>
 			<key>tcaron uni1E59</key>
 			<string>none</string>
@@ -4115,6 +4285,8 @@
 			<key>tcaron uni1E93</key>
 			<string>none</string>
 			<key>tcaron uni1E95</key>
+			<string>none</string>
+			<key>tcaron uni1E96</key>
 			<string>none</string>
 			<key>tcaron uni1E97</key>
 			<string>none</string>
@@ -5694,6 +5866,10 @@
 			<string>none</string>
 			<key>uni0444 quoteright</key>
 			<string>none</string>
+			<key>uni0445 uni0254</key>
+			<string>none</string>
+			<key>uni0445 uni025B</key>
+			<string>none</string>
 			<key>uni0446 parenright</key>
 			<string>none</string>
 			<key>uni0447 quotedblright</key>
@@ -6662,6 +6838,10 @@
 			<string>none</string>
 			<key>uni1E8B uni021B</key>
 			<string>none</string>
+			<key>uni1E8B uni0254</key>
+			<string>none</string>
+			<key>uni1E8B uni025B</key>
+			<string>none</string>
 			<key>uni1E8B uni1E6B</key>
 			<string>none</string>
 			<key>uni1E8B uni1E6D</key>
@@ -6679,6 +6859,10 @@
 			<key>uni1E8D tcommaaccent</key>
 			<string>none</string>
 			<key>uni1E8D uni021B</key>
+			<string>none</string>
+			<key>uni1E8D uni0254</key>
+			<string>none</string>
+			<key>uni1E8D uni025B</key>
 			<string>none</string>
 			<key>uni1E8D uni1E6B</key>
 			<string>none</string>
@@ -9037,6 +9221,10 @@
 			<key>x tcommaaccent</key>
 			<string>none</string>
 			<key>x uni021B</key>
+			<string>none</string>
+			<key>x uni0254</key>
+			<string>none</string>
+			<key>x uni025B</key>
 			<string>none</string>
 			<key>x uni1E6B</key>
 			<string>none</string>
@@ -11691,13 +11879,21 @@
 			<string>added</string>
 			<key>l uni028E</key>
 			<string>added</string>
+			<key>lcaron eightsuperior</key>
+			<string>added</string>
 			<key>lcaron ninesuperior</key>
 			<string>added</string>
-			<key>lcaron quotedblright</key>
+			<key>lcaron ordmasculine</key>
 			<string>added</string>
-			<key>lcaron quoteright</key>
+			<key>lcaron sevensuperior</key>
+			<string>added</string>
+			<key>lcaron sixsuperior</key>
+			<string>added</string>
+			<key>lcaron threesuperior</key>
 			<string>added</string>
 			<key>lcaron twosuperior</key>
+			<string>added</string>
+			<key>lcaron zerosuperior</key>
 			<string>added</string>
 			<key>longs asterisk</key>
 			<string>added</string>
@@ -13810,6 +14006,20 @@
 			<key>quoteleft ydieresis.sc</key>
 			<string>added</string>
 			<key>quoteright uni0209</key>
+			<string>added</string>
+			<key>tcaron eightsuperior</key>
+			<string>added</string>
+			<key>tcaron ninesuperior</key>
+			<string>added</string>
+			<key>tcaron sevensuperior</key>
+			<string>added</string>
+			<key>tcaron threesuperior</key>
+			<string>added</string>
+			<key>tcaron twosuperior</key>
+			<string>added</string>
+			<key>tcaron uni0201</key>
+			<string>added</string>
+			<key>tcaron zerosuperior</key>
 			<string>added</string>
 			<key>u uni028E</key>
 			<string>added</string>

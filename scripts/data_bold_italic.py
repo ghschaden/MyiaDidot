@@ -1872,6 +1872,10 @@ BOLD_ITALIC_FIGURE_SIDES = {
 # proofs/2026-12/signs-spacing-trial-2026-12-25.pdf): in columns they stood looser than in any reference
 BOLD_ITALIC_TABULAR_NARROWER = 50
 
+# the caron of ť ľ had run into the stem: its offset from the right edge of the letter's
+# ink, the width kept (composites.place_carons) (A, the designer, 2026-12-28, loose-trial-2026-12-28.pdf)
+BOLD_ITALIC_CARON_CLEAR = {"tcaron": ("t", -129), "lcaron": ("l", -147)}
+
 # The capitals' sides, (left, right) in units added by letter (the designer, 2026-12-23, form B
 # of proofs/2026-12/capitals-sides-italics-trial-2026-12-23.pdf): the straight ones stood looser
 # than in any reference, the rounds too. The lowercase below
@@ -1950,6 +1954,10 @@ BOLD_ITALIC_LOWER_SIDES = {
 # (common_kerning.py; the designer, 2026-12-26,
 # proofs/2026-12/common-pairs-trial-2026-12-26.pdf).
 BOLD_ITALIC_COMMON_PAIRS = {
+    # room after the caron of ť ľ, moved clear of its stem (BOLD_ITALIC_CARON_CLEAR) (A, the designer, 2026-12-28, loose-trial-2026-12-28.pdf)
+    "ťb": 10, "ťl": 10, "ťħ=": 30, "ťł=": 15, "ť”": 10,
+    "ľb": 70, "ľh": 30, "ľk": 55, "ľl": 75, "ľħ=": 70, "ľł=": 80, "ľ*=": 20,
+    "ťȉ=": 60, "ľï=": 35, "ľī=": 15, "ľĩ=": 20, "ľĭ=": 20,
     # ħ kerned as h; the hyphen before a tall letter, nearer to it than to the letter before (A, the designer, 2026-12-28, audit-trial-2026-12-28.pdf)
     "għ": 30, "dħ": 35, "lħ": 20, "uħ": 24, "’ħ": -44, "“ħ": 80,
     "-b": 50, "-f": 50, "-h": 50, "-k": 50, "-l": 50, "-t": 50, "-ħ": 50, "-ł": 50,

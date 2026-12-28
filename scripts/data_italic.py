@@ -1759,6 +1759,9 @@ ITALIC_SLANT_COMPOSITES = {
 # d had them (ink to 1048: caron 938, advance 1234). The letter moved with
 # steps B and C, so these are kept as distances, not as places
 ITALIC_VERTICAL_CARON = {"dcaron": ("d", -110, 186)}
+# the caron of ť ľ clear of the stem, at the letters' final sides, their width kept
+# (composites.place_carons) (A, the designer, 2026-12-28, loose-trial-2026-12-28.pdf)
+ITALIC_CARON_CLEAR = {"tcaron": ("t", -173), "lcaron": ("l", -163)}
 # the horn's foot sunk into the top of u's stem: set on it, it leaves a
 # ledge beside the stem (glyph_lint)
 HORN_NUDGE = {"u": (-20, -30), "U": (-20, 0), "u.sc": (-20, 0)}
@@ -1895,6 +1898,11 @@ ITALIC_LOWER_SIDES = {
     # reference. Here, not in the glyphs, so that no computed kerning takes it back
     "endash": (-60, 0), "endash.case": (-60, 0),
     "emdash": (-75, 0), "emdash.case": (-75, 0), "uni2015.case": (-75, 0),
+    # the stops stood further from the letter before than in any reference (A, the designer, 2026-12-28, loose-trial-2026-12-28.pdf);
+    # the low quotes go with the comma (ITALIC_STANDS_AS)
+    "period": (-60, 0), "ellipsis": (-60, 0), "comma": (-60, 0),
+    "colon": (-30, 0), "semicolon": (-30, 0), "uni037E": (-30, 0),
+    "quotesinglbase": (-60, 0), "quotedblbase": (-60, 0),
     # it stood far from the word before it and ran into what follows (the designer,
     # 2026-12-26, proofs/2026-12/signs-sides-trial-2026-12-26.pdf)
     "trademark": (-190, 170),
@@ -1904,7 +1912,7 @@ ITALIC_LOWER_SIDES = {
     # Greek
     "Γ": (-37, -21), "Δ": (0, -42), "Ξ": (-52, 0), "Σ": (-30, 0), "Ω": (-14, 0),
     # phonetic letters and modifiers
-    "ɐ": (-19, 0), "ɑ": (0, -41), "ɒ": (-24, 0), "ɖ": (12, -60), "ɚ": (0, -60), "ɜ": (0, -31),
+    "ɐ": (-19, 0), "ɑ": (0, -41), "ɒ": (-24, 0), "ɖ": (12, -130), "ɚ": (0, -60), "ɜ": (0, -31),
     "ɞ": (0, -11), "ɤ": (0, -60), "ɥ": (0, 37), "ɪ": (-26, 0), "ɫ": (0, -17), "ɬ": (0, -60), "ɭ": (6, -60),
     "ɳ": (-10, -52), "ɴ": (-39, 0), "ɹ": (-60, -10), "ɺ": (0, -36), "ɽ": (-14, 0), "ʀ": (-17, -31),
     "ʁ": (-26, -10), "ʃ": (0, -11), "ʈ": (10, -44), "ʌ": (0, -49), "ʍ": (0, -42), "ʏ": (-60, -15),
@@ -1918,6 +1926,11 @@ ITALIC_LOWER_SIDES = {
 # (common_kerning.py; the designer, 2026-12-26,
 # proofs/2026-12/common-pairs-trial-2026-12-26.pdf).
 ITALIC_COMMON_PAIRS = {
+    # ť stood far from what follows (A, the designer, 2026-12-28, loose-trial-2026-12-28.pdf)
+    "ťa": -80, "ťc": -80, "ťd": -80, "ťe": -80, "ťg": -80, "ťo": -80, "ťq": -80, "ťs": -80,
+    "ťu": -115, "ťn": -115, "ťm": -115, "ťr": -115, "ť.": -75, "ť…": -75, "ť:": -75, "ť;": -75, "ť-": -130,
+    # W held off the stops moved nearer; ɖ's tail off what hangs below the line
+    "W,": 30, "ɖg=": 45, "ɖß=": 45, "ɖţ=": 45, "ɖ)=": 40, "ɖ]=": 40,
     # æ after n m h, and the hyphen before a tall letter, nearer to it than to the letter before (A, the designer, 2026-12-28, audit-trial-2026-12-28.pdf); -l below
     "næ=": 35, "mæ=": 35, "hæ=": 35, "-b": 65, "-f": 65, "-h": 65, "-k": 65, "-t": 65, "-ħ": 65, "-ł": 65,
     "ḟi": -32,  # 45 units from the dot, in place of f's -60 (proofs/2026-12/dotted-f-trial-2026-12-26.pdf)

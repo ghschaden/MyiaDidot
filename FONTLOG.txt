@@ -26,6 +26,19 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-28 The caron of ť ľ clear of its stem; the Italic's stops; ɔ after x k
+  - Approved by the designer on proofs/2026-12/loose-trial-2026-12-28.pdf (A).
+  - The caron of ť and ľ ran into the stem in the Bold and the Bold Italic (seen by the designer) and
+    stood near it in the Italic. It is moved to the right, the letters' width kept
+    (composites.place_carons, the CARON_CLEAR tables), with kerning in the bolds before the
+    letters and signs it then came too near: ľk ťk ľb ľš.
+  - The Italic's . , ... stood further from the letter before them than in any reference: 60 units
+    nearer, : ; 30; the low quotes go with the comma. ť nearer to what follows it, ɖ's right side 70 less.
+  - ɔ ə after x k nearer in the Regular and the Bold, ɛ too in the Bold.
+  - Left as they are after a look in words: the phonetic letters built on ŋ, đ, å after f, ƙ, ƒ.
+  - Baselines: widths, kerning and shaping; every changed string is one of these letters, stops or pairs,
+    or an accent on them, with the same glyphs.
+
 2026-12-28 ħ in the Bold Italic, ŋ and ɔ in the Regular, the italics' hyphen before tall letters
   - Approved by the designer on proofs/2026-12/audit-trial-2026-12-28.pdf (A, about the references'
     nearest edge). Found by corpus_audit.py in the pairs of 35 languages, then read in words.
