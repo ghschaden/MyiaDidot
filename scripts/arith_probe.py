@@ -31,8 +31,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "scripts/data/arith_probe_jobs.json"
 HASHES = ROOT / "scripts/data/arith_probe_hashes.json"
 
-sys.path.insert(0, str(ROOT / "scripts"))
-from arithmetic import PINS  # noqa: E402
+# read, not imported: arithmetic sets them all, in the probe's processes too,
+# and a setting that leaves one out would have it after all
+PINS = next(ast.literal_eval(node.value) for node in ast.parse((ROOT / "scripts/arithmetic.py").read_text()).body
+            if isinstance(node, ast.Assign) and node.targets[0].id == "PINS")
 
 # glibc's own dispatch (libm, libc) told there is no AVX-512
 NO_AVX512 = "glibc.cpu.hwcaps=-AVX512F,-AVX512CD,-AVX512BW,-AVX512DQ,-AVX512VL,-AVX512_VBMI,-AVX512_IFMA"

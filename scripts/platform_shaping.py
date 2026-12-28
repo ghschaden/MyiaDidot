@@ -16,9 +16,12 @@ on some letters, and the pairs of the plain letters of the three scripts.
 
 Compared: which glyphs have ink, in order, and how far each stands from the
 one before it. How a system divides a place between advance and offset, and
-what it does with glyphs without ink, are its own affair. Before that the
-marks are switched off once for the system alone: that has to be found, or the
-comparison is blind. A system that is not there is an error, never a pass.
+what it does with glyphs without ink, are its own affair. Before that marks,
+kerning and ligatures are switched off, one after the other, for the system
+alone: one of them at least has to be found, or the comparison is blind and
+fails, whatever it says. Those a system does not let go of are named
+(DirectWrite keeps the marks, 2026-12-28). A system that is not there is an
+error, never a pass.
 
 Not seen by this: what a program does around the system's shaping (Word turns
 kerning and ligatures off unless asked), its choice of features, its drawing.
@@ -40,7 +43,8 @@ LETTERS = ("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
            "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψω",
            "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюя")
 BASES = "aeiounEOɛɔαωиА"
-MARKED = "t͡ʃ ä̂ ɛ̃́ ἄ̄"  # the control: loses its marks' places without mark and mkmk
+MARKED = "t͡ʃ ä̂ ɛ̃́ ἄ̄"  # loses its marks' places without mark and mkmk
+CONTROLS = {"marks": (MARKED, ("mark", "mkmk")), "kerning": ("AVATAR To", ("kern",)), "ligatures": ("office fifty", ("liga",))}
 
 
 def cases(characters):
@@ -111,12 +115,14 @@ def difference(one, other):
     return None
 
 
-def compare(path, shaper):
+def seen(setter, shaper):
+    """{control: whether the system without it is found to set the text otherwise}"""
+    return {name: difference(setter.set("ot", text, {}, "en"), setter.set(shaper, text, dict.fromkeys(off, False), "en")) is not None
+            for name, (text, off) in CONTROLS.items()}
+
+
+def compare(setter, shaper):
     """(cases set, [the ones set otherwise]) for one font"""
-    setter = Setter(path)
-    good, blind = setter.set("ot", MARKED, {}, "en"), setter.set(shaper, MARKED, {"mark": False, "mkmk": False}, "en")
-    if difference(good, blind) is None:
-        raise SystemExit(f"{path}: marks switched off in {shaper} were not seen: the comparison is blind")
     texts, found = cases(setter.characters()), []
     for text, features, language in texts:
         ours, theirs = setter.set("ot", text, features, language), setter.set(shaper, text, features, language)
@@ -138,19 +144,26 @@ def main():
     ap.add_argument("--show", type=int, default=20)
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    report = {}
+    report, blind = {}, False
     for path in args.fonts:
-        total, found = compare(path, args.shaper)
+        setter = Setter(path)
+        controls = seen(setter, args.shaper)
+        blind |= not any(controls.values())
+        total, found = compare(setter, args.shaper)
         report[path.name] = found
         kinds = ", ".join(f"{n} {kind}" for kind, n in Counter(f["kind"] for f in found).most_common())
         print(f"{path.name}: {total} texts, {len(found)} set otherwise by {args.shaper}{': ' + kinds if kinds else ''}")
+        if kept := [name for name, found_out in controls.items() if not found_out]:
+            print(f"    switched off, but set by {args.shaper} all the same: {', '.join(kept)}")
         # the sentences first (they come first): they say most
         for f in found[:args.show]:
             features = ",".join(k if v else "-" + k for k, v in f["features"].items())
             print(f"    {f['kind']:7} {f['text'][:60]!r} {features} {f['language']}")
     if args.report:
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    sys.exit(any(report.values()))
+    if blind:
+        print(f"BLIND: nothing switched off in {args.shaper} was found, so what is above proves nothing")
+    sys.exit(blind or any(report.values()))
 
 
 if __name__ == "__main__":

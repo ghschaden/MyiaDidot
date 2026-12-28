@@ -95,22 +95,22 @@
   "w": "91b9098cea25"
  },
  "threads only": {
-  "#blas": "Haswell",
-  "#numpy": "X86_V3",
+  "#blas": "SkylakeX",
+  "#numpy": "X86_V3 X86_V4 AVX512_ICL",
   "H": "853ff6376079",
-  "K": "83e8d3478402",
-  "Q": "bacd14d0f3ec",
-  "a": "37776c695dc9",
-  "ae.sc": "2c66d9fdf3e2",
-  "e": "81c596aea3d8",
-  "fl": "6a73be84df2a",
-  "iogonek.dotless": "a6f19de8de88",
-  "longs_l": "df9f2415b595",
-  "n": "723aa08b5272",
-  "o": "d0f1034a95fc",
-  "uni0272": "5b03ab217d1c",
-  "uni0280": "4f6036e92885",
-  "uni02B7": "8549b587aa44",
-  "w": "91b9098cea25"
+  "K": "e69c2f5af385",
+  "Q": "d641d3ccbeeb",
+  "a": "4c0dead76a4f",
+  "ae.sc": "56168482dbc2",
+  "e": "6df7b407a2cc",
+  "fl": "02d910515943",
+  "iogonek.dotless": "50fe65bdc67c",
+  "longs_l": "704fca2f77b4",
+  "n": "be819045ca8b",
+  "o": "9f81e2292c07",
+  "uni0272": "d6975f6a9837",
+  "uni0280": "74f075c57569",
+  "uni02B7": "59e96ecf18d0",
+  "w": "9444584c7ead"
  }
 }

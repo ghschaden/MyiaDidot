@@ -37,3 +37,27 @@ def test_the_golden_cases_are_among_the_texts():
 def test_a_system_that_is_not_there_is_an_error(setter):
     with pytest.raises(RuntimeError):
         setter.set("no such system", "a", {}, "en")
+
+
+def test_the_controls(setter, monkeypatch):
+    """each is found where the system lets go of it, none where it lets go of nothing"""
+    assert platform_shaping.seen(setter, "ot") == {"marks": True, "kerning": True, "ligatures": True}
+    whole = platform_shaping.Setter.set
+    monkeypatch.setattr(platform_shaping.Setter, "set", lambda self, shaper, text, features, language: whole(self, shaper, text, {}, language))
+    assert not any(platform_shaping.seen(setter, "ot").values())
+
+
+def test_a_blind_comparison_fails(ufo_path, monkeypatch, capsys):
+    from font_builds import compiled_variant
+
+    font = str(compiled_variant(ufo_path, "release_otf"))
+    monkeypatch.setattr("sys.argv", ["platform_shaping.py", "coretext", font])
+    monkeypatch.setattr(platform_shaping, "compare", lambda setter, shaper: (1, []))
+    monkeypatch.setattr("sys.stdout.reconfigure", lambda **_: None, raising=False)
+    for controls, code in (({"marks": False, "kerning": True}, False), ({"marks": False, "kerning": False}, True)):
+        monkeypatch.setattr(platform_shaping, "seen", lambda setter, shaper, c=controls: c)
+        with pytest.raises(SystemExit) as stop:
+            platform_shaping.main()
+        assert bool(stop.value.code) is code
+        out = capsys.readouterr().out
+        assert "all the same: marks" in out and ("BLIND" in out) is code
