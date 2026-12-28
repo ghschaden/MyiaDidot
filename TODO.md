@@ -17,6 +17,7 @@ What stays fixed from 1.000 on: README.md, "Versions and layout stability". New 
 
 Found by eye and against the references on fonts built from `ed9f8bf96`. Mostly the uprights' Theano drawing against the italics' Old Standard one. Done from the same review: `Þ € °`, dashes, maths signs, `Ф` `У`, `ẞ` `ß.sc`, `@` hyphen fraction slash `ª º`, letter colour, `¬`, PANOSE (FONTLOG 2026-12-23). Each wants a trial and a sheet first.
 
+- [ ] **Left of the recheck of spacing and forms (2026-12-28)**, for the designer's eye: the Bold Italic's `ďa` loose; the Bold's small-cap `gg` `go` a little tight; the italics' `ҷ` close to `у`; `ŉ` stays lowercase in small caps. Tools: `figure_pairs.py --osf` stops in the Italic and the bolds; `corpus_audit.py` reads a corpus folder that is gone.
 - [ ] **Left of the small-cap signs** (optional): tabular small-cap figures (`tnum` in small caps gives the full-height ones); the Bold Italic slashed zero's nick of a few units where the slash meets the bowl.
 
 ## Letters that would need another width, before 1.000

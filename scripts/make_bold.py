@@ -1613,6 +1613,8 @@ def finish_recipe(up, new, ch, name, op, tmp, italic):
         straight_hook_stem(new, BOLD_STRAIGHT_HOOK[ch])
     if not italic and ch in BOLD_HOOK_JOIN:
         smooth_hook_join(new)
+    if not italic and ch in derive.SHORT_HOOKED:
+        derive.short_hook(new, *derive.SHORT_HOOK["Bold"])
     drop_specks(new)
     fill_pinholes(new, up[name], up)
     if op == "midtilde" and not italic:

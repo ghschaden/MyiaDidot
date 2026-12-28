@@ -13,7 +13,9 @@ references that set it (where fewer than two do: nearer than BARE):
     letters     tests/data/common-pairs.txt, its capitals and small letters
     small caps  the same in smcp, a capital first as a capital
     accented    the letters composed on them, after and before what overhangs
-    Cyrillic, Greek   every two small letters, and a capital before one, in small caps too
+    Cyrillic, Greek   every two small letters, and a capital before one, in small caps too,
+                and every two capitals, the Greek ones with tonos too (2026-12-27)
+    hooks       letters with something that stands out (HOOKS: Ľ Ƙ ł Ɗ ...)
 
 Held by tests/test_nearest.py.
 """
@@ -36,6 +38,12 @@ TEXT = {"calt": True, "liga": True}  # f's pairs as text sets them: ligatures (n
 OVERHANG = ("TVWYFPKLRAfrvwyk", "aeiouycs"), ("TKLRAYf", "aeiouvwyt")
 CYRILLIC = "абвгдежзийклмнопрстуфхцчшщъыьэюяіїєґ"
 GREEK = "αβγδεζηθικλμνξοπρσςτυφχψωάέήίόύώ"
+# (first letters, second letters, features) of what stands out beside its letter: a caron, hook or stroke
+# (the designer's choice of 2026-12-27, small-cap ɓ ɗ of 2026-12-28)
+CAPS, SMALL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"
+HOOKS = (("Ľ", CAPS, False), ("Ŋ", "U", False), ("Ƙ", "AIU" + SMALL, False), ("Ƙ", SMALL, True), ("U", "ƁƊ", False),
+         ("ľ", SMALL, True), ("ł", "nupy", False), ("GS", "ł", False), (SMALL, "ɓɗ", True))
+TONOS, TONOS_FLOOR = "ΆΈΉΊΌΎΏ", 35  # kern_clear's guard sets a tonos 40 from the letter before
 
 
 def common():
@@ -94,6 +102,14 @@ def items(cmap):
                             out[f"sc {a.upper() + b}"] = (a.upper() + b, ({}, SC))
                     if a.upper() != a and len(a.upper()) == 1:
                         out[a.upper() + b] = (a.upper() + b, plain)
+        capitals = [c.upper() for c in alphabet if c != "ς" and len(c.upper()) == 1]
+        out.update({a + b: (a + b, plain) for a in capitals for b in capitals})
+    for firsts, seconds, small in HOOKS:
+        for p in (a + b for a in firsts for b in seconds):
+            if small:
+                out.setdefault(f"sc {p}", (p, (SC if p[0].islower() else {}, SC)))
+            else:
+                out.setdefault(p, (p, plain))
     out = {k: (p, (TEXT, TEXT)) if p[0] in "fḟ" and fs == plain else (p, fs) for k, (p, fs) in out.items()}
     return {k: v for k, v in out.items() if all(ord(c) in cmap for c in v[0])}
 
@@ -105,7 +121,7 @@ def findings(style, otf, floor=FLOOR):
         raise FileNotFoundError("references missing (scripts/quality/fetch_refs.py)")
     me, refs, out = audit.Font(otf), None, {}
     for key, (pair, features) in items(me.b.cmap).items():
-        mine = gap(me, pair, features, floor)
+        mine = gap(me, pair, features, min(floor, TONOS_FLOOR) if pair[1] in TONOS else floor)
         if mine is None:
             continue
         refs = refs or [audit.Font(p) for p in paths]

@@ -753,6 +753,9 @@ BOLD_SIDEBEARINGS = {"u1DF0C": (90, 0),  # 𝼌: room for its round loop (2026-1
                      # ɲ.sc on n.sc (T12): rederive set it within its ink (-66, -38);
                      # the hook clear on the left, n.sc's right side
                      "uni0272.sc": (136, 40),
+                     # ɓ.sc with the shorter hook (derive.short_hook): the fit to the Regular's
+                     # sides set it nearer than ɗ.sc; the same room before both, b.sc's right side
+                     "uni0253.sc": (42, 27),
                      # ʄ on the Bold's ɟ (2026-12-06): the recipe's advance 56 wider
                      # than the emboldened letter's (its ball overhanging as before)
                      "uni0284": (0, -56),
@@ -1102,6 +1105,12 @@ BOLD_COMMON_PAIRS = {
     # figures side by side, 2026-12-27 (figure-pairs-trial-2026-12-27.pdf)
     "00": 30, "04": 20, "12": 30, "34": 30, "40": 15, "42": 20, "44": 70, "50": 30, "54": 55, "64": 25,
     "77": 40, "84": 35, "85": 20, "88": 15, "90": 10,
+    # letters whose accent, hook, stroke or tonos ran into the neighbour, the nearest edge (A) of
+    # recheck-trial, 2026-12-27 (the designer): Ƙ, ł, Ŋ U
+    "ƘA": 125, "ƘI": 94, "ƘÆ": 140, "łn": 30, "łp": 46, "łu": 55, "ły": 64, "Gł": 60, "ŊU=": 41,
+    # all but touching, found by nearest.py on two capitals and on Ƙ ľ, the nearest edge (A), 2026-12-27 (the designer)
+    "ДД": 24, "ДМ": 46, "УМ": 30, "ΝΜ": 57, "ΝΧ": 24, "ΨΜ": 53, "ΨΧ": 51, "Sł": 36, "Ƙa": 60, "Ƙf": 103, "Ƙg": 92,
+    "Ƙi": 113, "Ƙm": 113, "Ƙr": 113, "Ƙs": 70, "Ƙz": 85,
 }
 # the right side BOLD_LOWER_SIDES closed with them: what was kerned after it stays
 BOLD_COMMON_MOVED = {"N": -22}

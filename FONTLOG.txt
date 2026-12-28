@@ -26,6 +26,23 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-28 Ę and ę; letters that ran into each other; the hook of the uprights' small-cap ɓ ɗ
+  - Approved by the designer on proofs/2026-12/ogonek-overlaps-trial-2026-12-27.pdf and
+    proofs/2026-12/touching-pairs-2026-12-28.pdf (A, the references' nearest edge). Found by setting
+    texts in 43 languages, then nearly every two letters of each script.
+  - Ę in the Regular and the Bold: as wide as E (it stood about 110 units wider and left a
+    hole, RĘKA), its small cap narrower to match. The Bold Italic's ę: today's e with the tail
+    it had (drawn); it had stayed the older e.
+  - Kerning, in the styles that needed it: Ľ before capitals, small-cap ľ before every letter it met, Greek
+    capitals before a tonos, Ƙ before letters, U before Ɓ Ɗ, Ŋ before U, ł before u and y. The Bold's
+    Sł Gł, УМ ДД ДМ and Μ Χ after Ν and Ψ. The italics' УД and ΦΥ, kerned for the upright shapes, and
+    ΑΔ ΧΔ ΛΔ ΥΔ ҐД ЧБ ХБ АБ and their kin; Ψ after Ν and Ψ in the Bold Italic.
+  - Small-cap ɓ ɗ in the Regular and the Bold: the hook 100 (110) units nearer its stem and 130 (160)
+    units of room before the letter; it ran into the letter before (huɗu).
+  - The test of the nearest ink (scripts/quality/nearest.py) reads every two capitals of Greek and
+    Cyrillic too, and the letters a caron, hook or stroke stands out of. The Bold's łn łp Gł stay a
+    little nearer than its limit, as chosen.
+
 2026-12-27 Greek after χ and ζ; the italics' од гл тл; Bulgarian л; the háček before b h k l
   - Approved by the designer on proofs/2026-12/reading-pairs-trial-2026-12-27.pdf. Found by reading
     every pair of glyphs as finished PDFs set it (the new skill optical-review, skills/optical-review).

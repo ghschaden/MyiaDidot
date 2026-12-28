@@ -80,6 +80,8 @@ from data_regular import (
     RECIPES,
     ROUND_SMOOTHLY,
     SHEKEL_ARCH,  # noqa: F401  (re-exported)
+    SHORT_HOOK,
+    SHORT_HOOKED,
     SMOOTH_CURVES,
     SOURCE_LOOPS,  # noqa: F401  (read by make_bold.py; derive re-exports every data name)
     SPACING,
@@ -2113,6 +2115,29 @@ def hook_path(font, source, band, kind, pick, cut, left, right, cuts=()):
     return path_op(letter, piece, "UNION"), piece.bounds
 
 
+def short_hook(glyph, nearer, room):
+    """An up-left hook brought nearer to its stem (data_regular.SHORT_HOOK):
+    from the node where the stem's outer edge turns into the hook, whatever
+    stands left of the edge moves right, in proportion up to the arch's top
+    and by nearer beyond it (the ball keeps its shape); then the letter gets
+    room more on its left. Returns whether the node was found."""
+    for c in glyph.contours:
+        pts, n = c.points, len(c.points)
+        for i, p in enumerate(pts):
+            h1, h2, a = (pts[(i + k) % n] for k in (1, 2, 3))
+            if not (p.type == "line" and h1.type is None and h2.type is None and a.type == "curve"
+                    and pts[i - 1].x == p.x == h1.x and pts[i - 1].y < p.y < a.y == h2.y and a.x < p.x):
+                continue
+            edge, foot, full = p.x, p.y, a.x
+            for q in pts:
+                if q.x < edge and q.y > foot:
+                    q.x += round(nearer * min(1, (edge - q.x) / (edge - full)))
+            glyph.move((room, 0))
+            glyph.width += room
+            return True
+    return False
+
+
 def ezh(font, source, band, ym, bottom, right):
     """Ʒ ʒ: the top bar and diagonal of Z/z down to ym, and the lower bowl
     of the figure 3 from its middle tongue hung on the end of the diagonal,
@@ -3355,6 +3380,8 @@ def main():
             sys.exit(f"{ch}: {e!r}")
         if ch in SPACING:
             sidebearings(font, {g.name: SPACING[ch]})
+        if ch in SHORT_HOOKED and not short_hook(g, *SHORT_HOOK["Regular"]):
+            sys.exit(f"{ch}: no hook to shorten")
         if not g.components:  # an alias follows its source itself
             bases[g.name] = tracker.read
         if op == "alias":

@@ -708,6 +708,10 @@ tests/test_common_signs.py holds them, the known ones in `common-signs-known*.tx
   right average and stood 4 units apart. Look at it before a pair is brought nearer.
   f's pairs are judged as text sets them (fi the ligature, the short f before į ā ỡ). ḟ, which calt
   cannot swap, is built on the short f in the uprights (`UPRIGHT_BASE` in composites.py).
+  Since 2026-12-27 it reads every two capitals of Greek and Cyrillic (a kern made for the upright shapes had
+  УД and ΦΥ touch in the italics) and `HOOKS`, letters a caron, hook or stroke stands out of (Ľ Ƙ ł Ɗ): a new
+  letter of that kind goes into that table. Where the hook itself is too long for a kern to help (small-cap ɓ ɗ
+  in the uprights), it is shortened: `SHORT_HOOK` in data_regular.py, `derive.short_hook`.
 - `scripts/quality/quote_letters.py` (tests/test_quote_letters.py, `quote-letters*.txt`): every quote and
   bracket beside every letter, and the letters of one shape beside each other. The Declaration of Human
   Rights, which `common-signs.txt` was counted from, has hardly a quotation, so `“l` was never judged.

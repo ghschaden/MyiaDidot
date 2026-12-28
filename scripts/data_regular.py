@@ -1434,6 +1434,15 @@ SPACING = {
     "𝼈": (0, -120), "𝼚": (0, -255), "𝼝": (0, -60),
 }
 
+# Small caps with f's hook mirrored on their stem (up-left): the hook ran
+# into the letter before (huɗu), and room enough for it whole broke the word
+# in two. Per style how much nearer the stem the hook's arch and ball stand,
+# and the room made for them on the left (derive.short_hook). The designer,
+# 2026-12-28, on proofs/2026-12/touching-pairs-2026-12-28.pdf: the shorter
+# hook (A), not the hook as drawn with 238 of room.
+SHORT_HOOK = {"Regular": (100, 130), "Bold": (110, 160)}
+SHORT_HOOKED = ("ɓ.sc", "ɗ.sc")
+
 # letters made from a wider base whose bowl, left of the last stem, is
 # narrowed by the factor towards it (the stem and its serifs unchanged,
 # the left side bearing kept, the advance shortened by as much), and the
@@ -1591,4 +1600,9 @@ COMMON_PAIRS = {
     "Φ»=": 51, "Φ›=": 51, "„T=": -43, "‚T=": -43, "„Т=": -43, "‚Т=": -43, "„Τ=": -43, "‚Τ=": -43,
     # figures side by side, 2026-12-27 (figure-pairs-trial-2026-12-27.pdf)
     "34": 20, "40": 30, "43": 30, "44": 70, "46": 10, "48": 25, "54": 35, "77": 30, "84": 15,
+    # letters whose accent, hook, stroke or tonos ran into the neighbour, the nearest edge (A) of
+    # recheck-trial, 2026-12-27 (the designer): Ƙ, ł
+    "ƘA": 105, "ƘI": 53, "ƘÆ": 113, "łn": 23, "łp": 39, "łu": 47, "ły": 58,
+    # all but touching, found by nearest.py on two capitals and on Ƙ ľ, the nearest edge (A), 2026-12-27 (the designer)
+    "Ƙf": 86, "Ƙg": 67, "Ƙi": 94, "Ƙm": 86, "Ƙr": 92, "Ƙs": 46, "Ƙx": 101, "Ƙz": 59,
 }
