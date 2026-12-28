@@ -54,7 +54,14 @@ attached to the release. To build the fonts from source instead, see
   orthographies, including their capital forms (Ɛ Ɔ Ŋ Ƴ …). The coverage
   follows Google Fonts' Latin Core, Plus, Vietnamese, African and Beyond
   sets.
-- **Phonetics:** IPA, and the Americanist phonetic alphabet.
+- **Phonetics:** IPA, and the Americanist phonetic alphabet. Also the
+  double-dot wide o, *Speculative Grammarian*'s
+  [nasal-ingressive voiceless velar trill](https://specgram.com/CLXXI.1/18.vandermeer.j______.html).
+  Unicode does not have it: the small letter is at the private code point
+  U+FDD00 and the capital at U+FDD01 (`\symbol{"FDD00}` in LuaLaTeX), so
+  copied text shows them only in Myia Didot, and software cannot turn one
+  into the other. Its small cap comes with `smcp` and `c2sc`. If Unicode
+  adds the letter, the private code points will stay as well.
 - **Greek:** monotonic and full polytonic Greek, including archaic letters
   and numerals.
 - **Cyrillic:** Russian, Ukrainian, Belarusian, Bulgarian, Serbian and

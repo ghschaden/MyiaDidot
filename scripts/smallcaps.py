@@ -39,6 +39,7 @@ from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import arithmetic  # noqa: F401  (first: AVX2 at most, before numpy loads)
+import private_letters
 from accepted import acceptances, carry
 from composites import NARROW_SC, SPECIAL, Builder
 
@@ -333,7 +334,7 @@ SIGNS = ("ampersand", "question", "exclam", *TURNED, *BRACKETS, *FIGURES, "zero.
 
 def lower_of(builder, cap):
     u = builder.font[cap].unicode
-    lo = chr(u).lower()
+    lo = private_letters.lower(chr(u))
     return builder.cmap.get(ord(lo)) if len(lo) == 1 else None
 
 
@@ -344,7 +345,7 @@ def sc_name(builder, cap):
 
 def is_cap(font, name):
     g = font[name]
-    return g.unicode is not None and unicodedata.category(chr(g.unicode)) == "Lu"
+    return g.unicode is not None and private_letters.category(chr(g.unicode)) == "Lu"
 
 
 def script_of(font, name):
@@ -826,7 +827,7 @@ def scale_kerning(font, log):
             continue
         sc = sc_name(b, g.name)
         lo = lower_of(b, g.name)
-        canonical = lo is None or chr(font[lo].unicode).upper() == chr(g.unicode)
+        canonical = lo is None or private_letters.upper(chr(font[lo].unicode)) == chr(g.unicode)
         if sc in font and canonical and sc not in cap_sc.values():
             cap_sc[g.name] = sc
     new_groups = {}
@@ -901,7 +902,7 @@ def smcp_map(font):
         if g.unicode is None or g.name.endswith(".sc"):
             continue
         ch = chr(g.unicode)
-        cat = unicodedata.category(ch)
+        cat = private_letters.category(ch)
         if cat == "Lt":
             cat = "Lu"  # Greek capitals with prosgegrammeni (ᾼ) are titlecase
         if cat not in ("Ll", "Lu"):

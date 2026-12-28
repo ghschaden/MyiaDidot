@@ -46,6 +46,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "quality"))
+import private_letters
 import respace
 from kern_coverage import MIN_GAP, Profiles
 
@@ -163,7 +164,7 @@ def sets(font):
 
     def capital(name):
         c = first_char(name)
-        return not small(name) and bool(c) and unicodedata.category(c) == "Lu"
+        return not small(name) and bool(c) and private_letters.category(c) == "Lu"
 
     def by_char(chars):
         cmap = {g.unicode: g.name for g in font if g.unicode is not None}

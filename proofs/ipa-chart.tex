@@ -1,5 +1,8 @@
 % The IPA chart (revised to 2015, after the IPA's DejaVu Sans / Doulos SIL
 % edition) set in Myia Didot: one page of samples.tex, \input there.
+% One sign is added to the IPA's: the double-dot wide o (U+FDD00, private use),
+% Speculative Grammarian's nasal-ingressive voiceless velar trill, in a cell the
+% IPA shades; the line under the table says so.
 % Needs fontspec, array, colortbl (xcolor's table option) and tikz.
 \clearpage
 \newgeometry{margin=1.3cm,bottom=1.8cm}
@@ -21,14 +24,15 @@
  & \h{Palatal} & \h{Velar} & \h{Uvular} & \h{Pharyngeal} & \h{Glottal}\\\hline
 Plosive & \I p & \I b & & & & & \I t & \I d & & & \I ʈ & \I ɖ & \I c & \I ɟ & \I k & \I ɡ & \I q & \I ɢ & & \X & \I ʔ & \X\\\hline
 Nasal & & \I m & & \I ɱ & & & & \I n & & & & \I ɳ & & \I ɲ & & \I ŋ & & \I ɴ & \X & \X & \X & \X\\\hline
-Trill & & \I ʙ & & & & & & \I r & & & & & & & \X & \X & & \I ʀ & & & \X & \X\\\hline
+Trill & & \I ʙ & & & & & & \I r & & & & & & & \I{\symbol{"FDD00}}\rlap{*} & \X & & \I ʀ & & & \X & \X\\\hline
 Tap or Flap & & & & \I ⱱ & & & & \I ɾ & & & & \I ɽ & & & \X & \X & & & & & \X & \X\\\hline
 Fricative & \I ɸ & \I β & \I f & \I v & \I θ & \I ð & \I s & \I z & \I ʃ & \I ʒ & \I ʂ & \I ʐ & \I ç & \I ʝ & \I x & \I ɣ & \I χ & \I ʁ & \I ħ & \I ʕ & \I h & \I ɦ\\\hline
 \parbox{18mm}{\raggedright\linespread{0.8}\selectfont Lateral fricative} & \X & \X & \X & \X & & & \I ɬ & \I ɮ & & & & & & & & & & & \X & \X & \X & \X\\\hline
 Approximant & & & & \I ʋ & & & & \I ɹ & & & & \I ɻ & & \I j & & \I ɰ & & & & & \X & \X\\\hline
 \parbox{18mm}{\raggedright\linespread{0.8}\selectfont Lateral approximant} & \X & \X & \X & \X & & & & \I l & & & & \I ɭ & & \I ʎ & & \I ʟ & & & \X & \X & \X & \X\\\hline
 \end{tabular}\par}
-{\centering\scriptsize Symbols to the right in a cell are voiced, to the left are voiceless. Shaded areas denote articulations judged impossible.\par}
+{\centering\scriptsize Symbols to the right in a cell are voiced, to the left are voiceless. Shaded areas denote articulations judged impossible.\par
+* Nasal-ingressive voiceless velar trill, the double-dot wide o: not the IPA’s but \emph{Speculative Grammarian}’s.\par}
 \bigskip
 
 \begin{minipage}[t]{0.56\textwidth}

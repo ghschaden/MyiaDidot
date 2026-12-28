@@ -62,6 +62,7 @@ from fontTools.pens.transformPen import TransformPen
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mark_forms  # noqa: E402
 import mark_kerning  # noqa: E402
+import private_letters  # noqa: E402
 from marks_below import RAISE, path_of  # noqa: E402
 
 TALL, TOP, CAP, SMALL, OVER_T = 1400, 1528, 1580, 1156, 57  # b d h: ink from TALL up, Top at TOP; A O: TopCap; small caps: Top at SMALL over 1040; t: Top over its head
@@ -91,9 +92,9 @@ def letters(font):
     marks = {n for n, c in font.lib.get("public.openTypeCategories", {}).items() if c in ("mark", "ligature")}
     for g in font:
         c = code.get(g.name) or code.get(g.name.split(".")[0], "")
-        if g.name in marks or not g.width or not c or unicodedata.category(c) not in ("Lu", "Ll", "Lo", "Lt"):
+        if g.name in marks or not g.width or not c or private_letters.category(c) not in ("Lu", "Ll", "Lo", "Lt"):
             continue
-        yield g, unicodedata.category(c) == "Lu" and ".sc" not in g.name
+        yield g, private_letters.category(c) == "Lu" and ".sc" not in g.name
 
 
 def signs(font):

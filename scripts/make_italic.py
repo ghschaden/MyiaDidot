@@ -57,6 +57,7 @@ import construction_log
 import derive
 import kern_clear
 import kern_twins
+import private_letters
 from composites import ROMAN_NUMERALS, SPECIAL, Builder, place_carons, rebuild_sequences, stack_anchors
 from data_italic import (
     ANCHOR_NUDGE,
@@ -171,7 +172,7 @@ def capital(font, g):
     if u is None:
         base = g.name.split(".")[0]
         u = font[base].unicode if base in font else None
-    return u is not None and unicodedata.category(chr(u)) in ("Lu", "Lt")
+    return u is not None and private_letters.category(chr(u)) in ("Lu", "Lt")
 
 
 def origin(g):

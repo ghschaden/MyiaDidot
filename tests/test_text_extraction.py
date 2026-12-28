@@ -1,6 +1,6 @@
 """Text set in the fonts comes back out of a PDF as typed.
 
-No glyph has a Private Use code point: the old-style figures (onum), the
+No glyph has a Private Use code point but PRIVATE's: the old-style figures (onum), the
 capital accents (components of the accented capitals) and the Greek
 letters with marks Unicode has no character for (ligatures in ccmp) are
 reached by their features alone, so a PDF maps them back to the text they
@@ -12,6 +12,7 @@ test sets a line of each in LuaLaTeX and reads it back with pdftotext.
 
 import shutil
 import subprocess
+import unicodedata
 
 import pytest
 
@@ -22,10 +23,15 @@ TEXT = [
     (r"{\addfontfeatures{Numbers={OldStyle,Monospaced}}2026}", "2026"),
 ]
 
+# The one exception: a letter Unicode does not have, so there is no text it
+# could map back to. The designer's decision, 2026-12-28, until Unicode has it.
+PRIVATE = {"uFDD00": 0xFDD00, "uFDD01": 0xFDD01}  # the double-dot wide o and its capital (draft_double_dot_o.py)
+
 
 def test_no_private_use_code_points(ufo):
-    pua = sorted(f"{g.name} U+{u:04X}" for g in ufo for u in g.unicodes if 0xE000 <= u <= 0xF8FF)
-    assert not pua, f"Private Use code points: {pua}"
+    """in none of the three private areas (planes 0, 15 and 16)"""
+    pua = {g.name: u for g in ufo for u in g.unicodes if unicodedata.category(chr(u)) == "Co"}
+    assert pua == PRIVATE, f"Private Use code points: {pua}"
 
 
 def test_oldstyle_production_names(ufo):

@@ -26,6 +26,22 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-28 The double-dot wide o, small letter, capital and small cap, at private code points
+  - Approved by the designer on proofs/2026-12/double-dot-o-trial-2026-12-28.pdf (B) and
+    proofs/2026-12/double-dot-o-capital-trial-2026-12-28.pdf; an exception, also the designer's, to the
+    rule of no new letters before 1.000. No existing width changes.
+  - New: Speculative Grammarian's sign for the nasal-ingressive voiceless velar trill, a wide o with
+    two dots in it (scripts/draft_double_dot_o.py): the height, weight and hairline of each style's o,
+    O and small-cap o, the ring sheared in the italics, the dots round. Drawn in each style; the sides
+    as white as those letters', kerned and accented as they are.
+  - At U+FDD00 and U+FDD01, private use (plane 15): Unicode has no such letter. If it gives it code
+    points, those are added and these stay. The small cap has none (smcp, c2sc). Unicode's case rules
+    do not reach private characters: scripts/private_letters.py has the pair. The test against private
+    code points now reads all three private areas and names this one exception.
+  - The proofs' IPA chart shows it among the trills, voiceless velar, a cell the IPA shades, with a line
+    that says whose sign it is.
+  - Baselines: two code points added; of the 4,134,317 strings shaped before in each style none changed.
+
 2026-12-28 The caron of ť ľ clear of its stem; the Italic's stops; ɔ after x k
   - Approved by the designer on proofs/2026-12/loose-trial-2026-12-28.pdf (A).
   - The caron of ť and ľ ran into the stem in the Bold and the Bold Italic (seen by the designer) and

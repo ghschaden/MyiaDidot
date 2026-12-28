@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<glyph name="uFDD00.sc" format="2">
+	<advance width="1492"/>
+	<outline>
+		<contour>
+			<point x="76" y="403" type="curve" smooth="yes"/>
+			<point x="76" y="733"/>
+			<point x="466" y="1060"/>
+			<point x="923" y="1060" type="curve" smooth="yes"/>
+			<point x="1302" y="1060"/>
+			<point x="1476" y="843"/>
+			<point x="1476" y="637" type="curve" smooth="yes"/>
+			<point x="1476" y="307"/>
+			<point x="1086" y="-20"/>
+			<point x="629" y="-20" type="curve" smooth="yes"/>
+			<point x="250" y="-20"/>
+			<point x="76" y="197"/>
+		</contour>
+		<contour>
+			<point x="319" y="350" type="curve" smooth="yes"/>
+			<point x="319" y="221"/>
+			<point x="363" y="40"/>
+			<point x="646" y="40" type="curve" smooth="yes"/>
+			<point x="1072" y="40"/>
+			<point x="1233" y="466"/>
+			<point x="1233" y="690" type="curve" smooth="yes"/>
+			<point x="1233" y="819"/>
+			<point x="1189" y="1000"/>
+			<point x="906" y="1000" type="curve" smooth="yes"/>
+			<point x="480" y="1000"/>
+			<point x="319" y="574"/>
+		</contour>
+		<contour>
+			<point x="468" y="520" type="curve" smooth="yes"/>
+			<point x="468" y="597"/>
+			<point x="532" y="644"/>
+			<point x="591" y="644" type="curve" smooth="yes"/>
+			<point x="650" y="644"/>
+			<point x="714" y="597"/>
+			<point x="714" y="520" type="curve" smooth="yes"/>
+			<point x="714" y="443"/>
+			<point x="650" y="396"/>
+			<point x="591" y="396" type="curve" smooth="yes"/>
+			<point x="532" y="396"/>
+			<point x="468" y="443"/>
+		</contour>
+		<contour>
+			<point x="838" y="520" type="curve" smooth="yes"/>
+			<point x="838" y="597"/>
+			<point x="902" y="644"/>
+			<point x="961" y="644" type="curve" smooth="yes"/>
+			<point x="1020" y="644"/>
+			<point x="1084" y="597"/>
+			<point x="1084" y="520" type="curve" smooth="yes"/>
+			<point x="1084" y="443"/>
+			<point x="1020" y="396"/>
+			<point x="961" y="396" type="curve" smooth="yes"/>
+			<point x="902" y="396"/>
+			<point x="838" y="443"/>
+		</contour>
+	</outline>
+	<anchor name="Top" x="917" y="1156"/>
+	<anchor name="Acute" x="913" y="1136"/>
+	<anchor name="Grave" x="913" y="1136"/>
+	<anchor name="Dotaccent" x="923" y="1176"/>
+	<anchor name="TopCap" x="925" y="1186"/>
+	<anchor name="Bottom" x="649" y="0"/>
+	<anchor name="DotBelow" x="643" y="-20"/>
+	<lib>
+		<dict>
+			<key>org.myiadidot.drawn</key>
+			<dict>
+				<key>date</key>
+				<string>2026-12-28</string>
+				<key>source</key>
+				<string>82fee4306934</string>
+				<key>why</key>
+				<string>in the Bold Italic, the double-dot wide o, its capital and small cap, drawn in each style (proofs/2026-12/double-dot-o-trial-2026-12-28.pdf B, double-dot-o-capital-trial-2026-12-28.pdf, the designer)</string>
+			</dict>
+		</dict>
+	</lib>
+</glyph>

@@ -34,6 +34,9 @@ from fontTools.pens.boundsPen import ControlBoundsPen
 from fontTools.pens.transformPen import TransformPen
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import private_letters
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # the small capital i's dieresis, the small letters' narrow one: two of the wide
 # ones side by side (Ukrainian її) ran into each other (the designer, 2026-12-27)
@@ -129,7 +132,7 @@ class Builder:
             stem = glyph.split(".", 1)[0]
             if stem in self.font:
                 u = self.font[stem].unicode
-        return u is not None and unicodedata.category(chr(u)) == "Lu"
+        return u is not None and private_letters.category(chr(u)) == "Lu"
 
     def script(self, glyph):
         u = self.font[glyph].unicode

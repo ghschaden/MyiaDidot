@@ -57,7 +57,6 @@ import collections
 import math
 import statistics
 import sys
-import unicodedata
 from pathlib import Path
 
 import pathops
@@ -69,6 +68,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import light_italic
+import private_letters
 from case_reference import reference_top
 from source_ufo import source_of
 
@@ -220,7 +220,7 @@ def _letter(font, g):
         return "sc"
     if u is None:
         return None
-    cat = unicodedata.category(chr(u))
+    cat = private_letters.category(chr(u))
     return {"Ll": "lc", "Lu": "uc", "Lt": "uc"}.get(cat)
 
 

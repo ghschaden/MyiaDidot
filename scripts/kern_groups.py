@@ -81,6 +81,7 @@ ALIKE = {
     "uni01DD": ("o", None),  # ǝ
     "uni0254": ("o", None),  # ɔ
     "uni0275": ("o", "o"),  # ɵ
+    "uFDD00": ("o", "o"), "uFDD01": ("O", "O"),  # the double-dot wide o and its capital (2026-12-28)
     "uni025E": (None, "o"),  # ɞ
     "Dcroat": ("D", None),  # Đ
     "uni0189": ("D", None),  # Ɖ

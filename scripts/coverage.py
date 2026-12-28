@@ -63,6 +63,7 @@ TARGET = [
     "Myia_LatinYoghWynn",
     "Myia_LatinToneSix",
     "Myia_LatinMiddleWelsh",
+    "Myia_DoubleDotWideO",
 ]
 
 # Sets of our own beside GF's (phase 11, 2026-12-17): Charis SIL's modifier
@@ -132,6 +133,8 @@ OWN_SETS = {
     "Myia_LatinToneSix": "ƄƅƢƣƪƺƾ",
     # middle-Welsh LL and V, Y with loop (2026-12-22)
     "Myia_LatinMiddleWelsh": "ỺỻỼỽỾỿ",
+    # the double-dot wide o, private use until Unicode has it (draft_double_dot_o.py; 2026-12-28)
+    "Myia_DoubleDotWideO": "\U000FDD00\U000FDD01",
     "Myia_LatinExtG": "𝼀𝼁𝼂𝼃𝼄𝼅𝼆𝼇𝼈𝼉𝼊𝼋𝼌𝼍𝼎𝼏𝼐𝼑𝼒𝼓𝼔𝼕𝼖𝼗𝼘𝼙𝼚𝼛𝼜𝼝𝼞",
 }
 
