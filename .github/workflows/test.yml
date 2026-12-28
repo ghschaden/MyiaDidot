@@ -22,13 +22,14 @@ jobs:
           grep -owE "avx512[a-z_]*|avx2|fma" /proc/cpuinfo | sort -u | tr '\n' ' '; echo
           .venv/bin/python -I -c "import numpy; numpy.show_runtime()"
       # strokes made by an earlier run, each under its input, code and
-      # toolchain (scripts/stroke_cache.py); kept only by a run that passed
+      # toolchain (scripts/stroke_cache.py), and under the pins of the arithmetic,
+      # which that key does not hold; kept only by a run that passed
       - uses: actions/cache@v6
         if: github.event_name != 'workflow_dispatch'
         with:
           path: ~/.cache/myiadidot/strokes.sqlite
-          key: strokes-${{ hashFiles('scripts/**/*.py', 'sources/**/*.glif', 'uv.lock') }}
-          restore-keys: strokes-
+          key: strokes-${{ hashFiles('scripts/arithmetic.py') }}-${{ hashFiles('scripts/**/*.py', 'sources/**/*.glif', 'uv.lock') }}
+          restore-keys: strokes-${{ hashFiles('scripts/arithmetic.py') }}-
       - id: reproduce
         run: make reproduce
         env:
