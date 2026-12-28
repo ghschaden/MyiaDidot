@@ -283,7 +283,7 @@
 "emdash.case": 2122,
 "endash": 1082,
 "endash.case": 1082,
-"eng": 1045,
+"eng": 1075,
 "eng.sc": 1101,
 "eogonek": 959,
 "eogonek.sc": 1057,
@@ -1336,7 +1336,7 @@
 "alpha": "alpha alphatonos uni1F00 uni1F01 uni1F02 uni1F03 uni1F04 uni1F05 uni1F06 uni1F07 uni1F70 uni1F80 uni1F81 uni1F82 uni1F83 uni1F84 uni1F85 uni1F86 uni1F87 uni1FB0 uni1FB1 uni1FB2 uni1FB3 uni1FB4 uni1FB6 uni1FB7",
 "alpha.sc": "alpha.sc",
 "aogonek": "aogonek",
-"b": "b f_b f_f_b uni0254 uni0259 uni0432.loclBGR",
+"b": "b f_b f_f_b",
 "b.sc": "b.sc uni0253.sc",
 "beta.sc": "beta.sc",
 "braceleft": "braceleft",
@@ -1462,6 +1462,7 @@
 "uni01B3": "uni01B3",
 "uni01B4.sc": "uni01B4.sc",
 "uni01D0.sc": "uni01D0.sc",
+"uni0254": "uni0254 uni0259 uni0432.loclBGR",
 "uni0256": "uni0256",
 "uni0257": "uni0257",
 "uni0259.sc": "uni0259.sc",
@@ -2850,6 +2851,7 @@
 },
 "b": {
 "uni01B4": -32,
+"uni0254": 42,
 "uni0263": -44,
 "x": -56,
 "y": -32,
@@ -3138,8 +3140,8 @@
 "four.sc": 11
 },
 "eng": {
-"j": 20,
-"uni0272": 52
+"uni0254": 28,
+"uni0272": 22
 },
 "eng.sc": {
 "a.sc": -36,
@@ -3608,6 +3610,7 @@
 "p": {
 "quotedblright": -47,
 "uni01B4": -32,
+"uni0254": 42,
 "uni0263": -44,
 "x": -56,
 "y": -32,
@@ -3819,7 +3822,8 @@
 "comma": -104,
 "h": -30,
 "hyphen": -22,
-"quotedblright": -74
+"quotedblright": -74,
+"uni0254": 42
 },
 "r.sc": {
 "c.sc": -41,
@@ -4093,6 +4097,13 @@
 "uni01D0.sc": {
 "braceright": 28,
 "bracketright": 26
+},
+"uni0254": {
+"uni01B4": -32,
+"uni0263": -44,
+"x": -56,
+"y": -32,
+"yacute": -32
 },
 "uni0256": {
 "beta": 6,
@@ -4463,6 +4474,7 @@
 },
 "uni0440": {
 "quotedblright": -47,
+"uni0254": 42,
 "uni0434": -68,
 "uni043B": -26,
 "uni0445": -56

@@ -1397,6 +1397,8 @@ ITALIC_CAPITAL_ROUNDS = {"O": (41, 41), "Q": (41, 41), "C": (41, 23), "G": (41, 
 ITALIC_BOLD_NARROWER = {"G": 0.96, "C": 0.95, "S": 0.97, "O": 0.96, "Q": 0.958, "uni04E8": 0.965, "uni0298": 0.965, "Oslash": 0.965}
 # the Bold Italic's own (from the Italic)
 ITALIC_SIDEBEARINGS = {
+    # ħ stood 22 nearer the letter before than h, for its bar: set as h (A, the designer, 2026-12-28, audit-trial-2026-12-28.pdf)
+    "hbar": (22, 0),
                        # tight before every small cap (2026-12-26, sc_sides.py; smallcaps.SMALLCAP_PAIRS)
                        "b.sc": (0, 45),  # (c.sc is drawn: its 42 are in its width)
                        # 𝼚 rebuilt (2026-12-20): its hook's right bearing 145 u
@@ -1948,6 +1950,9 @@ BOLD_ITALIC_LOWER_SIDES = {
 # (common_kerning.py; the designer, 2026-12-26,
 # proofs/2026-12/common-pairs-trial-2026-12-26.pdf).
 BOLD_ITALIC_COMMON_PAIRS = {
+    # ħ kerned as h; the hyphen before a tall letter, nearer to it than to the letter before (A, the designer, 2026-12-28, audit-trial-2026-12-28.pdf)
+    "għ": 30, "dħ": 35, "lħ": 20, "uħ": 24, "’ħ": -44, "“ħ": 80,
+    "-b": 50, "-f": 50, "-h": 50, "-k": 50, "-l": 50, "-t": 50, "-ħ": 50, "-ł": 50,
     # ď as near a round or low letter as ľ stands (2026-12-28, the designer: A of leftovers-trial-2026-12-28.pdf);
     # ď before u n m stands no wider than ľ and keeps its place
     "ďa": -105, "ďc": -105, "ďg": -105, "ďq": -105, "ďs": -105,

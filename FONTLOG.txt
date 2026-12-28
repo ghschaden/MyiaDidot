@@ -26,6 +26,17 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-28 ħ in the Bold Italic, ŋ and ɔ in the Regular, the italics' hyphen before tall letters
+  - Approved by the designer on proofs/2026-12/audit-trial-2026-12-28.pdf (A, about the references'
+    nearest edge). Found by corpus_audit.py in the pairs of 35 languages, then read in words.
+  - The Bold Italic's ħ set and kerned as h (it stood 22 units nearer the letter before, without h's
+    kerns after g d l u: għandu).
+  - The Regular's ŋ 30 units wider on the right (ŋutɔ); ɔ 42 units further from p b r, 28 from ŋ.
+    The Bold's ŋ (BOLD_SIDEBEARINGS) and the phonetic letters built on ŋ keep their width.
+  - The Italic's æ 35 units further from n m h (næste).
+  - The hyphen before b f h ħ k l ł t 65 units further in the Italic, 50 in the Bold Italic: it stood
+    nearer the letter after it than the one before (il-ktieb, e-book).
+
 2026-12-28 The italics' ҷ on the whole ч; ď in the Bold Italic; ŉ in small caps; two measuring scripts
   - Approved by the designer on proofs/2026-12/leftovers-trial-2026-12-28.pdf.
   - ҷ in the italics read as у (тоҷик as тоуик): its tail replaced the foot of ч. ч is whole now, a small

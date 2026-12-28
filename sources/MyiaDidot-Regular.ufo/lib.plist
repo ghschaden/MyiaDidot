@@ -364,6 +364,8 @@
 			<string>none</string>
 			<key>alphatonos quoteright</key>
 			<string>none</string>
+			<key>b uni0254</key>
+			<string>none</string>
 			<key>bracketleft Deltagreek</key>
 			<string>none</string>
 			<key>bracketleft Omega</key>
@@ -762,6 +764,8 @@
 			<string>none</string>
 			<key>emacron quoteright</key>
 			<string>none</string>
+			<key>eng uni0254</key>
+			<string>none</string>
 			<key>eogonek public.kern2.quoteright</key>
 			<string>none</string>
 			<key>eogonek quotedblright</key>
@@ -803,6 +807,10 @@
 			<key>etatonos quotedblright</key>
 			<string>none</string>
 			<key>etatonos quoteright</key>
+			<string>none</string>
+			<key>f_b uni0254</key>
+			<string>none</string>
+			<key>f_f_b uni0254</key>
 			<string>none</string>
 			<key>five four</key>
 			<string>none</string>
@@ -1220,6 +1228,10 @@
 			<string>none</string>
 			<key>lambda bracketright</key>
 			<string>none</string>
+			<key>longs_b uni0254</key>
+			<string>none</string>
+			<key>longs_longs_b uni0254</key>
+			<string>none</string>
 			<key>lslash p</key>
 			<string>none</string>
 			<key>lslash public.kern2.i</key>
@@ -1329,6 +1341,8 @@
 			<key>p quotedblright</key>
 			<string>none</string>
 			<key>p quoteright</key>
+			<string>none</string>
+			<key>p uni0254</key>
 			<string>none</string>
 			<key>parenleft Deltagreek</key>
 			<string>none</string>
@@ -2248,6 +2262,14 @@
 			<string>none</string>
 			<key>quotesinglbase uni1FE5</key>
 			<string>none</string>
+			<key>r uni0254</key>
+			<string>none</string>
+			<key>racute uni0254</key>
+			<string>none</string>
+			<key>rcaron uni0254</key>
+			<string>none</string>
+			<key>rcommaaccent uni0254</key>
+			<string>none</string>
 			<key>rho bracketright</key>
 			<string>none</string>
 			<key>rho quotedblright</key>
@@ -2644,6 +2666,10 @@
 			<string>none</string>
 			<key>uni020F quoteright</key>
 			<string>none</string>
+			<key>uni0211 uni0254</key>
+			<string>none</string>
+			<key>uni0213 uni0254</key>
+			<string>none</string>
 			<key>uni021A guillemotright</key>
 			<string>none</string>
 			<key>uni021A guilsinglright</key>
@@ -2749,6 +2775,8 @@
 			<key>uni0231 quotedblright</key>
 			<string>none</string>
 			<key>uni0231 quoteright</key>
+			<string>none</string>
+			<key>uni0238 uni0254</key>
 			<string>none</string>
 			<key>uni0243 guillemotright</key>
 			<string>none</string>
@@ -2918,6 +2946,8 @@
 			<string>none</string>
 			<key>uni0440 quoteright</key>
 			<string>none</string>
+			<key>uni0440 uni0254</key>
+			<string>none</string>
 			<key>uni0441 public.kern2.quoteright</key>
 			<string>none</string>
 			<key>uni0441 quotedblright</key>
@@ -2994,13 +3024,19 @@
 			<string>none</string>
 			<key>uni1E02 guilsinglright</key>
 			<string>none</string>
+			<key>uni1E03 uni0254</key>
+			<string>none</string>
 			<key>uni1E04 guillemotright</key>
 			<string>none</string>
 			<key>uni1E04 guilsinglright</key>
 			<string>none</string>
+			<key>uni1E05 uni0254</key>
+			<string>none</string>
 			<key>uni1E06 guillemotright</key>
 			<string>none</string>
 			<key>uni1E06 guilsinglright</key>
+			<string>none</string>
+			<key>uni1E07 uni0254</key>
 			<string>none</string>
 			<key>uni1E09 public.kern2.quoteright</key>
 			<string>none</string>
@@ -3232,6 +3268,8 @@
 			<string>none</string>
 			<key>uni1E55 quoteright</key>
 			<string>none</string>
+			<key>uni1E55 uni0254</key>
+			<string>none</string>
 			<key>uni1E56 quotedblright</key>
 			<string>none</string>
 			<key>uni1E56 quoteright</key>
@@ -3239,6 +3277,16 @@
 			<key>uni1E57 quotedblright</key>
 			<string>none</string>
 			<key>uni1E57 quoteright</key>
+			<string>none</string>
+			<key>uni1E57 uni0254</key>
+			<string>none</string>
+			<key>uni1E59 uni0254</key>
+			<string>none</string>
+			<key>uni1E5B uni0254</key>
+			<string>none</string>
+			<key>uni1E5D uni0254</key>
+			<string>none</string>
+			<key>uni1E5F uni0254</key>
 			<string>none</string>
 			<key>uni1E6A guillemotright</key>
 			<string>none</string>
@@ -5486,15 +5534,7 @@
 			<string>added</string>
 			<key>dcaron twosuperior</key>
 			<string>added</string>
-			<key>eng j</key>
-			<string>added</string>
-			<key>eng uni025F</key>
-			<string>added</string>
 			<key>eng uni0272</key>
-			<string>added</string>
-			<key>eng uni0283</key>
-			<string>added</string>
-			<key>eng uni0284</key>
 			<string>added</string>
 			<key>eng uni029D</key>
 			<string>added</string>

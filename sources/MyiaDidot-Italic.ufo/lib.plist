@@ -1250,6 +1250,18 @@
 			<string>none</string>
 			<key>guilsinglleft gamma</key>
 			<string>none</string>
+			<key>h ae</key>
+			<string>none</string>
+			<key>h aeacute</key>
+			<string>none</string>
+			<key>h uni01E3</key>
+			<string>none</string>
+			<key>hcircumflex ae</key>
+			<string>none</string>
+			<key>hcircumflex aeacute</key>
+			<string>none</string>
+			<key>hcircumflex uni01E3</key>
+			<string>none</string>
 			<key>kappa guillemotright</key>
 			<string>none</string>
 			<key>kappa guilsinglright</key>
@@ -1348,6 +1360,16 @@
 			<string>none</string>
 			<key>lcommaaccent uni1E69</key>
 			<string>none</string>
+			<key>m ae</key>
+			<string>none</string>
+			<key>m aeacute</key>
+			<string>none</string>
+			<key>m uni01E3</key>
+			<string>none</string>
+			<key>n ae</key>
+			<string>none</string>
+			<key>n aeacute</key>
+			<string>none</string>
 			<key>n f</key>
 			<string>none</string>
 			<key>n public.kern2.c</key>
@@ -1359,6 +1381,8 @@
 			<key>n tcaron</key>
 			<string>none</string>
 			<key>n tcommaaccent</key>
+			<string>none</string>
+			<key>n uni01E3</key>
 			<string>none</string>
 			<key>n uni021B</key>
 			<string>none</string>
@@ -1374,6 +1398,10 @@
 			<string>none</string>
 			<key>n uni1E97</key>
 			<string>none</string>
+			<key>nacute ae</key>
+			<string>none</string>
+			<key>nacute aeacute</key>
+			<string>none</string>
 			<key>nacute f</key>
 			<string>none</string>
 			<key>nacute public.kern2.c</key>
@@ -1387,6 +1415,8 @@
 			<key>nacute tcaron</key>
 			<string>none</string>
 			<key>nacute tcommaaccent</key>
+			<string>none</string>
+			<key>nacute uni01E3</key>
 			<string>none</string>
 			<key>nacute uni021B</key>
 			<string>none</string>
@@ -1402,6 +1432,10 @@
 			<string>none</string>
 			<key>nacute uni1E97</key>
 			<string>none</string>
+			<key>ncaron ae</key>
+			<string>none</string>
+			<key>ncaron aeacute</key>
+			<string>none</string>
 			<key>ncaron f</key>
 			<string>none</string>
 			<key>ncaron public.kern2.c</key>
@@ -1415,6 +1449,8 @@
 			<key>ncaron tcaron</key>
 			<string>none</string>
 			<key>ncaron tcommaaccent</key>
+			<string>none</string>
+			<key>ncaron uni01E3</key>
 			<string>none</string>
 			<key>ncaron uni021B</key>
 			<string>none</string>
@@ -1430,6 +1466,10 @@
 			<string>none</string>
 			<key>ncaron uni1E97</key>
 			<string>none</string>
+			<key>ncommaaccent ae</key>
+			<string>none</string>
+			<key>ncommaaccent aeacute</key>
+			<string>none</string>
 			<key>ncommaaccent f</key>
 			<string>none</string>
 			<key>ncommaaccent public.kern2.c</key>
@@ -1443,6 +1483,8 @@
 			<key>ncommaaccent tcaron</key>
 			<string>none</string>
 			<key>ncommaaccent tcommaaccent</key>
+			<string>none</string>
+			<key>ncommaaccent uni01E3</key>
 			<string>none</string>
 			<key>ncommaaccent uni021B</key>
 			<string>none</string>
@@ -1460,6 +1502,10 @@
 			<string>none</string>
 			<key>nine four</key>
 			<string>none</string>
+			<key>ntilde ae</key>
+			<string>none</string>
+			<key>ntilde aeacute</key>
+			<string>none</string>
 			<key>ntilde f</key>
 			<string>none</string>
 			<key>ntilde public.kern2.c</key>
@@ -1473,6 +1519,8 @@
 			<key>ntilde tcaron</key>
 			<string>none</string>
 			<key>ntilde tcommaaccent</key>
+			<string>none</string>
+			<key>ntilde uni01E3</key>
 			<string>none</string>
 			<key>ntilde uni021B</key>
 			<string>none</string>
@@ -2422,6 +2470,20 @@
 			<string>none</string>
 			<key>public.kern1.b uni1E43</key>
 			<string>none</string>
+			<key>public.kern1.hyphen b</key>
+			<string>none</string>
+			<key>public.kern1.hyphen f</key>
+			<string>none</string>
+			<key>public.kern1.hyphen h</key>
+			<string>none</string>
+			<key>public.kern1.hyphen hbar</key>
+			<string>none</string>
+			<key>public.kern1.hyphen hcircumflex</key>
+			<string>none</string>
+			<key>public.kern1.hyphen k</key>
+			<string>none</string>
+			<key>public.kern1.hyphen kcommaaccent</key>
+			<string>none</string>
 			<key>public.kern1.hyphen l</key>
 			<string>none</string>
 			<key>public.kern1.hyphen lacute</key>
@@ -2430,9 +2492,47 @@
 			<string>none</string>
 			<key>public.kern1.hyphen lcommaaccent</key>
 			<string>none</string>
+			<key>public.kern1.hyphen lslash</key>
+			<string>none</string>
 			<key>public.kern1.hyphen public.kern2.J</key>
 			<integer>-62</integer>
 			<key>public.kern1.hyphen public.kern2.g</key>
+			<string>none</string>
+			<key>public.kern1.hyphen t</key>
+			<string>none</string>
+			<key>public.kern1.hyphen tcaron</key>
+			<string>none</string>
+			<key>public.kern1.hyphen tcommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni01E9</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni021B</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni021F</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E03</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E05</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E07</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E1F</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E23</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E25</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E27</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E29</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E2B</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E31</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E33</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E35</key>
 			<string>none</string>
 			<key>public.kern1.hyphen uni1E37</key>
 			<string>none</string>
@@ -2441,6 +2541,18 @@
 			<key>public.kern1.hyphen uni1E3B</key>
 			<string>none</string>
 			<key>public.kern1.hyphen uni1E3D</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E6B</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E6D</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E6F</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E71</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E96</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E97</key>
 			<string>none</string>
 			<key>public.kern1.quoteleft b</key>
 			<string>none</string>
@@ -3674,6 +3786,10 @@
 			<string>none</string>
 			<key>uni01F5 public.kern2.y</key>
 			<string>none</string>
+			<key>uni01F9 ae</key>
+			<string>none</string>
+			<key>uni01F9 aeacute</key>
+			<string>none</string>
 			<key>uni01F9 f</key>
 			<string>none</string>
 			<key>uni01F9 public.kern2.c</key>
@@ -3687,6 +3803,8 @@
 			<key>uni01F9 tcaron</key>
 			<string>none</string>
 			<key>uni01F9 tcommaaccent</key>
+			<string>none</string>
+			<key>uni01F9 uni01E3</key>
 			<string>none</string>
 			<key>uni01F9 uni021B</key>
 			<string>none</string>
@@ -3895,6 +4013,12 @@
 			<key>uni021E quotedblright</key>
 			<string>none</string>
 			<key>uni021E quoteright</key>
+			<string>none</string>
+			<key>uni021F ae</key>
+			<string>none</string>
+			<key>uni021F aeacute</key>
+			<string>none</string>
+			<key>uni021F uni01E3</key>
 			<string>none</string>
 			<key>uni0228 D</key>
 			<string>none</string>
@@ -4312,21 +4436,51 @@
 			<string>none</string>
 			<key>uni1E22 quoteright</key>
 			<string>none</string>
+			<key>uni1E23 ae</key>
+			<string>none</string>
+			<key>uni1E23 aeacute</key>
+			<string>none</string>
+			<key>uni1E23 uni01E3</key>
+			<string>none</string>
 			<key>uni1E24 quotedblright</key>
 			<string>none</string>
 			<key>uni1E24 quoteright</key>
+			<string>none</string>
+			<key>uni1E25 ae</key>
+			<string>none</string>
+			<key>uni1E25 aeacute</key>
+			<string>none</string>
+			<key>uni1E25 uni01E3</key>
 			<string>none</string>
 			<key>uni1E26 quotedblright</key>
 			<string>none</string>
 			<key>uni1E26 quoteright</key>
 			<string>none</string>
+			<key>uni1E27 ae</key>
+			<string>none</string>
+			<key>uni1E27 aeacute</key>
+			<string>none</string>
+			<key>uni1E27 uni01E3</key>
+			<string>none</string>
 			<key>uni1E28 quotedblright</key>
 			<string>none</string>
 			<key>uni1E28 quoteright</key>
 			<string>none</string>
+			<key>uni1E29 ae</key>
+			<string>none</string>
+			<key>uni1E29 aeacute</key>
+			<string>none</string>
+			<key>uni1E29 uni01E3</key>
+			<string>none</string>
 			<key>uni1E2A quotedblright</key>
 			<string>none</string>
 			<key>uni1E2A quoteright</key>
+			<string>none</string>
+			<key>uni1E2B ae</key>
+			<string>none</string>
+			<key>uni1E2B aeacute</key>
+			<string>none</string>
+			<key>uni1E2B uni01E3</key>
 			<string>none</string>
 			<key>uni1E2C Z</key>
 			<string>none</string>
@@ -4468,6 +4622,28 @@
 			<string>none</string>
 			<key>uni1E3D uni1E69</key>
 			<string>none</string>
+			<key>uni1E3F ae</key>
+			<string>none</string>
+			<key>uni1E3F aeacute</key>
+			<string>none</string>
+			<key>uni1E3F uni01E3</key>
+			<string>none</string>
+			<key>uni1E41 ae</key>
+			<string>none</string>
+			<key>uni1E41 aeacute</key>
+			<string>none</string>
+			<key>uni1E41 uni01E3</key>
+			<string>none</string>
+			<key>uni1E43 ae</key>
+			<string>none</string>
+			<key>uni1E43 aeacute</key>
+			<string>none</string>
+			<key>uni1E43 uni01E3</key>
+			<string>none</string>
+			<key>uni1E45 ae</key>
+			<string>none</string>
+			<key>uni1E45 aeacute</key>
+			<string>none</string>
 			<key>uni1E45 f</key>
 			<string>none</string>
 			<key>uni1E45 public.kern2.c</key>
@@ -4481,6 +4657,8 @@
 			<key>uni1E45 tcaron</key>
 			<string>none</string>
 			<key>uni1E45 tcommaaccent</key>
+			<string>none</string>
+			<key>uni1E45 uni01E3</key>
 			<string>none</string>
 			<key>uni1E45 uni021B</key>
 			<string>none</string>
@@ -4496,6 +4674,10 @@
 			<string>none</string>
 			<key>uni1E45 uni1E97</key>
 			<string>none</string>
+			<key>uni1E47 ae</key>
+			<string>none</string>
+			<key>uni1E47 aeacute</key>
+			<string>none</string>
 			<key>uni1E47 f</key>
 			<string>none</string>
 			<key>uni1E47 public.kern2.c</key>
@@ -4509,6 +4691,8 @@
 			<key>uni1E47 tcaron</key>
 			<string>none</string>
 			<key>uni1E47 tcommaaccent</key>
+			<string>none</string>
+			<key>uni1E47 uni01E3</key>
 			<string>none</string>
 			<key>uni1E47 uni021B</key>
 			<string>none</string>
@@ -4524,6 +4708,10 @@
 			<string>none</string>
 			<key>uni1E47 uni1E97</key>
 			<string>none</string>
+			<key>uni1E49 ae</key>
+			<string>none</string>
+			<key>uni1E49 aeacute</key>
+			<string>none</string>
 			<key>uni1E49 f</key>
 			<string>none</string>
 			<key>uni1E49 public.kern2.c</key>
@@ -4537,6 +4725,8 @@
 			<key>uni1E49 tcaron</key>
 			<string>none</string>
 			<key>uni1E49 tcommaaccent</key>
+			<string>none</string>
+			<key>uni1E49 uni01E3</key>
 			<string>none</string>
 			<key>uni1E49 uni021B</key>
 			<string>none</string>
@@ -4552,6 +4742,10 @@
 			<string>none</string>
 			<key>uni1E49 uni1E97</key>
 			<string>none</string>
+			<key>uni1E4B ae</key>
+			<string>none</string>
+			<key>uni1E4B aeacute</key>
+			<string>none</string>
 			<key>uni1E4B f</key>
 			<string>none</string>
 			<key>uni1E4B public.kern2.c</key>
@@ -4565,6 +4759,8 @@
 			<key>uni1E4B tcaron</key>
 			<string>none</string>
 			<key>uni1E4B tcommaaccent</key>
+			<string>none</string>
+			<key>uni1E4B uni01E3</key>
 			<string>none</string>
 			<key>uni1E4B uni021B</key>
 			<string>none</string>
@@ -4867,6 +5063,12 @@
 			<key>uni1E94 public.kern2.hyphen</key>
 			<integer>-94</integer>
 			<key>uni1E94 public.kern2.j</key>
+			<string>none</string>
+			<key>uni1E96 ae</key>
+			<string>none</string>
+			<key>uni1E96 aeacute</key>
+			<string>none</string>
+			<key>uni1E96 uni01E3</key>
 			<string>none</string>
 			<key>uni1E97 f</key>
 			<string>none</string>

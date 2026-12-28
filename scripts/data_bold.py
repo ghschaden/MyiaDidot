@@ -734,7 +734,9 @@ BOLD_FIGURE_CUT = 28
 # straight letters than in bold text faces; г and є tight on the right, т on
 # the left (measured, scripts/quality/pairs.py and colour.py); ж, emboldened
 # into its neighbours, tight on both sides (greek_pairs.py --script cyrillic)
-BOLD_SIDEBEARINGS = {"u1DF0C": (90, 0),  # 𝼌: room for its round loop (2026-12-22)
+BOLD_SIDEBEARINGS = {"eng": (0, -31), "u1DF07": (-31, 0), "u1DF14": (0, -31),  # ŋ 𝼇 𝼔: the Regular's
+                     # 30 more on ŋ's right (2026-12-28) are not for the Bold
+                     "u1DF0C": (90, 0),  # 𝼌: room for its round loop (2026-12-22)
                      "uni2C77": (-28, -26),  # ⱷ: as near its neighbours as o, not on φ's wide sides (2026-12-22)
                      "t": (0, -40), "uni0433": (0, 34), "uni0442": (26, 0),  # t; г т
                      "uni0436": (40, 40), "uni0436.loclBGR": (40, 40), "uni0497": (40, 40),  # ж, Bulgarian ж, җ

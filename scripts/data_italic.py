@@ -1918,6 +1918,8 @@ ITALIC_LOWER_SIDES = {
 # (common_kerning.py; the designer, 2026-12-26,
 # proofs/2026-12/common-pairs-trial-2026-12-26.pdf).
 ITALIC_COMMON_PAIRS = {
+    # æ after n m h, and the hyphen before a tall letter, nearer to it than to the letter before (A, the designer, 2026-12-28, audit-trial-2026-12-28.pdf); -l below
+    "næ=": 35, "mæ=": 35, "hæ=": 35, "-b": 65, "-f": 65, "-h": 65, "-k": 65, "-t": 65, "-ħ": 65, "-ł": 65,
     "ḟi": -32,  # 45 units from the dot, in place of f's -60 (proofs/2026-12/dotted-f-trial-2026-12-26.pdf)
     "yg": 0,  # the Regular's, held at 0: the accented ǧ keeps clear of ỵ (kern_clear's guard)
     "BK": 33, "BR": 31, "By": 43, "CC": 73, "CI": 24, "CO": 59, "CR": 40, "Cy": 90, "DT": 74,
@@ -1932,7 +1934,7 @@ ITALIC_COMMON_PAIRS = {
     # (common-pairs-trial-2-2026-12-26.pdf); Ľ its own glyph alone
     "gj": -60, "Zj": -46, "Ej": -36, "tj": -32, "aj": -25, "ti": -23, "ĽT": 90,
     # letters beside signs, 2026-12-26 (sign-pairs-trial-2026-12-26.pdf)
-    "-J": 68, "Z-": 52, "-g": 45, "g,": -23, "-l": 21, "’A": -79, "Ľ’": 238,
+    "-J": 68, "Z-": 52, "-g": 45, "g,": -23, "-l": 86, "’A": -79, "Ľ’": 238,
     # all but touching (scripts/quality/nearest.py), quotes, accents, African letters, 2026-12-26
     # (near-touches-, quotes-accents-, opening-quotes- and opening-quotes-bold-italic-trial-2026-12-26.pdf)
     "fɔ": -60, "o»": 28, "o›": 28, "rɔ": -34, "Ƒo": -44,

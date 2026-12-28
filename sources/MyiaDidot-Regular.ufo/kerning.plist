@@ -905,6 +905,11 @@
 			<key>yacute</key>
 			<integer>-49</integer>
 		</dict>
+		<key>b</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
 		<key>braceleft</key>
 		<dict>
 			<key>florin</key>
@@ -1745,18 +1750,12 @@
 		</dict>
 		<key>eng</key>
 		<dict>
-			<key>j</key>
-			<integer>20</integer>
-			<key>uni025F</key>
-			<integer>20</integer>
+			<key>uni0254</key>
+			<integer>28</integer>
 			<key>uni0272</key>
-			<integer>52</integer>
-			<key>uni0283</key>
-			<integer>10</integer>
-			<key>uni0284</key>
-			<integer>20</integer>
+			<integer>22</integer>
 			<key>uni029D</key>
-			<integer>34</integer>
+			<integer>4</integer>
 		</dict>
 		<key>eng.sc</key>
 		<dict>
@@ -1947,6 +1946,16 @@
 			<key>uni0209</key>
 			<integer>148</integer>
 			<key>uni1E97</key>
+			<integer>42</integer>
+		</dict>
+		<key>f_b</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
+		<key>f_f_b</key>
+		<dict>
+			<key>uni0254</key>
 			<integer>42</integer>
 		</dict>
 		<key>ff</key>
@@ -2919,6 +2928,11 @@
 			<key>zerosuperior</key>
 			<integer>112</integer>
 		</dict>
+		<key>longs_b</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
 		<key>longs_longs</key>
 		<dict>
 			<key>asterisk</key>
@@ -3001,6 +3015,11 @@
 			<integer>25</integer>
 			<key>zerosuperior</key>
 			<integer>128</integer>
+		</dict>
+		<key>longs_longs_b</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
 		</dict>
 		<key>lslash</key>
 		<dict>
@@ -3269,6 +3288,8 @@
 			<integer>-47</integer>
 			<key>quoteright</key>
 			<integer>-47</integer>
+			<key>uni0254</key>
+			<integer>42</integer>
 		</dict>
 		<key>parenleft</key>
 		<dict>
@@ -7537,6 +7558,26 @@
 			<key>uni1FE5</key>
 			<integer>-23</integer>
 		</dict>
+		<key>r</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
+		<key>racute</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
+		<key>rcaron</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
+		<key>rcommaaccent</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
 		<key>rho</key>
 		<dict>
 			<key>bracketright</key>
@@ -8941,6 +8982,16 @@
 			<key>quoteright</key>
 			<integer>-55</integer>
 		</dict>
+		<key>uni0211</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
+		<key>uni0213</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
 		<key>uni0215.sc</key>
 		<dict>
 			<key>uni0253.sc</key>
@@ -9140,6 +9191,11 @@
 			<integer>22</integer>
 			<key>zerosuperior</key>
 			<integer>18</integer>
+		</dict>
+		<key>uni0238</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
 		</dict>
 		<key>uni023B</key>
 		<dict>
@@ -10673,6 +10729,8 @@
 			<integer>-47</integer>
 			<key>quoteright</key>
 			<integer>-47</integer>
+			<key>uni0254</key>
+			<integer>42</integer>
 		</dict>
 		<key>uni0441</key>
 		<dict>
@@ -11176,6 +11234,11 @@
 			<key>guilsinglright</key>
 			<integer>38</integer>
 		</dict>
+		<key>uni1E03</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
 		<key>uni1E04</key>
 		<dict>
 			<key>guillemotright</key>
@@ -11183,12 +11246,22 @@
 			<key>guilsinglright</key>
 			<integer>38</integer>
 		</dict>
+		<key>uni1E05</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
 		<key>uni1E06</key>
 		<dict>
 			<key>guillemotright</key>
 			<integer>38</integer>
 			<key>guilsinglright</key>
 			<integer>38</integer>
+		</dict>
+		<key>uni1E07</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
 		</dict>
 		<key>uni1E09</key>
 		<dict>
@@ -11744,6 +11817,8 @@
 			<integer>-47</integer>
 			<key>quoteright</key>
 			<integer>-47</integer>
+			<key>uni0254</key>
+			<integer>42</integer>
 		</dict>
 		<key>uni1E56</key>
 		<dict>
@@ -11758,6 +11833,28 @@
 			<integer>-47</integer>
 			<key>quoteright</key>
 			<integer>-47</integer>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
+		<key>uni1E59</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
+		<key>uni1E5B</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
+		<key>uni1E5D</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
+		</dict>
+		<key>uni1E5F</key>
+		<dict>
+			<key>uni0254</key>
+			<integer>42</integer>
 		</dict>
 		<key>uni1E6A</key>
 		<dict>

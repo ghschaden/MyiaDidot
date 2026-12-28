@@ -1134,6 +1134,8 @@
 			<string>none</string>
 			<key>d h</key>
 			<string>none</string>
+			<key>d hbar</key>
+			<string>none</string>
 			<key>d hcircumflex</key>
 			<string>none</string>
 			<key>d uni021F</key>
@@ -1155,6 +1157,8 @@
 			<key>dcaron f</key>
 			<string>none</string>
 			<key>dcaron h</key>
+			<string>none</string>
+			<key>dcaron hbar</key>
 			<string>none</string>
 			<key>dcaron hcircumflex</key>
 			<string>none</string>
@@ -1374,6 +1378,8 @@
 			<string>none</string>
 			<key>g f</key>
 			<string>none</string>
+			<key>g hbar</key>
+			<string>none</string>
 			<key>g hcircumflex</key>
 			<string>none</string>
 			<key>g parenright</key>
@@ -1468,6 +1474,8 @@
 			<string>none</string>
 			<key>gbreve h</key>
 			<string>none</string>
+			<key>gbreve hbar</key>
+			<string>none</string>
 			<key>gbreve hcircumflex</key>
 			<string>none</string>
 			<key>gbreve parenright</key>
@@ -1557,6 +1565,8 @@
 			<key>gcircumflex f</key>
 			<string>none</string>
 			<key>gcircumflex h</key>
+			<string>none</string>
+			<key>gcircumflex hbar</key>
 			<string>none</string>
 			<key>gcircumflex hcircumflex</key>
 			<string>none</string>
@@ -1648,6 +1658,8 @@
 			<string>none</string>
 			<key>gcommaaccent h</key>
 			<string>none</string>
+			<key>gcommaaccent hbar</key>
+			<string>none</string>
 			<key>gcommaaccent hcircumflex</key>
 			<string>none</string>
 			<key>gcommaaccent parenright</key>
@@ -1737,6 +1749,8 @@
 			<key>gdotaccent f</key>
 			<string>none</string>
 			<key>gdotaccent h</key>
+			<string>none</string>
+			<key>gdotaccent hbar</key>
 			<string>none</string>
 			<key>gdotaccent hcircumflex</key>
 			<string>none</string>
@@ -2430,6 +2444,8 @@
 			<string>none</string>
 			<key>l h</key>
 			<string>none</string>
+			<key>l hbar</key>
+			<string>none</string>
 			<key>l hcircumflex</key>
 			<string>none</string>
 			<key>l sacute</key>
@@ -2467,6 +2483,8 @@
 			<key>l uni1E96</key>
 			<string>none</string>
 			<key>lacute h</key>
+			<string>none</string>
+			<key>lacute hbar</key>
 			<string>none</string>
 			<key>lacute hcircumflex</key>
 			<string>none</string>
@@ -2508,6 +2526,8 @@
 			<string>none</string>
 			<key>lcaron h</key>
 			<string>none</string>
+			<key>lcaron hbar</key>
+			<string>none</string>
 			<key>lcaron hcircumflex</key>
 			<string>none</string>
 			<key>lcaron s</key>
@@ -2547,6 +2567,8 @@
 			<key>lcaron uni1E96</key>
 			<string>none</string>
 			<key>lcommaaccent h</key>
+			<string>none</string>
+			<key>lcommaaccent hbar</key>
 			<string>none</string>
 			<key>lcommaaccent hcircumflex</key>
 			<string>none</string>
@@ -3300,11 +3322,93 @@
 			<string>none</string>
 			<key>public.kern1.b uni1ECB</key>
 			<string>none</string>
+			<key>public.kern1.hyphen b</key>
+			<string>none</string>
+			<key>public.kern1.hyphen f</key>
+			<string>none</string>
+			<key>public.kern1.hyphen h</key>
+			<string>none</string>
+			<key>public.kern1.hyphen hbar</key>
+			<string>none</string>
+			<key>public.kern1.hyphen hcircumflex</key>
+			<string>none</string>
+			<key>public.kern1.hyphen k</key>
+			<string>none</string>
+			<key>public.kern1.hyphen kcommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.hyphen l</key>
+			<string>none</string>
+			<key>public.kern1.hyphen lacute</key>
+			<string>none</string>
+			<key>public.kern1.hyphen lcaron</key>
+			<string>none</string>
+			<key>public.kern1.hyphen lcommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.hyphen lslash</key>
+			<string>none</string>
 			<key>public.kern1.hyphen public.kern2.J</key>
 			<integer>-37</integer>
+			<key>public.kern1.hyphen t</key>
+			<string>none</string>
+			<key>public.kern1.hyphen tcaron</key>
+			<string>none</string>
+			<key>public.kern1.hyphen tcommaaccent</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni01E9</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni021B</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni021F</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E03</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E05</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E07</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E1F</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E23</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E25</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E27</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E29</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E2B</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E31</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E33</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E35</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E37</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E39</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E3B</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E3D</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E6B</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E6D</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E6F</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E71</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E96</key>
+			<string>none</string>
+			<key>public.kern1.hyphen uni1E97</key>
+			<string>none</string>
 			<key>public.kern1.quoteleft b</key>
 			<string>none</string>
 			<key>public.kern1.quoteleft h</key>
+			<string>none</string>
+			<key>public.kern1.quoteleft hbar</key>
 			<string>none</string>
 			<key>public.kern1.quoteleft hcircumflex</key>
 			<string>none</string>
@@ -5060,6 +5164,8 @@
 			<string>none</string>
 			<key>quoteright h</key>
 			<string>none</string>
+			<key>quoteright hbar</key>
+			<string>none</string>
 			<key>quoteright hcircumflex</key>
 			<string>none</string>
 			<key>quoteright k</key>
@@ -5996,6 +6102,8 @@
 			<string>none</string>
 			<key>u h</key>
 			<string>none</string>
+			<key>u hbar</key>
+			<string>none</string>
 			<key>u hcircumflex</key>
 			<string>none</string>
 			<key>u public.kern2.j</key>
@@ -6039,6 +6147,8 @@
 			<key>uacute f</key>
 			<string>none</string>
 			<key>uacute h</key>
+			<string>none</string>
+			<key>uacute hbar</key>
 			<string>none</string>
 			<key>uacute hcircumflex</key>
 			<string>none</string>
@@ -6086,6 +6196,8 @@
 			<string>none</string>
 			<key>ubreve h</key>
 			<string>none</string>
+			<key>ubreve hbar</key>
+			<string>none</string>
 			<key>ubreve hcircumflex</key>
 			<string>none</string>
 			<key>ubreve public.kern2.j</key>
@@ -6131,6 +6243,8 @@
 			<key>ucircumflex f</key>
 			<string>none</string>
 			<key>ucircumflex h</key>
+			<string>none</string>
+			<key>ucircumflex hbar</key>
 			<string>none</string>
 			<key>ucircumflex hcircumflex</key>
 			<string>none</string>
@@ -6178,6 +6292,8 @@
 			<string>none</string>
 			<key>udieresis h</key>
 			<string>none</string>
+			<key>udieresis hbar</key>
+			<string>none</string>
 			<key>udieresis hcircumflex</key>
 			<string>none</string>
 			<key>udieresis public.kern2.j</key>
@@ -6223,6 +6339,8 @@
 			<key>ugrave f</key>
 			<string>none</string>
 			<key>ugrave h</key>
+			<string>none</string>
+			<key>ugrave hbar</key>
 			<string>none</string>
 			<key>ugrave hcircumflex</key>
 			<string>none</string>
@@ -6270,6 +6388,8 @@
 			<string>none</string>
 			<key>uhungarumlaut h</key>
 			<string>none</string>
+			<key>uhungarumlaut hbar</key>
+			<string>none</string>
 			<key>uhungarumlaut hcircumflex</key>
 			<string>none</string>
 			<key>uhungarumlaut public.kern2.j</key>
@@ -6315,6 +6435,8 @@
 			<key>umacron f</key>
 			<string>none</string>
 			<key>umacron h</key>
+			<string>none</string>
+			<key>umacron hbar</key>
 			<string>none</string>
 			<key>umacron hcircumflex</key>
 			<string>none</string>
@@ -6482,6 +6604,8 @@
 			<string>none</string>
 			<key>uni01B0 h</key>
 			<string>none</string>
+			<key>uni01B0 hbar</key>
+			<string>none</string>
 			<key>uni01B0 hcircumflex</key>
 			<string>none</string>
 			<key>uni01B0 public.kern2.j</key>
@@ -6576,6 +6700,8 @@
 			<string>none</string>
 			<key>uni01D4 h</key>
 			<string>none</string>
+			<key>uni01D4 hbar</key>
+			<string>none</string>
 			<key>uni01D4 hcircumflex</key>
 			<string>none</string>
 			<key>uni01D4 public.kern2.j</key>
@@ -6621,6 +6747,8 @@
 			<key>uni01D6 f</key>
 			<string>none</string>
 			<key>uni01D6 h</key>
+			<string>none</string>
+			<key>uni01D6 hbar</key>
 			<string>none</string>
 			<key>uni01D6 hcircumflex</key>
 			<string>none</string>
@@ -6668,6 +6796,8 @@
 			<string>none</string>
 			<key>uni01D8 h</key>
 			<string>none</string>
+			<key>uni01D8 hbar</key>
+			<string>none</string>
 			<key>uni01D8 hcircumflex</key>
 			<string>none</string>
 			<key>uni01D8 public.kern2.j</key>
@@ -6714,6 +6844,8 @@
 			<string>none</string>
 			<key>uni01DA h</key>
 			<string>none</string>
+			<key>uni01DA hbar</key>
+			<string>none</string>
 			<key>uni01DA hcircumflex</key>
 			<string>none</string>
 			<key>uni01DA public.kern2.j</key>
@@ -6759,6 +6891,8 @@
 			<key>uni01DC f</key>
 			<string>none</string>
 			<key>uni01DC h</key>
+			<string>none</string>
+			<key>uni01DC hbar</key>
 			<string>none</string>
 			<key>uni01DC hcircumflex</key>
 			<string>none</string>
@@ -6867,6 +7001,8 @@
 			<key>uni01E7 f</key>
 			<string>none</string>
 			<key>uni01E7 h</key>
+			<string>none</string>
+			<key>uni01E7 hbar</key>
 			<string>none</string>
 			<key>uni01E7 hcircumflex</key>
 			<string>none</string>
@@ -7001,6 +7137,8 @@
 			<key>uni01F5 f</key>
 			<string>none</string>
 			<key>uni01F5 h</key>
+			<string>none</string>
+			<key>uni01F5 hbar</key>
 			<string>none</string>
 			<key>uni01F5 hcircumflex</key>
 			<string>none</string>
@@ -7272,6 +7410,8 @@
 			<string>none</string>
 			<key>uni0215 h</key>
 			<string>none</string>
+			<key>uni0215 hbar</key>
+			<string>none</string>
 			<key>uni0215 hcircumflex</key>
 			<string>none</string>
 			<key>uni0215 public.kern2.j</key>
@@ -7317,6 +7457,8 @@
 			<key>uni0217 f</key>
 			<string>none</string>
 			<key>uni0217 h</key>
+			<string>none</string>
+			<key>uni0217 hbar</key>
 			<string>none</string>
 			<key>uni0217 hcircumflex</key>
 			<string>none</string>
@@ -7824,6 +7966,8 @@
 			<string>none</string>
 			<key>uni1E0B h</key>
 			<string>none</string>
+			<key>uni1E0B hbar</key>
+			<string>none</string>
 			<key>uni1E0B hcircumflex</key>
 			<string>none</string>
 			<key>uni1E0B uni021F</key>
@@ -7849,6 +7993,8 @@
 			<key>uni1E0D f</key>
 			<string>none</string>
 			<key>uni1E0D h</key>
+			<string>none</string>
+			<key>uni1E0D hbar</key>
 			<string>none</string>
 			<key>uni1E0D hcircumflex</key>
 			<string>none</string>
@@ -7876,6 +8022,8 @@
 			<string>none</string>
 			<key>uni1E0F h</key>
 			<string>none</string>
+			<key>uni1E0F hbar</key>
+			<string>none</string>
 			<key>uni1E0F hcircumflex</key>
 			<string>none</string>
 			<key>uni1E0F uni021F</key>
@@ -7902,6 +8050,8 @@
 			<string>none</string>
 			<key>uni1E11 h</key>
 			<string>none</string>
+			<key>uni1E11 hbar</key>
+			<string>none</string>
 			<key>uni1E11 hcircumflex</key>
 			<string>none</string>
 			<key>uni1E11 uni021F</key>
@@ -7927,6 +8077,8 @@
 			<key>uni1E13 f</key>
 			<string>none</string>
 			<key>uni1E13 h</key>
+			<string>none</string>
+			<key>uni1E13 hbar</key>
 			<string>none</string>
 			<key>uni1E13 hcircumflex</key>
 			<string>none</string>
@@ -8116,6 +8268,8 @@
 			<string>none</string>
 			<key>uni1E21 h</key>
 			<string>none</string>
+			<key>uni1E21 hbar</key>
+			<string>none</string>
 			<key>uni1E21 hcircumflex</key>
 			<string>none</string>
 			<key>uni1E21 parenright</key>
@@ -8268,6 +8422,8 @@
 			<string>none</string>
 			<key>uni1E37 h</key>
 			<string>none</string>
+			<key>uni1E37 hbar</key>
+			<string>none</string>
 			<key>uni1E37 hcircumflex</key>
 			<string>none</string>
 			<key>uni1E37 s</key>
@@ -8311,6 +8467,8 @@
 			<key>uni1E38 quoteright</key>
 			<string>none</string>
 			<key>uni1E39 h</key>
+			<string>none</string>
+			<key>uni1E39 hbar</key>
 			<string>none</string>
 			<key>uni1E39 hcircumflex</key>
 			<string>none</string>
@@ -8356,6 +8514,8 @@
 			<string>none</string>
 			<key>uni1E3B h</key>
 			<string>none</string>
+			<key>uni1E3B hbar</key>
+			<string>none</string>
 			<key>uni1E3B hcircumflex</key>
 			<string>none</string>
 			<key>uni1E3B s</key>
@@ -8399,6 +8559,8 @@
 			<key>uni1E3C quoteright</key>
 			<string>none</string>
 			<key>uni1E3D h</key>
+			<string>none</string>
+			<key>uni1E3D hbar</key>
 			<string>none</string>
 			<key>uni1E3D hcircumflex</key>
 			<string>none</string>
@@ -8938,6 +9100,8 @@
 			<string>none</string>
 			<key>uni1E73 h</key>
 			<string>none</string>
+			<key>uni1E73 hbar</key>
+			<string>none</string>
 			<key>uni1E73 hcircumflex</key>
 			<string>none</string>
 			<key>uni1E73 public.kern2.j</key>
@@ -8983,6 +9147,8 @@
 			<key>uni1E75 f</key>
 			<string>none</string>
 			<key>uni1E75 h</key>
+			<string>none</string>
+			<key>uni1E75 hbar</key>
 			<string>none</string>
 			<key>uni1E75 hcircumflex</key>
 			<string>none</string>
@@ -9030,6 +9196,8 @@
 			<string>none</string>
 			<key>uni1E77 h</key>
 			<string>none</string>
+			<key>uni1E77 hbar</key>
+			<string>none</string>
 			<key>uni1E77 hcircumflex</key>
 			<string>none</string>
 			<key>uni1E77 public.kern2.j</key>
@@ -9076,6 +9244,8 @@
 			<string>none</string>
 			<key>uni1E79 h</key>
 			<string>none</string>
+			<key>uni1E79 hbar</key>
+			<string>none</string>
 			<key>uni1E79 hcircumflex</key>
 			<string>none</string>
 			<key>uni1E79 public.kern2.j</key>
@@ -9121,6 +9291,8 @@
 			<key>uni1E7B f</key>
 			<string>none</string>
 			<key>uni1E7B h</key>
+			<string>none</string>
+			<key>uni1E7B hbar</key>
 			<string>none</string>
 			<key>uni1E7B hcircumflex</key>
 			<string>none</string>
@@ -10044,6 +10216,8 @@
 			<string>none</string>
 			<key>uni1EE5 h</key>
 			<string>none</string>
+			<key>uni1EE5 hbar</key>
+			<string>none</string>
 			<key>uni1EE5 hcircumflex</key>
 			<string>none</string>
 			<key>uni1EE5 public.kern2.j</key>
@@ -10089,6 +10263,8 @@
 			<key>uni1EE7 f</key>
 			<string>none</string>
 			<key>uni1EE7 h</key>
+			<string>none</string>
+			<key>uni1EE7 hbar</key>
 			<string>none</string>
 			<key>uni1EE7 hcircumflex</key>
 			<string>none</string>
@@ -10136,6 +10312,8 @@
 			<string>none</string>
 			<key>uni1EE9 h</key>
 			<string>none</string>
+			<key>uni1EE9 hbar</key>
+			<string>none</string>
 			<key>uni1EE9 hcircumflex</key>
 			<string>none</string>
 			<key>uni1EE9 public.kern2.j</key>
@@ -10181,6 +10359,8 @@
 			<key>uni1EEB f</key>
 			<string>none</string>
 			<key>uni1EEB h</key>
+			<string>none</string>
+			<key>uni1EEB hbar</key>
 			<string>none</string>
 			<key>uni1EEB hcircumflex</key>
 			<string>none</string>
@@ -10228,6 +10408,8 @@
 			<string>none</string>
 			<key>uni1EED h</key>
 			<string>none</string>
+			<key>uni1EED hbar</key>
+			<string>none</string>
 			<key>uni1EED hcircumflex</key>
 			<string>none</string>
 			<key>uni1EED public.kern2.j</key>
@@ -10274,6 +10456,8 @@
 			<string>none</string>
 			<key>uni1EEF h</key>
 			<string>none</string>
+			<key>uni1EEF hbar</key>
+			<string>none</string>
 			<key>uni1EEF hcircumflex</key>
 			<string>none</string>
 			<key>uni1EEF public.kern2.j</key>
@@ -10319,6 +10503,8 @@
 			<key>uni1EF1 f</key>
 			<string>none</string>
 			<key>uni1EF1 h</key>
+			<string>none</string>
+			<key>uni1EF1 hbar</key>
 			<string>none</string>
 			<key>uni1EF1 hcircumflex</key>
 			<string>none</string>
@@ -10714,6 +10900,8 @@
 			<string>none</string>
 			<key>uogonek h</key>
 			<string>none</string>
+			<key>uogonek hbar</key>
+			<string>none</string>
 			<key>uogonek hcircumflex</key>
 			<string>none</string>
 			<key>uogonek public.kern2.j</key>
@@ -10760,6 +10948,8 @@
 			<string>none</string>
 			<key>uring h</key>
 			<string>none</string>
+			<key>uring hbar</key>
+			<string>none</string>
 			<key>uring hcircumflex</key>
 			<string>none</string>
 			<key>uring public.kern2.j</key>
@@ -10805,6 +10995,8 @@
 			<key>utilde f</key>
 			<string>none</string>
 			<key>utilde h</key>
+			<string>none</string>
+			<key>utilde hbar</key>
 			<string>none</string>
 			<key>utilde hcircumflex</key>
 			<string>none</string>
@@ -22627,8 +22819,6 @@
 			<string>added</string>
 			<key>uni01AE b</key>
 			<string>added</string>
-			<key>uni01AE hbar</key>
-			<string>added</string>
 			<key>uni01AE k</key>
 			<string>added</string>
 			<key>uni01AE kcommaaccent</key>
@@ -23947,8 +24137,6 @@
 			<string>added</string>
 			<key>uni023E b</key>
 			<string>added</string>
-			<key>uni023E hbar</key>
-			<string>added</string>
 			<key>uni023E k</key>
 			<string>added</string>
 			<key>uni023E kcommaaccent</key>
@@ -25242,8 +25430,6 @@
 			<key>uni0294 uni02A2</key>
 			<string>added</string>
 			<key>uni0294 zerosuperior</key>
-			<string>added</string>
-			<key>uni0295 hbar</key>
 			<string>added</string>
 			<key>uni0296 uni026B</key>
 			<string>added</string>
