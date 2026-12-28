@@ -1658,6 +1658,15 @@ ITALIC_UNKERNED = {("uni0434", "public.kern2.uni0443"), ("public.kern1.uni0443",
 # (scripts/quality/derived_spacing.py Italic, to the references' median;
 # the Regular's are data_regular.SPACING): ɠ ʂ ʐ ʃ Ƭ ɻ ҷ қ Ƈ ң Ƴ ƭ ɮ ʄ Ƙ ɳ Ʋ ɱ ɧ Ҳ ʝ ɾ
 ITALIC_SIDEBEARINGS = {"germandbls": (25, 0),
+                        # ¼ ½ ¾ ⅐-⅞ stood out past their advance: , and . ran into them. 165 units
+                        # before the comma, the references' middle (B, the designer, 2026-12-28,
+                        # italic-fractions-trial-2026-12-28.pdf); ⅐, whose 7 leans away from it, as ⅛;
+                        # ¼ ½ ¾ are drawn: their 224, 135, 224 are in their widths
+                        "uni2150": (0, 131), "uni2151": (0, 149), "uni2152": (0, 167),
+                        "onethird": (0, 149), "twothirds": (0, 186), "uni2155": (0, 153),
+                        "uni2156": (0, 190), "uni2157": (0, 190), "uni2158": (0, 190),
+                        "uni2159": (0, 174), "uni215A": (0, 211), "oneeighth": (0, 131),
+                        "threeeighths": (0, 131), "fiveeighths": (0, 131), "seveneighths": (0, 131),
                        # Ҳ ҳ.sc: the Regular's, sloped (no recipe of their
                        # own, as қ Қ Җ ҳ have); as wide as the Italic's Х
                        # х.sc, the tail ending under the foot serif as the

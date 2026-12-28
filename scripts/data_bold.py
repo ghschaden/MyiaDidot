@@ -1125,6 +1125,8 @@ BOLD_COMMON_PAIRS = {
     # all but touching, found by nearest.py on two capitals and on Ƙ ľ, the nearest edge (A), 2026-12-27 (the designer)
     "ДД": 24, "ДМ": 46, "УМ": 30, "ΝΜ": 57, "ΝΧ": 24, "ΨΜ": 53, "ΨΧ": 51, "Sł": 36, "Ƙa": 60, "Ƙf": 103, "Ƙg": 92,
     "Ƙi": 113, "Ƙm": 113, "Ƙr": 113, "Ƙs": 70, "Ƙz": 85,
+    # ł's stroke all but on L's serif, to the references' nearest edge (the designer, 2026-12-28)
+    "Łł": 80,
 }
 # the right side BOLD_LOWER_SIDES closed with them: what was kerned after it stays
 BOLD_COMMON_MOVED = {"N": -22}

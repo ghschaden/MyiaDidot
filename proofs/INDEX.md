@@ -553,6 +553,7 @@ Each sheet's reasoning is in the matching `docs/2026-MM/*-review-*.md`
 - italic-e-slant-redraw-2026-12-20.pdf
 - italic-en-nd-na-es-2026-12-25.pdf
 - italic-f-stem-align-2026-12-11.pdf
+- italic-fractions-trial-2026-12-28.pdf
 - italic-fshort-glottal-accept-2026-12-15.pdf
 - italic-hairlines-built-2026-12-26.pdf
 - italic-hairlines-trial-2-2026-12-26.pdf

@@ -1397,6 +1397,9 @@ ITALIC_CAPITAL_ROUNDS = {"O": (41, 41), "Q": (41, 41), "C": (41, 23), "G": (41, 
 ITALIC_BOLD_NARROWER = {"G": 0.96, "C": 0.95, "S": 0.97, "O": 0.96, "Q": 0.958, "uni04E8": 0.965, "uni0298": 0.965, "Oslash": 0.965}
 # the Bold Italic's own (from the Italic)
 ITALIC_SIDEBEARINGS = {
+    # ¼ ½ ¾ ⅐-⅞: the room before . and , comes with the Italic's widths
+    # (its ITALIC_SIDEBEARINGS; B, the designer, 2026-12-28); these three with less
+    "onequarter": (0, -22), "onehalf": (0, -27), "threequarters": (0, -21),
     # ħ stood 22 nearer the letter before than h, for its bar: set as h (A, the designer, 2026-12-28, audit-trial-2026-12-28.pdf)
     "hbar": (22, 0),
                        # tight before every small cap (2026-12-26, sc_sides.py; smallcaps.SMALLCAP_PAIRS)

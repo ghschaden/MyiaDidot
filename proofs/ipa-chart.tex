@@ -6,6 +6,7 @@
 % Needs fontspec, array, colortbl (xcolor's table option) and tikz.
 \clearpage
 \newgeometry{margin=1.3cm,bottom=1.8cm}
+\setlength\headwidth{\textwidth}% the foot as wide as this page's text
 \phantomsection\addcontentsline{toc}{section}{The IPA chart (revised to 2015)}
 \begingroup
 \setlength\parindent{0pt}\setlength\parskip{0pt}\linespread{1}\selectfont
@@ -13,8 +14,10 @@
 \newcommand\I[1]{{\addfontfeatures{Language=IPA,Scale=1.4}#1}}
 \newcommand\X{\cellcolor{ipashade}}
 \newcommand\T[1]{{\allsc{#1}}}
-\newcolumntype{Q}{>{\centering\arraybackslash}p{6.3mm}}
-\newcommand\h[1]{\multicolumn{2}{c|}{\scriptsize #1}}
+\newcolumntype{Q}{>{\centering\arraybackslash}p{7mm}}
+% the headings no wider than their column: a wider one leaves its shaded cells short
+\newcommand\h[1]{\multicolumn{2}{c|}{\fontsize{7.4}{9}\selectfont #1}}
+\newcommand\two[1]{\parbox[c][8mm][c]{18mm}{\raggedright\linespread{0.85}\selectfont #1}}
 \begin{center}{\large\allsc{The International Phonetic Alphabet (revised to 2015)}}\end{center}
 \T{Consonants (pulmonic)}\hfill{\footnotesize © 2015 IPA}\par\smallskip
 {\footnotesize\renewcommand\arraystretch{1.6}\setlength\tabcolsep{1pt}%
@@ -27,10 +30,10 @@ Nasal & & \I m & & \I ɱ & & & & \I n & & & & \I ɳ & & \I ɲ & & \I ŋ & & \I �
 Trill & & \I ʙ & & & & & & \I r & & & & & & & \I{\symbol{"FDD00}}\rlap{*} & \X & & \I ʀ & & & \X & \X\\\hline
 Tap or Flap & & & & \I ⱱ & & & & \I ɾ & & & & \I ɽ & & & \X & \X & & & & & \X & \X\\\hline
 Fricative & \I ɸ & \I β & \I f & \I v & \I θ & \I ð & \I s & \I z & \I ʃ & \I ʒ & \I ʂ & \I ʐ & \I ç & \I ʝ & \I x & \I ɣ & \I χ & \I ʁ & \I ħ & \I ʕ & \I h & \I ɦ\\\hline
-\parbox{18mm}{\raggedright\linespread{0.8}\selectfont Lateral fricative} & \X & \X & \X & \X & & & \I ɬ & \I ɮ & & & & & & & & & & & \X & \X & \X & \X\\\hline
+\two{Lateral fricative} & \X & \X & \X & \X & & & \I ɬ & \I ɮ & & & & & & & & & & & \X & \X & \X & \X\\\hline
 Approximant & & & & \I ʋ & & & & \I ɹ & & & & \I ɻ & & \I j & & \I ɰ & & & & & \X & \X\\\hline
-\parbox{18mm}{\raggedright\linespread{0.8}\selectfont Lateral approximant} & \X & \X & \X & \X & & & & \I l & & & & \I ɭ & & \I ʎ & & \I ʟ & & & \X & \X & \X & \X\\\hline
-\end{tabular}\par}
+\two{Lateral approximant} & \X & \X & \X & \X & & & & \I l & & & & \I ɭ & & \I ʎ & & \I ʟ & & & \X & \X & \X & \X\\\hline
+\end{tabular}\par}\smallskip
 {\centering\scriptsize Symbols to the right in a cell are voiced, to the left are voiceless. Shaded areas denote articulations judged impossible.\par
 * Nasal-ingressive voiceless velar trill, the double-dot wide o: not the IPA’s but \emph{Speculative Grammarian}’s.\par}
 \bigskip
@@ -54,7 +57,7 @@ Approximant & & & & \I ʋ & & & & \I ɹ & & & & \I ɻ & & \I j & & \I ɰ & & & &
 \I ʍ & Voiceless labial-velar fricative & \I{ɕ ʑ} & Alveolo-palatal fricatives\\
 \I w & Voiced labial-velar approximant & \I ɺ & Voiced alveolar lateral flap\\
 \I ɥ & Voiced labial-palatal approximant & \I ɧ & Simultaneous \I ʃ{} and \I x\\
-\I ʜ & Voiceless epiglottal fricative & \multicolumn{2}{l}{\multirow{3}{*}{\parbox{36mm}{\raggedright Affricates and double articulations
+\I ʜ & Voiceless epiglottal fricative & \multicolumn{2}{l}{\multirow{3}{*}{\parbox{44mm}{\raggedright Affricates and double articulations
   can be represented by two symbols joined by a tie bar if necessary.}\enspace\I{t͡s\enspace k͡p}}}\\
 \I ʢ & Voiced epiglottal fricative\\
 \I ʡ & Epiglottal plosive\\
@@ -135,3 +138,4 @@ Approximant & & & & \I ʋ & & & & \I ɹ & & & & \I ɻ & & \I j & & \I ɰ & & & &
 {\centering\scriptsize Set in Myia Didot, symbols and text, after the IPA's 2015 chart in DejaVu Sans and Doulos SIL.\par}
 \endgroup
 \restoregeometry
+\setlength\headwidth{\textwidth}

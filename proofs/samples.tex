@@ -21,6 +21,8 @@
 \newcommand\lng[1]{{\addfontfeature{Letters={SmallCaps,UppercaseSmallCaps}}#1.}\enspace}
 \setlength{\parindent}{1.2em}
 \linespread{1.08}
+% one space after a full stop, as most of the languages here have it
+\frenchspacing
 % page numbers and the build (date, commit: written by `make proof`), so a
 % review note can name the page of the very PDF it was made on
 \usepackage{needspace}
@@ -35,7 +37,7 @@
 \renewcommand\contentsname{\allsc{Samples}}
 \begin{document}
 \thispagestyle{fancy}
-{\Huge Myia Didot}\par\medskip{\large\smc{samples, a diagnostic specimen}}\par\bigskip
+\noindent{\Huge Myia Didot}\par\medskip\noindent{\large\smc{samples, a diagnostic specimen}}\par\bigskip
 \begingroup\setlength{\parskip}{2pt}\tableofcontents\endgroup
 \clearpage
 \phantomsection\addcontentsline{toc}{section}{A book page}
@@ -69,12 +71,12 @@ London, in three volumes; the text here follows the first edition, p.~1--2.}
 \begin{center}{\allsc{Du côté de chez Swann}}\par\smallskip{\smc{Marcel Proust, 1913}}\end{center}
 \lang{French}{Longtemps, je me suis couché de bonne heure. Parfois, à peine ma
 bougie éteinte, mes yeux se fermaient si vite que je n’avais pas le temps de me
-dire : « Je m’endors. » Et, une demi-heure après, la pensée qu’il était temps de
-chercher le sommeil m’éveillait ; je voulais poser le volume que je croyais
-avoir encore dans les mains et souffler ma lumière ; je n’avais pas cessé en
+dire~: «~Je m’endors.~» Et, une demi-heure après, la pensée qu’il était temps de
+chercher le sommeil m’éveillait\,; je voulais poser le volume que je croyais
+avoir encore dans les mains et souffler ma lumière\,; je n’avais pas cessé en
 dormant de faire des réflexions sur ce que je venais de lire, mais ces
-réflexions avaient pris un tour un peu particulier ; il me semblait que
-j’étais moi-même ce dont parlait l’ouvrage : une église, un quatuor, la
+réflexions avaient pris un tour un peu particulier\,; il me semblait que
+j’étais moi-même ce dont parlait l’ouvrage~: une église, un quatuor, la
 rivalité de François~I\textsuperscript{er} et de Charles-Quint.}
 \endgroup
 
@@ -82,7 +84,9 @@ rivalité de François~I\textsuperscript{er} et de Charles-Quint.}
 % -- 2. one text, many languages -------------------------------------------
 \phantomsection\addcontentsline{toc}{section}{Universal Declaration, Article 1, in many languages}
 \begin{center}{\large\allsc{Universal Declaration of Human Rights, Article 1}}\end{center}
-\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+% closer than elsewhere: all the languages on one page
+\setlength{\parskip}{3pt}\setlength{\medskipamount}{2pt plus 1pt}
 
 \begin{keep}\lng{English} All human beings are born free and equal in dignity and
 rights. They are endowed with reason and conscience and should act towards one
@@ -159,8 +163,8 @@ và lương tâm và cần phải đối xử với nhau trong tình bằng hữ
 \bi{Ελληνικά: Όλοι οι άνθρωποι γεννιούνται ελεύθεροι · \lang{Serbian}{Српски: Сва људска бића}}
 
 \clearpage
+\setlength{\parskip}{5pt}\setlength{\medskipamount}{6pt plus 2pt minus 2pt}
 % -- 3. Vietnamese at length ---------------------------------------------------
-
 
 \phantomsection\addcontentsline{toc}{section}{Vietnamese: Truyện Kiều}
 \begin{center}{\large\allsc{Truyện Kiều}}\par\smallskip\smc{Nguyễn Du}\end{center}
@@ -171,7 +175,6 @@ Chữ tài chữ mệnh khéo là ghét nhau.\\
 Trải qua một cuộc bể dâu,\\
 Những điều trông thấy mà đau đớn lòng.
 \end{center}
-\setlength{\parindent}{1.2em}
 {\Large ẤẦẨẪẬ ẮẰẲẴẶ ẾỀỂỄỆ ỐỒỔỖỘ ỚỜỞỠỢ ỨỪỬỮỰ}\par
 {\Large ấầẩẫậ ắằẳẵặ ếềểễệ ốồổỗộ ớờởỡợ ứừửữự ỳýỷỹỵ đ Đ}\par
 \allsc{Tiếng Việt: Người ấy ở Huế, đẹp như tranh vẽ.}\par
@@ -230,7 +233,8 @@ kənˈsɪdɚd ˈstɹɔŋɡɚ ðən ðə ˈʌðɚ.\par
 \head{Cyrillic}
 \lng{Русский} Съешь же ещё этих мягких французских булок, да выпей чаю.\par
 \bi{Съешь же ещё этих мягких французских булок, да выпей чаю.}
-\bi{Всі люди народжуються вільними · Всички хора се раждат свободни · Сва људска бића · ң җ қ ҷ}
+\bi{Всі люди народжуються вільними · Всички хора се раждат свободни · Сва људска бића}
+\bi{ң җ қ ҷ}
 
 \clearpage
 % -- 6. features --------------------------------------------------------------
@@ -269,7 +273,8 @@ Metrics: ⏑ ⏒ ⏓ ⏔ ⏕ ⏖ ⏗ ⏘ ⏙\par
 \def\both#1{#1\par{\itshape #1}\par{\bfseries #1}\par{\bfseries\itshape #1}\par\medskip}
 \both{It is a truth universally acknowledged, that a single man in possession
 of a good fortune, must be in want of a wife.}
-\both{{\Large Hamburgefonstiv HAMBURG Ærøskøbing Œuvre ẞß fi fl ff \& 1234567890}}
+% 13.5 pt: the Bold's line is the widest and has to fit
+\both{{\fontsize{13.5}{17}\selectfont Hamburgefonstiv HAMBURG Ærøskøbing Œuvre ẞß fi fl ff \& 1234567890}}
 \both{{\Large ÁÉÍÓÚ ãẽĩõũ ǯ Ğğ Ắắ Ấấ Ǻǻ ŁłŃń Ţţ Șș}}
 \both{{\Large Ἄνθρωπος ᾠδή Ῥόδος Ἤ ᾄ — Съешь же ещё мягких булок}}
 \both{{\Large ɓɗƙɦʈ ʂʐɕʑ ŋəɛɔ ɹɻɺ ɡɠ Ʒʒ ʋƴ}}
@@ -285,12 +290,12 @@ Bold Italic in running text: the \textbf{\emph{Dictionnaire de l’Académie}} o
 
 \head{Sizes}
 \def\sample{Harmonious typography: Ångström, Œuvre, Ĳ, ẞ — quixotic jumbled wizards}
-{\fontsize{7}{9}\selectfont 7 pt \sample}\par
-{\fontsize{9}{11}\selectfont 9 pt \sample}\par
-{\fontsize{11}{14}\selectfont 11 pt \sample}\par
-{\fontsize{14}{17}\selectfont 14 pt \sample}\par
-{\fontsize{20}{24}\selectfont 20 pt Typography: Ångström, Œuvre}\par
-{\fontsize{30}{34}\selectfont 30 pt Didot: Ἄνθρωπος}\par
+{\fontsize{7}{9}\selectfont 7 pt \sample\par}
+{\fontsize{9}{11}\selectfont 9 pt \sample\par}
+{\fontsize{11}{14}\selectfont 11 pt \sample\par}
+{\fontsize{14}{17}\selectfont 14 pt \sample\par}
+{\fontsize{20}{24}\selectfont 20 pt Typography: Ångström, Œuvre\par}
+{\fontsize{30}{34}\selectfont 30 pt Didot: Ἄνθρωπος\par}
 {\fontsize{48}{52}\selectfont Ẫ Ợ ẞ Ж Ω \& Ǯ}
 
 % -- 8. the Bold Italic at length, and the four styles against each other ------

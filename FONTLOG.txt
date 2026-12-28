@@ -26,6 +26,19 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-28 The italics' fractions clear of the stops after them; the Bold's Łł; the samples' layout
+  - Approved by the designer on proofs/2026-12/italic-fractions-trial-2026-12-28.pdf (B, the references'
+    middle). Found by an optical review of the proofs: the italics' fractions stood out past their
+    advance on the right, so that . and , ran into them (all but touching after the eighths,
+    overlapping after 1/4, 2/3 and 3/4).
+  - All 18 fractions from 1/2 to 7/8 are wider on the right, about 165 units from the comma, in the
+    Italic (131 to 224 units; ITALIC_SIDEBEARINGS, and in the drawn 1/4, 1/2 and 3/4 themselves) and with
+    it in the Bold Italic. The uprights' stood clear and stay.
+  - The Bold's Ł and ł 80 units further apart (L and ł too): the small letter's stroke all but touched
+    the capital's foot (asked for by the designer).
+  - proofs/samples.tex: French signs on fixed spaces, one space after a full stop, the Declaration on
+    one page, no line past the margin; the IPA chart's shaded cells fill their columns.
+
 2026-12-28 The double-dot wide o, small letter, capital and small cap, at private code points
   - Approved by the designer on proofs/2026-12/double-dot-o-trial-2026-12-28.pdf (B) and
     proofs/2026-12/double-dot-o-capital-trial-2026-12-28.pdf; an exception, also the designer's, to the
