@@ -27,7 +27,7 @@ from string import ascii_lowercase
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "scripts" / "quality")]
 import spacing_audit as audit  # noqa: E402
-from nearest import SC, gap  # noqa: E402
+from nearest import SC, gap, references  # noqa: E402
 
 OUT, APART = 20, 30
 OPENING, CLOSING = "\u201c\u201e\u00ab([", "\u201d\u00bb)]"
@@ -66,7 +66,7 @@ def others(me, refs):
 
 def findings(style, otf):
     """({key: units off the references' range}, {key: units off its kin}), + loose; "sc" before a small cap's"""
-    paths = [p for n in audit.REFS for e in ("ttf", "otf") if (p := ROOT / f"build/refs/{n}-{style}.{e}").exists()]
+    paths = references(style)
     if len(paths) < 4:
         raise FileNotFoundError("references missing (scripts/quality/fetch_refs.py)")
     me, refs = audit.Font(otf), [audit.Font(p) for p in paths]

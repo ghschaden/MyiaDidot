@@ -13,6 +13,7 @@ review the diff of tests/data/ in the commit.
 
 import json
 
+import result_cache
 from conftest import DATA, style_data
 from shaping import full_digest, shape_golden
 
@@ -39,9 +40,10 @@ def test_golden_shaping(shaper, ufo_path):
     assert not new, f"corpus cases without a golden entry, run {UPDATE} --golden: {new}"
 
 
-def test_full_corpus_digest(shaper, ttfont, ufo_path):
+def test_full_corpus_digest(shaper, ttfont, otf_path, ufo_path):
     expected = style_data("shaping-digest.txt", ufo_path).read_text().split()
-    digest, n = full_digest(shaper, ttfont.getBestCmap())
+    digest, n = result_cache.value("full_digest", result_cache.SHAPING, [otf_path],
+                                   lambda: full_digest(shaper, ttfont.getBestCmap()))
     assert [digest, str(n)] == expected, (
         f"shaping of the full corpus changed ({n} strings). Inspect with `make regress`; "
         f"if intended: {UPDATE} --digest"

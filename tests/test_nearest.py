@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import result_cache
 from conftest import ROOT, style_data
 from test_composites import read_list
 
@@ -34,7 +35,9 @@ def test_letters_do_not_all_but_touch(otf_path, ufo_path):
     import nearest
 
     try:
-        found = nearest.findings(Path(ufo_path).stem.split("-", 1)[-1], otf_path)
+        style = Path(ufo_path).stem.split("-", 1)[-1]
+        inputs = [style, otf_path, *nearest.references(style), ROOT / "tests" / "data" / "common-pairs.txt"]
+        found = result_cache.value("nearest", result_cache.PAIRS, inputs, lambda: nearest.findings(style, otf_path))
     except FileNotFoundError:
         if os.environ.get("MYIA_REQUIRE_REFERENCES") == "1":
             pytest.fail("required references missing; provision pinned inputs first")
@@ -43,3 +46,20 @@ def test_letters_do_not_all_but_touch(otf_path, ufo_path):
     assert not new, f"letters nearer than {nearest.FLOOR} units and than in the references: {new}"
     assert not nearer, f"nearer than listed (listed, now): {nearer}"
     assert not fixed, f"no longer near, remove from the list: {fixed}"
+
+
+def test_the_gap_is_the_nearest_of_all_points(otf_path):
+    """nearest.gap leaves out what cannot be nearest: against every point with every other"""
+    import nearest
+    import numpy as np
+    import spacing_audit
+
+    font, plain = spacing_audit.Font(otf_path), ({}, {})
+    for pair in ("Tu", "Łł", "nn", "AV", "(l", "g,", "жд", "χρ", "i.", "WA"):
+        (a, advance, _), (b, _, offset) = font.shape(pair, *plain)
+        left, right = font.b._ink(a)[1], font.b._ink(b)[1] + (advance + offset, 0.0)
+        whole = min(float(np.sqrt(((left - p) ** 2).sum(-1).min())) for p in right)
+        assert nearest.gap(font, pair) == pytest.approx(whole, abs=1e-6), pair
+        assert nearest.gap(font, pair, plain, whole + 0.01) == pytest.approx(whole, abs=1e-6), pair
+        assert nearest.gap(font, pair, plain, whole - 0.01) is None, pair
+    assert nearest.gap(font, "n ") is None

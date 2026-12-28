@@ -29,10 +29,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "scripts" / "quality")]
 import spacing_audit as audit  # noqa: E402
-from kern_clear import SAMPLE  # noqa: E402
 
 FLOOR, BELOW, BARE = 45, 10, 20
-COARSE = 6
+BLOCK = 16  # points of an outline looked at together (gap)
 SC = {"smcp": True}
 TEXT = {"calt": True, "liga": True}  # f's pairs as text sets them: ligatures (not judged) and the short f
 OVERHANG = ("TVWYFPKLRAfrvwyk", "aeiouycs"), ("TKLRAYf", "aeiouvwyt")
@@ -60,23 +59,45 @@ def composed(cmap):
     return out
 
 
+def blocks(font, name):
+    """A glyph's ink points; and by BLOCK of them, in their order along the outline:
+    the least and the greatest x and y, and the points (the last block filled up)"""
+    if name not in font.blocks:
+        ink = font.b._ink(name)[1]
+        at = np.arange(0, len(ink), BLOCK)
+        font.blocks[name] = (np.minimum.reduceat(ink, at), np.maximum.reduceat(ink, at),
+                             np.pad(ink, ((0, -len(ink) % BLOCK), (0, 0)), mode="edge").reshape(-1, BLOCK, 2)) if len(ink) else None
+    return font.blocks[name]
+
+
 def gap(font, pair, features=({}, {}), limit=10000):
     """The nearest distance of the pair's inks, or None: not in the font, or past limit."""
     a, b = (font.glyph(c, f) for c, f in zip(pair, features, strict=True))
     if not a or not b or len(shaped := font.shape(pair, *features)) != 2:
         return None
     (a, advance, _), (b, _, offset) = shaped
-    left, right = font.b._ink(a)[1], font.b._ink(b)[1]
-    if not len(left) or not len(right):
+    if (one := blocks(font, a)) is None or (other := blocks(font, b)) is None:
         return None
-    right = right + (advance + offset, 0.0)
-    # every COARSE-th point first: they lie SAMPLE apart, so this is at most 2 * SAMPLE * COARSE too far
-    rough = float(np.sqrt(((left[::COARSE, None] - right[None, ::COARSE]) ** 2).sum(-1).min()))
-    if rough > limit + 2 * SAMPLE * COARSE:
+    (low, high, left), (low_b, high_b, right), move = one, other, np.array((advance + offset, 0.0))
+
+    def nearest(i, j):  # squared, of the points of these pairs of blocks
+        return ((left[i][:, :, None] - (right[j] + move)[:, None]) ** 2).sum(-1).min()
+
+    # no two points of two blocks are nearer than the blocks' boxes: only the boxes nearer
+    # than a distance already found can hold a nearer one
+    apart = np.maximum(np.maximum(low[:, None] - (high_b + move)[None], (low_b + move)[None] - high[:, None]), 0)
+    boxes = (apart ** 2).sum(-1)
+    if boxes.min() > limit * limit:
         return None
-    # only these can be as near as that
-    left, right = left[left[:, 0] >= right[:, 0].min() - rough], right[right[:, 0] <= left[:, 0].max() + rough]
-    near = min(((left[:, None] - part[None]) ** 2).sum(-1).min() for part in np.array_split(right, 1 + len(right) // 200))
+    i, j = np.unravel_index(boxes.argmin(), boxes.shape)
+    near = nearest([i], [j])
+    i, j = np.nonzero(boxes < near)
+    if len(i) > 24:  # the likeliest first: most of the others fall away
+        first = np.argpartition(boxes[i, j], 12)[:12]
+        near = min(near, nearest(i[first], j[first]))
+        i, j = np.nonzero(boxes < near)
+    if len(i):
+        near = min(near, nearest(i, j))
     return float(np.sqrt(near)) if near <= limit * limit else None
 
 
@@ -114,9 +135,14 @@ def items(cmap):
     return {k: v for k, v in out.items() if all(ord(c) in cmap for c in v[0])}
 
 
+def references(style):
+    """The fonts compared with, those that are there."""
+    return [p for n in audit.REFS for e in ("ttf", "otf") if (p := ROOT / f"build/refs/{n}-{style}.{e}").exists()]
+
+
 def findings(style, otf, floor=FLOOR):
     """{key: (units between the inks, the nearest of the references or None)}"""
-    paths = [p for n in audit.REFS for e in ("ttf", "otf") if (p := ROOT / f"build/refs/{n}-{style}.{e}").exists()]
+    paths = references(style)
     if len(paths) < 4:
         raise FileNotFoundError("references missing (scripts/quality/fetch_refs.py)")
     me, refs, out = audit.Font(otf), None, {}

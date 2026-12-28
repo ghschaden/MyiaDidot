@@ -8,8 +8,10 @@ names. A step left out of one of the two paths would pass every other test.
 import subprocess
 import sys
 import unicodedata
+from pathlib import Path
 
 import pytest
+import result_cache
 from conftest import ROOT
 from font_shaping import Shaper
 from fontTools.ttLib import TTFont
@@ -38,9 +40,8 @@ def differences(tested, released):
     return [f"{t} {sorted(f)}" for t, f, lang in cases if run(tested, t, f, lang) != run(released, t, f, lang)]
 
 
-@pytest.fixture(scope="module")
-def released(ufo_path, tmp_path_factory):
-    out = tmp_path_factory.mktemp("release")
+def release(ufo_path, out):
+    """The release's fonts of a UFO, made in out as make otf, ttf and woff2 do."""
     name = ufo_path.stem
     build("otf", ufo_path, out / f"{name}.otf")
     (out / "unhinted").mkdir()
@@ -51,7 +52,12 @@ def released(ufo_path, tmp_path_factory):
     font = TTFont(out / f"{name}.woff2")
     font.flavor = None
     font.save(out / "from-woff2.ttf")
-    return [out / f"{name}.otf", out / f"{name}.ttf", out / "from-woff2.ttf"]
+
+
+@pytest.fixture(scope="module")
+def released(ufo_path):
+    names = [f"{ufo_path.stem}.otf", f"{ufo_path.stem}.ttf", "from-woff2.ttf"]
+    return result_cache.files("release", result_cache.RELEASE, [Path(__file__), ufo_path], names, lambda out: release(ufo_path, out))
 
 
 def test_release_fonts_set_text_as_the_tested_font(shaper, released):

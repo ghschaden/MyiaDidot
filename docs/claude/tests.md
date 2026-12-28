@@ -134,6 +134,18 @@ Moved from CLAUDE.md (its ground rules apply).
   2026-12-25; `~/.cache/myiadidot/lint.sqlite`), keyed by its decomposed
   outline, its own points, the lint's code and the toolchain: a commit
   lints the glyphs it changed. `MYIA_RECHECK=1` and CI lint all.
+- The slowest per-style results are kept too (`scripts/result_cache.py`,
+  2026-12-28; `~/.cache/myiadidot/results`): the release's fonts
+  (`test_release_fonts.py`), the nearest distances (`test_nearest.py`,
+  `test_quote_letters.py`), the full corpus's digest, fontbakery's failures.
+  The key: the inputs' contents, the code that makes the result with all it
+  imports, the toolchain. A module left out of a key (`Code.skip`) is held
+  unused by `tests/test_result_cache.py`; the compiled test fonts' key has the
+  same list. The lists of known findings are judged anew each time.
+  `MYIA_RECHECK=1` and CI measure all.
+- On GitHub pytest runs on four processes, and `make reproduce` finds the
+  strokes of earlier runs (kept per kind of machine). A run by hand (Actions >
+  tests > Run workflow) strokes everything anew: before a release.
 - Needles and small S (`tests/test_needles.py`,
   `scripts/quality/needles.py`, 2026-12-25): an outline coming back within
   4 units of itself 30 units from a tip (a spike of ink, a slit of white; on

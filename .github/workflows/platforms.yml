@@ -64,12 +64,15 @@ jobs:
           set -o pipefail
           uv run --no-project --python 3.12 --with-requirements fonts/requirements.txt \
             python scripts/platform_shaping.py ${{ matrix.shaper }} fonts/otf/*.otf fonts/ttf/*.ttf \
-            --report report-${{ matrix.shaper }}.json | tee summary.txt
+            --report report-${{ matrix.shaper }}.json 2>&1 | tee summary.txt
       - name: summary
         if: always()
         run: |
           if [ -s summary.txt ]; then
             { echo '```'; cat summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            # and as a note on the run's page, which needs no login: the counts, the end of an error
+            { grep 'set otherwise' summary.txt || true; echo; tail -n 25 summary.txt; } | tr -d '\r' |
+              awk '{ gsub(/%/, "%25"); line = line $0 "%0A" } END { print "::notice title=${{ matrix.shaper }}::" line }'
           fi
       - uses: actions/upload-artifact@v4
         if: always()

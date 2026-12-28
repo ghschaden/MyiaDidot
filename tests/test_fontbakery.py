@@ -7,8 +7,10 @@ A style can add its own (data/fontbakery-allow-Italic.txt), under the same rule.
 
 import json
 import subprocess
+from pathlib import Path
 
 import pytest
+import result_cache
 from conftest import ROOT, style_data
 from test_composites import read_list
 
@@ -48,7 +50,8 @@ def test_fontbakery_universal(release_otf, tmp_path, ufo_path):
     extra = style_data("fontbakery-allow.txt", ufo_path)  # a style's own additions
     if extra.name != "fontbakery-allow.txt" and extra.exists():
         allowed = {**allowed, **read_list(extra.name)}
-    failed = fontbakery_failures(release_otf, tmp_path)
+    failed = result_cache.value("fontbakery", result_cache.Code(()), [Path(__file__), release_otf],
+                                lambda: fontbakery_failures(release_otf, tmp_path))
     new = {k: v for k, v in failed.items() if k not in allowed}
     stale = sorted(set(allowed) - set(failed))
     assert not new, "new fontbakery failures:\n" + "\n".join(

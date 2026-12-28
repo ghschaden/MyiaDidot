@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import result_cache
 from conftest import ROOT, style_data
 from test_common_signs import judge
 from test_composites import read_list
@@ -19,7 +20,9 @@ def test_quotes_beside_letters(otf_path, ufo_path):
     import quote_letters
 
     try:
-        ranged, kin = quote_letters.findings(Path(ufo_path).stem.split("-", 1)[-1], otf_path)
+        style = Path(ufo_path).stem.split("-", 1)[-1]
+        ranged, kin = result_cache.value("quote_letters", result_cache.PAIRS, [style, otf_path, *quote_letters.references(style)],
+                                         lambda: quote_letters.findings(style, otf_path))
     except FileNotFoundError:
         if os.environ.get("MYIA_REQUIRE_REFERENCES") == "1":
             pytest.fail("required references missing; provision pinned inputs first")

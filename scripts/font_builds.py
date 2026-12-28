@@ -1,7 +1,7 @@
 """Lazy compiler variants shared by baseline tools, tests and validation snapshots.
 
 Compiled OTF/TTF variants are strictly content-addressed (SHA-256 of source UFO,
-variant, options, toolchain and this helper) and stored outside the working copy
+variant, options, toolchain and the code that finishes and compiles it) and stored outside the working copy
 under $XDG_CACHE_HOME/myiadidot/compiled (~/.cache by default, or
 MYIA_COMPILED_CACHE), so pre-commit runs inside validate_snapshot.py share
 cached builds instead of recompiling every style from scratch.
@@ -19,11 +19,9 @@ import ufo2ft
 import ufoLib2
 from build_support import atomic_output, content_hash, file_lock, json_digest, toolchain
 from fontTools.ttLib import TTFont
+from result_cache import FINISH, Code, modules
 
 ROOT = Path(__file__).resolve().parent.parent
-ROOT_SCRIPTS = Path(__file__).resolve().parent
-COMPILERS = ("font_builds.py", "mark_anchors.py", "mark_forms.py", "mark_kerning.py", "marks_below.py", "kern_clear.py",
-             "draft_ligatures.py")  # their code decides the result
 CACHE_DIR = None  # override in tests
 PRUNE_DAYS = 30
 OPTIONS = {
@@ -72,7 +70,7 @@ def compiled_variant(source, variant):
     kind, options = OPTIONS[variant]
     digest = content_hash(source)
     key = json_digest({"source": digest, "variant": variant, "options": options,
-                       "toolchain": toolchain(), "compiler_helper": [content_hash(ROOT_SCRIPTS / n) for n in COMPILERS]})
+                       "toolchain": toolchain(), "compiler_helper": modules(FINISH) | modules(Code(("font_builds",), FINISH.skip))})
     directory = cache_dir()
     path = directory / f"{key}.{kind}"
     with file_lock(path.with_suffix(path.suffix + ".lock")):

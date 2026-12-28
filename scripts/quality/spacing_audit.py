@@ -93,7 +93,7 @@ class Font:
         self.name, self.xh = b.name.rsplit("-", 1)[0], b.info.xHeight
         self.slope = math.tan(math.radians(-b.tt["post"].italicAngle))
         self.cap = K.YS[np.isfinite(b.prof[b.cmap[ord("H")]][0])].max()
-        self.glyphs, self.extremes = {}, {}
+        self.glyphs, self.extremes, self.blocks = {}, {}, {}  # (blocks: nearest.py's)
         self.rhythm = 1.0
 
     def glyph(self, ch, features):
