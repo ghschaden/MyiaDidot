@@ -1609,4 +1609,6 @@ COMMON_PAIRS = {
     "ƘA": 105, "ƘI": 53, "ƘÆ": 113, "łn": 23, "łp": 39, "łu": 47, "ły": 58,
     # all but touching, found by nearest.py on two capitals and on Ƙ ľ, the nearest edge (A), 2026-12-27 (the designer)
     "Ƙf": 86, "Ƙg": 67, "Ƙi": 94, "Ƙm": 86, "Ƙr": 92, "Ƙs": 46, "Ƙx": 101, "Ƙz": 59,
+    # ł's stroke near L's serif, to the references' nearest edge, as in the Bold (the designer, 2026-12-28)
+    "Łł": 55,
 }
