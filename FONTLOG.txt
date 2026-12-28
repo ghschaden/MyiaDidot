@@ -10275,6 +10275,13 @@ From "While Fable is available":
       hardware itself) is not worth the chase. CI's reproduce step now
       only warns on AMD runners with AVX-512 and fails as before on the
       others (test.yml). Closed.
+      Found and mended 2026-12-28, by a machine with AVX-512 made to answer
+      CPUID as an EPYC 9V74 (1/15 there too, 15/15 with the mend): whatever
+      OPENBLAS_CORETYPE says, OpenBLAS takes other block sizes on an AMD
+      processor with AVX-512 and 1024 KB of level-2 cache, and its sums end
+      otherwise in the last bits. OPENBLAS_L2_SIZE in scripts/arithmetic.py
+      makes them the same everywhere; no outline changed. The reproduce step
+      fails on every machine again, and probe.yml runs when the pins change.
 
 From "While Fable is available":
 - [x] F6. Specifications for the engineering Opus will do, one page

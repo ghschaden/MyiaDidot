@@ -12,18 +12,6 @@ features or prerequisites already agreed for a particular distribution.
 - README.md's download link, once the first release is published (the
   specimen: docs/specimen.svg, remade by scripts/specimen.py).
 
-- CI's `make reproduce` fails since cb9b7dac (2026-11-08) while it passes
-  locally: on GitHub's runner the Bold Italic rerun rounds 12 glyphs a unit
-  or a segment otherwise (K Κ Ķ Ǩ Ḱ Ḳ Ḵ at (1193, 1170); ae.sc, ǽ.sc, ǣ.sc
-  one segment more; fl, ſl). Cause narrowed 2026-11-13 (TODO.md, F5): only
-  AMD runners with AVX-512 (EPYC 9V74, 9V45) make it otherwise, Intel's
-  with AVX-512 and AMD's without never; a library's own CPU dispatch past
-  scripts/arithmetic.py's pins (OpenBLAS the likeliest). Not pursued
-  further: the probe (scripts/arith_probe.py, workflow probe.yml) found no
-  environment pin that helps, and a tolerance would not cover it. Since
-  2026-11-13 CI's reproduce step reports without failing on those runners
-  (a warning; .github/workflows/test.yml), and fails as before elsewhere.
-
 ## Shape-grammar studies (branch `shape-grammar`, not merged)
 
 Codex's research branch (6 commits to f963d62e, about 15,000 lines of

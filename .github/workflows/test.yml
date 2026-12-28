@@ -15,34 +15,22 @@ jobs:
       # no FontForge: the generators read its conversion and drafts from
       # sources/ (scripts/fontforge_inputs.py) and stop on a stale one
       - run: uv sync --frozen --python 3.12
-      # which machine: AMD runners with AVX-512 (EPYC 9V74, 9V45) make a
-      # dozen Bold Italic glyphs otherwise whatever is pinned (TODO.md, F5;
-      # scripts/arith_probe.py), so there the step reports without failing
+      # which machine: every kind makes the same (scripts/arithmetic.py)
       - name: machine
-        id: machine
         run: |
           LC_ALL=C lscpu | grep -E "Model name|Vendor ID"
           grep -owE "avx512[a-z_]*|avx2|fma" /proc/cpuinfo | sort -u | tr '\n' ' '; echo
           .venv/bin/python -I -c "import numpy; numpy.show_runtime()"
-          if grep -q AuthenticAMD /proc/cpuinfo && grep -qw avx512f /proc/cpuinfo; then
-            echo "amd512=true" >> "$GITHUB_OUTPUT"
-            echo "kind=amd512" >> "$GITHUB_OUTPUT"
-            echo "::warning::AMD runner with AVX-512: make reproduce reports only (TODO.md, F5)"
-          else
-            echo "kind=usual" >> "$GITHUB_OUTPUT"
-          fi
       # strokes made by an earlier run, each under its input, code and
-      # toolchain (scripts/stroke_cache.py), apart for the machines that
-      # stroke otherwise; kept only by a run that passed
+      # toolchain (scripts/stroke_cache.py); kept only by a run that passed
       - uses: actions/cache@v6
         if: github.event_name != 'workflow_dispatch'
         with:
           path: ~/.cache/myiadidot/strokes.sqlite
-          key: strokes-${{ steps.machine.outputs.kind }}-${{ hashFiles('scripts/**/*.py', 'sources/**/*.glif', 'uv.lock') }}
-          restore-keys: strokes-${{ steps.machine.outputs.kind }}-
+          key: strokes-${{ hashFiles('scripts/**/*.py', 'sources/**/*.glif', 'uv.lock') }}
+          restore-keys: strokes-
       - id: reproduce
         run: make reproduce
-        continue-on-error: ${{ steps.machine.outputs.amd512 == 'true' }}
         env:
           MYIA_REPRODUCE_KEEP: build/reproduce
       - uses: actions/upload-artifact@v4

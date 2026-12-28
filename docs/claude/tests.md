@@ -144,7 +144,7 @@ Moved from CLAUDE.md (its ground rules apply).
   same list. The lists of known findings are judged anew each time.
   `MYIA_RECHECK=1` and CI measure all.
 - On GitHub pytest runs on four processes, and `make reproduce` finds the
-  strokes of earlier runs (kept per kind of machine). A run by hand (Actions >
+  strokes of earlier runs. A run by hand (Actions >
   tests > Run workflow) strokes everything anew: before a release.
 - Needles and small S (`tests/test_needles.py`,
   `scripts/quality/needles.py`, 2026-12-25): an outline coming back within

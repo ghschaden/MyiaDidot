@@ -9,6 +9,13 @@ machine has AVX2 (68 Bold Italic glyphs otherwise, 2026-10-28). OpenBLAS
 reads OPENBLAS_CORETYPE (checked 2026-11-05: Prescott gives its Katmai
 kernels); numpy names its AVX-512 targets X86_V4, AVX512_ICL, AVX512_SPR.
 
+OPENBLAS_CORETYPE does not settle everything (found 2026-12-28): at its start
+OpenBLAS asks once more, whatever the core type, whether this is an AMD
+processor with AVX-512 and 1024 KB of level-2 cache (Zen 4 and later: EPYC 9V74,
+9V45), and there cuts its matrices into other blocks, so that sums end otherwise
+in their last bits. The size is OPENBLAS_L2_SIZE where that is set, and is used
+for nothing else: any other than 1024 gives every machine the same blocks.
+
 Every generator `make reproduce` runs imports this first: make_italic.py,
 make_bold.py, smallcaps.py (numpy through composites and glyph_lint).
 Setting a variable already set is left to the caller. Imported after numpy
@@ -21,6 +28,7 @@ import os
 PINS = {
     "OPENBLAS_NUM_THREADS": "1",
     "OPENBLAS_CORETYPE": "Haswell",
+    "OPENBLAS_L2_SIZE": "512",
     "NPY_DISABLE_CPU_FEATURES": "X86_V4 AVX512F AVX512_SKX AVX512_ICL AVX512_SPR",
 }
 

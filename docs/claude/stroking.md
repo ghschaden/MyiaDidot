@@ -237,7 +237,7 @@ leaving lines 826 → 585, n m h 8-11 nodes more, the style 3 min 10 s →
 6. **The same on every machine.** The solves use no sine, cosine,
    exponential or logarithm, central differences, rounded-off kinks in
    one-sided terms, ties broken alike; numpy and OpenBLAS pinned to AVX2
-   by make_bold. A 1e-9 nudge moves an outline 1e-4 units at most. New
+   and one block size (`scripts/arithmetic.py`). A 1e-9 nudge moves an outline 1e-4 units at most. New
    numerics follow this or CI's `make reproduce` fails on other hardware
    (68, then 49 glyphs before it was done).
 7. **Everything that steers the result is an argument or source.** No

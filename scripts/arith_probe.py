@@ -1,9 +1,9 @@
-"""Which machine arithmetic the Bold Italic's stroking depends on (T3).
+"""Which machine arithmetic the Bold Italic's stroking depends on (T3, F5).
 
-CI's `make reproduce` makes a dozen Bold Italic glyphs otherwise on AMD
-runners with AVX-512 (EPYC 9V74, 9V45), never on Intel's with AVX-512 or
-AMD's without (2026-11-13): something chooses its code by vendor and
-AVX-512 past arithmetic.py's pins. This strokes a few of make_bold's own
+CI's `make reproduce` made a dozen Bold Italic glyphs otherwise on AMD
+runners with AVX-512 (EPYC 9V74, 9V45) until 2026-12-28: OpenBLAS's block
+sizes, now pinned by OPENBLAS_L2_SIZE (arithmetic.py; "pins without L2"
+shows the old state). This strokes a few of make_bold's own
 jobs (scripts/data/arith_probe_jobs.json: w Q K fl ɲ ʀ ʷ ae.sc ... and
 controls, captured from a run on the designer's machine) under several
 settings of the environment, each in a fresh process, and prints a hash
@@ -14,7 +14,9 @@ of each result with the hash the designer's machine gives.
 
 A setting whose hashes all match the stored ones on a failing runner is
 the pin that is missing; one that matches nowhere says the stroking is
-not where the runs part (the difference comes after it).
+not where the runs part (the difference comes after it). Exit 1 where the
+pins as the generators have them do not match. After a change to the stroker
+the stored hashes are old: --record.
 """
 
 import ast
@@ -29,21 +31,20 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "scripts/data/arith_probe_jobs.json"
 HASHES = ROOT / "scripts/data/arith_probe_hashes.json"
 
-PINS = {
-    "OPENBLAS_NUM_THREADS": "1",
-    "OPENBLAS_CORETYPE": "Haswell",
-    "NPY_DISABLE_CPU_FEATURES": "X86_V4 AVX512_ICL AVX512_SPR",
-}
+sys.path.insert(0, str(ROOT / "scripts"))
+from arithmetic import PINS  # noqa: E402
+
 # glibc's own dispatch (libm, libc) told there is no AVX-512
 NO_AVX512 = "glibc.cpu.hwcaps=-AVX512F,-AVX512CD,-AVX512BW,-AVX512DQ,-AVX512VL,-AVX512_VBMI,-AVX512_IFMA"
 SETTINGS = {
     "pins": PINS,
+    "pins without L2": {k: v for k, v in PINS.items() if k != "OPENBLAS_L2_SIZE"},
     "pins+glibc": {**PINS, "GLIBC_TUNABLES": NO_AVX512},
     "pins+npy-v2": {**PINS, "NPY_DISABLE_CPU_FEATURES": "X86_V3 X86_V4 AVX512_ICL AVX512_SPR"},
     "pins+blas-generic": {**PINS, "OPENBLAS_CORETYPE": "Prescott"},
     "threads only": {"OPENBLAS_NUM_THREADS": "1"},
 }
-CLEAR = ("OPENBLAS_CORETYPE", "NPY_DISABLE_CPU_FEATURES", "GLIBC_TUNABLES")
+CLEAR = ("OPENBLAS_CORETYPE", "OPENBLAS_L2_SIZE", "NPY_DISABLE_CPU_FEATURES", "GLIBC_TUNABLES")
 
 
 def child():
@@ -97,7 +98,8 @@ def main():
         for n in names:
             if got[n] != want.get(n):
                 print(f"    {n:16} {got[n]} (stored {want.get(n)})")
+    return any(results["pins"][n] != stored.get("pins", {}).get(n) for n in names)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
