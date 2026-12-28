@@ -7,7 +7,7 @@ Open work only. Completed history lives in [FONTLOG.txt](FONTLOG.txt), detailed 
 What stays fixed from 1.000 on: README.md, "Versions and layout stability". New letters come after it (the designer, 2026-12-23): they can be added at any time, widths, kerning and line height cannot change. No new letters and no polish of rare ones until then. In this order:
 
 - [ ] **By hand, with 0.95**: print at the sizes the README names, text at 10–12 pt and footnotes at 9 pt (8 pt is warned against there: no test); the trial book set again with the new build.
-- [ ] **Shapers not at hand**: the designer has no InDesign and no macOS. Core Text (macOS) and DirectWrite (Windows, Word) could be tried on GitHub's own runners with the page of `tests/test_latex_marks.py`; InDesign only by a tester of 0.95, and the release notes say it is untested.
+- [ ] **Shapers not at hand**: the designer has no InDesign and no macOS. Core Text (macOS) and DirectWrite (Windows, Word) are compared with HarfBuzz on GitHub's own runners (`scripts/platform_shaping.py`, `.github/workflows/platforms.yml`, set up 2026-12-28): read its first run and judge what it lists; run it again before 0.95 and 1.000. Word itself is not run by it. InDesign only by a tester of 0.95, and the release notes say it is untested.
 - [ ] **0.95 release**, to be tried on real texts for some weeks; then only what that shows.
 - [ ] Run full QA (`make qa`, `make udhr`, `make reproduce`, `make precommit`).
 - [ ] Update `README.md`, `FONTLOG.txt`, and specimen/CTAN docs with final counts and coverage.

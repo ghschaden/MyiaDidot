@@ -1,0 +1,157 @@
+"""Core Text and DirectWrite set the fonts as HarfBuzz does.
+
+    python scripts/platform_shaping.py coretext FONT ... [--report FILE]     # on macOS
+    python scripts/platform_shaping.py directwrite FONT ... [--report FILE]  # on Windows
+
+macOS's own applications shape text with Core Text, Word and many Windows
+programs with DirectWrite; everything else here is tested with HarfBuzz.
+HarfBuzz can hand a text to either system (its shapers "coretext" and
+"directwrite", in uharfbuzz's packages for macOS and Windows), so each text is
+set twice, by the system and by HarfBuzz, and the glyphs and their places are
+compared. Run on GitHub's machines by .github/workflows/platforms.yml.
+
+The texts: the cases of tests/data/shaping-golden.json (languages, IPA, small
+caps, figures, features), every character, every decomposed letter, every mark
+on some letters, and the pairs of the plain letters of the three scripts.
+
+Compared: which glyphs have ink, in order, and how far each stands from the
+one before it. How a system divides a place between advance and offset, and
+what it does with glyphs without ink, are its own affair. Before that the
+marks are switched off once for the system alone: that has to be found, or the
+comparison is blind. A system that is not there is an error, never a pass.
+
+Not seen by this: what a program does around the system's shaping (Word turns
+kerning and ligatures off unless asked), its choice of features, its drawing.
+"""
+
+import argparse
+import json
+import sys
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+import uharfbuzz as hb
+
+ROOT = Path(__file__).resolve().parent.parent
+GOLDEN = ROOT / "tests" / "data" / "shaping-golden.json"
+TOLERANCE = 3  # units of 2048 to the em: the systems place in fractions of a unit, rounded
+LETTERS = ("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+           "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψω",
+           "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюя")
+BASES = "aeiounEOɛɔαωиА"
+MARKED = "t͡ʃ ä̂ ɛ̃́ ἄ̄"  # the control: loses its marks' places without mark and mkmk
+
+
+def cases(characters):
+    """(text, features, language) of what is set, no case twice"""
+    seen = {}
+    for key in json.loads(GOLDEN.read_text(encoding="utf-8")):
+        text, features, language = key.rsplit(" | ", 2)
+        features = {f.lstrip("-"): not f.startswith("-") for f in features.split(",") if f}
+        seen[text, tuple(sorted(features.items())), language or "en"] = None
+    marks = [c for c in characters if unicodedata.category(c) == "Mn"]
+    plain = list(characters)
+    plain += [unicodedata.normalize("NFD", c) for c in characters]
+    plain += [b + m for b in BASES if b in characters for m in marks]
+    plain += [a + b for script in LETTERS for a in script for b in script]
+    for text in plain:
+        seen[text, (), "en"] = None
+    return [(text, dict(features), language) for text, features, language in seen]
+
+
+class Setter:
+    """Sets a text with one of HarfBuzz's shapers."""
+
+    def __init__(self, path):
+        self.face = hb.Face(hb.Blob.from_file_path(str(path)))
+        self.font = hb.Font(self.face)
+        self.unit = self.face.upem / 2048
+        self.inked = {}
+
+    def characters(self):
+        return [chr(u) for u in sorted(self.face.unicodes)]
+
+    def ink(self, glyph):
+        if glyph not in self.inked:
+            box = self.font.get_glyph_extents(glyph)
+            self.inked[glyph] = bool(box and box.width and box.height)
+        return self.inked[glyph]
+
+    def set(self, shaper, text, features, language):
+        """[(glyph, x, y)] of the glyphs with ink, and the line's length"""
+        buffer = hb.Buffer()
+        buffer.add_str(text)
+        buffer.guess_segment_properties()
+        buffer.language = language
+        hb.shape(self.font, buffer, features, shapers=[shaper])  # an error where it is missing
+        pen, out = 0, []
+        for info, place in zip(buffer.glyph_infos, buffer.glyph_positions, strict=True):
+            if self.ink(info.codepoint):
+                out.append((info.codepoint, (pen + place.x_offset) / self.unit, place.y_offset / self.unit))
+            pen += place.x_advance
+        return out, pen / self.unit
+
+
+def difference(one, other):
+    """What the system (other) does otherwise than HarfBuzz (one): a kind and
+    where, or None"""
+    (glyphs, length), (found, found_length) = one, other
+    if [g[0] for g in glyphs] != [g[0] for g in found]:
+        return "glyphs", None
+    last = (0, 0)
+    for i, ((_, x, y), (_, fx, fy)) in enumerate(zip(glyphs, found, strict=True)):
+        if abs((fx - last[1]) - (x - last[0])) > TOLERANCE:
+            return "across", i
+        if abs(fy - y) > TOLERANCE:
+            return "height", i
+        last = (x, fx)
+    if abs((found_length - last[1]) - (length - last[0])) > TOLERANCE:
+        return "length", len(glyphs)
+    return None
+
+
+def compare(path, shaper):
+    """(cases set, [the ones set otherwise]) for one font"""
+    setter = Setter(path)
+    good, blind = setter.set("ot", MARKED, {}, "en"), setter.set(shaper, MARKED, {"mark": False, "mkmk": False}, "en")
+    if difference(good, blind) is None:
+        raise SystemExit(f"{path}: marks switched off in {shaper} were not seen: the comparison is blind")
+    texts, found = cases(setter.characters()), []
+    for text, features, language in texts:
+        ours, theirs = setter.set("ot", text, features, language), setter.set(shaper, text, features, language)
+        what = difference(ours, theirs)
+        if what:
+            name = setter.font.glyph_to_string
+            found.append({"text": text, "codepoints": " ".join(f"{ord(c):04X}" for c in text), "features": features,
+                          "language": language, "kind": what[0], "glyph": what[1],
+                          "harfbuzz": [(name(g), round(x), round(y)) for g, x, y in ours[0]] + [round(ours[1])],
+                          shaper: [(name(g), round(x), round(y)) for g, x, y in theirs[0]] + [round(theirs[1])]})
+    return len(texts), found
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("shaper", choices=("coretext", "directwrite"))
+    ap.add_argument("fonts", nargs="+", type=Path)
+    ap.add_argument("--report", type=Path, help="everything set otherwise, as JSON")
+    ap.add_argument("--show", type=int, default=20)
+    args = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")
+    report = {}
+    for path in args.fonts:
+        total, found = compare(path, args.shaper)
+        report[path.name] = found
+        kinds = ", ".join(f"{n} {kind}" for kind, n in Counter(f["kind"] for f in found).most_common())
+        print(f"{path.name}: {total} texts, {len(found)} set otherwise by {args.shaper}{': ' + kinds if kinds else ''}")
+        # the sentences first (they come first): they say most
+        for f in found[:args.show]:
+            features = ",".join(k if v else "-" + k for k, v in f["features"].items())
+            print(f"    {f['kind']:7} {f['text'][:60]!r} {features} {f['language']}")
+    if args.report:
+        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    sys.exit(any(report.values()))
+
+
+if __name__ == "__main__":
+    main()

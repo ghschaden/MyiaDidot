@@ -1,0 +1,79 @@
+name: macOS and Windows
+
+# Core Text and DirectWrite against HarfBuzz (scripts/platform_shaping.py).
+# By hand before a release: Actions > "macOS and Windows" > Run workflow; by
+# itself only when the comparison changes (macOS minutes are dear).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/platforms.yml
+      - scripts/platform_shaping.py
+
+permissions:
+  contents: read
+
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen --python 3.12
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libegl1 libgl1
+      - run: make otf ttf
+      # the one package the comparison needs, as uv.lock has it: the whole
+      # set is not wanted on the other systems
+      - name: the pinned HarfBuzz
+        run: |
+          uv export --frozen --no-hashes --no-emit-project | grep -E '^uharfbuzz==' > fonts/requirements.txt
+          cat fonts/requirements.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fonts
+          path: |
+            fonts/otf/*.otf
+            fonts/ttf/*.ttf
+            fonts/requirements.txt
+          if-no-files-found: error
+
+  compare:
+    needs: fonts
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {system: macos-latest, shaper: coretext}
+          - {system: windows-latest, shaper: directwrite}
+    runs-on: ${{ matrix.system }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: fonts
+          path: fonts
+      - name: ${{ matrix.shaper }} against HarfBuzz
+        run: |
+          set -o pipefail
+          uv run --no-project --python 3.12 --with-requirements fonts/requirements.txt \
+            python scripts/platform_shaping.py ${{ matrix.shaper }} fonts/otf/*.otf fonts/ttf/*.ttf \
+            --report report-${{ matrix.shaper }}.json | tee summary.txt
+      - name: summary
+        if: always()
+        run: |
+          if [ -s summary.txt ]; then
+            { echo '```'; cat summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-${{ matrix.shaper }}
+          path: report-${{ matrix.shaper }}.json
+          if-no-files-found: ignore
