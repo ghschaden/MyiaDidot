@@ -1201,6 +1201,8 @@ ITALIC_RECIPES = {# ɤ: the italic's own cursive horns, crossing into a loop (20
                   # does (lean, per letter); the curls by size
                   "ң": ("attach", "uni043D", Tail("uni043D", 260, 250, ((-102.5, -BIG, BIG, 250), (147.5, -BIG, BIG, 450)),
                                                    pick=1, **LOWER_DESC)),
+                  # (ҷ drawn since 2026-12-28: cut like this it read as у, тоҷик
+                  # as тоуик; ч whole now, the curl hung under its foot)
                   "ҷ": ("attach", "uni0447", Tail("uni0447", 260, 250, ((-81.5, -BIG, BIG, 250), (188.5, -BIG, BIG, 450)),
                                                    pick=1, **LOWER_DESC)),
                   "қ": ("attach", "uni043A", Tail("uni043A", 250, 250, ((-90, -BIG, BIG, 200), (170, -BIG, BIG, 450)),

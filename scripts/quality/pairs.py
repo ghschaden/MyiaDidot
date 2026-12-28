@@ -18,10 +18,10 @@ of cases (six at least) signals a sidebearing adjustment rather than pairs.
 import argparse
 import collections
 import itertools
-import json
 import statistics
 import sys
 import unicodedata
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import ufoLib2
@@ -32,7 +32,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "quality"))
 import italic_kerning as K  # noqa: E402
 from common import MYIA, TEXTS  # noqa: E402
 
-DEFAULT_CORPUS_DIR = ROOT.parent / "MyiaDidot-shapes/build/kerning-corpus/inventories"
+DEFAULT_CORPUS_DIR = ROOT / "build" / "udhr"
 
 
 def corpus_pairs(top=300):
@@ -46,28 +46,25 @@ def corpus_pairs(top=300):
     return [p for p, _ in big.most_common(top)]
 
 
-def astra_corpus_pairs(corpus_dir=DEFAULT_CORPUS_DIR, per_lang=80):
-    """Top frequent Latin pairs from Astra's 15-language UD corpus inventories."""
-    out = set()
-    if not corpus_dir.exists():
-        raise SystemExit(f"no corpus inventories in {corpus_dir} (--corpus-dir)")
-    for path in sorted(corpus_dir.glob("*.characters.json")):
-        lang = path.stem.split(".")[0]
-        if lang in ("el", "el-polytonic", "ru", "sr-Cyrl"):
-            continue
-        data = json.loads(path.read_text(encoding="utf-8"))
-        taken = 0
-        for row in data:
-            p = row.get("pair", "")
-            if len(p) != 2:
-                continue
-            if any(unicodedata.name(c, "").split()[0] in ("GREEK", "CYRILLIC", "COPTIC") for c in p):
-                continue
-            out.add(p)
-            taken += 1
-            if taken >= per_lang:
-                break
-    return sorted(out)
+def language_pairs(cache=DEFAULT_CORPUS_DIR):
+    """{language code: Counter of its pairs of neighbouring characters}: the
+    Declaration of Human Rights in the languages of udhr_book.py that are
+    written in Latin letters (missing texts are fetched into cache)."""
+    from udhr_book import LANGS, NS, fetch
+
+    out = {}
+    for code, _babel, _name in LANGS:
+        root = ET.parse(fetch(code, cache)).getroot()
+        text = " ".join(p.text for p in root.iter(f"{NS}para") if p.text)
+        letters = [c for c in text if c.isalpha()]
+        if 2 * sum(unicodedata.name(c, "").startswith("LATIN") for c in letters) > len(letters):
+            out[code] = collections.Counter(a + b for w in text.split() for a, b in itertools.pairwise(w))
+    return out
+
+
+def frequent_pairs(cache=DEFAULT_CORPUS_DIR, per_lang=80):
+    """The most frequent pairs of each of those languages."""
+    return sorted({p for count in language_pairs(cache).values() for p, _ in count.most_common(per_lang)})
 
 
 def default_pairs(style):
@@ -225,7 +222,7 @@ def main():
     ap.add_argument("style", choices=K.ALL_STYLES)
     ap.add_argument("--pairs", help="space-separated extra or explicit pairs to measure")
     ap.add_argument("--only", action="store_true", help="measure ONLY --pairs (not default set)")
-    ap.add_argument("--corpus", action="store_true", help="include Astra's 15-language corpus frequent pairs")
+    ap.add_argument("--corpus", action="store_true", help="include the frequent pairs of the UDHR's languages in Latin letters")
     ap.add_argument("--corpus-dir", type=Path, default=DEFAULT_CORPUS_DIR)
     ap.add_argument("--otf", help="override Myia OTF path")
     ap.add_argument("--out", help="write report to FILE")
@@ -233,7 +230,7 @@ def main():
 
     plist = [] if a.only else default_pairs(a.style)
     if a.corpus:
-        plist = sorted(set(plist) | set(astra_corpus_pairs(a.corpus_dir)))
+        plist = sorted(set(plist) | set(frequent_pairs(a.corpus_dir)))
     if a.pairs:
         plist = sorted(set(plist) | set(a.pairs.split()))
 

@@ -34,3 +34,9 @@ def test_heights(ufo):
         b, t = ufo[f"{name}.sc"].getBounds(ufo), ufo[f"{name}down.sc"].getBounds(ufo)
         assert abs(t.yMin - (height - b.yMax)) <= 1 and abs(t.yMax - (height - b.yMin)) <= 1
     assert all(f"{n}.sc" in ufo for n in SIGNS)
+
+
+def test_n_with_apostrophe_is_two_small_caps(shaper):
+    """ŉ is ʼn in one character: small caps set the two (it stayed lowercase until 2026-12-28)"""
+    assert names(shaper, "ŉ", "smcp") == names(shaper, "ʼn", "smcp") == ["uni02BC", "n.sc"]
+    assert names(shaper, "ŉ") == ["napostrophe"]

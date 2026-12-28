@@ -62,7 +62,8 @@ ONE_EDGE = {"ɖ": "right"}  # (d's bowl runs into the stem's left edge from 300 
 # the Italic's, with why (both its tests)
 ONE_CURVE = ("the stem goes over into the tail in one curve below the leg, drawn by hand in both italics (the "
         "designer, 2026-12-27, proofs/2026-12/answers-drawn-trial-2026-12-27.pdf)")
-ITALIC_NOT_STRAIGHT = dict.fromkeys("ҖҚ", ONE_CURVE)
+ITALIC_NOT_STRAIGHT = {**dict.fromkeys("ҖҚ", ONE_CURVE),
+                       "ҷ": "drawn: ч whole, a curl hung under its foot (2026-12-28, leftovers-trial-2026-12-28.pdf)"}
 NOT_STRAIGHT = {"ɳ": "n's leg tapers in the italics, and the faired tail goes on with it (1006 -> 981 at the right "
                      "edge from 300 to -30, the same before and after the band read it, 2026-11-27)", **ITALIC_NOT_STRAIGHT}
 

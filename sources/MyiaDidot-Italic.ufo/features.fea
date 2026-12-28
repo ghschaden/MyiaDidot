@@ -1767,6 +1767,7 @@ lookup SmallCapsUpper {
 } SmallCapsUpper;
 
 lookup SmallCapsLowerIota {
+    sub \napostrophe by \uni02BC \n.sc;
     sub \uni1F80 by \alpha.sc \iota.sc;
     sub \uni1F81 by \alpha.sc \iota.sc;
     sub \uni1F82 by \alpha.sc \iota.sc;

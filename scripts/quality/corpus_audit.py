@@ -1,9 +1,9 @@
 """corpus_audit.py STYLE [--corpus-dir DIR] [--top-per-lang N] [--out FILE]:
-Connect Astra's 15-language occurrence corpus (UD r2.17 inventories) to Fable's
-one optical measure (italic_kerning.Built.share + Built.clearance, against the
+Connect the pairs of 35 languages in Latin letters (the Declaration of Human
+Rights, build/udhr, fetched where missing) to the one optical measure (italic_kerning.Built.share + Built.clearance, against the
 five references of STYLE; docs/claude/spacing.md).
 
-Cross-language ranking never pools raw counts (treebank sizes differ): each
+Cross-language ranking never pools raw counts (the texts differ in length): each
 pair is scored by the sum of its per-language occurrence shares across all
 languages where it appears, then ranked by frequency × optical deviation
 (|off| * sum_of_shares) so real-world high-frequency defects surface first.
@@ -11,7 +11,6 @@ languages where it appears, then ranked by frequency × optical deviation
 
 import argparse
 import collections
-import json
 import sys
 import unicodedata
 from pathlib import Path
@@ -20,10 +19,9 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT / "scripts" / "quality"))
 import italic_kerning as K  # noqa: E402
-from pairs import DEFAULT_CORPUS_DIR, measure_pairs, spacing_or_pair  # noqa: E402
+from pairs import DEFAULT_CORPUS_DIR, language_pairs, measure_pairs, spacing_or_pair  # noqa: E402
 
-ASTRA_NOTED = ("Ko", "We", "he")
-NON_LATIN_LANGS = {"el", "el-polytonic", "ru", "sr-Cyrl"}
+ALWAYS = ("Ko", "We", "he")
 
 
 def _is_latin_or_punct(pair):
@@ -41,55 +39,25 @@ def _is_latin_or_punct(pair):
 
 
 def load_corpus_shares(corpus_dir=DEFAULT_CORPUS_DIR, top_per_lang=150):
-    """Load per-language occurrence shares from Astra's *.characters.json files.
-
-    Returns {pair: {"share_sum": float, "max_share": float, "langs": {lang: share},
-                    "raw_total": int, "top_lang": str, "examples": [str]}}.
-    """
-    if not corpus_dir.exists():
-        raise FileNotFoundError(f"Astra corpus inventories not found at {corpus_dir}")
-    stats = collections.defaultdict(lambda: {
-        "share_sum": 0.0,
-        "max_share": 0.0,
-        "langs": {},
-        "raw_total": 0,
-        "top_lang": "",
-        "examples": [],
-    })
-    langs_loaded = []
-    for path in sorted(corpus_dir.glob("*.characters.json")):
-        lang = path.stem.split(".")[0]
-        if lang in NON_LATIN_LANGS:
-            continue
-        data = json.loads(path.read_text(encoding="utf-8"))
-        total = sum(r.get("count", 0) for r in data)
-        if not total:
-            continue
-        langs_loaded.append(lang)
-        taken = 0
-        for row in data:
-            p = row.get("pair", "")
-            if not _is_latin_or_punct(p):
-                continue
-            cnt = row.get("count", 0)
-            sh = cnt / total
-            st = stats[p]
-            st["share_sum"] += sh
-            st["langs"][lang] = sh
-            st["raw_total"] += cnt
-            if sh > st["max_share"]:
-                st["max_share"] = sh
-                st["top_lang"] = lang
-                st["examples"] = row.get("examples", [])[:2]
-            taken += 1
-            if taken >= top_per_lang:
-                break
-    return dict(stats), langs_loaded
+    """Per-language occurrence shares of the pairs (pairs.language_pairs):
+    ({pair: {"share_sum": float, "max_share": float, "langs": {lang: share},
+    "top_lang": str}}, [languages])."""
+    stats = collections.defaultdict(lambda: {"share_sum": 0.0, "max_share": 0.0, "langs": {}, "top_lang": ""})
+    counted = language_pairs(corpus_dir)
+    for lang, count in counted.items():
+        total = count.total()
+        for p, n in [(p, n) for p, n in count.most_common() if _is_latin_or_punct(p)][:top_per_lang]:
+            st, share = stats[p], n / total
+            st["share_sum"] += share
+            st["langs"][lang] = share
+            if share > st["max_share"]:
+                st["max_share"], st["top_lang"] = share, lang
+    return dict(stats), list(counted)
 
 
 def run_audit(style, corpus_dir=DEFAULT_CORPUS_DIR, top_per_lang=150, otf=None):
     stats, langs = load_corpus_shares(corpus_dir, top_per_lang=top_per_lang)
-    pair_list = sorted(set(stats) | set(ASTRA_NOTED))
+    pair_list = sorted(set(stats) | set(ALWAYS))
     rows = measure_pairs(style, pair_list, otf=otf)
     for r in rows:
         st = stats.get(r["pair"], {})
@@ -105,7 +73,7 @@ def format_audit(style, rows, sop, langs, limit=40):
     actionable = [r for r in rows if r["off"] and r["cl_agree"]]
     by_impact = sorted(actionable, key=lambda r: (-r["impact"], -abs(r["off"])))
     by_off = sorted(actionable, key=lambda r: r["off"])
-    noted = {r["pair"]: r for r in rows if r["pair"] in ASTRA_NOTED}
+    noted = {r["pair"]: r for r in rows if r["pair"] in ALWAYS}
 
     lines = [
         f"=== Corpus × Share Kerning Audit: {style} ===",
@@ -116,10 +84,10 @@ def format_audit(style, rows, sop, langs, limit=40):
             f"outside range with C+L agreement: {len(actionable)}"
         ),
         "",
-        "Astra Session 01/02 noted pairs (current built OTF):",
+        "Pairs always shown (current built OTF):",
         f"  {'pair':5} {'meas':5} {'myia':>6} {'refs':>13} {'off':>7} {'kern->':>7} {'share_sum':>9}",
     ]
-    for p in ASTRA_NOTED:
+    for p in ALWAYS:
         if p in noted:
             r = noted[p]
             sk = "" if r["suggest_kern"] is None else f"{r['suggest_kern']:+d}"

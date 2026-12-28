@@ -41,8 +41,8 @@ from common import MYIA, OUT, REFDIR, REFS, Face, band  # noqa: E402
 
 FIG = "0123456789"
 LETTERS = "HOno"  # the absolute fit's anchors beside the figures
-OSF_REFS = {"Regular": ["BodoniModa-11-Regular.ttf", "EBGaramond-Regular.ttf", "GFSDidot-Regular.ttf",
-                        "LibertinusSerif-Regular.otf"]}
+# the references whose old-style figures are proportional (onum and pnum), in the styles each has
+OSF_REFS = ("BodoniModa-11", "EBGaramond", "GFSDidot", "LibertinusSerif")
 
 
 def gpath(face, gid, cache):
@@ -92,10 +92,12 @@ def main():
     a = ap.parse_args()
     feat = {"kern": True, "pnum": True, ("onum" if a.osf else "lnum"): True}
     if a.osf:
-        refs = [str(REFDIR / n) for n in OSF_REFS.get(a.style, [])]
+        refs = [str(p) for n in OSF_REFS for e in ("ttf", "otf") if (p := REFDIR / f"{n}-{a.style}.{e}").exists()]
     else:
         extra = [REFDIR / f"CharisSIL-{a.style}.ttf", REFDIR / f"LibertinusSerif-{a.style}.otf"]
         refs = REFS[a.style] + [str(p) for p in extra if p.exists()]
+    if len(refs) < 2:
+        sys.exit("references missing (scripts/quality/fetch_refs.py)")
     fonts = [a.font or MYIA.format(a.style)] + refs
     pairs = [x + y for x in FIG for y in FIG]
     pairs += [x + p for x in FIG for p in ".,:;–/)%"] + [p + x for x in FIG for p in ".,–/($"]

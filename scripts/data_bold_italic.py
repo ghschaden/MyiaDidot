@@ -1948,6 +1948,9 @@ BOLD_ITALIC_LOWER_SIDES = {
 # (common_kerning.py; the designer, 2026-12-26,
 # proofs/2026-12/common-pairs-trial-2026-12-26.pdf).
 BOLD_ITALIC_COMMON_PAIRS = {
+    # ď as near a round or low letter as ľ stands (2026-12-28, the designer: A of leftovers-trial-2026-12-28.pdf);
+    # ď before u n m stands no wider than ľ and keeps its place
+    "ďa": -105, "ďc": -105, "ďg": -105, "ďq": -105, "ďs": -105,
     "By": 87, "Cy": 90, "EC": 22, "EO": 26, "EU": 24, "Ey": 24, "Fi": -56,
     "Ft": 31, "Fy": -24, "Gr": -38, "Gy": 90, "IZ": 29, "Ly": 90, "Py": -57, "RE": 36, "RH": 28,
     "RJ": 60, "RK": 30, "RM": 40, "RZ": 27, "Rz": 90, "SJ": 28, "TG": 44, "TO": 44, "Tf": 36,

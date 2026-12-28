@@ -218,6 +218,8 @@ SMALLCAP_PAIRS = {
         "Ƙm": 146, "Ƙn": 128, "Ƙp": 146, "Ƙr": 147, "Ƙs": 68, "Ƙz": 93,
     },
     "Bold": {
+        # g's spur all but on the next round (2026-12-28, the designer: A of leftovers-trial-2026-12-28.pdf)
+        "gg": 25, "go": 25,
         "aw": 40, "dg": 25, "dm": 37, "do": 25, "dw": 36, "dy": 21, "gh": 22, "gk": 21, "gr": 20,
         "kt": -113, "ku": -33, "kv": -71, "ky": -100, "nm": 32, "oc": 22, "wa": 42, "xt": -40, "Kt": -77, "Ky": -61,
         "Nx": -24, "Va": -24, "Vy": -61, "Ya": -49, "Ja": -51,
@@ -890,8 +892,8 @@ def scale_kerning(font, log):
 
 def smcp_map(font):
     """(glyph -> small cap) for smcp and c2sc, and (glyph -> [small caps]) for
-    Greek letters with ypogegrammeni/prosgegrammeni, which take an adscript
-    iota in small caps (ᾳ -> ΑΙ)."""
+    letters that are two small caps: Greek with ypogegrammeni/prosgegrammeni,
+    which take an adscript iota (ᾳ -> ΑΙ), and ŉ."""
     b = Builder(font)
     smcp, c2sc = {}, {}
     multi_lo, multi_up = {}, {}
@@ -927,6 +929,9 @@ def smcp_map(font):
     for lo, sc in (("sigma1", "sigma.sc"), ("uni03C2", "sigma.sc")):
         if lo in font and sc in font:
             smcp[lo] = sc
+    # ŉ is ʼn in one character: its small cap is those two (as ᾳ's are ΑΙ)
+    if "napostrophe" in font and "n.sc" in font and "uni02BC" in font:
+        multi_lo["napostrophe"] = ["uni02BC", "n.sc"]
     # Aleph is Lo, without Unicode case mappings. Offer its reviewed smaller
     # drawing through either small-cap feature explicitly.
     if "uni2135.sc" in font:
@@ -978,7 +983,8 @@ def features_block(font):
             if stem + ".cyrl" in font:
                 marks_fix.append((stem + ".cyrl", g.name))
     cap_marks = sorted({cap for _, cap in marks_fix})
-    sc_glyphs = sorted({*smcp.values(), *c2sc.values(), *(x for v in (*multi_lo.values(), *multi_up.values()) for x in v)})
+    sc_glyphs = sorted({*smcp.values(), *c2sc.values(), *(x for v in (*multi_lo.values(), *multi_up.values()) for x in v)}
+                       - {"uni02BC"})  # (ŉ's apostrophe, no small cap itself)
     greek_sc = sorted({t for k, t in [*smcp.items(), *c2sc.items()] if script_of(font, k) == "grek"})
     gmarks = greek_marks(font)
     lines = [BEGIN, ""]

@@ -488,8 +488,8 @@ lowercase. A letter with fewer partners off is pairs.
 - `tests/data/latin-pairs.txt` (Regular) and `latin-pairs-Bold.txt` (alongside
   `-Italic.txt` and `-BoldItalic.txt`), and `test_latin_pairs` over all four
   styles, widened with `alike_outliers` (`> 0.05` off their group model).
-- `scripts/quality/corpus_audit.py`: connects Astra's 15-language UD corpus
-  inventories (`MyiaDidot-shapes/build/kerning-corpus/inventories/`) to
+- `scripts/quality/corpus_audit.py`: connects the pairs of the UDHR's languages in
+  Latin letters (`build/udhr`; `pairs.language_pairs`) to
   `Built.share` / `Built.clearance`, ranking pairs by per-language occurrence
   share × optical deviation (`impact`).
 - (Done 2026-11-15: the confirmations, `scripts/quality/pair_measures.py

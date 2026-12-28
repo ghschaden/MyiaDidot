@@ -26,6 +26,17 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-28 The italics' ҷ on the whole ч; ď in the Bold Italic; ŉ in small caps; two measuring scripts
+  - Approved by the designer on proofs/2026-12/leftovers-trial-2026-12-28.pdf.
+  - ҷ in the italics read as у (тоҷик as тоуик): its tail replaced the foot of ч. ч is whole now, a small
+    curl like that of ҳ and қ hung under it (drawn), as wide as ч.
+  - The Bold Italic's ď 105 units nearer a round or low letter after it, as near as ľ stands.
+  - The Bold's small-cap g 25 units further from a round letter after it.
+  - ŉ in small caps is ʼ and a small-cap n (it stayed lowercase).
+  - scripts/quality/figure_pairs.py --osf measures all four styles (it had references for the Regular only);
+    corpus_audit.py and pairs.py --corpus count their pairs in the Declaration of Human Rights in 35
+    languages (the corpus they read is gone).
+
 2026-12-28 Ę and ę; letters that ran into each other; the hook of the uprights' small-cap ɓ ɗ
   - Approved by the designer on proofs/2026-12/ogonek-overlaps-trial-2026-12-27.pdf and
     proofs/2026-12/touching-pairs-2026-12-28.pdf (A, the references' nearest edge). Found by setting
