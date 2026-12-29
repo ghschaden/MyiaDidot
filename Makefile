@@ -17,7 +17,7 @@ WOFF2 := $(patsubst sources/%.ufo,fonts/webfonts/%.woff2,$(UFOS))
 UFO_FILES = $$(shell find sources/$$*.ufo -type f)
 .SECONDARY:
 
-.PHONY: screen all setup oldstand test lint test-data fonts otf ttf webfonts release compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only only-check construction check-regular precommit ctan
+.PHONY: screen all setup oldstand test lint test-data fonts otf ttf webfonts release tester compare regress qa quality pairs proof proof-svg udhr normalize winmetrics reimport clean reproduce strokes kerntouch collisions generate generate-styles generate-nothing visual visual-approve diffenator only only-check construction check-regular precommit ctan
 
 all: fonts
 
@@ -76,6 +76,11 @@ webfonts: $(WOFF2)
 # checksums); every style must state the same version
 release: fonts
 	$(PY) scripts/release.py
+
+# The page for testers with InDesign: build/tester/MyiaDidot-test.pdf and the
+# lines to paste, MyiaDidot-test.txt
+tester: otf
+	$(PY) scripts/tester_page.py
 
 # The CTAN upload, prepared only: build/ctan/myiadidot.zip (the OTFs and
 # pdfLaTeX support from autoinst; manual, specimen and pdfLaTeX sample)
