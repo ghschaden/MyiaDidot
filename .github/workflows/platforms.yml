@@ -45,7 +45,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {system: macos-latest, shaper: coretext}
+          # Intel: the arm64 machines of macos-latest were often not to be had (2026-12-29)
+          - {system: macos-26-intel, shaper: coretext}
           - {system: windows-latest, shaper: directwrite}
     runs-on: ${{ matrix.system }}
     defaults:
