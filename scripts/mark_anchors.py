@@ -24,6 +24,15 @@ letter and small cap gets what it lacks:
                           (d̴ as n̴), as Charis, Gentium and Libertinus have it
     Over                  for the overline, which joins its neighbours: one height
                           on letters, capitals and digits; Top's on small caps
+                          (capitals: the middle of their own height)
+    Upper                 a capital's TopCap once more, for the marks above that
+                          have no capital form (E̍ O̍ in Taiwanese, the contour
+                          tones), which lay in the letter; as far over it as
+                          the capital accents
+    Horn, Cedilla, Ogonek on the letters without a tail that lack them (rarer):
+                          the horn on the shoulder as on o or the serif as on u,
+                          the cedilla at Bottom's place as on ȩ ḩ, the ogonek on
+                          the last foot as on ą ų, or past a single one's middle
     Double, DoubleBelow   for the tie bars, where the next letter begins:
                           above, one height over the ascenders whatever the
                           letters (as Charis and Libertinus have it); below,
@@ -76,11 +85,13 @@ ABOVE = {"Acute": ("acutecomb",), "Grave": ("gravecomb",), "Dotaccent": ("uni030
          "Top": ("circumflexcmb", "tildecomb", "macroncmb", "uni0308")}
 THROUGH = ("uni0334", "uni0335")  # the tilde and the bar through a letter: on Top as drawn,
 THROUGH_AT = 1000  # but no higher than on a letter of the x-height: through its middle
+SLASH = "uni0338"  # through a letter too, with no wider form
 OVERLINE = "uni0305"
 SMALL_SIGN = re.compile(r"MODIFIER LETTER (SMALL|CAPITAL|CYRILLIC|(REVERSED )?GLOTTAL|.*CLICK)"
                         r"|SUPERSCRIPT|((LATIN|GREEK) )?SUBSCRIPT")
 LINING = 1350  # the lining digits reach higher, the old-style 6 and 8 less
 OVER_SMALL = 60  # Top over a low superscript (ⁿ); a tall one (ʰ ¹ ᴺ) has it with b d h, at TOP
+BAND = 6000  # wider than any glyph
 WHITE = 30  # between a mark above and the letter it was moved from
 FARTHEST, ASIDE = 150, 100  # that move, up and to a side
 
@@ -317,16 +328,85 @@ def through(font, slope):
     """The marks through a letter on an anchor of their own, Through: Top's
     place, but on a tall lowercase letter as low as on the others. No accent
     stands on them, but on the letter (ɛ̴́ had its acute through the letter)."""
-    set_ = [m for m in THROUGH if own_anchor(font, m, "Top")]
+    set_ = [m for m in (*THROUGH, SLASH) if own_anchor(font, m, "Top")]
     lower = {g.name for g, capital in letters(font) if not capital and ".sc" not in g.name}
+    upper = {g.name for g, capital in letters(font) if capital}
     for g in font:
         at = next((a for a in g.anchors if a.name == "Top"), None)
         if at and set_ and not any(a.name == "Through" for a in g.anchors):
             y = min(at.y, THROUGH_AT) if g.name in lower else at.y
             g.appendAnchor({"name": "Through", "x": round(at.x + (y - at.y) * slope), "y": y})
+        elif set_ and g.name in lower | upper and not any(a.name == "Through" for a in g.anchors):
+            # a capital: through the middle of its height; i, whose dot has no Top: as n
+            have = {a.name: a for a in g.anchors}
+            if at := have.get("TopCap") or have.get("Bottom"):
+                y = THROUGH_AT + (font.info.capHeight - font.info.xHeight) / 2 * (g.name in upper)
+                g.appendAnchor({"name": "Through", "x": round(at.x + (y - at.y) * slope), "y": round(y)})
     for m in set_:
         own_anchor(font, m, "Top").name = "_Through"
         font[m].anchors = [a for a in font[m].anchors if a.name not in ("TopMark", "_TopMark")]
+
+
+def spans(font, name, y, slope):
+    """[[left, right]] of the ink in a band of 30 units around y, from the left,
+    each moved back along the slant to the baseline."""
+    band = pathops.Path()
+    pen = band.getPen()
+    pen.moveTo((-BAND, y - 15))
+    for point in ((BAND, y - 15), (BAND, y + 15), (-BAND, y + 15)):
+        pen.lineTo(point)
+    pen.closePath()
+    ink = pathops.op(path_of(font, name), band, pathops.PathOp.INTERSECTION)
+    out = []
+    for left, _, right, _ in sorted(c.bounds for c in ink.contours):
+        if out and left - y * slope <= out[-1][1] + 2:
+            out[-1][1] = max(out[-1][1], right - y * slope)
+        else:
+            out.append([left - y * slope, right - y * slope])
+    return out
+
+
+def rarer(font, slope, put):
+    """The anchors for marks few languages set on these letters: Upper, Horn,
+    Cedilla, Ogonek. Last of all: what stands before them reads a Horn as ơ's."""
+    if "acutecomb.cap" in font:
+        over = CAP - font["acutecomb.cap"].getBounds(font).yMin  # of the capital accents' ink under their anchor
+        for g in font:
+            own = own_anchor(font, g.name, "Top")
+            if own and f"{g.name}.cap" not in font and not g.name.endswith((".cap", ".i", ".cyrl", ".cyrcap")):
+                put(g, "_Upper", own.x - own.y * slope, g.getBounds(font).yMin + over)
+    for mark in ("uni0328", "uni0328.cap"):
+        if mark in font and not own_anchor(font, mark, "Ogonek"):
+            left, right = spans(font, mark, 0, slope)[-1]
+            put(font[mark], "_Ogonek", (left + right) / 2, 0)
+    for g, capital in list(letters(font)):
+        have, b = {a.name: a for a in g.anchors}, g.getBounds(font)
+        if b is None:
+            continue
+        if capital and "TopCap" in have:
+            put(g, "Upper", have["TopCap"].x - have["TopCap"].y * slope, have["TopCap"].y)
+        made_of = {n.lower() for n, *_ in parts(font, g)}
+        if "Horn" not in have and not any("horn" in n for n in made_of) and "HORN" not in unicodedata.name(chr(g.unicode or 32), ""):
+            like = "O" if capital else "o.sc" if ".sc" in g.name else "o"
+            flat = "U" if capital else "u.sc" if ".sc" in g.name else "u"
+            if like in font and flat in font:
+                drawn = next(a for a in font[like].anchors if a.name == "Horn")
+                on_serif = next(a for a in font[flat].anchors if a.name == "Horn")
+                serif = on_serif.y
+                shoulder, top = spans(font, g.name, drawn.y, slope), spans(font, g.name, serif, slope)
+                if top and (not shoulder or top[-1][1] > shoulder[-1][1] - 10):
+                    inside = spans(font, flat, serif, slope)[-1][1] - (on_serif.x - serif * slope)
+                    put(g, "Horn", top[-1][1] - inside, serif)
+                elif shoulder:
+                    left, right = shoulder[-1]
+                    put(g, "Horn", right - min(0.28 * (right - left), 60), drawn.y)
+        if b.yMin <= TAIL:
+            continue  # what hangs from a tail would need drawing
+        if "Cedilla" not in have and "Bottom" in have:
+            put(g, "Cedilla", have["Bottom"].x - have["Bottom"].y * slope, 0)
+        if "Ogonek" not in have and (feet := spans(font, g.name, 15, slope)):
+            left, right = feet[-1]
+            put(g, "Ogonek", left + (right - left) * (0.5 if len(feet) > 1 else 0.66), 0)
 
 
 def finish(font):
@@ -473,6 +553,7 @@ def finish(font):
     mark_kerning.finish(font)
     overline(font, slope)
     done += [f"{n} BottomWide" for n in wide_below(font, slope)]
+    rarer(font, slope, put)
     return done
 
 

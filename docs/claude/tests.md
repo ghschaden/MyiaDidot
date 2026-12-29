@@ -123,6 +123,8 @@ Moved from CLAUDE.md (its ground rules apply).
 - Core Text (macOS) and DirectWrite (Windows): `scripts/platform_shaping.py` compares them with
   HarfBuzz glyph by glyph on GitHub's runners (`.github/workflows/platforms.yml`, started by hand
   under Actions, or by a change to either file); `tests/test_platform_shaping.py` tests the comparison here.
+  What a system may set otherwise: `tests/data/platform-known.txt`, with its reason; the run is red
+  for anything else.
 - The fonts given out and the engines (2026-12-25): `tests/test_release_fonts.py`
   builds the release's OTF, TTF and WOFF2 (`build_font.py`) and wants the
   shaping of the tests' own OTF (`font_builds.py`); `tests/test_latex_marks.py`

@@ -40,6 +40,10 @@ Moved from CLAUDE.md (its ground rules apply).
   `clear_above` moves a letter's top anchors off its own ink. An anchor on a
   letter marked drawn is kept as saved, whatever `ANCHOR_NUDGE` says: move it in
   that UFO (t, h in the italics), then `make generate` for its composites.
+- Marks few languages set on a letter (`mark_anchors.rarer`, 2026-12-29): `Upper` on a
+  capital for the marks above without a `.cap` form (`E̍ O̍`, the contour tones), `Horn`, `Cedilla`
+  and `Ogonek` on every letter without a tail, placed as on `ơ ư ȩ ą`. U+0342 and U+0345
+  have none on Latin letters.
 - Digits and the small letters and digits above and below the line (`ʰ̃ 1̅ ₙ̃`):
   `mark_anchors.on_signs`, marks at full size near the small letter's own ink; `ⁱ ʲ ᵢ`
   lose their dot (`.nodot`). The overline has an anchor of its own, `Over`, one

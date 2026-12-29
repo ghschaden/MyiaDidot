@@ -16,7 +16,12 @@ on some letters, and the pairs of the plain letters of the three scripts.
 
 Compared: which glyphs have ink, in order, and how far each stands from the
 one before it. How a system divides a place between advance and offset, and
-what it does with glyphs without ink, are its own affair. Before that marks,
+what it does with glyphs without ink, are its own affair; so is a mark with no
+letter before it, which is left out. Once a feature is asked for, DirectWrite
+drops the kerning, the ligatures and the contextual forms (2026-12-29: 38 texts
+of the Regular): it is asked for them by name (ALWAYS). What a system may set
+otherwise is in tests/data/platform-known.txt, with its reason; the run fails
+on anything else. Before that marks,
 kerning and ligatures are switched off, one after the other, for the system
 alone: one of them at least has to be found, or the comparison is blind and
 fails, whatever it says. Those a system does not let go of are named
@@ -38,6 +43,7 @@ import uharfbuzz as hb
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "tests" / "data" / "shaping-golden.json"
+KNOWN = ROOT / "tests" / "data" / "platform-known.txt"
 TOLERANCE = 3  # units of 2048 to the em: the systems place in fractions of a unit, rounded
 LETTERS = ("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
            "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρςστυφχψω",
@@ -45,6 +51,8 @@ LETTERS = ("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
 BASES = "aeiounEOɛɔαωиА"
 MARKED = "t͡ʃ ä̂ ɛ̃́ ἄ̄"  # loses its marks' places without mark and mkmk
 CONTROLS = {"marks": (MARKED, ("mark", "mkmk")), "kerning": ("AVATAR To", ("kern",)), "ligatures": ("office fifty", ("liga",))}
+
+ALWAYS = ("kern", "liga", "calt")  # on unless switched off
 
 
 def cases(characters):
@@ -60,8 +68,29 @@ def cases(characters):
     plain += [b + m for b in BASES if b in characters for m in marks]
     plain += [a + b for script in LETTERS for a in script for b in script]
     for text in plain:
-        seen[text, (), "en"] = None
+        if not unicodedata.category(text[0]).startswith("M"):
+            seen[text, (), "en"] = None
     return [(text, dict(features), language) for text, features, language in seen]
+
+
+def known(shaper, path=KNOWN):
+    """{(features, language, text)} the system may set otherwise"""
+    rows = [line.split("  #")[0] for line in path.read_text(encoding="utf-8").splitlines() if not line.startswith("#")]
+    fields = [[f.strip() for f in row.split(" | ")] if " | | " not in row else
+              [f.strip() for f in row.replace(" | | ", " |  | ").split(" | ")] for row in rows if row.strip()]
+    return {(features, language, chr(int(text[2:], 16)) if text.startswith("U+") else text)
+            for system, features, language, text in fields if system == shaper}
+
+
+def is_known(entry, listed):
+    text, features = entry["text"], ",".join(sorted(k if v else "-" + k for k, v in entry["features"].items()))
+    letter_and_mark = f"*U+{ord(text[1]):04X}" if len(text) == 2 else None
+    return any((features, entry["language"], t) in listed for t in (text, letter_and_mark))
+
+
+def asked(features, shaper):
+    """The features as the system has to be asked for them."""
+    return {**dict.fromkeys(ALWAYS, True), **features} if features and shaper == "directwrite" else features
 
 
 class Setter:
@@ -125,7 +154,7 @@ def compare(setter, shaper):
     """(cases set, [the ones set otherwise]) for one font"""
     texts, found = cases(setter.characters()), []
     for text, features, language in texts:
-        ours, theirs = setter.set("ot", text, features, language), setter.set(shaper, text, features, language)
+        ours, theirs = setter.set("ot", text, features, language), setter.set(shaper, text, asked(features, shaper), language)
         what = difference(ours, theirs)
         if what:
             name = setter.font.glyph_to_string
@@ -144,15 +173,20 @@ def main():
     ap.add_argument("--show", type=int, default=20)
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    report, blind = {}, False
+    report, blind, new, listed = {}, False, False, known(args.shaper)
     for path in args.fonts:
         setter = Setter(path)
         controls = seen(setter, args.shaper)
         blind |= not any(controls.values())
-        total, found = compare(setter, args.shaper)
-        report[path.name] = found
+        total, every = compare(setter, args.shaper)
+        for f in every:
+            f["known"] = is_known(f, listed)
+        found = [f for f in every if not f["known"]]
+        new |= bool(found)
+        report[path.name] = every
         kinds = ", ".join(f"{n} {kind}" for kind, n in Counter(f["kind"] for f in found).most_common())
-        print(f"{path.name}: {total} texts, {len(found)} set otherwise by {args.shaper}{': ' + kinds if kinds else ''}")
+        print(f"{path.name}: {total} texts, {len(found)} set otherwise by {args.shaper}{': ' + kinds if kinds else ''}"
+              f" (and {len(every) - len(found)} known)")
         if kept := [name for name, found_out in controls.items() if not found_out]:
             print(f"    switched off, but set by {args.shaper} all the same: {', '.join(kept)}")
         # the sentences first (they come first): they say most
@@ -163,7 +197,7 @@ def main():
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if blind:
         print(f"BLIND: nothing switched off in {args.shaper} was found, so what is above proves nothing")
-    sys.exit(blind or any(report.values()))
+    sys.exit(blind or new)
 
 
 if __name__ == "__main__":

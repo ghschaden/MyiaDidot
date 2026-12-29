@@ -1,0 +1,20 @@
+# What Core Text (coretext) or DirectWrite (directwrite) sets otherwise than HarfBuzz, and may
+# (scripts/platform_shaping.py): SYSTEM | FEATURES | LANGUAGE | TEXT  # reason
+# TEXT "*U+XXXX": any one letter with that mark typed after it. Anything not here fails the run.
+coretext | | und-fonipa | sat sɑt ɐ æ á ā̃ ǻ  # 2026-12-29: the system does not hand on the language, so no IPA forms
+directwrite | | und-fonipa | sat sɑt ɐ æ á ā̃ ǻ  # 2026-12-29: the system does not hand on the language, so no IPA forms
+directwrite | | gag | fi fl ffi  # 2026-12-29: Gagauz is not handed on: the ligatures stay
+directwrite | | liv | Ḑēda tēḑ Ţūļ tēţ Ḑ ḑ  # 2026-12-29: Livonian is not handed on: the forms of other languages
+directwrite | c2sc,smcp | liv | Ḑēda tēḑ Ţūļ tēţ  # 2026-12-29: Livonian is not handed on: the forms of other languages
+directwrite | | en | U+00AD  # 2026-12-29: the soft hyphen is left to the program, which hides it
+coretext | salt | en | βίβλος θεός  # 2026-12-29: salt has no effect in Core Text
+coretext | salt | en | Şcoală, ţară, ŞŢ  # 2026-12-29: salt has no effect in Core Text; ss01 has
+coretext | numr | en | 1234567890  # 2026-12-29: numr alone has no effect in Core Text; frac has
+coretext | dnom | en | 1234567890  # 2026-12-29: dnom alone has no effect in Core Text; frac has
+coretext | cpsp | en | HAMBURGEFONTS · ΑΘΗΝΑ · МОСКВА  # 2026-12-29: the dot between the scripts taken as Greek
+coretext | | en | *U+0342  # 2026-12-29: a Greek accent on other letters has no anchor; the system finds a place itself
+coretext | | en | *U+0345  # 2026-12-29: a Greek accent on other letters has no anchor; the system finds a place itself
+coretext | | en | *U+0343  # 2026-12-29: replaced by U+0313 in the font: the marks on the letter, not the letter with its accent
+directwrite | | en | *U+0343  # 2026-12-29: replaced by U+0313 in the font: the marks on the letter, not the letter with its accent
+coretext | | en | *U+0344  # 2026-12-29: replaced by its two marks in the font: the marks on the letter, not the letter with its accent
+directwrite | | en | *U+0344  # 2026-12-29: replaced by its two marks in the font: the marks on the letter, not the letter with its accent

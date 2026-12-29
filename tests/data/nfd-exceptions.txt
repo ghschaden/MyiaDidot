@@ -1,3 +1,2 @@
 # Precomposed characters allowed to render differently from their
 # decomposition (base + positioned marks). Remove a line once fixed.
-U+0344                   # ̈́ a mark made of marks (̈ + ́): composed in ccmp it would replace those two marks after every letter (scripts/nfd_compose.py)

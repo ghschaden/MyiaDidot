@@ -26,6 +26,25 @@ License requires.
 ChangeLog
 ---------
 
+2026-12-29 The rarer accents on the letters that had no place for them
+  - Approved by the designer on proofs/2026-12/rare-marks-trial-2026-12-29.pdf.
+  - Found by the first comparison with Core Text and DirectWrite (scripts/platform_shaping.py): Core Text
+    put these marks elsewhere, since the fonts did not say where. HarfBuzz left them in the letter.
+  - On the capitals the marks above that have no capital form (E̍ O̍ in Taiwanese, the contour tones, the
+    commas, the x) stand as far over the letter as the acute; the tilde and the bar through a capital
+    cross its middle. The ogonek, the cedilla and (asked for by the designer) the horn join every letter
+    without a tail as they join ą ç ơ ư: ɛ̨ ɔ̨ o̧ m̧ a̛. All at build time (mark_anchors.py: rarer), in the
+    four styles; no letter, width or kerning changes.
+  - Baselines: one code point added; of the strings shaped before in each style two changed, U+0343 and
+    U+0344 by themselves.
+  - New: the combining solidus, U+0338, the one of the not-equal sign, for that sign typed as two
+    characters, which showed an empty box where the system does not join them itself.
+  - U+0343 and U+0344, which Unicode replaces with other marks, are replaced by the font where the system
+    leaves it to it.
+  - Known and left: Livonian, Gagauz and the IPA forms do not come by themselves in DirectWrite, the IPA
+    forms not in Core Text either; salt, and numr or dnom alone, do nothing in Core Text
+    (tests/data/platform-known.txt).
+
 2026-12-28 The italics' fractions clear of the stops after them; the Bold's Łł; the samples' layout
   - Approved by the designer on proofs/2026-12/italic-fractions-trial-2026-12-28.pdf (B, the references'
     middle). Found by an optical review of the proofs: the italics' fractions stood out past their

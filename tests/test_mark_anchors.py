@@ -325,3 +325,57 @@ def test_marks_stand_at_the_letters_middle(ttfont, shaper):
         if abs(by) > 0.05 * ttfont["OS/2"].sxHeight:
             bad.append(f"{text} {100 * by / ttfont['OS/2'].sxHeight:+.0f} % of the x-height")
     assert not bad, "; ".join(bad)
+
+
+def test_rarer_marks_stand_over_the_capitals(ttfont, shaper):
+    """E̍ O̍ (Taiwanese), the contour tones: they lay in the letter (2026-12-29),
+    and each as far over it as the capital accents."""
+    glyphs, slope = ttfont.getGlyphSet(), math.tan(math.radians(-ttfont["post"].italicAngle))
+
+    def box(name):
+        pen = BoundsPen(glyphs)
+        glyphs[name].draw(TransformPen(pen, (1, 0, -slope, 1, 0, 0)))
+        return pen.bounds
+
+    for c in "AEOMИƐƆ":
+        foot = {}
+        for m in "\u030d\u0312\u0313\u0314\u033d\u1dc0\u1dc1\u1dc4\u1dc5\u1dc6\u1dc7\u1dc8\u1dc9":
+            (base, advance, _, _), (mark, _, dx, dy) = shaper.shape(c + m)
+            (l, _, r, top), (ml, low, mr, _) = box(base), box(mark)
+            foot[m] = low + dy
+            assert 40 < low + dy - top < 200, c + m
+            assert l < (ml + mr) / 2 + advance + dx - dy * slope < r, c + m
+        assert max(foot.values()) - min(foot.values()) <= 12, (c, foot)
+
+
+def test_horn_cedilla_and_ogonek_join_the_letter(ttfont, shaper):
+    """ɛ̨ ɔ̨ o̧ a̛: on the letter, touching it, as on ǫ ç ơ; none had an anchor (2026-12-29)."""
+    glyphs = ttfont.getGlyphSet()
+
+    def ink(name, dx=0, dy=0):
+        out = pathops.Path()
+        glyphs[name].draw(TransformPen(out.getPen(glyphSet=glyphs), (1, 0, 0, 1, dx, dy)))
+        return out
+
+    bad = []
+    for text in [c + "\u031b" for c in "aeinɛɔαωиbAENИƐ"] + [c + "\u0328" for c in "nɛɔəʌmƐƆ"] + [c + "\u0327" for c in "aoɛɔOƐ"]:
+        placed, x = [], 0
+        for name, advance, dx, dy in shaper.shape(text):
+            placed.append(ink(name, x + dx, dy))
+            x += advance
+        if len(placed) != 2 or abs(pathops.op(*placed, pathops.PathOp.INTERSECTION).area) < TOUCH:
+            bad.append(text)
+    assert not bad, " ".join(bad)
+
+
+def test_the_marks_unicode_replaces(ttfont, ufo_path):
+    """U+0343, U+0344: HarfBuzz never hands them to the font, Core Text and DirectWrite do."""
+    import ufoLib2
+
+    text = ufoLib2.Font.open(ufo_path).features.text
+    assert "sub uni0343 by uni0313;" in text and "sub uni0344 by uni0308 acutecomb;" in text
+    assert text.index("lookup ccmpReplacedKoronis") < text.index("lookup ccmpComposeAsDrawn")
+
+
+def test_the_solidus_through_a_sign(shaper):
+    assert 0x338 in shaper.cmap and [g[0] for g in shaper.shape("=\u0338")] == ["notequal"]

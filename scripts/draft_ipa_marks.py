@@ -188,6 +188,10 @@ GLYPHS = [
     ("uni0334", 0x0334, 0, "mark", [TOP],
      [part("tilde", (0.9, 0, 0, 0.85, C - 0.9 * 440, 442 - 0.85 * 1181))]),
     ("uni0335", 0x0335, 0, "mark", [TOP], [rects((C - 200, 414, C + 200, 470))]),
+    # the solidus of ≠, for ≠ typed as = and U+0338 (nfd_compose.py makes it the one sign);
+    # its anchor 72 higher, so that it crosses a letter's middle where the tilde does
+    ("uni0338", 0x0338, 0, "mark", [("_Top", C, 1072)],
+     [polygon((C - 396, 0), (C + 284, 1028), (C + 396, 1028), (C - 284, 0))]),
     # contour tones above
     ("uni1DC4", 0x1DC4, 0, "mark", [TOP], [contour((0, 0, 1), 220)]),     # macron-acute
     ("uni1DC5", 0x1DC5, 0, "mark", [TOP], [contour((1, 0, 0), 220)]),     # grave-macron
